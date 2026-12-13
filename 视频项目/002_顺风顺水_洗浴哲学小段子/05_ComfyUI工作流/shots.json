@@ -1,0 +1,100 @@
+{
+  "project": "顺风顺水休闲洗浴 · 洗浴哲学小段子（第 2 条视频）",
+  "version": "v1",
+  "note": "唯一数据源。三段各 10.125 秒（243 帧 / 24fps，17k+5 网格），MiniMax H3 音视频联合生成；生成阶段不出字幕、不出招牌文字、不带 BGM，字幕与 BGM 统一在剪映完成。台词与卖点只取自示例视频 ASR、用户提示词示例与门店实拍素材。 字幕实际时间以 ASR 实测为准，见 06_剪映工程/字幕表.json（H3 语音起始约比 audio_prompt 预定晚 1.1s）。",
+  "spec": {
+    "width": 544,
+    "height": 960,
+    "fps": 24,
+    "frames": 243,
+    "seconds": 10.125,
+    "steps": 6,
+    "scheduler": "simple",
+    "sampler": "res_multistep",
+    "diffusion_model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "text_encoder": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "video_vae": "minimax_h3_video_vae_int8_convrot.safetensors",
+    "audio_vae": "minimax_h3_audio_vae_fp32.safetensors",
+    "turbo_lora": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors"
+  },
+  "style": "warm contemporary Chinese bathhouse interior, vertical 9:16 composition, cinematic, warm amber ceiling lights, pale wood and beige marble, blue mosaic pool tiles, soft steam, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark",
+  "characters": {
+    "A": "Man A: short neat black hair, clean-shaven, slim, light grey cotton bathrobe, holding a small closed paperback book, worried frowning expression.",
+    "B": "Man B: short black hair, slightly round face, calm confident middle-aged man, same light grey cotton bathrobe, relaxed smile.",
+    "shared": "both men wear identical plain light grey cotton bathrobes, no shirts, no suits, no logo, no lettering on clothing."
+  },
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "道理在哪",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20261301,
+      "speaker": "A + B",
+      "first_frame": "kf_01.jpg",
+      "scene": "蓝色马赛克大浴池、暖灰顶、米色石材（实拍 182411 居中裁成 9:16）",
+      "subtitle": [
+        {
+          "time": "1.7-4.9",
+          "text": "师父，人生的道理在哪儿？"
+        },
+        {
+          "time": "5.7-8.9",
+          "text": "书上太干，得下水泡一泡。"
+        }
+      ],
+      "kf_prompt": "warm contemporary Chinese bathhouse interior, vertical 9:16 composition, cinematic, warm amber ceiling lights, pale wood and beige marble, blue mosaic pool tiles, soft steam, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark. Man A: short neat black hair, clean-shaven, slim, light grey cotton bathrobe, holding a small closed paperback book, worried frowning expression. Man B: short black hair, slightly round face, calm confident middle-aged man, same light grey cotton bathrobe, relaxed smile. both men wear identical plain light grey cotton bathrobes, no shirts, no suits, no logo, no lettering on clothing.",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. Beside a large calm blue mosaic indoor pool inside a warm contemporary bathhouse: Man A sits at the pool edge hunched over a small closed book with a worried frown; Man B settles down beside him from the right, smiles calmly and lifts one hand to point at the water surface; A slowly looks up from the book toward the water. Very slow lateral camera move into a quiet two-shot, gentle water ripples, thin drifting steam, natural small human motions, realistic body movement. Keep faces mostly in three-quarter or profile view. No phones, no visible screens, no signage, no shop name lettering, no price lists, no posters, no calligraphy, no on-screen text of any kind. Both men keep the same bathrobes and hairstyles for the whole clip.",
+      "audio_prompt": "Audio: Man A (the slim one holding the paperback book, slightly anxious young-middle male voice) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, beginning around 0.7s and finishing before 3.6s: 师父，人生的道理在哪儿？ Then Man B (the slightly round-faced calm middle-aged male voice, unhurried and confident) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, beginning around 4.6s and finishing before 8.6s: 书上太干，得下水泡一泡。 Lips move in sync with the words for both lines. No other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. Only very low-level bathhouse ambience underneath: soft water lapping, quiet indoor reverb. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing.",
+      "asr": "1.820-4.770 / 5.820-8.720，两句逐字准确"
+    },
+    {
+      "id": "shot_02",
+      "title": "怎么就顺了",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20261302,
+      "speaker": "A + B",
+      "first_frame": "kf_02.jpg",
+      "scene": "暖木色 SPA 房、扇形灯、浅色按摩床（实拍 182429 缩成 9:16）",
+      "subtitle": [
+        {
+          "time": "11.2-14.1",
+          "text": "泡一泡，就能顺了？"
+        },
+        {
+          "time": "14.3-19.8",
+          "text": "云舒意境七十分钟，累全揉开。"
+        }
+      ],
+      "kf_prompt": "warm contemporary Chinese bathhouse interior, vertical 9:16 composition, cinematic, warm amber ceiling lights, pale wood and beige marble, blue mosaic pool tiles, soft steam, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark. Man A: short neat black hair, clean-shaven, slim, light grey cotton bathrobe, holding a small closed paperback book, worried frowning expression. Man B: short black hair, slightly round face, calm confident middle-aged man, same light grey cotton bathrobe, relaxed smile. both men wear identical plain light grey cotton bathrobes, no shirts, no suits, no logo, no lettering on clothing.",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. Inside a quiet warm-wood spa treatment room with a pale massage bed and a soft shell-shaped pendant lamp: Man A lies on his side on the bed, props his head up with a curious look; Man B sits beside him and calmly gestures with an open palm as if explaining something obvious; A gradually relaxes his shoulders and lets out a small breath. Very slow gentle push-in from a two-shot to a relaxed medium shot, fine steam in the warm lamp light, natural small human motions only, hands and shoulders, realistic body movement. Keep faces mostly in three-quarter or profile view. No phones, no visible screens, no signage, no shop name lettering, no price lists, no posters, no calligraphy, no on-screen text of any kind. Both men keep the same bathrobes and hairstyles as the previous clip.",
+      "audio_prompt": "Audio: Man A (the slim one, slightly anxious young-middle male voice) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, beginning around 0.7s and finishing before 3.4s: 泡一泡，就能顺了？ Then Man B (the slightly round-faced calm middle-aged male voice, unhurried and confident) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, beginning around 4.4s and finishing before 9.0s: 云舒意境七十分钟，累全揉开。 Lips move in sync with the words for both lines. No other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. Only very low-level spa room ambience underneath: quiet indoor room tone, a soft linen rustle. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing.",
+      "asr": "1.300-9.800，两句连读，70分钟=七十分钟"
+    },
+    {
+      "id": "shot_03",
+      "title": "我悟了",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20261303,
+      "speaker": "A + B",
+      "first_frame": "kf_03.jpg",
+      "scene": "木质桑拿房与休息区（实拍 182434 缩成 9:16，避开易拉宝文字）",
+      "subtitle": [
+        {
+          "time": "21.1-24.6",
+          "text": "我悟了，想不开就先洗。"
+        },
+        {
+          "time": "24.8-29.0",
+          "text": "两百多，随时退，还能送兄弟。/ 顺风顺水休闲洗浴"
+        }
+      ],
+      "kf_prompt": "warm contemporary Chinese bathhouse interior, vertical 9:16 composition, cinematic, warm amber ceiling lights, pale wood and beige marble, blue mosaic pool tiles, soft steam, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark. Man A: short neat black hair, clean-shaven, slim, light grey cotton bathrobe, holding a small closed paperback book, worried frowning expression. Man B: short black hair, slightly round face, calm confident middle-aged man, same light grey cotton bathrobe, relaxed smile. both men wear identical plain light grey cotton bathrobes, no shirts, no suits, no logo, no lettering on clothing.",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. In a warm pale-wood sauna and rest area of a contemporary bathhouse: the same two men in light grey bathrobes sit side by side on a wooden bench, leaning back at ease; Man A closes his eyes, raises one hand with a sudden look of realization, then opens his eyes smiling; Man B turns toward him with a knowing teasing grin and gives a small nod. Very slow pull-back into a calm wide two-shot, soft amber light on wood grain, gentle steam, natural small human motions, realistic body movement. Keep faces mostly in three-quarter or profile view. No phones, no visible screens, no signage, no shop name lettering, no price lists, no posters, no calligraphy, no on-screen text of any kind. Both men keep the same bathrobes and hairstyles as the previous clips.",
+      "audio_prompt": "Audio: Man A (the slim one, slightly anxious young-middle male voice, now relieved and amused) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, beginning around 0.7s and finishing before 3.8s: 我悟了，想不开就先洗。 Then Man B (the slightly round-faced calm middle-aged male voice, unhurried and teasing) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, beginning around 4.6s and finishing before 9.0s: 两百多，随时退，还能送兄弟。 Lips move in sync with the words for both lines. No other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. Only very low-level rest area ambience underneath: soft muffled room tone. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing.",
+      "asr": "1.180-9.530，两句连读，200多=两百多"
+    }
+  ]
+}

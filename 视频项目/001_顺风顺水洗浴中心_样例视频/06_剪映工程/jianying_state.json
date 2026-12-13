@@ -1,0 +1,18 @@
+{
+  "projectName": "顺风顺水洗浴中心 · 样例视频",
+  "kind": "editor",
+  "requestId": "wb-shunfeng-20261211-001",
+  "taskId": "wb-shunfeng-20261211-001",
+  "hostConversationId": "workbuddy-shunfeng-20261211",
+  "projectId": "2EB99848-AD5E-47F8-89B4-CDEF49AEF5F8",
+  "timelineId": "08FD454E-DDBD-4253-8CC7-0B034B65462E",
+  "conversationId": "B2952BFA-92F2-4df1-9564-13FAA7D669AB",
+  "importSessionId": "20b7f3b759054e6c84cef0c7b5c32967",
+  "submittedAt": "2026-12-11 23:32",
+  "attachments": [
+    "D:\\video\\视频项目\\001_顺风顺水洗浴中心_样例视频\\04_切片视频\\shot_01.mp4",
+    "D:\\video\\视频项目\\001_顺风顺水洗浴中心_样例视频\\04_切片视频\\shot_02.mp4"
+  ],
+  "promptFile": "剪辑需求_001.md",
+  "requestFile": "jianying_request_001.json"
+}

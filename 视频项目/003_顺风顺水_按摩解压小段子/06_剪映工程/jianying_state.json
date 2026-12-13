@@ -1,0 +1,49 @@
+{
+  "projectName": "顺风顺水 · 按摩解压小段子",
+  "kind": "editor",
+  "requestId": "wb-sf-massage-20261213-001",
+  "taskId": "wb-sf-massage-20261213-001",
+  "hostConversationId": "workbuddy-sf-massage-20261213",
+  "projectId": "B7F8D9EB-85D9-4A76-93AA-4079EBDDA756",
+  "timelineId": "BDDAA33F-D4E5-4e77-A3AE-A3F7E377488E",
+  "conversationId": "AA5FF7B7-CC06-41f2-B668-8E52E2284C9C",
+  "agentSessionId": "AA5FF7B7-CC06-41f2-B668-8E52E2284C9C",
+  "importSessionId": "dd878f47f5c546879918eaf8ed13608d",
+  "submittedAt": "2026-12-13 19:36",
+  "switchFlow": {
+    "reason": "project_switch_required",
+    "switchFromProjectId": "4D1C71DB-E7BB-446B-9501-85953C1FCAAF",
+    "userConfirmed": true,
+    "resumeTool": "open_project",
+    "submitTool": "submit_task"
+  },
+  "attachments": [
+    "D:\\video\\视频项目\\003_顺风顺水_按摩解压小段子\\04_切片视频\\shot_01.mp4",
+    "D:\\video\\视频项目\\003_顺风顺水_按摩解压小段子\\04_切片视频\\shot_02.mp4",
+    "D:\\video\\视频项目\\003_顺风顺水_按摩解压小段子\\04_切片视频\\shot_03.mp4"
+  ],
+  "promptFile": "剪辑需求_001.md",
+  "requestFile": "jianying_request_001.json",
+  "submitFile": "jianying_submit_001.json",
+  "note": "本轮字幕与 BGM 必须由剪映出；不做本地 drawtext 烧录、不本地叠 BGM。台词为 H3 原生出声，剪映禁配音/TTS/变声/静音原声。",
+  "v2": {
+    "requestId": "wb-sf-massage-20261213-003",
+    "exportRequestId": "wb-sf-massage-export-20261213-003",
+    "promptFile": "补充要求_003.md",
+    "submitFile": "jianying_submit_003.json",
+    "importedMaterial": "D:/video/视频项目/003_顺风顺水_按摩解压小段子/04_切片视频/shot_02_v2.mp4",
+    "change": "只替换 10-20s 中段；段2字幕时间改为 12.4-14.3 / 15.7-19.8；字幕与 BGM 仍由剪映出",
+    "exportPath": "D:/video/视频项目/003_顺风顺水_按摩解压小段子/07_交付/final_顺风顺水_按摩解压_720P_v2.mp4",
+    "note": "Agent 回报导出但文件未落盘，需显式 export_video；片尾动画仍为球形收缩，本地 local_tail_v2.py 定格淡出 + -2dB 校准后为最终交付。"
+  },
+  "v3": {
+    "requestId": "wb-sf-massage-20261213-004",
+    "promptFile": "补充要求_004.md",
+    "submitFile": "jianying_submit_004.json",
+    "card": "D:/video/视频项目/003_顺风顺水_按摩解压小段子/02_素材/门头尾卡_720x1280.jpg",
+    "change": "30.0-32.5s 追加门店招牌静帧尾卡、0.3s 叠化、BGM 同一条延伸到 32.5s、6 条字幕不动",
+    "agentExportPath": "D:/video/视频项目/003_顺风顺水_按摩解压小段子/07_交付/final_顺风顺水_按摩解压_720P_v3.mp4",
+    "note": "剪映片尾动画未删净（29.5-30.0s 球形收缩/水平细带/回亮），本地 local_brandcard_v1.py 用干净静帧底座 + 0.3s 交叉溶解过渡到尾卡 + -2dB 增益后为最终交付；额外 export_video 生成的 (1) 副本已归档不采用。",
+    "finalDurationS": 32.52
+  }
+}

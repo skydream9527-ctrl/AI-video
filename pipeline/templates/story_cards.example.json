@@ -1,0 +1,149 @@
+{
+  "project": "顺风顺水休闲洗浴 · 洗浴哲学小段子（9 宫格设定图示例，复刻 002 项目）",
+  "grid": 9,
+  "canvas": {"width": 544, "height": 960},
+  "style": "warm contemporary Chinese bathhouse interior, vertical 9:16 composition, cinematic, warm amber ceiling lights, pale wood and beige marble, blue mosaic pool tiles, soft steam, shallow depth of field, gentle film grain",
+  "negative": "no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers, deformed hands",
+  "t2i": {
+    "unet": "z_image_turbo_bf16.safetensors",
+    "clip": "qwen_3_4b.safetensors",
+    "clip_type": "lumina2",
+    "vae": "ae.safetensors",
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "res_multistep",
+    "scheduler": "simple",
+    "width": 544,
+    "height": 960
+  },
+  "characters": [
+    {
+      "id": "A",
+      "name": "甲（徒弟）",
+      "lock": "Man A: short neat black hair, clean-shaven, slim, worried frowning expression, young-middle age",
+      "wardrobe": "light grey cotton bathrobe, no shirts, no suits, no logo, no lettering on clothing"
+    },
+    {
+      "id": "B",
+      "name": "乙（师父）",
+      "lock": "Man B: short black hair, slightly round face, calm confident middle-aged man, relaxed gentle smile",
+      "wardrobe": "identical plain light grey cotton bathrobe, no shirts, no suits, no logo, no lettering on clothing"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1",
+      "name": "蓝色马赛克大浴池",
+      "lock": "large calm blue mosaic indoor pool inside a warm contemporary bathhouse, warm grey ceiling, beige stone edges, gentle water ripples, thin drifting steam, quiet indoor reverb atmosphere"
+    },
+    {
+      "id": "S2",
+      "name": "暖木 SPA 房",
+      "lock": "warm wood SPA room with fan-shaped wall lamps, pale linen massage beds, soft amber light, cozy and calm, shallow depth of field"
+    },
+    {
+      "id": "S3",
+      "name": "木质桑拿房",
+      "lock": "wooden sauna room with horizontal cedar panels, warm dim amber light, gentle steam, simple wooden benches, serene meditative mood"
+    }
+  ],
+  "beats": [
+    {
+      "cell": 1,
+      "shot": "shot_01",
+      "scene": "S1",
+      "characters": ["A"],
+      "shot_type": "medium close-up",
+      "composition": "浴池边单人侧面构图，A 坐在池沿居中偏左，手里捧一本合起的小书，背景是蓝色马赛克池水",
+      "action": "低头皱眉盯着合上的书，肩膀微缩，露出困惑神情",
+      "emotion": "困惑、较真",
+      "dialogue": "甲：师父，人生的道理在哪儿？"
+    },
+    {
+      "cell": 2,
+      "shot": "shot_01",
+      "scene": "S1",
+      "characters": ["A", "B"],
+      "shot_type": "medium two-shot",
+      "composition": "浴池边双人侧面中景，B 从右侧坐下，两人之间留出一拳距离，水面占画面下三分之一",
+      "action": "B 从容坐下并微笑，抬起一只手指向平静水面；A 慢慢从书上抬起头",
+      "emotion": "困惑 → 被引导",
+      "dialogue": "乙：书上太干，得下水泡一泡。"
+    },
+    {
+      "cell": 3,
+      "shot": "shot_01",
+      "scene": "S1",
+      "characters": ["A", "B"],
+      "shot_type": "wide shot",
+      "composition": "浴池全景，两人并肩坐在池沿，蒸汽从画面中部飘过，顶部暖光洒下",
+      "action": "A 若有所思地望向水面，B 闭目微笑，水面泛起细微波纹",
+      "emotion": "安静、释然的开端"
+    },
+    {
+      "cell": 4,
+      "shot": "shot_02",
+      "scene": "S2",
+      "characters": ["A"],
+      "shot_type": "medium shot",
+      "composition": "SPA 房内按摩床边，A 站在画面左侧回头，扇形灯在身后形成暖光晕",
+      "action": "A 半信半疑地歪头，手轻轻搭在床沿",
+      "emotion": "怀疑、试探",
+      "dialogue": "甲：泡一泡，就能顺了？"
+    },
+    {
+      "cell": 5,
+      "shot": "shot_02",
+      "scene": "S2",
+      "characters": ["B"],
+      "shot_type": "medium close-up",
+      "composition": "B 坐在按摩床旁居中，浅景深虚化背景木墙与扇形灯",
+      "action": "B 自信地摊开一只手做讲解手势，另一只手轻按床面演示专业手法",
+      "emotion": "笃定、专业",
+      "dialogue": "乙：云舒意境七十分钟，累全揉开。"
+    },
+    {
+      "cell": 6,
+      "shot": "shot_02",
+      "scene": "S2",
+      "characters": ["A", "B"],
+      "shot_type": "two-shot",
+      "composition": "两人同框，A 俯卧在按摩床、B 站在床边，暖木色调统一画面",
+      "action": "B 的手落在 A 肩颈处按摩，A 眉头舒展、身体放松下沉",
+      "emotion": "紧绷 → 松弛"
+    },
+    {
+      "cell": 7,
+      "shot": "shot_03",
+      "scene": "S3",
+      "characters": ["A"],
+      "shot_type": "close-up",
+      "composition": "桑拿房 cedar 木板背景，A 脸部近景居中，蒸汽在侧逆光中可见",
+      "action": "A 缓缓睁眼，嘴角上扬，呈现顿悟表情",
+      "emotion": "顿悟、轻松",
+      "dialogue": "甲：我悟了，想不开就先洗。"
+    },
+    {
+      "cell": 8,
+      "shot": "shot_03",
+      "scene": "S3",
+      "characters": ["B"],
+      "shot_type": "medium close-up",
+      "composition": "B 靠坐在桑拿木长椅上，画面留出顶部木梁线条",
+      "action": "B 竖起两根手指，笑眯眯地看向画外的 A",
+      "emotion": "风趣、可信",
+      "dialogue": "乙：两百多，随时退，还能送兄弟。"
+    },
+    {
+      "cell": 9,
+      "shot": "shot_03",
+      "scene": "S3",
+      "characters": ["A", "B"],
+      "shot_type": "wide two-shot",
+      "composition": "桑拿房全景收尾构图，两人并肩坐在长椅上，中间放一条白毛巾，画面稳定对称",
+      "action": "两人相视大笑，热气在暖光中升腾，定格在放松的兄弟氛围",
+      "emotion": "开怀、解压",
+      "image_prompt_extra": "final closing frame, leave clean lower-third area for subtitle"
+    }
+  ]
+}

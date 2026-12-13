@@ -1,0 +1,20 @@
+{
+  "projectName": "顺风顺水 · 洗浴哲学小段子",
+  "kind": "editor",
+  "requestId": "wb-sf-philosophy-20261213-001",
+  "taskId": "wb-sf-philosophy-20261213-001",
+  "hostConversationId": "workbuddy-sf-philosophy-20261213",
+  "projectId": "4D1C71DB-E7BB-446B-9501-85953C1FCAAF",
+  "timelineId": "4A3D97F6-D071-4f40-9846-2CA3D8B6766D",
+  "conversationId": "BDAD4EB0-F835-4b3b-B7E7-FD29D4744DFE",
+  "importSessionId": "9a8b020bfa2d4783adaca0f5d70ea79c",
+  "submittedAt": "2026-12-13 18:45",
+  "attachments": [
+    "D:\\video\\视频项目\\002_顺风顺水_洗浴哲学小段子\\04_切片视频\\shot_01.mp4",
+    "D:\\video\\视频项目\\002_顺风顺水_洗浴哲学小段子\\04_切片视频\\shot_02.mp4",
+    "D:\\video\\视频项目\\002_顺风顺水_洗浴哲学小段子\\04_切片视频\\shot_03.mp4"
+  ],
+  "promptFile": "剪辑需求_001.md",
+  "requestFile": "jianying_request_001.json",
+  "note": "本轮剪映只做拼接 / 0.2s 叠化 / 单条连续 BGM / 原声保留 / 导出干净画面；字幕排版与片尾淡出由 pipeline/local_finish_v2.py 按 字幕表.json 兜底。"
+}

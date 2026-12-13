@@ -1,0 +1,51 @@
+{
+  "kind": "editor",
+  "projectId": "BDD8DC62-8BDF-466F-9435-9F0DB3676ECF",
+  "projectName": "顺风顺水 · 悟空牛魔王快节奏版",
+  "hostConversationId": "workbuddy-sf-wukong-20261213",
+  "requestId": "wb-sf-wukong-20261213-001",
+  "promptFile": "剪辑需求_001.md",
+  "submitFile": "jianying_request_001.json",
+  "switchedFromProjectId": "B7F8D9EB-85D9-4A76-93AA-4079EBDDA756",
+  "switchConfirmedByUser": true,
+  "attachments": [
+    "D:/video/视频项目/004_顺风顺水_悟空牛魔王快节奏版/04_切片视频/fast/fast_01.mp4",
+    "D:/video/视频项目/004_顺风顺水_悟空牛魔王快节奏版/04_切片视频/fast/fast_02.mp4",
+    "D:/video/视频项目/004_顺风顺水_悟空牛魔王快节奏版/04_切片视频/fast/fast_03.mp4",
+    "D:/video/视频项目/004_顺风顺水_悟空牛魔王快节奏版/02_素材/门头尾卡_720x1280.jpg"
+  ],
+  "timelineNote": "剪映读到的素材物理时长为 8.83s/段（ffmpeg 报 8.88–8.90 含容器 start 偏移与 AAC 填充），Agent 按素材实际时长首尾相接，故实际切点比需求名义值早约 0.07–0.19s；字幕余量 0.2s 已覆盖该误差。",
+  "agentTimelineNote": "Agent 回报：第一段 0–8.83s，第二段 8.83–17.67s；第三段与尾卡继续中。",
+  "hardRules": "台词为 H3 原生出声仅经 1.15x 整体变速；字幕 6 条与单条连续 -26dB BGM 必须由剪映出；尾卡为门店招牌静帧、结尾不加任何淡出动画。",
+  "exportFile": "D:/video/视频项目/004_顺风顺水_悟空牛魔王快节奏版/07_交付/final_顺风顺水_悟空牛魔王快节奏_720P.mp4",
+  "rounds": [
+    {
+      "requestId": "wb-sf-wukong-20261213-001",
+      "result": "仅素材落轨；导出无字幕、无可闻 BGM、硬切、尾卡 3.0s、29.51s"
+    },
+    {
+      "requestId": "wb-sf-wukong-20261213-002",
+      "result": "补齐三处叠化转场"
+    },
+    {
+      "requestId": "wb-sf-wukong-20261213-003",
+      "result": "6 条字幕落轨（外观设置阶段 REPEAT 循环导致 failed，但字幕已清晰可见）"
+    },
+    {
+      "requestId": "wb-sf-wukong-20261213-004",
+      "result": "BGM 落轨但选错曲目（与库曲相关 0.094）"
+    },
+    {
+      "requestId": "wb-sf-wukong-20261213-005",
+      "result": "用附件 BGM_系列同款_剪映素材库.mp3 替换成同一首曲子，0–28.5s"
+    },
+    {
+      "requestId": "wb-sf-wukong-20261213-006",
+      "result": "尾卡 3.0s → 2.0s，总长约 28.49s"
+    }
+  ],
+  "exportRequestId": "wb-sf-wukong-export-20261213-004",
+  "agentExportPath": "D:/video/视频项目/004_顺风顺水_悟空牛魔王快节奏版/07_交付/final_顺风顺水_悟空牛魔王快节奏_720P(1).mp4",
+  "finalNote": "剪映导出峰值 -0.3dB，本地 ffmpeg -c:v copy -af volume=-2dB 校准为 -2.2dB；画面比特流原样复制，字幕像素与 BGM 音轨内容全部来自剪映。",
+  "finalDurationS": 28.56
+}

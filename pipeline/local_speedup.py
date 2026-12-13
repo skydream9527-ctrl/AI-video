@@ -1,0 +1,61 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+"""对 H3 原生片段做整体变速：画面、原声、口型同步提速，不变调、不重新配音。
+
+用途：004 项目「节奏稍微快一点」。台词由视频模型原生出声，本脚本只压缩时间轴：
+  * 视频 setpts=PTS/<factor> 后 fps=24 重采样，并等比例缩放铺满 720x1280；
+  * 音频 atempo=<factor>（时域压缩，音高不变），字幕与 BGM 完全不在本层处理。
+
+用法:
+  python local_speedup.py <src1.mp4> [src2.mp4 ...] --out DIR [--factor 1.15] [--prefix fast]
+输出 <out>/<prefix>_01.mp4 ...，按输入顺序编号。
+"""
+import argparse
+import pathlib
+import subprocess
+
+from ffmpeg_path import require_ffmpeg
+
+
+def speed_up(src: pathlib.Path, dst: pathlib.Path, factor: float, ffmpeg: str) -> None:
+    graph = (
+        "[0:v]"
+        f"setpts=PTS/{factor},"
+        "scale=720:1280:force_original_aspect_ratio=increase,"
+        "crop=720:1280,setsar=1,fps=24,format=yuv420p[v]"
+    )
+    cmd = [
+        ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
+        "-i", str(src),
+        "-filter_complex", graph, "-map", "[v]", "-map", "0:a",
+        "-af", f"atempo={factor}",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+        "-pix_fmt", "yuv420p", "-r", "24",
+        "-c:a", "aac", "-b:a", "192k",
+        "-movflags", "+faststart", str(dst),
+    ]
+    subprocess.run(cmd, check=True)
+    print(f"[speedup] {src.name} -> {dst.name}  factor={factor}  {dst.stat().st_size} bytes")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("sources", nargs="+")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--factor", type=float, default=1.15)
+    ap.add_argument("--prefix", default="fast")
+    a = ap.parse_args()
+    ffmpeg = require_ffmpeg()
+    out = pathlib.Path(a.out).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    if not 1.0 < a.factor <= 2.0:
+        raise SystemExit("factor 必须落在 (1.0, 2.0]")
+    for i, s in enumerate(a.sources, 1):
+        src = pathlib.Path(s).resolve()
+        if not src.exists():
+            raise SystemExit(f"input not found: {src}")
+        speed_up(src, out / f"{a.prefix}_{i:02d}.mp4", a.factor, ffmpeg)
+
+
+if __name__ == "__main__":
+    main()

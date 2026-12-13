@@ -1,0 +1,8 @@
+# 视频流水线 Python 依赖
+# 当前所有脚本（bridge.py / build_workflows.py / local_finish.py / storyboard.py / ffmpeg_path.py）
+# 仅使用 Python 标准库，无第三方 pip 依赖。
+# 运行环境要求：Python >= 3.10（使用了 X | None 联合类型注解）
+# 外部二进制依赖（非 pip 管理，见根 README「环境准备」）：
+#   - ffmpeg（含 libx264/aac，local_finish 烧字幕与转码必需）
+#   - ComfyUI 服务（默认 http://127.0.0.1:8188）
+#   - 剪映专业版 + JianyingHubMCP 共享后端

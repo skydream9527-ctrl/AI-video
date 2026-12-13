@@ -1,0 +1,88 @@
+{
+  "project": "顺风顺水休闲洗浴 · 孙悟空与牛魔王按摩解压（第 4 条视频 / 快节奏版）",
+  "version": "v1",
+  "note": "唯一数据源。三段各 10.125 秒（243 帧 / 24fps，17k+5 网格），MiniMax H3 图生视频、门店实拍作 first_frame、音视频联合生成；随后本地整体 1.15x 变速（setpts + atempo，不变调、不重新配音）实现语速与画面节奏同步提速。台词必须由 H3 原生出声以保证口型与语音对齐，禁止剪映配音/TTS/朗读/变声；生成阶段不出字幕/招牌文字、不带 BGM。字幕与 BGM 统一由剪映出，片尾品牌尾卡沿用 003 项目门头图。角色为神话人物的洗浴中心荒诞化处理：只保留金箍与牛角两处奇幻特征，两人穿门店同款浅灰浴袍，落在真实实拍场景里。",
+  "spec": {
+    "width": 544,
+    "height": 960,
+    "fps": 24,
+    "frames": 243,
+    "seconds": 10.125,
+    "steps": 6,
+    "scheduler": "simple",
+    "sampler": "res_multistep",
+    "diffusion_model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "text_encoder": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "video_vae": "minimax_h3_video_vae_int8_convrot.safetensors",
+    "audio_vae": "minimax_h3_audio_vae_fp32.safetensors",
+    "turbo_lora": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors"
+  },
+  "speedup": {
+    "factor": 1.15,
+    "tool": "pipeline/local_speedup.py",
+    "method": "setpts=PTS/1.15 + atempo=1.15 (pitch-preserving) + scale to 720x1280",
+    "note": "画面、原声、口型一起提速，不重新配音、不本地叠 BGM、不本地烧字幕"
+  },
+  "style": "warm contemporary Chinese bathhouse interior, vertical 9:16 composition, cinematic, warm amber ceiling lights, pale wood and beige marble, pale blue massage beds, blue mosaic pool, soft steam, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark",
+  "characters": {
+    "A": "Monkey King Wukong: a lively anthropomorphic monkey-faced man with short golden-brown fur on the face, a thin golden circlet headband around the forehead, bright mischievous eyes, slim agile build, wearing the same plain light grey cotton bathrobe as his companion, quick fidgety gestures; no staff, no weapon, no crown, no armor, no cape.",
+    "B": "Bull Demon King: a broad-faced burly man with a pair of large curved dark bull horns growing from both sides of his head, thick dark brows, short dark beard, big sturdy shoulders, wearing the same plain light grey cotton bathrobe, calm heavy-set manner; no armor, no weapon, no cape.",
+    "shared": "Both mythical guests wear identical plain light grey cotton bathrobes; the golden circlet and the two curved bull horns are the ONLY fantasy features; faces and hands stay human-like; no costumes, no armor, no props, no logo, no lettering on clothing. Both characters keep exactly the same appearance in all three clips.",
+    "therapists": "Two professional massage therapists: neat dark charcoal short-sleeve work uniforms with small stand collars, hair neatly tied back, calm focused expressions, clearly different clothing from the two guests' light grey bathrobes, no lettering or logo on uniforms. No guest ever touches another guest."
+  },
+  "dialogue_style": "Brisk snappy comedic Mandarin delivery, about 15-20% faster than normal conversation, crisp articulation, no drawling, no long pauses, but every Chinese syllable pronounced clearly with no slurring. Short punchy joke lines, one question and one answer per clip.",
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "角都累歪了",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20261501,
+      "speaker": "Wukong + Bull Demon King",
+      "first_frame": "wkf_01.jpg",
+      "scene": "浅蓝按摩/搓澡床排与淋浴隔间（实拍 182419 缩成 9:16）",
+      "lines": [
+        "牛哥，角都累歪了！",
+        "别硬扛，先泡开再按散。"
+      ],
+      "kf_prompt": "warm contemporary Chinese bathhouse interior, vertical 9:16 composition, cinematic, warm amber ceiling lights, pale wood and beige marble, pale blue massage beds, blue mosaic pool, soft steam, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark. Monkey King Wukong: a lively anthropomorphic monkey-faced man with short golden-brown fur on the face, a thin golden circlet headband around the forehead, bright mischievous eyes, slim agile build, wearing the same plain light grey cotton bathrobe as his companion, quick fidgety gestures; no staff, no weapon, no crown, no armor, no cape. Bull Demon King: a broad-faced burly man with a pair of large curved dark bull horns growing from both sides of his head, thick dark brows, short dark beard, big sturdy shoulders, wearing the same plain light grey cotton bathrobe, calm heavy-set manner; no armor, no weapon, no cape. Both mythical guests wear identical plain light grey cotton bathrobes; the golden circlet and the two curved bull horns are the ONLY fantasy features; faces and hands stay human-like; no costumes, no armor, no props, no logo, no lettering on clothing. Both characters keep exactly the same appearance in all three clips.",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. In a clean warm bathhouse treatment room with a row of pale blue massage beds and frosted shower partitions: the Bull Demon King sits heavily on the edge of a bed with tired drooping horns and slumped big shoulders; the Monkey King hops up beside him with quick lively motions, points at the bent horn and teases him, then gestures briskly toward the beds and the water area. Snappy comedic timing, slightly quicker camera push-in and brisker small gestures than a slow contemplative take, natural small human motions, realistic body movement, soft ambient light. Only the character who is speaking has natural mouth movements in sync with the Mandarin dialogue. Keep faces mostly in three-quarter or profile view. No staff, no weapon, no armor, no cape, no phones, no visible screens, no signage, no shop name lettering, no price lists, no posters, no calligraphy, no on-screen text of any kind. Both keep the same bathrobes, the same golden circlet and the same two bull horns for the whole clip.",
+      "audio_prompt": "Audio: Wukong (bright quick high-pitched mischievous young male voice) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a brisk snappy comedic pace, beginning around 0.4s and finishing before 2.6s: 牛哥，角都累歪了！ Then the Bull Demon King (deep low resonant burly male voice, but brisk and unhurried-free, no drawling) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at the same brisk snappy pace, beginning around 2.9s and finishing before 8.2s: 别硬扛，先泡开再按散。 Both lines are about 15-20% faster than normal conversation, crisp articulation, every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words for both lines, natural mouth articulation. No other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. Only very low-level treatment room ambience underneath: quiet indoor room tone, a faint distant water sound. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+    },
+    {
+      "id": "shot_02",
+      "title": "谁按",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20261502,
+      "speaker": "Wukong + Bull Demon King",
+      "first_frame": "wkf_02.jpg",
+      "scene": "浅蓝按摩床两张并排与淋浴隔间（实拍 182419 右移裁成 9:16）",
+      "lines": [
+        "谁按？俺老孙怕痒！",
+        "七十分钟云舒意境，专业手法。"
+      ],
+      "kf_prompt": "warm contemporary Chinese bathhouse interior, vertical 9:16 composition, cinematic, warm amber ceiling lights, pale wood and beige marble, pale blue massage beds, blue mosaic pool, soft steam, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark. Monkey King Wukong: a lively anthropomorphic monkey-faced man with short golden-brown fur on the face, a thin golden circlet headband around the forehead, bright mischievous eyes, slim agile build, wearing the same plain light grey cotton bathrobe as his companion, quick fidgety gestures; no staff, no weapon, no crown, no armor, no cape. Bull Demon King: a broad-faced burly man with a pair of large curved dark bull horns growing from both sides of his head, thick dark brows, short dark beard, big sturdy shoulders, wearing the same plain light grey cotton bathrobe, calm heavy-set manner; no armor, no weapon, no cape. Both mythical guests wear identical plain light grey cotton bathrobes; the golden circlet and the two curved bull horns are the ONLY fantasy features; faces and hands stay human-like; no costumes, no armor, no props, no logo, no lettering on clothing. Both characters keep exactly the same appearance in all three clips. Two professional massage therapists: neat dark charcoal short-sleeve work uniforms with small stand collars, hair neatly tied back, calm focused expressions, clearly different clothing from the two guests' light grey bathrobes, no lettering or logo on uniforms. No guest ever touches another guest.",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. In a clean warm bathhouse treatment room with two adjacent pale blue massage beds side by side and frosted shower partitions: Wukong and the Bull Demon King, the two mythical guests in identical light grey bathrobes, lie face down on the two adjacent beds at the same time, heads turned slightly toward each other and toward the camera, each receiving a shoulder and upper-back massage from a different professional therapist in a dark charcoal short-sleeve uniform standing beside his own bed. The two therapists knead and press shoulders and upper backs with practiced professional hand techniques at a steady lively rhythm, one therapist per bed. Wukong squirms with a quick ticklish grimace and turns his head to speak; the Bull Demon King answers calmly with a small knowing grin; the two uniformed therapists stay silent with faces angled down toward their work. Only the two mythical guests speak; natural mouth movements in sync with the Mandarin dialogue on the speaking guest. NO guest massages, presses, rubs or touches the other guest; no guest sitting on another guest's bed; no therapist in a bathrobe; no extra people beyond these four. Massage action only shows shoulders, upper back and hands, no full-body exposure. Brisk snappy comedic timing, a slightly quicker gentle lateral move into a medium group shot showing both beds, warm lamp light, thin steam, natural small human motions, realistic body movement, soft ambient light. Keep faces mostly in three-quarter or profile view. No staff, no weapon, no armor, no cape, no phones, no visible screens, no signage, no shop name lettering, no price lists, no posters, no calligraphy, no on-screen text of any kind. All four people keep the same clothes and hairstyles for the whole clip.",
+      "audio_prompt": "Audio: Wukong (bright quick high-pitched mischievous young male voice) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a brisk snappy comedic pace, beginning around 0.4s and finishing before 2.6s: 谁按？俺老孙怕痒！ Then the Bull Demon King (deep low resonant burly male voice, brisk, no drawling) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at the same brisk snappy pace, beginning around 2.9s and finishing before 8.6s: 七十分钟云舒意境，专业手法。 Both lines are about 15-20% faster than normal conversation, crisp articulation, every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words for both lines, natural mouth articulation. Only these two mythical guests speak; the two uniformed massage therapists remain completely silent. No other speech, no mumbling, no gibberish, no third or fourth voice, no whispering, no voice-over. Only very low-level treatment room ambience underneath: quiet indoor room tone, a soft linen rustle, a faint distant water sound. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+    },
+    {
+      "id": "shot_03",
+      "title": "比筋斗云还飘",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20261513,
+      "speaker": "Wukong + Bull Demon King",
+      "first_frame": "wkf_03.jpg",
+      "scene": "蓝色马赛克大浴池、暖灰顶与米色石材（实拍 182411 居中裁成 9:16）",
+      "lines": [
+        "哎，比筋斗云还飘！",
+        "两百多，随时退，还能送兄弟。"
+      ],
+      "kf_prompt": "warm contemporary Chinese bathhouse interior, vertical 9:16 composition, cinematic, warm amber ceiling lights, pale wood and beige marble, pale blue massage beds, blue mosaic pool, soft steam, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark. Monkey King Wukong: a lively anthropomorphic monkey-faced man with short golden-brown fur on the face, a thin golden circlet headband around the forehead, bright mischievous eyes, slim agile build, wearing the same plain light grey cotton bathrobe as his companion, quick fidgety gestures; no staff, no weapon, no crown, no armor, no cape. Bull Demon King: a broad-faced burly man with a pair of large curved dark bull horns growing from both sides of his head, thick dark brows, short dark beard, big sturdy shoulders, wearing the same plain light grey cotton bathrobe, calm heavy-set manner; no armor, no weapon, no cape. Both mythical guests wear identical plain light grey cotton bathrobes; the golden circlet and the two curved bull horns are the ONLY fantasy features; faces and hands stay human-like; no costumes, no armor, no props, no logo, no lettering on clothing. Both characters keep exactly the same appearance in all three clips.",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. Beside a large calm blue mosaic indoor pool inside a warm contemporary bathhouse: the same two mythical guests in light grey bathrobes sit at the pool edge with their feet near the water, leaning back completely relaxed; Wukong stretches his arms with a quick delighted grin and a lively little bounce, the Bull Demon King tilts his big horns and turns to him with a knowing teasing grin. Brisk snappy comedic timing, a slightly quicker gentle pull-back into a calm wide two-shot, gentle water ripples, thin drifting steam, natural small human motions, realistic body movement, soft ambient light. Only the character who is speaking has natural mouth movements in sync with the Mandarin dialogue. Keep faces mostly in three-quarter or profile view. No staff, no weapon, no armor, no cape, no phones, no visible screens, no signage, no shop name lettering, no price lists, no posters, no calligraphy, no on-screen text of any kind. Both keep the same bathrobes, the same golden circlet and the same two bull horns as the previous clips.",
+      "audio_prompt": "Audio: Wukong (bright quick high-pitched mischievous young male voice, now delighted and relaxed) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a brisk snappy comedic pace, beginning around 0.4s and finishing before 2.6s: 哎，比筋斗云还飘！ Then the Bull Demon King (deep low resonant burly male voice, brisk, teasing and confident) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at the same brisk snappy pace, beginning around 2.9s and finishing before 8.6s: 两百多，随时退，还能送兄弟。 Both lines are about 15-20% faster than normal conversation, crisp articulation, every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words for both lines, natural mouth articulation. There must be COMPLETE SILENCE between the two lines and after the second line apart from the faint room ambience: absolutely no extra syllables, no filler words, no interjections, no grunts, no sighs, no laughing, no gibberish, no improvised third line, no extra speech from either character, no third voice, no whispering, no voice-over. Exactly two spoken lines in the whole clip, nothing else vocalized. Only very low-level bathhouse ambience underneath: soft water lapping, quiet indoor reverb. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing.",
+      "revision": "v2: 首次 seed 20261503 在两句台词间多生成约 2.8s 含混人声（ASR 转写「猛女胡求您要想老想」），换种子并强化静默约束重生成"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ---- 本地工作区 / 冒烟产物（可再生）----
+pipeline/_work/
+pipeline/output/
+
+# ---- 生成类媒体（由 shots.json + ComfyUI 工作流重新生成，不进 git 历史）----
+*.mp4
+*.wav
+
+# ---- 质检抽帧与过程稿（结论见各项目 质检报告.md）----
+**/qa/
+**/_过程稿/
+
+# ---- 字体副本（源字体在 C:\Windows\Fonts，_work 内已整体忽略，此条兜底）----
+simhei.ttf
+
+# ---- 系统 / 编辑器 ----
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+.vscode/
+.idea/

@@ -1,0 +1,17 @@
+{
+  "name": "ai-video-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ComfyUI(MiniMax H3) + 剪映 MCP 的短视频生成流水线桥接脚本",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "jy:tools": "node pipeline/jy_tools.mjs",
+    "jy:call": "node pipeline/jy_mcp.mjs",
+    "jy:follow": "node pipeline/jy_follow.mjs",
+    "jy:export": "node pipeline/jy_export.mjs"
+  },
+  "license": "UNLICENSED"
+}

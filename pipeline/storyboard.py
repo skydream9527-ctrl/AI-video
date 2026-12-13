@@ -1,0 +1,343 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""剧情卡 -> 9/16 幅人物与剧情设定图 -> H3 视频生成 的前置编排工具。
+
+新流程（详见 pipeline/docs/剧情卡设定图工作流.md）：
+  1. 写 story_cards.json：风格基线 + 人物设定卡 + 场景卡 + 9/16 个剧情格（beat）
+  2. validate   校验剧情卡结构与引用完整性
+  3. tasks      生成设定图任务清单：
+                  --backend trae  输出 image_tasks.json，由 Trae GenerateImage 逐格执行
+                  --backend comfy 输出 ComfyUI 文生图 API 工作流，用 bridge.py run 执行
+  4. 人工看图、不合格格换种子/改卡重出；sheet 拼 3x3 / 4x4 总览图辅助质检
+  5. link       把确认后的设定图裁成 H3 首帧尺寸并回写 shots.json 的 first_frame
+  6. scaffold   （可选）从剧情卡直接生成 shots.json 骨架，再人工细化提示词
+  7. 后续交给 build_workflows.py --i2v 与 bridge.py run，流程不变
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+from pathlib import Path
+
+from ffmpeg_path import require_ffmpeg
+
+GRID_LAYOUT = {9: (3, 3), 16: (4, 4)}
+# Z-Image-Turbo 官方 ComfyUI 拆分格式（docs.comfy.org 模板实测）：
+# diffusion_models + text_encoders(lumina2) + 独立 VAE，8 步 / cfg 1 / res_multistep+simple
+DEFAULT_T2I = {
+    "unet": "z_image_turbo_bf16.safetensors",
+    "clip": "qwen_3_4b.safetensors",
+    "clip_type": "lumina2",
+    "vae": "ae.safetensors",
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "res_multistep",
+    "scheduler": "simple",
+    "width": 544,
+    "height": 960,
+}
+DEFAULT_NEGATIVE = (
+    "no signage, no lettering, no posters, no price lists, no calligraphy, "
+    "no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers"
+)
+# scaffold 出的 shots.json 默认 H3 规格（与 002/003 项目实测档一致）
+DEFAULT_H3_SPEC = {
+    "width": 544, "height": 960, "fps": 24, "frames": 243, "seconds": 10.125,
+    "steps": 6, "scheduler": "simple", "sampler": "res_multistep",
+    "diffusion_model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "text_encoder": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "video_vae": "minimax_h3_video_vae_int8_convrot.safetensors",
+    "audio_vae": "minimax_h3_audio_vae_fp32.safetensors",
+    "turbo_lora": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+}
+
+
+# ---------- 加载与校验 ----------
+
+def load_cards(path: Path) -> dict:
+    if not path.is_file():
+        raise SystemExit(f"[storyboard] 剧情卡不存在: {path}")
+    cards = json.loads(path.read_text(encoding="utf-8-sig"))
+    return validate_cards(cards)
+
+
+def validate_cards(cards: dict) -> dict:
+    for key in ("project", "grid", "style", "characters", "scenes", "beats"):
+        if key not in cards:
+            raise SystemExit(f"[storyboard] 剧情卡缺少顶层字段: {key}")
+    grid = cards["grid"]
+    if grid not in GRID_LAYOUT:
+        raise SystemExit(f"[storyboard] grid 只支持 9 或 16，当前 {grid}")
+    if not isinstance(cards["characters"], list) or not cards["characters"]:
+        raise SystemExit("[storyboard] characters 至少需要一张人物设定卡")
+    if not isinstance(cards["scenes"], list) or not cards["scenes"]:
+        raise SystemExit("[storyboard] scenes 至少需要一张场景卡")
+
+    char_ids = {c["id"] for c in cards["characters"] if "id" in c}
+    scene_ids = {s["id"] for s in cards["scenes"] if "id" in s}
+    beats = cards["beats"]
+    if not isinstance(beats, list) or not beats:
+        raise SystemExit("[storyboard] beats 不能为空")
+    seen_cells = set()
+    for i, b in enumerate(beats, 1):
+        for key in ("cell", "shot", "scene", "characters", "composition", "action"):
+            if key not in b:
+                raise SystemExit(f"[storyboard] 第 {i} 个 beat 缺少字段: {key}")
+        if not isinstance(b["cell"], int) or not (1 <= b["cell"] <= grid):
+            raise SystemExit(f"[storyboard] beat cell 必须是 1~{grid} 的整数: {b.get('cell')}")
+        if b["cell"] in seen_cells:
+            raise SystemExit(f"[storyboard] cell {b['cell']} 重复")
+        seen_cells.add(b["cell"])
+        if b["scene"] not in scene_ids:
+            raise SystemExit(f"[storyboard] cell {b['cell']} 引用了未定义场景: {b['scene']}")
+        unknown = [c for c in b["characters"] if c not in char_ids]
+        if unknown:
+            raise SystemExit(f"[storyboard] cell {b['cell']} 引用了未定义人物: {unknown}")
+    if len(beats) != grid:
+        print(f"[storyboard] 提示: grid={grid} 但只定义了 {len(beats)} 个 beat，空缺格需补齐后再拼图")
+    cards.setdefault("negative", DEFAULT_NEGATIVE)
+    return cards
+
+
+# ---------- 提示词组装 ----------
+
+def _index(cards: dict, key: str) -> dict:
+    return {item["id"]: item for item in cards[key]}
+
+
+def compose_prompt(cards: dict, beat: dict) -> str:
+    scenes = _index(cards, "scenes")
+    chars = _index(cards, "characters")
+    scene = scenes[beat["scene"]]
+    scene_desc = scene.get("lock") or scene.get("name", "")
+    parts = [cards["style"].strip(), f"Scene: {scene_desc}".strip()]
+    for cid in beat["characters"]:
+        c = chars[cid]
+        name = c.get("name", "")
+        lock = c.get("lock", "")
+        parts.append(f"Character {cid} ({name}): {lock}".strip())
+        if c.get("wardrobe"):
+            parts.append(f"Character {cid} wardrobe: {c['wardrobe']}".strip())
+    shot_type = beat.get("shot_type", "medium shot")
+    parts.append(
+        f"Shot: {shot_type}. Composition: {beat['composition']}. "
+        f"Action: {beat['action']}. Emotion: {beat.get('emotion', 'natural')}."
+    )
+    if beat.get("image_prompt_extra"):
+        parts.append(str(beat["image_prompt_extra"]).strip())
+    parts.append(cards["negative"])
+    return " ".join(p for p in parts if p)
+
+
+def cell_filename(cell: int) -> str:
+    return f"cell_{cell:02d}"
+
+
+# ---------- 子命令 ----------
+
+def cmd_tasks(a: argparse.Namespace) -> None:
+    cards = load_cards(Path(a.cards))
+    images_dir = Path(a.images_dir).resolve()
+    images_dir.mkdir(parents=True, exist_ok=True)
+    beats = sorted(cards["beats"], key=lambda b: b["cell"])
+
+    if a.backend == "trae":
+        tasks = [{
+            "id": cell_filename(b["cell"]),
+            "path": str(images_dir / cell_filename(b["cell"])),
+            "image_size": a.image_size,
+            "prompt": compose_prompt(cards, b),
+        } for b in beats]
+        out = Path(a.out).resolve() if a.out else images_dir.parent / "image_tasks.json"
+        out.write_text(json.dumps(tasks, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"[tasks] {len(tasks)} 个 Trae GenerateImage 任务 -> {out}")
+        print("[tasks] 由 Trae 代理逐格调用 GenerateImage，产物落在 " + str(images_dir))
+        return
+
+    # backend == comfy：每格一个标准文生图 API 工作流
+    t2i = dict(DEFAULT_T2I)
+    t2i.update(cards.get("t2i", {}))
+    out_dir = Path(a.out).resolve() if a.out else images_dir.parent / "t2i_workflows"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for b in beats:
+        seed = a.seed_base + b["cell"]
+        wf = {
+            "1": {"class_type": "UNETLoader", "inputs": {
+                "unet_name": t2i["unet"], "weight_dtype": "default"}},
+            "2": {"class_type": "CLIPLoader", "inputs": {
+                "clip_name": t2i["clip"], "type": t2i["clip_type"], "device": "default"}},
+            "3": {"class_type": "VAELoader", "inputs": {"vae_name": t2i["vae"]}},
+            "4": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["2", 0], "text": compose_prompt(cards, b)}},
+            "5": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["2", 0], "text": cards["negative"]}},
+            "6": {"class_type": "EmptyLatentImage", "inputs": {
+                "width": t2i["width"], "height": t2i["height"], "batch_size": 1}},
+            "7": {"class_type": "KSampler", "inputs": {
+                "model": ["1", 0], "positive": ["4", 0], "negative": ["5", 0], "latent_image": ["6", 0],
+                "seed": seed, "steps": t2i["steps"], "cfg": t2i["cfg"],
+                "sampler_name": t2i["sampler"], "scheduler": t2i["scheduler"], "denoise": 1.0}},
+            "8": {"class_type": "VAEDecode", "inputs": {"samples": ["7", 0], "vae": ["3", 0]}},
+            "9": {"class_type": "SaveImage", "inputs": {
+                "images": ["8", 0], "filename_prefix": f"storyboard/{cell_filename(b['cell'])}"}},
+        }
+        f = out_dir / f"wf_t2i_{cell_filename(b['cell'])}_api.json"
+        f.write_text(json.dumps(wf, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[tasks] {len(beats)} 个 ComfyUI T2I 工作流 -> {out_dir}")
+    print(f"[tasks] 模型 {t2i['unet']} + {t2i['clip']} + {t2i['vae']}"
+          "（未安装时见 docs/剧情卡设定图工作流.md 的模型下载说明）")
+    print(f"[tasks] 逐格提交: python pipeline/bridge.py run <wf.json> --out {images_dir}")
+
+
+def cmd_sheet(a: argparse.Namespace) -> None:
+    cards = load_cards(Path(a.cards))
+    images_dir = Path(a.images_dir).resolve()
+    cols, rows = GRID_LAYOUT[cards["grid"]]
+    files = sorted(images_dir.glob("cell_*.png"))
+    if len(files) != cards["grid"]:
+        raise SystemExit(
+            f"[sheet] 拼图需要 {cards['grid']} 张 cell_*.png，实际 {len(files)} 张（目录 {images_dir}）"
+        )
+    canvas = cards.get("canvas", {"width": 544, "height": 960})
+    thumb_w = 324 if cards["grid"] == 9 else 270
+    thumb_h = round(thumb_w * canvas["height"] / canvas["width"])
+    ffmpeg = require_ffmpeg()
+    out = Path(a.out).resolve() if a.out else images_dir.parent / f"storyboard_sheet_{cards['grid']}grid.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    cmd = [
+        ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
+        "-framerate", "1", "-i", str(images_dir / "cell_%02d.png"),
+        "-filter_complex",
+        f"scale={thumb_w}:{thumb_h},tile={cols}x{rows}:margin=8:padding=8:color=white",
+        "-frames:v", "1", str(out),
+    ]
+    subprocess.run(cmd, check=True)
+    print(f"[sheet] {cols}x{rows} 总览图 -> {out}")
+
+
+def cmd_link(a: argparse.Namespace) -> None:
+    cards = load_cards(Path(a.cards))
+    images_dir = Path(a.images_dir).resolve()
+    shots_path = Path(a.shots).resolve()
+    if not shots_path.is_file():
+        raise SystemExit(f"[link] shots.json 不存在: {shots_path}（可先运行 scaffold 生成骨架）")
+    shots = json.loads(shots_path.read_text(encoding="utf-8-sig"))
+    canvas = cards.get("canvas", {"width": 544, "height": 960})
+    frames_dir = Path(a.frames_out).resolve() if a.frames_out else shots_path.parent.parent / "02_素材" / "first_frames"
+    frames_dir.mkdir(parents=True, exist_ok=True)
+    ffmpeg = require_ffmpeg()
+
+    shot_index = {s["id"]: s for s in shots["shots"]}
+    for b in sorted(cards["beats"], key=lambda x: x["cell"]):
+        src = images_dir / f"{cell_filename(b['cell'])}.png"
+        if not src.is_file():
+            raise SystemExit(f"[link] 缺设定图: {src}")
+        if b["shot"] not in shot_index:
+            raise SystemExit(f"[link] shots.json 中找不到镜头 {b['shot']}（cell {b['cell']}）")
+        frame_name = f"{b['shot']}_firstframe.jpg"
+        dest = frames_dir / frame_name
+        subprocess.run([
+            ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-i", str(src),
+            "-vf", (f"scale={canvas['width']}:{canvas['height']}:"
+                    "force_original_aspect_ratio=increase,"
+                    f"crop={canvas['width']}:{canvas['height']}"),
+            "-q:v", "2", str(dest),
+        ], check=True)
+        shot_index[b["shot"]]["first_frame"] = frame_name
+    shots_path.write_text(json.dumps(shots, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[link] {len(cards['beats'])} 张首帧 -> {frames_dir}")
+    print(f"[link] 已回写 {shots_path} 的 first_frame；提交前记得 stage：")
+    print(f"       python pipeline/bridge.py stage <{frames_dir}/xxx.jpg>")
+
+
+def cmd_scaffold(a: argparse.Namespace) -> None:
+    cards = load_cards(Path(a.cards))
+    scenes = _index(cards, "scenes")
+    chars = _index(cards, "characters")
+    shots_order: list[str] = []
+    for b in cards["beats"]:
+        if b["shot"] not in shots_order:
+            shots_order.append(b["shot"])
+
+    shots_data = {
+        "_draft": True,
+        "project": cards["project"],
+        "version": "scaffold-from-story-cards",
+        "note": "由 storyboard.py scaffold 从剧情卡生成的骨架：first_frame 经 link 回写；"
+                "motion_prompt/audio_prompt 的时间与运镜为草稿，需人工细化后再 build_workflows。",
+        "spec": dict(DEFAULT_H3_SPEC),
+        "style": cards["style"],
+        "characters": {cid: c.get("lock", "") for cid, c in chars.items()},
+        "shots": [],
+    }
+    for idx, shot_id in enumerate(shots_order, 1):
+        beats = [b for b in cards["beats"] if b["shot"] == shot_id]
+        first = beats[0]
+        char_ids = []
+        for b in beats:
+            for cid in b["characters"]:
+                if cid not in char_ids:
+                    char_ids.append(cid)
+        kf = " ".join([cards["style"], scenes[first["scene"]].get("lock", "")] +
+                      [chars[cid].get("lock", "") for cid in char_ids])
+        dialogues = [str(b.get("dialogue", "")).strip() for b in beats if b.get("dialogue")]
+        shots_data["shots"].append({
+            "id": shot_id,
+            "title": scenes[first["scene"]].get("name", shot_id),
+            "seconds": DEFAULT_H3_SPEC["seconds"],
+            "frames": DEFAULT_H3_SPEC["frames"],
+            "seed": a.seed_base + idx,
+            "speaker": " + ".join(char_ids),
+            "first_frame": f"{shot_id}_firstframe.jpg",
+            "scene": scenes[first["scene"]].get("name", ""),
+            "subtitle": [{"time": "TODO-按ASR实测", "text": d.split("：", 1)[-1]} for d in dialogues],
+            "kf_prompt": kf,
+            "motion_prompt": "TODO 运镜草稿: " + " / ".join(b["action"] for b in beats),
+            "audio_prompt": "TODO 台词草稿（需补精确时间与音色描述）: " + " ".join(dialogues),
+        })
+    out = Path(a.shots_out).resolve()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(shots_data, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[scaffold] {len(shots_order)} 个镜头骨架 -> {out}")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="剧情卡 -> 9/16 幅设定图 -> H3 首帧 的前置编排")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    v = sub.add_parser("validate", help="校验剧情卡")
+    v.add_argument("cards")
+
+    t = sub.add_parser("tasks", help="生成设定图任务清单/工作流")
+    t.add_argument("cards")
+    t.add_argument("--backend", choices=["trae", "comfy"], default="trae")
+    t.add_argument("--images-dir", required=True, help="设定图输出目录")
+    t.add_argument("--out", default=None, help="清单 JSON 或工作流目录（默认放在 images-dir 同级）")
+    t.add_argument("--image-size", default="portrait_16_9", help="Trae GenerateImage 尺寸预设")
+    t.add_argument("--seed-base", type=int, default=20261400)
+
+    s = sub.add_parser("sheet", help="拼 3x3 / 4x4 设定图总览")
+    s.add_argument("cards")
+    s.add_argument("--images-dir", required=True)
+    s.add_argument("--out", default=None)
+
+    l = sub.add_parser("link", help="设定图裁成 H3 首帧并回写 shots.json")
+    l.add_argument("cards")
+    l.add_argument("--images-dir", required=True)
+    l.add_argument("--shots", required=True, help="目标 shots.json")
+    l.add_argument("--frames-out", default=None)
+
+    sc = sub.add_parser("scaffold", help="从剧情卡生成 shots.json 骨架")
+    sc.add_argument("cards")
+    sc.add_argument("--shots-out", required=True)
+    sc.add_argument("--seed-base", type=int, default=20261400)
+
+    a = ap.parse_args()
+    {"validate": lambda: load_cards(Path(a.cards)) and print("[validate] 剧情卡校验通过"),
+     "tasks": lambda: cmd_tasks(a),
+     "sheet": lambda: cmd_sheet(a),
+     "link": lambda: cmd_link(a),
+     "scaffold": lambda: cmd_scaffold(a)}[a.cmd]()
+
+
+if __name__ == "__main__":
+    main()

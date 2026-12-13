@@ -1,0 +1,59 @@
+{
+  "project": "顺风顺水洗浴中心 · 样例视频",
+  "version": "v1",
+  "note": "唯一数据源。两段各 15 秒（362 帧 / 24fps，17k+5 网格），MiniMax H3 文生视频音视频联合生成；生成阶段不出字幕、不出招牌文字、不带 BGM，字幕与 BGM 统一在剪映完成。",
+  "spec": {
+    "width": 544,
+    "height": 960,
+    "fps": 24,
+    "frames": 362,
+    "seconds": 15.083,
+    "steps": 6,
+    "scheduler": "simple",
+    "sampler": "res_multistep",
+    "diffusion_model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "text_encoder": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "video_vae": "minimax_h3_video_vae_int8_convrot.safetensors",
+    "audio_vae": "minimax_h3_audio_vae_fp32.safetensors",
+    "turbo_lora": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors"
+  },
+  "style": "warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no signage, no lettering, no packaging, no calligraphy, no text, no watermark",
+  "characters": {
+    "A": "sleek black chin-length bob haircut, cream blazer over a light grey knit top, light grey full-length trousers",
+    "B": "long wavy dark-brown hair, misty blue cardigan, white full-length trousers",
+    "shared": "both in long trousers, no shorts, no skirts, no jeans"
+  },
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "下班邀约",
+      "seconds": 15.083,
+      "frames": 362,
+      "seed": 20261211,
+      "speaker": "A + B",
+      "subtitle": [
+        {"time": "0.6-4.2", "text": "下班了，去顺风顺水洗浴中心泡一泡？"},
+        {"time": "5.4-8.8", "text": "走啊，正好松快松快。"}
+      ],
+      "kf_prompt": "warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no signage, no lettering, no packaging, no calligraphy, no text, no watermark. Woman A: sleek black chin-length bob haircut, cream blazer over a light grey knit top, light grey full-length trousers. Woman B: long wavy dark-brown hair, misty blue cardigan, white full-length trousers. both in long trousers, no shorts, no skirts, no jeans.",
+      "motion_prompt": "One single continuous 15-second take, no cuts, no dissolves. A quiet modern office at dusk: Woman A closes her laptop and turns toward her colleague Woman B, who stretches her shoulders with a tired smile; they pick up their bags, walk side by side past the desks, into the elevator lobby and out through the glass doors into the warm evening street. Slow steady handheld follow shot at eye level, natural human walking speed, realistic body motion, gentle parallax from the window reflections. Keep both faces mostly in profile or three-quarter view. Phones are never shown screen-up, no visible screens, no signage, no shop name lettering, no price lists, no calligraphy, no on-screen text of any kind. The two women keep the same clothes and hairstyles for the whole clip.",
+      "audio_prompt": "Audio: Woman A (the one with the sleek black chin-length bob haircut, warm soft young female voice) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, beginning around 0.8s and finishing before 4.0s: 下班了，去顺风顺水洗浴中心泡一泡？ Then Woman B (the one with long wavy dark-brown hair, slightly brighter young female voice) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, beginning around 5.6s and finishing before 8.6s: 走啊，正好松快松快。 Lips move in sync with the words for both lines. No other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. Only very low-level office ambience underneath: soft keyboard clicks, a distant elevator chime, quiet footsteps and light evening street air. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+    },
+    {
+      "id": "shot_02",
+      "title": "到店放松",
+      "seconds": 15.083,
+      "frames": 362,
+      "seed": 20261212,
+      "speaker": "B + A",
+      "subtitle": [
+        {"time": "15.6-19.2", "text": "这水一泡，整个人都轻了。"},
+        {"time": "20.4-23.8", "text": "下班就该这样，明天还来。"},
+        {"time": "28.0-29.6", "text": "好好放松，明天见"}
+      ],
+      "kf_prompt": "warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no signage, no lettering, no packaging, no calligraphy, no text, no watermark. Woman A: sleek black chin-length bob haircut, cream blazer over a light grey knit top, light grey full-length trousers. Woman B: long wavy dark-brown hair, misty blue cardigan, white full-length trousers. both in long trousers, no shorts, no skirts, no jeans.",
+      "motion_prompt": "One single continuous 15-second take, no cuts, no dissolves. Inside a calm warm bathhouse lounge after work: soft steam drifts across amber lantern light, a still warm pool with slow ripples, pale wood and linen textures. The same two women sit side by side at the poolside seen from behind and three-quarter view; one slowly dips a hand into the water, the other lifts a warm cup of tea; the camera gently pushes in on their relaxed shoulders and hands, then eases back to a quiet wide two-shot. Very slow natural motion, soft water reflections, no fast camera movement. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no on-screen text of any kind. Keep both women's clothes and hairstyles consistent with the previous clip.",
+      "audio_prompt": "Audio: Woman B (the one with long wavy dark-brown hair, slightly brighter young female voice) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, beginning around 0.8s and finishing before 3.8s: 这水一泡，整个人都轻了。 Then Woman A (the one with the sleek black chin-length bob haircut, warm soft young female voice) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, beginning around 5.4s and finishing before 8.4s: 下班就该这样，明天还来。 Lips move in sync with the words for both lines. No other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. Only very low-level ambience underneath: gentle water lapping, a soft ceramic cup touch, distant muffled room tone. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+    }
+  ]
+}

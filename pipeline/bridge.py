@@ -1,0 +1,293 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+视频流水线打通层：ComfyUI(HTTP API) <-> 剪映(官方 MCP)。
+
+设计依据（全流程汇总_流程_日志_提示词.md 第 2 节 / 第 6 节）：
+  * ComfyUI 用 /prompt 异步提交 + /history 轮询，绕开 MCP 的 110 秒静默超时；
+  * 剪映草稿加密，所有剪辑改动只能经官方 MCP，本脚本只读它的状态、不直接改工程；
+  * 两端之间的确定性工作（预拼、混音、质检）留在本机，不交给剪辑 Agent。
+
+命令：
+  check                          两端连通性自检（只读）
+  status                         ComfyUI 服务 / 版本 / 显存
+  stage <file>                   上传素材到 ComfyUI 的 input/（返回可用文件名）
+  run <workflow_api.json>        提交 API 格式工作流，等待完成并下载产物
+                                 --out DIR  产物目录（默认 ./pipeline/output）
+                                 --timeout  轮询上限秒数（默认 1800）
+
+环境变量：COMFYUI_URL（默认 http://127.0.0.1:8188）
+"""
+from __future__ import annotations
+
+import argparse
+import ctypes
+import json
+import os
+import sys
+import time
+import uuid
+from pathlib import Path
+from urllib import error, parse, request
+
+from ffmpeg_path import find_ffmpeg  # noqa: F401  保留 bridge.find_ffmpeg 兼容旧调用
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
+COMFY_URL = os.environ.get("COMFYUI_URL", "http://127.0.0.1:8188").rstrip("/")
+LOCALAPPDATA = os.environ.get(
+    "LOCALAPPDATA", str(Path.home() / "AppData" / "Local")
+)
+JY_STATE = Path(LOCALAPPDATA) / "JianyingHubMCP" / "shared-backend.json"
+JY_RUNTIME = Path(LOCALAPPDATA) / "JianyingHubMCP" / "runtime-builds"
+COMFY_SHARED = Path(LOCALAPPDATA) / "Comfy-Desktop" / "ComfyUI-Shared"
+MCP_CONFIG = Path.home() / ".workbuddy" / "mcp.json"
+
+
+# ---------- ComfyUI ----------
+
+def http_get(path: str, timeout: int = 5):
+    with request.urlopen(COMFY_URL + path, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def comfy_status() -> dict:
+    try:
+        s = http_get("/system_stats", timeout=3)
+    except Exception as e:
+        return {"ok": False, "error": str(e)}
+    dev = (s.get("devices") or [{}])[0]
+    return {
+        "ok": True,
+        "version": s.get("system", {}).get("comfyui_version", "?"),
+        "device": dev.get("name", "?"),
+        "vram_free_gb": round(dev.get("vram_free", 0) / 1024 ** 3, 1),
+        "vram_total_gb": round(dev.get("vram_total", 0) / 1024 ** 3, 1),
+    }
+
+
+def stage(path: str) -> dict:
+    """上传本地图片到 ComfyUI input/，multipart 用标准库手写。"""
+    p = Path(path)
+    if not p.is_file():
+        raise SystemExit(f"[stage] 文件不存在: {p}")
+    boundary = "----workbuddy" + uuid.uuid4().hex
+    crlf = b"\r\n"
+    # 文件名可能含中文/空格：ASCII 名做兜底，filename* 按 RFC 5987 传 UTF-8 真名
+    ascii_name = p.name.encode("ascii", "ignore").decode() or "upload.bin"
+    disposition = (
+        f'form-data; name="image"; filename="{ascii_name}"; '
+        f"filename*=UTF-8''{parse.quote(p.name)}"
+    )
+    body = b"".join([
+        f"--{boundary}".encode(), crlf,
+        disposition.encode("utf-8"),
+        crlf, b"Content-Type: application/octet-stream", crlf, crlf,
+        p.read_bytes(), crlf,
+        b"--", boundary.encode(), b"--", crlf,
+    ])
+    req = request.Request(
+        COMFY_URL + "/upload/image",
+        data=body,
+        headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
+    )
+    with request.urlopen(req, timeout=30) as r:
+        res = json.loads(r.read().decode("utf-8"))
+    return res
+
+
+def run_workflow(workflow_path: str, out_dir: str, timeout: int) -> list:
+    p = Path(workflow_path)
+    wf = json.loads(p.read_text(encoding="utf-8-sig"))
+    # 允许外层包一层 {"prompt": {...}}
+    if isinstance(wf, dict) and "prompt" in wf and isinstance(wf["prompt"], dict):
+        wf = wf["prompt"]
+
+    payload = json.dumps({"prompt": wf, "client_id": uuid.uuid4().hex}).encode("utf-8")
+    req = request.Request(
+        COMFY_URL + "/prompt",
+        data=payload,
+        headers={"Content-Type": "application/json"},
+    )
+    try:
+        with request.urlopen(req, timeout=15) as r:
+            submitted = json.loads(r.read().decode("utf-8"))
+    except error.HTTPError as e:
+        detail = e.read().decode("utf-8", "replace")[:800]
+        raise SystemExit(f"[run] 工作流被拒绝（{e.code}）：{detail}")
+    prompt_id = submitted.get("prompt_id")
+    if not prompt_id:
+        raise SystemExit(f"[run] 提交成功但无 prompt_id: {submitted}")
+    print(f"[run] 已提交 prompt_id={prompt_id}", flush=True)
+
+    started = time.time()
+    history = None
+    delay = 3  # 指数退避：3s 起，上限 15s，避免长任务刷请求
+    while time.time() - started < timeout:
+        try:
+            h = http_get(f"/history/{prompt_id}", timeout=5)
+        except Exception:
+            time.sleep(delay)
+            delay = min(delay * 1.5, 15)
+            continue
+        if prompt_id in h:
+            history = h[prompt_id]
+            break
+        time.sleep(delay)
+        delay = min(delay * 1.5, 15)
+    else:
+        raise SystemExit(f"[run] 超时 {timeout}s，任务可能仍在队列中；用 prompt_id 手工复查 /history")
+
+    status = (history.get("status") or {}).get("status_str", "?")
+    print(f"[run] 状态: {status}", flush=True)
+    if status not in ("success", "completed") and not history.get("outputs"):
+        print(json.dumps(history.get("status", {}), ensure_ascii=False, indent=2))
+        raise SystemExit("[run] 任务未成功，未下载产物")
+
+    outdir = Path(out_dir)
+    outdir.mkdir(parents=True, exist_ok=True)
+    saved = []
+    for node_out in (history.get("outputs") or {}).values():
+        for key in ("images", "videos", "gifs", "audio"):
+            for item in node_out.get(key, []) or []:
+                filename = item.get("filename")
+                if not filename:
+                    continue
+                q = parse.urlencode({
+                    "filename": filename,
+                    "subfolder": item.get("subfolder", ""),
+                    "type": item.get("type", "output"),
+                })
+                with request.urlopen(COMFY_URL + "/view?" + q, timeout=60) as r:
+                    data = r.read()
+                dest = outdir / filename
+                if dest.exists():
+                    print(f"[run] 警告: 同名产物已存在，覆盖 {dest}", flush=True)
+                dest.write_bytes(data)
+                saved.append(str(dest))
+                print(f"[run] 产物: {dest} ({len(data)} bytes)", flush=True)
+    return saved
+
+
+# ---------- 剪映 MCP ----------
+
+def pid_alive(pid) -> bool:
+    if not pid:
+        return False
+    if os.name == "nt":
+        handle = ctypes.windll.kernel32.OpenProcess(0x1000, False, int(pid))
+        if not handle:
+            return False
+        ctypes.windll.kernel32.CloseHandle(handle)
+        return True
+    try:
+        os.kill(int(pid), 0)
+        return True
+    except OSError:
+        return False
+
+
+def jianying_status() -> dict:
+    if not JY_STATE.exists():
+        return {"ok": False, "error": f"共享后端状态文件不存在: {JY_STATE}"}
+    try:
+        d = json.loads(JY_STATE.read_text(encoding="utf-8"))
+    except Exception as e:
+        return {"ok": False, "error": str(e)}
+    alive = pid_alive(d.get("pid"))
+    builds = sorted(JY_RUNTIME.iterdir()) if JY_RUNTIME.is_dir() else []
+    return {
+        "ok": alive,
+        "version": d.get("version"),
+        "pid": d.get("pid"),
+        "port": d.get("port"),
+        "build_id": d.get("identity"),
+        "runtime_dir": str(builds[-1]) if builds else None,
+        "alive": alive,
+    }
+
+
+def mcp_registered() -> bool:
+    if not MCP_CONFIG.exists():
+        return False
+    try:
+        d = json.loads(MCP_CONFIG.read_text(encoding="utf-8"))
+        return "jianying-hub" in (d.get("mcpServers") or {})
+    except Exception:
+        return False
+
+
+def check() -> int:
+    print("=" * 62)
+    print("ComfyUI <-> 剪映 打通自检")
+    print("=" * 62)
+
+    c = comfy_status()
+    print("\n[1] ComfyUI  (" + COMFY_URL + ")")
+    if c["ok"]:
+        print(f"    在线  v{c['version']}  {c['device']}")
+        print(f"    显存 {c['vram_free_gb']}/{c['vram_total_gb']} GB 空闲")
+        print(f"    数据目录 {'存在' if COMFY_SHARED.is_dir() else '缺失'}: {COMFY_SHARED}")
+    else:
+        print(f"    离线：{c['error']}")
+        print("    → 在 Comfy Desktop 窗口里启动 ComfyUI 服务（不是只开应用外壳）")
+
+    j = jianying_status()
+    print("\n[2] 剪映 MCP 共享后端")
+    if j.get("version"):
+        print(f"    v{j['version']}  pid={j['pid']}  port={j['port']}  "
+              f"{'进程存活' if j['alive'] else '进程已退出'}")
+        print(f"    离线 stdio 运行时: {j['runtime_dir']}")
+    else:
+        print(f"    不可用：{j.get('error')}")
+        print("    → 完全退出剪映（含托盘）后重新打开，让共享后端重新注册")
+
+    print("\n[3] WorkBuddy MCP 配置")
+    print(f"    {'已注册 jianying-hub' if mcp_registered() else '未注册'}: {MCP_CONFIG}")
+    if mcp_registered():
+        print("    → 需在连接器管理页点『信任』并重启，MCP 工具才会出现在会话里")
+
+    ff = find_ffmpeg()
+    print("\n[4] 本地预拼 / 质检依赖")
+    print(f"    ffmpeg: {ff or '未找到（预拼与字幕烧录需要）'}")
+
+    ready = c["ok"] and j["alive"] and mcp_registered() and bool(ff)
+    print("\n" + "=" * 62)
+    if ready:
+        print("结论：两端通道 + 本地 ffmpeg 均就绪，可以做一次最小闭环（生成 1 镜 → 预拼 → 剪映草稿）")
+    else:
+        print("结论：通道尚未打通，按上面 → 提示逐项补齐后再跑 check")
+    print("=" * 62)
+    return 0 if ready else 1
+
+
+def main():
+    ap = argparse.ArgumentParser(description="ComfyUI <-> 剪映 打通层")
+    sub = ap.add_subparsers(dest="cmd")
+    sub.add_parser("check", help="两端连通性自检")
+    sub.add_parser("status", help="ComfyUI 服务状态")
+    st = sub.add_parser("stage", help="上传素材到 ComfyUI input/")
+    st.add_argument("file")
+    rn = sub.add_parser("run", help="提交 API 工作流并取回产物")
+    rn.add_argument("workflow")
+    rn.add_argument("--out", default=str(Path(__file__).parent / "output"))
+    rn.add_argument("--timeout", type=int, default=1800)
+    args = ap.parse_args()
+
+    if args.cmd == "check":
+        sys.exit(check())
+    elif args.cmd == "status":
+        print(json.dumps(comfy_status(), ensure_ascii=False, indent=2))
+    elif args.cmd == "stage":
+        print(json.dumps(stage(args.file), ensure_ascii=False, indent=2))
+    elif args.cmd == "run":
+        if not comfy_status()["ok"]:
+            raise SystemExit("[run] ComfyUI 服务未启动，先跑 check 确认")
+        run_workflow(args.workflow, args.out, args.timeout)
+    else:
+        ap.print_help()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,172 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "lora_name": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "3": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "6": {
+    "class_type": "MiniMaxH3ImageToVideo",
+    "inputs": {
+      "clip": [
+        "3",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ],
+      "prompt": "warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no signage, no lettering, no packaging, no calligraphy, no text, no watermark. Woman A: sleek black chin-length bob haircut, cream blazer over a light grey knit top, light grey full-length trousers. Woman B: long wavy dark-brown hair, misty blue cardigan, white full-length trousers. both in long trousers, no shorts, no skirts, no jeans.\n\nOne single continuous 15-second take, no cuts, no dissolves. Inside a calm warm bathhouse lounge after work: soft steam drifts across amber lantern light, a still warm pool with slow ripples, pale wood and linen textures. The same two women sit side by side at the poolside seen from behind and three-quarter view; one slowly dips a hand into the water, the other lifts a warm cup of tea; the camera gently pushes in on their relaxed shoulders and hands, then eases back to a quiet wide two-shot. Very slow natural motion, soft water reflections, no fast camera movement. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no on-screen text of any kind. Keep both women's clothes and hairstyles consistent with the previous clip.\n\nAudio: Woman B (the one with long wavy dark-brown hair, slightly brighter young female voice) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, beginning around 0.8s and finishing before 3.8s: 这水一泡，整个人都轻了。 Then Woman A (the one with the sleek black chin-length bob haircut, warm soft young female voice) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, beginning around 5.4s and finishing before 8.4s: 下班就该这样，明天还来。 Lips move in sync with the words for both lines. No other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. Only very low-level ambience underneath: gentle water lapping, a soft ceramic cup touch, distant muffled room tone. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing.",
+      "width": 544,
+      "height": 960,
+      "length": 362
+    }
+  },
+  "7": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 20261212
+    }
+  },
+  "8": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "res_multistep"
+    }
+  },
+  "9": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "scheduler": "simple",
+      "steps": 6,
+      "denoise": 1.0
+    }
+  },
+  "10": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "conditioning": [
+        "6",
+        0
+      ]
+    }
+  },
+  "11": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "7",
+        0
+      ],
+      "guider": [
+        "10",
+        0
+      ],
+      "sampler": [
+        "8",
+        0
+      ],
+      "sigmas": [
+        "9",
+        0
+      ],
+      "latent_image": [
+        "6",
+        1
+      ]
+    }
+  },
+  "12": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ]
+    }
+  },
+  "13": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "5",
+        0
+      ]
+    }
+  },
+  "14": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "12",
+        0
+      ],
+      "audio": [
+        "13",
+        0
+      ],
+      "fps": 24,
+      "bit_depth": 8
+    }
+  },
+  "15": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "14",
+        0
+      ],
+      "filename_prefix": "video/shot_02",
+      "format": "auto",
+      "codec": "auto"
+    }
+  }
+}
