@@ -75,6 +75,22 @@ python pipeline/bridge.py run <wf_api.json> --out <项目>/04_切片视频 --tim
 python pipeline/local_finish.py <干净画面.mp4> <字幕表.json> <输出.mp4> --fade-start 29.0
 ```
 
+## Skill 与文档资产（随仓库同步）
+
+| 路径 | 作用 |
+|---|---|
+| `skills/ai-video-production/` | **全流程执行 Skill**：从立项、脚本、剧情卡、shots.json、H3 出片、剪映、变速到交付与 GitHub 同步的 12 步作业规范；`references/` 内含作业手册、提示词规范、语速与变速联动、门头递进铁律 |
+| `skills/promo-video-pipeline/` | 创作方法 Skill：探店脚本方法、卖点提炼、小情节设计、005 定稿方案 |
+| `idea/` | 未落地创意与待确认脚本思路 |
+| `视频项目/00X_…/` | 每条片的 brief / 口播脚本 / 分镜表 / `shots.json`（提示词） / 工作流 / 剪映需求 / 试跑记录 / 质检报告 |
+| `.workbuddy/memory/` | 项目长期创作约定（`MEMORY.md`）与当日工作日志（`YYYY-MM-DD.md`） |
+| `全流程汇总_流程_日志_提示词.md` | 旧机器历史归档（20 镜 4.5s 版本），路径已失效，仅作提示词体系经验参考 |
+| `项目检查报告_20261213.md` | 项目检查、问题与修复记录 |
+
+当前创作口径见 `skills/ai-video-production/SKILL.md` 三条铁律：门头·门牌 → 店的环境 → 再进入情节；
+默认 **1.7x 后期变速**（生成阶段正常语速）；`shots.json` 为唯一数据源。
+两份 Skill 各有 `skills/*.zip` 备份，改动 Skill 后需重新打包。
+
 ## 约定与经验
 
 - H3 帧数必须落在 **17k+5** 网格；语音实际起始比提示词预定晚约 **1.1s**，字幕时间以 ASR 实测为准；
