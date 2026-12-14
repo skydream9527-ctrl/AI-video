@@ -1,0 +1,264 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "z_image_turbo_bf16.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_4b.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "ModelSamplingAuraFlow",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "shift": 3.0
+    }
+  },
+  "10": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "Two men seen strictly from directly behind, walking side by side away from the camera down a quiet city sidewalk at night after leaving a modern glass office building, ONLY their backs and the backs of their heads visible, no faces and no facial features visible at all. On the left a huge broad-shouldered middle-aged Chinese man with two short dark polished bull horns curving up from his dark swept-back hair, human features seen only from behind, no snout, wearing an oversized charcoal-brown knit cardigan over a cream crew-neck tee and dark loose trousers; on the right a lean athletic young man with tousled golden-auburn hair swept upward, no fur, no tail, wearing a faded vermillion-red bomber jacket with a gold zip over a dark grey tee and slim black trousers; the young man raises one hand pointing ahead toward warm-lit shops down the street, both carrying relaxed tired after-work postures, simple commuting bags on their shoulders, warm street lamps and soft city bokeh ahead, medium-wide shot from behind. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no illuminated signs, no storefront lettering, no signage, no lettering, no packaging, no calligraphy, no screens, no UI, no text, no watermark"
+    }
+  },
+  "11": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "10",
+        0
+      ]
+    }
+  },
+  "12": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 720,
+      "height": 1280,
+      "batch_size": 1
+    }
+  },
+  "13": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "seed": 20261209,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "positive": [
+        "10",
+        0
+      ],
+      "negative": [
+        "11",
+        0
+      ],
+      "latent_image": [
+        "12",
+        0
+      ],
+      "denoise": 1.0
+    }
+  },
+  "14": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "13",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "15": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "14",
+        0
+      ],
+      "filename_prefix": "shunfeng_kf/shot_01"
+    }
+  },
+  "16": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "Inside a warm upscale bathhouse hot pool, two men seen strictly from behind soaking in the steaming water up to their shoulders, ONLY their bare backs, shoulders and the backs of their heads above the waterline, no faces visible at all. The big broad-shouldered man on the left with two short dark polished bull horns visible above the water, no snout, a folded white towel resting on the pale stone edge behind him; the lean young man on the right with golden-auburn damp hair, no fur, no tail; thin steam rising over amber-lit gently rippling water, warm wood wall and soft ambient light behind, two folded off-white bath towels on the pale stone edge in the foreground, medium shot from behind, calm cozy atmosphere. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no people facing camera, no faces, no reflections of faces, no signage, no lettering, no labels, no price lists, no packaging, no calligraphy, no screens, no UI, no icons, no text, no watermark"
+    }
+  },
+  "17": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "16",
+        0
+      ]
+    }
+  },
+  "18": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 720,
+      "height": 1280,
+      "batch_size": 1
+    }
+  },
+  "19": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "seed": 20261210,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "positive": [
+        "16",
+        0
+      ],
+      "negative": [
+        "17",
+        0
+      ],
+      "latent_image": [
+        "18",
+        0
+      ],
+      "denoise": 1.0
+    }
+  },
+  "20": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "19",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "21": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "20",
+        0
+      ],
+      "filename_prefix": "shunfeng_kf/shot_02"
+    }
+  },
+  "22": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "After bathing, two men seen strictly from directly behind walking away from the camera down a warm wood-panelled bathhouse lounge corridor toward soft warm light glowing at the far end, both wearing clean white linen bath robes with damp tousled hair, relaxed refreshed posture. On the left the huge broad-shouldered middle-aged man with two short dark polished bull horns above his damp swept-back hair, human features seen only from behind, no snout, a white towel around his neck; on the right the lean athletic young man with golden-auburn damp hair swept upward, no fur, no tail, his faded vermillion-red bomber jacket draped over one arm; warm wood walls, soft amber ceiling light, subtle steam glow near the far end, medium-wide shot from behind. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no illuminated signs, no storefront lettering, no signage, no lettering, no packaging, no calligraphy, no screens, no UI, no text, no watermark"
+    }
+  },
+  "23": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "22",
+        0
+      ]
+    }
+  },
+  "24": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 720,
+      "height": 1280,
+      "batch_size": 1
+    }
+  },
+  "25": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "seed": 20261211,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "positive": [
+        "22",
+        0
+      ],
+      "negative": [
+        "23",
+        0
+      ],
+      "latent_image": [
+        "24",
+        0
+      ],
+      "denoise": 1.0
+    }
+  },
+  "26": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "25",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "27": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "26",
+        0
+      ],
+      "filename_prefix": "shunfeng_kf/shot_03"
+    }
+  }
+}

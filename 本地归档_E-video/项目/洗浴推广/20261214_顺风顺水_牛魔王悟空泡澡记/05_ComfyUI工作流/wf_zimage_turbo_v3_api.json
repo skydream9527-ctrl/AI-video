@@ -1,0 +1,110 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "z_image_turbo_bf16.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_4b.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "ModelSamplingAuraFlow",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "shift": 3.0
+    }
+  },
+  "10": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "Two men seen strictly from directly behind, walking side by side away from the camera down a narrow quiet residential lane at night, ONLY their backs and the backs of their heads visible, no faces and no facial features visible at all. Plain bare walls and dim warm street lamps on both sides, soft out-of-focus green shrubs, no shops, no storefronts, no windows with lettering, empty lane with no cars and no other people. On the left a huge broad-shouldered middle-aged Chinese man with two short dark polished bull horns curving up from his dark swept-back hair, human features seen only from behind, no snout, wearing an oversized charcoal-brown knit cardigan over a cream crew-neck tee and dark loose trousers; on the right a lean athletic young man with tousled golden-auburn hair swept upward, no fur, no tail, wearing a faded vermillion-red bomber jacket with a gold zip over a dark grey tee and slim black trousers; the young man raises one hand pointing ahead down the empty lane, both carrying relaxed tired after-work postures, simple commuting bags on their shoulders, medium-wide shot from behind. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no illuminated signs, no storefront lettering, no signage, no lettering, no packaging, no calligraphy, no screens, no UI, no text, no watermark"
+    }
+  },
+  "11": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "10",
+        0
+      ]
+    }
+  },
+  "12": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 720,
+      "height": 1280,
+      "batch_size": 1
+    }
+  },
+  "13": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "seed": 20261220,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "positive": [
+        "10",
+        0
+      ],
+      "negative": [
+        "11",
+        0
+      ],
+      "latent_image": [
+        "12",
+        0
+      ],
+      "denoise": 1.0
+    }
+  },
+  "14": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "13",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "15": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "14",
+        0
+      ],
+      "filename_prefix": "shunfeng_kf/shot_01v3"
+    }
+  }
+}

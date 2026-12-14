@@ -1,0 +1,23 @@
+[
+  {
+    "workflow": "wf_minimax_h3_i2v_shot_01_api.json",
+    "prompt_id": "1a92440e-203f-4287-9a36-6910b3a5c93d",
+    "files": [
+      "04_切片视频\\shot_01.mp4"
+    ]
+  },
+  {
+    "workflow": "wf_minimax_h3_i2v_shot_02_api.json",
+    "prompt_id": "db09d619-1f9a-481b-bd42-8d74e759c379",
+    "files": [
+      "04_切片视频\\shot_02.mp4"
+    ]
+  },
+  {
+    "workflow": "wf_minimax_h3_i2v_shot_03_api.json",
+    "prompt_id": "19eaf677-e7f2-490a-b2da-ec959b6cc17e",
+    "files": [
+      "04_切片视频\\shot_03.mp4"
+    ]
+  }
+]

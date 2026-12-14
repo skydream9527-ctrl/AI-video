@@ -1,0 +1,187 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "z_image_turbo_bf16.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_4b.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "ModelSamplingAuraFlow",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "shift": 3.0
+    }
+  },
+  "10": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "Two young Chinese male colleagues seen from behind and three-quarter back view walking out of a modern office building lobby onto a quiet city sidewalk at night, Man A with short neat black hair and a clean-shaven face wearing a charcoal grey zip-up jacket over a white crew-neck tee and dark full-length trousers, Man B with slightly wavy dark-brown hair and light stubble wearing a camel tan overshirt over a light grey tee and charcoal full-length trousers, both carrying simple commuting backpacks, slightly tired but relaxed posture, warm street lamps and soft city bokeh behind, medium-wide shot, no frontal faces visible. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no signage, no lettering, no packaging, no calligraphy, no screens, no UI, no text, no watermark"
+    }
+  },
+  "11": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "10",
+        0
+      ]
+    }
+  },
+  "12": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 720,
+      "height": 1280,
+      "batch_size": 1
+    }
+  },
+  "13": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "seed": 20261209,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "positive": [
+        "10",
+        0
+      ],
+      "negative": [
+        "11",
+        0
+      ],
+      "latent_image": [
+        "12",
+        0
+      ],
+      "denoise": 1.0
+    }
+  },
+  "14": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "13",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "15": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "14",
+        0
+      ],
+      "filename_prefix": "sfs_kf/shot_01"
+    }
+  },
+  "16": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "Two young Chinese male colleagues seen from behind sitting shoulder-deep in a warm indoor bathing pool, only the back of their heads, necks and upper shoulders visible above the water, Man A with short neat black hair and a clean-shaven face, Man B with slightly wavy dark-brown hair and light stubble, plain off-white bath towels folded on the pale stone edge beside them, soft steam rising over rippling amber-lit water, warm wood and pale stone interior, calm and uncluttered, medium shot from behind, no frontal faces visible. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no signage, no lettering, no labels, no price lists, no packaging, no calligraphy, no screens, no UI, no icons, no text, no watermark"
+    }
+  },
+  "17": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "16",
+        0
+      ]
+    }
+  },
+  "18": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 720,
+      "height": 1280,
+      "batch_size": 1
+    }
+  },
+  "19": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "seed": 20261210,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "positive": [
+        "16",
+        0
+      ],
+      "negative": [
+        "17",
+        0
+      ],
+      "latent_image": [
+        "18",
+        0
+      ],
+      "denoise": 1.0
+    }
+  },
+  "20": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "19",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "21": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "20",
+        0
+      ],
+      "filename_prefix": "sfs_kf/shot_02"
+    }
+  }
+}

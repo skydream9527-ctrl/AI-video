@@ -1,0 +1,202 @@
+[
+  {
+    "id": "shot_01",
+    "seconds": 4.5,
+    "kf_prompt": "Two young Chinese women seen from behind walking out of a modern office lobby glass door at night, Woman A with a sleek black chin-length bob haircut wearing a cream blazer over a light grey knit top, Woman B with long wavy dark-brown hair wearing a misty blue cardigan and white trousers, both carrying commuting tote bags, slightly tired posture, city lights and glass reflections, wide shot from behind. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no signage, no lettering, no packaging, no calligraphy, no text, no watermark",
+    "motion_prompt": "The two women walk slowly toward the street with slightly slumped shoulders, glass door reflections shift gently, city bokeh lights shimmer, slow dolly-out, static camera",
+    "subtitle": "又是站到腿软的一天",
+    "audio_prompt": " Audio: Woman A (the one with the sleek black chin-length bob, warm soft young female voice) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once: 又是站到腿软的一天. The line begins around 0.6s and finishes before 4.2s, lips move in sync with the words. No other speech, no mumbling, no gibberish, no second voice, no whispering. Only very low-level night street and distant city ambience underneath. No on-screen text, no subtitles, no captions, no logos, no watermark. No background music, no score, no singing.",
+    "voice": "又是站到腿软的一天",
+    "speaker": "A"
+  },
+  {
+    "id": "shot_02",
+    "seconds": 4.5,
+    "kf_prompt": "Close-up of a young Chinese woman's neck and shoulder in a cream blazer, her own hand kneading the tight shoulder muscle, visible tension in the trapezius, warm dim evening light, no face visible, extreme close-up. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no signage, no lettering, no packaging, no calligraphy, no text, no watermark",
+    "motion_prompt": "Her fingers slowly knead the shoulder, the fabric creases softly, she releases a small tired breath, subtle motion, static camera",
+    "subtitle": "我肩膀硬得像块板",
+    "audio_prompt": " Audio: Woman A (the one with the sleek black chin-length bob, warm soft young female voice) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once: 我肩膀硬得像块板. The line begins around 0.6s and finishes before 4.2s, lips move in sync with the words. No other speech, no mumbling, no gibberish, no second voice, no whispering. Only very low-level quiet room tone and soft fabric ambience underneath. No on-screen text, no subtitles, no captions, no logos, no watermark. No background music, no score, no singing.",
+    "voice": "我肩膀硬得像块板",
+    "speaker": "A"
+  },
+  {
+    "id": "shot_03",
+    "seconds": 4.5,
+    "kf_prompt": "Two young Chinese women walking side by side on a quiet city sidewalk at night seen in three-quarter back view, Woman A with a sleek black chin-length bob haircut wearing a cream blazer and light grey full-length trousers, Woman B with long wavy dark-brown hair wearing a misty blue cardigan and white full-length trousers, both in long trousers, no shorts, no skirts, no jeans, warm street lamps casting long soft shadows, medium shot. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no signage, no lettering, no packaging, no calligraphy, no text, no watermark",
+    "motion_prompt": "They walk slowly side by side, hair sways gently, one turns her head slightly toward the other, warm street light glows steadily, gentle tracking shot, static camera height",
+    "subtitle": "你也是？我也是。",
+    "audio_prompt": " Audio: Woman B (the one with long wavy dark-brown hair, bright gentle young female voice) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once: 你也是？我也是。. The line begins around 0.6s and finishes before 4.2s, lips move in sync with the words. No other speech, no mumbling, no gibberish, no second voice, no whispering. Only very low-level quiet night sidewalk and soft footsteps ambience underneath. No on-screen text, no subtitles, no captions, no logos, no watermark. No background music, no score, no singing.",
+    "voice": "你也是？我也是。",
+    "speaker": "B"
+  },
+  {
+    "id": "shot_04",
+    "seconds": 4.5,
+    "kf_prompt": "Close-up of a young Chinese woman's hands holding a smartphone on a night street, the phone is held with its screen facing away from the camera so ONLY the matte dark back shell and her fingers are visible, a soft warm glow spilling around the edges onto her fingertips, misty blue cardigan sleeve, warm bokeh street lights behind, no face visible, macro. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no screen visible, no display, no UI, no icons, no app interface, no buttons, no signage, no lettering, no packaging, no calligraphy, no text, no watermark",
+    "motion_prompt": "Her thumb slowly strokes the back of the phone, the warm glow shifts gently across her fingers, background bokeh drifts, the screen stays completely hidden throughout with no UI no icons no letters ever appearing, static camera",
+    "subtitle": "要不…今天不回家躺平？",
+    "audio_prompt": " Audio: Woman A (the one with the sleek black chin-length bob, warm soft young female voice) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once: 要不…今天不回家躺平？. The line begins around 0.6s and finishes before 4.2s, lips move in sync with the words. No other speech, no mumbling, no gibberish, no second voice, no whispering. Only very low-level quiet night street ambience underneath. No on-screen text, no subtitles, no captions, no logos, no watermark. No background music, no score, no singing.",
+    "voice": "要不…今天不回家躺平？",
+    "speaker": "A"
+  },
+  {
+    "id": "shot_05",
+    "seconds": 4.5,
+    "kf_prompt": "Two young Chinese women standing under a warm street lamp at night turning to smile at each other, Woman A with a sleek black chin-length bob haircut wearing a cream blazer and light grey full-length trousers, Woman B with long wavy dark-brown hair wearing a misty blue cardigan and white full-length trousers, both in long trousers, no shorts, no skirts, no jeans, one raising a hand slightly to hail a taxi, genuine relaxed smiles, medium shot, city bokeh behind. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no signage, no lettering, no packaging, no calligraphy, no text, no watermark",
+    "motion_prompt": "They turn toward each other and smile, one lifts her hand slightly, hair moves in the night breeze, warm light glows steadily, static camera",
+    "subtitle": "走，去按个摩",
+    "audio_prompt": " Audio: Woman B (the one with long wavy dark-brown hair, bright gentle young female voice) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once: 走，去按个摩. The line begins around 0.6s and finishes before 4.2s, lips move in sync with the words. No other speech, no mumbling, no gibberish, no second voice, no whispering. Only very low-level quiet night street with distant traffic ambience underneath. No on-screen text, no subtitles, no captions, no logos, no watermark. No background music, no score, no singing.",
+    "voice": "走，去按个摩",
+    "speaker": "B"
+  },
+  {
+    "id": "shot_06",
+    "seconds": 4.5,
+    "kf_prompt": "Overhead view of two young Chinese women standing close together on a night pavement looking down at a smartphone held face-down between them, ONLY the matte dark back shell of the phone is visible, a soft warm glow spilling onto their hands, Woman A with a sleek black chin-length bob haircut wearing a cream blazer and light grey full-length trousers, Woman B with long wavy dark-brown hair wearing a misty blue cardigan and white full-length trousers, both in long trousers, no shorts, no skirts, no jeans, warm street lamp pool, medium shot. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no screen visible, no display, no UI, no icons, no app interface, no buttons, no signage, no lettering, no packaging, no calligraphy, no text, no watermark",
+    "motion_prompt": "They lean slightly closer together, the warm phone light shifts gently, one nods slowly, the hidden screen never shows any UI icons or letters, very subtle push-in, static camera",
+    "subtitle": "附近有家，听说手法特别稳",
+    "audio_prompt": " Audio: Woman A (the one with the sleek black chin-length bob, warm soft young female voice) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once: 附近有家，听说手法特别稳. The line begins around 0.6s and finishes before 4.2s, lips move in sync with the words. No other speech, no mumbling, no gibberish, no second voice, no whispering. Only very low-level quiet night street ambience underneath. No on-screen text, no subtitles, no captions, no logos, no watermark. No background music, no score, no singing.",
+    "voice": "附近有家，听说手法特别稳",
+    "speaker": "A"
+  },
+  {
+    "id": "shot_07",
+    "seconds": 4.5,
+    "kf_prompt": "Two young Chinese women seen from behind walking toward a warmly lit wooden storefront on a quiet night street, Woman A with a sleek black chin-length bob haircut wearing a cream blazer and light grey full-length trousers, Woman B with long wavy dark-brown hair wearing a misty blue cardigan and white full-length trousers, both in long trousers, no shorts, no skirts, no jeans, soft amber light spilling from a frosted glass door, medium-wide shot. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no signage, no lettering, no packaging, no calligraphy, no text, no watermark",
+    "motion_prompt": "They walk toward the warm doorway, amber light grows gently on their backs, a linen curtain behind the glass stirs, slow dolly-in, static camera",
+    "subtitle": "十分钟就到",
+    "audio_prompt": " Audio: Woman B (the one with long wavy dark-brown hair, bright gentle young female voice) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once: 十分钟就到. The line begins around 0.6s and finishes before 4.2s, lips move in sync with the words. No other speech, no mumbling, no gibberish, no second voice, no whispering. Only very low-level quiet night street and soft footsteps ambience underneath. No on-screen text, no subtitles, no captions, no logos, no watermark. No background music, no score, no singing.",
+    "voice": "十分钟就到",
+    "speaker": "B"
+  },
+  {
+    "id": "shot_08",
+    "seconds": 4.5,
+    "kf_prompt": "A serene spa entryway at night, warm wood floor, a linen curtain, a pair of soft slippers neatly placed, a small green plant, a lit candle on a low wooden shelf, amber wall light, no people, medium shot. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no signage, no lettering, no packaging, no calligraphy, no text, no watermark",
+    "motion_prompt": "The linen curtain sways gently, the candle flame flickers softly, dust motes drift in the warm light, very slow push-in, static camera",
+    "subtitle": "一进门，就慢下来了",
+    "audio_prompt": " Audio: Absolutely no speech, no voice, no whisper, no mumbling, no vocal sounds of any kind. Only quiet low-level serene spa entryway hush and faint candle ambience. No on-screen text, no subtitles, no captions, no logos, no watermark. No background music, no score, no singing.",
+    "voice": "",
+    "speaker": ""
+  },
+  {
+    "id": "shot_09",
+    "seconds": 4.5,
+    "kf_prompt": "Close-up of two hands placing a plain ceramic cup of hot tea on a low wooden table in a warm spa, a folded warm towel beside it, delicate steam rising, soft linen and wood textures, no face visible, no label, macro. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no signage, no lettering, no packaging, no calligraphy, no text, no watermark",
+    "motion_prompt": "Thin steam curls upward slowly, the tea surface ripples faintly, warm light shifts on the ceramic, static camera",
+    "subtitle": "先换双拖鞋，喝口热的",
+    "audio_prompt": " Audio: Absolutely no speech, no voice, no whisper, no mumbling, no vocal sounds of any kind. Only quiet low-level soft tea steam and ceramic in a quiet room ambience. No on-screen text, no subtitles, no captions, no logos, no watermark. No background music, no score, no singing.",
+    "voice": "",
+    "speaker": ""
+  },
+  {
+    "id": "shot_10",
+    "seconds": 4.5,
+    "kf_prompt": "A quiet spa corridor leading to a warmly glowing room, wooden lattice screens, linen curtains, a row of small candles and a plain ceramic incense holder with a thin smoke ribbon, soft amber light, deep perspective, no people, medium-wide shot. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no signage, no lettering, no packaging, no calligraphy, no text, no watermark",
+    "motion_prompt": "The incense smoke rises in a thin ribbon, candle flames flicker gently, the curtain moves slightly in the air, slow dolly-in, static camera",
+    "subtitle": "今晚只管放松",
+    "audio_prompt": " Audio: Absolutely no speech, no voice, no whisper, no mumbling, no vocal sounds of any kind. Only quiet low-level hushed spa corridor and faint incense ambience. No on-screen text, no subtitles, no captions, no logos, no watermark. No background music, no score, no singing.",
+    "voice": "",
+    "speaker": ""
+  },
+  {
+    "id": "shot_11",
+    "seconds": 4.5,
+    "kf_prompt": "Overhead view of two parallel massage beds in a warm dim spa room, two young Chinese women lying face down side by side covered with clean white towels, only the backs of their heads and relaxed arms visible, Woman A with a black chin-length bob, Woman B with long wavy dark-brown hair, two small candles, no faces visible, medium-wide shot. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no signage, no lettering, no packaging, no calligraphy, no text, no watermark",
+    "motion_prompt": "Their shoulders rise and fall slowly with calm breathing, candlelight flickers softly, a curtain stirs, static camera",
+    "subtitle": "并肩躺着，聊着聊着就安静了",
+    "audio_prompt": " Audio: Woman A (the one with the sleek black chin-length bob, warm soft young female voice) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once: 并肩躺着，聊着聊着就安静了. The line begins around 0.6s and finishes before 4.2s, lips move in sync with the words. No other speech, no mumbling, no gibberish, no second voice, no whispering. Only very low-level calm slow breathing in a hushed spa room ambience underneath. No on-screen text, no subtitles, no captions, no logos, no watermark. No background music, no score, no singing.",
+    "voice": "并肩躺着，聊着聊着就安静了",
+    "speaker": "A"
+  },
+  {
+    "id": "shot_12",
+    "seconds": 4.5,
+    "kf_prompt": "Extreme close-up of a therapist's hands gently kneading a young woman's upper shoulder and neck, warm oil sheen on skin, white towel edge, softly blurred amber spa background, calm and professional, no face visible, macro. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no signage, no lettering, no packaging, no calligraphy, no text, no watermark",
+    "motion_prompt": "The thumbs press and glide slowly along the shoulder muscle in one continuous stroke, skin warms under the soft light, minimal motion, static camera",
+    "subtitle": "肩颈那一块，终于松了",
+    "audio_prompt": " Audio: Absolutely no speech, no voice, no whisper, no mumbling, no vocal sounds of any kind. Only quiet low-level quiet spa room and soft linen ambience. No on-screen text, no subtitles, no captions, no logos, no watermark. No background music, no score, no singing.",
+    "voice": "",
+    "speaker": ""
+  },
+  {
+    "id": "shot_13",
+    "seconds": 4.5,
+    "kf_prompt": "Macro shot of a single drop of warm golden essential oil falling from a plain glass dropper onto an open palm, amber highlights, softly blurred candles in background, no face visible, no label, extreme close-up. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no signage, no lettering, no packaging, no calligraphy, no text, no watermark",
+    "motion_prompt": "The oil drop falls in slow motion and spreads slowly across the palm, light glides over the golden surface, background bokeh shimmers, static camera",
+    "subtitle": "温热的精油，一点点化开",
+    "audio_prompt": " Audio: Absolutely no speech, no voice, no whisper, no mumbling, no vocal sounds of any kind. Only quiet low-level a soft oil drop and quiet room tone ambience. No on-screen text, no subtitles, no captions, no logos, no watermark. No background music, no score, no singing.",
+    "voice": "",
+    "speaker": ""
+  },
+  {
+    "id": "shot_14",
+    "seconds": 4.5,
+    "kf_prompt": "Close overhead view of a folded steaming white towel being laid gently onto a woman's upper back in a dim warm spa, thin steam rising, white linen and warm skin tones, amber side light, no face visible, medium close-up. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no signage, no lettering, no packaging, no calligraphy, no text, no watermark",
+    "motion_prompt": "The towel settles softly, thin steam curls upward and fades, the back rises once with a slow deep breath, static camera",
+    "subtitle": "热毛巾敷上来的那一下",
+    "audio_prompt": " Audio: Absolutely no speech, no voice, no whisper, no mumbling, no vocal sounds of any kind. Only quiet low-level soft steam and a quiet room ambience. No on-screen text, no subtitles, no captions, no logos, no watermark. No background music, no score, no singing.",
+    "voice": "",
+    "speaker": ""
+  },
+  {
+    "id": "shot_15",
+    "seconds": 4.5,
+    "kf_prompt": "Close-up of a wooden foot-soak bucket filled with warm water, gentle ripples and a few floating dried flower petals, a woman's ankle just entering the water at the edge, thin steam rising, amber candlelight, no face visible, macro. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no signage, no lettering, no packaging, no calligraphy, no text, no watermark",
+    "motion_prompt": "Warm water ripples slowly outward, petals drift in slow circles, thin steam rises, candlelight reflects on the surface, static camera",
+    "subtitle": "站了一天的腿，也被照顾到了",
+    "audio_prompt": " Audio: Absolutely no speech, no voice, no whisper, no mumbling, no vocal sounds of any kind. Only quiet low-level gentle water ripples in a wooden bucket ambience. No on-screen text, no subtitles, no captions, no logos, no watermark. No background music, no score, no singing.",
+    "voice": "",
+    "speaker": ""
+  },
+  {
+    "id": "shot_16",
+    "seconds": 4.5,
+    "kf_prompt": "Serene close-up of a young Chinese woman's face in profile with eyes closed, long wavy dark-brown hair spread on a white towel, warm amber side light, completely relaxed expression, softly blurred background, portrait close-up. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no signage, no lettering, no packaging, no calligraphy, no text, no watermark",
+    "motion_prompt": "Her breathing is slow and calm, a faint smile forms, warm light shifts gently across her cheek, a loose strand of hair moves slightly, static camera",
+    "subtitle": "不用说话，也不用撑着",
+    "audio_prompt": " Audio: Woman B (the one with long wavy dark-brown hair, bright gentle young female voice) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once: 不用说话，也不用撑着. The line begins around 0.6s and finishes before 4.2s, lips move in sync with the words. No other speech, no mumbling, no gibberish, no second voice, no whispering. Only very low-level calm slow breathing in a hushed spa room ambience underneath. No on-screen text, no subtitles, no captions, no logos, no watermark. No background music, no score, no singing.",
+    "voice": "不用说话，也不用撑着",
+    "speaker": "B"
+  },
+  {
+    "id": "shot_17",
+    "seconds": 4.5,
+    "kf_prompt": "Two young Chinese women sitting side by side in a cozy spa tea corner after a treatment, holding plain warm ceramic cups, Woman A with a sleek black chin-length bob haircut wearing a cream blazer and light grey full-length trousers, Woman B with long wavy dark-brown hair wearing a misty blue cardigan and white full-length trousers, both in long trousers, no shorts, no skirts, no jeans, relaxed loose hair, genuine easy smiles looking at each other, warm amber lamplight, medium shot. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no signage, no lettering, no packaging, no calligraphy, no text, no watermark",
+    "motion_prompt": "They turn to each other and smile softly, steam rises from the cups, one laughs quietly, candlelight flickers, static camera",
+    "subtitle": "出来的时候，两个人都在笑",
+    "audio_prompt": " Audio: Woman A (the one with the sleek black chin-length bob, warm soft young female voice) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once: 出来的时候，两个人都在笑. The line begins around 0.6s and finishes before 4.2s, lips move in sync with the words. No other speech, no mumbling, no gibberish, no second voice, no whispering. Only very low-level quiet tea corner and soft ceramic ambience underneath. No on-screen text, no subtitles, no captions, no logos, no watermark. No background music, no score, no singing.",
+    "voice": "出来的时候，两个人都在笑",
+    "speaker": "A"
+  },
+  {
+    "id": "shot_18",
+    "seconds": 4.5,
+    "kf_prompt": "Two young Chinese women stepping out of a warm spa doorway into the cool night seen from behind and slightly to the side, Woman A with a sleek black chin-length bob haircut wearing a cream blazer and light grey full-length trousers, Woman B with long wavy dark-brown hair wearing a misty blue cardigan and white full-length trousers, both in long trousers, no shorts, no skirts, no jeans, both fully dressed wearing flat shoes (dark loafers for Woman A, beige flats for Woman B), no bare feet, no barefoot, relaxed upright posture, hair lifted by a light breeze, amber light behind them, medium shot. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no signage, no lettering, no packaging, no calligraphy, no text, no watermark",
+    "motion_prompt": "They step forward with light relaxed steps, hair and cardigan hem sway in the night breeze, warm door light fades behind them, gentle tracking shot, static camera height",
+    "subtitle": "肩膀轻了，话也变多了",
+    "audio_prompt": " Audio: Woman B (the one with long wavy dark-brown hair, bright gentle young female voice) speaks exactly one short line in Mandarin Chinese, clearly and at a naturally brisk pace, only once: 肩膀轻了，话也变多了. IMPORTANT TIMING: she starts speaking EARLY, around 0.7s, and the WHOLE line must be finished before 3.5s, leaving the final 1.5 seconds of the clip completely silent except for ambience. Do not drag out the words, do not pause between phrases, do not add a trailing sigh. Lips move in sync with the words. No other speech, no mumbling, no gibberish, no second voice, no whispering. Only very low-level light night breeze and soft footsteps ambience underneath. No on-screen text, no subtitles, no captions, no logos, no watermark. No background music, no score, no singing.",
+    "voice": "肩膀轻了，话也变多了",
+    "speaker": "B"
+  },
+  {
+    "id": "shot_19",
+    "seconds": 4.5,
+    "kf_prompt": "Wide night street view of two young Chinese women walking away side by side under a row of warm street lamps, Woman A with a sleek black chin-length bob haircut wearing a cream blazer and light grey full-length trousers, Woman B with long wavy dark-brown hair wearing a misty blue cardigan and white full-length trousers, both in long trousers, no shorts, no skirts, no jeans, long soft shadows, quiet city bokeh, wide shot from behind. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no signage, no lettering, no packaging, no calligraphy, no text, no watermark",
+    "motion_prompt": "They walk slowly away into the warm pool of light, shadows stretch and shorten, distant city lights shimmer, very slow dolly-out, static camera",
+    "subtitle": "下班之后，把自己还给自己",
+    "audio_prompt": " Audio: Woman A (the one with the sleek black chin-length bob, warm soft young female voice) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once: 下班之后，把自己还给自己. The line begins around 0.6s and finishes before 4.2s, lips move in sync with the words. No other speech, no mumbling, no gibberish, no second voice, no whispering. Only very low-level quiet night street and distant city ambience underneath. No on-screen text, no subtitles, no captions, no logos, no watermark. No background music, no score, no singing.",
+    "voice": "下班之后，把自己还给自己",
+    "speaker": "A"
+  },
+  {
+    "id": "shot_20",
+    "seconds": 4.5,
+    "kf_prompt": "Minimal serene spa still life at night, a single lit candle on a warm wooden surface, a soft linen curtain and a blurred wooden lattice behind, a small green leaf, generous empty space in the upper half for a title, deep calm amber tones, no people, medium shot. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no signage, no lettering, no packaging, no calligraphy, no text, no watermark",
+    "motion_prompt": "The candle flame flickers gently, the linen curtain breathes slightly, warm light breathes softly on the wood, static camera",
+    "subtitle": "好好放松，明天见",
+    "audio_prompt": " Audio: Absolutely no speech, no voice, no whisper, no mumbling, no vocal sounds of any kind. Only quiet low-level candle hush in an empty spa room ambience. No on-screen text, no subtitles, no captions, no logos, no watermark. No background music, no score, no singing.",
+    "voice": "",
+    "speaker": ""
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "shot_01",
+    "seconds": 14.5,
+    "kf_prompt": "Two young Chinese male colleagues seen strictly from directly behind, walking away from the camera down a quiet city sidewalk at night after leaving a modern office building, ONLY their backs, shoulders and the back of their heads visible, no faces and no facial features visible at all, Man A with short neat black hair and a clean-shaven face wearing a charcoal grey zip-up jacket over a white crew-neck tee and dark full-length trousers, Man B with slightly wavy dark-brown hair and light stubble wearing a camel tan overshirt over a light grey tee and charcoal full-length trousers, both carrying simple commuting backpacks, slightly tired but relaxed posture, warm street lamps and soft city bokeh ahead of them on the street, medium-wide shot from behind with their backs to the viewer. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no illuminated signs, no storefront lettering, no signage, no lettering, no packaging, no calligraphy, no screens, no UI, no text, no watermark",
+    "motion_prompt": "The two men walk slowly side by side away from the camera down the sidewalk, their backs stay turned toward the camera for the entire shot and they never turn around, one gently claps the other's shoulder and lifts a hand to point toward the warm-lit street ahead, their shoulders relax a little, backpacks sway subtly, street lamp glow stays steady, city bokeh drifts softly, slow gentle tracking shot following them at a fixed distance, static camera height, single continuous take, no cuts, no faces appear, no text appears",
+    "subtitle": "走，泡澡去",
+    "audio_prompt": " Audio: Man A (short neat black hair, charcoal grey jacket, relaxed young Chinese male voice) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once: 走，泡澡去. The line begins around 0.8s and finishes before 4.5s, lips move in sync with the words, then there is no further speech for the rest of the clip. No other speech, no mumbling, no gibberish, no second voice, no whispering, no repeated line. Only very low-level quiet night street, soft footsteps and distant city ambience underneath for the whole clip. No on-screen text, no subtitles, no captions, no logos, no watermark. No background music, no score, no singing.",
+    "voice": "走，泡澡去",
+    "speaker": "A"
+  },
+  {
+    "id": "shot_02",
+    "seconds": 14.5,
+    "kf_prompt": "A quiet detail shot of a warm indoor bathing pool with absolutely no people in frame: amber-lit water with soft ripples, thin steam rising above the surface, two folded off-white bath towels resting on the pale stone edge in the foreground, warm wood wall and soft ambient light behind, uncluttered calm cozy atmosphere, medium close-up. warm healing contemporary lifestyle, vertical 9:16 composition, cinematic, soft amber evening light, warm wood and linen palette, shallow depth of field, gentle film grain, no people, no human figures, no faces, no heads, no bodies, no hands, no reflections of people, no silhouettes, no signage, no lettering, no labels, no price lists, no packaging, no calligraphy, no screens, no UI, no icons, no text, no watermark",
+    "motion_prompt": "Only the water ripples very gently, thin steam curls upward, soft amber light shimmers on the water surface, the two folded towels stay completely still, absolutely no people or human figures ever appear, no faces, no hands, no change of scene, no new objects, no camera movement, completely static camera, single continuous take with no cuts, no text or icons appear",
+    "subtitle": "这才是下班",
+    "audio_prompt": " Audio: A mellow relaxed young Chinese male voice (Man B) speaks exactly one short line in Mandarin Chinese as a voice-over, clearly and naturally, only once, at the very beginning of the clip: 这才是下班. No one is visible on screen, this is voice-over only. The line begins around 0.8s and finishes before 3.5s. After that absolutely no speech of any kind for the remaining 12 seconds. No other speech, no mumbling, no gibberish, no second voice, no whispering, no repeated line, no delayed line. Only very low-level gentle water lapping and quiet indoor bathhouse room tone underneath for the whole clip. No on-screen text, no subtitles, no captions, no logos, no watermark. No background music, no score, no singing.",
+    "voice": "这才是下班",
+    "speaker": "B"
+  }
+]

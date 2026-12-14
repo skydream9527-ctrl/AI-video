@@ -1,0 +1,72 @@
+[
+  {
+    "workflow": "wf_minimax_h3_i2v_shot_11_api.json",
+    "prompt_id": "8a6db415-53f1-4c75-b0bc-35fde818802f",
+    "files": [
+      "04_切片视频\\shot_11.mp4"
+    ]
+  },
+  {
+    "workflow": "wf_minimax_h3_i2v_shot_12_api.json",
+    "prompt_id": "aa2b76d4-28ef-42d3-9b3d-c7ac0293da85",
+    "files": [
+      "04_切片视频\\shot_12.mp4"
+    ]
+  },
+  {
+    "workflow": "wf_minimax_h3_i2v_shot_13_api.json",
+    "prompt_id": "bba9b4b2-e7d9-4ae2-9584-e98f5fbf3240",
+    "files": [
+      "04_切片视频\\shot_13.mp4"
+    ]
+  },
+  {
+    "workflow": "wf_minimax_h3_i2v_shot_14_api.json",
+    "prompt_id": "100d9f1e-1768-40a9-bf2e-7bf40fcbb8b6",
+    "files": [
+      "04_切片视频\\shot_14.mp4"
+    ]
+  },
+  {
+    "workflow": "wf_minimax_h3_i2v_shot_15_api.json",
+    "prompt_id": "8d9eaebd-100a-46ad-8e94-99d6a0f1057d",
+    "files": [
+      "04_切片视频\\shot_15.mp4"
+    ]
+  },
+  {
+    "workflow": "wf_minimax_h3_i2v_shot_16_api.json",
+    "prompt_id": "719acf16-abba-44f2-a002-d678191db42e",
+    "files": [
+      "04_切片视频\\shot_16.mp4"
+    ]
+  },
+  {
+    "workflow": "wf_minimax_h3_i2v_shot_17_api.json",
+    "prompt_id": "c82a591d-3382-4947-ba61-aa0f0fbf6869",
+    "files": [
+      "04_切片视频\\shot_17.mp4"
+    ]
+  },
+  {
+    "workflow": "wf_minimax_h3_i2v_shot_18_api.json",
+    "prompt_id": "1991420d-2212-4084-8dbc-75f0cca1f5ba",
+    "files": [
+      "04_切片视频\\shot_18.mp4"
+    ]
+  },
+  {
+    "workflow": "wf_minimax_h3_i2v_shot_19_api.json",
+    "prompt_id": "8af86bcb-cc73-46e2-9d38-eaba388b9761",
+    "files": [
+      "04_切片视频\\shot_19.mp4"
+    ]
+  },
+  {
+    "workflow": "wf_minimax_h3_i2v_shot_20_api.json",
+    "prompt_id": "f1355c8a-7fa2-4f37-8742-1a157ee0ae9e",
+    "files": [
+      "04_切片视频\\shot_20.mp4"
+    ]
+  }
+]

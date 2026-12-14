@@ -1,0 +1,9 @@
+[
+  {
+    "workflow": "wf_minimax_h3_i2v_shot_01_api.json",
+    "prompt_id": "e156e276-e053-4438-b30d-d506595a312e",
+    "files": [
+      "04_切片视频\\shot_01.mp4"
+    ]
+  }
+]

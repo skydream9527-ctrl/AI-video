@@ -1,0 +1,81 @@
+{
+  "project": "E:\\video\\项目\\洗浴推广\\20261214_顺风顺水_牛魔王悟空泡澡记",
+  "tasks": [
+    {
+      "kind": "export",
+      "requestId": "pv-export-20261214-221344-7df33cdd",
+      "taskId": "pv-export-20261214-221344-7df33cdd",
+      "time": "2026-12-14T22:14:12",
+      "status": "completed",
+      "outcome": null,
+      "lastMessage": null,
+      "videoPath": "E:\\video\\项目\\洗浴推广\\20261214_顺风顺水_牛魔王悟空泡澡记\\07_交付\\final_竖版720P_v1.mp4"
+    },
+    {
+      "kind": "export",
+      "requestId": "pv-export-20261214-222100-94d48a40",
+      "taskId": "pv-export-20261214-222100-94d48a40",
+      "time": "2026-12-14T22:21:26",
+      "status": "completed",
+      "outcome": null,
+      "lastMessage": null,
+      "videoPath": "E:\\video\\项目\\洗浴推广\\20261214_顺风顺水_牛魔王悟空泡澡记\\07_交付\\final_竖版720P_v2.mp4"
+    },
+    {
+      "kind": "export",
+      "requestId": "pv-export-20261214-222521-040bd77d",
+      "taskId": "pv-export-20261214-222521-040bd77d",
+      "time": "2026-12-14T22:25:48",
+      "status": "completed",
+      "outcome": null,
+      "lastMessage": null,
+      "videoPath": "E:\\video\\项目\\洗浴推广\\20261214_顺风顺水_牛魔王悟空泡澡记\\07_交付\\final_竖版720P_v3.mp4"
+    }
+  ],
+  "hostConversationId": "workbuddy-video-20261214-131714",
+  "projectId": "9E97D544-E913-4CE4-8D3D-A83592B489C6",
+  "projectName": "顺风顺水洗浴中心 · 牛魔王悟空泡澡记",
+  "last_result": {
+    "artifacts": [
+      {
+        "kind": "video",
+        "status": "ready",
+        "path": "E:\\video\\项目\\洗浴推广\\20261214_顺风顺水_牛魔王悟空泡澡记\\07_交付\\final_竖版720P_v3.mp4",
+        "fileName": "final_竖版720P_v3.mp4",
+        "mimeType": "video/mp4",
+        "bytes": 27802927
+      }
+    ],
+    "draftId": "9E97D544-E913-4CE4-8D3D-A83592B489C6",
+    "exportOptions": {
+      "directory": "E:/video/项目/洗浴推广/20261214_顺风顺水_牛魔王悟空泡澡记/07_交付",
+      "format": "MP4",
+      "frameRate": 24,
+      "resolution": "720P",
+      "title": "final_竖版720P_v3",
+      "videoEnabled": true
+    },
+    "jobId": "d2514bbe-c891-4d3a-b062-77ea36bfdb3f",
+    "phase": "export",
+    "progress": 1,
+    "projectId": "9E97D544-E913-4CE4-8D3D-A83592B489C6",
+    "requestId": "pv-export-20261214-222521-040bd77d",
+    "requestedOptions": {
+      "directory": "E:\\video\\项目\\洗浴推广\\20261214_顺风顺水_牛魔王悟空泡澡记\\07_交付",
+      "format": "MP4",
+      "frameRate": 24,
+      "resolution": "720P",
+      "title": "final_竖版720P_v3"
+    },
+    "status": "completed",
+    "terminal": true,
+    "videoPath": "E:\\video\\项目\\洗浴推广\\20261214_顺风顺水_牛魔王悟空泡澡记\\07_交付\\final_竖版720P_v3.mp4",
+    "fileName": "final_竖版720P_v3.mp4",
+    "openJianying": {
+      "label": "打开剪映",
+      "url": "http://127.0.0.1:19876/open-jianying#eyJ2IjoxLCJzb3VyY2UiOiJ1bmtub3duIn0.lxk-ttmKEO7-o617Ty_Qe4RkAsGjZm6SUXq0WB6MYUc",
+      "markdown": "[打开剪映](http://127.0.0.1:19876/open-jianying#eyJ2IjoxLCJzb3VyY2UiOiJ1bmtub3duIn0.lxk-ttmKEO7-o617Ty_Qe4RkAsGjZm6SUXq0WB6MYUc)"
+    },
+    "deliveryGuidance": "交付 videoPath 对应的视频文件，文件名使用 fileName；有 openJianying 时原样输出 openJianying.markdown 为“打开剪映”文字链接，保留完整 HTTP 地址及片段签名，不改成 videocut:// 或纯文字。点击后由本机连接器拉起剪映，不保证切换到导出工程。不展示组件或按钮，不自动打开链接或追加预览，结束本次导出任务。若 openJianyingUnavailable=true，文件仍已导出，仅说明打开入口暂不可用，不伪造链接、不重复导出。"
+  }
+}

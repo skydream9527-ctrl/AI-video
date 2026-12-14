@@ -1,0 +1,30 @@
+[
+  {
+    "workflow": "wf_minimax_h3_i2v_shot_02_api.json",
+    "prompt_id": "8d311a2e-8a08-4d0a-b93e-4ec068e5ac8a",
+    "files": [
+      "04_切片视频\\shot_02.mp4"
+    ]
+  },
+  {
+    "workflow": "wf_minimax_h3_i2v_shot_03_api.json",
+    "prompt_id": "3edcf57c-0945-406c-a806-6cf242479311",
+    "files": [
+      "04_切片视频\\shot_03.mp4"
+    ]
+  },
+  {
+    "workflow": "wf_minimax_h3_i2v_shot_04_api.json",
+    "prompt_id": "005f9985-2ac6-48b5-bc97-eb81181858b8",
+    "files": [
+      "04_切片视频\\shot_04.mp4"
+    ]
+  },
+  {
+    "workflow": "wf_minimax_h3_i2v_shot_05_api.json",
+    "prompt_id": "a5168091-9afb-4caa-9c7d-cc154e81c0cd",
+    "files": [
+      "04_切片视频\\shot_05.mp4"
+    ]
+  }
+]

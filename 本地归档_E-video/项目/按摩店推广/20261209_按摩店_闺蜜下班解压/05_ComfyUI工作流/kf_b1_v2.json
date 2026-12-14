@@ -1,0 +1,10 @@
+[
+  {
+    "workflow": "wf_zimage_turbo_v2_api.json",
+    "prompt_id": "dc47c183-e09d-47e3-b82a-661569e6d002",
+    "files": [
+      "03_分镜\\shot_03v2.png",
+      "03_分镜\\shot_05v2.png"
+    ]
+  }
+]
