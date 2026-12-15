@@ -19,7 +19,8 @@ def shots_data(**overrides):
         "shots": [{
             "id": "shot_01", "seed": 1, "first_frame": "a.jpg",
             "kf_prompt": STYLE + " Monkey King with a golden circlet. Both wear grey bathrobes.",
-            "motion_prompt": "slow push in", "audio_prompt": "Audio: A says 牛哥，角都累歪了！",
+            "motion_prompt": "handheld approach to the storefront entrance, slow push in",
+            "audio_prompt": "Audio: A says 牛哥，角都累歪了！",
             "lines": ["牛哥，角都累歪了！"],
         }],
     }
@@ -85,6 +86,25 @@ class CheckShotsTest(unittest.TestCase):
     def test_empty_shots(self):
         errors, _ = check(shots_data(shots=[]))
         self.assertTrue(any("shots" in e for e in errors), errors)
+
+    def test_chinese_speed_words_warn(self):
+        data = shots_data()
+        data["shots"][0]["audio_prompt"] = "Audio: 角色A语速加快，说得快一点：牛哥，角都累歪了！"
+        _, warnings = check(data)
+        self.assertTrue(any("二次提速" in w for w in warnings), warnings)
+
+    def test_opening_storefront_warning(self):
+        data = shots_data()
+        data["shots"][0]["motion_prompt"] = "interior massage room, slow push in"
+        _, warnings = check(data)
+        self.assertTrue(any("门头递进" in w for w in warnings), warnings)
+
+    def test_missing_lines_warns(self):
+        data = shots_data()
+        del data["shots"][0]["lines"]
+        errors, warnings = check(data)
+        self.assertEqual(errors, [])
+        self.assertTrue(any("lines" in w for w in warnings), warnings)
 
 
 if __name__ == "__main__":

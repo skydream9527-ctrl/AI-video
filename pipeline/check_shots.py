@@ -17,9 +17,13 @@ import sys
 from pathlib import Path
 
 # 语速铁律：生成阶段不得写加速表述，快节奏只靠 local_speedup.py
-SPEED_WORDS = ("faster", "fast pace", "brisk pace", "quick pace", "speed up")
+SPEED_WORDS = ("faster", "fast pace", "brisk pace", "quick pace", "speed up",
+               "语速加快", "加快语速", "语速快", "说得快", "快一点说", "快速说")
 LINE_SOFT_LIMIT = 12  # 1.7x 下每句台词建议不超过的汉字数
 LINE_HARD_LIMIT = 14
+# 门头递进铁律：第一镜必须交代门头/环境，不许开场直接切店内深处
+OPENING_WORDS = ("storefront", "entrance", "exterior", "facade", "signboard", "doorway",
+                 "门头", "门牌", "招牌", "门口", "店外", "门面", "环境")
 
 
 def speech_chars(text: str) -> int:
@@ -75,7 +79,7 @@ def check(data: dict, i2v: bool = False, need_speedup: bool = True) -> tuple[lis
         return errors + ["shots 必须是非空数组"], warnings
 
     seen: set[str] = set()
-    for shot in shots:
+    for pos, shot in enumerate(shots):
         sid = str(shot.get("id") or "<无 id>")
         if sid in seen:
             errors.append(f"镜头 id 重复: {sid}")
@@ -113,6 +117,15 @@ def check(data: dict, i2v: bool = False, need_speedup: bool = True) -> tuple[lis
         word = _has_speed_word(shot.get("audio_prompt"))
         if word:
             warnings.append(f"{sid}: audio_prompt 含「{word}」，生成阶段应保持正常语速（禁止二次提速）")
+
+        if pos == 0:
+            opening_text = (str(shot.get("motion_prompt") or "") + " " +
+                            str(shot.get("kf_prompt") or "")).lower()
+            if not any(w in opening_text for w in OPENING_WORDS):
+                warnings.append(f"{sid}: 第一镜未见门头/环境关键词（门头递进铁律：门头·门牌 → 店的环境 → 再进入情节），请人工确认开场")
+
+        if not shot.get("lines"):
+            warnings.append(f"{sid}: 缺少 lines 字段，run-project 将无法自动台词质检（老项目可从 subtitle[].text 迁移）")
     return errors, warnings
 
 

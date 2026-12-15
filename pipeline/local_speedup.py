@@ -7,7 +7,7 @@
   * 音频 atempo=<factor>（时域压缩，音高不变），字幕与 BGM 完全不在本层处理。
 
 用法:
-  python local_speedup.py <src1.mp4> [src2.mp4 ...] --out DIR [--factor 1.15] [--prefix fast]
+  python local_speedup.py <src1.mp4> [src2.mp4 ...] --out DIR [--factor 1.7] [--prefix fast]
 输出 <out>/<prefix>_01.mp4 ...，按输入顺序编号。
 """
 import argparse
@@ -42,7 +42,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("sources", nargs="+")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--factor", type=float, default=1.15)
+    ap.add_argument("--factor", type=float, default=1.7,
+                    help="变速倍率 (1.0, 2.0]，当前铁律默认 1.7；run-project 会显式传 shots.json 的 speedup.factor")
     ap.add_argument("--prefix", default="fast")
     a = ap.parse_args()
     ffmpeg = require_ffmpeg()

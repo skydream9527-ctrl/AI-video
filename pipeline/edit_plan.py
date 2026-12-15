@@ -9,10 +9,12 @@
   python pipeline/edit_plan.py <项目>/05_ComfyUI工作流/shots.json [--tail 2.0]
 前置条件：已跑过 bridge.py run-project（或 local_speedup.py + qa_shot.py），
   <项目>/04_切片视频/fast/fast_01..NN.mp4 与 <项目>/03_分镜/qa/fast_01..NN.asr.json 齐备。
-产物（写入 <项目>/06_剪辑工程/）：
+产物（写入 <项目>/06_剪映工程/，与项目目录骨架一致）：
   edit_plan.json          剪辑计划（时间线、转场、字幕、BGM、尾卡）
-  剪辑需求.md            给剪映 Agent 的首轮需求文档
+  剪辑需求.md            给剪映 Agent 的首轮需求文档（旧版自动归档为 剪辑需求_00X.md）
   jianying_request.json  首轮请求（prompt 即上面的文档，attachments 为素材绝对路径）
+BGM 查找顺序：本项目 02_素材/BGM_*.mp3 → 系列共享 视频项目/_系列共享/BGM_*.mp3。
+shots.json 可选顶层 tail_subtitle：尾卡静帧上的文字轨字幕（承接「金句移到尾卡」创作规则）。
 """
 from __future__ import annotations
 
@@ -59,6 +61,30 @@ def _find(directory: Path, pattern: str) -> Path | None:
     return next(iter(sorted(directory.glob(pattern))), None) if directory.is_dir() else None
 
 
+def _find_bgm(project: Path) -> Path | None:
+    """BGM 先找本项目 02_素材，再找系列共享目录——「沿用本系列同一首曲子」必须有数据源。"""
+    return (_find(project / "02_素材", "BGM_*.mp3")
+            or _find(project.parent / "_系列共享", "BGM_*.mp3"))
+
+
+def _next_round(out_dir: Path) -> int:
+    """同日多次生成时轮次递增：扫描已归档的 剪辑需求_00X.md 与现有 jianying_request.json。"""
+    n = 1
+    if (out_dir / "jianying_request.json").is_file():
+        try:
+            req = json.loads((out_dir / "jianying_request.json").read_text(encoding="utf-8-sig"))
+            m = re.search(r"-(\d+)$", str(req.get("requestId", "")))
+            if m:
+                n = int(m.group(1)) + 1
+        except Exception:
+            n = 2
+    for p in out_dir.glob("剪辑需求_*.md"):
+        m = re.search(r"_(\d+)\.md$", p.name)
+        if m:
+            n = max(n, int(m.group(1)) + 1)
+    return n
+
+
 def build_plan(data: dict, durations: dict, asr: dict, tail_file: str | None,
                tail_duration: float = 2.0) -> dict:
     """data 为 shots.json；durations 为 {镜头 id: 变速后时长}；asr 为 {镜头 id: 听写片段列表}。"""
@@ -91,6 +117,10 @@ def build_plan(data: dict, durations: dict, asr: dict, tail_file: str | None,
     if tail_file:
         tail = {"file": tail_file, "start": body_end, "end": round(body_end + tail_duration, 3),
                 "dissolve": TAIL_DISSOLVE}
+        # 创作规则出口：段内容不下时金句/补充卖点移到尾卡字幕（剪映文字轨，不新增台词）
+        tail_text = str(data.get("tail_subtitle") or "").strip()
+        if tail_text:
+            tail["subtitle"] = wrap_line(tail_text)
         total = tail["end"]
     return {
         "project": data.get("project", ""),
@@ -119,6 +149,13 @@ def render_markdown(plan: dict, name: str, export_name: str, bgm_file: str | Non
             "**尾卡结尾和最后一镜都不要加任何不透明度淡出出场动画**（剪映的淡出动画会导出球形收缩、水平细带和末尾回亮）；"
             "最后一帧停在门头静帧上即可。\n\n"
         )
+        if tail.get("subtitle"):
+            tail_block += (
+                f"**尾卡字幕（剪映文字轨，随本轮导出）**：在尾卡区间 {tail['start']:.2f}–{tail['end']:.2f}s "
+                f"添加一条字幕，文本逐字为「{'／'.join(tail['subtitle'])}」（`／` 表示换行）；"
+                "白色普通字体、水平居中，放在画面高度约 60% 处（招牌下方），不遮挡招牌文字；"
+                "不加动画/花字/描边动效。这是台词之外的补充文案，不配语音。\n\n"
+            )
         last_rule = f"最后一条 {plan['subtitles'][-1]['end']:.1f}s 结束，**不跨进门头尾卡区间**。" if plan["subtitles"] else ""
     else:
         opening = f"按顺序拼接 {n} 段变速素材，成片总长约 **{total:.2f} 秒**。"
@@ -188,21 +225,33 @@ def main() -> None:
     qa_dir = project / "03_分镜" / "qa"
     out_dir = project / "06_剪映工程"
 
-    ffmpeg = require_ffmpeg()
+    ffmpeg = None  # 懒加载：asr.json 已带实测时长时全程不需要 ffmpeg
     durations, asr = {}, {}
     for i, shot in enumerate(data["shots"], 1):
         fast = fast_dir / f"fast_{i:02d}.mp4"
         if not fast.is_file():
             raise SystemExit(f"[edit_plan] 缺少变速素材 {fast}，先运行 bridge.py run-project")
-        durations[shot["id"]] = probe_duration(ffmpeg, fast)
         asr_file = qa_dir / f"fast_{i:02d}.asr.json"
         if not asr_file.is_file():
             raise SystemExit(f"[edit_plan] 缺少变速后听写结果 {asr_file}，先运行 bridge.py run-project 或 qa_shot.py")
-        asr[shot["id"]] = json.loads(asr_file.read_text(encoding="utf-8-sig"))["segments"]
+        qa = json.loads(asr_file.read_text(encoding="utf-8-sig"))
+        asr[shot["id"]] = qa["segments"]
+        # 复用 qa_shot 已实测的时长（mtime 不早于素材才可信），避免重复全量解码
+        d = qa.get("duration")
+        if isinstance(d, (int, float)) and d > 0 and asr_file.stat().st_mtime >= fast.stat().st_mtime:
+            durations[shot["id"]] = float(d)
+        else:
+            ffmpeg = ffmpeg or require_ffmpeg()
+            durations[shot["id"]] = probe_duration(ffmpeg, fast)
 
     assets = project / "02_素材"
     tail = _find(assets, "门头尾卡*.jpg") if a.tail > 0 else None
-    bgm = _find(assets, "BGM_*.mp3")
+    if a.tail > 0 and tail is None:
+        tail = _find(project.parent / "_系列共享", "门头尾卡*.jpg")
+    bgm = _find_bgm(project)
+    if bgm is None:
+        print("[edit_plan] 提示: 本项目与 _系列共享/ 都没有 BGM_*.mp3，剪辑需求将不附 BGM 文件，"
+              "「沿用同一首曲子」需人工确认", flush=True)
     plan = build_plan(data, durations, asr, tail.name if tail else None, a.tail)
     name = re.sub(r"^\d+_", "", project.name)
     md = render_markdown(plan, name, f"final_{name}_720P.mp4", bgm.name if bgm else None)
@@ -212,19 +261,28 @@ def main() -> None:
         attachments.append(tail)
     if bgm:
         attachments.append(bgm)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    round_no = _next_round(out_dir)
+    # 旧轮次留档：覆盖前把上一版剪辑需求归档为 剪辑需求_00X.md（提示词规范的留档纪律）
+    prev_md = out_dir / "剪辑需求.md"
+    if prev_md.is_file():
+        archive = out_dir / f"剪辑需求_{round_no - 1:03d}.md"
+        if not archive.exists():
+            prev_md.replace(archive)
+            print(f"[edit_plan] 上一版剪辑需求已归档 -> {archive.name}")
     request = {
         "kind": "editor",
         "name": name,
         "taskPhase": "execute",
-        "requestId": f"edit-{date.today().strftime('%Y%m%d')}-001",
+        "requestId": f"edit-{date.today().strftime('%Y%m%d')}-{round_no:03d}",
         "prompt": md,
         "attachments": [p.as_posix() for p in attachments],
     }
-    out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "edit_plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
-    (out_dir / "剪辑需求.md").write_text(md, encoding="utf-8")
+    prev_md.write_text(md, encoding="utf-8")
     (out_dir / "jianying_request.json").write_text(json.dumps(request, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[edit_plan] 成片约 {plan['total']:.2f}s，{len(plan['subtitles'])} 条字幕 -> {out_dir}")
+    print(f"[edit_plan] 成片约 {plan['total']:.2f}s，{len(plan['subtitles'])} 条字幕，"
+          f"第 {round_no:03d} 轮 -> {out_dir}")
 
 
 if __name__ == "__main__":

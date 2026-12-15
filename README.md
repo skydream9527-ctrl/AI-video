@@ -37,8 +37,9 @@ pipeline/
   templates/           # 剧情卡模板与 9 宫格示例
   docs/                # 流程文档（剧情卡设定图工作流等）
 tests/                 # 单元测试：python -m unittest discover -s tests（不需要 ComfyUI / 剪映 / ffmpeg）
-视频项目/00X_…/        # 每条视频一个目录：01 脚本 / 02 素材 / 03 分镜 / 04 切片 /
-                       # 05 工作流(shots.json) / 06 剪映工程 / 07 交付
+视频项目/00X_…/        # 每条视频一个目录：01 脚本 / 02 素材(含 first_frames) / 02 剧情卡(新流程) /
+                       # 03 分镜(qa) / 04 切片(fast) / 05 工作流(shots.json) / 06 剪映工程 / 07 交付
+视频项目/_系列共享/    # 系列一致性资产：BGM_*.mp3、门头尾卡*.jpg（edit_plan 自动回退查找）
 ```
 
 ## 标准流程（含剧情卡前置）
@@ -56,7 +57,8 @@ brief / 口播脚本
 剧情卡环节的完整说明见 [pipeline/docs/剧情卡设定图工作流.md](pipeline/docs/剧情卡设定图工作流.md)，
 字段填写见 [pipeline/templates/剧情卡模板.md](pipeline/templates/剧情卡模板.md)，
 可直接改写的 9 宫格示例：[pipeline/templates/story_cards.example.json](pipeline/templates/story_cards.example.json)。
-老项目没有剧情卡也不受影响，可直接从 ④ 开始。
+老项目没有剧情卡可直接从 ④ 开始：`run-project` 会把缺失的 `lines` 自动从 `subtitle[].text` 回填；
+`speedup` 字段缺失时需在 shots.json 顶层补 `"speedup": {"factor": 1.7}`（或该项目实际倍率）。
 
 ## 常用命令
 
@@ -76,19 +78,23 @@ python pipeline/build_workflows.py --shots <项目>/05_ComfyUI工作流/shots.js
 python pipeline/bridge.py stage <首帧.jpg>
 python pipeline/bridge.py run <wf_api.json> --out <项目>/04_切片视频 --timeout 5400
 
-# 一条命令跑完出片段：上传首帧 → 串行出片 → 逐段听写质检（不合格换 seed 重出）→ 1.7x 变速 → 变速后听写
-# 已通过质检的段落自动跳过，中断后重跑同一命令即可续跑
+# 一条命令跑完出片段：上传首帧 → 串行出片 → 逐段听写质检（不合格按原因处置后换 seed 重出）→ 1.7x 变速 → 变速后听写
+# 已通过质检的段落自动跳过（verdict=unchecked 不算通过），中断后重跑同一命令即可续跑
+# --only 只出所选段并只刷新对应 fast 段；显存吃紧时加 --asr-device cpu
 python pipeline/bridge.py run-project <项目>/05_ComfyUI工作流/shots.json --i2v
 python pipeline/bridge.py run-project <项目>/05_ComfyUI工作流/shots.json --i2v --only shot_03 --force  # 只重出一段
 
 # 单独质检一段（听写结果与抽帧拼图写入 <项目>/03_分镜/qa/）
+# 注意：单独重出某段后必须重跑 run-project（会自动变速+听写）刷新 fast 段，否则剪辑用的还是旧素材
 python pipeline/qa_shot.py <项目>/04_切片视频/fast/fast_01.mp4 --shots <项目>/05_ComfyUI工作流/shots.json --shot shot_01
 
 # 剪辑计划：按变速后素材实测时长 + 听写结果算出叠化点、字幕时间表、BGM 区间、尾卡区间，
-# 生成 <项目>/06_剪辑工程/ 下的 edit_plan.json、剪辑需求.md、jianying_request.json
+# 生成 <项目>/06_剪映工程/ 下的 edit_plan.json、剪辑需求.md、jianying_request.json
+# 同日重跑自动归档上一版为 剪辑需求_00X.md，requestId 轮次递增；BGM 先本项目后 视频项目/_系列共享/
 python pipeline/edit_plan.py <项目>/05_ComfyUI工作流/shots.json
 
 # 本地收尾（--gain 负值必须写等号：--gain=-2.5dB；--fade-start 按成片实际时长填，约成片结尾前 1.0 秒）
+# 字体自动探测（--font / FONT 环境变量 / 系统 simhei/msyh / pipeline/fonts/），不再写死 C:\Windows\Fonts
 python pipeline/local_finish.py <干净画面.mp4> <字幕表.json> <输出.mp4> --fade-start 18.65
 ```
 

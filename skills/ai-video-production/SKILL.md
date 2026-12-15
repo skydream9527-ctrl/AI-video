@@ -39,10 +39,10 @@ agent_created: true
 | 3 | 剧情卡与设定图 | `storyboard.py validate/tasks/sheet/link`（无卡时用 `scaffold`） | `story_cards.json`、9/16 幅设定图、544×960 首帧 | sheet 总览人物/场景一致、无乱码文字 |
 | 4 | 写 `shots.json` | 按 `references/提示词规范.md` 填 `spec/characters/dialogue_style/speedup/shots` | `05_ComfyUI工作流/shots.json` | `speedup.factor=1.7`、三块提示词分工正确、台词避开首尾 0.5s |
 | 5 | 生成工作流 | `build_workflows.py --shots … --i2v`（自动先跑 `check_shots.py` 校验）；`bridge.py stage <首帧>` | `wf_h3_i2v_shot_XX_api.json` | 243 帧 / 24fps / 544×960、首帧已上传 |
-| 6 | 串行出片 | `bridge.py run-project <shots.json> --i2v`：上传首帧 → 串行出片，一次一条 | `shot_01..03.mp4` | 三段全部产出，已通过的段落自动跳过，可中断续跑 |
-| 7 | 生成段质检 | 同一条命令内的 `qa_shot.py`：ASR 听写比对台词 + `03_分镜/qa/` 抽帧拼图 | `03_分镜/qa/shot_XX.asr.json`、`试跑记录.md` | 缺句 / 含混 / 多出人声自动判不通过并换 seed 重出；口型、乱码文字、互按需目视拼图 |
+| 6 | 串行出片 | `bridge.py run-project <shots.json> --i2v`：上传首帧 → 串行出片，一次一条；显存吃紧加 `--asr-device cpu` | `shot_01..03.mp4` | 三段全部产出，verdict=pass 的段落自动跳过（unchecked 不算通过），可中断续跑 |
+| 7 | 生成段质检 | 同一条命令内的 `qa_shot.py`：ASR 听写（默认开 VAD）比对台词 + `03_分镜/qa/` 抽帧拼图 | `03_分镜/qa/shot_XX.asr.json`、`试跑记录.md` | 缺句/含混换 seed 重出；多出人声先自动加强静默约束再换 seed；口型、乱码文字、互按需目视拼图 |
 | 8 | 整体变速 | 同一条命令：按 `shots.json` 的 `speedup.factor` 调 `local_speedup.py`，变速后再听写 | `fast/fast_01..03.mp4`、`qa/fast_XX.asr.json` | 画面/原声/口型同步、不变调、无吞字 |
-| 9 | 剪映剪辑 | `edit_plan.py <shots.json>` 自动算剪辑计划并生成 `剪辑需求.md` + `jianying_request.json` → `jy_mcp.mjs` / `jy_follow.mjs` / `jy_export.mjs`，每轮只做 1–2 类操作 | 剪映导出 mp4 | 顺序拼接、片头真实门头静帧、字幕/BGM/叠化/门头尾卡到位 |
+| 9 | 剪映剪辑 | `edit_plan.py <shots.json>` 自动算剪辑计划并生成 `剪辑需求.md` + `jianying_request.json`（同日重跑轮次递增、旧版归档；BGM/尾卡先本项目后 `_系列共享/`）→ `jy_mcp.mjs` / `jy_follow.mjs` / `jy_export.mjs`，每轮只做 1–2 类操作 | 剪映导出 mp4 | 顺序拼接、片头真实门头静帧、字幕/BGM/叠化/门头尾卡到位 |
 | 10 | 本地兜底 | `local_finish.py`、`local_tail_v2.py`、`local_brandcard_v1.py`；必要时 `-c:v copy -af volume=-2dB` | 干净成片 | 720×1280 / H.264+AAC、峰值约 -2dB |
 | 11 | 交付 | `07_交付/final_…_720P.mp4` + `质检报告.md` | 交付件 | 按实测（只信实测）逐项勾检 |
 | 12 | 日志与同步 | 追加 `.workbuddy/memory/YYYY-MM-DD.md`、更新 README/检查报告、`git add/commit/push` | 提交 | `git rev-parse HEAD` == `origin/main`，工作区干净 |
@@ -64,8 +64,13 @@ agent_created: true
 ## 版本与调优记录
 
 - v1.0：固化现有 12 步全流程；基线 `speedup.factor=1.5`，探店按门头 → 进店 → 功能区 → 体验 → CTA 递进。
-- v1.1（本轮调优）：语速升级 **1.5x → 1.7x**（连带时长/叠化/字幕/BGM/台词容量一起改）；
+- v1.1：语速升级 **1.5x → 1.7x**（连带时长/叠化/字幕/BGM/台词容量一起改）；
   开场顺序细化为 **门头·门牌 → 店的环境 → 再进入情节**，并写死与"生成画面不出文字"的冲突处理方式。
+- v1.2（2026-12-16 第二期检查落地）：老项目 lines 自动回填 + verdict=unchecked 不算通过；
+  重出按失败原因分流（多出人声先加强静默约束）；台词匹配加时序约束防抢片段；
+  听写默认开 VAD、支持 `--asr-device cpu` 与自动降级；fast 段续跑跳过；`--only` 只刷新所选 fast 段；
+  edit_plan 轮次递增留档 + 系列共享 BGM/尾卡 + `tail_subtitle` 尾卡字幕；字体统一探测；
+  check_shots 补中文加速禁词与第一镜头递进 warning。详见 `项目检查报告_20261216.md`。
 
 ## 资源
 

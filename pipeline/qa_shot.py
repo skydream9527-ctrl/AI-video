@@ -8,9 +8,9 @@ H3 会「加戏」（两句台词之间多出含混人声）或吞字，抽帧�
 用法：
   python pipeline/qa_shot.py <clip.mp4> --shots <shots.json> --shot shot_01 [--out DIR] [--asr-model medium]
 产物（默认 <项目>/03_分镜/qa/）：
-  <clip 名>.asr.json    听写片段、逐句比对结果、通过/不通过及原因
+  <clip 名>.asr.json    听写片段、逐句比对结果、verdict（pass/fail/unchecked）及原因
   <clip 名>_sheet.png   等间隔抽帧拼图（口型同步需要目视确认）
-退出码：0 通过；1 不通过或参数/环境错误。
+退出码：0 通过或未质检（verdict=unchecked，续跑不认作通过）；1 不通过或参数/环境错误。
 
 依赖：faster-whisper（见 requirements.txt），模型首次使用时自动下载。
 """
@@ -30,6 +30,10 @@ from ffmpeg_path import probe_duration, require_ffmpeg
 MATCH_THRESHOLD = 0.5      # 台词与听写片段的相似度下限
 EXTRA_CHARS = 3            # 未被任何台词覆盖的字数达到该值即判为多出人声
 ASR_PROMPT = "以下是普通话的句子，使用简体中文。"
+SILENCE_BOOST = (
+    "ABSOLUTE COMPLETE SILENCE between and after the spoken lines. "
+    "No mumbling, no gibberish, no extra words, no third voice, no whispering."
+)
 
 _MODELS: dict = {}
 
@@ -45,24 +49,40 @@ def similarity(a: str, b: str) -> float:
     return difflib.SequenceMatcher(None, a, b).ratio()
 
 
-def load_asr(model_name: str):
-    """加载 faster-whisper 模型并缓存；有 CUDA 显卡时自动用显卡，否则退回 CPU。"""
-    if model_name not in _MODELS:
+def load_asr(model_name: str, device: str = "auto"):
+    """加载 faster-whisper 模型并缓存。
+
+    device=auto 自动选 CUDA/CPU；与 ComfyUI 抢显存时用 --asr-device cpu 显式退回 CPU。
+    CUDA 初始化失败（显存不足/驱动问题）时自动降级 CPU，不让质检卡死出片流程。
+    """
+    key = (model_name, device)
+    if key not in _MODELS:
         try:
             from faster_whisper import WhisperModel
         except ImportError:
             raise SystemExit(
                 "[qa] 未安装 faster-whisper，无法听写质检：pip install -r requirements.txt"
             )
-        _MODELS[model_name] = WhisperModel(model_name, device="auto")
-    return _MODELS[model_name]
+        try:
+            _MODELS[key] = WhisperModel(model_name, device=device)
+        except Exception as e:
+            if device == "cpu":
+                raise
+            print(f"[qa] {device} 设备加载失败（{e}），降级 CPU 重试", flush=True)
+            _MODELS[key] = WhisperModel(model_name, device="cpu")
+    return _MODELS[key]
 
 
-def transcribe(clip: Path, model_name: str = "medium") -> list[dict]:
-    """听写整段音频，返回 [{start, end, text}]（秒）。"""
-    model = load_asr(model_name)
+def transcribe(clip: Path, model_name: str = "medium", device: str = "auto",
+               vad: bool = True) -> list[dict]:
+    """听写整段音频，返回 [{start, end, text}]（秒）。
+
+    vad=True 用 silero VAD 跳过静默段（H3 片段大量纯静默），提速并减少静默段幻觉碎句；
+    若实测发现 VAD 误杀轻声尾字，用 --no-vad 关闭对照。
+    """
+    model = load_asr(model_name, device)
     segments, _ = model.transcribe(
-        str(clip), language="zh", beam_size=5, vad_filter=False,
+        str(clip), language="zh", beam_size=5, vad_filter=vad,
         condition_on_previous_text=False, initial_prompt=ASR_PROMPT,
     )
     return [
@@ -80,11 +100,14 @@ def match_lines(lines: list[str], segments: list[dict]) -> dict:
     norm_segs = [normalize(s["text"]) for s in segments]
     matches: list[dict] = []
     owners: dict[int, list[int]] = {}
+    # 时序约束：后一句只能匹配不早于前一句的片段（容差 0.5s 吸收 ASR 边界抖动），
+    # 防止两句相似短台词抢同一片段导致字幕时间挤叠 + 另一片段误判「多出人声」
+    min_start = -1e9
     for line in lines:
         norm_line = normalize(line)
         best = None
         for idx, norm_seg in enumerate(norm_segs):
-            if not norm_seg:
+            if not norm_seg or segments[idx]["start"] < min_start - 0.5:
                 continue
             sim = 1.0 if norm_line and norm_line in norm_seg else similarity(norm_line, norm_seg)
             if sim >= MATCH_THRESHOLD and (best is None or sim > best[0]):
@@ -93,6 +116,11 @@ def match_lines(lines: list[str], segments: list[dict]) -> dict:
             matches.append({"line": line, "matched": False})
             continue
         sim, idx = best
+        # 一个片段最多被相邻两句认领（听写合并短句的正常情形）；再多说明匹配可疑
+        if len(owners.get(idx, [])) >= 2:
+            matches.append({"line": line, "matched": False})
+            continue
+        min_start = segments[idx]["start"]
         owners.setdefault(idx, []).append(len(matches))
         matches.append({"line": line, "matched": True, "similarity": round(sim, 3), "segment": idx})
 
@@ -129,9 +157,9 @@ def sheet(ffmpeg: str, clip: Path, duration: float, out_png: Path) -> None:
 
 
 def run(clip: Path, lines: list[str], out_dir: Path, model_name: str = "medium",
-        make_sheet: bool = True) -> dict:
+        make_sheet: bool = True, device: str = "auto", vad: bool = True) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
-    segments = transcribe(clip, model_name)
+    segments = transcribe(clip, model_name, device, vad)
     result: dict = {
         "clip": str(clip), "model": model_name, "expected": lines, "segments": segments,
     }
@@ -142,13 +170,16 @@ def run(clip: Path, lines: list[str], out_dir: Path, model_name: str = "medium",
         result["extra"] = m["extra"]
         reasons += [f"缺句或含混：「{x['line']}」没有对上听写结果" for x in m["matches"] if not x["matched"]]
         reasons += [f"多出人声：{x['start']:.2f}–{x['end']:.2f}s「{x['text']}」" for x in m["extra"]]
+        # pass / fail；无 lines 时为 unchecked——「没检查」不等于「已通过」，续跑不认 unchecked
+        verdict = "pass" if not reasons else "fail"
     else:
         result["note"] = "shots.json 没有给该镜头写 lines，未做台词比对，请人工听一遍"
+        verdict = "unchecked"
 
     ffmpeg = require_ffmpeg()
     duration = probe_duration(ffmpeg, clip)
     result["duration"] = round(duration, 3)
-    result["verdict"] = "pass" if not reasons else "fail"
+    result["verdict"] = verdict
     result["reasons"] = reasons
     if make_sheet:
         sheet(ffmpeg, clip, duration, out_dir / f"{clip.stem}_sheet.png")
@@ -166,6 +197,9 @@ def main() -> None:
     ap.add_argument("--shot", required=True, help="镜头 id，如 shot_01")
     ap.add_argument("--out", default=None, help="产物目录，默认 <项目>/03_分镜/qa")
     ap.add_argument("--asr-model", default="medium", help="faster-whisper 模型，默认 medium")
+    ap.add_argument("--asr-device", default="auto", choices=["auto", "cuda", "cpu"],
+                    help="听写设备；与 ComfyUI 抢显存时用 cpu")
+    ap.add_argument("--no-vad", action="store_true", help="关闭 VAD 静默过滤（对照误杀时用）")
     ap.add_argument("--no-sheet", action="store_true", help="不生成抽帧拼图")
     a = ap.parse_args()
 
@@ -180,15 +214,15 @@ def main() -> None:
     out_dir = Path(a.out).resolve() if a.out else shots_path.parent.parent / "03_分镜" / "qa"
 
     print(f"[qa] 听写 {clip.name}（模型 {a.asr_model}，首次使用会下载模型）", flush=True)
-    result = run(clip, [str(x) for x in shot.get("lines") or []], out_dir, a.asr_model, not a.no_sheet)
+    result = run(clip, [str(x) for x in shot.get("lines") or []], out_dir, a.asr_model,
+                 not a.no_sheet, a.asr_device, not a.no_vad)
     for s in result["segments"]:
         print(f"[qa]   {s['start']:.2f}–{s['end']:.2f}  {s['text']}")
     out = out_dir / f"{clip.stem}.asr.json"
-    if result["verdict"] == "pass":
-        if "note" in result:
-            print(f"[qa] 通过（未做台词比对）：{result['note']} -> {out}")
-        else:
-            print(f"[qa] 通过：{len(result['matches'])} 句台词齐全，无多出人声 -> {out}")
+    if result["verdict"] == "unchecked":
+        print(f"[qa] 未质检（不算通过）：{result['note']} -> {out}")
+    elif result["verdict"] == "pass":
+        print(f"[qa] 通过：{len(result['matches'])} 句台词齐全，无多出人声 -> {out}")
     else:
         for r in result["reasons"]:
             print(f"[qa] 不通过：{r}")

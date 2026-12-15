@@ -16,8 +16,10 @@
                                  --out DIR  产物目录（默认 ./pipeline/output）
                                  --timeout  轮询上限秒数（默认 5400）
   run-project <shots.json>      一条命令跑完出片段：上传首帧 → 串行出片 → 逐段听写质检
-                                 （不合格换 seed 重出）→ 整体变速 → 变速后听写，可中断续跑
+                                 （不合格按原因处置后换 seed 重出）→ 整体变速 → 变速后听写，可中断续跑
                                  --i2v --only <id...> --force --retry N --timeout 秒
+                                 --asr-device cpu（与 ComfyUI 抢显存时） --no-vad
+                                 老项目缺 lines 自动从 subtitle[].text 回填；缺 speedup 报错提示补字段
 
 环境变量：COMFYUI_URL（默认 http://127.0.0.1:8188）
 """
@@ -132,10 +134,18 @@ def run_workflow(workflow_path: str, out_dir: str, timeout: int) -> list:
     started = time.time()
     history = None
     delay = 3  # 指数退避：3s 起，上限 15s，避免长任务刷请求
+    conn_fail = 0  # 连续连接失败计数：ComfyUI 崩溃重启后 prompt_id 永远不会出现，早退不空等
     while time.time() - started < timeout:
         try:
             h = http_get(f"/history/{prompt_id}", timeout=5)
+            conn_fail = 0
         except Exception:
+            conn_fail += 1
+            if conn_fail >= 20:
+                raise SystemExit(
+                    f"[run] 连续 {conn_fail} 次无法连接 ComfyUI，服务疑似崩溃/重启；"
+                    f"prompt_id={prompt_id}，服务恢复后先查 /history 再决定是否重提"
+                )
             time.sleep(delay)
             delay = min(delay * 1.5, 15)
             continue
@@ -270,21 +280,55 @@ def check() -> int:
     return 0 if ready else 1
 
 
+def _migrate_lines(data: dict) -> list[str]:
+    """老项目兼容：shots 缺 lines 时从 subtitle[].text 回填（一次性迁移，返回迁移的镜头 id）。"""
+    migrated = []
+    for shot in data.get("shots") or []:
+        if shot.get("lines"):
+            continue
+        texts = [str(s.get("text") or "").strip() for s in shot.get("subtitle") or []
+                 if isinstance(s, dict) and str(s.get("text") or "").strip()]
+        if texts:
+            shot["lines"] = texts
+            migrated.append(shot["id"])
+    return migrated
+
+
+def _fail_action(result: dict, shot: dict) -> str:
+    """按质检失败原因决定重出策略：多出人声先强化静默约束，缺句/含混换 seed 即可。"""
+    if result.get("extra"):
+        if qa_shot.SILENCE_BOOST not in shot["audio_prompt"]:
+            shot["audio_prompt"] = shot["audio_prompt"].rstrip() + "\n" + qa_shot.SILENCE_BOOST
+            return "多出人声 → 已在 audio_prompt 追加静默强约束并换 seed"
+        return "多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏"
+    return "缺句/含混 → 换 seed 重出"
+
+
 def run_project(shots_path: str, out_dir: str | None, timeout: int, i2v: bool,
-                only: list[str] | None, force: bool, retry: int, asr_model: str) -> None:
+                only: list[str] | None, force: bool, retry: int, asr_model: str,
+                asr_device: str = "auto", vad: bool = True) -> None:
     """一条命令跑完出片段，详见模块说明。
 
-    已通过质检的段落（04_切片视频/shot_XX.mp4 与 03_分镜/qa/shot_XX.asr.json 都在且结论为通过）
+    已通过质检的段落（04_切片视频/shot_XX.mp4 与 03_分镜/qa/shot_XX.asr.json 都在且 verdict=pass）
     默认跳过，中断后重跑同一命令即可续跑；--force 重出所选段落。重出时采用的新 seed 会写回 shots.json。
+    verdict=unchecked（无台词比对）不算通过，续跑不会跳过。
     """
     path = Path(shots_path).resolve()
     if not path.is_file():
         raise SystemExit(f"[run-project] shots.json 不存在: {path}")
     data = json.loads(path.read_text(encoding="utf-8-sig"))
+
+    migrated = _migrate_lines(data)
+    if migrated:
+        print(f"[run-project] 老项目兼容：已从 subtitle[].text 回填 lines: {migrated}", flush=True)
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
     errors, warnings = check_shots(data, i2v)
     report(errors, warnings, "[run-project]")
     if errors:
-        raise SystemExit("[run-project] shots.json 校验未通过，已停止")
+        raise SystemExit("[run-project] shots.json 校验未通过，已停止；"
+                         "老项目缺 speedup 时请在 shots.json 顶层补 "
+                         '"speedup": {"factor": 1.7}（或该项目实际倍率）后重跑')
 
     project = path.parent.parent
     out_dir = Path(out_dir).resolve() if out_dir else project / "04_切片视频"
@@ -304,20 +348,29 @@ def run_project(shots_path: str, out_dir: str | None, timeout: int, i2v: bool,
     def lines_of(shot: dict) -> list[str]:
         return [str(x) for x in shot.get("lines") or []]
 
+    def qa_passed(qa_file: Path) -> bool:
+        if not qa_file.is_file():
+            return False
+        try:
+            return json.loads(qa_file.read_text(encoding="utf-8-sig")).get("verdict") == "pass"
+        except Exception:
+            return False
+
     for shot in shots:
         sid = shot["id"]
         clip = out_dir / f"{sid}.mp4"
         qa_file = qa_dir / f"{sid}.asr.json"
-        if not force and clip.is_file() and qa_file.is_file():
-            if json.loads(qa_file.read_text(encoding="utf-8-sig")).get("verdict") == "pass":
-                print(f"[run-project] {sid} 已通过质检，跳过（--force 可重出）", flush=True)
-                continue
+        if not force and clip.is_file() and qa_passed(qa_file):
+            print(f"[run-project] {sid} 已通过质检，跳过（--force 可重出）", flush=True)
+            continue
         for attempt in range(retry + 1):
             if attempt:
+                action = _fail_action(result, shot)
                 shot["seed"] += 1
-                note = f"质检不合格，第 {attempt} 次重出，seed 改为 {shot['seed']}"
+                note = f"质检不合格，第 {attempt} 次重出（{action}），seed 改为 {shot['seed']}"
                 shot["revision"] = f"{shot['revision']}；{note}" if shot.get("revision") else note
                 save_shots()
+                print(f"[run-project] {sid} {action}", flush=True)
             wf = build(shot, data["spec"], i2v)
             if i2v:
                 frame = next((p for p in (assets / "first_frames" / shot["first_frame"],
@@ -334,11 +387,18 @@ def run_project(shots_path: str, out_dir: str | None, timeout: int, i2v: bool,
             videos = [p for p in saved if p.endswith(".mp4")]
             if not videos:
                 raise SystemExit(f"[run-project] {sid} 没有产出 mp4: {saved}")
+            if len(videos) > 1:
+                raise SystemExit(f"[run-project] {sid} 产出多个 mp4，无法确定哪个是正片: {videos}；"
+                                 "请检查 SaveVideo 节点配置")
             os.replace(videos[0], clip)
-            result = qa_shot.run(clip, lines_of(shot), qa_dir, asr_model)
+            result = qa_shot.run(clip, lines_of(shot), qa_dir, asr_model,
+                                 device=asr_device, vad=vad)
             for s in result["segments"]:
                 print(f"[run-project]   {s['start']:.2f}–{s['end']:.2f}  {s['text']}", flush=True)
             if result["verdict"] == "pass":
+                break
+            if result["verdict"] == "unchecked":
+                print(f"[run-project] {sid} 未做台词质检（缺 lines），请人工听一遍；不算通过", flush=True)
                 break
             for r in result["reasons"]:
                 print(f"[run-project] {sid} 不通过：{r}", flush=True)
@@ -346,17 +406,27 @@ def run_project(shots_path: str, out_dir: str | None, timeout: int, i2v: bool,
             raise SystemExit(f"[run-project] {sid} 连续 {retry + 1} 次质检不合格，已停止；"
                              f"调整提示词后用 --only {sid} 重跑")
 
-    # 整体变速：编号跟随 shots.json 的镜头顺序；变速后再听写一次，作为字幕时间依据
+    # 整体变速：编号跟随 shots.json 的镜头顺序；变速后再听写一次，作为字幕时间依据。
+    # --only 时只刷新所选镜头的 fast 段；fast 段已存在、听写通过且比源片新时跳过（续跑不重复编码）。
     fast_dir = out_dir / "fast"
     fast_dir.mkdir(parents=True, exist_ok=True)
     factor = data["speedup"]["factor"]
     for i, shot in enumerate(data["shots"], 1):
-        clip = out_dir / f"{shot['id']}.mp4"
+        sid = shot["id"]
+        if only and sid not in only:
+            continue
+        clip = out_dir / f"{sid}.mp4"
         if not clip.is_file():
-            raise SystemExit(f"[run-project] 缺少 {clip}，无法完成变速；用 --only {shot['id']} 生成后重跑")
+            raise SystemExit(f"[run-project] 缺少 {clip}，无法完成变速；用 --only {sid} 生成后重跑")
         dst = fast_dir / f"fast_{i:02d}.mp4"
+        fast_qa = qa_dir / f"fast_{i:02d}.asr.json"
+        if (not force and dst.is_file() and qa_passed(fast_qa)
+                and dst.stat().st_mtime >= clip.stat().st_mtime):
+            print(f"[run-project] {dst.name} 已变速且听写通过，跳过", flush=True)
+            continue
         speed_up(clip, dst, factor, ffmpeg)
-        qa_shot.run(dst, lines_of(shot), qa_dir, asr_model, make_sheet=False)
+        qa_shot.run(dst, lines_of(shot), qa_dir, asr_model, make_sheet=False,
+                    device=asr_device, vad=vad)
         print(f"[run-project] 已变速并听写 {dst}", flush=True)
     print(f"[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py {path}")
 
@@ -381,6 +451,9 @@ def main():
     rp.add_argument("--retry", type=int, default=1, help="质检不合格时最多重出次数")
     rp.add_argument("--timeout", type=int, default=5400)
     rp.add_argument("--asr-model", default="medium", help="faster-whisper 模型，默认 medium")
+    rp.add_argument("--asr-device", default="auto", choices=["auto", "cuda", "cpu"],
+                    help="听写设备；与 ComfyUI 抢显存时用 cpu")
+    rp.add_argument("--no-vad", action="store_true", help="关闭 VAD 静默过滤（对照误杀时用）")
     args = ap.parse_args()
 
     if args.cmd == "check":
@@ -395,7 +468,8 @@ def main():
         run_workflow(args.workflow, args.out, args.timeout)
     elif args.cmd == "run-project":
         run_project(args.shots, args.out, args.timeout, args.i2v, args.only,
-                    args.force, args.retry, args.asr_model)
+                    args.force, args.retry, args.asr_model, args.asr_device,
+                    not args.no_vad)
     else:
         ap.print_help()
 

@@ -1,11 +1,14 @@
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
 
+from bridge import _fail_action, _migrate_lines  # noqa: E402
 from build_workflows import build  # noqa: E402
-from edit_plan import build_plan, render_markdown, wrap_line  # noqa: E402
+from edit_plan import _next_round, build_plan, render_markdown, wrap_line  # noqa: E402
 from storyboard import validate_cards  # noqa: E402
 
 DUR = {"shot_01": 5.88, "shot_02": 5.88, "shot_03": 5.88}
@@ -115,6 +118,78 @@ class BuildWorkflowTest(unittest.TestCase):
         shot = {"id": "shot_01", "seed": 7, "kf_prompt": "k", "motion_prompt": "m", "audio_prompt": "a"}
         with self.assertRaises(SystemExit):
             build(shot, self.SPEC, True)
+
+
+class TailSubtitleTest(unittest.TestCase):
+    def test_tail_subtitle_wrapped_into_plan_and_md(self):
+        d = data()
+        d["tail_subtitle"] = "能送兄弟的澡堂子，才是好澡堂子。"
+        plan = build_plan(d, DUR, ASR, "门头尾卡_720x1280.jpg")
+        self.assertIn("subtitle", plan["tail_card"])
+        md = render_markdown(plan, "p", "final_p_720P.mp4", None)
+        self.assertIn("尾卡字幕", md)
+        self.assertIn("不配语音", md)
+
+    def test_no_tail_subtitle_no_block(self):
+        plan = build_plan(data(), DUR, ASR, "门头尾卡_720x1280.jpg")
+        self.assertNotIn("subtitle", plan["tail_card"])
+        self.assertNotIn("尾卡字幕", render_markdown(plan, "p", "f.mp4", None))
+
+
+class NextRoundTest(unittest.TestCase):
+    def test_first_round_is_one(self):
+        with tempfile.TemporaryDirectory() as td:
+            self.assertEqual(_next_round(Path(td)), 1)
+
+    def test_increments_from_existing_request(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td)
+            (p / "jianying_request.json").write_text(
+                json.dumps({"requestId": "edit-20261216-001"}), encoding="utf-8")
+            self.assertEqual(_next_round(p), 2)
+
+    def test_increments_from_archived_md(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td)
+            (p / "剪辑需求_003.md").write_text("x", encoding="utf-8")
+            self.assertEqual(_next_round(p), 4)
+
+
+class MigrateLinesTest(unittest.TestCase):
+    def test_backfills_from_subtitle(self):
+        d = {"shots": [
+            {"id": "shot_01", "subtitle": [{"time": "0.7-3.8", "text": "睡一觉，这身乏能好吗？"},
+                                            {"time": "4.6-9.0", "text": "睡是关机，得先泡开再按散。"}]},
+            {"id": "shot_02", "lines": ["已有台词"]},
+        ]}
+        migrated = _migrate_lines(d)
+        self.assertEqual(migrated, ["shot_01"])
+        self.assertEqual(d["shots"][0]["lines"], ["睡一觉，这身乏能好吗？", "睡是关机，得先泡开再按散。"])
+        self.assertEqual(d["shots"][1]["lines"], ["已有台词"])
+
+    def test_no_subtitle_no_migration(self):
+        d = {"shots": [{"id": "shot_01"}]}
+        self.assertEqual(_migrate_lines(d), [])
+        self.assertNotIn("lines", d["shots"][0])
+
+
+class FailActionTest(unittest.TestCase):
+    def test_extra_voice_boosts_silence_once(self):
+        shot = {"audio_prompt": "Audio: A says line one."}
+        result = {"extra": [{"start": 3.0, "end": 5.0, "text": "含混人声"}]}
+        action = _fail_action(result, shot)
+        self.assertIn("静默", action)
+        self.assertIn("COMPLETE SILENCE", shot["audio_prompt"])
+        boosted = shot["audio_prompt"]
+        action2 = _fail_action(result, shot)
+        self.assertEqual(shot["audio_prompt"], boosted)  # 不重复追加
+        self.assertIn("仍复现", action2)
+
+    def test_missing_line_keeps_prompt(self):
+        shot = {"audio_prompt": "Audio: A says line one."}
+        action = _fail_action({"extra": []}, shot)
+        self.assertIn("换 seed", action)
+        self.assertEqual(shot["audio_prompt"], "Audio: A says line one.")
 
 
 class StoryboardTest(unittest.TestCase):

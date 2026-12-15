@@ -18,7 +18,9 @@
 """
 import argparse
 import pathlib
+import shutil
 import subprocess
+import tempfile
 
 from ffmpeg_path import require_ffmpeg
 
@@ -46,8 +48,9 @@ def main():
     if hold <= 0:
         raise SystemExit("total 必须大于 cut + dissolve")
 
-    # 取坏动画开始前的一帧干净画面做静帧底座
-    base = dst.parent / "_brandcard_base.png"
+    # 取坏动画开始前的一帧干净画面做静帧底座（独立临时目录，避免并发互相覆盖）
+    work = pathlib.Path(tempfile.mkdtemp(prefix="brandcard_"))
+    base = work / "_brandcard_base.png"
     subprocess.run([
         ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
         "-ss", f"{cut - 0.05}", "-i", str(src), "-frames:v", "1", str(base),
@@ -76,7 +79,10 @@ def main():
         "-movflags", "+faststart", str(dst),
     ]
     print(f"[brandcard] cut {cut}s / dissolve {d}s / hold {hold:.2f}s / total {total}s / gain {a.gain}")
-    subprocess.run(cmd, check=True)
+    try:
+        subprocess.run(cmd, check=True)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
     print("[brandcard] output:", dst, dst.stat().st_size, "bytes")
 
 

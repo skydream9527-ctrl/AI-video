@@ -15,6 +15,7 @@
 import argparse
 import pathlib
 import subprocess
+import tempfile
 
 from ffmpeg_path import require_ffmpeg
 
@@ -39,7 +40,9 @@ def main():
     if a.freeze:
         # 本机 ffmpeg 3.0.1 无 tpad / loop 滤镜，改为抽一帧静图 + 双输入 concat
         st, d = a.fade_start, a.fade_duration
-        frame = dst.parent / "_tail_frame.png"
+        # 独立临时目录：避免固定文件名在并发/多项目时互相覆盖（同 local_finish 的 P2-1 修复）
+        work = pathlib.Path(tempfile.mkdtemp(prefix="tail_"))
+        frame = work / "_tail_frame.png"
         subprocess.run([
             ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
             "-ss", f"{st + 0.04}", "-i", str(src), "-frames:v", "1", str(frame),
@@ -66,7 +69,12 @@ def main():
         "-movflags", "+faststart", str(dst),
     ]
     print(f"[local_tail_v2] fade {a.fade_start}+{a.fade_duration}s / gain {a.gain} / freeze={a.freeze}")
-    subprocess.run(cmd, check=True)
+    try:
+        subprocess.run(cmd, check=True)
+    finally:
+        if a.freeze:
+            import shutil
+            shutil.rmtree(work, ignore_errors=True)
     print("[local_tail_v2] output:", dst, dst.stat().st_size, "bytes")
 
 

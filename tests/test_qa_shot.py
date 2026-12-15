@@ -58,6 +58,21 @@ class MatchLinesTest(unittest.TestCase):
     def test_normalize(self):
         self.assertEqual(normalize("哎，比筋斗云还飘！ OK"), "哎比筋斗云还飘ok")
 
+    def test_similar_short_lines_do_not_steal_one_segment(self):
+        # 两句相似短台词 + 两个片段：时序约束保证各认领一个，不把后一个片段误判「多出人声」
+        lines = ["师傅手艺好", "师傅手法好"]
+        segs = [seg(1.0, 2.5, "师傅手艺好"), seg(4.0, 5.5, "师傅手法好")]
+        m = match_lines(lines, segs)
+        self.assertEqual([x["matched"] for x in m["matches"]], [True, True])
+        self.assertEqual([x["segment"] for x in m["matches"]], [0, 1])
+        self.assertEqual(m["extra"], [])
+
+    def test_segment_claimed_by_at_most_two_lines(self):
+        # 一个片段最多被两句认领（听写合并短句），第三句不能再来抢
+        lines = ["好啊", "好啊", "好啊"]
+        m = match_lines(lines, [seg(1.0, 3.0, "好啊好啊")])
+        self.assertEqual([x["matched"] for x in m["matches"]], [True, True, False])
+
 
 class ParseOutTimeTest(unittest.TestCase):
     def test_clock_format(self):

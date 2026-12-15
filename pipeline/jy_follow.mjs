@@ -20,7 +20,9 @@ try {
   await client.handshake();
   const deadline = Date.now() + maxSeconds * 1000;
   let last = '';
-  for (let i = 0; i < 400 && Date.now() < deadline; i++) {
+  // 迭代上限按 deadline 与最小轮询间隔(1s)推导，不再用固定 400 次让 maxSeconds 形同虚设
+  const maxIters = Math.ceil(maxSeconds) + 10;
+  for (let i = 0; i < maxIters && Date.now() < deadline; i++) {
     const sc = await client.callTool('get_task', { kind, taskId, cursor });
     const events = (sc.events || [])
       .map(e => `${e.status || ''}:${e.message || ''}`)

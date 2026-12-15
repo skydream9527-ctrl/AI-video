@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import pathlib
 import shutil
 import subprocess
@@ -27,7 +28,22 @@ import tempfile
 
 from ffmpeg_path import find_ffmpeg
 
-FONT_SRC = pathlib.Path(r"C:\Windows\Fonts\simhei.ttf")
+
+def find_font(explicit: str | None = None) -> pathlib.Path | None:
+    """字幕字体统一探测：--font 参数 → FONT 环境变量 → 系统常见中文字体 → 项目自带副本。
+
+    与 ffmpeg_path 同一套「显式覆盖 → 探测」模式，消除硬编码 C:\\Windows\\Fonts。
+    """
+    candidates = [explicit, os.environ.get("FONT")]
+    windir = os.environ.get("WINDIR", r"C:\Windows")
+    fonts = pathlib.Path(windir) / "Fonts"
+    candidates += [str(fonts / n) for n in ("simhei.ttf", "msyh.ttc", "simsun.ttc")]
+    # 仓库/项目自带字体副本（换机或精简系统兜底）：脚本同级 fonts/ 目录
+    candidates += [str(p) for p in sorted((pathlib.Path(__file__).parent / "fonts").glob("*.tt[fc]"))]
+    for c in candidates:
+        if c and pathlib.Path(c).is_file():
+            return pathlib.Path(c)
+    return None
 
 
 def probe_has_audio(ffmpeg: str, src: pathlib.Path) -> bool:
@@ -76,6 +92,8 @@ def main():
     ap.add_argument("--fontsize", type=int, default=36)
     ap.add_argument("--boxalpha", default="0.30", help="字幕底衬不透明度 0~1")
     ap.add_argument("--ffmpeg", default=None, help="显式指定 ffmpeg.exe，优先于 PATH/环境变量")
+    ap.add_argument("--font", default=None,
+                    help="字幕字体文件；缺省按 FONT 环境变量 → 系统 simhei/msyh/simsun → pipeline/fonts/ 探测")
     ap.add_argument("--keep-work", action="store_true", help="保留临时工作目录（默认成功后清理）")
     a = ap.parse_args()
 
@@ -91,14 +109,20 @@ def main():
         raise SystemExit(f"[local_finish] input not found: {src}")
     # utf-8-sig 同时兼容带/不带 BOM 的文件（Windows 记事本默认可能写 BOM）
     subs = validate_subs(json.loads(pathlib.Path(a.subs).read_text(encoding="utf-8-sig")))
-    if not FONT_SRC.is_file():
-        raise SystemExit(f"[local_finish] 字体不存在: {FONT_SRC}")
+    font_src = find_font(a.font)
+    if not font_src:
+        raise SystemExit(
+            "[local_finish] 未找到中文字体：用 --font 指定 ttf/ttc，或设置环境变量 FONT，"
+            "或把字体放进 pipeline/fonts/"
+        )
     dst.parent.mkdir(parents=True, exist_ok=True)
 
     has_audio = probe_has_audio(ffmpeg, src)
     work = pathlib.Path(tempfile.mkdtemp(prefix="finish_"))
     try:
-        shutil.copyfile(FONT_SRC, work / "simhei.ttf")
+        # drawtext 按扩展名识别字体格式，保留原后缀（ttc 也能被 freetype 读取）
+        font_name = "subfont" + font_src.suffix.lower()
+        shutil.copyfile(font_src, work / font_name)
 
         # 等比缩放到 720x1280 画布内，不足处黑边补齐，避免非 9:16 源被强行拉伸变形。
         # pad 偏移用 (目标-输入)/2 显式表达式而非 -1：旧版 ffmpeg（本机 bilibili 3.0.1）
@@ -112,7 +136,7 @@ def main():
             tf = work / f"sub_{i}.txt"
             tf.write_text(str(s["text"]), encoding="utf-8")
             parts.append(
-                "drawtext=fontfile=simhei.ttf"
+                f"drawtext=fontfile={font_name}"
                 f":textfile=sub_{i}.txt"
                 f":fontsize={a.fontsize}"
                 ":fontcolor=white"
@@ -144,7 +168,7 @@ def main():
             "-movflags", "+faststart",
             str(dst),
         ]
-        print(f"[local_finish] {len(subs)} 条字幕 / 淡出 {a.fade_start}s 起 {a.fade_duration}s / "
+        print(f"[local_finish] {len(subs)} 条字幕 / 字体 {font_src.name} / 淡出 {a.fade_start}s 起 {a.fade_duration}s / "
               f"增益 {a.gain if has_audio else 'N/A'} / 临时目录 {work}")
         subprocess.run(cmd, cwd=str(work), check=True)
         print("[local_finish] output:", dst, dst.stat().st_size, "bytes")
