@@ -7,7 +7,7 @@ ComfyUI（MiniMax H3 音视频联合生成）+ 剪映专业版（MCP 自动化�
 
 | 依赖 | 要求 | 本机说明 |
 |---|---|---|
-| Python | ≥ 3.10（脚本仅用标准库，无 pip 依赖，见 `requirements.txt`） | ComfyUI 自带 venv 可直接用 |
+| Python | ≥ 3.10（出片与收尾脚本仅用标准库；质检听写另需 `faster-whisper`，见 `requirements.txt`） | 流水线在 Windows 台式机运行；ComfyUI 自带 venv 可直接用 |
 | Node.js | ≥ 18（剪映 MCP 脚本为 ESM，见 `package.json`） | 任意 Node 18+ 即可 |
 | Git | 任意近期版本 | 版本管理与 GitHub 同步 |
 | ffmpeg | 含 libx264/aac | 自动探测：`FFMPEG` 环境变量 → PATH → 剪映目录 → bilibili 目录；`python pipeline/ffmpeg_path.py` 可查看当前命中 |
@@ -19,8 +19,11 @@ ComfyUI（MiniMax H3 音视频联合生成）+ 剪映专业版（MCP 自动化�
 ```
 pipeline/
   bridge.py            # ComfyUI(HTTP) ↔ 剪映(MCP) 桥接：check/stage/run/剪映任务
-  ffmpeg_path.py       # ffmpeg 统一探测（所有本地脚本共用，消除硬编码）
-  build_workflows.py   # shots.json -> H3 ComfyUI API 工作流（T2V / I2V，全项目唯一入口）
+  ffmpeg_path.py       # ffmpeg 统一探测与时长读取（所有本地脚本共用，消除硬编码）
+  build_workflows.py   # shots.json -> H3 ComfyUI API 工作流（T2V / I2V，全项目唯一入口，生成前自动校验）
+  check_shots.py       # shots.json 校验：帧数网格、变速倍率、提示词与人物描述是否逐字一致
+  qa_shot.py           # 逐段质检：ASR 听写比对台词（缺句 / 含混 / 多出人声）+ 抽帧拼图
+  edit_plan.py         # 按变速后素材实测时长与听写结果自动算剪辑计划，生成剪辑需求与剪映请求文件
   storyboard.py        # 剧情卡 -> 9/16 幅设定图 -> H3 首帧（新前置流程）
   local_finish.py      # 烧字幕 + 片尾淡出 + 720x1280 + 电平校准（v1/v2 已合并）
   local_tail_v2.py     # 片尾定格淡出（剪映动画残影兜底）
@@ -33,6 +36,7 @@ pipeline/
   jy_tools.mjs         # 查看 MCP 工具清单与 schema
   templates/           # 剧情卡模板与 9 宫格示例
   docs/                # 流程文档（剧情卡设定图工作流等）
+tests/                 # 单元测试：python -m unittest discover -s tests（不需要 ComfyUI / 剪映 / ffmpeg）
 视频项目/00X_…/        # 每条视频一个目录：01 脚本 / 02 素材 / 03 分镜 / 04 切片 /
                        # 05 工作流(shots.json) / 06 剪映工程 / 07 交付
 ```
@@ -44,8 +48,8 @@ brief / 口播脚本
   → ① 剧情卡 story_cards.json（人物卡 + 场景卡 + 9/16 剧情格）
   → ② 设定图 9 或 16 幅（Trae GenerateImage 或本地 Z-Image-Turbo），sheet 拼图质检
   → ③ storyboard.py link 裁成 544×960 首帧并回写 shots.json
-  → ④ build_workflows.py --i2v 生成 H3 工作流，bridge.py run 串行出片
-  → ⑤ 剪映拼接/字幕/BGM（jy_mcp/jy_follow/jy_export）
+  → ④ build_workflows.py --i2v 生成 H3 工作流；bridge.py run-project 串行出片、逐段听写质检、整体变速
+  → ⑤ edit_plan.py 自动算出剪辑计划并生成剪辑需求，剪映拼接/字幕/BGM（jy_mcp/jy_follow/jy_export）
   → ⑥ local_finish.py 等本地兜底收尾 → 07_交付
 ```
 
@@ -67,12 +71,25 @@ python pipeline/storyboard.py sheet <项目>/02_剧情卡/story_cards.json --ima
 python pipeline/storyboard.py link  <项目>/02_剧情卡/story_cards.json --images-dir <项目>/02_剧情卡/设定图 --shots <项目>/05_ComfyUI工作流/shots.json
 
 # H3 工作流与出片
+python pipeline/check_shots.py <项目>/05_ComfyUI工作流/shots.json --i2v
 python pipeline/build_workflows.py --shots <项目>/05_ComfyUI工作流/shots.json --i2v
 python pipeline/bridge.py stage <首帧.jpg>
 python pipeline/bridge.py run <wf_api.json> --out <项目>/04_切片视频 --timeout 5400
 
-# 本地收尾（--gain 负值必须写等号：--gain=-2.5dB）
-python pipeline/local_finish.py <干净画面.mp4> <字幕表.json> <输出.mp4> --fade-start 29.0
+# 一条命令跑完出片段：上传首帧 → 串行出片 → 逐段听写质检（不合格换 seed 重出）→ 1.7x 变速 → 变速后听写
+# 已通过质检的段落自动跳过，中断后重跑同一命令即可续跑
+python pipeline/bridge.py run-project <项目>/05_ComfyUI工作流/shots.json --i2v
+python pipeline/bridge.py run-project <项目>/05_ComfyUI工作流/shots.json --i2v --only shot_03 --force  # 只重出一段
+
+# 单独质检一段（听写结果与抽帧拼图写入 <项目>/03_分镜/qa/）
+python pipeline/qa_shot.py <项目>/04_切片视频/fast/fast_01.mp4 --shots <项目>/05_ComfyUI工作流/shots.json --shot shot_01
+
+# 剪辑计划：按变速后素材实测时长 + 听写结果算出叠化点、字幕时间表、BGM 区间、尾卡区间，
+# 生成 <项目>/06_剪辑工程/ 下的 edit_plan.json、剪辑需求.md、jianying_request.json
+python pipeline/edit_plan.py <项目>/05_ComfyUI工作流/shots.json
+
+# 本地收尾（--gain 负值必须写等号：--gain=-2.5dB；--fade-start 按成片实际时长填，约成片结尾前 1.0 秒）
+python pipeline/local_finish.py <干净画面.mp4> <字幕表.json> <输出.mp4> --fade-start 18.65
 ```
 
 ## Skill 与文档资产（随仓库同步）
@@ -99,4 +116,8 @@ python pipeline/local_finish.py <干净画面.mp4> <字幕表.json> <输出.mp4>
 - 生成类媒体（mp4/wav/抽帧/过程稿）不进 git，只跟踪代码、`shots.json`、剧情卡、工作流 JSON 与文档（见 `.gitignore`）；
 - 根目录 `全流程汇总_流程_日志_提示词.md` 为旧机器历史归档，路径已失效，仅作经验参考；
 - 检查与修复记录见 `项目检查报告_20261213.md`；
+- 变速倍率只写在 `shots.json` 的 `speedup.factor`：`bridge.py run-project` 直接读取它，剪辑需求里的每段时长、叠化点、
+  字幕时间、BGM 区间都由 `edit_plan.py` 按实测自动计算，不要再手算后写进文档；
+- 字幕由剪映文字轨出，`qa_shot.py` 的听写结果只用来检查台词和提供字幕时间，本地烧字幕（`local_finish.py`）仅作兜底；
+- 段尾默认秒数已改为必填参数（`--fade-start` / `--cut` / `--total`），按每条片子的实际时长填写；
 - `本地归档_E-video/` 是另一台工作区的历史资产归档，与主干口径（剧情卡前置、1.7x 变速、`视频项目/00X_` 编号）不混用；其中的绝对路径与失效路径仅作历史记录。

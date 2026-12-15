@@ -28,9 +28,9 @@ def main():
     ap.add_argument("src")
     ap.add_argument("card")
     ap.add_argument("dst")
-    ap.add_argument("--cut", type=float, default=29.4, help="保留剪映画面的截止秒（坏动画开始前）")
+    ap.add_argument("--cut", type=float, required=True, help="保留剪映画面的截止秒（坏动画开始前）")
     ap.add_argument("--dissolve", type=float, default=0.3)
-    ap.add_argument("--total", type=float, default=32.5)
+    ap.add_argument("--total", type=float, required=True, help="成片总时长（秒）")
     ap.add_argument("--gain", default="-2dB")
     a = ap.parse_args()
 

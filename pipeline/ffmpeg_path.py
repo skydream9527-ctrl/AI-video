@@ -70,6 +70,30 @@ def require_ffmpeg() -> str:
     return exe
 
 
+def parse_out_time(progress: str) -> float:
+    """从 ffmpeg -progress 输出取最后一个 out_time（HH:MM:SS.ffffff 或微秒整数），返回秒。"""
+    value = None
+    for line in progress.splitlines():
+        if line.startswith("out_time="):
+            value = line.split("=", 1)[1].strip()
+    if not value:
+        raise SystemExit("[ffmpeg] 未能读取时长，请确认 ffmpeg 能正常解码该文件")
+    if ":" in value:
+        h, m, s = value.split(":")
+        return int(h) * 3600 + int(m) * 60 + float(s)
+    return int(value) / 1_000_000
+
+
+def probe_duration(ffmpeg: str, media: str) -> float:
+    """解码一遍视频流，得到实际时长（秒）；不依赖独立的 ffprobe。"""
+    p = subprocess.run(
+        [ffmpeg, "-hide_banner", "-nostats", "-i", str(media), "-map", "0:v:0",
+         "-f", "null", "-progress", "pipe:1", "-"],
+        capture_output=True, text=True, timeout=1800,
+    )
+    return round(parse_out_time(p.stdout), 3)
+
+
 if __name__ == "__main__":
     # 供 shell 脚本取路径：FF=$(python pipeline/ffmpeg_path.py)
     print(require_ffmpeg())

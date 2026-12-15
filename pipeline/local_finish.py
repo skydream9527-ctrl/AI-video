@@ -66,7 +66,8 @@ def main():
     ap.add_argument("src", help="剪映导出的无字幕干净画面 mp4")
     ap.add_argument("subs", help="字幕表 JSON（start/end/text）")
     ap.add_argument("dst", help="输出 mp4 路径")
-    ap.add_argument("--fade-start", type=float, default=29.0)
+    ap.add_argument("--fade-start", type=float, required=True,
+                    help="片尾淡出开始的秒数，按成片实际时长填（约成片结尾前 1.0 秒）")
     ap.add_argument("--fade-duration", type=float, default=0.5)
     ap.add_argument(
         "--gain", default="-1.2dB",

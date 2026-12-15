@@ -16,6 +16,8 @@ import argparse
 import json
 from pathlib import Path
 
+from check_shots import check, report
+
 
 def build(shot: dict, spec: dict, i2v: bool) -> dict:
     prompt = "\n\n".join([
@@ -88,6 +90,11 @@ def main() -> None:
             spec[key] = val
     if spec["frames"] % 17 != 5:
         raise SystemExit(f"frames 必须落在 17k+5 网格，当前 {spec['frames']}")
+
+    errors, warnings = check(data, i2v=a.i2v, need_speedup=False)
+    report(errors, warnings, "[build]")
+    if errors:
+        raise SystemExit("[build] shots.json 校验未通过，已停止；修正后重跑")
 
     for shot in data["shots"]:
         if a.only and shot["id"] not in a.only:

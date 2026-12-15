@@ -14,7 +14,10 @@
   stage <file>                   上传素材到 ComfyUI 的 input/（返回可用文件名）
   run <workflow_api.json>        提交 API 格式工作流，等待完成并下载产物
                                  --out DIR  产物目录（默认 ./pipeline/output）
-                                 --timeout  轮询上限秒数（默认 1800）
+                                 --timeout  轮询上限秒数（默认 5400）
+  run-project <shots.json>      一条命令跑完出片段：上传首帧 → 串行出片 → 逐段听写质检
+                                 （不合格换 seed 重出）→ 整体变速 → 变速后听写，可中断续跑
+                                 --i2v --only <id...> --force --retry N --timeout 秒
 
 环境变量：COMFYUI_URL（默认 http://127.0.0.1:8188）
 """
@@ -30,7 +33,12 @@ import uuid
 from pathlib import Path
 from urllib import error, parse, request
 
-from ffmpeg_path import find_ffmpeg  # noqa: F401  保留 bridge.find_ffmpeg 兼容旧调用
+from ffmpeg_path import find_ffmpeg, require_ffmpeg  # noqa: F401  保留 bridge.find_ffmpeg 兼容旧调用
+
+from build_workflows import build
+from check_shots import check as check_shots, report
+from local_speedup import speed_up
+import qa_shot
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -262,6 +270,97 @@ def check() -> int:
     return 0 if ready else 1
 
 
+def run_project(shots_path: str, out_dir: str | None, timeout: int, i2v: bool,
+                only: list[str] | None, force: bool, retry: int, asr_model: str) -> None:
+    """一条命令跑完出片段，详见模块说明。
+
+    已通过质检的段落（04_切片视频/shot_XX.mp4 与 03_分镜/qa/shot_XX.asr.json 都在且结论为通过）
+    默认跳过，中断后重跑同一命令即可续跑；--force 重出所选段落。重出时采用的新 seed 会写回 shots.json。
+    """
+    path = Path(shots_path).resolve()
+    if not path.is_file():
+        raise SystemExit(f"[run-project] shots.json 不存在: {path}")
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    errors, warnings = check_shots(data, i2v)
+    report(errors, warnings, "[run-project]")
+    if errors:
+        raise SystemExit("[run-project] shots.json 校验未通过，已停止")
+
+    project = path.parent.parent
+    out_dir = Path(out_dir).resolve() if out_dir else project / "04_切片视频"
+    qa_dir = project / "03_分镜" / "qa"
+    assets = project / "02_素材"
+    ffmpeg = require_ffmpeg()
+    if not comfy_status()["ok"]:
+        raise SystemExit("[run-project] ComfyUI 服务未启动，先跑 check 确认")
+
+    shots = [s for s in data["shots"] if not only or s["id"] in only]
+    if not shots:
+        raise SystemExit(f"[run-project] --only 没有匹配到任何镜头: {only}")
+
+    def save_shots() -> None:
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    def lines_of(shot: dict) -> list[str]:
+        return [str(x) for x in shot.get("lines") or []]
+
+    for shot in shots:
+        sid = shot["id"]
+        clip = out_dir / f"{sid}.mp4"
+        qa_file = qa_dir / f"{sid}.asr.json"
+        if not force and clip.is_file() and qa_file.is_file():
+            if json.loads(qa_file.read_text(encoding="utf-8-sig")).get("verdict") == "pass":
+                print(f"[run-project] {sid} 已通过质检，跳过（--force 可重出）", flush=True)
+                continue
+        for attempt in range(retry + 1):
+            if attempt:
+                shot["seed"] += 1
+                note = f"质检不合格，第 {attempt} 次重出，seed 改为 {shot['seed']}"
+                shot["revision"] = f"{shot['revision']}；{note}" if shot.get("revision") else note
+                save_shots()
+            wf = build(shot, data["spec"], i2v)
+            if i2v:
+                frame = next((p for p in (assets / "first_frames" / shot["first_frame"],
+                                         assets / shot["first_frame"]) if p.is_file()), None)
+                if frame is None:
+                    raise SystemExit(f"[run-project] 首帧不存在: {shot['first_frame']}（02_素材 或 02_素材/first_frames）")
+                res = stage(str(frame))
+                # 同名文件重复上传时 ComfyUI 可能改名，LoadImage 必须用上传后返回的名字
+                wf["16"]["inputs"]["image"] = "/".join(p for p in (res.get("subfolder"), res.get("name")) if p)
+            wf_path = path.parent / f"wf_{'h3_i2v' if i2v else 'h3_t2v'}_{sid}_api.json"
+            wf_path.write_text(json.dumps(wf, ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"[run-project] {sid} 第 {attempt + 1} 次生成，seed {shot['seed']}", flush=True)
+            saved = run_workflow(str(wf_path), str(out_dir), timeout)
+            videos = [p for p in saved if p.endswith(".mp4")]
+            if not videos:
+                raise SystemExit(f"[run-project] {sid} 没有产出 mp4: {saved}")
+            os.replace(videos[0], clip)
+            result = qa_shot.run(clip, lines_of(shot), qa_dir, asr_model)
+            for s in result["segments"]:
+                print(f"[run-project]   {s['start']:.2f}–{s['end']:.2f}  {s['text']}", flush=True)
+            if result["verdict"] == "pass":
+                break
+            for r in result["reasons"]:
+                print(f"[run-project] {sid} 不通过：{r}", flush=True)
+        else:
+            raise SystemExit(f"[run-project] {sid} 连续 {retry + 1} 次质检不合格，已停止；"
+                             f"调整提示词后用 --only {sid} 重跑")
+
+    # 整体变速：编号跟随 shots.json 的镜头顺序；变速后再听写一次，作为字幕时间依据
+    fast_dir = out_dir / "fast"
+    fast_dir.mkdir(parents=True, exist_ok=True)
+    factor = data["speedup"]["factor"]
+    for i, shot in enumerate(data["shots"], 1):
+        clip = out_dir / f"{shot['id']}.mp4"
+        if not clip.is_file():
+            raise SystemExit(f"[run-project] 缺少 {clip}，无法完成变速；用 --only {shot['id']} 生成后重跑")
+        dst = fast_dir / f"fast_{i:02d}.mp4"
+        speed_up(clip, dst, factor, ffmpeg)
+        qa_shot.run(dst, lines_of(shot), qa_dir, asr_model, make_sheet=False)
+        print(f"[run-project] 已变速并听写 {dst}", flush=True)
+    print(f"[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py {path}")
+
+
 def main():
     ap = argparse.ArgumentParser(description="ComfyUI <-> 剪映 打通层")
     sub = ap.add_subparsers(dest="cmd")
@@ -272,7 +371,16 @@ def main():
     rn = sub.add_parser("run", help="提交 API 工作流并取回产物")
     rn.add_argument("workflow")
     rn.add_argument("--out", default=str(Path(__file__).parent / "output"))
-    rn.add_argument("--timeout", type=int, default=1800)
+    rn.add_argument("--timeout", type=int, default=5400)
+    rp = sub.add_parser("run-project", help="一条命令跑完出片段（出片/质检/变速）")
+    rp.add_argument("shots", help="shots.json 路径（唯一数据源）")
+    rp.add_argument("--out", default=None, help="产物目录，默认 <项目>/04_切片视频")
+    rp.add_argument("--i2v", action="store_true", help="以 first_frame 作首帧（图生视频）")
+    rp.add_argument("--only", nargs="*", default=None, help="只处理这些镜头 id")
+    rp.add_argument("--force", action="store_true", help="重出已通过质检的所选镜头")
+    rp.add_argument("--retry", type=int, default=1, help="质检不合格时最多重出次数")
+    rp.add_argument("--timeout", type=int, default=5400)
+    rp.add_argument("--asr-model", default="medium", help="faster-whisper 模型，默认 medium")
     args = ap.parse_args()
 
     if args.cmd == "check":
@@ -285,6 +393,9 @@ def main():
         if not comfy_status()["ok"]:
             raise SystemExit("[run] ComfyUI 服务未启动，先跑 check 确认")
         run_workflow(args.workflow, args.out, args.timeout)
+    elif args.cmd == "run-project":
+        run_project(args.shots, args.out, args.timeout, args.i2v, args.only,
+                    args.force, args.retry, args.asr_model)
     else:
         ap.print_help()
 

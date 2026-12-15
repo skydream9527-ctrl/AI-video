@@ -23,7 +23,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("src")
     ap.add_argument("dst")
-    ap.add_argument("--fade-start", type=float, default=29.5)
+    ap.add_argument("--fade-start", type=float, required=True, help="片尾淡出开始的秒数，按成片实际时长填")
     ap.add_argument("--fade-duration", type=float, default=0.5)
     ap.add_argument("--gain", default="-2dB")
     ap.add_argument("--freeze", action="store_true")
