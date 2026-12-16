@@ -41,6 +41,7 @@ from build_workflows import build
 from check_shots import check as check_shots, report
 from local_speedup import speed_up
 import qa_shot
+import runlog
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -107,7 +108,8 @@ def stage(path: str) -> dict:
     return res
 
 
-def run_workflow(workflow_path: str, out_dir: str, timeout: int) -> list:
+def run_workflow(workflow_path: str, out_dir: str, timeout: int, meta: dict | None = None) -> list:
+    """meta 传入 dict 时回写 prompt_id 等事实（供 runlog 记录），不改变返回值。"""
     p = Path(workflow_path)
     wf = json.loads(p.read_text(encoding="utf-8-sig"))
     # 允许外层包一层 {"prompt": {...}}
@@ -130,6 +132,8 @@ def run_workflow(workflow_path: str, out_dir: str, timeout: int) -> list:
     if not prompt_id:
         raise SystemExit(f"[run] 提交成功但无 prompt_id: {submitted}")
     print(f"[run] 已提交 prompt_id={prompt_id}", flush=True)
+    if meta is not None:
+        meta["prompt_id"] = prompt_id
 
     started = time.time()
     history = None
@@ -307,15 +311,41 @@ def _fail_action(result: dict, shot: dict) -> str:
 def run_project(shots_path: str, out_dir: str | None, timeout: int, i2v: bool,
                 only: list[str] | None, force: bool, retry: int, asr_model: str,
                 asr_device: str = "auto", vad: bool = True) -> None:
+    """运行记录外壳：每次执行落 run.json + console.log（含失败/中断），详见 runlog 模块说明。"""
+    path = Path(shots_path).resolve()
+    if not path.is_file():
+        raise SystemExit(f"[run-project] shots.json 不存在: {path}")
+    logger = runlog.RunLogger(path, args={
+        "i2v": i2v, "only": only, "force": force, "retry": retry, "timeout": timeout,
+        "asr_model": asr_model, "asr_device": asr_device, "vad": vad,
+    })
+    print(f"[runlog] 机器 {logger.machine}，运行记录目录: {logger.run_dir}", flush=True)
+    try:
+        with logger.capture():
+            _run_project_impl(path, out_dir, timeout, i2v, only, force, retry,
+                              asr_model, asr_device, vad, logger)
+    except SystemExit as e:
+        logger.finish("failed", str(e))
+        print(f"[runlog] 运行记录（失败）: {logger.run_dir / 'run.json'}", flush=True)
+        raise
+    except KeyboardInterrupt:
+        logger.finish("interrupted", "用户中断（Ctrl+C）")
+        print(f"[runlog] 运行记录（中断）: {logger.run_dir / 'run.json'}", flush=True)
+        raise
+    else:
+        logger.finish("success")
+        print(f"[runlog] 运行记录: {logger.run_dir / 'run.json'}", flush=True)
+
+
+def _run_project_impl(path: Path, out_dir: str | None, timeout: int, i2v: bool,
+                      only: list[str] | None, force: bool, retry: int, asr_model: str,
+                      asr_device: str, vad: bool, logger: runlog.RunLogger) -> None:
     """一条命令跑完出片段，详见模块说明。
 
     已通过质检的段落（04_切片视频/shot_XX.mp4 与 03_分镜/qa/shot_XX.asr.json 都在且 verdict=pass）
     默认跳过，中断后重跑同一命令即可续跑；--force 重出所选段落。重出时采用的新 seed 会写回 shots.json。
     verdict=unchecked（无台词比对）不算通过，续跑不会跳过。
     """
-    path = Path(shots_path).resolve()
-    if not path.is_file():
-        raise SystemExit(f"[run-project] shots.json 不存在: {path}")
     data = json.loads(path.read_text(encoding="utf-8-sig"))
 
     migrated = _migrate_lines(data)
@@ -362,6 +392,7 @@ def run_project(shots_path: str, out_dir: str | None, timeout: int, i2v: bool,
         qa_file = qa_dir / f"{sid}.asr.json"
         if not force and clip.is_file() and qa_passed(qa_file):
             print(f"[run-project] {sid} 已通过质检，跳过（--force 可重出）", flush=True)
+            logger.record_skip(sid, "已通过质检，跳过")
             continue
         for attempt in range(retry + 1):
             if attempt:
@@ -383,7 +414,8 @@ def run_project(shots_path: str, out_dir: str | None, timeout: int, i2v: bool,
             wf_path = path.parent / f"wf_{'h3_i2v' if i2v else 'h3_t2v'}_{sid}_api.json"
             wf_path.write_text(json.dumps(wf, ensure_ascii=False, indent=2), encoding="utf-8")
             print(f"[run-project] {sid} 第 {attempt + 1} 次生成，seed {shot['seed']}", flush=True)
-            saved = run_workflow(str(wf_path), str(out_dir), timeout)
+            meta: dict = {}
+            saved = run_workflow(str(wf_path), str(out_dir), timeout, meta=meta)
             videos = [p for p in saved if p.endswith(".mp4")]
             if not videos:
                 raise SystemExit(f"[run-project] {sid} 没有产出 mp4: {saved}")
@@ -393,6 +425,8 @@ def run_project(shots_path: str, out_dir: str | None, timeout: int, i2v: bool,
             os.replace(videos[0], clip)
             result = qa_shot.run(clip, lines_of(shot), qa_dir, asr_model,
                                  device=asr_device, vad=vad)
+            logger.record_shot(sid, attempt, shot["seed"], result,
+                               prompt_id=meta.get("prompt_id"))
             for s in result["segments"]:
                 print(f"[run-project]   {s['start']:.2f}–{s['end']:.2f}  {s['text']}", flush=True)
             if result["verdict"] == "pass":
@@ -423,10 +457,12 @@ def run_project(shots_path: str, out_dir: str | None, timeout: int, i2v: bool,
         if (not force and dst.is_file() and qa_passed(fast_qa)
                 and dst.stat().st_mtime >= clip.stat().st_mtime):
             print(f"[run-project] {dst.name} 已变速且听写通过，跳过", flush=True)
+            logger.record_speedup(sid, dst.name, factor, skipped=True)
             continue
         speed_up(clip, dst, factor, ffmpeg)
-        qa_shot.run(dst, lines_of(shot), qa_dir, asr_model, make_sheet=False,
-                    device=asr_device, vad=vad)
+        fast_result = qa_shot.run(dst, lines_of(shot), qa_dir, asr_model, make_sheet=False,
+                                  device=asr_device, vad=vad)
+        logger.record_speedup(sid, dst.name, factor, fast_result)
         print(f"[run-project] 已变速并听写 {dst}", flush=True)
     print(f"[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py {path}")
 

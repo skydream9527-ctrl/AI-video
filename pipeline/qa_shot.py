@@ -156,6 +156,27 @@ def sheet(ffmpeg: str, clip: Path, duration: float, out_png: Path) -> None:
     ], check=True)
 
 
+# 抽帧小图进 git 的压缩尝试序列：逐步降分辨率与质量，直到 ≤ SHEET_JPG_MAX_BYTES
+SHEET_JPG_MAX_BYTES = 280 * 1024
+SHEET_JPG_ATTEMPTS = ((1.0, 4), (0.75, 4), (0.5, 5), (0.5, 7))
+
+
+def export_sheet_jpg(ffmpeg: str, png_path: Path, max_bytes: int = SHEET_JPG_MAX_BYTES) -> Path | None:
+    """把通过版抽帧拼图压成 ≤280KB 的 jpg（与 png 同目录同名），供 git 同步、Mac 端看图 Review。
+
+    只在 verdict=pass 时调用；fail 段的拼图仍只留 png（过程稿，不进 git）。
+    """
+    jpg_path = png_path.with_suffix(".jpg")
+    for scale, q in SHEET_JPG_ATTEMPTS:
+        subprocess.run([
+            ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-i", str(png_path),
+            "-vf", f"scale=iw*{scale}:-2", "-q:v", str(q), "-frames:v", "1", str(jpg_path),
+        ], check=True)
+        if jpg_path.is_file() and jpg_path.stat().st_size <= max_bytes:
+            return jpg_path
+    return jpg_path if jpg_path.is_file() else None
+
+
 def run(clip: Path, lines: list[str], out_dir: Path, model_name: str = "medium",
         make_sheet: bool = True, device: str = "auto", vad: bool = True) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -182,7 +203,11 @@ def run(clip: Path, lines: list[str], out_dir: Path, model_name: str = "medium",
     result["verdict"] = verdict
     result["reasons"] = reasons
     if make_sheet:
-        sheet(ffmpeg, clip, duration, out_dir / f"{clip.stem}_sheet.png")
+        png = out_dir / f"{clip.stem}_sheet.png"
+        sheet(ffmpeg, clip, duration, png)
+        if verdict == "pass":
+            # 通过版额外导出压缩 jpg 进 git（.gitignore 只放行 *_sheet.jpg），Mac 端可直接看图
+            export_sheet_jpg(ffmpeg, png)
     out = out_dir / f"{clip.stem}.asr.json"
     out.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     return result

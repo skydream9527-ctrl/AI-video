@@ -57,8 +57,12 @@ agent_created: true
 - 生成阶段一律 `no background music`；字幕与 BGM 由剪映出，BGM 单条连续、约 -26dB、不 ducking。
 - 事实边界：只用示例视频口播转写、用户给的示例提示词、门店实拍三个来源能确认的内容；
   不编造地址、电话、营业时间、优惠数字；店名不进生成画面。
-- 生成类媒体（mp4/wav/qa 抽帧/过程稿/`_work`/`output`、示例视频与引用素材）按 `.gitignore` 不进 git；
-  只跟踪代码、`shots.json`、剧情卡、工作流 JSON、脚本、提示词、日志与文档。
+- 生成类媒体（mp4/wav/qa 抽帧 png 与 asr.json/过程稿/`_work`/`output`、示例视频与引用素材）按 `.gitignore` 不进 git；
+  只跟踪代码、`shots.json`、剧情卡、工作流 JSON、脚本、提示词、日志与文档；
+  **例外**：通过版抽帧小图 `qa/*_sheet.jpg`（≤280KB）与 `runs/` 下 run.json/console.log 进 git，供 Mac 端 Review。
+- 执行记录纪律：run-project 自动落 run.json（机器ID/GPU/commit/逐段 verdict），不许手改；
+  试跑记录.md 只记结论与经验；Windows 执行机必须设 `AIVIDEO_MACHINE_ID`（见 `docs/机器与分工.md`）；
+  同一项目同一时间只在一台 Windows 上跑。
 - 收尾必写当日工作日志；用户明示的长期约定写进 `.workbuddy/memory/MEMORY.md`。
 
 ## 版本与调优记录
@@ -71,6 +75,9 @@ agent_created: true
   听写默认开 VAD、支持 `--asr-device cpu` 与自动降级；fast 段续跑跳过；`--only` 只刷新所选 fast 段；
   edit_plan 轮次递增留档 + 系列共享 BGM/尾卡 + `tail_subtitle` 尾卡字幕；字体统一探测；
   check_shots 补中文加速禁词与第一镜头递进 warning。详见 `项目检查报告_20261216.md`。
+- v1.3（2026-12-16 多机协作落地）：新增 `docs/机器与分工.md` + `docs/协作SOP.md`（四机注册表、
+  Mac→Windows→Review 循环、提示词模板）；`pipeline/runlog.py` 结构化运行记录（run.json + console.log，
+  失败/中断也落盘）；通过版抽帧小图 `qa/*_sheet.jpg` ≤280KB 进 git；`run_workflow` 可选 meta 回写 prompt_id。
 
 ## 资源
 

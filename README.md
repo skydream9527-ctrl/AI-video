@@ -19,6 +19,7 @@ ComfyUI（MiniMax H3 音视频联合生成）+ 剪映专业版（MCP 自动化�
 ```
 pipeline/
   bridge.py            # ComfyUI(HTTP) ↔ 剪映(MCP) 桥接：check/stage/run/剪映任务
+  runlog.py            # 结构化运行记录：run-project 自动落 run.json + console.log（机器ID/GPU/commit/逐段verdict）
   ffmpeg_path.py       # ffmpeg 统一探测与时长读取（所有本地脚本共用，消除硬编码）
   build_workflows.py   # shots.json -> H3 ComfyUI API 工作流（T2V / I2V，全项目唯一入口，生成前自动校验）
   check_shots.py       # shots.json 校验：帧数网格、变速倍率、提示词与人物描述是否逐字一致
@@ -36,9 +37,10 @@ pipeline/
   jy_tools.mjs         # 查看 MCP 工具清单与 schema
   templates/           # 剧情卡模板与 9 宫格示例
   docs/                # 流程文档（剧情卡设定图工作流等）
+docs/                  # 多机协作：机器与分工.md（机器注册表+AIVIDEO_MACHINE_ID）、协作SOP.md（开发→实跑→Review循环+提示词模板）
 tests/                 # 单元测试：python -m unittest discover -s tests（不需要 ComfyUI / 剪映 / ffmpeg）
 视频项目/00X_…/        # 每条视频一个目录：01 脚本 / 02 素材(含 first_frames) / 02 剧情卡(新流程) /
-                       # 03 分镜(qa) / 04 切片(fast) / 05 工作流(shots.json) / 06 剪映工程 / 07 交付
+                       # 03 分镜(qa) / 04 切片(fast) / 05 工作流(shots.json + runs/) / 06 剪映工程 / 07 交付
 视频项目/_系列共享/    # 系列一致性资产：BGM_*.mp3、门头尾卡*.jpg（edit_plan 自动回退查找）
 ```
 
@@ -116,6 +118,14 @@ python pipeline/local_finish.py <干净画面.mp4> <字幕表.json> <输出.mp4>
 两份 Skill 各有 `skills/*.zip` 备份，改动 Skill 后需重新打包。
 
 ## 约定与经验
+
+- **多机协作**：两台 Windows（4090D/3080）各自独立全流程、按项目分跑、互为备份；Mac 只开发与 Review。
+  机器注册表与 `AIVIDEO_MACHINE_ID` 设置见 [docs/机器与分工.md](docs/机器与分工.md)，
+  迭代循环与 Windows 提示词模板见 [docs/协作SOP.md](docs/协作SOP.md)；
+- **运行记录自动落盘**：`run-project` 每次执行在 `05_ComfyUI工作流/runs/YYYYMMDD_HHMMSS_<机器ID>/`
+  写 `run.json`（机器/GPU/commit/逐段 seed/verdict/耗时，失败与中断也记录）+ `console.log`，两者都进 git；
+  **通过版**抽帧拼图另存 `03_分镜/qa/*_sheet.jpg`（≤280KB）进 git，Mac 端可直接看图 Review；
+  手写试跑记录.md 记结论与经验，run.json 记事实，两者互补；
 
 - H3 帧数必须落在 **17k+5** 网格；语音实际起始比提示词预定晚约 **1.1s**，字幕时间以 ASR 实测为准；
 - 显存一次只够一条任务，ComfyUI 提交必须串行；

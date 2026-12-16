@@ -14,7 +14,10 @@ pipeline/output/
 *.wav
 
 # ---- 质检抽帧与过程稿（结论见各项目 质检报告.md）----
-**/qa/
+# 注意：忽略目录内容而非目录本身，否则下面的例外规则不会生效（git 无法重新包含被排除目录内的文件）
+**/qa/*
+# 例外：通过版抽帧拼图的压缩 jpg（≤280KB，qa_shot.export_sheet_jpg 导出）进 git，供 Mac 端看图 Review
+!**/qa/*_sheet.jpg
 **/_过程稿/
 
 # ---- 字体副本（源字体在 C:\Windows\Fonts，_work 内已整体忽略，此条兜底）----
