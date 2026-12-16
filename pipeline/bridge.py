@@ -85,12 +85,8 @@ def stage(path: str) -> dict:
         raise SystemExit(f"[stage] 文件不存在: {p}")
     boundary = "----workbuddy" + uuid.uuid4().hex
     crlf = b"\r\n"
-    # 文件名可能含中文/空格：ASCII 名做兜底，filename* 按 RFC 5987 传 UTF-8 真名
-    ascii_name = p.name.encode("ascii", "ignore").decode() or "upload.bin"
-    disposition = (
-        f'form-data; name="image"; filename="{ascii_name}"; '
-        f"filename*=UTF-8''{parse.quote(p.name)}"
-    )
+    # 与 curl/浏览器一致，直接发送 UTF-8 filename；ComfyUI 0.42.1 对额外 filename* 参数会返回 500。
+    disposition = f'Content-Disposition: form-data; name="image"; filename="{p.name}"'
     body = b"".join([
         f"--{boundary}".encode(), crlf,
         disposition.encode("utf-8"),
@@ -274,7 +270,7 @@ def check() -> int:
     print("\n[4] 本地预拼 / 质检依赖")
     print(f"    ffmpeg: {ff or '未找到（预拼与字幕烧录需要）'}")
 
-    ready = c["ok"] and j["alive"] and mcp_registered() and bool(ff)
+    ready = c["ok"] and j.get("alive", False) and mcp_registered() and bool(ff)
     print("\n" + "=" * 62)
     if ready:
         print("结论：两端通道 + 本地 ffmpeg 均就绪，可以做一次最小闭环（生成 1 镜 → 预拼 → 剪映草稿）")
@@ -326,6 +322,10 @@ def run_project(shots_path: str, out_dir: str | None, timeout: int, i2v: bool,
                               asr_model, asr_device, vad, logger)
     except SystemExit as e:
         logger.finish("failed", str(e))
+        print(f"[runlog] 运行记录（失败）: {logger.run_dir / 'run.json'}", flush=True)
+        raise
+    except Exception as e:
+        logger.finish("failed", f"{type(e).__name__}: {e}")
         print(f"[runlog] 运行记录（失败）: {logger.run_dir / 'run.json'}", flush=True)
         raise
     except KeyboardInterrupt:

@@ -1,0 +1,4 @@
+[run-project] 提示: shot_01: 第一镜未见门头/环境关键词（门头递进铁律：门头·门牌 → 店的环境 → 再进入情节），请人工确认开场
+[run-project] shots.json 校验通过（1 条提示）
+[run-project] shot_01 第 1 次生成，seed 20261401
+[run] 已提交 prompt_id=34a505e7-50ac-4f6f-9850-cb3059d7e126

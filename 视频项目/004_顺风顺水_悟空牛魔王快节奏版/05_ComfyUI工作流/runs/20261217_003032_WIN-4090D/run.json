@@ -1,0 +1,61 @@
+{
+  "run_id": "20261217_003032_WIN-4090D",
+  "machine": "WIN-4090D",
+  "hostname": "DESKTOP-5SV9MKH",
+  "platform": "Windows 11",
+  "gpu": "NVIDIA GeForce RTX 4090 D",
+  "commit": "2567e05",
+  "started_at": "2026-12-17T00:30:32",
+  "shots_path": "D:\\video\\视频项目\\004_顺风顺水_悟空牛魔王快节奏版\\05_ComfyUI工作流\\shots.json",
+  "args": {
+    "i2v": true,
+    "only": null,
+    "force": false,
+    "retry": 1,
+    "timeout": 5400,
+    "asr_model": "pipeline/_work/models/faster-whisper-medium",
+    "asr_device": "cpu",
+    "vad": true
+  },
+  "shots": [
+    {
+      "id": "shot_01",
+      "skipped": true,
+      "note": "已通过质检，跳过"
+    },
+    {
+      "id": "shot_02",
+      "skipped": true,
+      "note": "已通过质检，跳过"
+    },
+    {
+      "id": "shot_03",
+      "skipped": true,
+      "note": "已通过质检，跳过"
+    }
+  ],
+  "speedup": [
+    {
+      "id": "shot_01",
+      "fast": "fast_01.mp4",
+      "factor": 1.15,
+      "skipped": true
+    },
+    {
+      "id": "shot_02",
+      "fast": "fast_02.mp4",
+      "factor": 1.15,
+      "skipped": true
+    },
+    {
+      "id": "shot_03",
+      "fast": "fast_03.mp4",
+      "factor": 1.15,
+      "verdict": "pass",
+      "duration": 8.875
+    }
+  ],
+  "status": "success",
+  "finished_at": "2026-12-17T00:30:45",
+  "elapsed_sec": 12.9
+}

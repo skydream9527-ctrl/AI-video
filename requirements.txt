@@ -7,6 +7,8 @@
 # 质检听写（pipeline/qa_shot.py，bridge.py run-project 会调用）需要 faster-whisper，
 # 模型（默认 medium，约 1.5GB）首次使用时自动下载：
 faster-whisper>=1.0.0
+# PyAV 19 移除了 faster-whisper 1.2.1 仍使用的 av.open(metadata_errors=...) 参数；先限制到 18.x。
+av<19
 # 有 NVIDIA 显卡时自动用显卡；若提示缺少 CUDA 库，再安装：
 #   pip install nvidia-cublas-cu12 nvidia-cudnn-cu12
 #

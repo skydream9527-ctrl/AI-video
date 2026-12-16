@@ -1,0 +1,10 @@
+[run-project] 提示: shot_01: 第一镜未见门头/环境关键词（门头递进铁律：门头·门牌 → 店的环境 → 再进入情节），请人工确认开场
+[run-project] shots.json 校验通过（1 条提示）
+[run-project] shot_01 已通过质检，跳过（--force 可重出）
+[run-project] shot_02 已通过质检，跳过（--force 可重出）
+[run-project] shot_03 已通过质检，跳过（--force 可重出）
+[run-project] fast_01.mp4 已变速且听写通过，跳过
+[run-project] fast_02.mp4 已变速且听写通过，跳过
+[speedup] shot_03.mp4 -> fast_03.mp4  factor=1.15  4268476 bytes
+[run-project] 已变速并听写 D:\video\视频项目\004_顺风顺水_悟空牛魔王快节奏版\04_切片视频\fast\fast_03.mp4
+[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py D:\video\视频项目\004_顺风顺水_悟空牛魔王快节奏版\05_ComfyUI工作流\shots.json

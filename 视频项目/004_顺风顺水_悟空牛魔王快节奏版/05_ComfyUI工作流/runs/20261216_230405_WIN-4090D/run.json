@@ -1,0 +1,26 @@
+{
+  "run_id": "20261216_230405_WIN-4090D",
+  "machine": "WIN-4090D",
+  "hostname": "DESKTOP-5SV9MKH",
+  "platform": "Windows 11",
+  "gpu": "NVIDIA GeForce RTX 4090 D",
+  "commit": "2567e05",
+  "started_at": "2026-12-16T23:04:05",
+  "shots_path": "D:\\video\\视频项目\\004_顺风顺水_悟空牛魔王快节奏版\\05_ComfyUI工作流\\shots.json",
+  "args": {
+    "i2v": true,
+    "only": null,
+    "force": false,
+    "retry": 1,
+    "timeout": 5400,
+    "asr_model": "medium",
+    "asr_device": "auto",
+    "vad": true
+  },
+  "shots": [],
+  "speedup": [],
+  "status": "failed",
+  "finished_at": "2026-12-16T23:04:07",
+  "elapsed_sec": 2.8,
+  "error": "[run-project] ComfyUI 服务未启动，先跑 check 确认"
+}

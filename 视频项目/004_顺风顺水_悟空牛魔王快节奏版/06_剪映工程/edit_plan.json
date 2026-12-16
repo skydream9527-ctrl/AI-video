@@ -1,0 +1,107 @@
+{
+  "project": "顺风顺水休闲洗浴 · 孙悟空与牛魔王按摩解压（第 4 条视频 / 快节奏版）",
+  "speedup_factor": 1.15,
+  "segments": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 8.875,
+      "duration": 8.875
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 8.875,
+      "end": 17.75,
+      "duration": 8.875
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 17.75,
+      "end": 26.625,
+      "duration": 8.875
+    }
+  ],
+  "transitions": [
+    {
+      "time": 8.875,
+      "duration": 0.15
+    },
+    {
+      "time": 17.75,
+      "duration": 0.15
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 0.71,
+      "end": 3.11,
+      "lines": [
+        "牛哥，",
+        "角都累歪了！"
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "start": 4.71,
+      "end": 8.11,
+      "lines": [
+        "别硬扛，",
+        "先泡开再按散。"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 10.255,
+      "end": 13.095,
+      "lines": [
+        "谁按？",
+        "俺老孙怕痒！"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 12.695,
+      "end": 17.75,
+      "lines": [
+        "七十分钟",
+        "云舒意境，",
+        "专业手法。"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 17.75,
+      "end": 20.35,
+      "lines": [
+        "哎，",
+        "比筋斗云还飘！"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 22.27,
+      "end": 26.47,
+      "lines": [
+        "两百多，随时退，",
+        "还能送兄弟。"
+      ]
+    }
+  ],
+  "bgm": {
+    "start": 0,
+    "end": 28.625,
+    "volume_db": -26,
+    "fade_out": 0.4
+  },
+  "tail_card": {
+    "file": "门头尾卡_720x1280.jpg",
+    "start": 26.625,
+    "end": 28.625,
+    "dissolve": 0.3
+  },
+  "total": 28.625
+}

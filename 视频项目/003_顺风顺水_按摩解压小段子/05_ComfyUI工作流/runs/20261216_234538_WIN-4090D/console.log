@@ -1,0 +1,130 @@
+[run-project] 提示: shot_01: 第一镜未见门头/环境关键词（门头递进铁律：门头·门牌 → 店的环境 → 再进入情节），请人工确认开场
+[run-project] shots.json 校验通过（1 条提示）
+[run-project] shot_01 第 1 次生成，seed 20261401
+[run] 已提交 prompt_id=08a0d83f-cc50-4fe9-999f-238685bccb68
+[run] 状态: error
+{
+  "status_str": "error",
+  "completed": false,
+  "messages": [
+    [
+      "execution_start",
+      {
+        "prompt_id": "08a0d83f-cc50-4fe9-999f-238685bccb68",
+        "timestamp": 1797435939748
+      }
+    ],
+    [
+      "execution_cached",
+      {
+        "nodes": [],
+        "prompt_id": "08a0d83f-cc50-4fe9-999f-238685bccb68",
+        "timestamp": 1797435939752
+      }
+    ],
+    [
+      "execution_error",
+      {
+        "prompt_id": "08a0d83f-cc50-4fe9-999f-238685bccb68",
+        "node_id": "6",
+        "node_type": "MiniMaxH3ImageToVideo",
+        "executed": [
+          "5",
+          "4",
+          "3",
+          "16"
+        ],
+        "exception_message": "HostBuffer.read_file_slice failed\n",
+        "exception_type": "RuntimeError",
+        "traceback": [
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\execution.py\", line 548, in execute\n    output_data, output_ui, has_subgraph, has_pending_tasks = await get_output_data(prompt_id, unique_id, obj, input_data_all, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\execution.py\", line 353, in get_output_data\n    return_values = await _async_map_node_over_list(prompt_id, unique_id, obj, input_data_all, obj.FUNCTION, allow_interrupt=True, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\execution.py\", line 327, in _async_map_node_over_list\n    await process_inputs(input_dict, i)\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\execution.py\", line 315, in process_inputs\n    result = f(**inputs)\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy_api\\internal\\__init__.py\", line 149, in wrapped_func\n    return method(locked_class, **inputs)\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy_api\\latest\\_io.py\", line 2219, in EXECUTE_NORMALIZED\n    to_return = cls.execute(*args, **kwargs)\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy_extras\\nodes_minimax_h3.py\", line 157, in execute\n    cond = clip.encode_from_tokens_scheduled(tokens)\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy\\sd.py\", line 347, in encode_from_tokens_scheduled\n    pooled_dict = self.encode_from_tokens(tokens, return_pooled=return_pooled, return_dict=True)\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy\\sd.py\", line 418, in encode_from_tokens\n    o = self.cond_stage_model.encode_token_weights(tokens)\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy\\sd1_clip.py\", line 743, in encode_token_weights\n    out = getattr(self, self.clip).encode_token_weights(token_weight_pairs)\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy\\text_encoders\\minimax.py\", line 114, in encode_token_weights\n    out = super().encode_token_weights(token_weight_pairs)\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy\\sd1_clip.py\", line 45, in encode_token_weights\n    o = self.encode(to_encode)\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy\\sd1_clip.py\", line 306, in encode\n    return self(tokens)\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1778, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1789, in _call_impl\n    return forward_call(*args, **kwargs)\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy\\sd1_clip.py\", line 279, in forward\n    outputs = self.transformer(None, attention_mask_model, embeds=embeds, num_tokens=num_tokens, intermediate_output=intermediate_output, final_layer_norm_intermediate=self.layer_norm_hidden_state, dtype=torch.float32, embeds_info=embeds_info)\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1778, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1789, in _call_impl\n    return forward_call(*args, **kwargs)\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy\\text_encoders\\minimax.py\", line 100, in forward\n    return super().forward(input_ids, attention_mask=attention_mask, embeds=embeds,\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                           num_tokens=num_tokens, intermediate_output=intermediate_output,\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                           final_layer_norm_intermediate=final_layer_norm_intermediate,\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                           dtype=dtype, embeds_info=embeds_info, **kwargs)\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy\\text_encoders\\qwen3vl.py\", line 100, in forward\n    return self.model(\n           ~~~~~~~~~~^\n        input_ids,\n        ^^^^^^^^^^\n    ...<10 lines>...\n        **kwargs,\n        ^^^^^^^^^\n    )\n    ^\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1778, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1789, in _call_impl\n    return forward_call(*args, **kwargs)\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy\\text_encoders\\llama.py\", line 1057, in forward\n    comfy.model_prefetch.prefetch_queue_pop(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        prefetch_queue, x.device, layer, x.dtype, core=core, enable_graph=enable_graph,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        malloc_scope=\"block\"\n        ^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy\\model_prefetch.py\", line 186, in prefetch_queue_pop\n    core()\n    ~~~~^^\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy\\text_encoders\\llama.py\", line 1043, in core\n    output, current_kv = layer(\n                         ~~~~~^\n        x=x,\n        ^^^^\n    ...<3 lines>...\n        past_key_value=past_kv,\n        ^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1778, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1789, in _call_impl\n    return forward_call(*args, **kwargs)\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy\\text_encoders\\llama.py\", line 802, in forward\n    x, present_key_value = self.self_attn(\n                           ~~~~~~~~~~~~~~^\n        hidden_states=x,\n        ^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n        past_key_value=past_key_value,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1778, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1789, in _call_impl\n    return forward_call(*args, **kwargs)\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy\\text_encoders\\llama.py\", line 747, in forward\n    return self.o_proj(output), present_key_value\n           ~~~~~~~~~~~^^^^^^^^\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1778, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1789, in _call_impl\n    return forward_call(*args, **kwargs)\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy\\ops.py\", line 1537, in forward\n    output = self.forward_comfy_cast_weights(\n        input,\n    ...<2 lines>...\n        weight_only_quant=weight_only_quant,\n    )\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy\\ops.py\", line 1459, in forward_comfy_cast_weights\n    with CastBiasWeightContext(\n         ~~~~~~~~~~~~~~~~~~~~~^\n        self,\n        ^^^^^\n    ...<3 lines>...\n        want_requant=want_requant,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ) as (weight, bias):\n    ^\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy\\ops.py\", line 489, in __init__\n    self.state = (None, None) if self.slf is None else cast_bias_weight(*args, **kwargs)\n                                                       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy\\ops.py\", line 400, in cast_bias_weight\n    offload_stream = cast_modules_with_vbar([s], dtype, device, bias_dtype, non_blocking)\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy\\ops.py\", line 253, in cast_modules_with_vbar\n    handle_pin(s, pin, xfer_source, xfer_dest, subset=subset, size=dest_size)\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy\\ops.py\", line 251, in handle_pin\n    cast_maybe_lowvram_patch(source, pin, offload_stream, xfer_dest2=dest)\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy\\ops.py\", line 242, in cast_maybe_lowvram_patch\n    comfy.model_management.cast_to_gathered(xfer_source, xfer_dest, non_blocking=non_blocking, stream=stream, r2=xfer_dest2)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy\\model_management.py\", line 1563, in cast_to_gathered\n    if comfy.memory_management.read_tensor_file_slice_into(tensor, dest_view, stream=stream, destination2=dest2_view):\n       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy\\memory_management.py\", line 21, in read_tensor_file_slice_into\n    if not read_tensor_file_slice_into(tensor._qdata,\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n                                       destination._qdata if destination is not None else None, stream=stream,\n                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                       destination2=(destination2._qdata if destination2 is not None else None)):\n                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\comfy\\memory_management.py\", line 70, in read_tensor_file_slice_into\n    hostbuf.read_file_slice(file_obj, info.offset, info.size,\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                            offset=destination.data_ptr() - hostbuf.get_raw_address(),\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                            stream=stream_ptr,\n                            ^^^^^^^^^^^^^^^^^^\n                            device_ptr=device_ptr,\n                            ^^^^^^^^^^^^^^^^^^^^^^\n                            device=None if destination2 is None else destination2.device.index)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+          "  File \"D:\\comfyui01\\ComfyUI (1)\\ComfyUI\\.venv\\Lib\\site-packages\\comfy_aimdo\\host_buffer.py\", line 109, in read_file_slice\n    raise RuntimeError(\"HostBuffer.read_file_slice failed\")\n"
+        ],
+        "current_inputs": {
+          "clip": [
+            "<comfy.sd.CLIP object at 0x000002301C4F3570>"
+          ],
+          "vae": [
+            "<comfy.sd.VAE object at 0x000002301C11E190>"
+          ],
+          "prompt": [
+            "warm contemporary Chinese bathhouse interior, vertical 9:16 composition, cinematic, warm amber ceiling lights, pale wood and beige marble, pale blue massage beds, soft steam, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark. Man A: short neat black hair, clean-shaven, slim, plain light grey cotton bathrobe, tired slumped shoulders. Man B: short black hair, slightly round face, calm confident middle-aged man, same plain light grey cotton bathrobe, relaxed smile. both men wear identical plain light grey cotton bathrobes, no shirts, no suits, no logo, no lettering on clothing.\n\nOne single continuous 10-second take, no cuts, no dissolves. In a clean warm bathhouse treatment room with a row of pale blue massage beds and frosted shower partitions: Man A sits on the edge of a bed with tired slumped shoulders and rubs the back of his neck; Man B walks in from the right, sits beside him and calmly gestures toward the beds and the water area. Very slow gentle lateral move into a two-shot, natural small human motions, realistic body movement, soft ambient light. The character who is speaking has natural mouth movements in sync with the Mandarin dialogue. Keep faces mostly in three-quarter or profile view. No phones, no visible screens, no signage, no shop name lettering, no price lists, no posters, no calligraphy, no on-screen text of any kind. Both men keep the same bathrobes and hairstyles for the whole clip.\n\nAudio: Man A (the slim tired one, slightly worn-out young-middle male voice) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, beginning around 0.7s and finishing before 3.8s: 睡一觉，这身乏能好吗？ Then Man B (the slightly round-faced calm middle-aged male voice, unhurried and confident) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, beginning around 4.6s and finishing before 9.0s: 睡是关机，得先泡开再按散。 Lips move in sync with the words for both lines, natural mouth articulation. No other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. Only very low-level treatment room ambience underneath: quiet indoor room tone, a faint distant water sound. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+          ],
+          "width": [
+            544
+          ],
+          "height": [
+            960
+          ],
+          "length": [
+            243
+          ],
+          "first_frame": [
+            "tensor([[[[0.3843, 0.3412, 0.3020],\n          [0.3843, 0.3412, 0.3020],\n          [0.3843, 0.3412, 0.3020],\n          ...,\n          [0.2314, 0.1961, 0.1451],\n          [0.2314, 0.1961, 0.1451],\n          [0.2314, 0.1961, 0.1451]],\n\n         [[0.3843, 0.3412, 0.3020],\n          [0.3843, 0.3412, 0.3020],\n          [0.3843, 0.3412, 0.3020],\n          ...,\n          [0.2314, 0.1961, 0.1451],\n          [0.2314, 0.1961, 0.1451],\n          [0.2314, 0.1961, 0.1451]],\n\n         [[0.3843, 0.3412, 0.3020],\n          [0.3843, 0.3412, 0.3020],\n          [0.3843, 0.3412, 0.3020],\n          ...,\n          [0.2353, 0.2000, 0.1490],\n          [0.2353, 0.2000, 0.1490],\n          [0.2314, 0.1961, 0.1451]],\n\n         ...,\n\n         [[0.3569, 0.3216, 0.2863],\n          [0.3608, 0.3255, 0.2902],\n          [0.3569, 0.3216, 0.2863],\n          ...,\n          [0.1961, 0.1843, 0.2039],\n          [0.1961, 0.1843, 0.2039],\n          [0.1961, 0.1843, 0.2039]],\n\n         [[0.1686, 0.1294, 0.1059],\n          [0.1647, 0.1255, 0.1020],\n          [0.1686, 0.1294, 0.1059],\n          ...,\n          [0.0745, 0.0627, 0.0824],\n          [0.0745, 0.0627, 0.0824],\n          [0.0745, 0.0627, 0.0824]],\n\n         [[0.0353, 0.0000, 0.0000],\n          [0.0314, 0.0000, 0.0000],\n          [0.0353, 0.0000, 0.0000],\n          ...,\n          [0.0039, 0.0000, 0.0118],\n          [0.0039, 0.0000, 0.0118],\n          [0.0039, 0.0000, 0.0118]]]])"
+          ]
+        },
+        "current_outputs": [
+          "9",
+          "15",
+          "6",
+          "12",
+          "7",
+          "5",
+          "4",
+          "3",
+          "14",
+          "2",
+          "10",
+          "1",
+          "8",
+          "13",
+          "11",
+          "16"
+        ],
+        "timestamp": 1797435944971
+      }
+    ]
+  ]
+}
