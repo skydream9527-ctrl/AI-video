@@ -10,7 +10,7 @@ ComfyUI（MiniMax H3 音视频联合生成）+ 剪映专业版（MCP 自动化�
 | Python | ≥ 3.10（出片与收尾脚本仅用标准库；质检听写另需 `faster-whisper`，见 `requirements.txt`） | 流水线在 Windows 台式机运行；ComfyUI 自带 venv 可直接用 |
 | Node.js | ≥ 18（剪映 MCP 脚本为 ESM，见 `package.json`） | 任意 Node 18+ 即可 |
 | Git | 任意近期版本 | 版本管理与 GitHub 同步 |
-| ffmpeg | 含 libx264/aac | 自动探测：`FFMPEG` 环境变量 → PATH → 剪映目录 → bilibili 目录；`python pipeline/ffmpeg_path.py` 可查看当前命中 |
+| ffmpeg | 含 libx264/aac | 自动探测：`FFMPEG` 环境变量 → PATH → `FFMPEG_DIRS` 指定的目录 → 内置候选（剪映目录、bilibili 目录）；`python pipeline/ffmpeg_path.py` 可查看当前命中 |
 | ComfyUI | 运行在 `http://127.0.0.1:8188`，已装 MiniMax H3 节点与模型 | 模型在 ComfyUI-Shared/models |
 | 剪映专业版 + JianyingHubMCP | 完整启动过一次客户端 | runtime 路径自动发现，按修改时间取最新 build，可用 `JIANYING_MCP_SERVER` 覆盖 |
 
