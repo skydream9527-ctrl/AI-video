@@ -88,7 +88,7 @@ def stage(path: str) -> dict:
     # 文件名可能含中文/空格：ASCII 名做兜底，filename* 按 RFC 5987 传 UTF-8 真名
     ascii_name = p.name.encode("ascii", "ignore").decode() or "upload.bin"
     disposition = (
-        f'form-data; name="image"; filename="{ascii_name}"; '
+        f'Content-Disposition: form-data; name="image"; filename="{ascii_name}"; '
         f"filename*=UTF-8''{parse.quote(p.name)}"
     )
     body = b"".join([
@@ -331,6 +331,10 @@ def run_project(shots_path: str, out_dir: str | None, timeout: int, i2v: bool,
     except KeyboardInterrupt:
         logger.finish("interrupted", "用户中断（Ctrl+C）")
         print(f"[runlog] 运行记录（中断）: {logger.run_dir / 'run.json'}", flush=True)
+        raise
+    except Exception as e:
+        logger.finish("failed", f"{type(e).__name__}: {e}")
+        print(f"[runlog] 运行记录（失败）: {logger.run_dir / 'run.json'}", flush=True)
         raise
     else:
         logger.finish("success")
