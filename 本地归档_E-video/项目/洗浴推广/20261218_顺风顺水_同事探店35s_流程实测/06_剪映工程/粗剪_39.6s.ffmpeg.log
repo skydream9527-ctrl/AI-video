@@ -1,0 +1,120 @@
+CMD: C:\Users\Zz\.workbuddy\mcp-servers\comfy-mcp\venv\Lib\site-packages\imageio_ffmpeg\binaries\ffmpeg-win-x86_64-v9.0.2.exe -hide_banner -y -i 04_切片视频\shot_01.mp4 -i 04_切片视频\shot_02.mp4 -i 04_切片视频\shot_03.mp4 -i 04_切片视频\shot_04.mp4 -filter_complex [0:v]trim=0:10.2,setpts=PTS-STARTPTS,scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,fps=24,format=yuv420p,setsar=1[v0];[0:a]atrim=0:10.2,asetpts=PTS-STARTPTS,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,volume=0.00dB[a0];[1:v]trim=0:10.2,setpts=PTS-STARTPTS,scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,fps=24,format=yuv420p,setsar=1[v1];[1:a]atrim=0:10.2,asetpts=PTS-STARTPTS,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,volume=0.00dB[a1];[2:v]trim=0:10.2,setpts=PTS-STARTPTS,scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,fps=24,format=yuv420p,setsar=1[v2];[2:a]atrim=0:10.2,asetpts=PTS-STARTPTS,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,volume=0.00dB[a2];[3:v]trim=0:10.2,setpts=PTS-STARTPTS,scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,fps=24,format=yuv420p,setsar=1[v3];[3:a]atrim=0:10.2,asetpts=PTS-STARTPTS,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,volume=0.00dB[a3];[v0][v1]xfade=transition=fade:duration=0.2:offset=10.000[x1];[a0][a1]acrossfade=d=0.2:c1=tri:c2=tri[y1];[x1][v2]xfade=transition=fade:duration=0.2:offset=20.000[x2];[y1][a2]acrossfade=d=0.2:c1=tri:c2=tri[y2];[x2][v3]xfade=transition=fade:duration=0.2:offset=30.000[x3];[y2][a3]acrossfade=d=0.2:c1=tri:c2=tri[y3];[x3]trim=0:39.600,setpts=PTS-STARTPTS,fade=t=out:st=38.800:d=0.600[vout];[y3]atrim=0:39.600,asetpts=PTS-STARTPTS,afade=t=out:st=38.800:d=0.600,alimiter=limit=0.794:level=false:attack=1:release=50,volume=-3.00dB[aout] -map [vout] -map [aout] -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -r 24 -c:a aac -b:a 192k -ar 48000 -ac 2 -t 39.600 -movflags +faststart 06_剪映工程\粗剪_39.6s.mp4
+
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '04_切片视频\shot_01.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    prompt          : {"1": {"class_type": "UNETLoader", "inputs": {"unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors", "weight_dtype": "default"}}, "2": {"class_type": "LoraLoaderModelOnly", "inputs": {"model": ["1", 0], "lora_name": "minimax_h3_fl2v_turbo_8step_
+    encoder         : Lavf62.12.102
+  Duration: 00:00:10.83, start: 0.000000, bitrate: 2688 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/bt709/iec61966-2-1, progressive), 544x992, 2545 kb/s, 24 fps, 24 tbr, 12288 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 32000 Hz, stereo, fltp, 130 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+Input #1, mov,mp4,m4a,3gp,3g2,mj2, from '04_切片视频\shot_02.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    prompt          : {"1": {"class_type": "UNETLoader", "inputs": {"unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors", "weight_dtype": "default"}}, "2": {"class_type": "LoraLoaderModelOnly", "inputs": {"model": ["1", 0], "lora_name": "minimax_h3_fl2v_turbo_8step_
+    encoder         : Lavf62.12.102
+  Duration: 00:00:10.83, start: 0.000000, bitrate: 4635 kb/s
+  Stream #1:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/bt709/iec61966-2-1, progressive), 544x992, 4496 kb/s, 24 fps, 24 tbr, 12288 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+  Stream #1:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 32000 Hz, stereo, fltp, 127 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+Input #2, mov,mp4,m4a,3gp,3g2,mj2, from '04_切片视频\shot_03.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    prompt          : {"1": {"class_type": "UNETLoader", "inputs": {"unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors", "weight_dtype": "default"}}, "2": {"class_type": "LoraLoaderModelOnly", "inputs": {"model": ["1", 0], "lora_name": "minimax_h3_fl2v_turbo_8step_
+    encoder         : Lavf62.12.102
+  Duration: 00:00:10.83, start: 0.000000, bitrate: 3512 kb/s
+  Stream #2:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/bt709/iec61966-2-1, progressive), 544x992, 3373 kb/s, 24 fps, 24 tbr, 12288 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+  Stream #2:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 32000 Hz, stereo, fltp, 127 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+Input #3, mov,mp4,m4a,3gp,3g2,mj2, from '04_切片视频\shot_04.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    prompt          : {"1": {"class_type": "UNETLoader", "inputs": {"unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors", "weight_dtype": "default"}}, "2": {"class_type": "LoraLoaderModelOnly", "inputs": {"model": ["1", 0], "lora_name": "minimax_h3_fl2v_turbo_8step_
+    encoder         : Lavf62.12.102
+  Duration: 00:00:10.83, start: 0.000000, bitrate: 2844 kb/s
+  Stream #3:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/bt709/iec61966-2-1, progressive), 544x992, 2704 kb/s, 24 fps, 24 tbr, 12288 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+  Stream #3:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 32000 Hz, stereo, fltp, 127 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+Stream mapping:
+  Stream #0:0 (h264) -> trim:default
+  Stream #0:1 (aac) -> atrim:default
+  Stream #1:0 (h264) -> trim:default
+  Stream #1:1 (aac) -> atrim:default
+  Stream #2:0 (h264) -> trim:default
+  Stream #2:1 (aac) -> atrim:default
+  Stream #3:0 (h264) -> trim:default
+  Stream #3:1 (aac) -> atrim:default
+  fade:default -> Stream #0:0 (libx264)
+  volume:default -> Stream #0:1 (aac)
+Press [q] to stop, [?] for help
+[libx264 @ 0000021e2150eb40] using SAR=1/1
+[libx264 @ 0000021e2150eb40] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 0000021e2150eb40] profile High, level 3.1, 4:2:0, 8-bit
+[libx264 @ 0000021e2150eb40] 264 - core 165 r3223 0480cb0 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=30 lookahead_threads=5 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=24 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=18.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to '06_剪映工程\粗剪_39.6s.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    prompt          : {"1": {"class_type": "UNETLoader", "inputs": {"unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors", "weight_dtype": "default"}}, "2": {"class_type": "LoraLoaderModelOnly", "inputs": {"model": ["1", 0], "lora_name": "minimax_h3_fl2v_turbo_8step_
+    encoder         : Lavf63.1.102
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, bt709/bt709/iec61966-2-1, progressive), 720x1280 [SAR 1:1 DAR 9:16], q=2-31, 24 fps, 12288 tbn
+    Metadata:
+      encoder         : Lavc63.1.102 libx264
+    Side data:
+      CPB properties: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 192 kb/s
+    Metadata:
+      encoder         : Lavc63.1.102 aac
+frame=   39 fps=0.0 q=23.0 size=     768KiB time=00:00:04.50 bitrate=1397.8kbits/s speed=8.66x elapsed=0:00:00.51    
+frame=  138 fps=134 q=23.0 size=    2816KiB time=00:00:08.74 bitrate=2637.5kbits/s speed= 8.5x elapsed=0:00:01.02    
+frame=  241 fps=155 q=23.0 size=    4352KiB time=00:00:13.78 bitrate=2587.0kbits/s speed=8.85x elapsed=0:00:01.55    
+frame=  336 fps=162 q=23.0 size=    8448KiB time=00:00:17.60 bitrate=3932.2kbits/s speed=8.49x elapsed=0:00:02.07    
+frame=  449 fps=174 q=23.0 size=   11264KiB time=00:00:22.01 bitrate=4191.3kbits/s speed=8.52x elapsed=0:00:02.58    
+frame=  544 fps=176 q=23.0 size=   13568KiB time=00:00:26.04 bitrate=4267.1kbits/s speed=8.41x elapsed=0:00:03.09    
+frame=  640 fps=177 q=23.0 size=   16128KiB time=00:00:29.93 bitrate=4414.2kbits/s speed=8.29x elapsed=0:00:03.60    
+frame=  753 fps=183 q=23.0 size=   18176KiB time=00:00:35.26 bitrate=4222.4kbits/s speed=8.56x elapsed=0:00:04.12    
+frame=  873 fps=188 q=23.0 size=   20480KiB time=00:00:36.29 bitrate=4622.9kbits/s speed=7.81x elapsed=0:00:04.64    
+[mp4 @ 0000021e214e5d80] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 0000021e1f25e4c0] video:21100KiB audio:933KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.127301%
+frame=  950 fps=194 q=-1.0 Lsize=   22061KiB time=00:00:39.60 bitrate=4563.8kbits/s speed=8.08x elapsed=0:00:04.90    
+[libx264 @ 0000021e2150eb40] frame I:4     Avg QP:16.49  size: 62603
+[libx264 @ 0000021e2150eb40] frame P:264   Avg QP:18.84  size: 42069
+[libx264 @ 0000021e2150eb40] frame B:682   Avg QP:21.31  size: 15028
+[libx264 @ 0000021e2150eb40] consecutive B-frames:  2.9%  2.9%  3.2% 90.9%
+[libx264 @ 0000021e2150eb40] mb I  I16..4: 10.2% 71.8% 18.1%
+[libx264 @ 0000021e2150eb40] mb P  I16..4:  5.3% 26.7%  5.0%  P16..4: 29.9% 21.4%  8.5%  0.0%  0.0%    skip: 3.0%
+[libx264 @ 0000021e2150eb40] mb B  I16..4:  0.8%  3.1%  0.6%  B16..8: 40.2% 11.7%  2.4%  direct: 8.0%  skip:33.1%  L0:35.4% L1:46.0% BI:18.6%
+[libx264 @ 0000021e2150eb40] 8x8 transform intra:71.1% inter:73.0%
+[libx264 @ 0000021e2150eb40] coded y,uvDC,uvAC intra: 66.4% 72.1% 27.9% inter: 30.6% 31.0% 0.9%
+[libx264 @ 0000021e2150eb40] i16 v,h,dc,p: 35% 18%  5% 42%
+[libx264 @ 0000021e2150eb40] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 30% 16% 13%  5%  6%  8%  7%  8%  7%
+[libx264 @ 0000021e2150eb40] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 34% 17% 10%  5%  9%  8%  8%  5%  4%
+[libx264 @ 0000021e2150eb40] i8c dc,h,v,p: 50% 19% 25%  6%
+[libx264 @ 0000021e2150eb40] Weighted P-Frames: Y:7.2% UV:5.3%
+[libx264 @ 0000021e2150eb40] ref P L0: 57.8% 16.2% 22.0%  3.9%  0.1%
+[libx264 @ 0000021e2150eb40] ref B L0: 93.4%  5.8%  0.9%
+[libx264 @ 0000021e2150eb40] ref B L1: 98.2%  1.8%
+[libx264 @ 0000021e2150eb40] kb/s:4366.68
+[aac @ 0000021e2150e7c0] Qavg: 1047.447

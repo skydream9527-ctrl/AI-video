@@ -1,0 +1,9 @@
+{
+  "_comment": "4090D 副机生成配置。用法：PROMO_VIDEO_CONFIG=E:/video/_shared/machine_config_4090d.json python <skill>/scripts/comfy_run.py status。IP 与 SMB 共享名按实际改；详见 skill references/双机优化方案_4090D.md",
+  "comfy_url": "http://192.168.1.100:8188",
+  "comfy_output_dir": "//192.168.1.100/ComfyUI-Shared/output",
+  "comfy_input_dir": "//192.168.1.100/ComfyUI-Shared/input",
+  "mcp_config": "C:/Users/Zz/.workbuddy/mcp.json",
+  "video_workspace": "E:/video",
+  "ffmpeg": ""
+}

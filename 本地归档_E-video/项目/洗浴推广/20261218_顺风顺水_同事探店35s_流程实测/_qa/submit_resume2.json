@@ -1,0 +1,55 @@
+{
+ "isError": false,
+ "result": {
+  "attachmentPaths": [
+   "E:\\video\\项目\\洗浴推广\\20261218_顺风顺水_同事探店35s_流程实测\\06_剪映工程\\粗剪_1.4x_28.3s.mp4",
+   "E:\\video\\项目\\洗浴推广\\20261218_顺风顺水_同事探店35s_流程实测\\02_素材\\片头_门头静帧_720x1280.jpg",
+   "E:\\video\\项目\\洗浴推广\\20261218_顺风顺水_同事探店35s_流程实测\\02_素材\\black_720x1280.png"
+  ],
+  "conversationId": "954D240D-0B3D-4627-BE3E-AB5D0BBCB539",
+  "cursor": 1,
+  "events": [
+   {
+    "cursor": 1,
+    "message": "正在导入本次附件，导入完成后发送任务",
+    "status": "preparing"
+   }
+  ],
+  "importSessionId": "2d3ac0d2cb454e2f859dfbad2c974ce5",
+  "projectId": "8CB51371-0F3C-48CE-85A6-63F76D0038DF",
+  "projectName": "顺风顺水35s流程实测",
+  "status": "preparing",
+  "taskId": "pv-edit-20261218-234130-1dc503a6",
+  "terminal": false,
+  "timelineId": "6E884CF7-405D-42b0-9C2D-ECD40112DFBC",
+  "heartbeat": {
+   "tool": "get_task",
+   "arguments": {
+    "kind": "editor",
+    "taskId": "pv-edit-20261218-234130-1dc503a6",
+    "cursor": 1
+   },
+   "pollAfterMs": 1000
+  },
+  "hostConversationId": "workbuddy-video-20261218-234130",
+  "attachments": [
+   {
+    "name": "粗剪_1.4x_28.3s.mp4",
+    "path": "E:\\video\\项目\\洗浴推广\\20261218_顺风顺水_同事探店35s_流程实测\\06_剪映工程\\粗剪_1.4x_28.3s.mp4",
+    "bytes": 16763788
+   },
+   {
+    "name": "片头_门头静帧_720x1280.jpg",
+    "path": "E:\\video\\项目\\洗浴推广\\20261218_顺风顺水_同事探店35s_流程实测\\02_素材\\片头_门头静帧_720x1280.jpg",
+    "bytes": 131255
+   },
+   {
+    "name": "black_720x1280.png",
+    "path": "E:\\video\\项目\\洗浴推广\\20261218_顺风顺水_同事探店35s_流程实测\\02_素材\\black_720x1280.png",
+    "bytes": 2760
+   }
+  ],
+  "taskPhase": "execute",
+  "kind": "editor"
+ }
+}

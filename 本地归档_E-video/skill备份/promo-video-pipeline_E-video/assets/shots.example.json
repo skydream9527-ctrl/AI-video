@@ -1,0 +1,34 @@
+[
+  {
+    "id": "shot_01",
+    "seconds": 3,
+    "kf_prompt": "A single drop of black ink blooming on rice paper, its edge transforming into a real dark-purple cymbidium orchid with dew drops on the petals, extreme close-up macro. new Chinese-style aesthetic, vertical composition, cinematic food photography, soft warm window light, ink-wash and orchid motifs, restrained palette of ink black / celadon green / warm cream, shallow depth of field, no text, no watermark",
+    "motion_prompt": "The ink slowly spreads outward and turns into living orchid petals; a dew drop slides down the petal; paper texture subtly ripples; slow, meditative motion; static camera",
+    "audio_prompt": " Audio: Absolutely no speech, no voice, no whisper, no mumbling. Only very low-level quiet tea room ambience and a soft water pour. No on-screen text, no subtitles, no captions, no logos, no watermark. No background music, no score, no singing.",
+    "subtitle": "一盏乌龙，源自闽南"
+  },
+  {
+    "id": "shot_02",
+    "seconds": 4,
+    "kf_prompt": "Hot water pouring from a slender gooseneck kettle into a celadon gaiwan, oolong tea leaves unfurling in the water, delicate steam rising, a blurred orchid in the background, close-up. new Chinese-style aesthetic, vertical composition, cinematic food photography, soft warm window light, restrained palette of ink black / celadon green / warm cream, shallow depth of field, no text, no watermark",
+    "motion_prompt": "Water streams down in slow motion, tea leaves slowly unfurl and swirl, steam rises gracefully, gentle ripples on the tea surface, static camera, slow motion",
+    "audio_prompt": " Audio: A calm young Chinese woman (warm soft narration voice) speaks exactly one short line in Mandarin Chinese, clearly and only once: 兰花香，是铁观音的底色. The line begins around 0.6s and finishes before 3.8s. No other speech, no mumbling, no gibberish, no second voice. Only very low-level water pouring ambience underneath. No on-screen text, no subtitles, no captions, no logos, no watermark. No background music, no score, no singing.",
+    "subtitle": "兰花香，是铁观音的底色"
+  },
+  {
+    "id": "shot_03",
+    "seconds": 4,
+    "kf_prompt": "Fresh milk pouring into amber oolong tea in a clear glass, black-and-white marbled swirls forming, backlit, extreme close-up macro, glossy highlights. new Chinese-style aesthetic, vertical composition, cinematic food photography, soft warm window light, restrained palette, shallow depth of field, no text, no watermark",
+    "motion_prompt": "Milk pours in and swirls into the tea, marble-like patterns slowly rotate and blend, soft caustic light moves through the glass, slow motion, static camera",
+    "audio_prompt": " Audio: Absolutely no speech, no voice, no whisper, no mumbling. Only very low-level soft liquid pouring ambience. No on-screen text, no subtitles, no captions, no logos, no watermark. No background music, no score, no singing.",
+    "subtitle": "真茶底 · A2悦鲜活"
+  },
+  {
+    "id": "shot_04",
+    "seconds": 5,
+    "kf_prompt": "A tall glass of milk oolong tea with a soft amber-to-cream gradient, on a warm elm-wood table in a modern Chinese tea room, a potted cymbidium orchid and a small celadon incense holder beside it, a carved wooden lattice window with soft daylight behind, medium shot, cozy and serene, Chinese (not Japanese) interior style. new Chinese-style aesthetic, vertical composition, cinematic food photography, soft warm window light, restrained palette of ink black / celadon green / warm cream, shallow depth of field, no calligraphy, no writing, no text, no watermark",
+    "motion_prompt": "Camera slowly pushes in toward the glass, window light gently shifts, orchid petals sway slightly in a breeze, a thin ribbon of incense smoke rises, dust motes drift in the light, calm cinematic motion, static scene, no text appears",
+    "audio_prompt": " Audio: Absolutely no speech, no voice, no whisper, no mumbling. Only very low-level quiet tea room hush. No on-screen text, no subtitles, no captions, no logos, no watermark. No background music, no score, no singing.",
+    "subtitle": "东方墨兰\n当代东方茶生活"
+  }
+]

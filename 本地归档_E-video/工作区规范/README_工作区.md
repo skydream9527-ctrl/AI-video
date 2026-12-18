@@ -138,3 +138,27 @@ E:\video\
 3. **BGM 只在剪映加一条**，0 秒连续铺到片尾、不分段不换曲、约 -24dB 低于对白；生成阶段一律 `no background music`，否则 20 镜各出一段音乐必然跳变。
 
 配套：`preassemble.py` 新增 `--no-normalize`（带对白项目不做逐段响度拉平，避免把空镜底噪硬抬 +10dB）；台词要避开镜头首尾各 0.5 秒，否则 0.2s `acrossfade` 会吞掉首字；每批切片都要抽 wav 做语音转写核对。
+
+---
+
+## 9. 与 GitHub 仓库 `AI-video` 的结合（2026-12-14）
+
+| 项 | 说明 |
+|---|---|
+| 远端 | https://github.com/skydream9527-ctrl/AI-video （`main`，MIT，公开） |
+| 本地工作副本 | **`_sync\AI-video\`**（`git clone` 的正式副本，本工作区唯一的同步入口；原目录结构不变） |
+| 同步凭据 | 用 GitHub Token 临时传入 `git -c http.extraheader=... push`，**不写入 `.git/config` 或任何文件** |
+
+**仓库侧可用资产**（在 `_sync\AI-video\` 内直接可用，不复制到本地其它目录，避免分叉）：
+- `pipeline\`：20+ 个 Python / MJS 脚本——`bridge.py`、`build_workflows.py`、`storyboard.py`、`local_finish.py`、`local_speedup.py`、`jy_*.mjs`，以及 `pipeline\docs\` 剧情卡设定图工作流、模板与示例；
+- `skills\ai-video-production\`（12 步全流程 Skill + 4 份 references）、`skills\promo-video-pipeline\`（创作方法 Skill）及各自 zip 备份；
+- `视频项目\001`～`004`、`idea\`、`.workbuddy\memory\`、`项目检查报告_20261213.md`。
+
+**本地合入仓库的内容**：以 `本地归档_E-video\` 归档目录合入 191 个文本/代码文件（约 1.03 MB）——
+`_shared\ComfyUI工作流库\` 的 9 个脚本与 API 工作流模板、`流程手册.md`、项目模板、提示词库、复核报告、
+工作区长期记忆、本地 skill zip、4 个本地项目共 162 份文档（brief / 脚本 / 分镜表 / `shots.json` / 工作流 / 剪映需求 / 质检报告），
+并补齐远端缺失的 `2026-12-08/09/10.md` 日志。合入提交 `3c1213e`，媒体文件按仓库 `.gitignore` 一律未纳入。
+
+**口径边界（重要）**：仓库主干来自另一工作区 `D:\video`，采用「剧情卡设定图前置 + 1.7x 变速 + `视频项目\00X_` 编号」；
+本工作区仍以本手册的 v2 定稿流程为准。两者同源但独立演化，**归档内容仅作经验查阅与脚本复用，不是新的执行标准**，
+也不要用归档脚本覆盖 `_sync\AI-video\pipeline\` 里的主干脚本。详见 `_sync\AI-video\本地归档_E-video\README.md`。

@@ -28,17 +28,22 @@
 | `工作区规范/README_工作区.md` | E:\video 目录规范与工作流程（原工作区 README） |
 | `工作区规范/流程手册.md` | 全流程操作手册：环境、命令、质检、踩坑、复盘（约 15 KB） |
 | `工作区规范/项目模板/` | 新建视频项目的整份模板：`00_项目说明`、brief/口播脚本、分镜表、`shots.json` 模板、剪映需求、交付说明 |
-| `脚本库/` | 9 个脚本 + 2 份 API 工作流模板：`build_workflows_模板.py`、`init_project_建项目.py`、`preassemble_预拼.py`、`video_qa_工具.py`、`mcp_bridge_桥接.py`、`jianying_flow_流程.py`、`_common.py`、`zimage_turbo_关键帧_API格式.json`、`minimax_h3_i2v_turbo8步_124帧_API格式.json` 等 |
+| `脚本库/` | 12 个脚本 + 2 份 API 工作流模板 + 双机配置：原 9 件套（`build_workflows_模板.py`、`init_project_建项目.py`、`preassemble_预拼.py`、`video_qa_工具.py`、`mcp_bridge_桥接.py`、`jianying_flow_流程.py`、`_common.py` 等）+ 12-18/19 新增 `check_shots_自检.py`（shots.json 校验）、`comfy_run_提交.py`（批量提交/容错轮询/续跑）、`subtitle_check_字幕验收.py`（字色像素+行结构+单字高度判定）、`machine_config_4090d.json`（双机生成农场配置模板） |
 | `提示词库/茶饮_新中式_东方墨兰_分镜与提示词.md` | 按行业沉淀的提示词样例 |
 | `复核报告_20261209.md` | 首个样例项目的复核结论 |
 | `工作区长期记忆.md` | E:\video 的长期项目约定（含 BGM 混音、剪映音量量程、幂等轮等实测结论） |
-| `skill备份/promo-video-pipeline_E-video.zip` | 本地实际使用的 WorkBuddy skill 备份，与主干 `skills/promo-video-pipeline.zip` 是不同版本，故改名并存 |
-| `项目/` | 4 个本地项目的文档资产（162 个文件）：按摩店推广「闺蜜下班解压」、洗浴推广「男同事下班洗浴」/「牛魔王悟空泡澡记」、美食推广「东方墨兰乌龙茶饮小样」；含 brief、口播脚本、分镜表、`shots.json`（提示词唯一数据源）、ComfyUI 工作流 JSON、剪映需求/状态、试跑记录、质检报告、剪辑记录 |
+| `skill备份/promo-video-pipeline_E-video.zip` | 本地实际使用的 WorkBuddy skill 备份（2026-12-19 重打包），与主干 `skills/promo-video-pipeline.zip` 是不同版本，故改名并存 |
+| `skill备份/promo-video-pipeline_E-video/` | 同上 skill 的**未压缩全文本**（SKILL.md + assets + references + scripts），便于直接 diff / 查阅；含 12-18 前期创作规范、双机方案、12-19 字号 12 事故与 subtitle_check 验收铁律 |
+| `项目/` | 6 个本地项目的文档资产：按摩店推广「闺蜜下班解压」、洗浴推广「男同事下班洗浴」/「牛魔王悟空泡澡记」/「同事下班探店 v2 1.4x 店员互动」（12-15）/「同事探店 35s 流程实测」（12-18，含字幕返修全记录）、美食推广「东方墨兰乌龙茶饮小样」；含 brief、口播脚本、情节设计、分镜表、`shots.json`（提示词唯一数据源）、ComfyUI 工作流 JSON、剪映需求/状态、试跑记录、质检报告、剪辑记录 |
 
 `项目/` 沿用原「行业/日期_门店_主题」相对结构，不与主干 `视频项目/00X_` 编号冲突。
 
 另外，`.workbuddy/memory/` 下补齐了主干缺失的 `2026-12-08.md`、`2026-12-09.md`、`2026-12-10.md` 三份历史日志；
-与主干 `2026-12-12.md` 同日但内容不同的本地版本另存为 `2026-12-12_E-video工作区.md`，避免覆盖。
+与主干同日但内容不同的本地版本一律加 `_E-video工作区` 后缀另存（`2026-12-12` / `2026-12-15` / `2026-12-18` / `2026-12-19`），避免覆盖。
+
+**2026-12-19 增量同步**：新增 2 个项目（12-15 v2 店员互动 / 12-18 35s 流程实测含字幕返修）、skill 全文本备份 + 重打包 zip、
+3 个新脚本（check_shots / comfy_run / subtitle_check）、双机配置模板、更新版工作区 README 与长期记忆、3 份日志。
+核心新经验：**720x1280 两行字幕字号 20（下限 18 禁止 12）+ subtitle_check 像素验收**——「回执说加了 ≠ 像素在位 ≠ 用户看得见」。
 
 ## 复用提示
 

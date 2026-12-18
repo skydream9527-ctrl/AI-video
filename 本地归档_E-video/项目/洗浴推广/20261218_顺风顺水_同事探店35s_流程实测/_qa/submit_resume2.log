@@ -1,0 +1,2 @@
+[mcp_bridge] 使用本地缓存的 @capcut/jianying-mcp@0.8.98（绕过 registry）: C:\Users\Zz\AppData\Local\npm-cache\_npx\6dd54c31a07f0120\node_modules\@capcut\jianying-mcp\bin\jianying-mcp.cjs
+{"status": "preparing", "taskId": "pv-edit-20261218-234130-1dc503a6", "terminal": false, "heartbeat": {"tool": "get_task", "arguments": {"kind": "editor", "taskId": "pv-edit-20261218-234130-1dc503a6", "cursor": 1}, "pollAfterMs": 1000}}
