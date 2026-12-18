@@ -1,11 +1,14 @@
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
 
 from ffmpeg_path import parse_out_time  # noqa: E402
-from qa_shot import match_lines, normalize  # noqa: E402
+from qa_shot import match_lines, normalize, replay  # noqa: E402
 
 LINES = ["哎，比筋斗云还飘！", "两百多，随时退，还能送兄弟。"]
 
@@ -46,6 +49,32 @@ class MatchLinesTest(unittest.TestCase):
         self.assertTrue(m["matches"][0]["matched"])
         self.assertEqual(m["extra"], [])
 
+    def test_homophones_leading_filler_and_merged_segments_not_extra(self):
+        # 004 shot_02 真实 ASR：同音误识别 + 句首短语气词，且两句各自在一个合并段内。
+        lines = ["谁按？俺老孙怕痒！", "七十分钟云舒意境，专业手法。"]
+        segs = [
+            seg(1.84, 4.84, "谁啊﹔俺老孙怕痒﹔"),
+            seg(4.84, 9.84, "嗯﹔七十分钟云疏易境,专业手法。"),
+        ]
+        m = match_lines(lines, segs)
+        self.assertEqual([x["matched"] for x in m["matches"]], [True, True])
+        self.assertEqual(m["extra"], [])
+        self.assertTrue(all("start" in x and "end" in x for x in m["matches"]))
+
+    def test_split_asr_chunks_of_one_line_are_not_unowned_extra(self):
+        # 004 shot_02 另一次 ASR：同一句被 VAD/Whisper 切成多个短块，末尾“专业手法”不得判成额外人声。
+        lines = ["谁按？俺老孙怕痒！", "七十分钟云舒意境，专业手法。"]
+        segs = [
+            seg(0.0, 2.0, "试验,按老孙怕痒﹔"),
+            seg(2.0, 4.0, "啊﹔"),
+            seg(4.0, 6.0, "妈﹔"),
+            seg(6.0, 8.0, "七十分钟云疏易境,"),
+            seg(8.0, 10.0, "专业手法。"),
+        ]
+        m = match_lines(lines, segs)
+        self.assertEqual([x["matched"] for x in m["matches"]], [True, True])
+        self.assertEqual(m["extra"], [])
+
     def test_missing_line(self):
         m = match_lines(LINES, [seg(1.0, 2.0, "哎，比筋斗云还飘。")])
         self.assertEqual([x["matched"] for x in m["matches"]], [True, False])
@@ -72,6 +101,47 @@ class MatchLinesTest(unittest.TestCase):
         lines = ["好啊", "好啊", "好啊"]
         m = match_lines(lines, [seg(1.0, 3.0, "好啊好啊")])
         self.assertEqual([x["matched"] for x in m["matches"]], [True, True, False])
+
+
+class ReplayTest(unittest.TestCase):
+    def test_pass_replay_exports_existing_sheet_jpg(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp)
+            cached = out_dir / "shot_02.asr.json"
+            cached.write_text(json.dumps({
+                "clip": str(out_dir / "shot_02.mp4"),
+                "segments": [seg(1.0, 3.0, "谁按？俺老孙怕痒！")],
+            }), encoding="utf-8")
+            png = out_dir / "shot_02_sheet.png"
+            png.write_bytes(b"png")
+
+            with (mock.patch("qa_shot.require_ffmpeg", return_value="ffmpeg"),
+                  mock.patch("qa_shot.export_sheet_jpg") as export_jpg):
+                result, out_path = replay(
+                    cached, ["谁按？俺老孙怕痒！"], out_dir
+                )
+
+            self.assertEqual(result["verdict"], "pass")
+            self.assertEqual(out_path, cached.resolve())
+            export_jpg.assert_called_once_with("ffmpeg", png)
+
+    def test_failed_replay_does_not_export_pass_sheet_jpg(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp)
+            cached = out_dir / "shot_03.asr.json"
+            cached.write_text(json.dumps({
+                "clip": "shot_03.mp4",
+                "segments": [seg(1.0, 3.0, "完全无关的听写内容")],
+            }), encoding="utf-8")
+            (out_dir / "shot_03_sheet.png").write_bytes(b"png")
+
+            with (mock.patch("qa_shot.require_ffmpeg") as require_ffmpeg,
+                  mock.patch("qa_shot.export_sheet_jpg") as export_jpg):
+                result, _ = replay(cached, ["应当匹配的台词"], out_dir)
+
+            self.assertEqual(result["verdict"], "fail")
+            require_ffmpeg.assert_not_called()
+            export_jpg.assert_not_called()
 
 
 class ParseOutTimeTest(unittest.TestCase):

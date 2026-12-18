@@ -274,7 +274,8 @@ def check() -> int:
     print("\n[4] 本地预拼 / 质检依赖")
     print(f"    ffmpeg: {ff or '未找到（预拼与字幕烧录需要）'}")
 
-    ready = c["ok"] and j["alive"] and mcp_registered() and bool(ff)
+    # 剪映后端状态文件缺失时 j 中没有 alive；不能让自检在最后汇总处 KeyError。
+    ready = c["ok"] and bool(j.get("alive")) and mcp_registered() and bool(ff)
     print("\n" + "=" * 62)
     if ready:
         print("结论：两端通道 + 本地 ffmpeg 均就绪，可以做一次最小闭环（生成 1 镜 → 预拼 → 剪映草稿）")

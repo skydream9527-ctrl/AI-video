@@ -162,6 +162,21 @@ class BridgeRegressionTest(unittest.TestCase):
             self.assertEqual(record["error"], "HTTPError: HTTP Error 500: Internal Server Error")
             self.assertTrue((run_dirs[0] / "console.log").is_file())
 
+    def test_check_tolerates_missing_jianying_alive(self):
+        jianying_error = {"ok": False, "error": "共享后端状态文件不存在"}
+        comfy_ok = {
+            "ok": True, "version": "test", "device": "RTX 3080",
+            "vram_free_gb": 10.0, "vram_total_gb": 12.0,
+        }
+        with (mock.patch.object(bridge, "comfy_status", return_value=comfy_ok),
+              mock.patch.object(bridge, "jianying_status", return_value=jianying_error),
+              mock.patch.object(bridge, "mcp_registered", return_value=True),
+              mock.patch.object(bridge, "find_ffmpeg", return_value="ffmpeg"),
+              mock.patch.object(sys, "stdout", new=io.StringIO())):
+            rc = bridge.check()
+
+        self.assertEqual(rc, 1)
+
 
 class ExportSheetJpgTest(unittest.TestCase):
     def _fake_ffmpeg(self, sizes):

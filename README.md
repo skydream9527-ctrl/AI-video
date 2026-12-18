@@ -19,11 +19,12 @@ ComfyUI（MiniMax H3 音视频联合生成）+ 剪映专业版（MCP 自动化�
 ```
 pipeline/
   bridge.py            # ComfyUI(HTTP) ↔ 剪映(MCP) 桥接：check/stage/run/剪映任务
+  flow.py              # 单条视频九阶段框架：init/ingest/status，映射素材→情节→角色→对话→场景→分镜→生成→剪辑→交付
   runlog.py            # 结构化运行记录：run-project 自动落 run.json + console.log（机器ID/GPU/commit/逐段verdict）
   ffmpeg_path.py       # ffmpeg 统一探测与时长读取（所有本地脚本共用，消除硬编码）
   build_workflows.py   # shots.json -> H3 ComfyUI API 工作流（T2V / I2V，全项目唯一入口，生成前自动校验）
   check_shots.py       # shots.json 校验：帧数网格、变速倍率、提示词与人物描述是否逐字一致
-  qa_shot.py           # 逐段质检：ASR 听写比对台词（缺句 / 含混 / 多出人声）+ 抽帧拼图
+  qa_shot.py           # 逐段质检：ASR 字符级对齐（缺句 / 含混 / 实质性多出人声）+ 抽帧拼图；支持 --replay-asr 用缓存重判
   edit_plan.py         # 按变速后素材实测时长与听写结果自动算剪辑计划，生成剪辑需求与剪映请求文件
   storyboard.py        # 剧情卡 -> 9/16 幅设定图 -> H3 首帧（新前置流程）
   local_finish.py      # 烧字幕 + 片尾淡出 + 720x1280 + 电平校准（v1/v2 已合并）
@@ -37,7 +38,7 @@ pipeline/
   jy_tools.mjs         # 查看 MCP 工具清单与 schema
   templates/           # 剧情卡模板与 9 宫格示例
   docs/                # 流程文档（剧情卡设定图工作流等）
-docs/                  # 多机协作：机器与分工.md（机器注册表+AIVIDEO_MACHINE_ID）、协作SOP.md（开发→实跑→Review循环+提示词模板）
+docs/                  # 单条视频生产框架_v2.md（九阶段产物与恢复路径）、机器与分工.md、协作SOP.md
 tests/                 # 单元测试：python -m unittest discover -s tests（不需要 ComfyUI / 剪映 / ffmpeg）
 视频项目/00X_…/        # 每条视频一个目录：01 脚本 / 02 素材(含 first_frames) / 02 剧情卡(新流程) /
                        # 03 分镜(qa) / 04 切片(fast) / 05 工作流(shots.json + runs/) / 06 剪映工程 / 07 交付
@@ -45,6 +46,11 @@ tests/                 # 单元测试：python -m unittest discover -s tests（�
 ```
 
 ## 标准流程（含剧情卡前置）
+
+逻辑阶段与目录映射见 [docs/单条视频生产框架_v2.md](docs/单条视频生产框架_v2.md)。
+新项目可先用 `python pipeline/flow.py init <项目目录>` 建目录和阶段模板，用
+`python pipeline/flow.py ingest <项目目录> <素材...>` 归档原始图片/视频，并随时运行
+`python pipeline/flow.py status <项目目录>` 查看缺口。
 
 ```
 brief / 口播脚本

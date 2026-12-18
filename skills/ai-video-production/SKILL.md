@@ -29,6 +29,21 @@ agent_created: true
 3. **数据源铁律**：`shots.json` 是唯一数据源；台词必须由 H3 原生出声、口型对齐，
    禁止剪映配音 / TTS / 朗读 / 变声 / 静音主视频原声；生成画面不出任何文字、不带 BGM。
 
+## 九阶段创作框架
+
+无论使用实拍素材还是 AI 生成素材，都按以下逻辑顺序推进，并让每一步留下可检查产物：
+
+`素材输入 → 情节设计 → 角色设计 → 对话设计 → 场景融合 → 分镜设计 → 分镜生成视频 → 剪辑合成 → 完整交付`
+
+物理目录仍映射到现有 `01–07` 结构；详细映射、模板和恢复命令见
+`docs/单条视频生产框架_v2.md`。新项目优先执行：
+
+```bash
+python pipeline/flow.py init "视频项目/00X_新片"
+python pipeline/flow.py ingest "视频项目/00X_新片" <原始图片/照片/视频...>
+python pipeline/flow.py status "视频项目/00X_新片"
+```
+
 ## 全流程 12 步
 
 | # | 阶段 | 关键动作 / 命令 | 产物 | 通过条件 |
@@ -40,7 +55,7 @@ agent_created: true
 | 4 | 写 `shots.json` | 按 `references/提示词规范.md` 填 `spec/characters/dialogue_style/speedup/shots` | `05_ComfyUI工作流/shots.json` | `speedup.factor=1.7`、三块提示词分工正确、台词避开首尾 0.5s |
 | 5 | 生成工作流 | `build_workflows.py --shots … --i2v`（自动先跑 `check_shots.py` 校验）；`bridge.py stage <首帧>` | `wf_h3_i2v_shot_XX_api.json` | 243 帧 / 24fps / 544×960、首帧已上传 |
 | 6 | 串行出片 | `bridge.py run-project <shots.json> --i2v`：上传首帧 → 串行出片，一次一条；显存吃紧加 `--asr-device cpu` | `shot_01..03.mp4` | 三段全部产出，verdict=pass 的段落自动跳过（unchecked 不算通过），可中断续跑 |
-| 7 | 生成段质检 | 同一条命令内的 `qa_shot.py`：ASR 听写（默认开 VAD）比对台词 + `03_分镜/qa/` 抽帧拼图 | `03_分镜/qa/shot_XX.asr.json`、`试跑记录.md` | 缺句/含混换 seed 重出；多出人声先自动加强静默约束再换 seed；口型、乱码文字、互按需目视拼图 |
+| 7 | 生成段质检 | 同一条命令内的 `qa_shot.py`：ASR 听写（默认开 VAD）后做字符级对齐 + `03_分镜/qa/` 抽帧拼图；算法调整后可用 `--replay-asr` 基于缓存重判 | `03_分镜/qa/shot_XX.asr.json`、`试跑记录.md` | 缺句/含混换 seed 重出；实质性多出人声先加强静默约束再换 seed；同音字、ASR 拆段和不足阈值的短语气词不得误判为额外台词；口型、乱码文字、互按需目视拼图 |
 | 8 | 整体变速 | 同一条命令：按 `shots.json` 的 `speedup.factor` 调 `local_speedup.py`，变速后再听写 | `fast/fast_01..03.mp4`、`qa/fast_XX.asr.json` | 画面/原声/口型同步、不变调、无吞字 |
 | 9 | 剪映剪辑 | `edit_plan.py <shots.json>` 自动算剪辑计划并生成 `剪辑需求.md` + `jianying_request.json`（同日重跑轮次递增、旧版归档；BGM/尾卡先本项目后 `_系列共享/`）→ `jy_mcp.mjs` / `jy_follow.mjs` / `jy_export.mjs`，每轮只做 1–2 类操作 | 剪映导出 mp4 | 顺序拼接、片头真实门头静帧、字幕/BGM/叠化/门头尾卡到位 |
 | 10 | 本地兜底 | `local_finish.py`、`local_tail_v2.py`、`local_brandcard_v1.py`；必要时 `-c:v copy -af volume=-2dB` | 干净成片 | 720×1280 / H.264+AAC、峰值约 -2dB |
@@ -78,6 +93,9 @@ agent_created: true
 - v1.3（2026-12-16 多机协作落地）：新增 `docs/机器与分工.md` + `docs/协作SOP.md`（四机注册表、
   Mac→Windows→Review 循环、提示词模板）；`pipeline/runlog.py` 结构化运行记录（run.json + console.log，
   失败/中断也落盘）；通过版抽帧小图 `qa/*_sheet.jpg` ≤280KB 进 git；`run_workflow` 可选 meta 回写 prompt_id。
+- v1.4（2026-12-18 单条视频框架整理）：新增 `docs/单条视频生产框架_v2.md` 与 `pipeline/flow.py`
+  （`init/ingest/status`），显式覆盖素材输入、情节、角色、对话、场景融合、分镜、生成、剪辑和交付；
+  `qa_shot.py` 改为全局字符对齐，修复同音字、ASR 拆段和短语气词导致的“多出人声”误判，并支持 `--replay-asr`。
 
 ## 资源
 
