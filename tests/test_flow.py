@@ -74,6 +74,12 @@ class FlowTest(unittest.TestCase):
         self.assertEqual(manifest["files"][0]["original_name"], "photo.JPG")
         self.assertEqual(manifest["files"][0]["kind"], "image")
 
+    def test_blank_templates_are_reported_missing(self):
+        init_project(self.root)
+        rows = {row["id"]: row for row in status_project(self.root)}
+        self.assertEqual(rows["plot"]["status"], "missing")
+        self.assertIn("空白模板", rows["plot"]["summary"])
+
 
 if __name__ == "__main__":
     unittest.main()

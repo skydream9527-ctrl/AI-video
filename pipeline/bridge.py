@@ -409,10 +409,20 @@ def _run_project_impl(path: Path, out_dir: str | None, timeout: int, i2v: bool,
                 print(f"[run-project] {sid} {action}", flush=True)
             wf = build(shot, data["spec"], i2v)
             if i2v:
-                frame = next((p for p in (assets / "first_frames" / shot["first_frame"],
-                                         assets / shot["first_frame"]) if p.is_file()), None)
+                frame_candidates = [
+                    assets / "first_frames" / shot["first_frame"],
+                    assets / shot["first_frame"],
+                    assets / "raw" / shot["first_frame"],
+                ]
+                for anc in project.parents:
+                    if (anc / "raw_photos").is_dir():
+                        frame_candidates.append(anc / "raw_photos" / shot["first_frame"])
+                    if (anc / "shared_assets").is_dir():
+                        frame_candidates.append(anc / "shared_assets" / shot["first_frame"])
+                        break
+                frame = next((p for p in frame_candidates if p.is_file()), None)
                 if frame is None:
-                    raise SystemExit(f"[run-project] 首帧不存在: {shot['first_frame']}（02_素材 或 02_素材/first_frames）")
+                    raise SystemExit(f"[run-project] 首帧不存在: {shot['first_frame']}（02_素材、02_素材/first_frames 或门店 raw_photos）")
                 res = stage(str(frame))
                 # 同名文件重复上传时 ComfyUI 可能改名，LoadImage 必须用上传后返回的名字
                 wf["16"]["inputs"]["image"] = "/".join(p for p in (res.get("subfolder"), res.get("name")) if p)

@@ -61,10 +61,38 @@ def _find(directory: Path, pattern: str) -> Path | None:
     return next(iter(sorted(directory.glob(pattern))), None) if directory.is_dir() else None
 
 
+def _shared_asset_dirs(project: Path) -> list[Path]:
+    """按优先级返回可查找共享素材（BGM/门头尾卡/片头静帧）的目录列表。"""
+    dirs = [project / "02_素材", project / "02_素材" / "raw"]
+    # 兼容新门店级目录结构：stores/<店名>/campaigns/<战役>/episodes/<ep> -> stores/<店名>/shared_assets
+    for parent in project.parents:
+        shared = parent / "shared_assets"
+        if shared.is_dir():
+            dirs.append(shared)
+            break
+    legacy_shared = project.parent / "_系列共享"
+    if legacy_shared.is_dir():
+        dirs.append(legacy_shared)
+    return dirs
+
+
+def _find_in_assets(project: Path, pattern_or_name: str) -> Path | None:
+    cand = Path(pattern_or_name)
+    if cand.is_file():
+        return cand.resolve()
+    for d in _shared_asset_dirs(project):
+        direct = d / pattern_or_name
+        if direct.is_file():
+            return direct.resolve()
+        matched = _find(d, pattern_or_name)
+        if matched:
+            return matched.resolve()
+    return None
+
+
 def _find_bgm(project: Path) -> Path | None:
-    """BGM 先找本项目 02_素材，再找系列共享目录——「沿用本系列同一首曲子」必须有数据源。"""
-    return (_find(project / "02_素材", "BGM_*.mp3")
-            or _find(project.parent / "_系列共享", "BGM_*.mp3"))
+    """BGM 查找顺序：本项目 02_素材 → 门店 shared_assets → 旧系列 _系列共享。"""
+    return _find_in_assets(project, "BGM_*.mp3")
 
 
 def _next_round(out_dir: Path) -> int:
@@ -86,11 +114,28 @@ def _next_round(out_dir: Path) -> int:
 
 
 def build_plan(data: dict, durations: dict, asr: dict, tail_file: str | None,
-               tail_duration: float = 2.0) -> dict:
+               tail_duration: float = 2.0, opening_card: dict | None = None) -> dict:
     """data 为 shots.json；durations 为 {镜头 id: 变速后时长}；asr 为 {镜头 id: 听写片段列表}。"""
     factor = data["speedup"]["factor"]
-    segments, transitions, subtitles = [], [], []
+    opening_cfg = opening_card if opening_card is not None else data.get("opening_card")
+    opening = None
     t = 0.0
+    if isinstance(opening_cfg, dict) and opening_cfg.get("file"):
+        op_dur = float(opening_cfg.get("duration", 0.8))
+        op_mode = str(opening_cfg.get("mode") or "overlay").strip().lower()
+        if op_mode not in ("overlay", "prepend"):
+            op_mode = "overlay"
+        opening = {
+            "file": Path(str(opening_cfg["file"])).name,
+            "start": 0.0,
+            "end": round(op_dur, 3),
+            "duration": round(op_dur, 3),
+            "mode": op_mode,
+        }
+        if op_mode == "prepend":
+            t = op_dur
+
+    segments, transitions, subtitles = [], [], []
     shots = data["shots"]
     for i, shot in enumerate(shots, 1):
         d = durations[shot["id"]]
@@ -125,6 +170,7 @@ def build_plan(data: dict, durations: dict, asr: dict, tail_file: str | None,
     return {
         "project": data.get("project", ""),
         "speedup_factor": factor,
+        "opening_card": opening,
         "segments": segments,
         "transitions": transitions,
         "subtitles": subtitles,
@@ -136,10 +182,28 @@ def build_plan(data: dict, durations: dict, asr: dict, tail_file: str | None,
 
 def render_markdown(plan: dict, name: str, export_name: str, bgm_file: str | None) -> str:
     segs, tail, total = plan["segments"], plan["tail_card"], plan["total"]
+    opening_card = plan.get("opening_card")
     n = len(segs)
     seg_text = "，".join(f"`{s['file']}` 放 {s['start']:.2f}–{s['end']:.2f}s" for s in segs)
+    if opening_card:
+        if opening_card["mode"] == "prepend":
+            opening_card_block = (
+                f"**片头真实门头静帧（独立前置）**：附件 `{opening_card['file']}` 放在主轨 "
+                f"**{opening_card['start']:.2f}–{opening_card['end']:.2f}s**（时长 {opening_card['duration']:.2f}s），"
+                "等比例铺满 720×1280、不裁切招牌文字、不加动画/特效/缩放。\n\n"
+            )
+        else:
+            opening_card_block = (
+                f"**片头真实门头静帧（画中画叠加，不拉长总时长）**：附件 `{opening_card['file']}` 作为实拍静帧叠加在 "
+                f"`fast_01.mp4` 开头 **{opening_card['start']:.2f}–{opening_card['end']:.2f}s**"
+                f"（时长 {opening_card['duration']:.2f}s），等比例铺满 720×1280、不裁切招牌文字、不加动画/特效/缩放，"
+                "不改变底层主视频与原声位置。\n\n"
+            )
+    else:
+        opening_card_block = ""
+
     if tail:
-        opening = f"按顺序拼接 {n} 段变速素材，再接门店招牌静帧尾卡，成片总长约 **{total:.2f} 秒**。"
+        opening = f"按顺序拼接 {n} 段素材，再接门店招牌静帧尾卡，成片总长约 **{total:.2f} 秒**。"
         tail_block = (
             f"**门头尾卡**：附件 `{tail['file']}`（由门店实拍门头裁成 720×1280 竖版，招牌文字清晰完整，"
             f"上下为同图虚化背景）。\n作为**静帧图片**放在画面主轨 **{tail['start']:.2f}–{tail['end']:.2f}s**"
@@ -158,7 +222,7 @@ def render_markdown(plan: dict, name: str, export_name: str, bgm_file: str | Non
             )
         last_rule = f"最后一条 {plan['subtitles'][-1]['end']:.1f}s 结束，**不跨进门头尾卡区间**。" if plan["subtitles"] else ""
     else:
-        opening = f"按顺序拼接 {n} 段变速素材，成片总长约 **{total:.2f} 秒**。"
+        opening = f"按顺序拼接 {n} 段素材，成片总长约 **{total:.2f} 秒**。"
         tail_block = ""
         last_rule = ""
     points = " 与 ".join(f"**{tr['time']:.2f}s**" for tr in plan["transitions"]) or "（仅一段，无转场）"
@@ -173,7 +237,7 @@ def render_markdown(plan: dict, name: str, export_name: str, bgm_file: str | Non
             "（画面下方 1/4），不遮挡人脸。**不要放在画面顶部**；若只有坐标参数，用归一化值：量程 -1~+1 时 `x=0, y=+0.52`，"
             "量程 0~1 时 `x=0.5, y=0.76`。\n"
             "- 禁用「动画」面板的入场/退场/循环预设、花字、贴纸、描边动效、字幕转场/特效/滤镜/蒙版；只允许不透明度淡入淡出。\n\n"
-            f"**字幕时间已按各段变速后 ASR 实测语音对齐**，`／` 表示换行：\n\n| 起止时间 | 字幕文本 |\n|---|---|\n{table}\n\n"
+            f"**字幕时间已按各段实测语音对齐**，`／` 表示换行：\n\n| 起止时间 | 字幕文本 |\n|---|---|\n{table}\n\n"
             f"每行文字必须逐字与台词一致，不得改写、删字或合并成一行；{last_rule}\n\n"
         )
     else:
@@ -182,16 +246,35 @@ def render_markdown(plan: dict, name: str, export_name: str, bgm_file: str | Non
         bgm_source = f"**沿用本系列同一首曲子**（附件 `{bgm_file}`，可直接导入），不上第二条"
     else:
         bgm_source = "**沿用本系列同一首曲子**，不上第二条"
+    factor = plan["speedup_factor"]
+    if abs(factor - 1.0) <= 1e-6:
+        speed_note = "本版保持 1.0 倍原速（未提速、仅统一 720×1280 规格），**不是配音**。"
+    else:
+        speed_note = f"本版只对整段做了 {factor} 倍整体变速（画面与原声同步提速、音高不变），**不是配音**。"
+    summary_items = [
+        f"画布 `720×1280 / 24fps`",
+        f"总长 `{total:.2f}s`",
+        f"主片 `{n}` 段",
+        f"正片字幕 `{len(subs)}` 条",
+    ]
+    if opening_card:
+        summary_items.append(f"片头静帧 `{opening_card['file']} ({opening_card['duration']:.2f}s/{opening_card['mode']})`")
+    if tail:
+        summary_items.append(f"尾卡 `{tail['file']} ({tail['end'] - tail['start']:.1f}s)`")
+    summary_items.append(f"BGM `{bgm_file or '沿用同系列'} (0–{total:.2f}s, {BGM_DB}dB)`")
+    summary_line = "**本轮规格速览**：" + " ｜ ".join(summary_items) + "。\n\n"
     return (
         f"新建**竖版 9:16（720×1280）**工程「{name}」，{opening}\n\n"
+        f"{summary_line}"
+        f"{opening_card_block}"
         f"**素材与缩放**：{seg_text}。\n"
         "各段素材已是 720×1280 / 24fps，**等比例铺满画面、不加模糊背景、不裁切、不非等比拉伸**；"
-        "以素材实际时长首尾相接为准，误差不超过 0.05s。画面轨道除转场、尾卡外不改动。\n\n"
+        "以素材实际时长首尾相接为准，误差不超过 0.05s。画面轨道除转场、片头静帧、尾卡外不改动。\n\n"
         f"**转场**：{points} 处各用 **{TRANSITION:.2f} 秒「叠化」（交叉溶解）**，画面不经过黑场；叠化不得让成片变短。"
         "禁止闪黑、马赛克、碎片/网格溶解、百叶窗、缩放、旋转以及任何其它转场。"
         "衔接处音频做 0.15s 交叉淡化，**不得切掉任何一句台词的尾字**；若交叉淡化会切字，只对画面叠化、音频不做淡化。\n\n"
         f"**原声（最高优先级）**：各段自带中文对白是视频模型（MiniMax H3）原生生成、口型与语音已对齐，"
-        f"本版只对整段做了 {plan['speedup_factor']} 倍整体变速（画面与原声同步提速、音高不变），**不是配音**。"
+        f"{speed_note}"
         "**保留全部原声与环境音，禁止配音、TTS、朗读、变声、替换人声、静音主视频原声、自动音量、ducking、人声增强**，"
         "不得在时间线上改动对白位置。\n\n"
         f"{sub_block}"
@@ -204,7 +287,7 @@ def render_markdown(plan: dict, name: str, export_name: str, bgm_file: str | Non
         "其它：不添加贴纸、滤镜、片头片尾模板、logo、水印或本说明之外的任何元素"
         + (f"；不新增第 {len(subs) + 1} 条字幕。\n\n" if subs else "。\n\n")
         + f"**导出**：720×1280、MP4、24fps、H.264 + AAC，文件名 `{export_name}`，保存到项目的 `07_交付/` 目录。\n\n"
-        "完成后请列出：各段与尾卡起止时间、转场类型与时长、字幕条数与实际字号/位置、BGM 条数与区间及音量、导出文件路径。\n"
+        "完成后请列出：各段与片头/尾卡起止时间、转场类型与时长、字幕条数与实际字号/位置、BGM 条数与区间及音量、导出文件路径。\n"
     )
 
 
@@ -214,6 +297,10 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="shots.json + 实测时长 + 听写 -> 剪辑计划与剪映需求")
     ap.add_argument("shots", help="shots.json 路径")
     ap.add_argument("--tail", type=float, default=2.0, help="门头尾卡时长（秒），0 表示不加尾卡")
+    ap.add_argument("--opening", default=None, help="片头真实门头静帧文件名或路径（覆盖 shots.json 的 opening_card）")
+    ap.add_argument("--opening-duration", type=float, default=0.8, help="片头静帧时长（秒）")
+    ap.add_argument("--opening-mode", choices=["overlay", "prepend"], default="overlay",
+                    help="overlay 叠在第一段开头不加长成片；prepend 独立前置")
     a = ap.parse_args()
 
     shots_path = Path(a.shots).resolve()
@@ -244,19 +331,34 @@ def main() -> None:
             ffmpeg = ffmpeg or require_ffmpeg()
             durations[shot["id"]] = probe_duration(ffmpeg, fast)
 
-    assets = project / "02_素材"
-    tail = _find(assets, "门头尾卡*.jpg") if a.tail > 0 else None
-    if a.tail > 0 and tail is None:
-        tail = _find(project.parent / "_系列共享", "门头尾卡*.jpg")
+    tail = _find_in_assets(project, "门头尾卡*.jpg") if a.tail > 0 else None
+    opening_path = None
+    opening_cfg = None
+    if a.opening:
+        opening_path = _find_in_assets(project, a.opening)
+        opening_cfg = {
+            "file": opening_path.name if opening_path else Path(a.opening).name,
+            "duration": a.opening_duration,
+            "mode": a.opening_mode,
+        }
+    elif isinstance(data.get("opening_card"), dict) and data["opening_card"].get("file"):
+        raw_op = data["opening_card"]
+        opening_path = _find_in_assets(project, str(raw_op["file"]))
+        opening_cfg = dict(raw_op)
+        if opening_path:
+            opening_cfg["file"] = opening_path.name
+
     bgm = _find_bgm(project)
     if bgm is None:
-        print("[edit_plan] 提示: 本项目与 _系列共享/ 都没有 BGM_*.mp3，剪辑需求将不附 BGM 文件，"
+        print("[edit_plan] 提示: 本项目与共享素材目录都没有 BGM_*.mp3，剪辑需求将不附 BGM 文件，"
               "「沿用同一首曲子」需人工确认", flush=True)
-    plan = build_plan(data, durations, asr, tail.name if tail else None, a.tail)
+    plan = build_plan(data, durations, asr, tail.name if tail else None, a.tail, opening_card=opening_cfg)
     name = re.sub(r"^\d+_", "", project.name)
     md = render_markdown(plan, name, f"final_{name}_720P.mp4", bgm.name if bgm else None)
 
     attachments = [fast_dir / s["file"] for s in plan["segments"]]
+    if opening_path:
+        attachments.insert(0, opening_path)
     if tail:
         attachments.append(tail)
     if bgm:

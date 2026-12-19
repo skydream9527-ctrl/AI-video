@@ -297,6 +297,17 @@ def _qa_pass(path: Path) -> bool:
     return isinstance(data, dict) and data.get("verdict") == "pass"
 
 
+def _is_blank_template(path: Path, root: Path) -> bool:
+    rel = _rel(path, root)
+    tpl = TEMPLATES.get(rel)
+    if tpl is None:
+        return False
+    try:
+        return path.read_text(encoding="utf-8-sig").strip() == tpl.strip()
+    except Exception:
+        return False
+
+
 def _generic_stage(stage_id: str, root: Path) -> tuple[str, str, list[str]]:
     checks = {
         "intake": (
@@ -337,10 +348,14 @@ def _generic_stage(stage_id: str, root: Path) -> tuple[str, str, list[str]]:
         ),
     }
     doc_patterns, media_patterns = checks.get(stage_id, ([], []))
-    docs = _files(root, doc_patterns)
+    raw_docs = _files(root, doc_patterns)
+    docs = [p for p in raw_docs if not _is_blank_template(p, root)]
+    blank_only = bool(raw_docs) and not docs
     media = [p for p in _files(root, media_patterns) if p.suffix.lower() in MEDIA_EXTS or p.suffix.lower() == ".mp4"]
     all_files = docs + media
     if not all_files:
+        if blank_only:
+            return "missing", "仅有空白模板，尚未填写", []
         return "missing", "尚无过程产物", []
     shown = [_rel(p, root) for p in all_files[:8]]
     if stage_id == "edit" and not media:

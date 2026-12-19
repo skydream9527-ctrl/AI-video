@@ -106,6 +106,24 @@ class CheckShotsTest(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertTrue(any("lines" in w for w in warnings), warnings)
 
+    def test_hook_first_template_skips_storefront_warning(self):
+        data = shots_data(narrative_template="hook_first")
+        data["shots"][0]["motion_prompt"] = "interior massage room, slow push in"
+        errors, warnings = check(data)
+        self.assertEqual(errors, [])
+        self.assertFalse(any("门头递进" in w for w in warnings), warnings)
+
+    def test_factor_one_is_allowed_for_ambient(self):
+        data = shots_data(speedup={"factor": 1.0, "method": "original 1.0x speed + scale to 720x1280"})
+        errors, warnings = check(data, i2v=True)
+        self.assertEqual((errors, warnings), ([], []))
+
+    def test_fact_guardrails_blocks_forbidden_claim(self):
+        data = shots_data(fact_guardrails={"forbidden_claims": ["免费体验"]})
+        data["shots"][0]["lines"] = ["今天免费体验！"]
+        errors, _ = check(data)
+        self.assertTrue(any("事实边界禁词" in e for e in errors), errors)
+
 
 if __name__ == "__main__":
     unittest.main()

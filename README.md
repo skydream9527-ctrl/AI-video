@@ -18,19 +18,21 @@ ComfyUI（MiniMax H3 音视频联合生成）+ 剪映专业版（MCP 自动化�
 
 ```
 pipeline/
-  bridge.py            # ComfyUI(HTTP) ↔ 剪映(MCP) 桥接：check/stage/run/剪映任务
-  flow.py              # 单条视频九阶段框架：init/ingest/status，映射素材→情节→角色→对话→场景→分镜→生成→剪辑→交付
+  store_intake.py      # 门店资产入库与视觉建档（Stage 0：init/ingest/validate/summary，产出 store_profile.json 与 cast_bible.json）
+  campaign.py          # 10~20 条战役批量策划、防同质化校验、总企划表渲染、单集编译（episode.json → shots.json + story_cards.json + 审阅单.md）与进度看板
+  bridge.py            # ComfyUI(HTTP) ↔ 剪映(MCP) 桥接：check/stage/run/run-project
+  flow.py              # 单条视频九阶段框架：init/ingest/status（兼容单条独立项目）
   runlog.py            # 结构化运行记录：run-project 自动落 run.json + console.log（机器ID/GPU/commit/逐段verdict）
   ffmpeg_path.py       # ffmpeg 统一探测与时长读取（所有本地脚本共用，消除硬编码）
   build_workflows.py   # shots.json -> H3 ComfyUI API 工作流（T2V / I2V，全项目唯一入口，生成前自动校验）
-  check_shots.py       # shots.json 校验：帧数网格、变速倍率、提示词与人物描述是否逐字一致
+  check_shots.py       # shots.json 校验：帧数网格、变速倍率 [1.0, 2.0]、模板化门头校验、事实边界禁词、人物描述逐字一致
   qa_shot.py           # 逐段质检：ASR 字符级对齐（缺句 / 含混 / 实质性多出人声）+ 抽帧拼图；支持 --replay-asr 用缓存重判
-  edit_plan.py         # 按变速后素材实测时长与听写结果自动算剪辑计划，生成剪辑需求与剪映请求文件
-  storyboard.py        # 剧情卡 -> 9/16 幅设定图 -> H3 首帧（新前置流程）
+  edit_plan.py         # 按实测时长与听写结果自动算剪辑计划（含片头 opening_card、尾卡与尾卡字幕），生成剪映 MCP 请求文件
+  storyboard.py        # 剧情卡 -> 本地 ComfyUI 首帧（支持 photo_crop / comfy_i2i 实拍融合 / comfy_t2i 与 3/4/6/9/16 网格）-> H3 首帧
   local_finish.py      # 烧字幕 + 片尾淡出 + 720x1280 + 电平校准（v1/v2 已合并）
   local_tail_v2.py     # 片尾定格淡出（剪映动画残影兜底）
   local_brandcard_v1.py# 门头招牌尾卡静帧拼接
-  local_speedup.py     # H3 原生片段整体变速（画面/原声/口型同步，不变调）
+  local_speedup.py     # H3 原生片段整体变速（[1.0, 2.0]，画面/原声/口型同步，不变调，统一 720x1280）
   jy_runtime.mjs       # 剪映 MCP 公共客户端（runtime 自动发现/握手/ping/错误处理）
   jy_mcp.mjs           # 单次 MCP 工具调用
   jy_follow.mjs        # 任务轮询到终态（超时退出码 2）
@@ -38,14 +40,33 @@ pipeline/
   jy_tools.mjs         # 查看 MCP 工具清单与 schema
   templates/           # 剧情卡模板与 9 宫格示例
   docs/                # 流程文档（剧情卡设定图工作流等）
-docs/                  # 单条视频生产框架_v2.md（九阶段产物与恢复路径）、机器与分工.md、协作SOP.md
+docs/                  # 单条视频生产框架_v2.md、机器与分工.md、协作SOP.md
 tests/                 # 单元测试：python -m unittest discover -s tests（不需要 ComfyUI / 剪映 / ffmpeg）
-视频项目/00X_…/        # 每条视频一个目录：01 脚本 / 02 素材(含 first_frames) / 02 剧情卡(新流程) /
-                       # 03 分镜(qa) / 04 切片(fast) / 05 工作流(shots.json + runs/) / 06 剪映工程 / 07 交付
-视频项目/_系列共享/    # 系列一致性资产：BGM_*.mp3、门头尾卡*.jpg（edit_plan 自动回退查找）
+stores/<门店名>/       # 【v2.0 批量模式】store_profile.json + cast_bible.json + raw_photos/ + shared_assets/ + campaigns/<战役>/episodes/<ep_XX>/
+视频项目/00X_…/        # 【单条/历史项目】每条视频一个目录：01 脚本 / 02 素材 / 02 剧情卡 / 03 分镜 / 04 切片 / 05 工作流 / 06 剪映工程 / 07 交付
+视频项目/_系列共享/    # 旧项目系列一致性资产：BGM_*.mp3、门头尾卡*.jpg（edit_plan 自动回退查找）
 ```
 
-## 标准流程（含剧情卡前置）
+## 批量宣传视频标准流程（v2.0 · 门店照片 + 店名 + 卖点 → 10~20 条成片）
+
+采用 **方案 A（统一主 Skill `skills/ai-video-production` v2.0 + 三级 JSON 数据协议 + 本地 Python 编排）**：
+- **本地 ComfyUI 生图 + 出片**（支持 `photo_crop` 实拍直裁 / `comfy_i2i` 实拍底图融合角色 / `comfy_t2i`，零云端生图额度依赖）；
+- **多叙事模板 + 三档节奏防同质化**：不再要求每条必从门头开场或全线 1.7x，可按配比混搭 `storefront_progressive`（经典门头递进）、`hook_first`（痛点/反差前置钩子）、`ip_series`（常驻 IP 连续剧）、`ambient_showcase`（沉浸氛围）与 `comedy_fast 1.7x / vlog_standard 1.3x / ambient_chill 1.0x`；
+- **剪映 MCP 交付**：每集由 `edit_plan.py` 自动算出含片头静帧（可选）、叠化、字幕时间、BGM 与尾卡的剪映请求，走 `jy_*.mjs` 导出。
+
+```
+用户输入（门店照片 + 店名 + 卖点 + 条数 N）
+  → Stage 0 store_intake.py init + AI 多模态看图打标 → store_profile.json   [Gate 1 确认]
+  → Stage 1 campaign.py init/validate/render-plan → 10~20 条《总企划表.md》  [Gate 2 审批 + 圈 Pilot]
+  → Stage 2 cast_bible.json + episode.json → campaign.py compile → shots.json + story_cards.json + 审阅单.md [Gate 3 抽检]
+  → Stage 3 storyboard.py tasks --backend comfy / sheet / link（本地 ComfyUI 首帧融合或直裁） [Gate 4 看图定妆]
+  → Stage 4 bridge.py run-project（先跑 1~2 条 Pilot 校准，再批量串行出片/质检/变速）
+  → Stage 5 edit_plan.py + 剪映 MCP（jy_mcp/jy_follow/jy_export）→ 07_交付
+```
+
+完整批量流程字段说明与命令见 [skills/ai-video-production/SKILL.md](skills/ai-video-production/SKILL.md) 与 [skills/ai-video-production/references/批量战役策划与编译指南.md](skills/ai-video-production/references/批量战役策划与编译指南.md)。
+
+## 单条项目流程（兼容旧项目）
 
 逻辑阶段与目录映射见 [docs/单条视频生产框架_v2.md](docs/单条视频生产框架_v2.md)。
 新项目可先用 `python pipeline/flow.py init <项目目录>` 建目录和阶段模板，用
@@ -74,9 +95,20 @@ brief / 口播脚本
 # 环境自检
 python pipeline/bridge.py check
 
-# 剧情卡 → 设定图任务（Trae 后端，零下载）
+# 门店建档与 10~20 条战役批量策划（Stage 0~2，Mac/Win 均可跑）
+python pipeline/store_intake.py init "stores/示例门店" --name "示例门店" --industry "洗浴SPA" --feature "核心服务" --reason "价格随时退" --photo "<照片目录>"
+python pipeline/store_intake.py validate "stores/示例门店/store_profile.json"
+python pipeline/store_intake.py summary  "stores/示例门店/store_profile.json"
+python pipeline/campaign.py init "stores/示例门店" "202612_开业10条" --count 10
+python pipeline/campaign.py validate "stores/示例门店/campaigns/202612_开业10条/campaign_plan.json"
+python pipeline/campaign.py render-plan "stores/示例门店/campaigns/202612_开业10条/campaign_plan.json"
+python pipeline/campaign.py scaffold-episodes "stores/示例门店/campaigns/202612_开业10条/campaign_plan.json"
+python pipeline/campaign.py compile-all "stores/示例门店/campaigns/202612_开业10条/campaign_plan.json"
+python pipeline/campaign.py status "stores/示例门店/campaigns/202612_开业10条/campaign_plan.json"
+
+# 剧情卡 → 设定图任务（默认本地 ComfyUI，支持 photo_crop / comfy_i2i 实拍融合 / comfy_t2i）
 python pipeline/storyboard.py validate <项目>/02_剧情卡/story_cards.json
-python pipeline/storyboard.py tasks <项目>/02_剧情卡/story_cards.json --backend trae --images-dir <项目>/02_剧情卡/设定图
+python pipeline/storyboard.py tasks <项目>/02_剧情卡/story_cards.json --backend comfy --images-dir <项目>/02_剧情卡/设定图
 python pipeline/storyboard.py sheet <项目>/02_剧情卡/story_cards.json --images-dir <项目>/02_剧情卡/设定图
 python pipeline/storyboard.py link  <项目>/02_剧情卡/story_cards.json --images-dir <项目>/02_剧情卡/设定图 --shots <项目>/05_ComfyUI工作流/shots.json
 
@@ -119,8 +151,9 @@ python pipeline/local_finish.py <干净画面.mp4> <字幕表.json> <输出.mp4>
 | `项目检查报告_20261213.md` | 项目检查、问题与修复记录 |
 | `本地归档_E-video/` | 另一工作区 `E:\video` 合入的文本资产（2026-12-19 增量同步）：12 个脚本 + API 工作流模板 + 双机配置、流程手册、项目模板、提示词库、6 个项目文档（含 12-18 35s 流程实测与字幕返修全记录）、skill 全文本备份 + zip、历史日志；**仅供经验查阅与脚本复用，非当前执行标准**，详见该目录 `README.md` |
 
-当前创作口径见 `skills/ai-video-production/SKILL.md` 三条铁律：门头·门牌 → 店的环境 → 再进入情节；
-默认 **1.7x 后期变速**（生成阶段正常语速）；`shots.json` 为唯一数据源。
+当前创作口径见 `skills/ai-video-production/SKILL.md`（v2.0）：支持任意门店 10~20 条批量策划，
+4 类叙事模板与 3 档节奏（1.7x / 1.3x / 1.0x，生成阶段一律正常语速）；坚持本地 ComfyUI 跑图 + 剪映 MCP 剪辑；
+`store_profile.json` + `cast_bible.json` + `episode.json` 编译产出 `shots.json` 唯一执行数据源。
 两份 Skill 各有 `skills/*.zip` 备份，改动 Skill 后需重新打包。
 
 ## 约定与经验

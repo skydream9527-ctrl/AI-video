@@ -106,7 +106,7 @@ class MatchLinesTest(unittest.TestCase):
 class ReplayTest(unittest.TestCase):
     def test_pass_replay_exports_existing_sheet_jpg(self):
         with tempfile.TemporaryDirectory() as tmp:
-            out_dir = Path(tmp)
+            out_dir = Path(tmp).resolve()
             cached = out_dir / "shot_02.asr.json"
             cached.write_text(json.dumps({
                 "clip": str(out_dir / "shot_02.mp4"),

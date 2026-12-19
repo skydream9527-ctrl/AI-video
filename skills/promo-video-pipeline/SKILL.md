@@ -4,7 +4,11 @@ description: 为 D:/video 仓库的 AI 短视频流水线提供探店 / 门店�
 agent_created: true
 ---
 
-# AI 短视频 · 探店宣传流水线
+# AI 短视频 · 探店宣传方法（历史子 Skill，已整合进主 Skill v2.0）
+
+> [!NOTE]
+> 本 Skill 中的通用创作方法（卖点拆表、小情节公式、1.7x 联动与门头递进模板）已**统一合并并泛化**到主 Skill [`skills/ai-video-production/SKILL.md`](../ai-video-production/SKILL.md)（v2.0，支持任意门店 10~20 条批量策划与生产）。
+> 本目录保留作为**顺风顺水洗浴中心探店策划案例与创作方法补充参考**（详见 `references/探店宣传_脚本与思路.md`）；新开门店或批量制作请直接启用 `ai-video-production`。
 
 ## 目的
 

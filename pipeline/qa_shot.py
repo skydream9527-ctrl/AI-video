@@ -318,6 +318,7 @@ def replay(cached_path: Path, lines: list[str], out_dir: Path) -> tuple[dict, Pa
         stem = cached_path.name
         if stem.endswith(".asr.json"):
             stem = stem[:-len(".asr.json")]
+    out_dir = out_dir.resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / f"{stem}.asr.json"
     out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
