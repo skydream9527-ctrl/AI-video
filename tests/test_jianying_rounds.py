@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""剪映分轮需求、提交脚本与导出验收的单元测试（mock 掉剪映 MCP 与 ffmpeg）。"""
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import jy_flow  # noqa: E402
+import verify_export as vx  # noqa: E402
+from edit_plan import build_plan, write_rounds  # noqa: E402
+from jy_rounds import FONT_SIZE, PROMPT_LIMIT, build_rounds, check_limits, pick_calibration  # noqa: E402
+from test_edit_plan import ASR, DUR, data  # noqa: E402
+
+
+def _plan(tail_sub: bool = True) -> dict:
+    d = data()
+    if tail_sub:
+        d["tail_subtitle"] = "能送兄弟的澡堂子。"
+    return build_plan(d, DUR, ASR, "门头尾卡_720x1280.jpg")
+
+
+class BuildRoundsTest(unittest.TestCase):
+    def setUp(self):
+        self.segs = [Path(f"fast_{i:02d}.mp4") for i in (1, 2, 3)]
+
+    def test_four_rounds_with_cumulative_expectations(self):
+        rounds = build_rounds(_plan(), "店 · ep", self.segs, None, Path("门头尾卡.jpg"), Path("BGM_a.mp3"))
+        self.assertEqual([r["id"] for r in rounds], ["r01", "r02", "r03", "r04"])
+        self.assertEqual(rounds[0]["mode"], "new")
+        self.assertEqual(len(rounds[0]["attachments"]), 4)
+        self.assertIn("不加任何字幕", rounds[0]["prompt"])
+        self.assertEqual(len(rounds[1]["expect"]["subtitles"]), 2)
+        self.assertEqual(len(rounds[2]["expect"]["subtitles"]), 6)
+        self.assertIsNotNone(rounds[2]["expect"]["tail_subtitle"])
+        self.assertTrue(rounds[3]["expect"]["bgm"])
+        self.assertEqual(rounds[3]["attachments"], [Path("BGM_a.mp3")])
+        self.assertIn("不要从素材库另选", rounds[3]["prompt"])
+        for r in rounds:
+            self.assertLessEqual(len(r["prompt"]), PROMPT_LIMIT)
+            if r["id"] in ("r02", "r03"):
+                self.assertIn(f"字号 {FONT_SIZE}", r["prompt"])
+                self.assertIn("禁止 12", r["prompt"])
+            if r["mode"] == "followup":
+                self.assertIn("保持不动", r["prompt"])
+
+    def test_calibration_picks_longest_in_time_order(self):
+        subs = _plan()["subtitles"]
+        calib = pick_calibration(subs)
+        self.assertEqual(len(calib), 2)
+        self.assertLess(calib[0]["start"], calib[1]["start"])
+        longest = max(sum(len(x) for x in s["lines"]) for s in subs)
+        self.assertEqual(max(sum(len(x) for x in s["lines"]) for s in calib), longest)
+
+    def test_no_subtitles_skips_subtitle_rounds(self):
+        plan = _plan(tail_sub=False)
+        plan["subtitles"] = []
+        rounds = build_rounds(plan, "p", self.segs, None, None, None)
+        self.assertEqual([r["id"] for r in rounds], ["r01", "r04"])
+        self.assertIn("从剪映素材库选", rounds[-1]["prompt"])
+
+    def test_limits(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "a.mp4"
+            f.write_bytes(b"x")
+            self.assertEqual(check_limits("短", [f]), [])
+            errs = check_limits("字" * (PROMPT_LIMIT + 1), [f] * 11 + [Path(tmp) / "none.mp4"])
+            self.assertEqual(len(errs), 3)
+
+    def test_write_rounds_uses_attachment_objects(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            files = []
+            for n in ("fast_01.mp4", "fast_02.mp4", "fast_03.mp4", "门头尾卡.jpg"):
+                (root / n).write_bytes(b"x")
+                files.append(root / n)
+            rounds = build_rounds(_plan(), "p", files[:3], None, files[3], None)
+            rdir = root / "rounds"
+            rdir.mkdir()
+            self.assertEqual(write_rounds(rdir, rounds, "p", "ep_01"), [])
+            req = json.loads((rdir / "r01_request.json").read_text(encoding="utf-8"))
+            self.assertEqual(set(req["attachments"][0]), {"path", "name"})
+            self.assertEqual(req["export_title"], "ep_01_r01")
+            self.assertTrue((rdir / "index.md").is_file())
+
+
+class JyFlowTest(unittest.TestCase):
+    def _req(self, root: Path, mode: str = "followup") -> dict:
+        rdir = root / "proj" / "06_剪映工程" / "rounds"
+        rdir.mkdir(parents=True)
+        (rdir / "r02_字号校准.md").write_text("加两条字幕", encoding="utf-8")
+        path = rdir / "r02_request.json"
+        path.write_text(json.dumps({"round": "r02", "title": "字号校准", "mode": mode, "name": "p",
+                                    "prompt_file": "r02_字号校准.md", "attachments": [],
+                                    "export_title": "ep_r02", "expect": {}}), encoding="utf-8")
+        return jy_flow.load_request(path)
+
+    def test_request_ids_are_unique(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            req = self._req(Path(tmp))
+            ids = {jy_flow.new_request_id(req, "edit") for _ in range(20)}
+            self.assertEqual(len(ids), 20)
+
+    def test_followup_resumes_session_and_retries_context_change(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            req = self._req(Path(tmp))
+            session = {"projectId": "P1", "hostConversationId": "H1", "tasks": []}
+            calls = []
+
+            def fake(tool, args, timeout=180):
+                calls.append((tool, args))
+                if tool == "get_agent_sessions":
+                    return {"context": {"contextVersion": "ctx-1"}, "boundAgentSessionId": "S1"}
+                n = sum(1 for t, _ in calls if t == "submit_task")
+                return {"code": "agent_context_changed"} if n == 1 else {"status": "accepted", "taskId": "T"}
+
+            with mock.patch.object(jy_flow, "call", side_effect=fake):
+                _, res = jy_flow._submit_followup(req, session, "x", [])
+            self.assertEqual(res["taskId"], "T")
+            ctx_args = [a for t, a in calls if t == "get_agent_sessions"]
+            self.assertEqual(len(ctx_args), 2)
+            self.assertTrue(ctx_args[0]["resumeBoundSession"])
+            submit = [a for t, a in calls if t == "submit_task"][-1]
+            self.assertNotIn("name", submit)
+            self.assertEqual((submit["agentSessionId"], submit["contextVersion"]), ("S1", "ctx-1"))
+
+    def test_switch_required_stops_for_user(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            req = self._req(Path(tmp), mode="new")
+            session = {"tasks": []}
+            res = {"status": "blocked", "code": "project_switch_required", "switchFromProjectId": "OLD"}
+            with self.assertRaises(SystemExit) as ctx:
+                jy_flow._finish(req, session, "rid", res, 10, "new")
+            self.assertEqual(ctx.exception.code, 3)
+            saved = json.loads(jy_flow.session_path(req).read_text(encoding="utf-8"))
+            self.assertEqual(saved["pending_switch"]["round"], "r02")
+
+
+class VerifyExportTest(unittest.TestCase):
+    def test_judge_cut(self):
+        def rows(ys, difs):
+            return [{"t": i / 24, "YAVG": y, "YDIF": d} for i, (y, d) in enumerate(zip(ys, difs))]
+        dip = rows([120] * 8 + [10, 12] + [120] * 8, [1] * 18)
+        self.assertEqual(vx.judge_cut(dip, 9 / 24)[0], "DIP-TO-BLACK")
+        hard = rows([120] * 18, [2] * 9 + [50] + [2] * 8)
+        self.assertEqual(vx.judge_cut(hard, 9 / 24)[0], "HARD-CUT")
+        dissolve = rows([120] * 18, [2] * 8 + [14, 15, 14, 13] + [2] * 6)
+        self.assertEqual(vx.judge_cut(dissolve, 9 / 24)[0], "OK")
+
+    def test_judge_tail(self):
+        steady = [{"t": i, "YAVG": 100.0} for i in range(20)]
+        self.assertEqual(vx.judge_tail(steady)[0], "OK")
+        fading = steady[:15] + [{"t": 15 + i, "YAVG": 100.0 - 15 * i} for i in range(5)]
+        self.assertEqual(vx.judge_tail(fading)[0], "UNSTABLE")
+
+    def test_subtitle_pixels_with_and_without_baseline(self):
+        w, h = 40, 200
+        base = bytearray(b"\x10" * (w * h * 3))
+        frame = bytearray(base)
+        y0 = int(h * vx.SUB_BAND[0])
+        for y in range(y0 + 5, y0 + 30):          # 25 行高的白字块
+            for x in range(5, 35):
+                frame[(y * w + x) * 3:(y * w + x) * 3 + 3] = bytes(vx.SUB_COLOR)
+        n, bands = vx.subtitle_pixels(bytes(frame), None, w, h)
+        self.assertEqual(n, 25 * 30)
+        self.assertEqual(bands[0][2], 25)
+        # 基线里同位置已有白色（如白墙）→ 不计入
+        n2, _ = vx.subtitle_pixels(bytes(frame), bytes(frame), w, h)
+        self.assertEqual(n2, 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -30,6 +30,7 @@ import ctypes
 import json
 import os
 import sys
+import tempfile
 import time
 import uuid
 from pathlib import Path
@@ -54,6 +55,9 @@ JY_STATE = Path(LOCALAPPDATA) / "JianyingHubMCP" / "shared-backend.json"
 JY_RUNTIME = Path(LOCALAPPDATA) / "JianyingHubMCP" / "runtime-builds"
 COMFY_SHARED = Path(LOCALAPPDATA) / "Comfy-Desktop" / "ComfyUI-Shared"
 MCP_CONFIG = Path.home() / ".workbuddy" / "mcp.json"
+# 剪映 Agent 桥接注册文件（含 app/pid/port/token/version）；MCP 靠它发现本地服务。
+# 缺失或 pid 已退出 = native_bridge_unavailable 的根因（12-10 实测，只把窗口调前台不会重建）
+JY_BRIDGE_FILE = Path(os.environ.get("TEMP") or tempfile.gettempdir()) / "infinite-canvas-native-bridge.json"
 
 
 # ---------- ComfyUI ----------
@@ -230,6 +234,22 @@ def jianying_status() -> dict:
     }
 
 
+def native_bridge_status() -> dict:
+    """读桥接注册文件，只取 pid/port/version/时间；token 不读出、不打印。"""
+    info: dict = {"path": str(JY_BRIDGE_FILE), "exists": JY_BRIDGE_FILE.is_file()}
+    if not info["exists"]:
+        return info
+    info["updated"] = time.strftime("%m-%d %H:%M:%S", time.localtime(JY_BRIDGE_FILE.stat().st_mtime))
+    try:
+        d = json.loads(JY_BRIDGE_FILE.read_text(encoding="utf-8-sig"))
+    except Exception as e:
+        info["error"] = f"注册文件无法解析: {e}"
+        return info
+    info.update({"pid": d.get("pid"), "port": d.get("port"), "version": d.get("version")})
+    info["pid_alive"] = pid_alive(d.get("pid"))
+    return info
+
+
 def mcp_registered() -> bool:
     if not MCP_CONFIG.exists():
         return False
@@ -270,8 +290,21 @@ def check() -> int:
     if mcp_registered():
         print("    → 需在连接器管理页点『信任』并重启，MCP 工具才会出现在会话里")
 
+    b = native_bridge_status()
+    print("\n[4] 剪映 Agent 桥接（剪辑/导出阶段才需要，不计入下方结论）")
+    if not b["exists"]:
+        print(f"    未注册：{b['path']} 不存在")
+        print("    → 剪辑前请完全退出全部 JianyingPro 进程（含托盘）再重开；只把窗口调到前台无效")
+    elif b.get("error"):
+        print(f"    {b['error']}")
+    elif b.get("pid_alive"):
+        print(f"    已注册  pid={b['pid']}  port={b['port']}  更新于 {b['updated']}")
+    else:
+        print(f"    注册文件残留（pid={b.get('pid')} 已退出，更新于 {b['updated']}）")
+        print("    → 剪辑前请完全退出剪映后重开，让桥接重新注册")
+
     ff = find_ffmpeg()
-    print("\n[4] 本地预拼 / 质检依赖")
+    print("\n[5] 本地预拼 / 质检依赖")
     print(f"    ffmpeg: {ff or '未找到（预拼与字幕烧录需要）'}")
 
     # 剪映后端状态文件缺失时 j 中没有 alive；不能让自检在最后汇总处 KeyError。
@@ -307,6 +340,43 @@ def _fail_action(result: dict, shot: dict) -> str:
             return "多出人声 → 已在 audio_prompt 追加静默强约束并换 seed"
         return "多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏"
     return "缺句/含混 → 换 seed 重出"
+
+
+def _skip_failed_seeds(shot: dict) -> int | None:
+    """当前 seed 已质检不合格过就顺延到没失败过的 seed（同 seed 同输入必然出同一条片）。返回被跳过的 seed。"""
+    failed = set(shot.get("failed_seeds") or [])
+    if shot["seed"] not in failed:
+        return None
+    skipped = shot["seed"]
+    while shot["seed"] in failed:
+        shot["seed"] += 1
+    return skipped
+
+
+def _mark_failed_seed(shot: dict, seed: int) -> None:
+    failed = [int(x) for x in shot.get("failed_seeds") or []]
+    if seed not in failed:
+        shot["failed_seeds"] = failed + [seed]
+
+
+def _rejudge_cached(clip: Path, qa_file: Path, lines: list[str], qa_dir: Path) -> dict | None:
+    """旧片 + 旧听写都在且上次判不通过时，用当前匹配算法重判（不重新听写/生成）。
+
+    004 复盘：3 次「多出人声」不通过按现算法全部是通过，白白重出约 22 分钟 GPU。
+    听写早于片子（中断在替换片子与质检之间）时不重判，返回 None。
+    """
+    if not (clip.is_file() and qa_file.is_file()):
+        return None
+    if qa_file.stat().st_mtime < clip.stat().st_mtime:
+        return None
+    try:
+        cached = json.loads(qa_file.read_text(encoding="utf-8-sig"))
+    except Exception:
+        return None
+    if cached.get("verdict") != "fail" or "segments" not in cached:
+        return None
+    result, _ = qa_shot.replay(qa_file, lines, qa_dir)
+    return result
 
 
 def run_project(shots_path: str, out_dir: str | None, timeout: int, i2v: bool,
@@ -348,7 +418,9 @@ def _run_project_impl(path: Path, out_dir: str | None, timeout: int, i2v: bool,
     """一条命令跑完出片段，详见模块说明。
 
     已通过质检的段落（04_切片视频/shot_XX.mp4 与 03_分镜/qa/shot_XX.asr.json 都在且 verdict=pass）
-    默认跳过，中断后重跑同一命令即可续跑；--force 重出所选段落。重出时采用的新 seed 会写回 shots.json。
+    默认跳过，中断后重跑同一命令即可续跑；--force 重出所选段落。重出时采用的新 seed 会写回 shots.json，
+    判不合格的 seed 记入 failed_seeds，续跑时自动顺延，不会再用同一个 seed 重出同一条坏片。
+    旧片 + 旧听写都在但上次不通过时，先用当前质检算法重判（不耗 GPU），通过就不重出。
     verdict=unchecked（无台词比对）不算通过，续跑不会跳过。
     """
     data = json.loads(path.read_text(encoding="utf-8-sig"))
@@ -399,6 +471,17 @@ def _run_project_impl(path: Path, out_dir: str | None, timeout: int, i2v: bool,
             print(f"[run-project] {sid} 已通过质检，跳过（--force 可重出）", flush=True)
             logger.record_skip(sid, "已通过质检，跳过")
             continue
+        rejudged = None if force else _rejudge_cached(clip, qa_file, lines_of(shot), qa_dir)
+        if rejudged and rejudged["verdict"] == "pass":
+            print(f"[run-project] {sid} 旧片按当前质检算法重判为通过，不重出", flush=True)
+            logger.record_shot(sid, 0, shot["seed"], rejudged, note="旧听写重判通过，未重新生成")
+            continue
+        if rejudged:
+            # 旧片在当前算法下仍不合格：记下坏 seed，并按失败原因先调整提示词
+            _mark_failed_seed(shot, shot["seed"])
+            print(f"[run-project] {sid} 旧片重判仍不通过（{'；'.join(rejudged['reasons'])}）；"
+                  f"{_fail_action(rejudged, shot)}", flush=True)
+            save_shots()
         for attempt in range(retry + 1):
             if attempt:
                 action = _fail_action(result, shot)
@@ -407,6 +490,10 @@ def _run_project_impl(path: Path, out_dir: str | None, timeout: int, i2v: bool,
                 shot["revision"] = f"{shot['revision']}；{note}" if shot.get("revision") else note
                 save_shots()
                 print(f"[run-project] {sid} {action}", flush=True)
+            skipped_seed = _skip_failed_seeds(shot)
+            if skipped_seed is not None:
+                print(f"[run-project] {sid} seed {skipped_seed} 已判不合格过，顺延到 {shot['seed']}", flush=True)
+                save_shots()
             wf = build(shot, data["spec"], i2v)
             if i2v:
                 frame_candidates = [
@@ -446,6 +533,9 @@ def _run_project_impl(path: Path, out_dir: str | None, timeout: int, i2v: bool,
                 print(f"[run-project]   {s['start']:.2f}–{s['end']:.2f}  {s['text']}", flush=True)
             if result["verdict"] == "pass":
                 break
+            if result["verdict"] == "fail":
+                _mark_failed_seed(shot, shot["seed"])
+                save_shots()
             if result["verdict"] == "unchecked":
                 print(f"[run-project] {sid} 未做台词质检（缺 lines），请人工听一遍；不算通过", flush=True)
                 break

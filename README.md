@@ -27,14 +27,18 @@ pipeline/
   build_workflows.py   # shots.json -> H3 ComfyUI API 工作流（T2V / I2V，全项目唯一入口，生成前自动校验）
   check_shots.py       # shots.json 校验：帧数网格、变速倍率 [1.0, 2.0]、模板化门头校验、事实边界禁词、人物描述逐字一致
   qa_shot.py           # 逐段质检：ASR 字符级对齐（缺句 / 含混 / 实质性多出人声）+ 抽帧拼图；支持 --replay-asr 用缓存重判
-  edit_plan.py         # 按实测时长与听写结果自动算剪辑计划（含片头 opening_card、尾卡与尾卡字幕），生成剪映 MCP 请求文件
+  edit_plan.py         # 按实测时长与听写结果自动算剪辑计划（含片头 opening_card、尾卡与尾卡字幕），生成剪映分轮需求 rounds/
+  jy_rounds.py         # 剪映 4 轮需求：r01 画面骨架 → r02 字号校准 → r03 字幕补齐 → r04 BGM（本地预检字符/附件上限）
+  jy_flow.py           # 剪映分轮提交/导出：唯一 requestId、续轮 resumeBoundSession、切换草稿需用户确认、导出不撞名
+  verify_export.py     # 每轮导出验收：规格/时长、叠化无黑场无硬切、尾卡稳定、字幕像素与行高、BGM 在位、峰值
+  safe_crop.py         # 含字照片安全裁切框（photo_crop 首帧 / comfy_i2i 底图 / 拼图共用）
   storyboard.py        # 剧情卡 -> 本地 ComfyUI 首帧（支持 photo_crop / comfy_i2i 实拍融合 / comfy_t2i 与 3/4/6/9/16 网格）-> H3 首帧
   local_finish.py      # 烧字幕 + 片尾淡出 + 720x1280 + 电平校准（v1/v2 已合并）
   local_tail_v2.py     # 片尾定格淡出（剪映动画残影兜底）
   local_brandcard_v1.py# 门头招牌尾卡静帧拼接
   local_speedup.py     # H3 原生片段整体变速（[1.0, 2.0]，画面/原声/口型同步，不变调，统一 720x1280）
   jy_runtime.mjs       # 剪映 MCP 公共客户端（runtime 自动发现/握手/ping/错误处理）
-  jy_mcp.mjs           # 单次 MCP 工具调用
+  jy_mcp.mjs           # 单次 MCP 工具调用（jy_flow.py 的传输层）
   jy_follow.mjs        # 任务轮询到终态（超时退出码 2）
   jy_export.mjs        # 导出轮询到终态（超时退出码 2）
   jy_tools.mjs         # 查看 MCP 工具清单与 schema
@@ -52,7 +56,8 @@ stores/<门店名>/       # 【v2.0 批量模式】store_profile.json + cast_bib
 采用 **方案 A（统一主 Skill `skills/ai-video-production` v2.0 + 三级 JSON 数据协议 + 本地 Python 编排）**：
 - **本地 ComfyUI 生图 + 出片**（支持 `photo_crop` 实拍直裁 / `comfy_i2i` 实拍底图融合角色 / `comfy_t2i`，零云端生图额度依赖）；
 - **多叙事模板 + 三档节奏防同质化**：不再要求每条必从门头开场或全线 1.7x，可按配比混搭 `storefront_progressive`（经典门头递进）、`hook_first`（痛点/反差前置钩子）、`ip_series`（常驻 IP 连续剧）、`ambient_showcase`（沉浸氛围）与 `comedy_fast 1.7x / vlog_standard 1.3x / ambient_chill 1.0x`；
-- **剪映 MCP 交付**：每集由 `edit_plan.py` 自动算出含片头静帧（可选）、叠化、字幕时间、BGM 与尾卡的剪映请求，走 `jy_*.mjs` 导出。
+- **剪映 MCP 交付**：每集由 `edit_plan.py` 自动算出含片头静帧（可选）、叠化、字幕时间、BGM 与尾卡，拆成 4 轮小需求；
+  每轮 `jy_flow.py` 提交并导出、`verify_export.py` 验收导出文件本身，FAIL 不进下一轮。
 
 ```
 用户输入（门店照片 + 店名 + 卖点 + 条数 N）
@@ -61,7 +66,7 @@ stores/<门店名>/       # 【v2.0 批量模式】store_profile.json + cast_bib
   → Stage 2 cast_bible.json + episode.json → campaign.py compile → shots.json + story_cards.json + 审阅单.md [Gate 3 抽检]
   → Stage 3 storyboard.py tasks --backend comfy / sheet / link（本地 ComfyUI 首帧融合或直裁） [Gate 4 看图定妆]
   → Stage 4 bridge.py run-project（先跑 1~2 条 Pilot 校准，再批量串行出片/质检/变速）
-  → Stage 5 edit_plan.py + 剪映 MCP（jy_mcp/jy_follow/jy_export）→ 07_交付
+  → Stage 5 edit_plan.py → 每轮 jy_flow.py submit/export + verify_export.py（r01~r04）→ 07_交付
 ```
 
 完整批量流程字段说明与命令见 [skills/ai-video-production/SKILL.md](skills/ai-video-production/SKILL.md) 与 [skills/ai-video-production/references/批量战役策划与编译指南.md](skills/ai-video-production/references/批量战役策划与编译指南.md)。
@@ -119,6 +124,7 @@ python pipeline/bridge.py stage <首帧.jpg>
 python pipeline/bridge.py run <wf_api.json> --out <项目>/04_切片视频 --timeout 5400
 
 # 一条命令跑完出片段：上传首帧 → 串行出片 → 逐段听写质检（不合格按原因处置后换 seed 重出）→ 1.7x 变速 → 变速后听写
+# 判不合格的 seed 记入 failed_seeds 续跑自动顺延；旧片+旧听写都在时先按当前质检重判，通过就不重出（不耗 GPU）
 # 已通过质检的段落自动跳过（verdict=unchecked 不算通过），中断后重跑同一命令即可续跑
 # --only 只出所选段并只刷新对应 fast 段；显存吃紧时加 --asr-device cpu
 python pipeline/bridge.py run-project <项目>/05_ComfyUI工作流/shots.json --i2v
@@ -129,9 +135,14 @@ python pipeline/bridge.py run-project <项目>/05_ComfyUI工作流/shots.json --
 python pipeline/qa_shot.py <项目>/04_切片视频/fast/fast_01.mp4 --shots <项目>/05_ComfyUI工作流/shots.json --shot shot_01
 
 # 剪辑计划：按变速后素材实测时长 + 听写结果算出叠化点、字幕时间表、BGM 区间、尾卡区间，
-# 生成 <项目>/06_剪映工程/ 下的 edit_plan.json、剪辑需求.md、jianying_request.json
-# 同日重跑自动归档上一版为 剪辑需求_00X.md，requestId 轮次递增；BGM 先本项目后 视频项目/_系列共享/
+# 生成 <项目>/06_剪映工程/edit_plan.json 与 rounds/（r01 骨架 → r02 字号校准 → r03 字幕补齐 → r04 BGM）
+# 重跑时旧 rounds/ 整体归档为 rounds_<时间>/；BGM 先本项目后门店 shared_assets/ 再 视频项目/_系列共享/
 python pipeline/edit_plan.py <项目>/05_ComfyUI工作流/shots.json
+
+# 每轮三步，验收 FAIL 不进下一轮（退出码 3 = 剪映开着别的草稿，先征得用户确认再 confirm-switch）
+python pipeline/jy_flow.py submit <项目>/06_剪映工程/rounds/r01_request.json
+python pipeline/jy_flow.py export <项目>/06_剪映工程/rounds/r01_request.json
+python pipeline/verify_export.py  <项目>/06_剪映工程/rounds/r01_request.json
 
 # 本地收尾（--gain 负值必须写等号：--gain=-2.5dB；--fade-start 按成片实际时长填，约成片结尾前 1.0 秒）
 # 字体自动探测（--font / FONT 环境变量 / 系统 simhei/msyh / pipeline/fonts/），不再写死 C:\Windows\Fonts

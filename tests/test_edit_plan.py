@@ -1,6 +1,4 @@
-import json
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 
@@ -8,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
 
 from bridge import _fail_action, _migrate_lines  # noqa: E402
 from build_workflows import build  # noqa: E402
-from edit_plan import _next_round, build_plan, render_markdown, wrap_line  # noqa: E402
+from edit_plan import build_plan, render_markdown, wrap_line  # noqa: E402
 from storyboard import validate_cards  # noqa: E402
 
 DUR = {"shot_01": 5.88, "shot_02": 5.88, "shot_03": 5.88}
@@ -157,25 +155,6 @@ class TailSubtitleTest(unittest.TestCase):
         plan = build_plan(d, DUR, ASR, None)
         md = render_markdown(plan, "p", "f.mp4", None)
         self.assertIn("1.0 倍原速", md)
-
-
-class NextRoundTest(unittest.TestCase):
-    def test_first_round_is_one(self):
-        with tempfile.TemporaryDirectory() as td:
-            self.assertEqual(_next_round(Path(td)), 1)
-
-    def test_increments_from_existing_request(self):
-        with tempfile.TemporaryDirectory() as td:
-            p = Path(td)
-            (p / "jianying_request.json").write_text(
-                json.dumps({"requestId": "edit-20261216-001"}), encoding="utf-8")
-            self.assertEqual(_next_round(p), 2)
-
-    def test_increments_from_archived_md(self):
-        with tempfile.TemporaryDirectory() as td:
-            p = Path(td)
-            (p / "剪辑需求_003.md").write_text("x", encoding="utf-8")
-            self.assertEqual(_next_round(p), 4)
 
 
 class MigrateLinesTest(unittest.TestCase):
