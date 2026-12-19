@@ -46,7 +46,7 @@ agent_created: true
   → Stage 2 系列角色圣经 + 单集剧本/分镜编译（campaign.py）   ──▶ [Gate 3 抽检《审阅单.md》]
   → Stage 3 本地 ComfyUI 首帧融合/裁切（storyboard.py）       ──▶ [Gate 4 看首帧拼图定妆]
   → Stage 4 本地 ComfyUI 串行出片 + ASR 质检 + 变速（bridge.py）
-  → Stage 5 剪映 MCP 剪辑导出 + 交付归档（edit_plan.py + jy_*.mjs）
+  → Stage 5 剪映分轮剪辑 + 每轮导出验收（edit_plan.py → jy_flow.py → verify_export.py）
 ```
 
 > 详细字段定义、示例 JSON 与操作命令见 `references/批量战役策划与编译指南.md`。
@@ -54,7 +54,8 @@ agent_created: true
 ### Stage 0｜门店入库与多模态看图建档
 1. 运行 `python pipeline/store_intake.py init stores/<门店目录> --name "<店名>" --industry "<行业>" --feature "..." --reason "..." --photo <照片目录或文件>`；
 2. **AI 助手必须逐张查看 `raw_photos/` 中的照片**，补全 `store_profile.json`：
-   - 填写每张照片的 `area`（区域）、`has_text`（是否含招牌/价目表文字）、`usable_as`（`opening_card` / `tail_card` / `i2v_first_frame` / `i2i_background` / `broll_reference` / `exclude`）、`safe_crop_note` 与 `visual_notes`；
+   - 填写每张照片的 `area`（区域）、`has_text`（含招牌/价目表/海报/**亮着的屏幕**都算 `true`——模型会把屏幕重绘成假 UI）、`usable_as`（`opening_card` / `tail_card` / `i2v_first_frame` / `i2i_background` / `broll_reference` / `exclude`）、`visual_notes`；
+   - **含字照片要用于生成（`i2v_first_frame` / `i2i_background`）必须填 `safe_crop`**：`{"x":..,"y":..,"w":..,"h":..}`，按原图比例 0~1 圈出无字无亮屏的区域（例：右墙有标牌 → `{"x":0,"y":0,"w":0.85,"h":1}`）。没有安全框的含字照片会在 compile 时被拒；`safe_crop_note` 只作文字备注；
    - 提炼统一的英文视觉基线 `style_lock`（色温、材质、光线、9:16 质感、无文字约束）；
    - 将卖点拆成 `product_feature`（画面可拍证据）与 `decision_reason`（价格/承诺/转化理由），并补全 `fact_guardrails.confirmed_facts` 与 `forbidden_claims`。
 3. 运行 `store_intake.py validate` 与 `store_intake.py summary`，展示给用户完成 **Gate 1 确认**。
@@ -89,6 +90,8 @@ python pipeline/storyboard.py sheet <ep>/02_剧情卡/story_cards.json --images-
 # 人工看拼图完成 Gate 4，不合格单格换 seed 重出，通过后裁切回写首帧：
 python pipeline/storyboard.py link <ep>/02_剧情卡/story_cards.json --images-dir <ep>/02_剧情卡/设定图 --shots <ep>/05_ComfyUI工作流/shots.json
 ```
+- `comfy_tasks.json` 每格的 `stage` 字段就是要先上传的文件（带安全框的底图已在本地裁好放 `t2i_workflows/refs/`）；生图种子按集区分（`seed_base`），工作流含 `ModelSamplingAuraFlow(shift=3)`。
+- ComfyUI 产物原名 `cell_01_00001_.png` 即可，`sheet` / `link` 会自动认；`photo_crop` 格也会出现在拼图里（按安全框裁）。
 
 ### Stage 4｜本地 ComfyUI H3 串行出片 + ASR 质检 + 变速
 优先只跑 Pilot 条验证，通过后再批量推进：
@@ -96,15 +99,26 @@ python pipeline/storyboard.py link <ep>/02_剧情卡/story_cards.json --images-d
 python pipeline/bridge.py run-project <ep>/05_ComfyUI工作流/shots.json --i2v --asr-device cpu
 ```
 - 自动完成：上传首帧 → H3 串行出片 → VAD+全局字符对齐 ASR 质检 → 失败按原因分流（多出人声强化静默约束再换 seed）→ 按本集 `speedup.factor` 变速并统一 720×1280 → 变速后二次 ASR 对齐 → 落盘 `run.json` 与通过版 `*_sheet.jpg`。
+- 续跑更省卡：判不合格的 seed 记入 `shots.json` 的 `failed_seeds`，下次自动顺延，不会再用同一 seed 重出同一条坏片；旧片 + 旧听写都在时先用当前质检算法重判（不耗 GPU），通过就不重出。
 - 随时运行 `python pipeline/campaign.py status <campaign_plan.json>` 查看整批 10~20 条的全局进度看板。
 
-### Stage 5｜剪映 MCP 剪辑导出 + 交付同步
-1. 生成剪辑计划与剪映 MCP 首轮请求（自动支持片头 `opening_card`、门头尾卡 `tail_card`、尾卡字幕 `tail_subtitle`，以及自动从门店 `shared_assets/` 回退查找 BGM/门头图）：
+### Stage 5｜剪映分轮剪辑 + 每轮导出验收
+一次性大需求剪映只会做一部分（004 实测 6 轮返工），改为固定 4 轮、每轮导出后本地验收：
+`r01` 画面骨架（落轨 + 叠化 + 片头/尾卡，new）→ `r02` 2 条最长字幕校准字号 → `r03` 其余字幕 + 尾卡字幕 → `r04` 1 条 BGM（附件同款曲）。
+1. 生成剪辑计划与分轮需求（自动本地预检 ≤2999 字符 / ≤10 附件；BGM、门头图自动从门店 `shared_assets/` 回退查找）：
    ```bash
-   python pipeline/edit_plan.py <ep>/05_ComfyUI工作流/shots.json
+   python pipeline/edit_plan.py <ep>/05_ComfyUI工作流/shots.json     # -> 06_剪映工程/rounds/
    ```
-2. 通过 `pipeline/jy_mcp.mjs` / `jy_follow.mjs` / `jy_export.mjs` 驱动剪映专业版完成拼接、叠化、文字轨字幕、单条连续 -26dB BGM、片头/尾卡与 720×1280 导出；每轮只改 1~2 类操作，必要时用 `local_finish.py` / `local_tail_v2.py` 做电平或片尾兜底；
-3. 验收成片入 `07_交付/` + 写 `质检报告.md`，更新工作日志并提交推送 GitHub。
+2. 每轮三条命令，**verify FAIL 不进下一轮**（只针对 FAIL 项补一轮再导出验收）：
+   ```bash
+   python pipeline/jy_flow.py submit <ep>/06_剪映工程/rounds/rNN_request.json
+   python pipeline/jy_flow.py export <ep>/06_剪映工程/rounds/rNN_request.json
+   python pipeline/verify_export.py  <ep>/06_剪映工程/rounds/rNN_request.json
+   ```
+   - 字幕写死字号 **20**（下限 18，禁止 12；导出画面单字高约 75px），验收按字色像素 ≥2000 + 行高 ≥60px；
+   - `jy_flow.py` 退出码 3 = 剪映当前开着别的草稿：**先向用户说明并获确认**，再 `jy_flow.py confirm-switch <同一 request>`；退出码 4 = 等待超时，用 `poll` 续跟；
+   - 回执只作参考，以导出文件 + `rNN_verify.md` 为准；峰值超 -1.5dB 时按验收报告提示本地 `-c:v copy` 降增益。
+3. r04 验收 PASS 的成片复制为 `07_交付/final_<集名>_720P.mp4` + 写 `质检报告.md`；`06_剪映工程/rounds/` 整目录（需求、session、验收报告、条带图）进 git。
 
 ---
 

@@ -62,9 +62,20 @@ class StoreIntakeTest(unittest.TestCase):
             })
             errors, warnings = validate_store(profile, store_dir)
             self.assertEqual(errors, [])
-            self.assertTrue(any("避字裁切" in w for w in warnings))
+            self.assertTrue(any("safe_crop" in w for w in warnings))
+
+            # 安全裁切框格式错误 -> error；合法框 -> 风险提示消失
+            profile["photos"][0]["safe_crop"] = {"x": 0.5, "y": 0.2, "w": 0.7, "h": 0.5}
+            errors, _ = validate_store(profile, store_dir)
+            self.assertTrue(any("safe_crop 格式错误" in e for e in errors))
+            profile["photos"][0]["safe_crop"] = {"x": 0.0, "y": 0.35, "w": 1.0, "h": 0.65}
+            errors, warnings = validate_store(profile, store_dir)
+            self.assertEqual(errors, [])
+            self.assertFalse(any("safe_crop" in w for w in warnings))
+            self.assertIn("x0.00 y0.35 w1.00 h0.65", render_summary(profile))
 
             # 修正后完全通过
+            profile["photos"][0]["safe_crop"] = None
             profile["photos"][0]["usable_as"] = ["opening_card", "tail_card"]
             errors, warnings = validate_store(profile, store_dir)
             self.assertEqual((errors, warnings), ([], []))
@@ -280,6 +291,34 @@ class CampaignWorkflowTest(unittest.TestCase):
             self.assertEqual(len(rows), 2)
             self.assertTrue(rows[0]["compiled"])
             self.assertFalse(rows[1]["compiled"])
+
+            # 生图种子按集区分，并与 AuraFlow 采样节点一起进入工作流
+            self.assertEqual(cards["seed_base"], ep1["seed_base"])
+            self.assertEqual(wf_i2i["13"]["class_type"], "ModelSamplingAuraFlow")
+            self.assertEqual(wf_i2i["7"]["inputs"]["model"], ["13", 0])
+
+            # 含字照片（photo_01 门头）无安全裁切框时禁止用作实拍首帧
+            ep1["shots"][1]["ref_photo_id"] = "photo_01"
+            ep1_path.write_text(json.dumps(ep1, ensure_ascii=False, indent=2), encoding="utf-8")
+            with self.assertRaises(SystemExit) as ctx:
+                compile_episode(ep1_path)
+            self.assertIn("safe_crop", str(ctx.exception))
+
+            # 镜头级 ref_crop 放行，并写入 shots 与 story_cards
+            ep1["shots"][1]["ref_crop"] = {"x": 0.0, "y": 0.4, "w": 1.0, "h": 0.6}
+            ep1_path.write_text(json.dumps(ep1, ensure_ascii=False, indent=2), encoding="utf-8")
+            compiled = compile_episode(ep1_path)
+            cards = json.loads(Path(compiled["story_cards"]).read_text(encoding="utf-8"))
+            self.assertEqual(cards["beats"][1]["ref_crop"], {"x": 0.0, "y": 0.4, "w": 1.0, "h": 0.6})
+            self.assertNotIn("ref_crop", cards["beats"][0])
+            review = Path(compiled["review_md"]).read_text(encoding="utf-8")
+            self.assertIn("安全框裁切", review)
+
+            # photo_crop 不给实拍图直接拒绝
+            ep1["shots"][1]["ref_photo_id"] = ""
+            ep1_path.write_text(json.dumps(ep1, ensure_ascii=False, indent=2), encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                compile_episode(ep1_path)
 
 
 class StoryboardLinkSelectionTest(unittest.TestCase):

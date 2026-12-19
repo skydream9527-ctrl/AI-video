@@ -26,6 +26,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+from safe_crop import parse_safe_crop
+
 STORE_SCHEMA = "ai-video-store-profile/v1"
 CAST_SCHEMA = "ai-video-cast-bible/v1"
 
@@ -42,6 +44,8 @@ USABLE_ROLES = {
     "broll_reference",   # 仅作视觉风格/环境参考或剪映实拍混剪
     "exclude",           # 杂乱/水印/大面积价目表等，不用于生成
 }
+# 会被送进生成模型的用途：画面里的字/亮屏会被模型重绘成乱码或假 UI，须给 safe_crop 避开
+GENERATION_ROLES = {"i2v_first_frame", "i2i_background"}
 
 
 def _now() -> str:
@@ -216,6 +220,7 @@ def ingest_store_media(store_dir: Path, sources: list[str], shared: bool = False
             "area": "",
             "has_text": None,
             "usable_as": [],
+            "safe_crop": None,
             "safe_crop_note": "",
             "visual_notes": "",
             "imported_at": _now(),
@@ -283,9 +288,15 @@ def validate_store(profile: dict, store_dir: Path | None = None) -> tuple[list[s
             unknown_roles = [r for r in roles if r not in USABLE_ROLES]
             if unknown_roles:
                 errors.append(f"照片 {pid} 包含未知 usable_as 角色: {unknown_roles}")
-            if p.get("has_text") is True and "i2v_first_frame" in roles and not str(p.get("safe_crop_note") or "").strip():
+            crop, crop_err = parse_safe_crop(p.get("safe_crop"))
+            if crop_err:
+                errors.append(f"照片 {pid} 的 safe_crop 格式错误：{crop_err}")
+            gen_roles = sorted(GENERATION_ROLES.intersection(roles))
+            if p.get("has_text") is True and gen_roles and crop is None and not crop_err:
                 warnings.append(
-                    f"照片 {pid} 含文字（has_text=true）却标为 i2v_first_frame：须补充避字裁切说明 safe_crop_note 或改仅作 opening_card/tail_card"
+                    f"照片 {pid} 含文字/亮屏（has_text=true）却标为 {gen_roles}：须填 safe_crop "
+                    "{x,y,w,h}（0~1 比例框，框内无字无亮屏），否则 compile 会拒绝用它生成；"
+                    "或改为仅作 opening_card/tail_card"
                 )
         if untagged:
             warnings.append(f"有 {untagged}/{len(photos)} 张门店照片尚未完成视觉打标（area / has_text）")
@@ -319,14 +330,16 @@ def render_summary(profile: dict) -> str:
     lines.extend([
         "",
         "## 2. 照片视觉索引",
-        "| ID | 文件 | 区域 | 含文字 | 可用用途 | 视觉备注 |",
-        "|---|---|---|---|---|---|",
+        "| ID | 文件 | 区域 | 含文字/亮屏 | 可用用途 | 安全裁切框 | 视觉备注 |",
+        "|---|---|---|---|---|---|---|",
     ])
     for p in photos:
         has_t = "待检" if p.get("has_text") is None else ("是" if p["has_text"] else "否")
         roles = ", ".join(p.get("usable_as") or []) or "待定"
+        crop, _ = parse_safe_crop(p.get("safe_crop"))
+        crop_t = "—" if crop is None else "x{x:.2f} y{y:.2f} w{w:.2f} h{h:.2f}".format(**crop)
         lines.append(
-            f"| {p.get('id')} | `{p.get('file')}` | {p.get('area') or '待标'} | {has_t} | {roles} | {p.get('visual_notes') or '—'} |"
+            f"| {p.get('id')} | `{p.get('file')}` | {p.get('area') or '待标'} | {has_t} | {roles} | {crop_t} | {p.get('visual_notes') or '—'} |"
         )
 
     lines.extend([

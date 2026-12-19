@@ -23,7 +23,7 @@ import math
 import re
 import subprocess
 import sys
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 from ffmpeg_path import probe_duration, require_ffmpeg
 
@@ -313,7 +313,8 @@ def replay(cached_path: Path, lines: list[str], out_dir: Path) -> tuple[dict, Pa
 
     clip_name = cached.get("clip")
     if clip_name:
-        stem = Path(str(clip_name)).stem
+        # 缓存里是 Windows 绝对路径；PureWindowsPath 同时认 \ 和 /，Mac 上重判也能取对文件名
+        stem = Path(PureWindowsPath(str(clip_name)).name).stem
     else:
         stem = cached_path.name
         if stem.endswith(".asr.json"):

@@ -18,11 +18,17 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
+import tempfile
 from pathlib import Path
 
 from ffmpeg_path import require_ffmpeg
+from safe_crop import crop_vf, parse_safe_crop, pre_crop_vf
 
 GRID_LAYOUT = {3: (3, 1), 4: (2, 2), 6: (3, 2), 9: (3, 3), 16: (4, 4)}
+IMAGE_EXTS = (".png", ".jpg", ".jpeg", ".webp")
+DEFAULT_SEED_BASE = 20261400
+# Z-Image-Turbo 采样前的模型偏移，与 E:/video 实测通过的关键帧工作流一致（shift=3）
+AURAFLOW_SHIFT = 3.0
 # Z-Image-Turbo 官方 ComfyUI 拆分格式（docs.comfy.org 模板实测）：
 # diffusion_models + text_encoders(lumina2) + 独立 VAE，8 步 / cfg 1 / res_multistep+simple
 DEFAULT_T2I = {
@@ -134,6 +140,42 @@ def cell_filename(cell: int) -> str:
     return f"cell_{cell:02d}"
 
 
+def find_cell_image(images_dir: Path, cell: int) -> Path | None:
+    """找某格设定图：优先 cell_XX.png/jpg，其次 ComfyUI SaveImage 原名 cell_XX_00001_.png（取最新）。
+
+    bridge.py run 会按 ComfyUI 返回的文件名原样下载（cell_01_00001_.png），
+    旧逻辑只认 cell_01.png，导致 link/sheet 必报「缺设定图」。
+    """
+    base = cell_filename(cell)
+    for ext in IMAGE_EXTS:
+        exact = images_dir / f"{base}{ext}"
+        if exact.is_file():
+            return exact
+    candidates = [p for p in images_dir.glob(f"{base}_*")
+                  if p.suffix.lower() in IMAGE_EXTS and p.is_file()]
+    if not candidates:
+        return None
+    return max(candidates, key=lambda p: p.stat().st_mtime)
+
+
+def ref_search_dirs(cards_path: Path, project: Path) -> list[Path]:
+    """实拍底图查找顺序：剧情卡目录 → 项目 02_素材/raw → 02_素材 → 上层门店 raw_photos。"""
+    dirs = [cards_path.parent, project / "02_素材" / "raw", project / "02_素材"]
+    for parent in project.parents:
+        raw_photos = parent / "raw_photos"
+        if raw_photos.is_dir():
+            dirs.append(raw_photos)
+            break
+    return dirs
+
+
+def beat_crop(beat: dict) -> dict | None:
+    crop, err = parse_safe_crop(beat.get("ref_crop"))
+    if err:
+        raise SystemExit(f"[storyboard] cell {beat.get('cell')}: {err}")
+    return crop
+
+
 # ---------- 子命令 ----------
 
 def build_comfy_image_workflow(cards: dict, beat: dict, seed: int) -> tuple[dict, str]:
@@ -160,8 +202,12 @@ def build_comfy_image_workflow(cards: dict, beat: dict, seed: int) -> tuple[dict
         "4": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["2", 0], "text": compose_prompt(cards, beat)}},
         "5": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["2", 0], "text": cards["negative"]}},
     }
+    wf["13"] = {"class_type": "ModelSamplingAuraFlow", "inputs": {
+        "model": ["1", 0], "shift": AURAFLOW_SHIFT}}
     if use_i2i:
-        wf["10"] = {"class_type": "LoadImage", "inputs": {"image": Path(ref_image).name}}
+        # 含字底图先在本地按安全裁切框裁好（cmd_tasks 写入 ref_image_staged），再上传给 LoadImage
+        staged = str(beat.get("ref_image_staged") or "").strip() or Path(ref_image).name
+        wf["10"] = {"class_type": "LoadImage", "inputs": {"image": staged}}
         wf["11"] = {"class_type": "ImageScale", "inputs": {
             "image": ["10", 0], "upscale_method": "lanczos",
             "width": t2i["width"], "height": t2i["height"], "crop": "center"}}
@@ -173,7 +219,7 @@ def build_comfy_image_workflow(cards: dict, beat: dict, seed: int) -> tuple[dict
         mode_label = "comfy_t2i"
 
     wf["7"] = {"class_type": "KSampler", "inputs": {
-        "model": ["1", 0], "positive": ["4", 0], "negative": ["5", 0], "latent_image": ["6", 0],
+        "model": ["13", 0], "positive": ["4", 0], "negative": ["5", 0], "latent_image": ["6", 0],
         "seed": seed, "steps": t2i["steps"], "cfg": t2i["cfg"],
         "sampler_name": t2i["sampler"], "scheduler": t2i["scheduler"], "denoise": denoise}}
     wf["8"] = {"class_type": "VAEDecode", "inputs": {"samples": ["7", 0], "vae": ["3", 0]}}
@@ -232,6 +278,10 @@ def cmd_tasks(a: argparse.Namespace) -> None:
     t2i.update(cards.get("t2i", {}))
     out_dir = Path(a.out).resolve() if a.out else images_dir.parent / "t2i_workflows"
     out_dir.mkdir(parents=True, exist_ok=True)
+    cards_path = Path(a.cards).resolve()
+    search_dirs = ref_search_dirs(cards_path, cards_path.parent.parent)
+    # 种子跟随本集 seed_base（campaign 编译写入），避免不同集同一格位用同一个种子、构图雷同
+    seed_base = a.seed_base if a.seed_base is not None else int(cards.get("seed_base") or DEFAULT_SEED_BASE)
     manifest: list[dict] = []
     generated_count = 0
     for b in beats:
@@ -243,48 +293,104 @@ def cmd_tasks(a: argparse.Namespace) -> None:
                 "mode": "photo_crop", "ref_image": b.get("ref_image", ""), "workflow": None,
             })
             continue
-        seed = a.seed_base + b["cell"]
-        wf, mode_label = build_comfy_image_workflow(cards, b, seed)
+        stage_path = _prepare_i2i_ref(b, search_dirs, out_dir / "refs", cid)
+        beat = dict(b, ref_image_staged=stage_path.name) if stage_path else b
+        seed = seed_base + b["cell"]
+        wf, mode_label = build_comfy_image_workflow(cards, beat, seed)
         prefix = "wf_i2i" if mode_label == "comfy_i2i" else "wf_t2i"
         f = out_dir / f"{prefix}_{cid}_api.json"
         f.write_text(json.dumps(wf, ensure_ascii=False, indent=2), encoding="utf-8")
         generated_count += 1
         manifest.append({
-            "cell": b["cell"], "id": cid, "shot": b["shot"],
-            "mode": mode_label, "ref_image": b.get("ref_image", ""), "workflow": str(f),
+            "cell": b["cell"], "id": cid, "shot": b["shot"], "seed": seed,
+            "mode": mode_label, "ref_image": b.get("ref_image", ""),
+            "stage": str(stage_path) if stage_path else "",
+            "workflow": str(f),
         })
     (out_dir / "comfy_tasks.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     print(f"[tasks] {generated_count} 个本地 ComfyUI 工作流（共 {len(beats)} 格，清单见 comfy_tasks.json）-> {out_dir}")
-    print(f"[tasks] 模型 {t2i['unet']} + {t2i['clip']} + {t2i['vae']}"
-          "（comfy_i2i 格提交前需先 bridge.py stage <ref_image>）")
+    print(f"[tasks] 模型 {t2i['unet']} + {t2i['clip']} + {t2i['vae']}，种子基数 {seed_base}"
+          "（comfy_i2i 格提交前需先 bridge.py stage <清单里的 stage 文件>）")
     print(f"[tasks] 逐格提交: python pipeline/bridge.py run <wf.json> --out {images_dir}")
 
 
+def _prepare_i2i_ref(beat: dict, search_dirs: list[Path], refs_dir: Path, cid: str) -> Path | None:
+    """返回图生图需要 stage 到 ComfyUI input 的本地文件（绝对路径）；文生图返回 None。
+
+    带安全裁切框时先在本地裁好写到 refs/，避免把招牌/亮屏送进模型。
+    """
+    mode = str(beat.get("first_frame_mode") or "").strip().lower()
+    ref = str(beat.get("ref_image") or "").strip()
+    if mode == "comfy_t2i" or not ref:
+        return None
+    src = _resolve_ref_image(ref, search_dirs)
+    if src is None:
+        raise SystemExit(f"[tasks] {cid} 找不到图生图底图: {ref}（查找目录: {[str(d) for d in search_dirs]}）")
+    crop = beat_crop(beat)
+    if not crop:
+        return src.resolve()
+    refs_dir.mkdir(parents=True, exist_ok=True)
+    dest = refs_dir / f"{cid}_ref_{Path(ref).stem}.jpg"
+    ffmpeg = require_ffmpeg()
+    # 只裁安全区、不缩放：ComfyUI 的 ImageScale 再按 544x960 居中裁
+    subprocess.run([ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-i", str(src),
+                    "-vf", pre_crop_vf(crop), "-q:v", "2", str(dest)], check=True)
+    return dest
+
+
+def beat_source(beat: dict, images_dir: Path, search_dirs: list[Path]) -> tuple[Path | None, dict | None]:
+    """某格的画面来源：photo_crop 取门店实拍（附安全裁切框），其余取生成的设定图。"""
+    mode = str(beat.get("first_frame_mode") or "").strip().lower()
+    if mode == "photo_crop" and beat.get("ref_image"):
+        return _resolve_ref_image(str(beat["ref_image"]), search_dirs), beat_crop(beat)
+    return find_cell_image(images_dir, beat["cell"]), None
+
+
 def cmd_sheet(a: argparse.Namespace) -> None:
-    cards = load_cards(Path(a.cards))
+    cards_path = Path(a.cards).resolve()
+    cards = load_cards(cards_path)
     images_dir = Path(a.images_dir).resolve()
     cols, rows = GRID_LAYOUT[cards["grid"]]
-    files = sorted(images_dir.glob("cell_*.png"))
-    if len(files) != cards["grid"]:
-        raise SystemExit(
-            f"[sheet] 拼图需要 {cards['grid']} 张 cell_*.png，实际 {len(files)} 张（目录 {images_dir}）"
-        )
     canvas = cards.get("canvas", {"width": 544, "height": 960})
     thumb_w = 324 if cards["grid"] <= 9 else 270
     thumb_h = round(thumb_w * canvas["height"] / canvas["width"])
+    search_dirs = ref_search_dirs(cards_path, cards_path.parent.parent)
+    by_cell = {b["cell"]: b for b in cards["beats"]}
+
+    sources: dict[int, tuple[Path, dict | None]] = {}
+    missing: list[str] = []
+    for cell in sorted(by_cell):
+        src, crop = beat_source(by_cell[cell], images_dir, search_dirs)
+        if src is None:
+            missing.append(cell_filename(cell))
+        else:
+            sources[cell] = (src, crop)
+    if missing:
+        raise SystemExit(f"[sheet] 缺设定图 {missing}（目录 {images_dir}；photo_crop 格取门店实拍，无需生图）")
+
     ffmpeg = require_ffmpeg()
     out = Path(a.out).resolve() if a.out else images_dir.parent / f"storyboard_sheet_{cards['grid']}grid.png"
     out.parent.mkdir(parents=True, exist_ok=True)
-    cmd = [
-        ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
-        "-framerate", "1", "-i", str(images_dir / "cell_%02d.png"),
-        "-filter_complex",
-        f"scale={thumb_w}:{thumb_h},tile={cols}x{rows}:margin=8:padding=8:color=white",
-        "-frames:v", "1", str(out),
-    ]
-    subprocess.run(cmd, check=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        for cell in range(1, cards["grid"] + 1):
+            tile = Path(tmp) / f"tile_{cell:02d}.png"
+            if cell in sources:
+                src, crop = sources[cell]
+                vf = crop_vf(crop, canvas["width"], canvas["height"]) + f",scale={thumb_w}:{thumb_h}"
+                cmd = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-i", str(src),
+                       "-vf", vf, "-frames:v", "1", str(tile)]
+            else:  # 网格空位补白
+                cmd = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi",
+                       "-i", f"color=c=white:s={thumb_w}x{thumb_h}", "-frames:v", "1", str(tile)]
+            subprocess.run(cmd, check=True)
+        subprocess.run([
+            ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
+            "-framerate", "1", "-i", str(Path(tmp) / "tile_%02d.png"),
+            "-filter_complex", f"tile={cols}x{rows}:margin=8:padding=8:color=white",
+            "-frames:v", "1", str(out),
+        ], check=True)
     print(f"[sheet] {cols}x{rows} 总览图 -> {out}")
 
 
@@ -301,47 +407,31 @@ def cmd_link(a: argparse.Namespace) -> None:
     frames_dir = Path(a.frames_out).resolve() if a.frames_out else project / "02_素材" / "first_frames"
     frames_dir.mkdir(parents=True, exist_ok=True)
     ffmpeg = require_ffmpeg()
-
-    search_dirs = [cards_path.parent, project / "02_素材" / "raw", project / "02_素材"]
-    for parent in project.parents:
-        raw_photos = parent / "raw_photos"
-        if raw_photos.is_dir():
-            search_dirs.append(raw_photos)
-            break
+    search_dirs = ref_search_dirs(cards_path, project)
 
     shot_index = {s["id"]: s for s in shots["shots"]}
     selected = select_first_frame_beats(cards["beats"])
     for sid, b in selected.items():
         if sid not in shot_index:
             raise SystemExit(f"[link] shots.json 中找不到镜头 {sid}（cell {b['cell']}）")
-        mode = str(b.get("first_frame_mode") or "").strip().lower()
-        if mode == "photo_crop" and b.get("ref_image"):
-            src = _resolve_ref_image(str(b["ref_image"]), search_dirs)
-            if src is None:
-                raise SystemExit(f"[link] photo_crop 找不到实拍底图: {b['ref_image']}")
-        else:
-            src = next(
-                (images_dir / f"{cell_filename(b['cell'])}{ext}"
-                 for ext in (".png", ".jpg", ".jpeg", ".webp")
-                 if (images_dir / f"{cell_filename(b['cell'])}{ext}").is_file()),
-                None,
-            )
-            if src is None:
-                raise SystemExit(f"[link] 缺设定图: {images_dir / (cell_filename(b['cell']) + '.png')}")
+        src, crop = beat_source(b, images_dir, search_dirs)
+        if src is None:
+            what = f"photo_crop 实拍底图 {b.get('ref_image')}" if str(b.get("first_frame_mode") or "").lower() == "photo_crop" \
+                else f"设定图 {images_dir / (cell_filename(b['cell']) + '.png')}"
+            raise SystemExit(f"[link] 缺{what}")
         frame_name = f"{sid}_firstframe.jpg"
         dest = frames_dir / frame_name
         subprocess.run([
             ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-i", str(src),
-            "-vf", (f"scale={canvas['width']}:{canvas['height']}:"
-                    "force_original_aspect_ratio=increase,"
-                    f"crop={canvas['width']}:{canvas['height']}"),
+            "-vf", crop_vf(crop, canvas["width"], canvas["height"]),
             "-q:v", "2", str(dest),
         ], check=True)
         shot_index[sid]["first_frame"] = frame_name
+        note = "（已按安全裁切框避字）" if crop else ""
+        print(f"[link] {sid} <- {src.name}{note}")
     shots_path.write_text(json.dumps(shots, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[link] {len(selected)} 张首帧 -> {frames_dir}")
-    print(f"[link] 已回写 {shots_path} 的 first_frame；提交前记得 stage：")
-    print(f"       python pipeline/bridge.py stage <{frames_dir}/xxx.jpg>")
+    print(f"[link] 已回写 {shots_path} 的 first_frame；run-project 会自动上传首帧")
 
 
 def cmd_scaffold(a: argparse.Namespace) -> None:
@@ -421,7 +511,8 @@ def main() -> None:
     t.add_argument("--images-dir", required=True, help="设定图输出目录")
     t.add_argument("--out", default=None, help="清单 JSON 或工作流目录（默认放在 images-dir 同级）")
     t.add_argument("--image-size", default="portrait_16_9", help="Trae GenerateImage 尺寸预设")
-    t.add_argument("--seed-base", type=int, default=20261400)
+    t.add_argument("--seed-base", type=int, default=None,
+                   help="默认取剧情卡 seed_base（campaign 编译按集写入），缺省 20261400")
 
     s = sub.add_parser("sheet", help="拼 3x3 / 4x4 设定图总览")
     s.add_argument("cards")

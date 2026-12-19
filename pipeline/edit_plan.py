@@ -10,9 +10,11 @@
 前置条件：已跑过 bridge.py run-project（或 local_speedup.py + qa_shot.py），
   <项目>/04_切片视频/fast/fast_01..NN.mp4 与 <项目>/03_分镜/qa/fast_01..NN.asr.json 齐备。
 产物（写入 <项目>/06_剪映工程/，与项目目录骨架一致）：
-  edit_plan.json          剪辑计划（时间线、转场、字幕、BGM、尾卡）
-  剪辑需求.md            给剪映 Agent 的首轮需求文档（旧版自动归档为 剪辑需求_00X.md）
-  jianying_request.json  首轮请求（prompt 即上面的文档，attachments 为素材绝对路径）
+  edit_plan.json              剪辑计划（时间线、转场、字幕、BGM、尾卡）+ 各轮验收预期
+  rounds/rNN_<主题>.md        分轮需求（见 jy_rounds.py：r01 骨架 → r02 字号校准 → r03 字幕补齐 → r04 BGM）
+  rounds/rNN_request.json     该轮提交参数（附件为 {path,name} 对象），由 jy_flow.py submit 提交
+  rounds/index.md             轮次总表与逐轮命令；rounds/总览_整片需求.md 为整片需求（人看，不提交）
+  再次运行时旧 rounds/ 整体归档为 rounds_<时间>/，不覆盖已提交记录。
 BGM 查找顺序：本项目 02_素材/BGM_*.mp3 → 系列共享 视频项目/_系列共享/BGM_*.mp3。
 shots.json 可选顶层 tail_subtitle：尾卡静帧上的文字轨字幕（承接「金句移到尾卡」创作规则）。
 """
@@ -22,17 +24,16 @@ import argparse
 import json
 import re
 import sys
-from datetime import date
+from datetime import datetime
 from pathlib import Path
 
 from ffmpeg_path import probe_duration, require_ffmpeg
+from jy_rounds import BGM_DB, TRANSITION, build_rounds, check_limits, subtitle_style
+from jy_rounds import SUB_LINE_LIMIT as LINE_LIMIT
 from qa_shot import match_lines
 
-TRANSITION = 0.15    # 段间叠化时长（秒）
 TAIL_DISSOLVE = 0.3  # 尾卡入场叠化时长（秒）
 SUB_PAD = 0.2        # 字幕比语音提前/延后的余量（秒）
-BGM_DB = -26
-LINE_LIMIT = 8       # 字幕每行最多汉字数
 PUNCT = "，。！？；：、,.!?;:"
 
 
@@ -93,24 +94,6 @@ def _find_in_assets(project: Path, pattern_or_name: str) -> Path | None:
 def _find_bgm(project: Path) -> Path | None:
     """BGM 查找顺序：本项目 02_素材 → 门店 shared_assets → 旧系列 _系列共享。"""
     return _find_in_assets(project, "BGM_*.mp3")
-
-
-def _next_round(out_dir: Path) -> int:
-    """同日多次生成时轮次递增：扫描已归档的 剪辑需求_00X.md 与现有 jianying_request.json。"""
-    n = 1
-    if (out_dir / "jianying_request.json").is_file():
-        try:
-            req = json.loads((out_dir / "jianying_request.json").read_text(encoding="utf-8-sig"))
-            m = re.search(r"-(\d+)$", str(req.get("requestId", "")))
-            if m:
-                n = int(m.group(1)) + 1
-        except Exception:
-            n = 2
-    for p in out_dir.glob("剪辑需求_*.md"):
-        m = re.search(r"_(\d+)\.md$", p.name)
-        if m:
-            n = max(n, int(m.group(1)) + 1)
-    return n
 
 
 def build_plan(data: dict, durations: dict, asr: dict, tail_file: str | None,
@@ -230,13 +213,8 @@ def render_markdown(plan: dict, name: str, export_name: str, bgm_file: str | Non
     if subs:
         table = "\n".join(f"| {s['start']:.1f}–{s['end']:.1f} | {'／'.join(s['lines'])} |" for s in subs)
         sub_block = (
-            f"**字幕（{len(subs)} 条，必须加在剪映文字轨并随本轮导出）**：按台词原文逐字添加，白色普通字体、不透明、无描边动效；\n"
-            "- 字号以**导出画面**为准：单个汉字宽约 **40–46 像素**（720×1280），若工具用字号数值，建议 14–16；不要以界面数值为准。\n"
-            f"- 文本框宽度为画面宽度的 **70%**，开启自动换行，**每行最多 {LINE_LIMIT} 个汉字**，字幕左右距画面边缘各 ≥80 像素，首尾汉字不得被裁切。\n"
-            "- 位置：水平居中；用剪映「底部居中 / 下对齐」位置预设；字幕块中心位于画面高度 **76%** 处，整体落在 **70%–82%** 区间"
-            "（画面下方 1/4），不遮挡人脸。**不要放在画面顶部**；若只有坐标参数，用归一化值：量程 -1~+1 时 `x=0, y=+0.52`，"
-            "量程 0~1 时 `x=0.5, y=0.76`。\n"
-            "- 禁用「动画」面板的入场/退场/循环预设、花字、贴纸、描边动效、字幕转场/特效/滤镜/蒙版；只允许不透明度淡入淡出。\n\n"
+            f"**字幕（{len(subs)} 条，必须加在剪映文字轨）**：按台词原文逐字添加。\n"
+            f"{subtitle_style()}\n\n"
             f"**字幕时间已按各段实测语音对齐**，`／` 表示换行：\n\n| 起止时间 | 字幕文本 |\n|---|---|\n{table}\n\n"
             f"每行文字必须逐字与台词一致，不得改写、删字或合并成一行；{last_rule}\n\n"
         )
@@ -350,42 +328,73 @@ def main() -> None:
 
     bgm = _find_bgm(project)
     if bgm is None:
-        print("[edit_plan] 提示: 本项目与共享素材目录都没有 BGM_*.mp3，剪辑需求将不附 BGM 文件，"
-              "「沿用同一首曲子」需人工确认", flush=True)
+        print("[edit_plan] 提示: 本项目与共享素材目录都没有 BGM_*.mp3，r04 将让剪映从素材库选曲（易选错），"
+              "建议把系列同款曲放到门店 shared_assets/BGM_*.mp3 后重跑", flush=True)
+    if opening_cfg and opening_path is None:
+        raise SystemExit(f"[edit_plan] 片头静帧文件找不到: {opening_cfg['file']}（02_素材 / 门店 shared_assets）")
     plan = build_plan(data, durations, asr, tail.name if tail else None, a.tail, opening_card=opening_cfg)
     name = re.sub(r"^\d+_", "", project.name)
-    md = render_markdown(plan, name, f"final_{name}_720P.mp4", bgm.name if bgm else None)
+    display = str(data.get("project") or name)
+    segment_files = [fast_dir / s["file"] for s in plan["segments"]]
+    rounds = build_rounds(plan, display, segment_files, opening_path, tail, bgm)
 
-    attachments = [fast_dir / s["file"] for s in plan["segments"]]
-    if opening_path:
-        attachments.insert(0, opening_path)
-    if tail:
-        attachments.append(tail)
-    if bgm:
-        attachments.append(bgm)
     out_dir.mkdir(parents=True, exist_ok=True)
-    round_no = _next_round(out_dir)
-    # 旧轮次留档：覆盖前把上一版剪辑需求归档为 剪辑需求_00X.md（提示词规范的留档纪律）
-    prev_md = out_dir / "剪辑需求.md"
-    if prev_md.is_file():
-        archive = out_dir / f"剪辑需求_{round_no - 1:03d}.md"
-        if not archive.exists():
-            prev_md.replace(archive)
-            print(f"[edit_plan] 上一版剪辑需求已归档 -> {archive.name}")
-    request = {
-        "kind": "editor",
-        "name": name,
-        "taskPhase": "execute",
-        "requestId": f"edit-{date.today().strftime('%Y%m%d')}-{round_no:03d}",
-        "prompt": md,
-        "attachments": [p.as_posix() for p in attachments],
-    }
-    (out_dir / "edit_plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
-    prev_md.write_text(md, encoding="utf-8")
-    (out_dir / "jianying_request.json").write_text(json.dumps(request, ensure_ascii=False, indent=2), encoding="utf-8")
+    rounds_dir = out_dir / "rounds"
+    _archive_rounds(rounds_dir)
+    problems = write_rounds(rounds_dir, rounds, display, name)
+    overview = render_markdown(plan, display, f"final_{name}_720P.mp4", bgm.name if bgm else None)
+    (rounds_dir / "总览_整片需求.md").write_text(overview, encoding="utf-8")
+    plan_out = dict(plan, name=name, display_name=display, rounds=[
+        {"id": r["id"], "title": r["title"], "mode": r["mode"], "expect": r["expect"]} for r in rounds])
+    (out_dir / "edit_plan.json").write_text(json.dumps(plan_out, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[edit_plan] 成片约 {plan['total']:.2f}s，{len(plan['subtitles'])} 条字幕，"
-          f"第 {round_no:03d} 轮 -> {out_dir}")
+          f"{len(rounds)} 轮（{' → '.join(r['id'] + r['title'] for r in rounds)}）-> {rounds_dir}")
+    if problems:
+        raise SystemExit("[edit_plan] 以下轮次超出剪映提交限制，需先精简：\n  " + "\n  ".join(problems))
 
+
+def _archive_rounds(rounds_dir: Path) -> None:
+    """重跑时把旧 rounds/ 整体归档（含已提交的会话与验收记录），不覆盖。"""
+    if rounds_dir.is_dir() and any(rounds_dir.iterdir()):
+        dest = rounds_dir.with_name(f"rounds_{datetime.now():%Y%m%d_%H%M%S}")
+        rounds_dir.rename(dest)
+        print(f"[edit_plan] 旧轮次记录已归档 -> {dest.name}（新剪映工程请从 r01 重新提交）")
+    rounds_dir.mkdir(parents=True, exist_ok=True)
+
+
+def write_rounds(rounds_dir: Path, rounds: list[dict], display: str, name: str) -> list[str]:
+    """逐轮写需求 md + 提交参数 json + index.md；返回超限问题列表。"""
+    problems: list[str] = []
+    rows = []
+    for r in rounds:
+        prompt_file = rounds_dir / f"{r['id']}_{r['title']}.md"
+        prompt_file.write_text(r["prompt"], encoding="utf-8")
+        request = {
+            "round": r["id"], "title": r["title"], "mode": r["mode"], "name": display,
+            "prompt_file": prompt_file.name,
+            "attachments": [{"path": str(Path(p).resolve()), "name": Path(p).name} for p in r["attachments"]],
+            "export_title": f"{name}_{r['id']}",
+            "expect": r["expect"],
+        }
+        (rounds_dir / f"{r['id']}_request.json").write_text(
+            json.dumps(request, ensure_ascii=False, indent=2), encoding="utf-8")
+        errs = check_limits(r["prompt"], [Path(p) for p in r["attachments"]])
+        problems += [f"{r['id']}: {e}" for e in errs]
+        rows.append(f"| {r['id']} | {r['title']} | {r['mode']} | {len(r['prompt'])} | {len(r['attachments'])} | "
+                    f"{'⚠️ ' + '；'.join(errs) if errs else '可提交'} |")
+    index = (
+        f"# 剪映分轮记录：{display}\n\n"
+        "| 轮次 | 内容 | 方式 | 需求字符 | 附件 | 本地预检 |\n|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n\n"
+        "每轮固定三步（在仓库根目录执行），验收 FAIL 不进下一轮：\n\n"
+        "```\n"
+        "python pipeline/jy_flow.py submit <本目录>/rNN_request.json\n"
+        "python pipeline/jy_flow.py export <本目录>/rNN_request.json\n"
+        "python pipeline/verify_export.py <本目录>/rNN_request.json\n"
+        "```\n\n"
+        "会话绑定与每次提交/导出回执记录在 session.json，验收结果写 rNN_verify.md；本目录整体进 git。\n"
+    )
+    (rounds_dir / "index.md").write_text(index, encoding="utf-8")
+    return problems
 
 if __name__ == "__main__":
     main()

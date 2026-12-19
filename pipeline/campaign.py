@@ -32,6 +32,7 @@ from datetime import datetime
 from pathlib import Path
 
 from check_shots import check as check_shots, report as report_shots
+from safe_crop import parse_safe_crop
 from flow import init_project as init_episode_dirs
 from storyboard import DEFAULT_H3_SPEC, DEFAULT_NEGATIVE
 
@@ -235,11 +236,14 @@ def validate_campaign(plan: dict, store_profile: dict) -> tuple[list[str], list[
         if p_refs:
             opening_photo_seq.append((eid, str(p_refs[0])))
 
-        # 检查是否把含文字的照片误标为 AI 生成首帧
-        for pid in ep.get("i2v_photo_refs") or []:
+        # photo_refs 会按镜头顺序成为首帧/图生图底图；含文字/亮屏又没安全裁切框的，compile 时会被拒绝
+        for pid in p_refs:
             p_rec = photos.get(pid)
-            if p_rec and p_rec.get("has_text") is True and not str(p_rec.get("safe_crop_note") or "").strip():
-                warnings.append(f"{eid}: 照片 {pid} 含文字，直接用于 AI 生成首帧易出乱码招牌，请确认避字裁切或仅作片头/尾卡")
+            if p_rec and p_rec.get("has_text") is True and parse_safe_crop(p_rec.get("safe_crop"))[0] is None:
+                warnings.append(
+                    f"{eid}: 照片 {pid} 含文字/亮屏且无 safe_crop，用作首帧/图生图底图会在 compile 被拒；"
+                    "请补 safe_crop 或换无字照片"
+                )
 
         if ep.get("pilot"):
             pilot_count += 1
@@ -467,6 +471,32 @@ def _build_motion_prompt(shot: dict, char_map: dict[str, dict]) -> str:
     return " ".join(parts)
 
 
+PHOTO_FRAME_MODES = {"photo_crop", "comfy_i2i"}  # 会把门店实拍图送进首帧/生图的模式
+
+
+def _shot_ref_crop(sh: dict, photo: dict | None, mode: str, where: str) -> dict | None:
+    """解析本镜实拍图的安全裁切框：镜头级 ref_crop 优先，其次照片级 safe_crop。
+
+    含文字/亮屏的照片（has_text=true）要用于 photo_crop / comfy_i2i 时必须有裁切框，
+    否则生成模型会把招牌、价目表、屏幕重绘成乱码或假 UI（12-18 E-video 复盘）。
+    """
+    if mode == "photo_crop" and photo is None:
+        raise SystemExit(f"[compile] {where}: photo_crop 必须指定 ref_photo_id（实拍首帧来源）")
+    if photo is None or mode not in PHOTO_FRAME_MODES:
+        return None
+    raw = sh.get("ref_crop") if sh.get("ref_crop") not in (None, "", {}) else photo.get("safe_crop")
+    crop, err = parse_safe_crop(raw)
+    if err:
+        raise SystemExit(f"[compile] {where}: 照片 {photo.get('id')} 裁切框无效：{err}")
+    if crop is None and photo.get("has_text") is True:
+        raise SystemExit(
+            f"[compile] {where}: 照片 {photo.get('id')} 含文字/亮屏（has_text=true），"
+            f"不能直接用于 {mode}。请在 store_profile.json 给该照片填 safe_crop {{x,y,w,h}}"
+            "（0~1 比例框，框内无字无亮屏），或在本镜填 ref_crop，或换一张无字照片"
+        )
+    return crop
+
+
 def compile_episode(episode_path: Path) -> dict:
     episode_path = episode_path.resolve()
     ep = _load_json(episode_path)
@@ -546,6 +576,7 @@ def compile_episode(episode_path: Path) -> dict:
             if ref_photo_id not in photo_map:
                 raise SystemExit(f"[compile] {ep.get('episode_id')}/{sid}: 找不到门店照片 {ref_photo_id!r}")
             ref_file = str(photo_map[ref_photo_id]["file"])
+        ref_crop = _shot_ref_crop(sh, photo_map.get(ref_photo_id), mode, f"{ep.get('episode_id')}/{sid}")
 
         first_frame_name = str(sh.get("first_frame") or f"{sid}_firstframe.jpg")
         speakers = [char_map[c].get("name") or c for c in shot_cids]
@@ -560,6 +591,7 @@ def compile_episode(episode_path: Path) -> dict:
             "first_frame": first_frame_name,
             "first_frame_mode": mode,
             "ref_photo_id": ref_photo_id,
+            **({"ref_crop": ref_crop} if ref_crop else {}),
             "scene": str(sh.get("scene_name") or ""),
             "lines": lines,
             "subtitle": [{"time": "TODO-按ASR实测", "text": t} for t in lines],
@@ -584,6 +616,7 @@ def compile_episode(episode_path: Path) -> dict:
             "is_first_frame": True,
             "first_frame_mode": mode,
             "ref_image": ref_file,
+            **({"ref_crop": ref_crop} if ref_crop else {}),
             "denoise": float(sh.get("denoise", 0.65 if mode == "comfy_i2i" else 1.0)),
             "scene": scene_id,
             "characters": shot_cids,
@@ -632,6 +665,7 @@ def compile_episode(episode_path: Path) -> dict:
     cards_data = {
         "project": shots_data["project"],
         "grid": grid_size,
+        "seed_base": seed_base,
         "narrative_template": tpl,
         "speedup": shots_data["speedup"],
         "style": style,
@@ -692,7 +726,8 @@ def render_episode_review(ep: dict, shots_data: dict, profile: dict) -> str:
         dl = " / ".join(sh.get("lines") or []) or "（纯画面无台词）"
         lines.append(
             f"| {sh['id']} ({sh.get('title')}) | {sh.get('scene') or '—'} | "
-            f"`{sh.get('first_frame_mode', 'comfy_i2i')}` | `{sh.get('ref_photo_id') or '—'}` | {dl} |"
+            f"`{sh.get('first_frame_mode', 'comfy_i2i')}` | `{sh.get('ref_photo_id') or '—'}`"
+            f"{'（安全框裁切）' if sh.get('ref_crop') else ''} | {dl} |"
         )
     return "\n".join(lines) + "\n"
 
