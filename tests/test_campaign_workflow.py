@@ -227,7 +227,7 @@ class CampaignWorkflowTest(unittest.TestCase):
                 "visual_action": "Tired Office Worker rubs his stiff neck and asks Knowing Regular for help",
                 "dialogues": [
                     {"speaker_id": "A", "text": "脖子快断了，哪能按？", "start_s": 0.4, "end_s": 2.5},
-                    {"speaker_id": "B", "text": "跟我走，七十分钟按透。", "start_s": 2.9, "end_s": 7.8},
+                    {"speaker_id": "B", "text": "跟我走，七十分钟按透。", "start_s": 3.2, "end_s": 7.8},
                 ],
             })
             ep1["shots"][1].update({
@@ -239,7 +239,7 @@ class CampaignWorkflowTest(unittest.TestCase):
                 "visual_action": "Calm treatment room reveal as guests relax",
                 "dialogues": [
                     {"speaker_id": "A", "text": "这包间也太安静了。", "start_s": 0.5, "end_s": 2.6},
-                    {"speaker_id": "B", "text": "独立空间，手法真稳。", "start_s": 3.0, "end_s": 7.5},
+                    {"speaker_id": "B", "text": "独立空间，手法真稳。", "start_s": 3.3, "end_s": 7.5},
                 ],
             })
             ep1["shots"][2].update({
@@ -251,7 +251,7 @@ class CampaignWorkflowTest(unittest.TestCase):
                 "visual_action": "Both stretch comfortably on lounge chairs",
                 "dialogues": [
                     {"speaker_id": "A", "text": "值吗？怕踩坑。", "start_s": 0.5, "end_s": 2.4},
-                    {"speaker_id": "B", "text": "两百多，随时能退。", "start_s": 2.8, "end_s": 7.5},
+                    {"speaker_id": "B", "text": "两百多，随时能退。", "start_s": 3.2, "end_s": 7.5},
                 ],
             })
             ep1_path.write_text(json.dumps(ep1, ensure_ascii=False, indent=2), encoding="utf-8")

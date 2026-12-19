@@ -7,6 +7,9 @@
 build_workflows.py 与 bridge.py run-project 生成工作流前会自动调用同一套校验。
 
 check() 返回 (errors, warnings)：errors 非空时不应继续出片；warnings 只提示。
+check() 内含 check_editability()：字幕文本是否与 H3 出声一致、字幕是否两行内、
+语音锚点是否压到片尾衔接处、镜头数是否超出剪映单轮附件上限。
+路径/时长类检查（BGM、片头尾卡图、总长）见 pipeline/preflight.py。
 """
 from __future__ import annotations
 
@@ -16,11 +19,22 @@ import re
 import sys
 from pathlib import Path
 
+from jy_rounds import ATTACH_LIMIT, SUB_LINE_LIMIT
+
 # 语速铁律：生成阶段不得写加速表述，快节奏只靠 local_speedup.py
 SPEED_WORDS = ("faster", "fast pace", "brisk pace", "quick pace", "speed up",
                "语速加快", "加快语速", "语速快", "说得快", "快一点说", "快速说")
 LINE_SOFT_LIMIT = 12  # 1.7x 下每句台词建议不超过的汉字数
 LINE_HARD_LIMIT = 14
+# 剪映侧硬约束（附件/每行字数与 jy_rounds.py 同源，避免两处口径漂移）
+SUB_MAX_LINES = 2       # 剪映字幕表只有两列，字号按两行校准
+TAIL_RESERVE = 0.9      # 生成段末尾留给尾音与 0.15s 叠化的安全区
+FIRST_LINE_MIN_START = 0.4
+MIN_GAP = 0.2           # 句间最小静默
+ANCHOR_RE = re.compile(
+    r"beginning around\s*(\d+(?:\.\d+)?)\s*s\s*and finishing before\s*(\d+(?:\.\d+)?)\s*s",
+    re.IGNORECASE,
+)
 # 门头递进铁律：第一镜必须交代门头/环境，不许开场直接切店内深处
 OPENING_WORDS = ("storefront", "entrance", "exterior", "facade", "signboard", "doorway",
                  "门头", "门牌", "招牌", "门口", "店外", "门面", "环境")
@@ -37,6 +51,238 @@ def _has_speed_word(text: str) -> str | None:
         if word in low:
             return word
     return None
+
+
+def _subtitle_lines(text: str) -> list[str]:
+    """按剪映字幕口径断行；与 edit_plan.wrap_line 同源（延迟导入，避免两处断行口径漂移）。"""
+    from edit_plan import wrap_line
+
+    return wrap_line(text, SUB_LINE_LIMIT)
+
+
+def _sub_pad() -> float:
+    """字幕相对语音的提前/延后余量（秒），与 edit_plan.SUB_PAD 同源。"""
+    from edit_plan import SUB_PAD
+
+    return SUB_PAD
+
+
+def _anchors(audio_prompt: str) -> list[tuple[float, float]]:
+    """取 audio_prompt 里的计划语音时间锚点；编译模板形如
+    beginning around 0.4s and finishing before 2.6s。"""
+    return [(float(a), float(b)) for a, b in ANCHOR_RE.findall(str(audio_prompt or ""))]
+
+
+def _shot_seconds(spec: dict) -> float:
+    """生成段时长：优先 spec.seconds，否则 frames / fps；算不出返回 0。"""
+    sec = spec.get("seconds")
+    if isinstance(sec, (int, float)) and not isinstance(sec, bool) and sec > 0:
+        return float(sec)
+    frames, fps = spec.get("frames"), spec.get("fps")
+    if isinstance(frames, int) and isinstance(fps, int) and fps > 0:
+        return frames / fps
+    return 0.0
+
+
+def check_editability(data: dict) -> tuple[list[str], list[str]]:
+    """剪映可剪辑性预检（纯数据，不碰文件系统）。
+
+    音频与画面由本地 H3 生成、字幕与 BGM 在剪映剪辑，而剪映有硬约束：字幕两行、
+    r01 附件 ≤ATTACH_LIMIT、语音不能压到片尾衔接处。这些问题等到 Stage 5 才暴露时，
+    每段 H3 的卡时已经花掉，所以在出片前先拦。
+    """
+    errors: list[str] = []
+    warnings: list[str] = []
+    shots = data.get("shots")
+    if not isinstance(shots, list) or not shots:
+        return errors, warnings
+
+    opening = 1 if isinstance(data.get("opening_card"), dict) and data["opening_card"].get("file") else 0
+    budget = ATTACH_LIMIT - opening - 1  # 尾卡按 edit_plan 默认 --tail 2.0 计
+    if len(shots) > budget:
+        errors.append(
+            f"镜头数 {len(shots)} 超出剪映单轮附件预算：r01 附件 = 片头 {opening} + 段 {len(shots)} + 尾卡 1 "
+            f"> {ATTACH_LIMIT}（最多 {budget} 段）；请减少镜头、去掉片头静帧，或拆成两集"
+        )
+
+    seconds = _shot_seconds(data.get("spec") or {})
+    tail_limit = seconds - TAIL_RESERVE if seconds > 0 else None
+
+    speedup = data.get("speedup") or {}
+    raw_factor = speedup.get("factor")
+    factor = float(raw_factor) if isinstance(raw_factor, (int, float)) and not isinstance(raw_factor, bool) else 1.0
+    # 相邻两句的字幕各向前后留 SUB_PAD，变速后仍不重叠所需的生成段静默
+    need_gap = max(MIN_GAP, 2 * _sub_pad() * factor)
+
+    for shot in shots:
+        sid = str(shot.get("id") or "<无 id>")
+        lines = [str(x).strip() for x in (shot.get("lines") or []) if str(x).strip()]
+        audio = str(shot.get("audio_prompt") or "")
+        if shot.get("no_dialogue") is True and lines:
+            errors.append(f"{sid}: no_dialogue=true 却仍有 lines，字幕与「无台词」设定矛盾")
+        if not lines:
+            if shot.get("no_dialogue") is not True:
+                warnings.append(
+                    f"{sid}: 无台词镜请显式标注 no_dialogue: true"
+                    "（剪映侧不产生字幕，会拉长无字幕区间）"
+                )
+            continue
+
+        for line in lines:
+            if line not in audio:
+                errors.append(
+                    f"{sid}: 台词「{line}」没有逐字出现在 audio_prompt，剪映字幕可能与 H3 实际出声不一致"
+                )
+            wrapped = _subtitle_lines(line)
+            if len(wrapped) > SUB_MAX_LINES:
+                errors.append(
+                    f"{sid}: 台词「{line}」按每行 {SUB_LINE_LIMIT} 字断行后是 {len(wrapped)} 行"
+                    f"（{'／'.join(wrapped)}），剪映字幕表与字号校准只支持 {SUB_MAX_LINES} 行；"
+                    "请精简台词或调整标点"
+                )
+
+        anchors = _anchors(audio)
+        if not anchors:
+            warnings.append(
+                f"{sid}: audio_prompt 没有可解析的时间锚点（beginning around X s and finishing before Y s），"
+                "无法预检语音是否压到片尾衔接处"
+            )
+            continue
+        if len(anchors) != len(lines):
+            warnings.append(f"{sid}: audio_prompt 有 {len(anchors)} 个时间锚点，lines 有 {len(lines)} 句，应一一对应")
+        for i, (start, end) in enumerate(anchors, 1):
+            if end <= start:
+                errors.append(f"{sid}: 第 {i} 句锚点起点 {start}s 不早于终点 {end}s")
+        for i in range(1, len(anchors)):
+            prev_end, cur_start = anchors[i - 1][1], anchors[i][0]
+            gap = cur_start - prev_end
+            if gap < 0:
+                errors.append(
+                    f"{sid}: 第 {i} 句终点 {prev_end}s 与第 {i + 1} 句起点 {cur_start}s 重叠，句间必须留静默"
+                )
+            elif gap < need_gap:
+                warnings.append(
+                    f"{sid}: 第 {i} 与第 {i + 1} 句只隔 {gap:.2f}s，变速 {factor}x 后字幕前后各留 "
+                    f"{_sub_pad()}s 会贴在一起甚至重叠（需 ≥{need_gap:.2f}s）；H3 也容易在句间多出含混人声"
+                )
+        if anchors[0][0] < FIRST_LINE_MIN_START:
+            warnings.append(
+                f"{sid}: 首句起点 {anchors[0][0]}s 早于 {FIRST_LINE_MIN_START}s，开场衔接可能切到第一个字"
+            )
+        if tail_limit is not None and anchors[-1][1] > tail_limit:
+            errors.append(
+                f"{sid}: 尾句锚点终点 {anchors[-1][1]}s 超过片尾安全线 {tail_limit:.2f}s"
+                f"（生成段 {seconds}s − {TAIL_RESERVE}s 尾音/叠化预留），叠化会切掉尾字"
+            )
+    return errors, warnings
+
+
+def check_av_cast(data: dict) -> tuple[list[str], list[str]]:
+    """视听分工与角色一致性校验（声明了 cast_policy / av_policy 的项目才启用）。
+
+    用户 2026-12-19 明确的四条底线：
+      1. 画面与人物对白在 MiniMax H3 里一次生成，禁止 TTS / 配音 / 后期替换人声；
+      2. H3 生成段不配字幕、不配 BGM，字幕与统一 BGM 只在剪映加，字幕时间轴取 ASR 实测；
+      3. 每段画面人数严格一致：1 个外星人 + 1 个地球人类，仅白名单镜头多 1 名技师；
+      4. 不该出现服务人员的镜头不得有店员/接待/背景路人，外星人的角要明显、人类造型不变。
+
+    cast_policy / av_policy 缺省时静默跳过，保证老项目（无该字段）行为不变。
+    """
+    errors: list[str] = []
+    warnings: list[str] = []
+    cast = data.get("cast_policy")
+    av = data.get("av_policy")
+    if not isinstance(cast, dict) and not isinstance(av, dict):
+        return errors, warnings
+
+    shots = data.get("shots") or []
+    characters = data.get("characters") or {}
+
+    if isinstance(av, dict):
+        if str(av.get("generator") or "") != "MiniMaxH3ImageToVideo":
+            errors.append("av_policy.generator 必须是 MiniMaxH3ImageToVideo（画面与对白同源生成）")
+        if str(av.get("subtitle_timeline_source") or "") != "asr_measured":
+            errors.append("av_policy.subtitle_timeline_source 必须为 asr_measured："
+                          "剪映字幕时间轴只能由变速后素材的 ASR 实测语音时间匹配，不能用预排锚点推算")
+        jy_only = set(str(x) for x in (av.get("jianying_only") or []))
+        if not {"subtitles", "bgm"} <= jy_only:
+            errors.append("av_policy.jianying_only 必须同时含 subtitles 与 bgm（H3 侧不配字幕/BGM）")
+
+    # 老项目无 cast_policy 时只做 av_policy 检查
+    if not isinstance(cast, dict):
+        return errors, warnings
+
+    therapist_shots = set(str(x) for x in (cast.get("therapist_shots") or []))
+    ids = {str(s.get("id")) for s in shots}
+    extra = therapist_shots - ids
+    if extra:
+        errors.append(f"cast_policy.therapist_shots 含不存在的镜头 id: {sorted(extra)}")
+    base = [str(x) for x in (cast.get("base_cast") or [])]
+    if base != ["alien_guest", "regular_guest"]:
+        errors.append("cast_policy.base_cast 必须是 ['alien_guest', 'regular_guest']（1 外星人 + 1 地球人类）")
+    for cid in base:
+        if cid not in characters:
+            errors.append(f"cast_policy.base_cast 引用了 characters 里不存在的角色 {cid}")
+    if "front_desk" in characters:
+        errors.append("characters 仍含 front_desk（前台店员/服务员）：不该出现服务人员的镜头不得出现该角色")
+    therapist_desc = str(characters.get("therapist") or "")
+    if therapist_desc and "silent" not in therapist_desc.lower():
+        errors.append("characters.therapist 必须明确 silent（技师不出声、不成为第三个说话人）")
+    alien_desc = str(characters.get("alien_guest") or "")
+    if alien_desc and not all(w in alien_desc for w in ("PROMINENT", "HORNS")):
+        warnings.append("characters.alien_guest 未强调醒目长角，外星人特征可能不够明显")
+    anchor2, anchor3 = str(cast.get("frame_anchor_two") or ""), str(cast.get("frame_anchor_three") or "")
+    if not anchor2 or not anchor3:
+        errors.append("cast_policy 缺少 frame_anchor_two / frame_anchor_three（每段必须写死人数锚）")
+
+    for shot in shots:
+        sid = str(shot.get("id") or "<无 id>")
+        is_therapist = sid in therapist_shots
+        want = 3 if is_therapist else 2
+        anchor = anchor3 if is_therapist else anchor2
+        declared = shot.get("cast") or {}
+        if not isinstance(declared, dict) or not declared:
+            errors.append(f"{sid}: 缺少 cast（必须逐镜声明 alien_guest / regular_guest / therapist / total_people）")
+        else:
+            for key, value in (("alien_guest", 1), ("regular_guest", 1),
+                               ("therapist", 1 if is_therapist else 0), ("total_people", want)):
+                if declared.get(key) != value:
+                    errors.append(f"{sid}: cast.{key} 应为 {value}，当前 {declared.get(key)!r}（角色数量不一致）")
+
+        motion, kf = str(shot.get("motion_prompt") or ""), str(shot.get("kf_prompt") or "")
+        for key, text in (("motion_prompt", motion), ("kf_prompt", kf)):
+            if anchor and anchor not in text:
+                errors.append(f"{sid}: {key} 缺少逐字人数锚（{want} 人版），画面可能多出人")
+            wrong = anchor2 if is_therapist else anchor3
+            if wrong and wrong in text:
+                errors.append(f"{sid}: {key} 用错了人数锚（应为 {want} 人版）")
+            # 基础两名角色每段逐字一致；技师描述只在白名单镜头出现，其它镜头不得出现
+            for cid in base:
+                desc = str(characters.get(cid) or "").strip()
+                if desc and desc not in text:
+                    errors.append(f"{sid}: {key} 未逐字包含 characters.{cid}，角色造型会漂移")
+            tdesc = str(characters.get("therapist") or "").strip()
+            if is_therapist and tdesc and tdesc not in text:
+                errors.append(f"{sid}: {key} 未逐字包含 characters.therapist，技师造型会漂移")
+            if not is_therapist and tdesc and tdesc in text:
+                errors.append(f"{sid}: {key} 含技师角色描述，但该镜头不该出现服务人员")
+            if not is_therapist and re.search(r"\b(one|two|another)\s+(silent\s+)?(therapist|attendant|"
+                                              r"receptionist|staff member|waiter)\b", text, re.IGNORECASE):
+                errors.append(f"{sid}: {key} 出现了不该有的服务人员（仅 {sorted(therapist_shots)} 允许技师）")
+        if is_therapist and "therapist" not in motion.lower():
+            errors.append(f"{sid}: 技师白名单镜头的 motion_prompt 未出现 therapist")
+
+        # H3 侧不得出现「加字幕/配音/加 BGM」的肯定式指令；否定式（no voice-over 等）是必须保留的
+        audio = str(shot.get("audio_prompt") or "")
+        joined = motion + "\n" + audio
+        for phrase in ("use TTS", "text-to-speech", "dub the", "replace the voice", "add subtitles",
+                       "burn in subtitles", "add background music", "配音", "后期配音"):
+            if phrase.lower() in joined.lower():
+                errors.append(f"{sid}: 提示词含「{phrase}」，违反 H3 原生出声 / 字幕 BGM 只在剪映的底线")
+        for sub in shot.get("subtitle") or []:
+            if str(sub.get("time") or "").startswith("TODO"):
+                errors.append(f"{sid}: subtitle[].time 仍是 TODO 占位，应指向 ASR 实测剪辑计划")
+    return errors, warnings
 
 
 def check(data: dict, i2v: bool = False, need_speedup: bool = True) -> tuple[list[str], list[str]]:
@@ -151,6 +397,13 @@ def check(data: dict, i2v: bool = False, need_speedup: bool = True) -> tuple[lis
 
         if not shot.get("lines"):
             warnings.append(f"{sid}: 缺少 lines 字段，run-project 将无法自动台词质检（老项目可从 subtitle[].text 迁移）")
+
+    edit_errors, edit_warnings = check_editability(data)
+    errors += edit_errors
+    warnings += edit_warnings
+    av_errors, av_warnings = check_av_cast(data)
+    errors += av_errors
+    warnings += av_warnings
     return errors, warnings
 
 

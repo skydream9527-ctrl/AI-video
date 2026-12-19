@@ -45,7 +45,7 @@ def _expand(entry: str) -> list[Path]:
 def _search(root: Path) -> list[str]:
     """在条目指向的目录里递归找 ffmpeg；条目本身是文件时直接采用。"""
     if root.is_file():
-        return [str(root)]
+        return [str(root)] if root.name.lower() in EXE_NAMES else []
     if root.is_dir():
         return [str(p) for p in root.rglob("ffmpeg*") if p.name in EXE_NAMES]
     return []
