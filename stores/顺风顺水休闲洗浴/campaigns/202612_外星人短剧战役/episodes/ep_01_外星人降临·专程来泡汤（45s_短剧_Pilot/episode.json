@@ -1,0 +1,278 @@
+{
+  "schema": "ai-video-episode/v1",
+  "episode_id": "ep_01",
+  "title": "外星人降临·专程来泡汤（45s 短剧 Pilot）",
+  "pilot": true,
+  "narrative_template": "hook_first",
+  "pacing_preset": "comedy_fast",
+  "primary_selling_point": "sp_01",
+  "secondary_selling_points": [
+    "sp_02",
+    "sp_09"
+  ],
+  "hook": "飞碟掠过夜空，银触角来客推门：别报警，我只泡个汤",
+  "plot_summary": "钩子：外星来客降落顺风顺水门口，被误当来修飞碟的；冲突升级为『扫描全地球只锁定这一家』；反转揭示母星没热水、跨星系专程来泡汤。随后沿门头→大堂→大浴池→淋浴按摩床→暖木SPA房→桑拿休息厅→山水墙逐层深入，把浴资含泡澡、一人一床一技师、70分钟云舒意境SPA、桑拿、休息大厅逐层亮出；结尾两百多/随时退/能送兄弟收CTA，尾卡『连外星人都顺路』。7段×1.7x变速严格45.000s。",
+  "cast_ids": [
+    "alien_guest",
+    "regular_guest",
+    "front_desk",
+    "therapist"
+  ],
+  "opening_card": {
+    "file": "门头尾卡_720x1280.jpg",
+    "duration": 0.8,
+    "mode": "prepend"
+  },
+  "tail_subtitle": "顺风顺水 · 连外星人都顺路",
+  "seed_base": 20262100,
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "钩子：别报警，我只泡个汤",
+      "scene_name": "大堂进门 / 玻璃门厅",
+      "scene_lock": "A warm contemporary Chinese bathhouse lobby with pale wood lattice ceiling, beige marble front desk, warm amber wall lamps and a framed ink landscape painting, soft steam haze, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_05",
+      "denoise": 0.65,
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest",
+        "front_desk"
+      ],
+      "composition": "vertical 9:16 medium shot, warm amber practical lights, shallow depth of field",
+      "shot_type": "medium shot",
+      "visual_action": "A-Xing the alien visitor with short silver antennae pushes open the glass door and steps into the lobby in a plain light grey cotton bathrobe, raising one open palm calmly toward the front desk attendant; Lao Zhou the regular stands beside him in the identical bathrobe with a relaxed knowing smile; the attendant in a dark charcoal uniform looks politely puzzled and half-rises from behind the desk. A-Xing turns his head slightly to speak, the attendant answers with a small bewildered nod.",
+      "camera_move": "Quick establishing push-in from the doorway to a medium three-person group shot, slight handheld sway, then settle",
+      "ambience": "quiet lobby room tone, a soft door-close click, faint distant water sound",
+      "forbidden_visuals": "No UFO interior, no spaceship cockpit, no laser beams, no floating holograms, no alien text or glyphs, no signage, no shop name lettering, no price lists, no posters, no calligraphy, no subtitles, no watermark, no on-screen text of any kind, no extra limbs, no green skin, no spacesuit, no helmet. Only one fantasy feature: the pair of short silver antennae on A-Xing's head. All characters keep the same clothes, hair and antennae for the whole clip.",
+      "dialogues": [
+        {
+          "speaker_id": "alien_guest",
+          "text": "别报警，我只泡个汤",
+          "start_s": 0.4,
+          "end_s": 2.6,
+          "tone": "calm slightly formal clipped comic"
+        },
+        {
+          "speaker_id": "front_desk",
+          "text": "您…是来修飞碟的？",
+          "start_s": 2.9,
+          "end_s": 6.5,
+          "tone": "polite puzzled"
+        }
+      ]
+    },
+    {
+      "id": "shot_02",
+      "title": "冲突：扫描全城，就这家亮",
+      "scene_name": "更衣与洗漱区",
+      "scene_lock": "A clean bathhouse changing and grooming area with a grey double-basin vanity, square mirrors, light wood cabinets and a warm pale ceiling, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_08",
+      "denoise": 0.65,
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "composition": "vertical 9:16 medium shot, warm amber practical lights, shallow depth of field",
+      "shot_type": "medium shot",
+      "visual_action": "A-Xing stands at the vanity in the same light grey bathrobe, tapping an invisible wrist scanner with two fingers while looking around with bright curiosity; Lao Zhou hands him a folded towel and gestures toward the inner door, completely unfazed by the antennae. Only A-Xing moves his lips on his line, Lao Zhou answers with a short dry nod.",
+      "camera_move": "Medium two-shot at vanity height, gentle lateral tracking toward the inner doorway",
+      "ambience": "quiet indoor room tone, a soft linen rustle, faint water trickle",
+      "forbidden_visuals": "No UFO interior, no spaceship cockpit, no laser beams, no floating holograms, no alien text or glyphs, no signage, no shop name lettering, no price lists, no posters, no calligraphy, no subtitles, no watermark, no on-screen text of any kind, no extra limbs, no green skin, no spacesuit, no helmet. Only one fantasy feature: the pair of short silver antennae on A-Xing's head. All characters keep the same clothes, hair and antennae for the whole clip.",
+      "dialogues": [
+        {
+          "speaker_id": "alien_guest",
+          "text": "扫描全城，就这家亮",
+          "start_s": 0.4,
+          "end_s": 2.6,
+          "tone": "bright curious clipped"
+        },
+        {
+          "speaker_id": "regular_guest",
+          "text": "先换袍，别杵着",
+          "start_s": 2.9,
+          "end_s": 6.5,
+          "tone": "dry matter-of-fact"
+        }
+      ]
+    },
+    {
+      "id": "shot_03",
+      "title": "反转一：母星没热水，专程来泡汤",
+      "scene_name": "蓝色马赛克大浴池",
+      "scene_lock": "A spacious indoor bathhouse pool hall with a large blue mosaic pool, grey granite pool edge, pale wood ceiling with recessed downlights, glass shower partitions and pale blue loungers, thin soft steam, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_02",
+      "denoise": 0.65,
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "composition": "vertical 9:16 medium shot, warm amber practical lights, shallow depth of field",
+      "shot_type": "medium shot",
+      "visual_action": "A-Xing and Lao Zhou stand at the pool edge in identical light grey bathrobes, A-Xing crouches slightly to trail one hand near the water surface and looks up with genuine wonder; Lao Zhou folds his arms with a small knowing grin. Thin steam drifts across the water; both keep the same appearance and robes throughout.",
+      "camera_move": "Slow low dolly along the pool edge into a medium two-shot, water reflections shimmering",
+      "ambience": "quiet pool hall room tone, gentle water lap, very soft steam hush",
+      "forbidden_visuals": "No UFO interior, no spaceship cockpit, no laser beams, no floating holograms, no alien text or glyphs, no signage, no shop name lettering, no price lists, no posters, no calligraphy, no subtitles, no watermark, no on-screen text of any kind, no extra limbs, no green skin, no spacesuit, no helmet. Only one fantasy feature: the pair of short silver antennae on A-Xing's head. All characters keep the same clothes, hair and antennae for the whole clip.",
+      "dialogues": [
+        {
+          "speaker_id": "alien_guest",
+          "text": "母星没热水，懂吧",
+          "start_s": 0.4,
+          "end_s": 2.6,
+          "tone": "slightly wistful comic"
+        },
+        {
+          "speaker_id": "regular_guest",
+          "text": "所以你专程来泡汤",
+          "start_s": 2.9,
+          "end_s": 6.5,
+          "tone": "warm knowing"
+        }
+      ]
+    },
+    {
+      "id": "shot_04",
+      "title": "服务：浴资含泡澡，一人一床一技师",
+      "scene_name": "淋浴隔间与按摩床",
+      "scene_lock": "A bright clean bathhouse treatment area with a row of frosted glass shower partitions and several pale blue massage beds on a light grey floor, warm ceiling lights, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_04",
+      "denoise": 0.65,
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest",
+        "therapist"
+      ],
+      "composition": "vertical 9:16 medium shot, warm amber practical lights, shallow depth of field",
+      "shot_type": "medium shot",
+      "visual_action": "A-Xing sits up on one pale blue massage bed in a light grey bathrobe, eyes closed for a second with a small delighted smile; beside him Lao Zhou reclines on an adjacent bed; one silent therapist in a dark charcoal short-sleeve uniform stands by a bed with calm focused posture, hands working on shoulders and upper back only, face angled down. No guest touches another guest; no therapist wears a bathrobe.",
+      "camera_move": "Steady medium group shot showing two beds and one therapist, slight gentle lateral move",
+      "ambience": "quiet treatment room tone, a soft linen rustle, faint distant water sound",
+      "forbidden_visuals": "No UFO interior, no spaceship cockpit, no laser beams, no floating holograms, no alien text or glyphs, no signage, no shop name lettering, no price lists, no posters, no calligraphy, no subtitles, no watermark, no on-screen text of any kind, no extra limbs, no green skin, no spacesuit, no helmet. Only one fantasy feature: the pair of short silver antennae on A-Xing's head. All characters keep the same clothes, hair and antennae for the whole clip.",
+      "dialogues": [
+        {
+          "speaker_id": "alien_guest",
+          "text": "这水，比星云舒服",
+          "start_s": 0.4,
+          "end_s": 2.6,
+          "tone": "delighted clipped"
+        },
+        {
+          "speaker_id": "regular_guest",
+          "text": "浴资含泡澡，先泡开",
+          "start_s": 2.9,
+          "end_s": 6.5,
+          "tone": "steady matter-of-fact"
+        }
+      ]
+    },
+    {
+      "id": "shot_05",
+      "title": "核心卖点：70 分钟云舒意境 SPA",
+      "scene_name": "暖木 SPA 房 / 扇形灯",
+      "scene_lock": "A warm wood-panelled SPA treatment room with a shell-shaped amber wall lamp, one massage bed with a dark cushion, soft golden light and calm shadows, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_07",
+      "denoise": 0.65,
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest",
+        "therapist"
+      ],
+      "composition": "vertical 9:16 medium shot, warm amber practical lights, shallow depth of field",
+      "shot_type": "medium shot",
+      "visual_action": "A-Xing lies face down on the massage bed in a light grey bathrobe with head turned slightly toward camera, a silent therapist in a dark charcoal uniform presses and kneads his shoulders and upper back with practiced professional hand techniques; Lao Zhou sits on the adjacent bed edge in the same bathrobe, answering with a small composed smile. Only shoulders, upper back and hands are shown; the therapist stays silent with face angled down.",
+      "camera_move": "Slow warm push-in to a medium shot of the bed and the therapist's hands, steady height",
+      "ambience": "very quiet warm room tone, a faint linen rustle",
+      "forbidden_visuals": "No UFO interior, no spaceship cockpit, no laser beams, no floating holograms, no alien text or glyphs, no signage, no shop name lettering, no price lists, no posters, no calligraphy, no subtitles, no watermark, no on-screen text of any kind, no extra limbs, no green skin, no spacesuit, no helmet. Only one fantasy feature: the pair of short silver antennae on A-Xing's head. All characters keep the same clothes, hair and antennae for the whole clip.",
+      "dialogues": [
+        {
+          "speaker_id": "alien_guest",
+          "text": "七十分钟值在哪？",
+          "start_s": 0.4,
+          "end_s": 2.6,
+          "tone": "curious clipped"
+        },
+        {
+          "speaker_id": "regular_guest",
+          "text": "云舒意境，手法揉开",
+          "start_s": 2.9,
+          "end_s": 6.5,
+          "tone": "low confident"
+        }
+      ]
+    },
+    {
+      "id": "shot_06",
+      "title": "反转二：还能蒸？我不走了",
+      "scene_name": "桑拿房 → 休息大厅",
+      "scene_lock": "A warm all-wood sauna room with two tiers of pale wooden benches, a round ceiling downlight and soft slanted daylight across the wood grain, opening toward a quiet lounge with rows of dark reclining chairs, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_09",
+      "denoise": 0.65,
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "composition": "vertical 9:16 medium shot, warm amber practical lights, shallow depth of field",
+      "shot_type": "medium shot",
+      "visual_action": "A-Xing sits on the upper wooden sauna bench in a light grey bathrobe, antennae slightly tilted, leaning back with a thoroughly relaxed expression and a faint amused sigh; Lao Zhou sits one tier lower in the identical bathrobe, gesturing lazily toward the lounge chairs beyond. Warm light and wood grain shadows move gently; both keep the same appearance throughout.",
+      "camera_move": "Slow gentle pull-back from the sauna bench toward the lounge chairs, no cuts",
+      "ambience": "hushed wooden room tone, very faint warm air hum",
+      "forbidden_visuals": "No UFO interior, no spaceship cockpit, no laser beams, no floating holograms, no alien text or glyphs, no signage, no shop name lettering, no price lists, no posters, no calligraphy, no subtitles, no watermark, no on-screen text of any kind, no extra limbs, no green skin, no spacesuit, no helmet. Only one fantasy feature: the pair of short silver antennae on A-Xing's head. All characters keep the same clothes, hair and antennae for the whole clip.",
+      "dialogues": [
+        {
+          "speaker_id": "alien_guest",
+          "text": "蒸完还能躺平？",
+          "start_s": 0.4,
+          "end_s": 2.6,
+          "tone": "relaxed wondering"
+        },
+        {
+          "speaker_id": "regular_guest",
+          "text": "躺到舍不得走",
+          "start_s": 2.9,
+          "end_s": 6.5,
+          "tone": "warm unhurried"
+        }
+      ]
+    },
+    {
+      "id": "shot_07",
+      "title": "决策理由与 CTA：随时退，还能送兄弟",
+      "scene_name": "休息大厅 / 山水墙",
+      "scene_lock": "A calm bathhouse lounge with beige walls, dark reclining chairs with pale cushions, a warm wood lattice ceiling and an ink landscape feature wall, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_03",
+      "denoise": 0.65,
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "composition": "vertical 9:16 medium shot, warm amber practical lights, shallow depth of field",
+      "shot_type": "medium shot",
+      "visual_action": "A-Xing and Lao Zhou recline side by side in two lounge chairs in identical light grey bathrobes, A-Xing turns his head toward Lao Zhou with a slightly raised eyebrow, Lao Zhou answers with a small sure nod and an open hand gesture; both look genuinely reluctant to leave. No other people, no props, no screens.",
+      "camera_move": "Slow settled medium two-shot from chair height, tiny dolly-out at the end",
+      "ambience": "quiet lounge room tone, very soft distant water ambience",
+      "forbidden_visuals": "No UFO interior, no spaceship cockpit, no laser beams, no floating holograms, no alien text or glyphs, no signage, no shop name lettering, no price lists, no posters, no calligraphy, no subtitles, no watermark, no on-screen text of any kind, no extra limbs, no green skin, no spacesuit, no helmet. Only one fantasy feature: the pair of short silver antennae on A-Xing's head. All characters keep the same clothes, hair and antennae for the whole clip.",
+      "dialogues": [
+        {
+          "speaker_id": "alien_guest",
+          "text": "两百多？不合适呢",
+          "start_s": 0.4,
+          "end_s": 2.6,
+          "tone": "slightly skeptical clipped"
+        },
+        {
+          "speaker_id": "regular_guest",
+          "text": "随时退，还能送兄弟",
+          "start_s": 2.9,
+          "end_s": 6.5,
+          "tone": "reassuring dry"
+        }
+      ]
+    }
+  ]
+}

@@ -12,6 +12,7 @@ ComfyUI（MiniMax H3 音视频联合生成）+ 剪映专业版（MCP 自动化�
 | Git | 任意近期版本 | 版本管理与 GitHub 同步 |
 | ffmpeg | 含 libx264/aac | 自动探测：`FFMPEG` 环境变量 → PATH → `FFMPEG_DIRS` 指定的目录 → 内置候选（剪映目录、bilibili 目录）；`python pipeline/ffmpeg_path.py` 可查看当前命中 |
 | ComfyUI | 运行在 `http://127.0.0.1:8188`，已装 MiniMax H3 节点与模型 | 模型在 ComfyUI-Shared/models |
+| ComfyUI 自定义节点（24GB 显卡） | `AIVideoH3MemoryBridge` | 把 `pipeline/comfyui_nodes/ai_video_h3_memory_bridge.py` 放入 ComfyUI `custom_nodes/`。`build_workflows.py` 生成的工作流在文本/首帧编码完成后用该节点卸载文本编码器与 VAE 再进入采样，避免 DynamicVRAM 下 DiT 无显存可加载；未安装会报未知节点。该目录与 10 个 Windows 端适配修改于 2026-12-19 合并后尚未提交推送 |
 | 剪映专业版 + JianyingHubMCP | 完整启动过一次客户端 | runtime 路径自动发现，按修改时间取最新 build，可用 `JIANYING_MCP_SERVER` 覆盖 |
 
 ## 仓库地图
@@ -44,6 +45,7 @@ pipeline/
   jy_tools.mjs         # 查看 MCP 工具清单与 schema
   templates/           # 剧情卡模板与 9 宫格示例
   docs/                # 流程文档（剧情卡设定图工作流等）
+  comfyui_nodes/       # 自定义 ComfyUI 节点（AIVideoH3MemoryBridge，24GB 显卡显存交接，需装入 custom_nodes/）
 docs/                  # 单条视频生产框架_v2.md、机器与分工.md、协作SOP.md
 tests/                 # 单元测试：python -m unittest discover -s tests（不需要 ComfyUI / 剪映 / ffmpeg）
 stores/<门店名>/       # 【v2.0 批量模式】store_profile.json + cast_bible.json + raw_photos/ + shared_assets/ + campaigns/<战役>/episodes/<ep_XX>/

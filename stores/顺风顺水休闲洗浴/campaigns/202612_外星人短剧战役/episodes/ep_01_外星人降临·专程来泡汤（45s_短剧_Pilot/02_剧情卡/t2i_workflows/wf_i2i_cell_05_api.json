@@ -1,0 +1,125 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "z_image_turbo_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_4b_fp8_mixed.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "warm contemporary Chinese bathhouse interior, vertical 9:16 composition, cinematic, warm amber ceiling lights, pale wood and beige marble, pale blue massage beds, blue mosaic pool, soft steam, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark Scene: A warm wood-panelled SPA treatment room with a shell-shaped amber wall lamp, one massage bed with a dark cushion, soft golden light and calm shadows, vertical 9:16 composition Character alien_guest (阿星（外星来客）): Alien visitor A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright eyes, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression, wearing the same plain light grey cotton bathrobe as his companion; no spacesuit, no helmet, no glowing skin, no green skin, no extra limbs, no props, no lettering on clothing. Face and hands stay fully human-like. Character alien_guest wardrobe: plain light grey cotton bathrobe, identical to the regular guest Character regular_guest (老周（懂行老客）): Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. Character regular_guest wardrobe: plain light grey cotton bathrobe, identical to the alien visitor Character therapist (专业技师): Professional therapist: a calm focused Chinese therapist with hair neatly tied back, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform, silent with face angled down toward the work. Character therapist wardrobe: dark charcoal short-sleeve staff uniform with small stand collar Shot: medium shot. Composition: vertical 9:16 medium shot, warm amber practical lights, shallow depth of field. Action: A-Xing lies face down on the massage bed in a light grey bathrobe with head turned slightly toward camera, a silent therapist in a dark charcoal uniform presses and kneads his shoulders and upper back with practiced professional hand techniques; Lao Zhou sits on the adjacent bed edge in the same bathrobe, answering with a small composed smile. Only shoulders, upper back and hands are shown; the therapist stays silent with face angled down.. Emotion: natural. no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers"
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers"
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "photo_07_20261213-182429.jpg"
+    }
+  },
+  "11": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "10",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 544,
+      "height": 960,
+      "crop": "center"
+    }
+  },
+  "6": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "11",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 20261405,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 0.65
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "storyboard/cell_05"
+    }
+  }
+}

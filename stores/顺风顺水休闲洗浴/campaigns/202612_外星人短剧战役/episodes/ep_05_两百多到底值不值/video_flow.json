@@ -1,0 +1,108 @@
+{
+  "schema": "ai-video-flow/v2",
+  "project": "两百多到底值不值",
+  "created_at": "2026-12-19T16:34:19",
+  "source_of_truth": "05_ComfyUI工作流/shots.json",
+  "note": "阶段清单用于导航；镜头执行参数、seed、提示词和质检结果仍以 shots.json / runs/ 为准。",
+  "stages": [
+    {
+      "id": "intake",
+      "name": "素材输入",
+      "question": "原始图片、照片、实拍视频、参考音频是否已归档并登记？",
+      "outputs": [
+        "01_需求与脚本/需求brief.md",
+        "02_素材/raw/",
+        "02_素材/素材清单.json"
+      ],
+      "command": "python pipeline/flow.py ingest <项目目录> <图片或视频文件...>"
+    },
+    {
+      "id": "plot",
+      "name": "情节设计",
+      "question": "这条片的目标受众、核心卖点、情节转折和结尾行动指令是否确定？",
+      "outputs": [
+        "01_需求与脚本/需求brief.md",
+        "01_需求与脚本/情节设计.md",
+        "01_需求与脚本/口播脚本.md"
+      ],
+      "command": "先写 brief 与情节设计，再压缩成可拍摄/可生成的短台词。"
+    },
+    {
+      "id": "character",
+      "name": "角色设计",
+      "question": "角色身份、外形锚点、服装、音色和跨镜头一致性约束是否确定？",
+      "outputs": [
+        "02_剧情卡/角色设计.md",
+        "02_剧情卡/story_cards.json",
+        "05_ComfyUI工作流/shots.json#characters"
+      ],
+      "command": "python pipeline/storyboard.py validate <02_剧情卡/story_cards.json>"
+    },
+    {
+      "id": "dialogue",
+      "name": "对话设计",
+      "question": "每句台词是否短、清楚、符合人物，并明确说话人、时间和情绪？",
+      "outputs": [
+        "01_需求与脚本/对话设计.md",
+        "01_需求与脚本/口播脚本.md",
+        "05_ComfyUI工作流/shots.json#shots[].lines"
+      ],
+      "command": "台词最终落入 shots.json；H3 原生出声，不使用后期 TTS 替换主对白。"
+    },
+    {
+      "id": "scene",
+      "name": "场景融合",
+      "question": "实拍门店、生成角色、服装、光线和首帧构图是否融合，且门头递进顺序正确？",
+      "outputs": [
+        "02_剧情卡/场景融合.md",
+        "02_素材/",
+        "02_素材/first_frames/",
+        "02_剧情卡/设定图/"
+      ],
+      "command": "python pipeline/storyboard.py link <剧情卡> --images-dir <设定图> --shots <shots.json>"
+    },
+    {
+      "id": "storyboard",
+      "name": "分镜设计",
+      "question": "每个镜头的景别、动作、运镜、台词、时长、首帧和提示词是否可执行？",
+      "outputs": [
+        "03_分镜/分镜表.md",
+        "02_剧情卡/story_cards.json",
+        "05_ComfyUI工作流/shots.json"
+      ],
+      "command": "python pipeline/check_shots.py <shots.json> --i2v"
+    },
+    {
+      "id": "generate",
+      "name": "分镜生成视频",
+      "question": "每个分镜是否已生成源片段、通过 ASR/抽帧质检，并完成统一变速？",
+      "outputs": [
+        "04_切片视频/shot_*.mp4",
+        "03_分镜/qa/*.asr.json",
+        "04_切片视频/fast/fast_*.mp4"
+      ],
+      "command": "python pipeline/bridge.py run-project <shots.json> --i2v --asr-device cpu"
+    },
+    {
+      "id": "edit",
+      "name": "剪辑合成",
+      "question": "片段顺序、字幕、BGM、转场、尾卡和节奏是否已在剪映中合成并导出？",
+      "outputs": [
+        "06_剪映工程/edit_plan.json",
+        "06_剪映工程/剪辑需求.md",
+        "06_剪映工程/jianying_request.json"
+      ],
+      "command": "python pipeline/edit_plan.py <shots.json>"
+    },
+    {
+      "id": "deliver",
+      "name": "完整交付",
+      "question": "最终竖版成片、质检报告、封面/尾卡和归档记录是否进入 07_交付？",
+      "outputs": [
+        "07_交付/*.mp4",
+        "07_交付/质检报告.md"
+      ],
+      "command": "必要时运行 local_finish.py 做电平、字幕兜底和片尾处理。"
+    }
+  ]
+}

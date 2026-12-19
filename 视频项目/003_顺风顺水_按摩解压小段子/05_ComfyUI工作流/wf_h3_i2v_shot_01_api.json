@@ -82,6 +82,19 @@
       "denoise": 1.0
     }
   },
+  "17": {
+    "class_type": "AIVideoH3MemoryBridge",
+    "inputs": {
+      "conditioning": [
+        "6",
+        0
+      ],
+      "latent": [
+        "6",
+        1
+      ]
+    }
+  },
   "10": {
     "class_type": "BasicGuider",
     "inputs": {
@@ -90,7 +103,7 @@
         0
       ],
       "conditioning": [
-        "6",
+        "17",
         0
       ]
     }
@@ -115,7 +128,7 @@
         0
       ],
       "latent_image": [
-        "6",
+        "17",
         1
       ]
     }

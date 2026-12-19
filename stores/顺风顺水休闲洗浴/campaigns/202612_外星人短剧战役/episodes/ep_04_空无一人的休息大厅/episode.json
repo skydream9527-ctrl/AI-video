@@ -1,0 +1,113 @@
+{
+  "schema": "ai-video-episode/v1",
+  "episode_id": "ep_04",
+  "title": "空无一人的休息大厅",
+  "pilot": false,
+  "narrative_template": "ambient_showcase",
+  "pacing_preset": "ambient_chill",
+  "primary_selling_point": "sp_07",
+  "secondary_selling_points": [
+    "sp_06"
+  ],
+  "hook": "零台词，只有躺椅、投影幕和桑拿的木纹光",
+  "plot_summary": "沉浸氛围款：原速1.0x，重环境质感与体验细节，少台词拉高门店调性。",
+  "cast_ids": [],
+  "opening_card": null,
+  "tail_subtitle": "",
+  "seed_base": 20262400,
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "",
+      "scene_name": "",
+      "scene_lock": "",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_03",
+      "denoise": 0.65,
+      "cast_ids": [],
+      "composition": "",
+      "visual_action": "",
+      "camera_move": "",
+      "ambience": "quiet indoor room tone",
+      "forbidden_visuals": "",
+      "dialogues": [
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 0.4,
+          "end_s": 2.6,
+          "tone": ""
+        },
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 2.9,
+          "end_s": 8.6,
+          "tone": ""
+        }
+      ]
+    },
+    {
+      "id": "shot_02",
+      "title": "",
+      "scene_name": "",
+      "scene_lock": "",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_05",
+      "denoise": 0.65,
+      "cast_ids": [],
+      "composition": "",
+      "visual_action": "",
+      "camera_move": "",
+      "ambience": "quiet indoor room tone",
+      "forbidden_visuals": "",
+      "dialogues": [
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 0.4,
+          "end_s": 2.6,
+          "tone": ""
+        },
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 2.9,
+          "end_s": 8.6,
+          "tone": ""
+        }
+      ]
+    },
+    {
+      "id": "shot_03",
+      "title": "",
+      "scene_name": "",
+      "scene_lock": "",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_09",
+      "denoise": 0.65,
+      "cast_ids": [],
+      "composition": "",
+      "visual_action": "",
+      "camera_move": "",
+      "ambience": "quiet indoor room tone",
+      "forbidden_visuals": "",
+      "dialogues": [
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 0.4,
+          "end_s": 2.6,
+          "tone": ""
+        },
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 2.9,
+          "end_s": 8.6,
+          "tone": ""
+        }
+      ]
+    }
+  ]
+}

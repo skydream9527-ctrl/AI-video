@@ -1,0 +1,113 @@
+{
+  "schema": "ai-video-episode/v1",
+  "episode_id": "ep_07",
+  "title": "洗漱台上的小细节",
+  "pilot": false,
+  "narrative_template": "ambient_showcase",
+  "pacing_preset": "ambient_chill",
+  "primary_selling_point": "sp_08",
+  "secondary_selling_points": [
+    "sp_05"
+  ],
+  "hook": "一面镜子、一把吹风机、一盏扇形灯",
+  "plot_summary": "原速氛围款，展示更衣柜洗漱区与暖木SPA房细节，极简台词。",
+  "cast_ids": [],
+  "opening_card": null,
+  "tail_subtitle": "",
+  "seed_base": 20262700,
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "",
+      "scene_name": "",
+      "scene_lock": "",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_08",
+      "denoise": 0.65,
+      "cast_ids": [],
+      "composition": "",
+      "visual_action": "",
+      "camera_move": "",
+      "ambience": "quiet indoor room tone",
+      "forbidden_visuals": "",
+      "dialogues": [
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 0.4,
+          "end_s": 2.6,
+          "tone": ""
+        },
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 2.9,
+          "end_s": 8.6,
+          "tone": ""
+        }
+      ]
+    },
+    {
+      "id": "shot_02",
+      "title": "",
+      "scene_name": "",
+      "scene_lock": "",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_07",
+      "denoise": 0.65,
+      "cast_ids": [],
+      "composition": "",
+      "visual_action": "",
+      "camera_move": "",
+      "ambience": "quiet indoor room tone",
+      "forbidden_visuals": "",
+      "dialogues": [
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 0.4,
+          "end_s": 2.6,
+          "tone": ""
+        },
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 2.9,
+          "end_s": 8.6,
+          "tone": ""
+        }
+      ]
+    },
+    {
+      "id": "shot_03",
+      "title": "",
+      "scene_name": "",
+      "scene_lock": "",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_07",
+      "denoise": 0.65,
+      "cast_ids": [],
+      "composition": "",
+      "visual_action": "",
+      "camera_move": "",
+      "ambience": "quiet indoor room tone",
+      "forbidden_visuals": "",
+      "dialogues": [
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 0.4,
+          "end_s": 2.6,
+          "tone": ""
+        },
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 2.9,
+          "end_s": 8.6,
+          "tone": ""
+        }
+      ]
+    }
+  ]
+}

@@ -5,8 +5,8 @@
   "style": "warm contemporary Chinese bathhouse interior, vertical 9:16 composition, cinematic, warm amber ceiling lights, pale wood and beige marble, blue mosaic pool tiles, soft steam, shallow depth of field, gentle film grain",
   "negative": "no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers, deformed hands",
   "t2i": {
-    "unet": "z_image_turbo_bf16.safetensors",
-    "clip": "qwen_3_4b.safetensors",
+    "unet": "z_image_turbo_int8_convrot.safetensors",
+    "clip": "qwen_3_4b_fp8_mixed.safetensors",
     "clip_type": "lumina2",
     "vae": "ae.safetensors",
     "steps": 8,

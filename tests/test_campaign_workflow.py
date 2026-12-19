@@ -278,7 +278,10 @@ class CampaignWorkflowTest(unittest.TestCase):
 
             wf_t2i, mode_t2i = build_comfy_image_workflow(cards, cards["beats"][2], seed=102)
             self.assertEqual(mode_t2i, "comfy_t2i")
-            self.assertEqual(wf_t2i["6"]["class_type"], "EmptyLatentImage")
+            # Z-Image 的 ae.safetensors VAE 为 16 通道，t2i 必须用 EmptySD3LatentImage
+            # （与 storyboard.build_comfy_image_workflow 的 4090D 实跑验证、仓库其余生产脚本一致；
+            #  EmptyLatentImage 仅 4 通道，VAEDecode 会维度不符）
+            self.assertEqual(wf_t2i["6"]["class_type"], "EmptySD3LatentImage")
             self.assertAlmostEqual(wf_t2i["7"]["inputs"]["denoise"], 1.0)
 
             # 触发事实边界禁词必须拦截

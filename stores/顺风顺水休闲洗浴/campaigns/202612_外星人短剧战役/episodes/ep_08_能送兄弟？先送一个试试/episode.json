@@ -1,0 +1,121 @@
+{
+  "schema": "ai-video-episode/v1",
+  "episode_id": "ep_08",
+  "title": "能送兄弟？先送一个试试",
+  "pilot": false,
+  "narrative_template": "hook_first",
+  "pacing_preset": "comedy_fast",
+  "primary_selling_point": "sp_12",
+  "secondary_selling_points": [
+    "sp_13"
+  ],
+  "hook": "开场就把券塞给兄弟，兄弟当场翻脸",
+  "plot_summary": "快节奏反差段子，覆盖能送兄弟与下班就能去。",
+  "cast_ids": [
+    "regular_guest"
+  ],
+  "opening_card": null,
+  "tail_subtitle": "",
+  "seed_base": 20262800,
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "",
+      "scene_name": "",
+      "scene_lock": "",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_01",
+      "denoise": 0.65,
+      "cast_ids": [
+        "regular_guest"
+      ],
+      "composition": "",
+      "visual_action": "",
+      "camera_move": "",
+      "ambience": "quiet indoor room tone",
+      "forbidden_visuals": "",
+      "dialogues": [
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 0.4,
+          "end_s": 2.6,
+          "tone": ""
+        },
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 2.9,
+          "end_s": 8.6,
+          "tone": ""
+        }
+      ]
+    },
+    {
+      "id": "shot_02",
+      "title": "",
+      "scene_name": "",
+      "scene_lock": "",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_03",
+      "denoise": 0.65,
+      "cast_ids": [
+        "regular_guest"
+      ],
+      "composition": "",
+      "visual_action": "",
+      "camera_move": "",
+      "ambience": "quiet indoor room tone",
+      "forbidden_visuals": "",
+      "dialogues": [
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 0.4,
+          "end_s": 2.6,
+          "tone": ""
+        },
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 2.9,
+          "end_s": 8.6,
+          "tone": ""
+        }
+      ]
+    },
+    {
+      "id": "shot_03",
+      "title": "",
+      "scene_name": "",
+      "scene_lock": "",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_02",
+      "denoise": 0.65,
+      "cast_ids": [
+        "regular_guest"
+      ],
+      "composition": "",
+      "visual_action": "",
+      "camera_move": "",
+      "ambience": "quiet indoor room tone",
+      "forbidden_visuals": "",
+      "dialogues": [
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 0.4,
+          "end_s": 2.6,
+          "tone": ""
+        },
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 2.9,
+          "end_s": 8.6,
+          "tone": ""
+        }
+      ]
+    }
+  ]
+}

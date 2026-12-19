@@ -1,0 +1,122 @@
+{
+  "schema": "ai-video-episode/v1",
+  "episode_id": "ep_05",
+  "title": "两百多到底值不值",
+  "pilot": false,
+  "narrative_template": "hook_first",
+  "pacing_preset": "vlog_standard",
+  "primary_selling_point": "sp_09",
+  "secondary_selling_points": [
+    "sp_10",
+    "sp_11"
+  ],
+  "hook": "开口就问价，老板直接说不合适随时退",
+  "plot_summary": "标准探店口播1.3x，把决策理由前置做钩子，覆盖两百多/随时退/过期不怕。",
+  "cast_ids": [
+    "regular_guest"
+  ],
+  "opening_card": null,
+  "tail_subtitle": "",
+  "seed_base": 20262500,
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "",
+      "scene_name": "",
+      "scene_lock": "",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_05",
+      "denoise": 0.65,
+      "cast_ids": [
+        "regular_guest"
+      ],
+      "composition": "",
+      "visual_action": "",
+      "camera_move": "",
+      "ambience": "quiet indoor room tone",
+      "forbidden_visuals": "",
+      "dialogues": [
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 0.4,
+          "end_s": 2.6,
+          "tone": ""
+        },
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 2.9,
+          "end_s": 8.6,
+          "tone": ""
+        }
+      ]
+    },
+    {
+      "id": "shot_02",
+      "title": "",
+      "scene_name": "",
+      "scene_lock": "",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_02",
+      "denoise": 0.65,
+      "cast_ids": [
+        "regular_guest"
+      ],
+      "composition": "",
+      "visual_action": "",
+      "camera_move": "",
+      "ambience": "quiet indoor room tone",
+      "forbidden_visuals": "",
+      "dialogues": [
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 0.4,
+          "end_s": 2.6,
+          "tone": ""
+        },
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 2.9,
+          "end_s": 8.6,
+          "tone": ""
+        }
+      ]
+    },
+    {
+      "id": "shot_03",
+      "title": "",
+      "scene_name": "",
+      "scene_lock": "",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_03",
+      "denoise": 0.65,
+      "cast_ids": [
+        "regular_guest"
+      ],
+      "composition": "",
+      "visual_action": "",
+      "camera_move": "",
+      "ambience": "quiet indoor room tone",
+      "forbidden_visuals": "",
+      "dialogues": [
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 0.4,
+          "end_s": 2.6,
+          "tone": ""
+        },
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 2.9,
+          "end_s": 8.6,
+          "tone": ""
+        }
+      ]
+    }
+  ]
+}

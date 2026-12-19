@@ -31,9 +31,11 @@ DEFAULT_SEED_BASE = 20261400
 AURAFLOW_SHIFT = 3.0
 # Z-Image-Turbo 官方 ComfyUI 拆分格式（docs.comfy.org 模板实测）：
 # diffusion_models + text_encoders(lumina2) + 独立 VAE，8 步 / cfg 1 / res_multistep+simple
+# 默认用 int8 主模型 + fp8 文本编码器：BF16 版合计约 19 GiB，在 32GB 内存机器上
+# 会在加载阶段耗尽系统提交内存或显存
 DEFAULT_T2I = {
-    "unet": "z_image_turbo_bf16.safetensors",
-    "clip": "qwen_3_4b.safetensors",
+    "unet": "z_image_turbo_int8_convrot.safetensors",
+    "clip": "qwen_3_4b_fp8_mixed.safetensors",
     "clip_type": "lumina2",
     "vae": "ae.safetensors",
     "steps": 8,
@@ -182,7 +184,7 @@ def build_comfy_image_workflow(cards: dict, beat: dict, seed: int) -> tuple[dict
     """按 beat 模式构建本地 ComfyUI 生图工作流：
     - 若 beat 含 ref_image 且未指定纯 t2i，则走本地 Img2Img（LoadImage -> ImageScale -> VAEEncode -> KSampler(denoise<1)），
       以真实门店照片做场景底图融合角色与构图；
-    - 否则走本地 Z-Image-Turbo 纯文生图（EmptyLatentImage, denoise=1.0）。
+    - 否则走本地 Z-Image-Turbo 纯文生图（EmptySD3LatentImage 16 通道 latent, denoise=1.0）。
     返回 (workflow_dict, mode_label)。
     """
     t2i = dict(DEFAULT_T2I)
@@ -190,7 +192,7 @@ def build_comfy_image_workflow(cards: dict, beat: dict, seed: int) -> tuple[dict
     mode = str(beat.get("first_frame_mode") or "").strip().lower()
     ref_image = str(beat.get("ref_image") or "").strip()
     use_i2i = bool(ref_image) and mode != "comfy_t2i"
-    # 纯文生图（EmptyLatentImage）必须 denoise=1.0；仅图生图融合模式使用较低 denoise 保留真实门店底图
+    # 纯文生图（EmptySD3LatentImage 16 通道）必须 denoise=1.0；仅图生图融合模式使用较低 denoise 保留真实门店底图
     denoise = float(beat.get("denoise", 0.65)) if use_i2i else 1.0
 
     wf = {
@@ -214,7 +216,9 @@ def build_comfy_image_workflow(cards: dict, beat: dict, seed: int) -> tuple[dict
         wf["6"] = {"class_type": "VAEEncode", "inputs": {"pixels": ["11", 0], "vae": ["3", 0]}}
         mode_label = "comfy_i2i"
     else:
-        wf["6"] = {"class_type": "EmptyLatentImage", "inputs": {
+        # Z-Image 的 VAE 是 16 通道（ae.safetensors decoder.conv_in 为 [512,16,3,3]），
+        # EmptyLatentImage 固定 4 通道会在解码时维度不符，t2i 必须用 EmptySD3LatentImage
+        wf["6"] = {"class_type": "EmptySD3LatentImage", "inputs": {
             "width": t2i["width"], "height": t2i["height"], "batch_size": 1}}
         mode_label = "comfy_t2i"
 
@@ -352,9 +356,10 @@ def cmd_sheet(a: argparse.Namespace) -> None:
     cards_path = Path(a.cards).resolve()
     cards = load_cards(cards_path)
     images_dir = Path(a.images_dir).resolve()
-    cols, rows = GRID_LAYOUT[cards["grid"]]
+    grid = cards["grid"]
+    cols, rows = GRID_LAYOUT[grid]
     canvas = cards.get("canvas", {"width": 544, "height": 960})
-    thumb_w = 324 if cards["grid"] <= 9 else 270
+    thumb_w = 324 if grid <= 9 else 270
     thumb_h = round(thumb_w * canvas["height"] / canvas["width"])
     search_dirs = ref_search_dirs(cards_path, cards_path.parent.parent)
     by_cell = {b["cell"]: b for b in cards["beats"]}
@@ -371,7 +376,7 @@ def cmd_sheet(a: argparse.Namespace) -> None:
         raise SystemExit(f"[sheet] 缺设定图 {missing}（目录 {images_dir}；photo_crop 格取门店实拍，无需生图）")
 
     ffmpeg = require_ffmpeg()
-    out = Path(a.out).resolve() if a.out else images_dir.parent / f"storyboard_sheet_{cards['grid']}grid.png"
+    out = Path(a.out).resolve() if a.out else images_dir.parent / f"storyboard_sheet_{grid}grid.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         for cell in range(1, cards["grid"] + 1):

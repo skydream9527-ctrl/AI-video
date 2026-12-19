@@ -1,0 +1,125 @@
+{
+  "schema": "ai-video-episode/v1",
+  "episode_id": "ep_10",
+  "title": "阿星收官·返航推迟",
+  "pilot": false,
+  "narrative_template": "ip_series",
+  "pacing_preset": "comedy_fast",
+  "primary_selling_point": "sp_14",
+  "secondary_selling_points": [
+    "sp_11"
+  ],
+  "hook": "母星来接他，他说再躺五分钟",
+  "plot_summary": "IP收官集，把『去了舍不得走』做成反转收尾，补过期不怕的决策理由。",
+  "cast_ids": [
+    "alien_guest",
+    "regular_guest"
+  ],
+  "opening_card": null,
+  "tail_subtitle": "",
+  "seed_base": 20263000,
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "",
+      "scene_name": "",
+      "scene_lock": "",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_03",
+      "denoise": 0.65,
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "composition": "",
+      "visual_action": "",
+      "camera_move": "",
+      "ambience": "quiet indoor room tone",
+      "forbidden_visuals": "",
+      "dialogues": [
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 0.4,
+          "end_s": 2.6,
+          "tone": ""
+        },
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 2.9,
+          "end_s": 8.6,
+          "tone": ""
+        }
+      ]
+    },
+    {
+      "id": "shot_02",
+      "title": "",
+      "scene_name": "",
+      "scene_lock": "",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_02",
+      "denoise": 0.65,
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "composition": "",
+      "visual_action": "",
+      "camera_move": "",
+      "ambience": "quiet indoor room tone",
+      "forbidden_visuals": "",
+      "dialogues": [
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 0.4,
+          "end_s": 2.6,
+          "tone": ""
+        },
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 2.9,
+          "end_s": 8.6,
+          "tone": ""
+        }
+      ]
+    },
+    {
+      "id": "shot_03",
+      "title": "",
+      "scene_name": "",
+      "scene_lock": "",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_02",
+      "denoise": 0.65,
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "composition": "",
+      "visual_action": "",
+      "camera_move": "",
+      "ambience": "quiet indoor room tone",
+      "forbidden_visuals": "",
+      "dialogues": [
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 0.4,
+          "end_s": 2.6,
+          "tone": ""
+        },
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 2.9,
+          "end_s": 8.6,
+          "tone": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "ai-video-cast-bible/v1",
+  "store_name": "顺风顺水休闲洗浴",
+  "updated_at": "2026-12-19T16:31:30",
+  "note": "顺风顺水系列常驻角色库（外星来客短剧）。英文 lock 与 wardrobe 跨集逐字复用；只保留一处奇幻特征（一对短银色触角），其余全部写实。",
+  "characters": [
+    {
+      "id": "alien_guest",
+      "name": "阿星（外星来客）",
+      "name_en": "A-Xing, the alien visitor",
+      "lock": "Alien visitor A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright eyes, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression, wearing the same plain light grey cotton bathrobe as his companion; no spacesuit, no helmet, no glowing skin, no green skin, no extra limbs, no props, no lettering on clothing. Face and hands stay fully human-like. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the regular guest",
+      "voice_en": "clear bright curious young male Mandarin voice with a slightly formal clipped comic cadence"
+    },
+    {
+      "id": "regular_guest",
+      "name": "老周（懂行老客）",
+      "name_en": "Lao Zhou, the seasoned regular",
+      "lock": "Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the alien visitor",
+      "voice_en": "warm low steady middle-aged male Mandarin voice, dry and matter-of-fact"
+    },
+    {
+      "id": "front_desk",
+      "name": "店员",
+      "name_en": "the front desk attendant",
+      "lock": "Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform. ",
+      "wardrobe": "dark charcoal short-sleeve staff uniform with small stand collar",
+      "voice_en": "polite clear neutral young female Mandarin voice"
+    },
+    {
+      "id": "therapist",
+      "name": "专业技师",
+      "name_en": "the professional therapist",
+      "lock": "Professional therapist: a calm focused Chinese therapist with hair neatly tied back, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform, silent with face angled down toward the work. ",
+      "wardrobe": "dark charcoal short-sleeve staff uniform with small stand collar",
+      "voice_en": "silent (no spoken lines)"
+    }
+  ],
+  "groups": [
+    {
+      "id": "g_alien_duo",
+      "name": "外星来客 × 懂行老客（主线双人）",
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ]
+    },
+    {
+      "id": "g_staff",
+      "name": "门店服务人员（配角串）",
+      "cast_ids": [
+        "front_desk",
+        "therapist"
+      ]
+    }
+  ]
+}

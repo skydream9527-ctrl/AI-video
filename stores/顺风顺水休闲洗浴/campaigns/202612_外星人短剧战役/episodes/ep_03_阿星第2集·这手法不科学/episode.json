@@ -1,0 +1,129 @@
+{
+  "schema": "ai-video-episode/v1",
+  "episode_id": "ep_03",
+  "title": "阿星第2集·这手法不科学",
+  "pilot": false,
+  "narrative_template": "ip_series",
+  "pacing_preset": "comedy_fast",
+  "primary_selling_point": "sp_03",
+  "secondary_selling_points": [
+    "sp_01"
+  ],
+  "hook": "外星科技扫描技师的手，读数爆表",
+  "plot_summary": "常驻双人组回到暖木SPA房，把『专业技师手法』做成反差包袱，70分钟云舒意境SPA作辅助卖点。",
+  "cast_ids": [
+    "alien_guest",
+    "regular_guest",
+    "therapist"
+  ],
+  "opening_card": null,
+  "tail_subtitle": "",
+  "seed_base": 20262300,
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "",
+      "scene_name": "",
+      "scene_lock": "",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_07",
+      "denoise": 0.65,
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest",
+        "therapist"
+      ],
+      "composition": "",
+      "visual_action": "",
+      "camera_move": "",
+      "ambience": "quiet indoor room tone",
+      "forbidden_visuals": "",
+      "dialogues": [
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 0.4,
+          "end_s": 2.6,
+          "tone": ""
+        },
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 2.9,
+          "end_s": 8.6,
+          "tone": ""
+        }
+      ]
+    },
+    {
+      "id": "shot_02",
+      "title": "",
+      "scene_name": "",
+      "scene_lock": "",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_04",
+      "denoise": 0.65,
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest",
+        "therapist"
+      ],
+      "composition": "",
+      "visual_action": "",
+      "camera_move": "",
+      "ambience": "quiet indoor room tone",
+      "forbidden_visuals": "",
+      "dialogues": [
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 0.4,
+          "end_s": 2.6,
+          "tone": ""
+        },
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 2.9,
+          "end_s": 8.6,
+          "tone": ""
+        }
+      ]
+    },
+    {
+      "id": "shot_03",
+      "title": "",
+      "scene_name": "",
+      "scene_lock": "",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_04",
+      "denoise": 0.65,
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest",
+        "therapist"
+      ],
+      "composition": "",
+      "visual_action": "",
+      "camera_move": "",
+      "ambience": "quiet indoor room tone",
+      "forbidden_visuals": "",
+      "dialogues": [
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 0.4,
+          "end_s": 2.6,
+          "tone": ""
+        },
+        {
+          "speaker_id": "",
+          "text": "",
+          "start_s": 2.9,
+          "end_s": 8.6,
+          "tone": ""
+        }
+      ]
+    }
+  ]
+}

@@ -8,6 +8,12 @@ agent_created: true
 
 > [!NOTE]
 > 本 Skill 中的通用创作方法（卖点拆表、小情节公式、1.7x 联动与门头递进模板）已**统一合并并泛化**到主 Skill [`skills/ai-video-production/SKILL.md`](../ai-video-production/SKILL.md)（v2.0，支持任意门店 10~20 条批量策划与生产）。
+>
+> **适用范围（2026-12-19 合并复查补注）**：本文件为 v2.0 之前的**历史案例口径**。下文「探店从门头开始」「当前 1.7x」
+> 仅适用于新方案的 `storefront_progressive` 叙事模板 + `comedy_fast` 节奏档位；v2.0 已放开为
+> 4 类模板（`storefront_progressive` / `hook_first` / `ip_series` / `ambient_showcase`）与
+> 3 档节奏（1.7x / 1.3x / 1.0x）。**新项目一律以主 Skill v2.0 为准**，本文件用于旧项目 001~004 与探店脚本方法参考。
+> 全局仍适用的底线：生成画面不出招牌文字/店名、H3 原生出声禁 TTS、生成阶段正常语速、店名只在实拍片头静帧与门头尾卡。
 > 本目录保留作为**顺风顺水洗浴中心探店策划案例与创作方法补充参考**（详见 `references/探店宣传_脚本与思路.md`）；新开门店或批量制作请直接启用 `ai-video-production`。
 
 ## 目的

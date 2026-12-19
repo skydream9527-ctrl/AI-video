@@ -1,0 +1,246 @@
+{
+  "schema": "ai-video-campaign/v1",
+  "campaign_id": "202612_外星人短剧战役",
+  "title": "顺风顺水 10 条宣传矩阵（Pilot：外星人降临 45s 短剧）",
+  "store_name": "顺风顺水休闲洗浴",
+  "target_count": 10,
+  "created_at": "2026-12-19T16:33:31",
+  "recommended_template_mix": {
+    "storefront_progressive": "约 35-45%（经典门头递进种草）",
+    "hook_first": "约 25-35%（痛点/反差前置钩子）",
+    "ip_series": "约 15-25%（常驻角色连续剧）",
+    "ambient_showcase": "约 10%（质感/单品沉浸氛围）"
+  },
+  "episodes": [
+    {
+      "id": "ep_01",
+      "title": "外星人降临·专程来泡汤（45s 短剧 Pilot）",
+      "template": "hook_first",
+      "pacing_preset": "comedy_fast",
+      "primary_selling_point": "sp_01",
+      "secondary_selling_points": [
+        "sp_02",
+        "sp_09"
+      ],
+      "pilot": true,
+      "hook": "飞碟掠过夜空，银触角来客推门：别报警，我只泡个汤",
+      "plot_summary": "钩子：外星来客降落顺风顺水门口，被误当来修飞碟的；冲突升级为『扫描全地球只锁定这一家』；反转揭示母星没热水、跨星系专程来泡汤。随后沿门头→大堂→大浴池→淋浴按摩床→暖木SPA房→桑拿休息厅→山水墙逐层深入，把浴资含泡澡、一人一床一技师、70分钟云舒意境SPA、桑拿、休息大厅逐层亮出；结尾两百多/随时退/能送兄弟收CTA，尾卡『连外星人都顺路』。7段×1.7x变速严格45.000s。",
+      "photo_refs": [
+        "photo_01",
+        "photo_05",
+        "photo_02",
+        "photo_04",
+        "photo_07",
+        "photo_09",
+        "photo_03"
+      ],
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest",
+        "front_desk",
+        "therapist"
+      ],
+      "tail_subtitle": "顺风顺水 · 连外星人都顺路"
+    },
+    {
+      "id": "ep_02",
+      "title": "先认门再泡汤·门头递进",
+      "template": "storefront_progressive",
+      "pacing_preset": "comedy_fast",
+      "primary_selling_point": "sp_04",
+      "secondary_selling_points": [
+        "sp_02",
+        "sp_10"
+      ],
+      "pilot": false,
+      "hook": "金色招牌一晃，推门就是一整池蓝",
+      "plot_summary": "严格遵守门头递进：实拍门头静帧→玻璃门推门→第一层环境全景→大浴池，环境交代完才启动一问一答，收『随时退』。",
+      "photo_refs": [
+        "photo_01",
+        "photo_02",
+        "photo_04",
+        "photo_08"
+      ],
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "tail_subtitle": ""
+    },
+    {
+      "id": "ep_03",
+      "title": "阿星第2集·这手法不科学",
+      "template": "ip_series",
+      "pacing_preset": "comedy_fast",
+      "primary_selling_point": "sp_03",
+      "secondary_selling_points": [
+        "sp_01"
+      ],
+      "pilot": false,
+      "hook": "外星科技扫描技师的手，读数爆表",
+      "plot_summary": "常驻双人组回到暖木SPA房，把『专业技师手法』做成反差包袱，70分钟云舒意境SPA作辅助卖点。",
+      "photo_refs": [
+        "photo_07",
+        "photo_04"
+      ],
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest",
+        "therapist"
+      ],
+      "tail_subtitle": ""
+    },
+    {
+      "id": "ep_04",
+      "title": "空无一人的休息大厅",
+      "template": "ambient_showcase",
+      "pacing_preset": "ambient_chill",
+      "primary_selling_point": "sp_07",
+      "secondary_selling_points": [
+        "sp_06"
+      ],
+      "pilot": false,
+      "hook": "零台词，只有躺椅、投影幕和桑拿的木纹光",
+      "plot_summary": "沉浸氛围款：原速1.0x，重环境质感与体验细节，少台词拉高门店调性。",
+      "photo_refs": [
+        "photo_03",
+        "photo_05",
+        "photo_09"
+      ],
+      "cast_ids": [],
+      "tail_subtitle": ""
+    },
+    {
+      "id": "ep_05",
+      "title": "两百多到底值不值",
+      "template": "hook_first",
+      "pacing_preset": "vlog_standard",
+      "primary_selling_point": "sp_09",
+      "secondary_selling_points": [
+        "sp_10",
+        "sp_11"
+      ],
+      "pilot": false,
+      "hook": "开口就问价，老板直接说不合适随时退",
+      "plot_summary": "标准探店口播1.3x，把决策理由前置做钩子，覆盖两百多/随时退/过期不怕。",
+      "photo_refs": [
+        "photo_05",
+        "photo_02",
+        "photo_03"
+      ],
+      "cast_ids": [
+        "regular_guest"
+      ],
+      "tail_subtitle": ""
+    },
+    {
+      "id": "ep_06",
+      "title": "阿星第3集·桑拿房里的星际桑拿",
+      "template": "ip_series",
+      "pacing_preset": "comedy_fast",
+      "primary_selling_point": "sp_06",
+      "secondary_selling_points": [
+        "sp_14"
+      ],
+      "pilot": false,
+      "hook": "母星三千度，他却被一间木桑拿拿捏",
+      "plot_summary": "IP连续剧推进到桑拿功能区，收『去了舍不得走』体感金句。",
+      "photo_refs": [
+        "photo_09",
+        "photo_03"
+      ],
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "tail_subtitle": ""
+    },
+    {
+      "id": "ep_07",
+      "title": "洗漱台上的小细节",
+      "template": "ambient_showcase",
+      "pacing_preset": "ambient_chill",
+      "primary_selling_point": "sp_08",
+      "secondary_selling_points": [
+        "sp_05"
+      ],
+      "pilot": false,
+      "hook": "一面镜子、一把吹风机、一盏扇形灯",
+      "plot_summary": "原速氛围款，展示更衣柜洗漱区与暖木SPA房细节，极简台词。",
+      "photo_refs": [
+        "photo_08",
+        "photo_07"
+      ],
+      "cast_ids": [],
+      "tail_subtitle": ""
+    },
+    {
+      "id": "ep_08",
+      "title": "能送兄弟？先送一个试试",
+      "template": "hook_first",
+      "pacing_preset": "comedy_fast",
+      "primary_selling_point": "sp_12",
+      "secondary_selling_points": [
+        "sp_13"
+      ],
+      "pilot": false,
+      "hook": "开场就把券塞给兄弟，兄弟当场翻脸",
+      "plot_summary": "快节奏反差段子，覆盖能送兄弟与下班就能去。",
+      "photo_refs": [
+        "photo_01",
+        "photo_03",
+        "photo_02"
+      ],
+      "cast_ids": [
+        "regular_guest"
+      ],
+      "tail_subtitle": ""
+    },
+    {
+      "id": "ep_09",
+      "title": "从门头走到扇形灯",
+      "template": "storefront_progressive",
+      "pacing_preset": "vlog_standard",
+      "primary_selling_point": "sp_05",
+      "secondary_selling_points": [
+        "sp_01"
+      ],
+      "pilot": false,
+      "hook": "一镜跟到底，从招牌走到暖木SPA房",
+      "plot_summary": "门头递进 + 标准口播，串联暖木房与主商品70分钟SPA。",
+      "photo_refs": [
+        "photo_01",
+        "photo_05",
+        "photo_08",
+        "photo_07"
+      ],
+      "cast_ids": [
+        "regular_guest",
+        "therapist"
+      ],
+      "tail_subtitle": ""
+    },
+    {
+      "id": "ep_10",
+      "title": "阿星收官·返航推迟",
+      "template": "ip_series",
+      "pacing_preset": "comedy_fast",
+      "primary_selling_point": "sp_14",
+      "secondary_selling_points": [
+        "sp_11"
+      ],
+      "pilot": false,
+      "hook": "母星来接他，他说再躺五分钟",
+      "plot_summary": "IP收官集，把『去了舍不得走』做成反转收尾，补过期不怕的决策理由。",
+      "photo_refs": [
+        "photo_03",
+        "photo_02"
+      ],
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "tail_subtitle": ""
+    }
+  ]
+}

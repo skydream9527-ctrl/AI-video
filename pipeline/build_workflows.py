@@ -43,10 +43,14 @@ def build(shot: dict, spec: dict, i2v: bool) -> dict:
         "8": {"class_type": "KSamplerSelect", "inputs": {"sampler_name": spec["sampler"]}},
         "9": {"class_type": "BasicScheduler", "inputs": {
             "model": ["2", 0], "scheduler": spec["scheduler"], "steps": spec["steps"], "denoise": 1.0}},
-        "10": {"class_type": "BasicGuider", "inputs": {"model": ["2", 0], "conditioning": ["6", 0]}},
+        # 24GB 显卡：DynamicVRAM 会让约 15GB 文本编码器常驻，导致 DiT 0MB 可加载。
+        # 先完成 H3 文本/首帧编码，再经桥接节点卸载编码器与 VAE，最后进入采样。
+        "17": {"class_type": "AIVideoH3MemoryBridge", "inputs": {
+            "conditioning": ["6", 0], "latent": ["6", 1]}},
+        "10": {"class_type": "BasicGuider", "inputs": {"model": ["2", 0], "conditioning": ["17", 0]}},
         "11": {"class_type": "SamplerCustomAdvanced", "inputs": {
             "noise": ["7", 0], "guider": ["10", 0], "sampler": ["8", 0],
-            "sigmas": ["9", 0], "latent_image": ["6", 1]}},
+            "sigmas": ["9", 0], "latent_image": ["17", 1]}},
         "12": {"class_type": "VAEDecode", "inputs": {"samples": ["11", 0], "vae": ["4", 0]}},
         "13": {"class_type": "VAEDecodeAudio", "inputs": {"samples": ["11", 0], "vae": ["5", 0]}},
         "14": {"class_type": "CreateVideo", "inputs": {

@@ -112,6 +112,14 @@ class BuildWorkflowTest(unittest.TestCase):
         self.assertEqual(wf["6"]["inputs"]["prompt"], "k\n\nm\n\na")
         self.assertNotIn("16", build(shot, self.SPEC, False))
 
+    def test_releases_text_encoder_between_conditioning_and_sampling(self):
+        shot = {"id": "shot_01", "seed": 7, "kf_prompt": "k", "motion_prompt": "m", "audio_prompt": "a"}
+        wf = build(shot, self.SPEC, False)
+        self.assertEqual(wf["17"]["class_type"], "AIVideoH3MemoryBridge")
+        self.assertEqual(wf["17"]["inputs"], {"conditioning": ["6", 0], "latent": ["6", 1]})
+        self.assertEqual(wf["10"]["inputs"]["conditioning"], ["17", 0])
+        self.assertEqual(wf["11"]["inputs"]["latent_image"], ["17", 1])
+
     def test_missing_first_frame(self):
         shot = {"id": "shot_01", "seed": 7, "kf_prompt": "k", "motion_prompt": "m", "audio_prompt": "a"}
         with self.assertRaises(SystemExit):

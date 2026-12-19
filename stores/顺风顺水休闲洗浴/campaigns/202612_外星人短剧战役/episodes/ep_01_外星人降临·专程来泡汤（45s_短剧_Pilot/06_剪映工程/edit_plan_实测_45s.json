@@ -1,0 +1,193 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_01 外星人降临·专程来泡汤（45s 短剧 Pilot）",
+  "speedup_factor": 1.7,
+  "opening_card": {
+    "file": "门头尾卡_720x1280.jpg",
+    "start": 0.0,
+    "end": 0.8,
+    "duration": 0.8,
+    "mode": "prepend"
+  },
+  "segments": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.8,
+      "end": 6.8,
+      "duration": 6.0
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 6.8,
+      "end": 12.8,
+      "duration": 6.0
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 12.8,
+      "end": 18.8,
+      "duration": 6.0
+    },
+    {
+      "id": "shot_04",
+      "file": "fast_04.mp4",
+      "start": 18.8,
+      "end": 24.8,
+      "duration": 6.0
+    },
+    {
+      "id": "shot_05",
+      "file": "fast_05.mp4",
+      "start": 24.8,
+      "end": 30.8,
+      "duration": 6.0
+    },
+    {
+      "id": "shot_06",
+      "file": "fast_06.mp4",
+      "start": 30.8,
+      "end": 36.8,
+      "duration": 6.0
+    },
+    {
+      "id": "shot_07",
+      "file": "fast_07.mp4",
+      "start": 36.8,
+      "end": 42.8,
+      "duration": 6.0
+    }
+  ],
+  "transitions": [
+    {
+      "time": 6.8,
+      "duration": 0.15
+    },
+    {
+      "time": 12.8,
+      "duration": 0.15
+    },
+    {
+      "time": 18.8,
+      "duration": 0.15
+    },
+    {
+      "time": 24.8,
+      "duration": 0.15
+    },
+    {
+      "time": 30.8,
+      "duration": 0.15
+    },
+    {
+      "time": 36.8,
+      "duration": 0.15
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 0.83,
+      "end": 2.38,
+      "text": "别报警，／我只泡个汤"
+    },
+    {
+      "shot": "shot_01",
+      "start": 2.46,
+      "end": 4.82,
+      "text": "您…是来／修飞碟的？"
+    },
+    {
+      "shot": "shot_02",
+      "start": 6.83,
+      "end": 8.38,
+      "text": "扫描全城，／就这家亮"
+    },
+    {
+      "shot": "shot_02",
+      "start": 8.46,
+      "end": 10.82,
+      "text": "先换袍，别杵着"
+    },
+    {
+      "shot": "shot_03",
+      "start": 12.84,
+      "end": 14.38,
+      "text": "母星没热水，懂吧"
+    },
+    {
+      "shot": "shot_03",
+      "start": 14.46,
+      "end": 16.82,
+      "text": "所以你专程来泡汤"
+    },
+    {
+      "shot": "shot_04",
+      "start": 18.84,
+      "end": 20.38,
+      "text": "这水，比星云舒服"
+    },
+    {
+      "shot": "shot_04",
+      "start": 20.46,
+      "end": 22.82,
+      "text": "浴资含泡澡，／先泡开"
+    },
+    {
+      "shot": "shot_05",
+      "start": 24.84,
+      "end": 26.38,
+      "text": "七十分钟值在哪？"
+    },
+    {
+      "shot": "shot_05",
+      "start": 26.46,
+      "end": 28.82,
+      "text": "云舒意境，／手法揉开"
+    },
+    {
+      "shot": "shot_06",
+      "start": 30.84,
+      "end": 32.38,
+      "text": "蒸完还能躺平？"
+    },
+    {
+      "shot": "shot_06",
+      "start": 32.46,
+      "end": 34.82,
+      "text": "躺到舍不得走"
+    },
+    {
+      "shot": "shot_07",
+      "start": 36.84,
+      "end": 38.38,
+      "text": "两百多？不合适呢"
+    },
+    {
+      "shot": "shot_07",
+      "start": 38.46,
+      "end": 40.82,
+      "text": "随时退，／还能送兄弟"
+    }
+  ],
+  "bgm": {
+    "start": 0,
+    "end": 45.0,
+    "volume_db": -26,
+    "fade_out": 0.4
+  },
+  "tail_card": {
+    "file": "门头尾卡_720x1280.jpg",
+    "start": 42.8,
+    "end": 45.0,
+    "duration": 2.2,
+    "dissolve": 0.3,
+    "subtitle": [
+      "顺风顺水 · ",
+      "连外星人都顺路"
+    ]
+  },
+  "total": 45.0,
+  "note": "按变速后素材实测时长重算；字幕取预排计划段内相对偏移，未使用 ASR 实测（本机 faster-whisper 未装好）"
+}

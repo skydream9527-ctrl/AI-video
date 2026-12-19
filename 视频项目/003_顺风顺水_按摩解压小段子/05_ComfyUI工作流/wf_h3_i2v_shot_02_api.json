@@ -48,7 +48,7 @@
         "4",
         0
       ],
-      "prompt": "warm contemporary Chinese bathhouse interior, vertical 9:16 composition, cinematic, warm amber ceiling lights, pale wood and beige marble, pale blue massage beds, soft steam, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark. Man A: short neat black hair, clean-shaven, slim, plain light grey cotton bathrobe, tired slumped shoulders. Man B: short black hair, slightly round face, calm confident middle-aged man, same plain light grey cotton bathrobe, relaxed smile. both men wear identical plain light grey cotton bathrobes, no shirts, no suits, no logo, no lettering on clothing.\n\nOne single continuous 10-second take, no cuts, no dissolves. In a quiet warm-wood spa room with a shell-shaped pendant lamp and a pale massage bed: Man A lies face down on the bed with his head turned slightly toward the camera, shoulders slowly releasing their tension; Man B sits beside him and makes a slow professional kneading gesture with one open palm near A's shoulder, then gives a small confident nod. Massage action only shows shoulders, upper back and hands, no full-body exposure. Very slow gentle push-in to a medium two-shot, warm lamp light, thin steam, natural small human motions. The character who is speaking has natural mouth movements in sync with the Mandarin dialogue. Keep faces mostly in three-quarter or profile view. No phones, no visible screens, no signage, no shop name lettering, no price lists, no posters, no calligraphy, no on-screen text of any kind. Both men keep the same bathrobes and hairstyles as the previous clip.\n\nAudio: Man A (the slim one, slightly worn-out young-middle male voice, face relaxed) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, beginning around 0.7s and finishing before 3.4s: 按哪儿才算到位？ Then Man B (the slightly round-faced calm middle-aged male voice, unhurried and confident) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, beginning around 4.4s and finishing before 9.2s: 七十分钟专业手法，乏全揉开。 Lips move in sync with the words for both lines, natural mouth articulation. No other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. Only very low-level spa room ambience underneath: quiet indoor room tone, a soft linen rustle. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing.",
+      "prompt": "warm contemporary Chinese bathhouse interior, vertical 9:16 composition, cinematic, warm amber ceiling lights, pale wood and beige marble, pale blue massage beds, soft steam, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark Man A: short neat black hair, clean-shaven, slim, plain light grey cotton bathrobe, tired slumped shoulders. Man B: short black hair, slightly round face, calm confident middle-aged man, same plain light grey cotton bathrobe, relaxed smile. Two professional massage therapists: neat dark charcoal short-sleeve work uniforms with small stand collars, hair neatly tied back, calm focused expressions, clearly different clothing from the two guests' light grey bathrobes, no lettering or logo on uniforms.  The two guests (Man A and Man B) wear identical plain light grey cotton bathrobes; the two therapists wear identical dark charcoal uniforms; no shirts, no suits, no logo, no lettering on clothing. No guest ever touches another guest.\n\nOne single continuous 10-second take, no cuts, no dissolves. In a clean warm bathhouse treatment room with two adjacent pale blue massage beds side by side and frosted shower partitions: Man A and Man B, the two guests in identical light grey bathrobes, lie face down on the two adjacent beds at the same time, heads turned slightly toward each other and toward the camera, each receiving a shoulder and upper-back massage from a different professional therapist in a dark charcoal short-sleeve uniform standing beside his own bed. The two therapists knead and press shoulders and upper backs with slow practiced professional hand techniques, one therapist per bed. Man A and Man B chat with each other while being massaged, turning their heads slightly, relaxed small smiles; the two uniformed therapists stay silent with faces angled down toward their work. Only the two guests in grey bathrobes speak; natural mouth movements in sync with the Mandarin dialogue on the speaking guest. NO guest massages, presses, rubs or touches the other guest; no guest sitting on another guest's bed; no therapist in a bathrobe; no extra people beyond these four. Massage action only shows shoulders, upper back and hands, no full-body exposure. Very slow gentle lateral move into a medium group shot showing both beds, warm lamp light, thin steam, natural small human motions, realistic body movement, soft ambient light. Keep faces mostly in three-quarter or profile view. No phones, no visible screens, no signage, no shop name lettering, no price lists, no posters, no calligraphy, no on-screen text of any kind. All four people keep the same clothes and hairstyles for the whole clip.\n\nAudio: Man A (the slim one, slightly worn-out young-middle male voice, face relaxed on the bed) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, beginning around 0.7s and finishing before 3.4s: 按哪儿才算到位？ Then Man B (the slightly round-faced calm middle-aged male voice, unhurried and confident, on the other bed) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, beginning around 4.4s and finishing before 9.2s: 七十分钟专业手法，乏全揉开。 Lips move in sync with the words for both lines, natural mouth articulation. Only these two guests speak; the two uniformed massage therapists remain completely silent. No other speech, no mumbling, no gibberish, no third or fourth voice, no whispering, no voice-over. Only very low-level treatment room ambience underneath: quiet indoor room tone, a soft linen rustle, a faint distant water sound. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing.",
       "width": 544,
       "height": 960,
       "length": 243,
@@ -61,7 +61,7 @@
   "7": {
     "class_type": "RandomNoise",
     "inputs": {
-      "noise_seed": 20261402
+      "noise_seed": 20261412
     }
   },
   "8": {
@@ -82,6 +82,19 @@
       "denoise": 1.0
     }
   },
+  "17": {
+    "class_type": "AIVideoH3MemoryBridge",
+    "inputs": {
+      "conditioning": [
+        "6",
+        0
+      ],
+      "latent": [
+        "6",
+        1
+      ]
+    }
+  },
   "10": {
     "class_type": "BasicGuider",
     "inputs": {
@@ -90,7 +103,7 @@
         0
       ],
       "conditioning": [
-        "6",
+        "17",
         0
       ]
     }
@@ -115,7 +128,7 @@
         0
       ],
       "latent_image": [
-        "6",
+        "17",
         1
       ]
     }
@@ -176,7 +189,7 @@
   "16": {
     "class_type": "LoadImage",
     "inputs": {
-      "image": "mkf_02.jpg"
+      "image": "mkf_02b.jpg"
     }
   }
 }
