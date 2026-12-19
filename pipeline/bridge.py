@@ -86,6 +86,7 @@ def stage(path: str) -> dict:
     boundary = "----workbuddy" + uuid.uuid4().hex
     crlf = b"\r\n"
     # 与 curl/浏览器一致，直接发送 UTF-8 filename；ComfyUI 0.42.1 对额外 filename* 参数会返回 500。
+    # 注：远程 origin/main 曾采用 ASCII 兜底名 + filename*(RFC 5987) 方案，在本机 0.42.1 实测 500，故保留本机验证版本；远程实现见 origin/main 历史。
     disposition = f'Content-Disposition: form-data; name="image"; filename="{p.name}"'
     body = b"".join([
         f"--{boundary}".encode(), crlf,
@@ -270,7 +271,8 @@ def check() -> int:
     print("\n[4] 本地预拼 / 质检依赖")
     print(f"    ffmpeg: {ff or '未找到（预拼与字幕烧录需要）'}")
 
-    ready = c["ok"] and j.get("alive", False) and mcp_registered() and bool(ff)
+    # 剪映后端状态文件缺失时 j 中没有 alive；不能让自检在最后汇总处 KeyError。
+    ready = c["ok"] and bool(j.get("alive")) and mcp_registered() and bool(ff)
     print("\n" + "=" * 62)
     if ready:
         print("结论：两端通道 + 本地 ffmpeg 均就绪，可以做一次最小闭环（生成 1 镜 → 预拼 → 剪映草稿）")
@@ -331,6 +333,10 @@ def run_project(shots_path: str, out_dir: str | None, timeout: int, i2v: bool,
     except KeyboardInterrupt:
         logger.finish("interrupted", "用户中断（Ctrl+C）")
         print(f"[runlog] 运行记录（中断）: {logger.run_dir / 'run.json'}", flush=True)
+        raise
+    except Exception as e:
+        logger.finish("failed", f"{type(e).__name__}: {e}")
+        print(f"[runlog] 运行记录（失败）: {logger.run_dir / 'run.json'}", flush=True)
         raise
     else:
         logger.finish("success")
@@ -404,10 +410,20 @@ def _run_project_impl(path: Path, out_dir: str | None, timeout: int, i2v: bool,
                 print(f"[run-project] {sid} {action}", flush=True)
             wf = build(shot, data["spec"], i2v)
             if i2v:
-                frame = next((p for p in (assets / "first_frames" / shot["first_frame"],
-                                         assets / shot["first_frame"]) if p.is_file()), None)
+                frame_candidates = [
+                    assets / "first_frames" / shot["first_frame"],
+                    assets / shot["first_frame"],
+                    assets / "raw" / shot["first_frame"],
+                ]
+                for anc in project.parents:
+                    if (anc / "raw_photos").is_dir():
+                        frame_candidates.append(anc / "raw_photos" / shot["first_frame"])
+                    if (anc / "shared_assets").is_dir():
+                        frame_candidates.append(anc / "shared_assets" / shot["first_frame"])
+                        break
+                frame = next((p for p in frame_candidates if p.is_file()), None)
                 if frame is None:
-                    raise SystemExit(f"[run-project] 首帧不存在: {shot['first_frame']}（02_素材 或 02_素材/first_frames）")
+                    raise SystemExit(f"[run-project] 首帧不存在: {shot['first_frame']}（02_素材、02_素材/first_frames 或门店 raw_photos）")
                 res = stage(str(frame))
                 # 同名文件重复上传时 ComfyUI 可能改名，LoadImage 必须用上传后返回的名字
                 wf["16"]["inputs"]["image"] = "/".join(p for p in (res.get("subfolder"), res.get("name")) if p)

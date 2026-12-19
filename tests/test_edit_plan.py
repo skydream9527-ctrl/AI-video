@@ -135,6 +135,29 @@ class TailSubtitleTest(unittest.TestCase):
         self.assertNotIn("subtitle", plan["tail_card"])
         self.assertNotIn("尾卡字幕", render_markdown(plan, "p", "f.mp4", None))
 
+    def test_opening_card_overlay_and_prepend(self):
+        d = data()
+        d["opening_card"] = {"file": "门头片头_720x1280.jpg", "duration": 0.8, "mode": "overlay"}
+        plan = build_plan(d, DUR, ASR, "门头尾卡_720x1280.jpg")
+        self.assertEqual(plan["opening_card"]["mode"], "overlay")
+        self.assertEqual(plan["segments"][0]["start"], 0.0)
+        self.assertEqual(plan["total"], 19.64)
+        md = render_markdown(plan, "p", "f.mp4", None)
+        self.assertIn("片头真实门头静帧", md)
+        self.assertIn("画中画叠加", md)
+
+        d["opening_card"] = {"file": "门头片头_720x1280.jpg", "duration": 1.0, "mode": "prepend"}
+        plan_pre = build_plan(d, DUR, ASR, "门头尾卡_720x1280.jpg")
+        self.assertEqual(plan_pre["segments"][0]["start"], 1.0)
+        self.assertEqual(plan_pre["total"], 20.64)
+
+    def test_factor_one_renders_original_speed_note(self):
+        d = data()
+        d["speedup"] = {"factor": 1.0}
+        plan = build_plan(d, DUR, ASR, None)
+        md = render_markdown(plan, "p", "f.mp4", None)
+        self.assertIn("1.0 倍原速", md)
+
 
 class NextRoundTest(unittest.TestCase):
     def test_first_round_is_one(self):

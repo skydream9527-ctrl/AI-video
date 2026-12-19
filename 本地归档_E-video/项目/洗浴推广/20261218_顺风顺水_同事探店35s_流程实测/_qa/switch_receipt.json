@@ -1,0 +1,63 @@
+{
+ "isError": false,
+ "result": {
+  "error": "切换会按剪映现有保存流程关闭当前草稿，再打开目标草稿，请确认是否切换。",
+  "code": "project_switch_required",
+  "startup": {
+   "tool": "create_and_submit_task",
+   "stage": "open",
+   "requestId": "pv-edit-20261218-234130-1dc503a6",
+   "projectId": "8CB51371-0F3C-48CE-85A6-63F76D0038DF"
+  },
+  "projectId": "8CB51371-0F3C-48CE-85A6-63F76D0038DF",
+  "status": "not_submitted",
+  "accepted": false,
+  "resumeAction": {
+   "tool": "open_project",
+   "arguments": {
+    "kind": "editor",
+    "projectId": "8CB51371-0F3C-48CE-85A6-63F76D0038DF",
+    "hostConversationId": "workbuddy-video-20261218-234130",
+    "confirmed": true,
+    "switchFromProjectId": "A4693CA9-382E-4D5D-84ED-861E61330E6C"
+   }
+  },
+  "blockedRequest": {
+   "tool": "create_and_submit_task",
+   "arguments": {
+    "kind": "editor",
+    "requestId": "pv-edit-20261218-234130-1dc503a6",
+    "hostConversationId": "workbuddy-video-20261218-234130",
+    "name": "顺风顺水35s流程实测",
+    "prompt": "新建竖版9:16（720x1280）工程「顺风顺水35s流程实测」。素材3个：粗剪_1.4x_28.3s.mp4、片头_门头静帧_720x1280.jpg、black_720x1280.png。\n时间线：0.0-0.8秒放门头静帧；0.8秒起放粗剪（28.33秒，到29.13秒）；29.13-31.13秒放门头静帧作尾卡。粗剪画面轨道一律不改动、不调速、不加转场、不裁切；主视频原声原样保留，禁止配音/TTS/朗读/变声/静音。\n本轮只加2条校准字幕，样式写死：白色、黑色描边、轻微阴影、剪映字号数值12、画面底部约78%高度、每行最多8个汉字、左右各留80像素安全边距、静态文字、禁止任何入场退场动画、禁止花字模板。字幕表（时间/第一行/第二行）：\n12.25-14.32秒：「桑拿、单间」「都在里头。」\n15.32-19.10秒：「这一蒸，」「汗全出来了。」\n两条都排成同一个字幕条内两行居中，不要拆成两条。其余字幕和BGM下一轮再加。完成后列出时间线结构。",
+    "attachments": [
+     {
+      "path": "E:\\video\\项目\\洗浴推广\\20261218_顺风顺水_同事探店35s_流程实测\\06_剪映工程\\粗剪_1.4x_28.3s.mp4",
+      "name": "粗剪_1.4x_28.3s.mp4"
+     },
+     {
+      "path": "E:\\video\\项目\\洗浴推广\\20261218_顺风顺水_同事探店35s_流程实测\\02_素材\\片头_门头静帧_720x1280.jpg",
+      "name": "片头_门头静帧_720x1280.jpg"
+     },
+     {
+      "path": "E:\\video\\项目\\洗浴推广\\20261218_顺风顺水_同事探店35s_流程实测\\02_素材\\black_720x1280.png",
+      "name": "black_720x1280.png"
+     }
+    ]
+   }
+  },
+  "userGuidance": {
+   "code": "project_switch_required",
+   "message": "切换会按剪映现有保存流程关闭当前草稿，再打开目标草稿。",
+   "action": "先向用户说明关闭当前草稿、保存沿用剪映现有流程并打开目标草稿，再询问是否切换；不能承诺不保存或丢弃原编辑。当前工程有任务时先询问中断还是等待，收到停止终态后再切换。用户确认切换后按 resumeAction 调用 open_project，保留原 blockedRequest；目标 ready 并恢复原绑定会话后继续原要求。取消时保留原草稿、要求和素材，不换当前草稿或新建项目绕过。切换完成后按 blockedRequest 继续原组合请求，保持原 requestId，不重新创建工程。",
+   "retryable": false,
+   "interaction": {
+    "mode": "host_question",
+    "choices": [
+     "切换草稿",
+     "暂不切换"
+    ]
+   }
+  }
+ }
+}

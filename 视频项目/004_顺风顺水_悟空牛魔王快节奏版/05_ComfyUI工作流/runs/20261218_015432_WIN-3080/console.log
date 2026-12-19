@@ -1,0 +1,25 @@
+[run-project] 提示: dialogue_style 含「faster」，生成阶段应保持正常语速（禁止二次提速）
+[run-project] 提示: shot_01: audio_prompt 含「faster」，生成阶段应保持正常语速（禁止二次提速）
+[run-project] 提示: shot_01: 第一镜未见门头/环境关键词（门头递进铁律：门头·门牌 → 店的环境 → 再进入情节），请人工确认开场
+[run-project] 提示: shot_02: audio_prompt 含「faster」，生成阶段应保持正常语速（禁止二次提速）
+[run-project] 提示: shot_03: audio_prompt 含「faster」，生成阶段应保持正常语速（禁止二次提速）
+[run-project] shots.json 校验通过（5 条提示）
+[run-project] shot_01 已通过质检，跳过（--force 可重出）
+[run-project] shot_02 第 1 次生成，seed 20261503
+[run] 已提交 prompt_id=38b24aac-18bf-4d7e-b019-1bf7378ccf4b
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\视频项目\004_顺风顺水_悟空牛魔王快节奏版\04_切片视频\shot_02_00002_.mp4 (4095595 bytes)
+[run-project]   0.00–2.00  试验,按老孙怕痒﹔
+[run-project]   2.00–4.00  啊﹔
+[run-project]   4.00–6.00  妈﹔
+[run-project]   6.00–8.00  七十分钟云疏易境,
+[run-project]   8.00–10.00  专业手法。
+[run-project] shot_02 不通过：多出人声：8.00–10.00s「专业手法。」
+[run-project] shot_02 多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏
+[run-project] shot_02 第 2 次生成，seed 20261504
+[run] 已提交 prompt_id=961630a9-0b18-48e8-b384-667724155bf4
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\视频项目\004_顺风顺水_悟空牛魔王快节奏版\04_切片视频\shot_02_00003_.mp4 (3342558 bytes)
+[run-project]   1.84–4.84  谁啊﹔俺老孙怕痒﹔
+[run-project]   4.84–9.84  嗯﹔七十分钟云疏易境,专业手法。
+[run-project] shot_02 不通过：多出人声：4.84–9.84s「嗯﹔七十分钟云疏易境,专业手法。」

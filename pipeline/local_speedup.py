@@ -18,22 +18,27 @@ from ffmpeg_path import require_ffmpeg
 
 
 def speed_up(src: pathlib.Path, dst: pathlib.Path, factor: float, ffmpeg: str) -> None:
-    graph = (
-        "[0:v]"
-        f"setpts=PTS/{factor},"
+    v_filters = []
+    if abs(factor - 1.0) > 1e-6:
+        v_filters.append(f"setpts=PTS/{factor}")
+    v_filters.append(
         "scale=720:1280:force_original_aspect_ratio=increase,"
-        "crop=720:1280,setsar=1,fps=24,format=yuv420p[v]"
+        "crop=720:1280,setsar=1,fps=24,format=yuv420p"
     )
+    graph = "[0:v]" + ",".join(v_filters) + "[v]"
     cmd = [
         ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
         "-i", str(src),
         "-filter_complex", graph, "-map", "[v]", "-map", "0:a",
-        "-af", f"atempo={factor}",
+    ]
+    if abs(factor - 1.0) > 1e-6:
+        cmd.extend(["-af", f"atempo={factor}"])
+    cmd.extend([
         "-c:v", "libx264", "-preset", "medium", "-crf", "18",
         "-pix_fmt", "yuv420p", "-r", "24",
         "-c:a", "aac", "-b:a", "192k",
         "-movflags", "+faststart", str(dst),
-    ]
+    ])
     subprocess.run(cmd, check=True)
     print(f"[speedup] {src.name} -> {dst.name}  factor={factor}  {dst.stat().st_size} bytes")
 
@@ -43,14 +48,14 @@ def main():
     ap.add_argument("sources", nargs="+")
     ap.add_argument("--out", required=True)
     ap.add_argument("--factor", type=float, default=1.7,
-                    help="变速倍率 (1.0, 2.0]，当前铁律默认 1.7；run-project 会显式传 shots.json 的 speedup.factor")
+                    help="变速倍率 [1.0, 2.0]，1.0 表示原速仅统一 720x1280 规格；run-project 会显式传 shots.json 的 speedup.factor")
     ap.add_argument("--prefix", default="fast")
     a = ap.parse_args()
     ffmpeg = require_ffmpeg()
     out = pathlib.Path(a.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
-    if not 1.0 < a.factor <= 2.0:
-        raise SystemExit("factor 必须落在 (1.0, 2.0]")
+    if not 1.0 <= a.factor <= 2.0:
+        raise SystemExit("factor 必须落在 [1.0, 2.0]")
     for i, s in enumerate(a.sources, 1):
         src = pathlib.Path(s).resolve()
         if not src.exists():

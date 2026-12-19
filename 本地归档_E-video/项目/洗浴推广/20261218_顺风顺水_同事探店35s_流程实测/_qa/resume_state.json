@@ -1,0 +1,89 @@
+{
+ "open": {
+  "isError": false,
+  "result": {
+   "activeTaskId": "",
+   "agentConversationId": "954D240D-0B3D-4627-BE3E-AB5D0BBCB539",
+   "agentFeatureEnabled": true,
+   "agentReady": true,
+   "agentSessionReady": false,
+   "controlVersion": 9,
+   "currentPage": {},
+   "draftId": "8CB51371-0F3C-48CE-85A6-63F76D0038DF",
+   "editorAgentSupport": {
+    "channel": "legacy",
+    "supported": true
+   },
+   "editorWindowId": "db8180aa-dd2b-48b6-b963-a51875dd7c40",
+   "error": "",
+   "fullscreenReady": false,
+   "initialWindowLayout": {},
+   "nativeInstanceId": "4453829f-3a3f-4640-bce0-c6e3ff02f24d",
+   "nativePid": 23188,
+   "openingProjectId": "",
+   "preview": {
+    "durationUs": 0,
+    "height": 1080,
+    "projectId": "8CB51371-0F3C-48CE-85A6-63F76D0038DF",
+    "timelineId": "6E884CF7-405D-42b0-9C2D-ECD40112DFBC",
+    "timelineName": "时间线01",
+    "title": "顺风顺水35s流程实测",
+    "width": 1920
+   },
+   "projectId": "8CB51371-0F3C-48CE-85A6-63F76D0038DF",
+   "projectName": "顺风顺水35s流程实测",
+   "ready": true,
+   "taskSwitch": {
+    "busy": false
+   },
+   "timelineId": "6E884CF7-405D-42b0-9C2D-ECD40112DFBC",
+   "timelineName": "时间线01",
+   "windowLayout": {
+    "skipped": true,
+    "reason": "native_not_launched_by_doubao"
+   },
+   "next": "Preserve current window layout. Automatic layout applies once per editor window when this Native instance was launched by Doubao. Reuse hostConversationId when switching drafts in the same conversation.",
+   "hostConversationId": "workbuddy-video-20261218-234130",
+   "boundProject": {
+    "kind": "editor",
+    "projectId": "8CB51371-0F3C-48CE-85A6-63F76D0038DF"
+   },
+   "kind": "editor"
+  }
+ },
+ "sessions": {
+  "isError": false,
+  "result": {
+   "activeAgentSessionId": "954D240D-0B3D-4627-BE3E-AB5D0BBCB539",
+   "agentSessionId": "954D240D-0B3D-4627-BE3E-AB5D0BBCB539",
+   "canonicalized": false,
+   "context": {
+    "agentSessionId": "954D240D-0B3D-4627-BE3E-AB5D0BBCB539",
+    "contextVersion": "3bd6863c-2c19-4845-bfc6-fd2d33dbd02e:1",
+    "messages": [],
+    "ready": true,
+    "truncated": false
+   },
+   "hasMore": false,
+   "nextOffset": -1,
+   "projectId": "8CB51371-0F3C-48CE-85A6-63F76D0038DF",
+   "requestedAgentSessionId": "",
+   "sessions": [
+    {
+     "agentSessionId": "954D240D-0B3D-4627-BE3E-AB5D0BBCB539",
+     "title": "当前会话"
+    }
+   ],
+   "nextCursor": null,
+   "hostConversationId": "workbuddy-video-20261218-234130",
+   "kind": "editor",
+   "boundAgentSessionId": "954D240D-0B3D-4627-BE3E-AB5D0BBCB539",
+   "boundProject": {
+    "kind": "editor",
+    "projectId": "8CB51371-0F3C-48CE-85A6-63F76D0038DF"
+   },
+   "sessionChanged": false,
+   "next": "复用本次返回的 hostConversationId，后续提交必须携带绑定的 agentSessionId 和已读取的 context.contextVersion。继续本对话时用 resumeBoundSession=true 恢复原绑定再读取上下文，不跟随剪映手动切换，不换宿主标识。仅用户明确要求改用另一会话时调用 switch_agent_session。context.truncated 不代表完整历史。"
+  }
+ }
+}

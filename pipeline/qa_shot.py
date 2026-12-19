@@ -91,59 +91,136 @@ def transcribe(clip: Path, model_name: str = "medium", device: str = "auto",
     ]
 
 
-def match_lines(lines: list[str], segments: list[dict]) -> dict:
-    """把每句台词对到听写片段上，并找出没有被台词覆盖的多出人声。
+def _timed_chars(segments: list[dict]) -> list[dict]:
+    """把 ASR 片段展开成归一化字符序列，并按字数线性插值时间。
 
-    一句台词匹配相似度最高的片段；一个片段可能同时包含几句台词（听写把短句合并了），
-    这时按字数比例在该片段内切分时间。
+    Whisper 常把同一句话切成多个 2 秒块，也会把几句短句合并成一块；
+    字符级时间轴让后续对齐不再依赖 ASR 的片段边界。
     """
-    norm_segs = [normalize(s["text"]) for s in segments]
-    matches: list[dict] = []
-    owners: dict[int, list[int]] = {}
-    # 时序约束：后一句只能匹配不早于前一句的片段（容差 0.5s 吸收 ASR 边界抖动），
-    # 防止两句相似短台词抢同一片段导致字幕时间挤叠 + 另一片段误判「多出人声」
-    min_start = -1e9
-    for line in lines:
-        norm_line = normalize(line)
-        best = None
-        for idx, norm_seg in enumerate(norm_segs):
-            if not norm_seg or segments[idx]["start"] < min_start - 0.5:
+    chars: list[dict] = []
+    for seg_idx, seg in enumerate(segments):
+        text = normalize(seg.get("text", ""))
+        if not text:
+            continue
+        start = float(seg["start"])
+        end = float(seg["end"])
+        span = max(0.0, end - start)
+        for i, ch in enumerate(text):
+            cs = start + span * i / len(text)
+            ce = start + span * (i + 1) / len(text)
+            chars.append({
+                "char": ch,
+                "segment": seg_idx,
+                "start": round(cs, 3),
+                "end": round(max(ce, cs), 3),
+            })
+    return chars
+
+
+def _char_range_time(chars: list[dict], start_idx: int, end_idx: int) -> tuple[float, float] | None:
+    if end_idx <= start_idx or not chars:
+        return None
+    return chars[start_idx]["start"], chars[end_idx - 1]["end"]
+
+
+def match_lines(lines: list[str], segments: list[dict]) -> dict:
+    """把全部台词与全部 ASR 字符做一次单调对齐，并找出实质性的插入人声。
+
+    旧实现按“一句台词对一个 ASR 片段”匹配，遇到同音误识别、一句被切成多段、
+    句首短语气词时，会把替换字和未覆盖字累计成“多出人声”。这里改为：
+
+    * 台词和 ASR 都拼成字符序列，用 SequenceMatcher 做全局字符对齐；
+    * 每句台词按命中字符覆盖率判断是否对上，并映射回 ASR 时间；
+    * 同长度的 replace 多为同音字误识别，不算新增人声；
+    * 只有 insert，或 replace 中明显多出的 ASR 字符数达到 EXTRA_CHARS，才判 extra；
+    * 不足阈值的短语气词/识别噪声放 minor_insertions，只提示不判失败。
+    """
+    norm_lines = [normalize(line) for line in lines]
+    line_spans: list[tuple[int, int]] = []
+    expected_parts: list[str] = []
+    cursor = 0
+    for text in norm_lines:
+        line_spans.append((cursor, cursor + len(text)))
+        expected_parts.append(text)
+        cursor += len(text)
+    expected_text = "".join(expected_parts)
+
+    chars = _timed_chars(segments)
+    asr_text = "".join(item["char"] for item in chars)
+    matches: list[dict] = [{"line": line, "matched": False} for line in lines]
+
+    if expected_text and asr_text:
+        matcher = difflib.SequenceMatcher(None, expected_text, asr_text, autojunk=False)
+        blocks = matcher.get_matching_blocks()
+
+        for line_idx, (line_start, line_end) in enumerate(line_spans):
+            line_len = max(1, line_end - line_start)
+            hit_chars = 0
+            asr_start_idx: int | None = None
+            asr_end_idx: int | None = None
+
+            for exp_i, asr_j, size in blocks:
+                if size <= 0:
+                    continue
+                overlap_start = max(line_start, exp_i)
+                overlap_end = min(line_end, exp_i + size)
+                if overlap_end <= overlap_start:
+                    continue
+
+                overlap = overlap_end - overlap_start
+                hit_chars += overlap
+                mapped_start = asr_j + (overlap_start - exp_i)
+                mapped_end = mapped_start + overlap
+                if asr_start_idx is None or mapped_start < asr_start_idx:
+                    asr_start_idx = mapped_start
+                if asr_end_idx is None or mapped_end > asr_end_idx:
+                    asr_end_idx = mapped_end
+
+            coverage = hit_chars / line_len
+            matches[line_idx]["similarity"] = round(coverage, 3)
+            if coverage >= MATCH_THRESHOLD and asr_start_idx is not None and asr_end_idx is not None:
+                time_range = _char_range_time(chars, asr_start_idx, asr_end_idx)
+                matches[line_idx].update({
+                    "matched": True,
+                    "segment": chars[asr_start_idx]["segment"],
+                    "start": time_range[0],
+                    "end": time_range[1],
+                })
+
+    extra: list[dict] = []
+    minor_insertions: list[dict] = []
+    if expected_text and asr_text:
+        for tag, exp_i1, exp_i2, asr_j1, asr_j2 in matcher.get_opcodes():
+            inserted = 0
+            if tag == "insert":
+                inserted = asr_j2 - asr_j1
+            elif tag == "replace":
+                # 等长替换通常是同音字/近音字识别错误；只统计 ASR 侧净增长，
+                # 避免把“舒意→疏易”这类替换误报成额外台词。
+                inserted = max(0, (asr_j2 - asr_j1) - (exp_i2 - exp_i1))
+            if inserted <= 0:
                 continue
-            sim = 1.0 if norm_line and norm_line in norm_seg else similarity(norm_line, norm_seg)
-            if sim >= MATCH_THRESHOLD and (best is None or sim > best[0]):
-                best = (sim, idx)
-        if best is None:
-            matches.append({"line": line, "matched": False})
-            continue
-        sim, idx = best
-        # 一个片段最多被相邻两句认领（听写合并短句的正常情形）；再多说明匹配可疑
-        if len(owners.get(idx, [])) >= 2:
-            matches.append({"line": line, "matched": False})
-            continue
-        min_start = segments[idx]["start"]
-        owners.setdefault(idx, []).append(len(matches))
-        matches.append({"line": line, "matched": True, "similarity": round(sim, 3), "segment": idx})
 
-    for idx, idxs in owners.items():
-        seg = segments[idx]
-        sizes = [max(1, len(normalize(matches[i]["line"]))) for i in idxs]
-        t, span, total = seg["start"], seg["end"] - seg["start"], sum(sizes)
-        for i, size in zip(idxs, sizes):
-            matches[i]["start"] = round(t, 3)
-            t += span * size / total
-            matches[i]["end"] = round(t, 3)
+            time_range = _char_range_time(chars, asr_j1, asr_j2)
+            if time_range is None:
+                continue
+            item = {
+                "start": time_range[0],
+                "end": time_range[1],
+                "text": asr_text[asr_j1:asr_j2],
+                "chars": inserted,
+                "alignment": tag,
+            }
+            if inserted >= EXTRA_CHARS:
+                extra.append(item)
+            else:
+                minor_insertions.append(item)
 
-    extra = []
-    for idx, (seg, norm_seg) in enumerate(zip(segments, norm_segs)):
-        covered = [False] * len(norm_seg)
-        for i in owners.get(idx, []):
-            matcher = difflib.SequenceMatcher(None, normalize(matches[i]["line"]), norm_seg)
-            for _, b, size in matcher.get_matching_blocks():
-                for k in range(b, b + size):
-                    covered[k] = True
-        if len(norm_seg) - sum(covered) >= EXTRA_CHARS:
-            extra.append({"start": seg["start"], "end": seg["end"], "text": seg["text"]})
-    return {"matches": matches, "extra": extra}
+    return {
+        "matches": matches,
+        "extra": extra,
+        "minor_insertions": minor_insertions,
+    }
 
 
 def sheet(ffmpeg: str, clip: Path, duration: float, out_png: Path) -> None:
@@ -177,35 +254,48 @@ def export_sheet_jpg(ffmpeg: str, png_path: Path, max_bytes: int = SHEET_JPG_MAX
     return jpg_path if jpg_path.is_file() else None
 
 
+def apply_match_result(result: dict, lines: list[str], segments: list[dict]) -> dict:
+    """把台词匹配结果写入 ASR 记录，并统一生成 verdict/reasons/warnings。"""
+    reasons: list[str] = []
+    if lines:
+        m = match_lines(lines, segments)
+        result["expected"] = lines
+        result["matches"] = m["matches"]
+        result["extra"] = m["extra"]
+        result["minor_insertions"] = m.get("minor_insertions", [])
+        result["warnings"] = [
+            f"短插入/语气词（未达 {EXTRA_CHARS} 字阈值，仅提示）："
+            f"{x['start']:.2f}–{x['end']:.2f}s「{x['text']}」"
+            for x in result["minor_insertions"]
+        ]
+        reasons += [f"缺句或含混：「{x['line']}」没有对上听写结果" for x in m["matches"] if not x["matched"]]
+        reasons += [f"多出人声：{x['start']:.2f}–{x['end']:.2f}s「{x['text']}」" for x in m["extra"]]
+        # pass / fail；无 lines 时为 unchecked——「没检查」不等于「已通过」，续跑不认 unchecked
+        result["verdict"] = "pass" if not reasons else "fail"
+    else:
+        result["expected"] = []
+        result["note"] = "shots.json 没有给该镜头写 lines，未做台词比对，请人工听一遍"
+        result["verdict"] = "unchecked"
+    result["reasons"] = reasons
+    return result
+
+
 def run(clip: Path, lines: list[str], out_dir: Path, model_name: str = "medium",
         make_sheet: bool = True, device: str = "auto", vad: bool = True) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     segments = transcribe(clip, model_name, device, vad)
     result: dict = {
-        "clip": str(clip), "model": model_name, "expected": lines, "segments": segments,
+        "clip": str(clip), "model": model_name, "segments": segments,
     }
-    reasons = []
-    if lines:
-        m = match_lines(lines, segments)
-        result["matches"] = m["matches"]
-        result["extra"] = m["extra"]
-        reasons += [f"缺句或含混：「{x['line']}」没有对上听写结果" for x in m["matches"] if not x["matched"]]
-        reasons += [f"多出人声：{x['start']:.2f}–{x['end']:.2f}s「{x['text']}」" for x in m["extra"]]
-        # pass / fail；无 lines 时为 unchecked——「没检查」不等于「已通过」，续跑不认 unchecked
-        verdict = "pass" if not reasons else "fail"
-    else:
-        result["note"] = "shots.json 没有给该镜头写 lines，未做台词比对，请人工听一遍"
-        verdict = "unchecked"
+    apply_match_result(result, lines, segments)
 
     ffmpeg = require_ffmpeg()
     duration = probe_duration(ffmpeg, clip)
     result["duration"] = round(duration, 3)
-    result["verdict"] = verdict
-    result["reasons"] = reasons
     if make_sheet:
         png = out_dir / f"{clip.stem}_sheet.png"
         sheet(ffmpeg, clip, duration, png)
-        if verdict == "pass":
+        if result["verdict"] == "pass":
             # 通过版额外导出压缩 jpg 进 git（.gitignore 只放行 *_sheet.jpg），Mac 端可直接看图
             export_sheet_jpg(ffmpeg, png)
     out = out_dir / f"{clip.stem}.asr.json"
@@ -213,11 +303,45 @@ def run(clip: Path, lines: list[str], out_dir: Path, model_name: str = "medium",
     return result
 
 
+def replay(cached_path: Path, lines: list[str], out_dir: Path) -> tuple[dict, Path]:
+    """用新匹配算法重判旧 ASR 缓存，不重新加载 Whisper，也不重新生成视频。"""
+    cached_path = cached_path.resolve()
+    cached = json.loads(cached_path.read_text(encoding="utf-8-sig"))
+    segments = cached.get("segments") or []
+    result = dict(cached)
+    apply_match_result(result, lines, segments)
+
+    clip_name = cached.get("clip")
+    if clip_name:
+        stem = Path(str(clip_name)).stem
+    else:
+        stem = cached_path.name
+        if stem.endswith(".asr.json"):
+            stem = stem[:-len(".asr.json")]
+    out_dir = out_dir.resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / f"{stem}.asr.json"
+    out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # 缓存重判把 fail 改成 pass 时，原 PNG 过程稿还在；补导出压缩 JPG，
+    # 让该镜头满足“通过版 sheet.jpg 进 git 供 Review”的交付约定。
+    if result.get("verdict") == "pass":
+        png_path = out_dir / f"{stem}_sheet.png"
+        if png_path.is_file():
+            try:
+                export_sheet_jpg(require_ffmpeg(), png_path)
+            except Exception as e:
+                print(f"[qa] 提示：ASR 结论已保存，但压缩抽帧图未更新：{e}", file=sys.stderr)
+
+    return result, out_path
+
+
 def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description="逐段 ASR 听写质检")
-    ap.add_argument("clip", help="要质检的片段 mp4")
+    ap.add_argument("clip", nargs="?", help="要质检的片段 mp4；使用 --replay-asr 时可省略")
+    ap.add_argument("--replay-asr", default=None, help="从已有 .asr.json 的 segments 重新比对，不重新听写")
     ap.add_argument("--shots", required=True, help="shots.json 路径（台词来源）")
     ap.add_argument("--shot", required=True, help="镜头 id，如 shot_01")
     ap.add_argument("--out", default=None, help="产物目录，默认 <项目>/03_分镜/qa")
@@ -229,21 +353,34 @@ def main() -> None:
     a = ap.parse_args()
 
     shots_path = Path(a.shots).resolve()
-    clip = Path(a.clip).resolve()
-    if not clip.is_file():
-        raise SystemExit(f"[qa] 片段不存在: {clip}")
     data = json.loads(shots_path.read_text(encoding="utf-8-sig"))
     shot = next((s for s in data["shots"] if s["id"] == a.shot), None)
     if shot is None:
         raise SystemExit(f"[qa] shots.json 中找不到镜头 {a.shot}")
+    lines = [str(x) for x in shot.get("lines") or []]
     out_dir = Path(a.out).resolve() if a.out else shots_path.parent.parent / "03_分镜" / "qa"
 
-    print(f"[qa] 听写 {clip.name}（模型 {a.asr_model}，首次使用会下载模型）", flush=True)
-    result = run(clip, [str(x) for x in shot.get("lines") or []], out_dir, a.asr_model,
-                 not a.no_sheet, a.asr_device, not a.no_vad)
+    if a.replay_asr:
+        cached_path = Path(a.replay_asr).resolve()
+        if not cached_path.is_file():
+            raise SystemExit(f"[qa] ASR 缓存不存在: {cached_path}")
+        print(f"[qa] 使用缓存重判 {cached_path.name}，不重新听写", flush=True)
+        result, out = replay(cached_path, lines, out_dir)
+    else:
+        if not a.clip:
+            raise SystemExit("[qa] 请提供片段 mp4，或使用 --replay-asr 指定已有 ASR JSON")
+        clip = Path(a.clip).resolve()
+        if not clip.is_file():
+            raise SystemExit(f"[qa] 片段不存在: {clip}")
+        print(f"[qa] 听写 {clip.name}（模型 {a.asr_model}，首次使用会下载模型）", flush=True)
+        result = run(clip, lines, out_dir, a.asr_model,
+                     not a.no_sheet, a.asr_device, not a.no_vad)
+        out = out_dir / f"{clip.stem}.asr.json"
+
     for s in result["segments"]:
         print(f"[qa]   {s['start']:.2f}–{s['end']:.2f}  {s['text']}")
-    out = out_dir / f"{clip.stem}.asr.json"
+    for warning in result.get("warnings", []):
+        print(f"[qa] 提示：{warning}")
     if result["verdict"] == "unchecked":
         print(f"[qa] 未质检（不算通过）：{result['note']} -> {out}")
     elif result["verdict"] == "pass":

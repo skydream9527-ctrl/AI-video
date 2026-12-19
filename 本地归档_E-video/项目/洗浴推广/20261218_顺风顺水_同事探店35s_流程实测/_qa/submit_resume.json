@@ -1,0 +1,11 @@
+{
+ "isError": true,
+ "result": {
+  "error": "Invalid tool or arguments",
+  "userGuidance": {
+   "code": "request_failed",
+   "message": "本次操作未成功，具体原因见返回的错误。",
+   "action": "依据原始错误说明失败步骤；原因不明确时不要推断登录、权益或功能配置。任务发送结果不明时先查询原任务。"
+  }
+ }
+}

@@ -1,0 +1,6 @@
+model loaded 2s
+shot_01: [{"start": 0.24, "end": 7.84, "text": "加完班就这了"}, {"start": 7.84, "end": 10.04, "text": "先泡开再说别的"}]
+shot_02: [{"start": 3.92, "end": 6.16, "text": "这水真解乏"}, {"start": 6.16, "end": 10.42, "text": "桑拿 单间都在里头"}]
+shot_03: [{"start": 4.66, "end": 6.96, "text": "这一征 汉权出来了"}, {"start": 7.54, "end": 10.04, "text": "征完再案 才叫通透"}]
+shot_04: [{"start": 0.69, "end": 3.69, "text": "明天还上班呢"}, {"start": 4.69, "end": 6.69, "text": "躺会儿舍不得走"}]
+DONE 8

@@ -1,0 +1,58 @@
+{
+  "run_id": "20261218_013507_WIN-3080",
+  "machine": "WIN-3080",
+  "hostname": "武装直升机",
+  "platform": "Windows 11",
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "commit": "5f2152b",
+  "started_at": "2026-12-18T01:35:07",
+  "shots_path": "E:\\video\\_sync\\AI-video\\视频项目\\004_顺风顺水_悟空牛魔王快节奏版\\05_ComfyUI工作流\\shots.json",
+  "args": {
+    "i2v": true,
+    "only": null,
+    "force": false,
+    "retry": 1,
+    "timeout": 5400,
+    "asr_model": "medium",
+    "asr_device": "cpu",
+    "vad": true
+  },
+  "shots": [
+    {
+      "id": "shot_01",
+      "attempt": 1,
+      "seed": 20261501,
+      "prompt_id": "d036c4fc-2daa-432a-aaa8-65911e3c3a30",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.167
+    },
+    {
+      "id": "shot_02",
+      "attempt": 1,
+      "seed": 20261502,
+      "prompt_id": "ceb79a18-81a0-4192-b5d9-7cafac84f9f1",
+      "verdict": "fail",
+      "reasons": [
+        "多出人声：4.42–10.12s「唉,七十分钟云疏易境,专业手法。」"
+      ],
+      "duration": 10.167
+    },
+    {
+      "id": "shot_02",
+      "attempt": 2,
+      "seed": 20261503,
+      "prompt_id": "16333c9f-7f0a-4120-85ee-bdbab0a2a39e",
+      "verdict": "fail",
+      "reasons": [
+        "多出人声：8.00–10.00s「专业手法。」"
+      ],
+      "duration": 10.167
+    }
+  ],
+  "speedup": [],
+  "status": "failed",
+  "finished_at": "2026-12-18T01:54:30",
+  "elapsed_sec": 1163.0,
+  "error": "[run-project] shot_02 连续 2 次质检不合格，已停止；调整提示词后用 --only shot_02 重跑"
+}

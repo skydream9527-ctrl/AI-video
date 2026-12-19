@@ -56,11 +56,28 @@ def check(data: dict, i2v: bool = False, need_speedup: bool = True) -> tuple[lis
     speedup = data.get("speedup") or {}
     factor = speedup.get("factor")
     if need_speedup and (not isinstance(factor, (int, float)) or isinstance(factor, bool)
-                         or not 1.0 < factor <= 2.0):
-        errors.append(f"speedup.factor 必须落在 (1.0, 2.0]，当前 {factor!r}")
+                         or not 1.0 <= factor <= 2.0):
+        errors.append(f"speedup.factor 必须落在 [1.0, 2.0]，当前 {factor!r}")
     method = speedup.get("method")
-    if isinstance(method, str) and isinstance(factor, (int, float)) and f"/{factor}" not in method:
+    if (isinstance(method, str) and isinstance(factor, (int, float))
+            and abs(factor - 1.0) > 1e-6 and f"/{factor}" not in method):
         warnings.append(f"speedup.method 写的是「{method}」，与 speedup.factor={factor} 不一致")
+
+    # 叙事模板：默认兼容旧项目 storefront_progressive；设为 hook_first / ip_series / ambient_showcase 时放开门头开场约束
+    template = str(data.get("narrative_template") or "").strip()
+    require_storefront = data.get("require_storefront_opening")
+    if require_storefront is None:
+        require_storefront = template in ("", "storefront_progressive")
+
+    # 事实边界：可选顶层 fact_guardrails.forbidden_claims（禁止出现在台词/尾卡中的未证实承诺词）
+    guardrails = data.get("fact_guardrails") or {}
+    forbidden_claims = [
+        str(x).strip() for x in (guardrails.get("forbidden_claims") or []) if str(x).strip()
+    ]
+    tail_sub = str(data.get("tail_subtitle") or "")
+    for claim in forbidden_claims:
+        if claim in tail_sub:
+            errors.append(f"tail_subtitle 触发事实边界禁词「{claim}」")
 
     style = str(data.get("style") or "").strip()
     if not style:
@@ -109,20 +126,28 @@ def check(data: dict, i2v: bool = False, need_speedup: bool = True) -> tuple[lis
             errors.append(f"{sid}: 缺少 first_frame，无法生成 I2V 工作流")
 
         for line in shot.get("lines") or []:
-            n = speech_chars(str(line))
+            line_str = str(line)
+            n = speech_chars(line_str)
             if n > LINE_SOFT_LIMIT:
                 level = "超出上限" if n > LINE_HARD_LIMIT else "偏长"
                 warnings.append(f"{sid}: 台词「{line}」{n} 字{level}（建议 ≤{LINE_SOFT_LIMIT}，上限 {LINE_HARD_LIMIT}）")
+            for claim in forbidden_claims:
+                if claim in line_str:
+                    errors.append(f"{sid}: 台词「{line}」触发事实边界禁词「{claim}」")
 
         word = _has_speed_word(shot.get("audio_prompt"))
         if word:
             warnings.append(f"{sid}: audio_prompt 含「{word}」，生成阶段应保持正常语速（禁止二次提速）")
+        audio_str = str(shot.get("audio_prompt") or "")
+        for claim in forbidden_claims:
+            if claim in audio_str:
+                errors.append(f"{sid}: audio_prompt 触发事实边界禁词「{claim}」")
 
-        if pos == 0:
+        if pos == 0 and require_storefront:
             opening_text = (str(shot.get("motion_prompt") or "") + " " +
                             str(shot.get("kf_prompt") or "")).lower()
             if not any(w in opening_text for w in OPENING_WORDS):
-                warnings.append(f"{sid}: 第一镜未见门头/环境关键词（门头递进铁律：门头·门牌 → 店的环境 → 再进入情节），请人工确认开场")
+                warnings.append(f"{sid}: 第一镜未见门头/环境关键词（门头递进模板：门头·门牌 → 店的环境 → 再进入情节），请人工确认开场")
 
         if not shot.get("lines"):
             warnings.append(f"{sid}: 缺少 lines 字段，run-project 将无法自动台词质检（老项目可从 subtitle[].text 迁移）")

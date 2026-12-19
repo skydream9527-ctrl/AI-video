@@ -7,11 +7,13 @@ import os
 import sys
 import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
 
+import bridge
 import qa_shot
 import runlog
 
@@ -119,6 +121,61 @@ class RunLoggerTest(unittest.TestCase):
         # 同一秒内第二次执行：目录已存在时应报错而不是覆盖（exist_ok=False）
         with self.assertRaises(FileExistsError):
             self.make_logger()
+
+
+class BridgeRegressionTest(unittest.TestCase):
+    def test_stage_writes_content_disposition_header(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            image = Path(tmp) / "wkf_01.jpg"
+            image.write_bytes(b"jpg")
+            response = mock.MagicMock()
+            response.__enter__.return_value = response
+            response.read.return_value = b'{"name": "wkf_01.jpg"}'
+            with mock.patch.object(bridge.request, "urlopen", return_value=response) as urlopen:
+                result = bridge.stage(str(image))
+
+            req = urlopen.call_args.args[0]
+            header = req.data.split(b"\r\n", 2)[1]
+            self.assertTrue(header.startswith(b"Content-Disposition: form-data;"))
+            self.assertIn(b'filename="wkf_01.jpg"', header)
+            self.assertEqual(result, {"name": "wkf_01.jpg"})
+
+    def test_http_error_finishes_failed_runlog(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            shots = Path(tmp) / "05_ComfyUI工作流" / "shots.json"
+            shots.parent.mkdir(parents=True)
+            shots.write_text("{}", encoding="utf-8")
+            exc = urllib.error.HTTPError(
+                "http://127.0.0.1:8188/upload/image", 500, "Internal Server Error", None, None)
+            with (mock.patch.dict(os.environ, {"AIVIDEO_MACHINE_ID": "WIN-3080"}),
+                  mock.patch.object(bridge.runlog, "gpu_name", return_value="RTX 3080"),
+                  mock.patch.object(bridge.runlog, "git_commit", return_value="bbbca9e"),
+                  mock.patch.object(bridge, "_run_project_impl", side_effect=exc)):
+                with self.assertRaises(urllib.error.HTTPError):
+                    bridge.run_project(str(shots), None, 60, True, None, False, 0,
+                                       "medium", "cpu", True)
+
+            run_dirs = list((shots.parent / "runs").glob("*_WIN-3080"))
+            self.assertEqual(len(run_dirs), 1)
+            record = json.loads((run_dirs[0] / "run.json").read_text(encoding="utf-8"))
+            self.assertEqual(record["status"], "failed")
+            self.assertEqual(record["error"], "HTTPError: HTTP Error 500: Internal Server Error")
+            self.assertTrue((run_dirs[0] / "console.log").is_file())
+
+    def test_check_tolerates_missing_jianying_alive(self):
+        jianying_error = {"ok": False, "error": "共享后端状态文件不存在"}
+        comfy_ok = {
+            "ok": True, "version": "test", "device": "RTX 3080",
+            "vram_free_gb": 10.0, "vram_total_gb": 12.0,
+        }
+        with (mock.patch.object(bridge, "comfy_status", return_value=comfy_ok),
+              mock.patch.object(bridge, "jianying_status", return_value=jianying_error),
+              mock.patch.object(bridge, "mcp_registered", return_value=True),
+              mock.patch.object(bridge, "find_ffmpeg", return_value="ffmpeg"),
+              mock.patch.object(sys, "stdout", new=io.StringIO())):
+            rc = bridge.check()
+
+        self.assertEqual(rc, 1)
 
 
 class ExportSheetJpgTest(unittest.TestCase):

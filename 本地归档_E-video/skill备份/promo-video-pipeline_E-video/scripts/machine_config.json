@@ -1,0 +1,9 @@
+{
+  "_comment": "本机路径。换电脑或 Comfy Desktop 数据目录变了就改这里；也可用环境变量 PROMO_VIDEO_CONFIG 指向另一份配置。",
+  "comfy_url": "http://127.0.0.1:8188",
+  "comfy_output_dir": "E:/Comfy-Desktop/ComfyUI-Shared/output",
+  "comfy_input_dir": "E:/Comfy-Desktop/ComfyUI-Shared/input",
+  "mcp_config": "C:/Users/Zz/.workbuddy/mcp.json",
+  "video_workspace": "E:/video",
+  "ffmpeg": ""
+}

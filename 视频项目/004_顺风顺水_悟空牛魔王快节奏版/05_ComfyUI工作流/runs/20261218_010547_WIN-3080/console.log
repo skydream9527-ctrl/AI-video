@@ -1,0 +1,6 @@
+[run-project] 提示: dialogue_style 含「faster」，生成阶段应保持正常语速（禁止二次提速）
+[run-project] 提示: shot_01: audio_prompt 含「faster」，生成阶段应保持正常语速（禁止二次提速）
+[run-project] 提示: shot_01: 第一镜未见门头/环境关键词（门头递进铁律：门头·门牌 → 店的环境 → 再进入情节），请人工确认开场
+[run-project] 提示: shot_02: audio_prompt 含「faster」，生成阶段应保持正常语速（禁止二次提速）
+[run-project] 提示: shot_03: audio_prompt 含「faster」，生成阶段应保持正常语速（禁止二次提速）
+[run-project] shots.json 校验通过（5 条提示）
