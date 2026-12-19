@@ -1,0 +1,26 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_03 第 1 次生成，seed 20262103
+[run] 已提交 prompt_id=57c56a67-a856-45b6-92d6-643374d1094f
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_01_外星人降临·专程来泡汤（45s_短剧_Pilot\04_切片视频\shot_03_00007_.mp4 (5781540 bytes)
+[run-project]   1.55–9.95  用消息量抒情失恶服用,目星没热水。懂吧,所以你专程来泡汤。
+[run-project] shot_03 不通过：多出人声：1.55–5.25s「用消息量抒情失恶服用目」
+[run-project] shot_03 多出人声 → 已在 audio_prompt 追加静默强约束并换 seed
+[run-project] shot_03 第 2 次生成，seed 20262104
+[run] 已提交 prompt_id=d8b645a4-b511-40bb-84ca-f3bc183a7909
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_01_外星人降临·专程来泡汤（45s_短剧_Pilot\04_切片视频\shot_03_00008_.mp4 (4439666 bytes)
+[run-project]   1.04–8.04  母星没热水,懂吧? 所以你专程来泡汤。
+[run-project] shot_07 第 1 次生成，seed 20262107
+[run] 已提交 prompt_id=0bb115dd-b6b8-4df5-96d7-dbca17d9165f
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_01_外星人降临·专程来泡汤（45s_短剧_Pilot\04_切片视频\shot_07_00002_.mp4 (3069985 bytes)
+[run-project]   0.00–9.00  两百多，不合适呢，随时退，还能送兄弟，不已小我了啊，
+[run-project] shot_07 不通过：多出人声：6.43–9.00s「不已小我了啊」
+[run-project] shot_07 多出人声 → 已在 audio_prompt 追加静默强约束并换 seed
+[run-project] shot_07 第 2 次生成，seed 20262108
+[run] 已提交 prompt_id=ae574ba6-a3d1-4314-9f87-00150441094e
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_01_外星人降临·专程来泡汤（45s_短剧_Pilot\04_切片视频\shot_07_00003_.mp4 (3530668 bytes)
+[run-project]   0.05–10.05  两百多，不合适呢，随时退还能送兄弟，外甲还昨天挤清的里面。
+[run-project] shot_07 不通过：多出人声：6.05–10.05s「外甲还昨天挤清的里面」

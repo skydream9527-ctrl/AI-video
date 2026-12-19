@@ -1,0 +1,72 @@
+{
+  "run_id": "20261219_233557_WIN-4090D",
+  "machine": "WIN-4090D",
+  "hostname": "DESKTOP-5SV9MKH",
+  "platform": "Windows 11",
+  "gpu": "NVIDIA GeForce RTX 4090 D",
+  "commit": "1d1fc0e",
+  "started_at": "2026-12-19T23:35:57",
+  "shots_path": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_外星人短剧战役\\episodes\\ep_01_外星人降临·专程来泡汤（45s_短剧_Pilot\\05_ComfyUI工作流\\shots.json",
+  "args": {
+    "i2v": true,
+    "only": [
+      "shot_03",
+      "shot_07"
+    ],
+    "force": true,
+    "retry": 1,
+    "timeout": 5400,
+    "asr_model": "pipeline/_work/asr_models/small",
+    "asr_device": "cpu",
+    "vad": true
+  },
+  "shots": [
+    {
+      "id": "shot_03",
+      "attempt": 1,
+      "seed": 20262103,
+      "prompt_id": "57c56a67-a856-45b6-92d6-643374d1094f",
+      "verdict": "fail",
+      "reasons": [
+        "多出人声：1.55–5.25s「用消息量抒情失恶服用目」"
+      ],
+      "duration": 10.167
+    },
+    {
+      "id": "shot_03",
+      "attempt": 2,
+      "seed": 20262104,
+      "prompt_id": "d8b645a4-b511-40bb-84ca-f3bc183a7909",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.167
+    },
+    {
+      "id": "shot_07",
+      "attempt": 1,
+      "seed": 20262107,
+      "prompt_id": "0bb115dd-b6b8-4df5-96d7-dbca17d9165f",
+      "verdict": "fail",
+      "reasons": [
+        "多出人声：6.43–9.00s「不已小我了啊」"
+      ],
+      "duration": 10.167
+    },
+    {
+      "id": "shot_07",
+      "attempt": 2,
+      "seed": 20262108,
+      "prompt_id": "ae574ba6-a3d1-4314-9f87-00150441094e",
+      "verdict": "fail",
+      "reasons": [
+        "多出人声：6.05–10.05s「外甲还昨天挤清的里面」"
+      ],
+      "duration": 10.167
+    }
+  ],
+  "speedup": [],
+  "status": "failed",
+  "finished_at": "2026-12-19T23:48:56",
+  "elapsed_sec": 779.3,
+  "error": "[run-project] shot_07 连续 2 次质检不合格，已停止；调整提示词后用 --only shot_07 重跑"
+}
