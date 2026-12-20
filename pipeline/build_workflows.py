@@ -43,7 +43,7 @@ def build(shot: dict, spec: dict, i2v: bool) -> dict:
         "8": {"class_type": "KSamplerSelect", "inputs": {"sampler_name": spec["sampler"]}},
         "9": {"class_type": "BasicScheduler", "inputs": {
             "model": ["2", 0], "scheduler": spec["scheduler"], "steps": spec["steps"], "denoise": 1.0}},
-        # 24GB 显卡：DynamicVRAM 会让约 15GB 文本编码器常驻，导致 DiT 0MB 可加载。
+        # 12GB / 24GB 都需要：DynamicVRAM 会让约 15GB 文本编码器常驻，导致 DiT 无显存可加载。
         # 先完成 H3 文本/首帧编码，再经桥接节点卸载编码器与 VAE，最后进入采样。
         "17": {"class_type": "AIVideoH3MemoryBridge", "inputs": {
             "conditioning": ["6", 0], "latent": ["6", 1]}},

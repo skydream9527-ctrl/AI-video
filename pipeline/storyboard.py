@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import subprocess
 import tempfile
 from pathlib import Path
@@ -25,6 +26,16 @@ from ffmpeg_path import require_ffmpeg
 from safe_crop import crop_vf, parse_safe_crop, pre_crop_vf
 
 GRID_LAYOUT = {3: (3, 1), 4: (2, 2), 6: (3, 2), 9: (3, 3), 16: (4, 4)}
+GRID_MIN, GRID_MAX = 1, 16
+
+
+def grid_layout(grid: int) -> tuple[int, int]:
+    """拼图行列：常用规格沿用固定布局，其余 1~16 按接近正方形自动排。"""
+    if grid in GRID_LAYOUT:
+        return GRID_LAYOUT[grid]
+    cols = math.ceil(math.sqrt(grid))
+    rows = math.ceil(grid / cols)
+    return cols, rows
 IMAGE_EXTS = (".png", ".jpg", ".jpeg", ".webp")
 DEFAULT_SEED_BASE = 20261400
 # Z-Image-Turbo 采样前的模型偏移，与 E:/video 实测通过的关键帧工作流一致（shift=3）
@@ -75,8 +86,8 @@ def validate_cards(cards: dict) -> dict:
         if key not in cards:
             raise SystemExit(f"[storyboard] 剧情卡缺少顶层字段: {key}")
     grid = cards["grid"]
-    if grid not in GRID_LAYOUT:
-        raise SystemExit(f"[storyboard] grid 只支持 {sorted(GRID_LAYOUT)}，当前 {grid}")
+    if not isinstance(grid, int) or not (GRID_MIN <= grid <= GRID_MAX):
+        raise SystemExit(f"[storyboard] grid 须为 {GRID_MIN}~{GRID_MAX} 的整数，当前 {grid}")
     if not isinstance(cards["characters"], list) or not cards["characters"]:
         raise SystemExit("[storyboard] characters 至少需要一张人物设定卡")
     if not isinstance(cards["scenes"], list) or not cards["scenes"]:
@@ -357,7 +368,7 @@ def cmd_sheet(a: argparse.Namespace) -> None:
     cards = load_cards(cards_path)
     images_dir = Path(a.images_dir).resolve()
     grid = cards["grid"]
-    cols, rows = GRID_LAYOUT[grid]
+    cols, rows = grid_layout(grid)
     canvas = cards.get("canvas", {"width": 544, "height": 960})
     thumb_w = 324 if grid <= 9 else 270
     thumb_h = round(thumb_w * canvas["height"] / canvas["width"])

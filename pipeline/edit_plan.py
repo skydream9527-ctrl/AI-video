@@ -6,7 +6,7 @@
 整表重算；本脚本从实测数据出发一次算完，是这些数字的唯一来源。
 
 用法：
-  python pipeline/edit_plan.py <项目>/05_ComfyUI工作流/shots.json [--tail 2.0]
+  python pipeline/edit_plan.py <项目>/05_ComfyUI工作流/shots.json [--tail 2.0] [--target-total 45]
 前置条件：已跑过 bridge.py run-project（或 local_speedup.py + qa_shot.py），
   <项目>/04_切片视频/fast/fast_01..NN.mp4 与 <项目>/03_分镜/qa/fast_01..NN.asr.json 齐备。
 产物（写入 <项目>/06_剪映工程/，与项目目录骨架一致）：
@@ -275,6 +275,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="shots.json + 实测时长 + 听写 -> 剪辑计划与剪映需求")
     ap.add_argument("shots", help="shots.json 路径")
     ap.add_argument("--tail", type=float, default=2.0, help="门头尾卡时长（秒），0 表示不加尾卡")
+    ap.add_argument("--target-total", type=float, default=None,
+                    help="目标成片总长（秒）；给出后按实测正片反算尾卡时长，覆盖 --tail")
     ap.add_argument("--opening", default=None, help="片头真实门头静帧文件名或路径（覆盖 shots.json 的 opening_card）")
     ap.add_argument("--opening-duration", type=float, default=0.8, help="片头静帧时长（秒）")
     ap.add_argument("--opening-mode", choices=["overlay", "prepend"], default="overlay",
@@ -309,7 +311,26 @@ def main() -> None:
             ffmpeg = ffmpeg or require_ffmpeg()
             durations[shot["id"]] = probe_duration(ffmpeg, fast)
 
-    tail = _find_in_assets(project, "门头尾卡*.jpg") if a.tail > 0 else None
+    tail_duration = a.tail
+    if a.target_total is not None:
+        body = sum(durations[s["id"]] for s in data["shots"])
+        opening_dur = 0.0
+        raw_op = None
+        if a.opening:
+            raw_op = {"duration": a.opening_duration, "mode": a.opening_mode}
+        elif isinstance(data.get("opening_card"), dict):
+            raw_op = data["opening_card"]
+        if isinstance(raw_op, dict) and str(raw_op.get("mode") or "overlay").strip().lower() == "prepend":
+            opening_dur = float(raw_op.get("duration", 0.8))
+        tail_duration = round(a.target_total - opening_dur - body, 3)
+        if tail_duration < 0.5:
+            raise SystemExit(
+                f"[edit_plan] 目标 {a.target_total:.2f}s 太短：片头 {opening_dur:.2f}s + 正片 {body:.2f}s "
+                f"之后尾卡只剩 {tail_duration:.3f}s"
+            )
+        print(f"[edit_plan] 目标 {a.target_total:.2f}s → 尾卡 {tail_duration:.3f}s"
+              f"（片头 {opening_dur:.2f}s + 正片 {body:.2f}s）", flush=True)
+    tail = _find_in_assets(project, "门头尾卡*.jpg") if tail_duration > 0 else None
     opening_path = None
     opening_cfg = None
     if a.opening:
@@ -332,7 +353,7 @@ def main() -> None:
               "建议把系列同款曲放到门店 shared_assets/BGM_*.mp3 后重跑", flush=True)
     if opening_cfg and opening_path is None:
         raise SystemExit(f"[edit_plan] 片头静帧文件找不到: {opening_cfg['file']}（02_素材 / 门店 shared_assets）")
-    plan = build_plan(data, durations, asr, tail.name if tail else None, a.tail, opening_card=opening_cfg)
+    plan = build_plan(data, durations, asr, tail.name if tail else None, tail_duration, opening_card=opening_cfg)
     name = re.sub(r"^\d+_", "", project.name)
     display = str(data.get("project") or name)
     segment_files = [fast_dir / s["file"] for s in plan["segments"]]

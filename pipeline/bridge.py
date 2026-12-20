@@ -18,7 +18,7 @@
   run-project <shots.json>      一条命令跑完出片段：上传首帧 → 串行出片 → 逐段听写质检
                                  （不合格按原因处置后换 seed 重出）→ 整体变速 → 变速后听写，可中断续跑
                                  --i2v --only <id...> --force --retry N --timeout 秒
-                                 --asr-device cpu（与 ComfyUI 抢显存时） --no-vad
+                                 --asr-device cpu|auto|cuda（默认 cpu，两台 Windows 通用） --no-vad
                                  老项目缺 lines 自动从 subtitle[].text 回填；缺 speedup 报错提示补字段
 
 环境变量：COMFYUI_URL（默认 http://127.0.0.1:8188）
@@ -41,6 +41,13 @@ from ffmpeg_path import find_ffmpeg, require_ffmpeg  # noqa: F401  保留 bridge
 from build_workflows import build
 from check_shots import check as check_shots, report
 from local_speedup import speed_up
+from machine_profile import (
+    default_asr_device,
+    find_comfy_shared,
+    gpu_info,
+    jianying_legacy_state,
+    jianying_runtime_server,
+)
 import qa_shot
 import runlog
 
@@ -51,9 +58,7 @@ COMFY_URL = os.environ.get("COMFYUI_URL", "http://127.0.0.1:8188").rstrip("/")
 LOCALAPPDATA = os.environ.get(
     "LOCALAPPDATA", str(Path.home() / "AppData" / "Local")
 )
-JY_STATE = Path(LOCALAPPDATA) / "JianyingHubMCP" / "shared-backend.json"
 JY_RUNTIME = Path(LOCALAPPDATA) / "JianyingHubMCP" / "runtime-builds"
-COMFY_SHARED = Path(LOCALAPPDATA) / "Comfy-Desktop" / "ComfyUI-Shared"
 MCP_CONFIG = Path.home() / ".workbuddy" / "mcp.json"
 # 剪映 Agent 桥接注册文件（含 app/pid/port/token/version）；MCP 靠它发现本地服务。
 # 缺失或 pid 已退出 = native_bridge_unavailable 的根因（12-10 实测，只把窗口调前台不会重建）
@@ -89,8 +94,8 @@ def stage(path: str) -> dict:
         raise SystemExit(f"[stage] 文件不存在: {p}")
     boundary = "----workbuddy" + uuid.uuid4().hex
     crlf = b"\r\n"
-    # 与 curl/浏览器一致，直接发送 UTF-8 filename；ComfyUI 0.42.1 对额外 filename* 参数会返回 500。
-    # 注：远程 origin/main 曾采用 ASCII 兜底名 + filename*(RFC 5987) 方案，在本机 0.42.1 实测 500，故保留本机验证版本；远程实现见 origin/main 历史。
+    # multipart 必须带 Content-Disposition 名称；缺了会在 ComfyUI 0.42 / 0.47 上 HTTP 500。
+    # 文件名直接发 UTF-8，不附加 filename*，避免部分版本解析失败。
     disposition = f'Content-Disposition: form-data; name="image"; filename="{p.name}"'
     body = b"".join([
         f"--{boundary}".encode(), crlf,
@@ -212,22 +217,28 @@ def pid_alive(pid) -> bool:
 
 
 def jianying_status() -> dict:
-    if not JY_STATE.exists():
-        return {"ok": False, "error": f"共享后端状态文件不存在: {JY_STATE}"}
-    try:
-        d = json.loads(JY_STATE.read_text(encoding="utf-8"))
-    except Exception as e:
-        return {"ok": False, "error": str(e)}
-    alive = pid_alive(d.get("pid"))
-    builds = sorted(JY_RUNTIME.iterdir()) if JY_RUNTIME.is_dir() else []
+    """剪映通道以 runtime-builds/*/server.mjs 为准；shared-backend.json 仅作旧版旁证。"""
+    server = jianying_runtime_server()
+    legacy = jianying_legacy_state()
+    if server is None:
+        return {
+            "ok": False,
+            "alive": False,
+            "error": (
+                f"未找到剪映 MCP runtime（{JY_RUNTIME}/*/server.mjs）。"
+                "请完整启动一次剪映专业版，或设置 JIANYING_MCP_SERVER"
+            ),
+            "legacy": legacy,
+        }
     return {
-        "ok": alive,
-        "version": d.get("version"),
-        "pid": d.get("pid"),
-        "port": d.get("port"),
-        "build_id": d.get("identity"),
-        "runtime_dir": str(builds[-1]) if builds else None,
-        "alive": alive,
+        "ok": True,
+        "alive": True,
+        "runtime_dir": str(server.parent),
+        "server": str(server),
+        "legacy": legacy,
+        "version": (legacy.get("version") if isinstance(legacy, dict) else None),
+        "pid": legacy.get("pid") if isinstance(legacy, dict) else None,
+        "port": legacy.get("port") if isinstance(legacy, dict) else None,
     }
 
 
@@ -262,30 +273,49 @@ def check() -> int:
     print("ComfyUI <-> 剪映 打通自检")
     print("=" * 62)
 
+    gpu = gpu_info()
+    print("\n[0] 本机")
+    print(f"    GPU {gpu.get('name') or '未检测到'}  显存 {gpu.get('vram_gb') or '?'} GB")
+    print(f"    听写默认设备 {default_asr_device()}（可用 --asr-device 或 AIVIDEO_ASR_DEVICE 覆盖）")
+    print("    12GB / 24GB 都要安装 AIVideoH3MemoryBridge，出片必须串行")
+
     c = comfy_status()
     print("\n[1] ComfyUI  (" + COMFY_URL + ")")
+    shared = find_comfy_shared()
+    bridge_node = None
     if c["ok"]:
         print(f"    在线  v{c['version']}  {c['device']}")
         print(f"    显存 {c['vram_free_gb']}/{c['vram_total_gb']} GB 空闲")
-        print(f"    数据目录 {'存在' if COMFY_SHARED.is_dir() else '缺失'}: {COMFY_SHARED}")
+        print(f"    数据目录 {shared if shared else '未找到（可设 COMFYUI_SHARED）'}")
+        try:
+            info = http_get("/object_info/AIVideoH3MemoryBridge", timeout=5)
+            bridge_node = isinstance(info, dict) and bool(info)
+            if bridge_node:
+                print("    自定义节点 AIVideoH3MemoryBridge 已加载")
+            else:
+                print("    缺少 AIVideoH3MemoryBridge：把 pipeline/comfyui_nodes/ai_video_h3_memory_bridge.py")
+                print("    复制到 ComfyUI custom_nodes/ 后重启服务")
+        except Exception:
+            bridge_node = False
+            print("    缺少 AIVideoH3MemoryBridge：把 pipeline/comfyui_nodes/ai_video_h3_memory_bridge.py")
+            print("    复制到 ComfyUI custom_nodes/ 后重启服务")
     else:
         print(f"    离线：{c['error']}")
-        print("    → 在 Comfy Desktop 窗口里启动 ComfyUI 服务（不是只开应用外壳）")
+        print("    → 启动 ComfyUI 后端服务（不是只开 Desktop 外壳），端口默认 8188")
 
     j = jianying_status()
-    print("\n[2] 剪映 MCP 共享后端")
-    if j.get("version"):
-        print(f"    v{j['version']}  pid={j['pid']}  port={j['port']}  "
-              f"{'进程存活' if j['alive'] else '进程已退出'}")
-        print(f"    离线 stdio 运行时: {j['runtime_dir']}")
+    print("\n[2] 剪映 MCP runtime")
+    if j.get("ok"):
+        print(f"    已发现 {j['server']}")
+        legacy = j.get("legacy") or {}
+        if legacy.get("exists"):
+            print(f"    旧 shared-backend.json 仍在（旁证，不作为通过条件）: {legacy.get('path')}")
     else:
         print(f"    不可用：{j.get('error')}")
-        print("    → 完全退出剪映（含托盘）后重新打开，让共享后端重新注册")
+        print("    → 完整启动一次剪映专业版，确认 %LOCALAPPDATA%\\JianyingHubMCP\\runtime-builds 下有 server.mjs")
 
-    print("\n[3] WorkBuddy MCP 配置")
+    print("\n[3] WorkBuddy MCP 配置（可选；流水线剪辑走 jy_runtime.mjs，不依赖此项）")
     print(f"    {'已注册 jianying-hub' if mcp_registered() else '未注册'}: {MCP_CONFIG}")
-    if mcp_registered():
-        print("    → 需在连接器管理页点『信任』并重启，MCP 工具才会出现在会话里")
 
     b = native_bridge_status()
     print("\n[4] 剪映 Agent 桥接（剪辑/导出阶段才需要，不计入下方结论）")
@@ -304,11 +334,10 @@ def check() -> int:
     print("\n[5] 本地预拼 / 质检依赖")
     print(f"    ffmpeg: {ff or '未找到（预拼与字幕烧录需要）'}")
 
-    # 剪映后端状态文件缺失时 j 中没有 alive；不能让自检在最后汇总处 KeyError。
-    ready = c["ok"] and bool(j.get("alive")) and mcp_registered() and bool(ff)
+    ready = c["ok"] and bool(j.get("ok")) and bool(ff) and bridge_node is not False
     print("\n" + "=" * 62)
     if ready:
-        print("结论：两端通道 + 本地 ffmpeg 均就绪，可以做一次最小闭环（生成 1 镜 → 预拼 → 剪映草稿）")
+        print("结论：ComfyUI + 剪映 runtime + ffmpeg 均就绪，可以出片 / 剪辑")
     else:
         print("结论：通道尚未打通，按上面 → 提示逐项补齐后再跑 check")
     print("=" * 62)
@@ -378,11 +407,12 @@ def _rejudge_cached(clip: Path, qa_file: Path, lines: list[str], qa_dir: Path) -
 
 def run_project(shots_path: str, out_dir: str | None, timeout: int, i2v: bool,
                 only: list[str] | None, force: bool, retry: int, asr_model: str,
-                asr_device: str = "auto", vad: bool = True) -> None:
+                asr_device: str | None = None, vad: bool = True) -> None:
     """运行记录外壳：每次执行落 run.json + console.log（含失败/中断），详见 runlog 模块说明。"""
     path = Path(shots_path).resolve()
     if not path.is_file():
         raise SystemExit(f"[run-project] shots.json 不存在: {path}")
+    asr_device = asr_device or default_asr_device()
     logger = runlog.RunLogger(path, args={
         "i2v": i2v, "only": only, "force": force, "retry": retry, "timeout": timeout,
         "asr_model": asr_model, "asr_device": asr_device, "vad": vad,
@@ -593,8 +623,8 @@ def main():
     rp.add_argument("--retry", type=int, default=1, help="质检不合格时最多重出次数")
     rp.add_argument("--timeout", type=int, default=5400)
     rp.add_argument("--asr-model", default="medium", help="faster-whisper 模型，默认 medium")
-    rp.add_argument("--asr-device", default="auto", choices=["auto", "cuda", "cpu"],
-                    help="听写设备；与 ComfyUI 抢显存时用 cpu")
+    rp.add_argument("--asr-device", default=None, choices=["auto", "cuda", "cpu"],
+                    help="听写设备；默认 cpu（两台 Windows 出片后都避免抢显存），可用 AIVIDEO_ASR_DEVICE 覆盖")
     rp.add_argument("--no-vad", action="store_true", help="关闭 VAD 静默过滤（对照误杀时用）")
     args = ap.parse_args()
 
@@ -610,7 +640,8 @@ def main():
         run_workflow(args.workflow, args.out, args.timeout)
     elif args.cmd == "run-project":
         run_project(args.shots, args.out, args.timeout, args.i2v, args.only,
-                    args.force, args.retry, args.asr_model, args.asr_device,
+                    args.force, args.retry, args.asr_model,
+                    args.asr_device or default_asr_device(),
                     not args.no_vad)
     else:
         ap.print_help()

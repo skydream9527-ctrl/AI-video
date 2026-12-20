@@ -26,7 +26,11 @@ DEFAULT_DIRS = (
     "~/.workbuddy/binaries",
     "C:/ffmpeg",
     "D:/ffmpeg",
+    "E:/ffmpeg",
+    "C:/JianyingPro/*",
     "D:/JianyingPro/*",
+    "E:/JianyingPro/*",
+    "~/AppData/Local/JianyingPro",
     "~/AppData/Roaming/bilibili/ffmpeg",
 )
 

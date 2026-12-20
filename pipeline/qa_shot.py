@@ -26,6 +26,7 @@ import sys
 from pathlib import Path, PureWindowsPath
 
 from ffmpeg_path import probe_duration, require_ffmpeg
+from machine_profile import default_asr_device
 
 MATCH_THRESHOLD = 0.5      # 台词与听写片段的相似度下限
 EXTRA_CHARS = 3            # 未被任何台词覆盖的字数达到该值即判为多出人声
@@ -52,7 +53,7 @@ def similarity(a: str, b: str) -> float:
 def load_asr(model_name: str, device: str = "auto"):
     """加载 faster-whisper 模型并缓存。
 
-    device=auto 自动选 CUDA/CPU；与 ComfyUI 抢显存时用 --asr-device cpu 显式退回 CPU。
+    默认由调用方传入 cpu（见 machine_profile.default_asr_device）；也可显式 auto/cuda。
     CUDA 初始化失败（显存不足/驱动问题）时自动降级 CPU，不让质检卡死出片流程。
     """
     key = (model_name, device)
@@ -79,16 +80,27 @@ def transcribe(clip: Path, model_name: str = "medium", device: str = "auto",
 
     vad=True 用 silero VAD 跳过静默段（H3 片段大量纯静默），提速并减少静默段幻觉碎句；
     若实测发现 VAD 误杀轻声尾字，用 --no-vad 关闭对照。
+    CUDA 推理阶段失败（缺 cublas、显存被 H3 占满）时降级 CPU 再听写一次。
     """
-    model = load_asr(model_name, device)
-    segments, _ = model.transcribe(
-        str(clip), language="zh", beam_size=5, vad_filter=vad,
-        condition_on_previous_text=False, initial_prompt=ASR_PROMPT,
-    )
-    return [
-        {"start": round(s.start, 3), "end": round(s.end, 3), "text": s.text.strip()}
-        for s in segments
-    ]
+    def _run(dev: str):
+        model = load_asr(model_name, dev)
+        segments, _ = model.transcribe(
+            str(clip), language="zh", beam_size=5, vad_filter=vad,
+            condition_on_previous_text=False, initial_prompt=ASR_PROMPT,
+        )
+        return [
+            {"start": round(s.start, 3), "end": round(s.end, 3), "text": s.text.strip()}
+            for s in segments
+        ]
+
+    try:
+        return _run(device)
+    except Exception as e:
+        if device == "cpu":
+            raise
+        print(f"[qa] {device} 听写失败（{e}），降级 CPU 重试", flush=True)
+        _MODELS.pop((model_name, device), None)
+        return _run("cpu")
 
 
 def _timed_chars(segments: list[dict]) -> list[dict]:
@@ -281,9 +293,9 @@ def apply_match_result(result: dict, lines: list[str], segments: list[dict]) -> 
 
 
 def run(clip: Path, lines: list[str], out_dir: Path, model_name: str = "medium",
-        make_sheet: bool = True, device: str = "auto", vad: bool = True) -> dict:
+        make_sheet: bool = True, device: str | None = None, vad: bool = True) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
-    segments = transcribe(clip, model_name, device, vad)
+    segments = transcribe(clip, model_name, device or default_asr_device(), vad)
     result: dict = {
         "clip": str(clip), "model": model_name, "segments": segments,
     }
@@ -347,8 +359,8 @@ def main() -> None:
     ap.add_argument("--shot", required=True, help="镜头 id，如 shot_01")
     ap.add_argument("--out", default=None, help="产物目录，默认 <项目>/03_分镜/qa")
     ap.add_argument("--asr-model", default="medium", help="faster-whisper 模型，默认 medium")
-    ap.add_argument("--asr-device", default="auto", choices=["auto", "cuda", "cpu"],
-                    help="听写设备；与 ComfyUI 抢显存时用 cpu")
+    ap.add_argument("--asr-device", default=None, choices=["auto", "cuda", "cpu"],
+                    help="听写设备；默认 cpu，可用 AIVIDEO_ASR_DEVICE 覆盖")
     ap.add_argument("--no-vad", action="store_true", help="关闭 VAD 静默过滤（对照误杀时用）")
     ap.add_argument("--no-sheet", action="store_true", help="不生成抽帧拼图")
     a = ap.parse_args()
@@ -375,7 +387,7 @@ def main() -> None:
             raise SystemExit(f"[qa] 片段不存在: {clip}")
         print(f"[qa] 听写 {clip.name}（模型 {a.asr_model}，首次使用会下载模型）", flush=True)
         result = run(clip, lines, out_dir, a.asr_model,
-                     not a.no_sheet, a.asr_device, not a.no_vad)
+                     not a.no_sheet, a.asr_device or default_asr_device(), not a.no_vad)
         out = out_dir / f"{clip.stem}.asr.json"
 
     for s in result["segments"]:

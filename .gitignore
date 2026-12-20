@@ -18,6 +18,8 @@ pipeline/output/
 **/qa/*
 # 例外：通过版抽帧拼图的压缩 jpg（≤280KB，qa_shot.export_sheet_jpg 导出）进 git，供 Mac 端看图 Review
 !**/qa/*_sheet.jpg
+# 例外：听写结论 JSON 体积小，进 git 后进度看板与跨机 Review 不再依赖本机 mp4
+!**/qa/*.asr.json
 **/_过程稿/
 
 # ---- 字体副本（源字体在 C:\Windows\Fonts，_work 内已整体忽略，此条兜底）----

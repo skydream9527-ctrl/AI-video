@@ -11,9 +11,9 @@ ComfyUI（MiniMax H3 音视频联合生成）+ 剪映专业版（MCP 自动化�
 | Node.js | ≥ 18（剪映 MCP 脚本为 ESM，见 `package.json`） | 任意 Node 18+ 即可 |
 | Git | 任意近期版本 | 版本管理与 GitHub 同步 |
 | ffmpeg | 含 libx264/aac | 自动探测：`FFMPEG` 环境变量 → PATH → `FFMPEG_DIRS` 指定的目录 → 内置候选（剪映目录、bilibili 目录）；`python pipeline/ffmpeg_path.py` 可查看当前命中 |
-| ComfyUI | 运行在 `http://127.0.0.1:8188`，已装 MiniMax H3 节点与模型 | 模型在 ComfyUI-Shared/models |
-| ComfyUI 自定义节点（24GB 显卡） | `AIVideoH3MemoryBridge` | 把 `pipeline/comfyui_nodes/ai_video_h3_memory_bridge.py` 放入 ComfyUI `custom_nodes/`。`build_workflows.py` 生成的工作流在文本/首帧编码完成后用该节点卸载文本编码器与 VAE 再进入采样，避免 DynamicVRAM 下 DiT 无显存可加载；未安装会报未知节点。该目录与 10 个 Windows 端适配修改于 2026-12-19 合并后尚未提交推送 |
-| 剪映专业版 + JianyingHubMCP | 完整启动过一次客户端 | runtime 路径自动发现，按修改时间取最新 build，可用 `JIANYING_MCP_SERVER` 覆盖 |
+| ComfyUI | 运行在 `http://127.0.0.1:8188`，已装 MiniMax H3 节点与模型 | 共享目录自动探测：`COMFYUI_SHARED` → `%LOCALAPPDATA%\Comfy-Desktop\ComfyUI-Shared` → `C/D/E/F/G:\Comfy-Desktop\ComfyUI-Shared` 与 `X:\ComfyUI-Shared`。两台 Windows 路径可以不同 |
+| ComfyUI 自定义节点（3080 12GB / 4090D 24GB 都要装） | `AIVideoH3MemoryBridge` | 把 `pipeline/comfyui_nodes/ai_video_h3_memory_bridge.py` 放入 ComfyUI `custom_nodes/`。工作流在文本/首帧编码完成后卸载文本编码器与 VAE 再采样；未安装会报未知节点。`python pipeline/bridge.py check` 会检查该节点是否已加载 |
+| 剪映专业版 + JianyingHubMCP | 完整启动过一次客户端 | 以 `%LOCALAPPDATA%\JianyingHubMCP\runtime-builds\*\server.mjs` 为准，可用 `JIANYING_MCP_SERVER` 覆盖。旧的 `shared-backend.json` 不再作为自检通过条件 |
 
 ## 仓库地图
 
@@ -34,7 +34,7 @@ pipeline/
   jy_flow.py           # 剪映分轮提交/导出：唯一 requestId、续轮 resumeBoundSession、切换草稿需用户确认、导出不撞名
   verify_export.py     # 每轮导出验收：规格/时长、叠化无黑场无硬切、尾卡稳定、字幕像素与行高、BGM 在位、峰值
   safe_crop.py         # 含字照片安全裁切框（photo_crop 首帧 / comfy_i2i 底图 / 拼图共用）
-  storyboard.py        # 剧情卡 -> 本地 ComfyUI 首帧（支持 photo_crop / comfy_i2i 实拍融合 / comfy_t2i 与 3/4/6/9/16 网格）-> H3 首帧
+  storyboard.py        # 剧情卡 -> 本地 ComfyUI 首帧（支持 photo_crop / comfy_i2i 实拍融合 / comfy_t2i 与 1~16 网格）-> H3 首帧
   local_finish.py      # 烧字幕 + 片尾淡出 + 720x1280 + 电平校准（v1/v2 已合并）
   local_tail_v2.py     # 片尾定格淡出（剪映动画残影兜底）
   local_brandcard_v1.py# 门头招牌尾卡静帧拼接
@@ -46,7 +46,8 @@ pipeline/
   jy_tools.mjs         # 查看 MCP 工具清单与 schema
   templates/           # 剧情卡模板与 9 宫格示例
   docs/                # 流程文档（剧情卡设定图工作流等）
-  comfyui_nodes/       # 自定义 ComfyUI 节点（AIVideoH3MemoryBridge，24GB 显卡显存交接，需装入 custom_nodes/）
+  machine_profile.py   # 双机探测：GPU / Comfy 共享目录 / 剪映 runtime / 听写默认 CPU
+  comfyui_nodes/       # 自定义 ComfyUI 节点（AIVideoH3MemoryBridge，12GB 与 24GB 都要装入 custom_nodes/）
 docs/                  # 单条视频生产框架_v2.md、机器与分工.md、协作SOP.md
 tests/                 # 单元测试：python -m unittest discover -s tests（不需要 ComfyUI / 剪映 / ffmpeg）
 stores/<门店名>/       # 【v2.0 批量模式】store_profile.json + cast_bible.json + raw_photos/ + shared_assets/ + campaigns/<战役>/episodes/<ep_XX>/
@@ -129,7 +130,7 @@ python pipeline/bridge.py run <wf_api.json> --out <项目>/04_切片视频 --tim
 # 一条命令跑完出片段：上传首帧 → 串行出片 → 逐段听写质检（不合格按原因处置后换 seed 重出）→ 1.7x 变速 → 变速后听写
 # 判不合格的 seed 记入 failed_seeds 续跑自动顺延；旧片+旧听写都在时先按当前质检重判，通过就不重出（不耗 GPU）
 # 已通过质检的段落自动跳过（verdict=unchecked 不算通过），中断后重跑同一命令即可续跑
-# --only 只出所选段并只刷新对应 fast 段；显存吃紧时加 --asr-device cpu
+# --only 只出所选段并只刷新对应 fast 段；听写默认 CPU，两台 Windows 都不用再手写 --asr-device cpu
 python pipeline/bridge.py run-project <项目>/05_ComfyUI工作流/shots.json --i2v
 python pipeline/bridge.py run-project <项目>/05_ComfyUI工作流/shots.json --i2v --only shot_03 --force  # 只重出一段
 
@@ -141,6 +142,7 @@ python pipeline/qa_shot.py <项目>/04_切片视频/fast/fast_01.mp4 --shots <�
 # 生成 <项目>/06_剪映工程/edit_plan.json 与 rounds/（r01 骨架 → r02 字号校准 → r03 字幕补齐 → r04 BGM）
 # 重跑时旧 rounds/ 整体归档为 rounds_<时间>/；BGM 先本项目后门店 shared_assets/ 再 视频项目/_系列共享/
 python pipeline/edit_plan.py <项目>/05_ComfyUI工作流/shots.json
+# 需要锁死成片总长时：python pipeline/edit_plan.py <shots.json> --target-total 45
 
 # 每轮三步，验收 FAIL 不进下一轮（退出码 3 = 剪映开着别的草稿，先征得用户确认再 confirm-switch）
 python pipeline/jy_flow.py submit <项目>/06_剪映工程/rounds/r01_request.json

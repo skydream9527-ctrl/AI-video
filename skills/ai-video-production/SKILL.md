@@ -73,7 +73,7 @@ agent_created: true
 3. 逐集（优先先做 Pilot 集，再补齐其余集）填写 `episode.json`：每镜写清场景、台词（`dialogues`：说话人/台词/起止时间/语气，单句 ≤12~14 字）、可见动作（`visual_action`）、运镜（`camera_move`）、首帧模式（`first_frame_mode`：`photo_crop` / `comfy_i2i` / `comfy_t2i`）与实拍参考图（`ref_photo_id`）；
 4. 运行 `campaign.py compile <episode.json>`（或 `compile-all`），**一键自动编译**出：
    - `05_ComfyUI工作流/shots.json`（并自动跑 `check_shots.py` 含事实边界与模板校验）；
-   - `02_剧情卡/story_cards.json`（紧凑网格 3/4/6/9/16，省本地生图时间）；
+   - `02_剧情卡/story_cards.json`（紧凑网格等于本集镜头数，支持 1~16，省本地生图时间）；
    - `审阅单.md`（交用户完成 **Gate 3 抽检**）。
 
 ### Stage 3｜本地 ComfyUI 首帧生成与场景融合（零云端额度）
@@ -96,7 +96,8 @@ python pipeline/storyboard.py link <ep>/02_剧情卡/story_cards.json --images-d
 ### Stage 4｜本地 ComfyUI H3 串行出片 + ASR 质检 + 变速
 优先只跑 Pilot 条验证，通过后再批量推进：
 ```bash
-python pipeline/bridge.py run-project <ep>/05_ComfyUI工作流/shots.json --i2v --asr-device cpu
+python pipeline/bridge.py run-project <ep>/05_ComfyUI工作流/shots.json --i2v
+# 听写默认 CPU，3080 12GB 与 4090D 24GB 共用同一条命令；需要改设备时再加 --asr-device
 ```
 - 自动完成：上传首帧 → H3 串行出片 → VAD+全局字符对齐 ASR 质检 → 失败按原因分流（多出人声强化静默约束再换 seed）→ 按本集 `speedup.factor` 变速并统一 720×1280 → 变速后二次 ASR 对齐 → 落盘 `run.json` 与通过版 `*_sheet.jpg`。
 - 续跑更省卡：判不合格的 seed 记入 `shots.json` 的 `failed_seeds`，下次自动顺延，不会再用同一 seed 重出同一条坏片；旧片 + 旧听写都在时先用当前质检算法重判（不耗 GPU），通过就不重出。
@@ -108,6 +109,7 @@ python pipeline/bridge.py run-project <ep>/05_ComfyUI工作流/shots.json --i2v 
 1. 生成剪辑计划与分轮需求（自动本地预检 ≤2999 字符 / ≤10 附件；BGM、门头图自动从门店 `shared_assets/` 回退查找）：
    ```bash
    python pipeline/edit_plan.py <ep>/05_ComfyUI工作流/shots.json     # -> 06_剪映工程/rounds/
+   # 锁总长：python pipeline/edit_plan.py <ep>/05_ComfyUI工作流/shots.json --target-total 45
    ```
 2. 每轮三条命令，**verify FAIL 不进下一轮**（只针对 FAIL 项补一轮再导出验收）：
    ```bash

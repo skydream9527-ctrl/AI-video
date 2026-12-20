@@ -107,9 +107,20 @@ def _save_json(path: Path, data: dict) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def _slug(text: str) -> str:
-    cleaned = re.sub(r'[\\/:*?"<>|\s]+', "_", str(text or "").strip())
-    return cleaned.strip("_")[:24] or "untitled"
+def _slug(text: str, limit: int = 40) -> str:
+    cleaned = re.sub(r'[\\/:*?"<>|\s]+', "_", str(text or "").strip()).strip("_")
+    if len(cleaned) <= limit:
+        return cleaned or "untitled"
+    cut = cleaned[:limit].rstrip("_")
+    pairs = (("（", "）"), ("(", ")"), ("【", "】"), ("[", "]"))
+    changed = True
+    while changed and cut:
+        changed = False
+        for left, right in pairs:
+            if cut.count(left) > cut.count(right):
+                cut = cut[: cut.rfind(left)].rstrip("_")
+                changed = True
+    return cut or "untitled"
 
 
 def _locate_store_dir(path: Path) -> Path:
@@ -126,6 +137,31 @@ def _episode_dir_name(ep: dict) -> str:
     eid = str(ep.get("id") or "ep_00").strip()
     title = _slug(ep.get("title") or "")
     return f"{eid}_{title}" if title and not eid.endswith(title) else eid
+
+
+def _resolve_episode_dir(camp_dir: Path, ep: dict) -> Path:
+    """优先用当前 slug 目录；旧目录（例如 24 字截断、括号未闭合）已存在时继续沿用。"""
+    episodes = camp_dir / "episodes"
+    canonical = episodes / _episode_dir_name(ep)
+    if canonical.is_dir():
+        return canonical
+    eid = str(ep.get("id") or "").strip()
+    if not eid or not episodes.is_dir():
+        return canonical
+    matches = [
+        p for p in episodes.iterdir()
+        if p.is_dir() and (p.name == eid or p.name.startswith(f"{eid}_"))
+    ]
+    if not matches:
+        return canonical
+    populated = [
+        p for p in matches
+        if (p / "episode.json").is_file()
+        or (p / "05_ComfyUI工作流" / "shots.json").is_file()
+    ]
+    chosen = populated or matches
+    chosen.sort(key=lambda p: p.name)
+    return chosen[0]
 
 
 # ---------- 1. 初始化战役 ----------
@@ -344,7 +380,7 @@ def scaffold_episodes(plan_path: Path) -> list[dict]:
     created: list[dict] = []
 
     for idx, ep in enumerate(plan.get("episodes") or [], 1):
-        ep_dir = camp_dir / "episodes" / _episode_dir_name(ep)
+        ep_dir = _resolve_episode_dir(camp_dir, ep)
         init_episode_dirs(ep_dir, title=ep.get("title"))
         ep_json_path = ep_dir / "episode.json"
         if ep_json_path.is_file():
@@ -438,7 +474,9 @@ def _build_audio_prompt(shot: dict, char_map: dict[str, dict], pacing_meta: dict
         "Every Chinese syllable pronounced clearly, no slurring, no long pauses. "
         "Lips move in sync with the words, natural mouth articulation. "
         "COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, "
-        "no gibberish, no third voice, no whispering, no voice-over."
+        "no gibberish, no third voice, no whispering, no voice-over. "
+        "After the last line, every speaker closes their mouth and stays silent until the clip ends; "
+        "the remaining seconds are ambience only."
     )
     parts.append(f"Only very low-level ambience underneath: {ambience}.")
     parts.append(no_extras)
@@ -540,6 +578,17 @@ def compile_episode(episode_path: Path) -> dict:
 
     characters_dict = {cid: str(char_map[cid].get("lock") or "").strip() for cid in used_cids if char_map[cid].get("lock")}
     seed_base = int(ep.get("seed_base") or 20262000)
+    spec = dict(DEFAULT_H3_SPEC)
+    prev_shots = ep_dir / "05_ComfyUI工作流" / "shots.json"
+    if prev_shots.is_file():
+        try:
+            prev = json.loads(prev_shots.read_text(encoding="utf-8-sig"))
+            if isinstance(prev.get("spec"), dict) and prev["spec"]:
+                spec = dict(prev["spec"])
+        except Exception:
+            pass
+    if isinstance(ep.get("spec"), dict) and ep["spec"]:
+        spec.update(ep["spec"])
 
     compiled_shots: list[dict] = []
     story_scenes: list[dict] = []
@@ -584,8 +633,8 @@ def compile_episode(episode_path: Path) -> dict:
         compiled_shots.append({
             "id": sid,
             "title": str(sh.get("title") or sid),
-            "seconds": DEFAULT_H3_SPEC["seconds"],
-            "frames": DEFAULT_H3_SPEC["frames"],
+            "seconds": spec["seconds"],
+            "frames": spec["frames"],
             "seed": int(sh.get("seed") or (seed_base + idx)),
             "speaker": " + ".join(speakers),
             "first_frame": first_frame_name,
@@ -638,7 +687,7 @@ def compile_episode(episode_path: Path) -> dict:
         "narrative_template": tpl,
         "require_storefront_opening": tpl_meta["require_storefront_opening"],
         "fact_guardrails": profile.get("fact_guardrails") or {},
-        "spec": dict(DEFAULT_H3_SPEC),
+        "spec": spec,
         "speedup": {
             "factor": factor,
             "tool": "pipeline/local_speedup.py",
@@ -660,7 +709,9 @@ def compile_episode(episode_path: Path) -> dict:
 
     # 写入 story_cards.json（适配本地 ComfyUI 生图与 link；3/4/6 镜直接用紧凑网格，避免多生无用格）
     n_beats = len(story_beats)
-    grid_size = n_beats if n_beats in (3, 4, 6, 9, 16) else (9 if n_beats <= 9 else 16)
+    if not (1 <= n_beats <= 16):
+        raise SystemExit(f"[compile] 本集 {n_beats} 镜，storyboard 网格只支持 1~16 镜")
+    grid_size = n_beats
     cards_out = ep_dir / "02_剧情卡" / "story_cards.json"
     cards_data = {
         "project": shots_data["project"],
@@ -688,6 +739,7 @@ def compile_episode(episode_path: Path) -> dict:
     review_out = ep_dir / "审阅单.md"
     review_md = render_episode_review(ep, shots_data, profile)
     review_out.write_text(review_md, encoding="utf-8")
+    _write_dialogue_sheet(ep_dir, ep, shots_data)
 
     errors, warnings = check_shots(shots_data, i2v=True)
     return {
@@ -698,6 +750,45 @@ def compile_episode(episode_path: Path) -> dict:
         "errors": errors,
         "warnings": warnings,
     }
+
+
+def _write_dialogue_sheet(ep_dir: Path, ep: dict, shots_data: dict) -> None:
+    """把编译后的台词同步到 01_需求与脚本/对话设计.md，避免审阅单与执行数据源漂移。"""
+    rows = [
+        "# 对话设计",
+        "",
+        "| 镜头 | 说话人 | 台词 | 情绪/语速 | 预计时间 | 备注 |",
+        "|---|---|---|---|---|---|",
+    ]
+    ep_shots = {str(s.get("id")): s for s in (ep.get("shots") or []) if isinstance(s, dict)}
+    for sh in shots_data.get("shots") or []:
+        src = ep_shots.get(str(sh.get("id")), {})
+        dialogues = src.get("dialogues") or []
+        if not dialogues and not (sh.get("lines") or []):
+            rows.append(f"| {sh['id']} |  | （纯画面无台词） |  |  |  |")
+            continue
+        if dialogues:
+            for d in dialogues:
+                rows.append(
+                    f"| {sh['id']} | {d.get('speaker_id') or ''} | {d.get('text') or ''} | "
+                    f"{d.get('tone') or ''} | {d.get('start_s', '')}–{d.get('end_s', '')}s |  |"
+                )
+        else:
+            for line in sh.get("lines") or []:
+                rows.append(f"| {sh['id']} | {sh.get('speaker') or ''} | {line} |  |  |  |")
+    rows += [
+        "",
+        "## 台词约束",
+        "",
+        "- 单句尽量不超过 12–14 个汉字；快节奏由后期变速完成，生成提示词不要求模型“加速念”。",
+        "- 每句必须能对应明确说话人、口型动作和镜头时间。",
+        "- 不写无法由当前素材/模型稳定生成的复杂动作、文字或多人交互。",
+        "- 最终台词同步到 `05_ComfyUI工作流/shots.json` 的 `shots[].lines` 与 `audio_prompt`。",
+        "",
+    ]
+    out = ep_dir / "01_需求与脚本" / "对话设计.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("\n".join(rows), encoding="utf-8")
 
 
 def render_episode_review(ep: dict, shots_data: dict, profile: dict) -> str:
@@ -734,6 +825,57 @@ def render_episode_review(ep: dict, shots_data: dict, profile: dict) -> str:
 
 # ---------- 6. 战役全局进度看板 ----------
 
+def _qa_verdict(path: Path) -> str | None:
+    if not path.is_file():
+        return None
+    try:
+        return str(_load_json(path).get("verdict") or "")
+    except Exception:
+        return None
+
+
+def _latest_run_verdict(ep_dir: Path, shot_id: str) -> str | None:
+    runs = ep_dir / "05_ComfyUI工作流" / "runs"
+    if not runs.is_dir():
+        return None
+    latest = None
+    for run_json in sorted(runs.glob("*/run.json")):
+        try:
+            data = _load_json(run_json)
+        except Exception:
+            continue
+        for item in data.get("shots") or []:
+            if item.get("id") == shot_id and item.get("verdict"):
+                latest = str(item["verdict"])
+    return latest
+
+
+def _shot_qa_passed(ep_dir: Path, shot_id: str, idx: int, fast: bool) -> bool:
+    """Windows 看 mp4+asr；媒体不进 git 时回退 run.json / 通过版 sheet.jpg。"""
+    if fast:
+        qa = ep_dir / "03_分镜" / "qa" / f"fast_{idx:02d}.asr.json"
+        sheet = ep_dir / "03_分镜" / "qa" / f"fast_{idx:02d}_sheet.jpg"
+    else:
+        qa = ep_dir / "03_分镜" / "qa" / f"{shot_id}.asr.json"
+        sheet = ep_dir / "03_分镜" / "qa" / f"{shot_id}_sheet.jpg"
+    if _qa_verdict(qa) == "pass":
+        return True
+    if sheet.is_file() and not fast:
+        return True
+    return (not fast) and _latest_run_verdict(ep_dir, shot_id) == "pass"
+
+
+def _episode_delivered(ep_dir: Path) -> bool:
+    deliver = ep_dir / "07_交付"
+    if deliver.is_dir() and (any(deliver.glob("*.mp4")) or (deliver / "质检报告.md").is_file()
+                             or (deliver / "README.md").is_file()):
+        return True
+    verify = ep_dir / "06_剪映工程" / "rounds" / "r04_verify.md"
+    if verify.is_file() and "PASS" in verify.read_text(encoding="utf-8"):
+        return True
+    return False
+
+
 def campaign_status(plan_path: Path) -> list[dict]:
     plan_path = plan_path.resolve()
     plan = _load_json(plan_path)
@@ -741,7 +883,7 @@ def campaign_status(plan_path: Path) -> list[dict]:
     rows: list[dict] = []
 
     for ep in plan.get("episodes") or []:
-        ep_dir = camp_dir / "episodes" / _episode_dir_name(ep)
+        ep_dir = _resolve_episode_dir(camp_dir, ep)
         shots_path = ep_dir / "05_ComfyUI工作流" / "shots.json"
         has_episode = (ep_dir / "episode.json").is_file()
         compiled = shots_path.is_file()
@@ -756,19 +898,25 @@ def campaign_status(plan_path: Path) -> list[dict]:
             for idx, s in enumerate(shots, 1):
                 sid = s.get("id") or f"shot_{idx:02d}"
                 ff = s.get("first_frame") or ""
-                if ff and ((ep_dir / "02_素材" / "first_frames" / ff).is_file() or (ep_dir / "02_素材" / ff).is_file()):
+                ff_candidates = [
+                    ep_dir / "02_素材" / "first_frames" / ff,
+                    ep_dir / "02_素材" / ff,
+                    ep_dir / "02_素材" / "first_frames" / f"{sid}_firstframe.jpg",
+                ]
+                if any(p.is_file() for p in ff_candidates if p.name):
                     ff_ready += 1
-                qa_src = ep_dir / "03_分镜" / "qa" / f"{sid}.asr.json"
-                if (ep_dir / "04_切片视频" / f"{sid}.mp4").is_file() and qa_src.is_file():
-                    if _load_json(qa_src).get("verdict") == "pass":
-                        src_pass += 1
-                qa_fast = ep_dir / "03_分镜" / "qa" / f"fast_{idx:02d}.asr.json"
-                if (ep_dir / "04_切片视频" / "fast" / f"fast_{idx:02d}.mp4").is_file() and qa_fast.is_file():
-                    if _load_json(qa_fast).get("verdict") == "pass":
-                        fast_pass += 1
+                if _shot_qa_passed(ep_dir, sid, idx, fast=False):
+                    src_pass += 1
+                if _shot_qa_passed(ep_dir, sid, idx, fast=True):
+                    fast_pass += 1
 
-        jy_req = (ep_dir / "06_剪映工程" / "jianying_request.json").is_file()
-        delivered = any((ep_dir / "07_交付").glob("*.mp4")) if (ep_dir / "07_交付").is_dir() else False
+        rounds = ep_dir / "06_剪映工程" / "rounds"
+        jy_req = (
+            (ep_dir / "06_剪映工程" / "jianying_request.json").is_file()
+            or (rounds / "r01_request.json").is_file()
+            or (rounds / "r04_verify.json").is_file()
+        )
+        delivered = _episode_delivered(ep_dir)
         rows.append({
             "id": ep["id"],
             "title": ep.get("title", ""),
@@ -854,7 +1002,7 @@ def main() -> None:
         camp_dir = pp.parent
         failed = 0
         for ep in plan.get("episodes") or []:
-            ep_file = camp_dir / "episodes" / _episode_dir_name(ep) / "episode.json"
+            ep_file = _resolve_episode_dir(camp_dir, ep) / "episode.json"
             if not ep_file.is_file():
                 print(f"[compile-all] 跳过 {ep['id']}：缺少 episode.json")
                 continue
