@@ -1,0 +1,88 @@
+{
+  "round": "r04c",
+  "title": "音量与BGM收口",
+  "mode": "followup",
+  "name": "顺风顺水休闲洗浴 · ep_12 侏罗纪首泡·恐龙冲进浴场",
+  "prompt_file": "r04c_音量与BGM收口.md",
+  "attachments": [
+    {
+      "path": "E:\\video\\_sync\\AI-video\\stores\\顺风顺水休闲洗浴\\shared_assets\\BGM_剪映素材库_轻柔纯音乐.mp3",
+      "name": "BGM_剪映素材库_轻柔纯音乐.mp3"
+    }
+  ],
+  "export_title": "ep_12_侏罗纪首泡·恐龙冲进浴场_r04c",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 41.167,
+    "transitions": [
+      7.875,
+      15.75,
+      23.625,
+      31.5
+    ],
+    "tail": {
+      "start": 39.067,
+      "end": 41.167
+    },
+    "subtitles": [
+      {
+        "start": 1.87,
+        "end": 4.34,
+        "text": "侏罗纪太冷，／我来泡个澡"
+      },
+      {
+        "start": 4.44,
+        "end": 6.34,
+        "text": "跑快点，水要凉了"
+      },
+      {
+        "start": 9.7,
+        "end": 12.3,
+        "text": "闻到热水味，／就在前面"
+      },
+      {
+        "start": 12.7,
+        "end": 15.3,
+        "text": "这腿，跑了两亿年"
+      },
+      {
+        "start": 17.55,
+        "end": 20.2,
+        "text": "这服务，／比侏罗纪周到"
+      },
+      {
+        "start": 20.55,
+        "end": 23.4,
+        "text": "毛巾一递，／像回自己家"
+      },
+      {
+        "start": 25.97,
+        "end": 28.4,
+        "text": "前台一指，／直奔热水"
+      },
+      {
+        "start": 28.85,
+        "end": 31.3,
+        "text": "这流程，／比迁徙还顺"
+      },
+      {
+        "start": 33.75,
+        "end": 36.0,
+        "text": "泡到尾巴都软了"
+      },
+      {
+        "start": 36.55,
+        "end": 38.9,
+        "text": "真不想回侏罗纪了"
+      }
+    ],
+    "tail_subtitle": {
+      "start": 39.375,
+      "end": 41.375,
+      "text": "顺风顺水 ·／ 侏罗纪都来泡"
+    },
+    "bgm": true
+  }
+}

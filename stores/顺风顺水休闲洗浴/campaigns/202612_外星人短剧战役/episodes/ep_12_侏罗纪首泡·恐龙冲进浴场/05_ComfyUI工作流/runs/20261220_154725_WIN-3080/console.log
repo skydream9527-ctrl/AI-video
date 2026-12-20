@@ -1,0 +1,41 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 第 1 次生成，seed 20263201
+[run] 已提交 prompt_id=1bbc670e-45fb-4596-9593-0fde570f76ec
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_12_侏罗纪首泡·恐龙冲进浴场\04_切片视频\shot_01_00007_.mp4 (6607598 bytes)
+[run-project]   2.45–5.45  猪逻辑太冷,我来泡个澡。
+[run-project]   5.45–8.45  跑快点,水要凉了。
+[run-project] shot_02 seed 20263203 已判不合格过，顺延到 20263204
+[run-project] shot_02 第 1 次生成，seed 20263204
+[run] 已提交 prompt_id=7e1b810a-dde9-4461-859a-36c65268cc57
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_12_侏罗纪首泡·恐龙冲进浴场\04_切片视频\shot_02_00010_.mp4 (4627066 bytes)
+[run-project]   2.70–5.70  闻到热水位,就在前面。
+[run-project]   6.70–9.70  这腿跑了两亿年。
+[run-project] shot_03 第 1 次生成，seed 20263203
+[run] 已提交 prompt_id=e50259f9-d089-4762-ab81-422e07c9f3be
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_12_侏罗纪首泡·恐龙冲进浴场\04_切片视频\shot_03_00003_.mp4 (3448819 bytes)
+[run-project]   2.67–10.07  这服务比诸罗记周到,毛巾一地向回自己家。
+[run-project] shot_04 第 1 次生成，seed 20263204
+[run] 已提交 prompt_id=427f672e-0f00-49b9-89c8-fa80481e69d2
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_12_侏罗纪首泡·恐龙冲进浴场\04_切片视频\shot_04_00002_.mp4 (2678471 bytes)
+[run-project]   3.44–6.44  前台一指,直奔热水。
+[run-project]   7.44–10.44  这流程比千喜还顺。
+[run-project] shot_05 第 1 次生成，seed 20263205
+[run] 已提交 prompt_id=e2e0211f-b0b3-4e31-ac0d-b3158c3c5271
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_12_侏罗纪首泡·恐龙冲进浴场\04_切片视频\shot_05_00002_.mp4 (3109775 bytes)
+[run-project]   3.25–9.66  泡到尾巴都软了﹐真不想回诸逻辑了﹐
+[speedup] shot_01.mp4 -> fast_01.mp4  factor=1.3  6797577 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_12_侏罗纪首泡·恐龙冲进浴场\04_切片视频\fast\fast_01.mp4
+[speedup] shot_02.mp4 -> fast_02.mp4  factor=1.3  4684330 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_12_侏罗纪首泡·恐龙冲进浴场\04_切片视频\fast\fast_02.mp4
+[speedup] shot_03.mp4 -> fast_03.mp4  factor=1.3  3449578 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_12_侏罗纪首泡·恐龙冲进浴场\04_切片视频\fast\fast_03.mp4
+[speedup] shot_04.mp4 -> fast_04.mp4  factor=1.3  2854524 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_12_侏罗纪首泡·恐龙冲进浴场\04_切片视频\fast\fast_04.mp4
+[speedup] shot_05.mp4 -> fast_05.mp4  factor=1.3  3514478 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_12_侏罗纪首泡·恐龙冲进浴场\04_切片视频\fast\fast_05.mp4
+[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_12_侏罗纪首泡·恐龙冲进浴场\05_ComfyUI工作流\shots.json

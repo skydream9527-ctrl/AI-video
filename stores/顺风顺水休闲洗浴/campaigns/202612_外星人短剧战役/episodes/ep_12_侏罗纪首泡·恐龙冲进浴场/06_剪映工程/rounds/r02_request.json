@@ -1,0 +1,39 @@
+{
+  "round": "r02",
+  "title": "字号校准",
+  "mode": "followup",
+  "name": "顺风顺水休闲洗浴 · ep_12 侏罗纪首泡·恐龙冲进浴场",
+  "prompt_file": "r02_字号校准.md",
+  "attachments": [],
+  "export_title": "ep_12_侏罗纪首泡·恐龙冲进浴场_r02",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 41.375,
+    "transitions": [
+      7.875,
+      15.75,
+      23.625,
+      31.5
+    ],
+    "tail": {
+      "start": 39.375,
+      "end": 41.375
+    },
+    "subtitles": [
+      {
+        "start": 1.87,
+        "end": 4.34,
+        "text": "侏罗纪太冷，／我来泡个澡"
+      },
+      {
+        "start": 9.7,
+        "end": 12.3,
+        "text": "闻到热水味，／就在前面"
+      }
+    ],
+    "tail_subtitle": null,
+    "bgm": false
+  }
+}

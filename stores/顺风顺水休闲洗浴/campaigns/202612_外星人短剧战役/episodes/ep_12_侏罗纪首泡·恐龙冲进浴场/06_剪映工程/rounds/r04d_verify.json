@@ -1,0 +1,115 @@
+{
+  "round": "r04d",
+  "video": "E:\\video\\_sync\\AI-video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_外星人短剧战役\\episodes\\ep_12_侏罗纪首泡·恐龙冲进浴场\\07_交付\\剪映轮次\\ep_12_侏罗纪首泡·恐龙冲进浴场_r04d_1220_173019.mp4",
+  "baseline": "E:\\video\\_sync\\AI-video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_外星人短剧战役\\episodes\\ep_12_侏罗纪首泡·恐龙冲进浴场\\07_交付\\剪映轮次\\ep_12_侏罗纪首泡·恐龙冲进浴场_r01_1220_171524.mp4",
+  "verdict": "PASS",
+  "info": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24.0,
+    "has_audio": true,
+    "duration": 41.208
+  },
+  "results": [
+    {
+      "item": "spec",
+      "verdict": "OK",
+      "detail": "720x1280 24.0fps 音轨=有"
+    },
+    {
+      "item": "duration",
+      "verdict": "OK",
+      "detail": "实测 41.21s，计划 41.17s（差 +0.04s）"
+    },
+    {
+      "item": "cut@7.88s",
+      "verdict": "OK",
+      "detail": "OK  {'baseline_luma': 108.7, 'min_near_cut': 84.0, 'ydif_peak': 14.9, 'elevated_frames': 13}"
+    },
+    {
+      "item": "cut@15.75s",
+      "verdict": "OK",
+      "detail": "OK  {'baseline_luma': 109.2, 'min_near_cut': 103.7, 'ydif_peak': 14.3, 'elevated_frames': 9}"
+    },
+    {
+      "item": "cut@23.62s",
+      "verdict": "OK",
+      "detail": "OK  {'baseline_luma': 106.9, 'min_near_cut': 103.3, 'ydif_peak': 13.6, 'elevated_frames': 4}"
+    },
+    {
+      "item": "cut@31.50s",
+      "verdict": "OK",
+      "detail": "OK  {'baseline_luma': 99.6, 'min_near_cut': 98.4, 'ydif_peak': 13.1, 'elevated_frames': 4}"
+    },
+    {
+      "item": "tail",
+      "verdict": "OK",
+      "detail": "OK {'median_luma': 95.0, 'min': 91.0, 'max': 95.0}"
+    },
+    {
+      "item": "sub01@3.10s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=18933 行结构=[(885, 960, 75), (986, 1061, 75)] 期望「侏罗纪太冷，／我来泡个澡」 条带图 strip_01_t003.10.jpg"
+    },
+    {
+      "item": "sub02@5.39s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=8827 行结构=[(942, 1004, 62)] 期望「跑快点，水要凉了」 条带图 strip_02_t005.39.jpg"
+    },
+    {
+      "item": "sub03@11.00s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=18919 行结构=[(885, 961, 76), (986, 1060, 74)] 期望「闻到热水味，／就在前面」 条带图 strip_03_t011.00.jpg"
+    },
+    {
+      "item": "sub04@14.00s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=8801 行结构=[(943, 1004, 61)] 期望「这腿，跑了两亿年」 条带图 strip_04_t014.00.jpg"
+    },
+    {
+      "item": "sub05@18.88s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=18430 行结构=[(887, 960, 73), (986, 1060, 74)] 期望「这服务，／比侏罗纪周到」 条带图 strip_05_t018.88.jpg"
+    },
+    {
+      "item": "sub06@21.98s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=16706 行结构=[(886, 960, 74), (986, 1060, 74)] 期望「毛巾一递，／像回自己家」 条带图 strip_06_t021.98.jpg"
+    },
+    {
+      "item": "sub07@27.18s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=15038 行结构=[(885, 960, 75), (985, 1060, 75)] 期望「前台一指，／直奔热水」 条带图 strip_07_t027.18.jpg"
+    },
+    {
+      "item": "sub08@30.08s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=16455 行结构=[(887, 960, 73), (986, 1060, 74)] 期望「这流程，／比迁徙还顺」 条带图 strip_08_t030.08.jpg"
+    },
+    {
+      "item": "sub09@34.88s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=12120 行结构=[(938, 1008, 70)] 期望「泡到尾巴都软了」 条带图 strip_09_t034.88.jpg"
+    },
+    {
+      "item": "sub10@37.72s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=10012 行结构=[(942, 1004, 62)] 期望「真不想回侏罗纪了」 条带图 strip_10_t037.72.jpg"
+    },
+    {
+      "item": "tail_sub11@40.38s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=19005 行结构=[(704, 755, 51), (780, 856, 76)] 期望「顺风顺水 ·／ 侏罗纪都来泡」 条带图 strip_11_t040.38.jpg"
+    },
+    {
+      "item": "peak",
+      "verdict": "OK",
+      "detail": "峰值 -1.8dB（上限 -1.5dB）"
+    },
+    {
+      "item": "bgm",
+      "verdict": "OK",
+      "detail": "尾卡区间平均音量 -47.3dB（> -50.0dB 视为 BGM 在位）；是否好听需人工听"
+    }
+  ]
+}

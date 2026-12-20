@@ -1,0 +1,111 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "z_image_turbo_bf16.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_4b.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "cinematic realistic fantasy comedy with a consistent humanoid dinosaur guest, vertical 9:16 composition, natural scale and skin texture, warm Jurassic forest greens transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark Scene: A dense prehistoric Jurassic forest with giant ferns, huge cycads and towering mossy conifer trunks, warm golden morning light cutting through low mist, wet dark green ground, completely empty of any other creature, vertical 9:16 composition Character dino_guest (大角（人形恐龙）): Dino Guest: a tall upright humanoid dinosaur about two meters tall with realistic olive-green and warm brown scales, a broad friendly reptilian head with a blunt rounded snout, large expressive amber eyes, small rounded horn ridges above the brow, a row of soft rounded dorsal ridges running from the neck down the back and along one long thick dinosaur tail, strong arms and legs with three rounded fingers, no wings, no extra heads, no extra tails, no extra limbs, no sharp spikes other than the soft dorsal ridges, no armor, no lettering on clothing; keep identical scale colors, head shape, eye color and tail length in every shot; wardrobe follows the scene. Character dino_guest wardrobe: plain light grey cotton bathrobe, same as the regular guest Shot: full-body tracking shot. Composition: vertical 9:16 full-body shot of exactly one humanoid dinosaur bursting out of giant ferns toward the camera, his long thick dinosaur tail swinging behind him. Action: The single humanoid dinosaur, wearing a plain light grey cotton bathrobe, crashes through the giant ferns at a full run, wet leaves flying, his long thick dinosaur tail whipping behind him. He glances directly at the camera and speaks one short line with breathless comic urgency, not talking to anyone else. Exactly one dinosaur in the entire shot; no other dinosaurs, no humans, no animals, no birds, no background creatures.. Emotion: natural. no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers"
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers"
+    }
+  },
+  "13": {
+    "class_type": "ModelSamplingAuraFlow",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "shift": 3.0
+    }
+  },
+  "6": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 544,
+      "height": 960,
+      "batch_size": 1
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "13",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 20263251,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 1.0
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "storyboard/cell_01"
+    }
+  }
+}

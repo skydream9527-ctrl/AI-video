@@ -1,0 +1,386 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_12 侏罗纪首泡·恐龙冲进浴场",
+  "speedup_factor": 1.3,
+  "opening_card": null,
+  "segments": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 7.875,
+      "duration": 7.875
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 7.875,
+      "end": 15.75,
+      "duration": 7.875
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 15.75,
+      "end": 23.625,
+      "duration": 7.875
+    },
+    {
+      "id": "shot_04",
+      "file": "fast_04.mp4",
+      "start": 23.625,
+      "end": 31.5,
+      "duration": 7.875
+    },
+    {
+      "id": "shot_05",
+      "file": "fast_05.mp4",
+      "start": 31.5,
+      "end": 39.375,
+      "duration": 7.875
+    }
+  ],
+  "transitions": [
+    {
+      "time": 7.875,
+      "duration": 0.15
+    },
+    {
+      "time": 15.75,
+      "duration": 0.15
+    },
+    {
+      "time": 23.625,
+      "duration": 0.15
+    },
+    {
+      "time": 31.5,
+      "duration": 0.15
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 1.87,
+      "end": 4.34,
+      "lines": [
+        "侏罗纪太冷，",
+        "我来泡个澡"
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "start": 4.44,
+      "end": 6.34,
+      "lines": [
+        "跑快点，水要凉了"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 9.7,
+      "end": 12.3,
+      "lines": [
+        "闻到热水味，",
+        "就在前面"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 12.7,
+      "end": 15.3,
+      "lines": [
+        "这腿，跑了两亿年"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 17.55,
+      "end": 20.2,
+      "lines": [
+        "这服务，",
+        "比侏罗纪周到"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 20.55,
+      "end": 23.4,
+      "lines": [
+        "毛巾一递，",
+        "像回自己家"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 25.97,
+      "end": 28.4,
+      "lines": [
+        "前台一指，",
+        "直奔热水"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 28.85,
+      "end": 31.3,
+      "lines": [
+        "这流程，",
+        "比迁徙还顺"
+      ]
+    },
+    {
+      "shot": "shot_05",
+      "start": 33.75,
+      "end": 36.0,
+      "lines": [
+        "泡到尾巴都软了"
+      ]
+    },
+    {
+      "shot": "shot_05",
+      "start": 36.55,
+      "end": 38.9,
+      "lines": [
+        "真不想回侏罗纪了"
+      ]
+    }
+  ],
+  "bgm": {
+    "start": 0,
+    "end": 41.375,
+    "volume_db": -26,
+    "fade_out": 0.4
+  },
+  "tail_card": {
+    "file": "门头尾卡_720x1280.jpg",
+    "start": 39.375,
+    "end": 41.375,
+    "dissolve": 0.3,
+    "subtitle": [
+      "顺风顺水 ·",
+      " 侏罗纪都来泡"
+    ]
+  },
+  "total": 41.375,
+  "name": "ep_12_侏罗纪首泡·恐龙冲进浴场",
+  "display_name": "顺风顺水休闲洗浴 · ep_12 侏罗纪首泡·恐龙冲进浴场",
+  "rounds": [
+    {
+      "id": "r01",
+      "title": "画面骨架",
+      "mode": "new",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 41.375,
+        "transitions": [
+          7.875,
+          15.75,
+          23.625,
+          31.5
+        ],
+        "tail": {
+          "start": 39.375,
+          "end": 41.375
+        },
+        "subtitles": [],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r02",
+      "title": "字号校准",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 41.375,
+        "transitions": [
+          7.875,
+          15.75,
+          23.625,
+          31.5
+        ],
+        "tail": {
+          "start": 39.375,
+          "end": 41.375
+        },
+        "subtitles": [
+          {
+            "start": 1.87,
+            "end": 4.34,
+            "text": "侏罗纪太冷，／我来泡个澡"
+          },
+          {
+            "start": 9.675,
+            "end": 13.075,
+            "text": "闻到热水味，／就在前面"
+          }
+        ],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r03",
+      "title": "字幕补齐",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 41.375,
+        "transitions": [
+          7.875,
+          15.75,
+          23.625,
+          31.5
+        ],
+        "tail": {
+          "start": 39.375,
+          "end": 41.375
+        },
+        "subtitles": [
+          {
+            "start": 1.87,
+            "end": 4.34,
+            "text": "侏罗纪太冷，／我来泡个澡"
+          },
+          {
+            "start": 4.44,
+            "end": 6.34,
+            "text": "跑快点，水要凉了"
+          },
+          {
+            "start": 9.675,
+            "end": 13.075,
+            "text": "闻到热水味，／就在前面"
+          },
+          {
+            "start": 12.675,
+            "end": 15.75,
+            "text": "这腿，跑了两亿年"
+          },
+          {
+            "start": 17.55,
+            "end": 20.95,
+            "text": "这服务，／比侏罗纪周到"
+          },
+          {
+            "start": 20.55,
+            "end": 23.625,
+            "text": "毛巾一递，／像回自己家"
+          },
+          {
+            "start": 25.965,
+            "end": 28.865,
+            "text": "前台一指，／直奔热水"
+          },
+          {
+            "start": 28.465,
+            "end": 31.365,
+            "text": "这流程，／比迁徙还顺"
+          },
+          {
+            "start": 33.75,
+            "end": 36.483,
+            "text": "泡到尾巴都软了"
+          },
+          {
+            "start": 36.083,
+            "end": 39.15,
+            "text": "真不想回侏罗纪了"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 39.375,
+          "end": 41.375,
+          "text": "顺风顺水 ·／ 侏罗纪都来泡"
+        },
+        "bgm": false
+      }
+    },
+    {
+      "id": "r04",
+      "title": "BGM",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 41.375,
+        "transitions": [
+          7.875,
+          15.75,
+          23.625,
+          31.5
+        ],
+        "tail": {
+          "start": 39.375,
+          "end": 41.375
+        },
+        "subtitles": [
+          {
+            "start": 1.87,
+            "end": 4.34,
+            "text": "侏罗纪太冷，／我来泡个澡"
+          },
+          {
+            "start": 4.44,
+            "end": 6.34,
+            "text": "跑快点，水要凉了"
+          },
+          {
+            "start": 9.675,
+            "end": 13.075,
+            "text": "闻到热水味，／就在前面"
+          },
+          {
+            "start": 12.675,
+            "end": 15.75,
+            "text": "这腿，跑了两亿年"
+          },
+          {
+            "start": 17.55,
+            "end": 20.95,
+            "text": "这服务，／比侏罗纪周到"
+          },
+          {
+            "start": 20.55,
+            "end": 23.625,
+            "text": "毛巾一递，／像回自己家"
+          },
+          {
+            "start": 25.965,
+            "end": 28.865,
+            "text": "前台一指，／直奔热水"
+          },
+          {
+            "start": 28.465,
+            "end": 31.365,
+            "text": "这流程，／比迁徙还顺"
+          },
+          {
+            "start": 33.75,
+            "end": 36.483,
+            "text": "泡到尾巴都软了"
+          },
+          {
+            "start": 36.083,
+            "end": 39.15,
+            "text": "真不想回侏罗纪了"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 39.375,
+          "end": 41.375,
+          "text": "顺风顺水 ·／ 侏罗纪都来泡"
+        },
+        "bgm": true
+      }
+    }
+  ]
+}

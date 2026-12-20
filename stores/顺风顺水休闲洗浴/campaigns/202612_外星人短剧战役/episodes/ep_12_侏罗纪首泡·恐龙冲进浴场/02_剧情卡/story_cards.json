@@ -1,0 +1,161 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_12 侏罗纪首泡·恐龙冲进浴场",
+  "grid": 6,
+  "seed_base": 20263200,
+  "narrative_template": "hook_first",
+  "speedup": {
+    "factor": 1.3,
+    "tool": "pipeline/local_speedup.py",
+    "method": "setpts=PTS/1.3 + atempo=1.3 (pitch-preserving) + scale to 720x1280"
+  },
+  "style": "cinematic realistic fantasy comedy with a consistent humanoid dinosaur guest, vertical 9:16 composition, natural scale and skin texture, warm Jurassic forest greens transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark",
+  "negative": "no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers",
+  "characters": [
+    {
+      "id": "dino_guest",
+      "name": "大角（人形恐龙）",
+      "lock": "Dino Guest: a tall upright humanoid Tyrannosaurus about two meters tall with realistic olive-green and warm brown scales, a broad heavy Tyrannosaurus-like skull with a wide blunt snout and powerful jaws, large expressive amber eyes, small rounded horn ridges above the brow, a thick muscular neck, a row of soft rounded dorsal ridges running from the neck down the back and along one long thick dinosaur tail, strong arms and legs with three rounded fingers, no wings, no feathers, no extra heads, no extra tails, no extra limbs, no sharp spikes other than the soft dorsal ridges, no beak, no dome-shaped skull, no elongated narrow skull, no armor, no lettering on clothing; keep identical broad skull shape, scale colors, eye color and long thick tail in every shot; wardrobe follows the scene. ",
+      "wardrobe": "plain light grey cotton bathrobe, same as the regular guest"
+    },
+    {
+      "id": "regular_guest",
+      "name": "老周（懂行老客）",
+      "lock": "Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the alien visitor"
+    },
+    {
+      "id": "front_desk",
+      "name": "店员",
+      "lock": "Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform. ",
+      "wardrobe": "dark charcoal short-sleeve staff uniform with small stand collar"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_01",
+      "name": "侏罗纪原始森林 / 晨雾",
+      "lock": "A dense prehistoric Jurassic forest with giant ferns, huge cycads and towering mossy conifer trunks, warm golden morning light cutting through low mist, wet dark green ground, completely empty of any other creature, vertical 9:16 composition",
+      "ref_photo": ""
+    },
+    {
+      "id": "scene_02",
+      "name": "傍晚山坡 / 远处城市天际线",
+      "lock": "A wide empty grassy hillside at dusk overlooking a distant softly glowing city skyline, warm golden sky, low mist, completely deserted with no people, no vehicles and no signboards, vertical 9:16 composition",
+      "ref_photo": ""
+    },
+    {
+      "id": "scene_03",
+      "name": "浴场玻璃门入口 / 无字",
+      "lock": "A warm contemporary bathhouse glass entrance with plain dark metal door frames, completely blank glass and walls, warm amber interior light, no signs or notices anywhere, vertical 9:16 composition",
+      "ref_photo": ""
+    },
+    {
+      "id": "scene_04",
+      "name": "暖木前台大堂",
+      "lock": "The real warm contemporary bathhouse lobby from the supplied photo, pale wood lattice ceiling, beige stone front desk, warm amber wall lamps and blank landscape artwork, vertical 9:16 composition",
+      "ref_photo": "photo_05_20261213-182422.jpg"
+    },
+    {
+      "id": "scene_05",
+      "name": "蓝色马赛克大浴池",
+      "lock": "An extreme close-up above the blue mosaic pool water inside a warm bathhouse, steam rising, plain pale tiled wall behind, completely deserted with no people, vertical 9:16 composition",
+      "ref_photo": ""
+    }
+  ],
+  "beats": [
+    {
+      "cell": 1,
+      "shot": "shot_01",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_t2i",
+      "ref_image": "",
+      "denoise": 1.0,
+      "scene": "scene_01",
+      "characters": [
+        "dino_guest"
+      ],
+      "shot_type": "rear three-quarter tracking shot",
+      "composition": "vertical 9:16 rear three-quarter full-body shot of exactly one humanoid dinosaur running away from the camera through giant ferns, wearing a plain light grey cotton bathrobe tied at the waist, his single long thick tail swinging toward the camera, head turned slightly back over his shoulder",
+      "action": "The single humanoid dinosaur, wearing a plain light grey cotton bathrobe, crashes through the giant ferns running away from the camera, wet leaves flying, his long thick dinosaur tail whipping toward the camera. He turns his head back over his shoulder toward the camera and speaks two short lines with breathless comic urgency, not talking to anyone else. Exactly one dinosaur in the entire shot; no other dinosaurs, no humans, no animals, no birds, no background creatures.",
+      "dialogue": "侏罗纪太冷，我来泡个澡 / 跑快点，水要凉了"
+    },
+    {
+      "cell": 2,
+      "shot": "shot_02",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_t2i",
+      "ref_image": "",
+      "denoise": 1.0,
+      "scene": "scene_02",
+      "characters": [
+        "dino_guest"
+      ],
+      "shot_type": "rear tracking shot",
+      "composition": "vertical 9:16 full-body rear tracking shot of exactly one humanoid dinosaur running across the empty grassy hillside toward the distant city skyline, his long thick tail swinging toward the camera; completely deserted landscape",
+      "action": "The same humanoid dinosaur in the same plain light grey cotton bathrobe runs across the completely empty grassy hillside toward the distant warm city skyline, grass bending under his feet, his long thick dinosaur tail swinging prominently toward the camera. He turns his head back toward the camera and speaks one short line. The landscape is completely deserted: no people, no animals, no vehicles, no buildings with signs, no signboards, no banners, no text.",
+      "dialogue": "闻到热水味，就在前面 / 这腿，跑了两亿年"
+    },
+    {
+      "cell": 3,
+      "shot": "shot_03",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_t2i",
+      "ref_image": "",
+      "denoise": 1.0,
+      "scene": "scene_03",
+      "characters": [
+        "dino_guest",
+        "regular_guest"
+      ],
+      "shot_type": "over-the-shoulder wide two-shot",
+      "composition": "vertical 9:16 over-the-shoulder wide shot from behind the humanoid dinosaur at the glass entrance: his scaled back and long thick tail in the foreground, Lao Zhou facing the camera inside holding a folded white towel; exactly two figures",
+      "action": "Seen from behind, the humanoid dinosaur pushes through the glass door; his scaled back and long thick tail fill the foreground. Inside, Lao Zhou, the only human in the shot, faces the camera holding a folded white towel with a knowing smile and his mouth closed. The dinosaur turns his head back toward the camera and speaks one short line. Exactly two figures in total: one dinosaur and one human; no second man, no staff, no guests, no passers-by, no reflections of people.",
+      "dialogue": "这服务，比侏罗纪周到 / 毛巾一递，像回自己家"
+    },
+    {
+      "cell": 4,
+      "shot": "shot_04",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_05_20261213-182422.jpg",
+      "denoise": 0.62,
+      "scene": "scene_04",
+      "characters": [
+        "dino_guest",
+        "front_desk"
+      ],
+      "shot_type": "tight over-the-shoulder close-up",
+      "composition": "vertical 9:16 tight over-the-shoulder close-up at the front desk: the dinosaur's head and neck large on the left, exactly one female attendant's head and shoulders large on the right, both filling the frame, plain warm wall behind them; no space for any third person",
+      "action": "The camera looks over the dinosaur's shoulder: his scaled head and neck fill the left side, and exactly one female front desk attendant in a dark charcoal uniform fills the right side, pointing sideways with her mouth closed. A plain warm wall is behind them. The dinosaur turns his head toward the camera and speaks one short line. Only two figures in the entire frame: one dinosaur and one attendant; no male guest, no third person, no other staff, no background humans.",
+      "dialogue": "前台一指，直奔热水 / 这流程，比迁徙还顺"
+    },
+    {
+      "cell": 5,
+      "shot": "shot_05",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_t2i",
+      "ref_image": "",
+      "denoise": 1.0,
+      "scene": "scene_05",
+      "characters": [
+        "dino_guest"
+      ],
+      "shot_type": "extreme close-up",
+      "composition": "vertical 9:16 extreme close-up of the humanoid dinosaur's head and upper neck alone above the steaming blue mosaic water, filling most of the frame, plain pale tiled wall and steam behind; no humans, no tail",
+      "action": "The dinosaur's head and upper neck are alone above the steaming blue mosaic pool water, filling most of the frame. He sighs with deep satisfaction, closes his eyes for a moment, then speaks one short line directly to the camera. Exactly one dinosaur; no man, no woman, no bather, no staff, no person anywhere in the frame, no reflection of a person, no tail above the water.",
+      "dialogue": "泡到尾巴都软了 / 真不想回侏罗纪了"
+    }
+  ],
+  "t2i": {
+    "unet": "z_image_turbo_bf16.safetensors",
+    "clip": "qwen_3_4b.safetensors",
+    "clip_type": "lumina2",
+    "vae": "ae.safetensors",
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "res_multistep",
+    "scheduler": "simple",
+    "width": 544,
+    "height": 960
+  }
+}

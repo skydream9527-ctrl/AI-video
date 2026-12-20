@@ -1,0 +1,45 @@
+{
+  "run_id": "20261220_155106_WIN-3080",
+  "machine": "WIN-3080",
+  "hostname": "武装直升机",
+  "platform": "Windows 11",
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "commit": "cfa38aa",
+  "started_at": "2026-12-20T15:51:06",
+  "shots_path": "E:\\video\\_sync\\AI-video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_外星人短剧战役\\episodes\\ep_12_侏罗纪首泡·恐龙冲进浴场\\05_ComfyUI工作流\\shots.json",
+  "args": {
+    "i2v": true,
+    "only": [
+      "shot_02"
+    ],
+    "force": true,
+    "retry": 1,
+    "timeout": 5400,
+    "asr_model": "small",
+    "asr_device": "cpu",
+    "vad": true
+  },
+  "shots": [
+    {
+      "id": "shot_02",
+      "attempt": 1,
+      "seed": 20263204,
+      "prompt_id": "ac05ddac-404b-42f2-af89-554523fbafd4",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 8.042
+    }
+  ],
+  "speedup": [
+    {
+      "id": "shot_02",
+      "fast": "fast_02.mp4",
+      "factor": 1.3,
+      "verdict": "pass",
+      "duration": 6.25
+    }
+  ],
+  "status": "success",
+  "finished_at": "2026-12-20T16:01:30",
+  "elapsed_sec": 624.1
+}

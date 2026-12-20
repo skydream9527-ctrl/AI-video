@@ -1,0 +1,23 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 第 1 次生成，seed 20263201
+[run] 已提交 prompt_id=c1a6f200-c903-44a1-9515-1bd5bc8f295f
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_12_侏罗纪首泡·恐龙冲进浴场\04_切片视频\shot_01_00006_.mp4 (6607598 bytes)
+[run-project]   2.45–5.45  猪逻辑太冷,我来泡个澡。
+[run-project]   5.45–8.45  跑快点,水要凉了。
+[run-project] shot_02 第 1 次生成，seed 20263202
+[run] 已提交 prompt_id=c51274fb-665b-491b-9edd-87b2371ffa47
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_12_侏罗纪首泡·恐龙冲进浴场\04_切片视频\shot_02_00007_.mp4 (4392827 bytes)
+[run-project]   0.94–3.94  你理由热水味以前的隐蔽?
+[run-project]   3.94–7.94  啊,闻到热水味,我就在前面。
+[run-project]   7.94–9.94  这腿跑了两亿年。
+[run-project] shot_02 不通过：多出人声：0.94–4.30s「你理由热水味以前的隐蔽啊」
+[run-project] shot_02 多出人声 → 已在 audio_prompt 追加静默强约束并换 seed
+[run-project] shot_02 第 2 次生成，seed 20263203
+[run] 已提交 prompt_id=905d71f3-a784-468c-9285-160011ca906f
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_12_侏罗纪首泡·恐龙冲进浴场\04_切片视频\shot_02_00008_.mp4 (4133934 bytes)
+[run-project]   1.62–5.62  妈,卧的,闻到热水味儿就在前面。
+[run-project]   5.62–10.82  这腿跑了两亿年。
+[run-project] shot_02 不通过：多出人声：1.62–2.54s「妈卧的」

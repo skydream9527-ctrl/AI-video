@@ -1,0 +1,271 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_12 侏罗纪首泡·恐龙冲进浴场",
+  "version": "compiled-from-episode/v1",
+  "episode_id": "ep_12",
+  "narrative_template": "hook_first",
+  "require_storefront_opening": false,
+  "fact_guardrails": {
+    "confirmed_facts": [
+      "店名：顺风顺水休闲洗浴",
+      "70 分钟云舒意境 SPA（主商品/服务）",
+      "男士浴资含泡澡",
+      "专业技师手法（一人一床一技师）",
+      "蓝色马赛克大浴池",
+      "暖木 SPA 房与扇形灯",
+      "搓澡/按摩床",
+      "桑拿汗蒸",
+      "更衣柜与洗漱区",
+      "休息大厅山水墙",
+      "两百多",
+      "随时退",
+      "过期不怕",
+      "能送兄弟",
+      "团购",
+      "下班就能去",
+      "去了舍不得走"
+    ],
+    "forbidden_claims": [
+      "24小时营业",
+      "免费停车",
+      "全场五折",
+      "包治百病",
+      "祖传秘方",
+      "连锁加盟",
+      "充值返现",
+      "医保可用",
+      "五星级",
+      "米其林"
+    ],
+    "note": "仅可使用门店实拍、用户提供信息及已确认卖点；严禁编造地址、电话、营业时间或未核实价格优惠。"
+  },
+  "spec": {
+    "width": 544,
+    "height": 960,
+    "fps": 24,
+    "frames": 243,
+    "seconds": 10.125,
+    "steps": 8,
+    "scheduler": "simple",
+    "sampler": "res_multistep",
+    "diffusion_model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "text_encoder": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "video_vae": "minimax_h3_video_vae_fp16.safetensors",
+    "audio_vae": "minimax_h3_audio_vae_fp32.safetensors",
+    "turbo_lora": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors"
+  },
+  "speedup": {
+    "factor": 1.3,
+    "tool": "pipeline/local_speedup.py",
+    "method": "setpts=PTS/1.3 + atempo=1.3 (pitch-preserving) + scale to 720x1280"
+  },
+  "style": "cinematic realistic fantasy comedy with a consistent humanoid dinosaur guest, vertical 9:16 composition, natural scale and skin texture, warm Jurassic forest greens transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark",
+  "characters": {
+    "dino_guest": "Dino Guest: a tall upright humanoid Tyrannosaurus about two meters tall with realistic olive-green and warm brown scales, a broad heavy Tyrannosaurus-like skull with a wide blunt snout and powerful jaws, large expressive amber eyes, small rounded horn ridges above the brow, a thick muscular neck, a row of soft rounded dorsal ridges running from the neck down the back and along one long thick dinosaur tail, strong arms and legs with three rounded fingers, no wings, no feathers, no extra heads, no extra tails, no extra limbs, no sharp spikes other than the soft dorsal ridges, no beak, no dome-shaped skull, no elongated narrow skull, no armor, no lettering on clothing; keep identical broad skull shape, scale colors, eye color and long thick tail in every shot; wardrobe follows the scene.",
+    "regular_guest": "Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing.",
+    "front_desk": "Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform."
+  },
+  "dialogue_style": "Natural relaxed conversational Mandarin pace with crisp articulation, warm friendly tone, every Chinese syllable pronounced clearly, no slurring.",
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "侏罗纪冲出：太冷了，去泡个澡",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20263201,
+      "speaker": "大角（人形恐龙）",
+      "first_frame": "shot_01_firstframe.jpg",
+      "first_frame_mode": "comfy_t2i",
+      "ref_photo_id": "",
+      "scene": "侏罗纪原始森林 / 晨雾",
+      "lines": [
+        "侏罗纪太冷，我来泡个澡",
+        "跑快点，水要凉了"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "侏罗纪太冷，我来泡个澡"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "跑快点，水要凉了"
+        }
+      ],
+      "kf_prompt": "cinematic realistic fantasy comedy with a consistent humanoid dinosaur guest, vertical 9:16 composition, natural scale and skin texture, warm Jurassic forest greens transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Dino Guest: a tall upright humanoid Tyrannosaurus about two meters tall with realistic olive-green and warm brown scales, a broad heavy Tyrannosaurus-like skull with a wide blunt snout and powerful jaws, large expressive amber eyes, small rounded horn ridges above the brow, a thick muscular neck, a row of soft rounded dorsal ridges running from the neck down the back and along one long thick dinosaur tail, strong arms and legs with three rounded fingers, no wings, no feathers, no extra heads, no extra tails, no extra limbs, no sharp spikes other than the soft dorsal ridges, no beak, no dome-shaped skull, no elongated narrow skull, no armor, no lettering on clothing; keep identical broad skull shape, scale colors, eye color and long thick tail in every shot; wardrobe follows the scene. A dense prehistoric Jurassic forest with giant ferns, huge cycads and towering mossy conifer trunks, warm golden morning light cutting through low mist, wet dark green ground, completely empty of any other creature, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. A dense prehistoric Jurassic forest with giant ferns, huge cycads and towering mossy conifer trunks, warm golden morning light cutting through low mist, wet dark green ground, completely empty of any other creature, vertical 9:16 composition. The single humanoid dinosaur, wearing a plain light grey cotton bathrobe, crashes through the giant ferns running away from the camera, wet leaves flying, his long thick dinosaur tail whipping toward the camera. He turns his head back over his shoulder toward the camera and speaks two short lines with breathless comic urgency, not talking to anyone else. Exactly one dinosaur in the entire shot; no other dinosaurs, no humans, no animals, no birds, no background creatures. Camera: Fast low rear three-quarter tracking shot following the dinosaur away through the ferns, his tail swinging toward the lens. Dino Guest: a tall upright humanoid Tyrannosaurus about two meters tall with realistic olive-green and warm brown scales, a broad heavy Tyrannosaurus-like skull with a wide blunt snout and powerful jaws, large expressive amber eyes, small rounded horn ridges above the brow, a thick muscular neck, a row of soft rounded dorsal ridges running from the neck down the back and along one long thick dinosaur tail, strong arms and legs with three rounded fingers, no wings, no feathers, no extra heads, no extra tails, no extra limbs, no sharp spikes other than the soft dorsal ridges, no beak, no dome-shaped skull, no elongated narrow skull, no armor, no lettering on clothing; keep identical broad skull shape, scale colors, eye color and long thick tail in every shot; wardrobe follows the scene.  No extra dinosaurs, no humans, no animals, no birds, no signage, no lettering, no posters, no text, no subtitles, no captions, no watermark, no extra limbs, no wings, no second tail, no clothing lettering. Keep the same broad Tyrannosaurus-like skull and wide blunt snout as the first frame; no elongated narrow skull, no dome head, no beak, no crest, no feathers. His long thick tail must remain visible behind him at all times. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Dino Guest, the humanoid dinosaur (deep warm slightly raspy adult male Mandarin voice, playful and clear, breathless comic urgency, speaking directly to camera) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 侏罗纪太冷，我来泡个澡 Then Dino Guest, the humanoid dinosaur (deep warm slightly raspy adult male Mandarin voice, playful and clear, eager and playful, speaking directly to camera) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.4s: 跑快点，水要凉了 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. Only very low-level ambience underneath: heavy fern leaves rustling and wet footsteps on moss, distant jungle calls, no voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+    },
+    {
+      "id": "shot_02",
+      "title": "翻过山坡：闻到热水味",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20263204,
+      "speaker": "大角（人形恐龙）",
+      "first_frame": "shot_02_firstframe.jpg",
+      "first_frame_mode": "comfy_t2i",
+      "ref_photo_id": "",
+      "scene": "傍晚山坡 / 远处城市天际线",
+      "lines": [
+        "闻到热水味，就在前面",
+        "这腿，跑了两亿年"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "闻到热水味，就在前面"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "这腿，跑了两亿年"
+        }
+      ],
+      "kf_prompt": "cinematic realistic fantasy comedy with a consistent humanoid dinosaur guest, vertical 9:16 composition, natural scale and skin texture, warm Jurassic forest greens transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Dino Guest: a tall upright humanoid Tyrannosaurus about two meters tall with realistic olive-green and warm brown scales, a broad heavy Tyrannosaurus-like skull with a wide blunt snout and powerful jaws, large expressive amber eyes, small rounded horn ridges above the brow, a thick muscular neck, a row of soft rounded dorsal ridges running from the neck down the back and along one long thick dinosaur tail, strong arms and legs with three rounded fingers, no wings, no feathers, no extra heads, no extra tails, no extra limbs, no sharp spikes other than the soft dorsal ridges, no beak, no dome-shaped skull, no elongated narrow skull, no armor, no lettering on clothing; keep identical broad skull shape, scale colors, eye color and long thick tail in every shot; wardrobe follows the scene. A wide empty grassy hillside at dusk overlooking a distant softly glowing city skyline, warm golden sky, low mist, completely deserted with no people, no vehicles and no signboards, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. A wide empty grassy hillside at dusk overlooking a distant softly glowing city skyline, warm golden sky, low mist, completely deserted with no people, no vehicles and no signboards, vertical 9:16 composition. The same humanoid dinosaur in the same plain light grey cotton bathrobe runs across the completely empty grassy hillside toward the distant warm city skyline, grass bending under his feet, his long thick dinosaur tail swinging prominently toward the camera. He turns his head back toward the camera and speaks one short line. The landscape is completely deserted: no people, no animals, no vehicles, no buildings with signs, no signboards, no banners, no text. Camera: Fast low rear tracking shot following the dinosaur across the hillside toward the distant skyline, grass sweeping past. Dino Guest: a tall upright humanoid Tyrannosaurus about two meters tall with realistic olive-green and warm brown scales, a broad heavy Tyrannosaurus-like skull with a wide blunt snout and powerful jaws, large expressive amber eyes, small rounded horn ridges above the brow, a thick muscular neck, a row of soft rounded dorsal ridges running from the neck down the back and along one long thick dinosaur tail, strong arms and legs with three rounded fingers, no wings, no feathers, no extra heads, no extra tails, no extra limbs, no sharp spikes other than the soft dorsal ridges, no beak, no dome-shaped skull, no elongated narrow skull, no armor, no lettering on clothing; keep identical broad skull shape, scale colors, eye color and long thick tail in every shot; wardrobe follows the scene.  No people, no animals, no birds, no vehicles, no scooters, no buildings with signs, no signboards, no banners, no posters, no text, no subtitles, no captions, no watermark, no extra limbs, no wings, no second tail. Keep the same broad Tyrannosaurus-like skull and wide blunt snout as the first frame; no elongated narrow skull, no dome head, no beak, no crest, no feathers. His long thick tail must remain visible behind him at all times. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Dino Guest, the humanoid dinosaur (deep warm slightly raspy adult male Mandarin voice, playful and clear, eager and playful, speaking directly to camera) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 闻到热水味，就在前面 Then Dino Guest, the humanoid dinosaur (deep warm slightly raspy adult male Mandarin voice, playful and clear, deadpan comic, speaking directly to camera) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.2s: 这腿，跑了两亿年 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. Only very low-level ambience underneath: wind over grass and heavy running footsteps, distant city hum, no voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing.\nABSOLUTE COMPLETE SILENCE between and after the spoken lines. No mumbling, no gibberish, no extra words, no third voice, no whispering.",
+      "failed_seeds": [
+        20263202,
+        20263203
+      ],
+      "revision": "质检不合格，第 1 次重出（多出人声 → 已在 audio_prompt 追加静默强约束并换 seed），seed 改为 20263203"
+    },
+    {
+      "id": "shot_03",
+      "title": "门口接应：老周递毛巾",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20263203,
+      "speaker": "大角（人形恐龙） + 老周（懂行老客）",
+      "first_frame": "shot_03_firstframe.jpg",
+      "first_frame_mode": "comfy_t2i",
+      "ref_photo_id": "",
+      "scene": "浴场玻璃门入口 / 无字",
+      "lines": [
+        "这服务，比侏罗纪周到",
+        "毛巾一递，像回自己家"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "这服务，比侏罗纪周到"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "毛巾一递，像回自己家"
+        }
+      ],
+      "kf_prompt": "cinematic realistic fantasy comedy with a consistent humanoid dinosaur guest, vertical 9:16 composition, natural scale and skin texture, warm Jurassic forest greens transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Dino Guest: a tall upright humanoid Tyrannosaurus about two meters tall with realistic olive-green and warm brown scales, a broad heavy Tyrannosaurus-like skull with a wide blunt snout and powerful jaws, large expressive amber eyes, small rounded horn ridges above the brow, a thick muscular neck, a row of soft rounded dorsal ridges running from the neck down the back and along one long thick dinosaur tail, strong arms and legs with three rounded fingers, no wings, no feathers, no extra heads, no extra tails, no extra limbs, no sharp spikes other than the soft dorsal ridges, no beak, no dome-shaped skull, no elongated narrow skull, no armor, no lettering on clothing; keep identical broad skull shape, scale colors, eye color and long thick tail in every shot; wardrobe follows the scene. Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. A warm contemporary bathhouse glass entrance with plain dark metal door frames, completely blank glass and walls, warm amber interior light, no signs or notices anywhere, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. A warm contemporary bathhouse glass entrance with plain dark metal door frames, completely blank glass and walls, warm amber interior light, no signs or notices anywhere, vertical 9:16 composition. Seen from behind, the humanoid dinosaur pushes through the glass door; his scaled back and long thick tail fill the foreground. Inside, Lao Zhou, the only human in the shot, faces the camera holding a folded white towel with a knowing smile and his mouth closed. The dinosaur turns his head back toward the camera and speaks one short line. Exactly two figures in total: one dinosaur and one human; no second man, no staff, no guests, no passers-by, no reflections of people. Camera: Steady over-the-shoulder wide shot from behind the dinosaur, keeping Lao Zhou and the towel visible. Dino Guest: a tall upright humanoid Tyrannosaurus about two meters tall with realistic olive-green and warm brown scales, a broad heavy Tyrannosaurus-like skull with a wide blunt snout and powerful jaws, large expressive amber eyes, small rounded horn ridges above the brow, a thick muscular neck, a row of soft rounded dorsal ridges running from the neck down the back and along one long thick dinosaur tail, strong arms and legs with three rounded fingers, no wings, no feathers, no extra heads, no extra tails, no extra limbs, no sharp spikes other than the soft dorsal ridges, no beak, no dome-shaped skull, no elongated narrow skull, no armor, no lettering on clothing; keep identical broad skull shape, scale colors, eye color and long thick tail in every shot; wardrobe follows the scene.  Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing.  No store sign generated in-frame, no posters, no recruitment notice, no logo, no subtitles, no captions, no watermark, no on-screen text, no staff, no extra guests, no extra dinosaurs, no background humans, no extra limbs, no wings, no second tail. Keep the same broad Tyrannosaurus-like skull and wide blunt snout as the first frame; no elongated narrow skull, no dome head, no beak, no crest, no feathers. His long thick tail must remain visible behind him at all times. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Dino Guest, the humanoid dinosaur (deep warm slightly raspy adult male Mandarin voice, playful and clear, pleasantly surprised, speaking directly to camera) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 这服务，比侏罗纪周到 Then Dino Guest, the humanoid dinosaur (deep warm slightly raspy adult male Mandarin voice, playful and clear, warm comic relief, speaking directly to camera) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.6s: 毛巾一递，像回自己家 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. Only very low-level ambience underneath: glass door swinging and quiet lobby room tone, no voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+    },
+    {
+      "id": "shot_04",
+      "title": "前台指路：直奔热水",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20263204,
+      "speaker": "大角（人形恐龙） + 店员",
+      "first_frame": "shot_04_firstframe.jpg",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_05",
+      "scene": "暖木前台大堂",
+      "lines": [
+        "前台一指，直奔热水",
+        "这流程，比迁徙还顺"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "前台一指，直奔热水"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "这流程，比迁徙还顺"
+        }
+      ],
+      "kf_prompt": "cinematic realistic fantasy comedy with a consistent humanoid dinosaur guest, vertical 9:16 composition, natural scale and skin texture, warm Jurassic forest greens transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Dino Guest: a tall upright humanoid Tyrannosaurus about two meters tall with realistic olive-green and warm brown scales, a broad heavy Tyrannosaurus-like skull with a wide blunt snout and powerful jaws, large expressive amber eyes, small rounded horn ridges above the brow, a thick muscular neck, a row of soft rounded dorsal ridges running from the neck down the back and along one long thick dinosaur tail, strong arms and legs with three rounded fingers, no wings, no feathers, no extra heads, no extra tails, no extra limbs, no sharp spikes other than the soft dorsal ridges, no beak, no dome-shaped skull, no elongated narrow skull, no armor, no lettering on clothing; keep identical broad skull shape, scale colors, eye color and long thick tail in every shot; wardrobe follows the scene. Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform. The real warm contemporary bathhouse lobby from the supplied photo, pale wood lattice ceiling, beige stone front desk, warm amber wall lamps and blank landscape artwork, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. The real warm contemporary bathhouse lobby from the supplied photo, pale wood lattice ceiling, beige stone front desk, warm amber wall lamps and blank landscape artwork, vertical 9:16 composition. The camera looks over the dinosaur's shoulder: his scaled head and neck fill the left side, and exactly one female front desk attendant in a dark charcoal uniform fills the right side, pointing sideways with her mouth closed. A plain warm wall is behind them. The dinosaur turns his head toward the camera and speaks one short line. Only two figures in the entire frame: one dinosaur and one attendant; no male guest, no third person, no other staff, no background humans. Camera: Tight over-the-shoulder close-up with a slow lateral drift, keeping both faces large in frame. Dino Guest: a tall upright humanoid Tyrannosaurus about two meters tall with realistic olive-green and warm brown scales, a broad heavy Tyrannosaurus-like skull with a wide blunt snout and powerful jaws, large expressive amber eyes, small rounded horn ridges above the brow, a thick muscular neck, a row of soft rounded dorsal ridges running from the neck down the back and along one long thick dinosaur tail, strong arms and legs with three rounded fingers, no wings, no feathers, no extra heads, no extra tails, no extra limbs, no sharp spikes other than the soft dorsal ridges, no beak, no dome-shaped skull, no elongated narrow skull, no armor, no lettering on clothing; keep identical broad skull shape, scale colors, eye color and long thick tail in every shot; wardrobe follows the scene.  Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform.  No signage, no logo, no readable screen, no posters, no subtitles, no captions, no watermark, no on-screen text, no Lao Zhou, no extra staff, no extra guests, no extra dinosaurs, no background silhouettes, no extra limbs, no wings, no second tail. Keep the same broad Tyrannosaurus-like skull and wide blunt snout as the first frame; no elongated narrow skull, no dome head, no beak, no crest, no feathers. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Dino Guest, the humanoid dinosaur (deep warm slightly raspy adult male Mandarin voice, playful and clear, amused and satisfied, speaking directly to camera) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 2.8s: 前台一指，直奔热水 Then Dino Guest, the humanoid dinosaur (deep warm slightly raspy adult male Mandarin voice, playful and clear, dry comic approval, speaking directly to camera) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.6s and finishing before 6.2s: 这流程，比迁徙还顺 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. Only very low-level ambience underneath: quiet lobby room tone and faint distant water sound, no attendant voice. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+    },
+    {
+      "id": "shot_05",
+      "title": "大浴池泡澡：尾巴都软了",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20263205,
+      "speaker": "大角（人形恐龙）",
+      "first_frame": "shot_05_firstframe.jpg",
+      "first_frame_mode": "comfy_t2i",
+      "ref_photo_id": "",
+      "scene": "蓝色马赛克大浴池",
+      "lines": [
+        "泡到尾巴都软了",
+        "真不想回侏罗纪了"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "泡到尾巴都软了"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "真不想回侏罗纪了"
+        }
+      ],
+      "kf_prompt": "cinematic realistic fantasy comedy with a consistent humanoid dinosaur guest, vertical 9:16 composition, natural scale and skin texture, warm Jurassic forest greens transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Dino Guest: a tall upright humanoid Tyrannosaurus about two meters tall with realistic olive-green and warm brown scales, a broad heavy Tyrannosaurus-like skull with a wide blunt snout and powerful jaws, large expressive amber eyes, small rounded horn ridges above the brow, a thick muscular neck, a row of soft rounded dorsal ridges running from the neck down the back and along one long thick dinosaur tail, strong arms and legs with three rounded fingers, no wings, no feathers, no extra heads, no extra tails, no extra limbs, no sharp spikes other than the soft dorsal ridges, no beak, no dome-shaped skull, no elongated narrow skull, no armor, no lettering on clothing; keep identical broad skull shape, scale colors, eye color and long thick tail in every shot; wardrobe follows the scene. An extreme close-up above the blue mosaic pool water inside a warm bathhouse, steam rising, plain pale tiled wall behind, completely deserted with no people, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. An extreme close-up above the blue mosaic pool water inside a warm bathhouse, steam rising, plain pale tiled wall behind, completely deserted with no people, vertical 9:16 composition. The dinosaur's head and upper neck are alone above the steaming blue mosaic pool water, filling most of the frame. He sighs with deep satisfaction, closes his eyes for a moment, then speaks one short line directly to the camera. Exactly one dinosaur; no man, no woman, no bather, no staff, no person anywhere in the frame, no reflection of a person, no tail above the water. Camera: Very slow push-in on the dinosaur's face, steam drifting across the frame. Dino Guest: a tall upright humanoid Tyrannosaurus about two meters tall with realistic olive-green and warm brown scales, a broad heavy Tyrannosaurus-like skull with a wide blunt snout and powerful jaws, large expressive amber eyes, small rounded horn ridges above the brow, a thick muscular neck, a row of soft rounded dorsal ridges running from the neck down the back and along one long thick dinosaur tail, strong arms and legs with three rounded fingers, no wings, no feathers, no extra heads, no extra tails, no extra limbs, no sharp spikes other than the soft dorsal ridges, no beak, no dome-shaped skull, no elongated narrow skull, no armor, no lettering on clothing; keep identical broad skull shape, scale colors, eye color and long thick tail in every shot; wardrobe follows the scene.  No nudity, no transparent water body exposure, no other bathers, no staff, no Lao Zhou, no extra dinosaurs, no signage, no logo, no subtitles, no captions, no watermark, no on-screen text, no extra limbs, no wings, no second tail. Keep the same broad Tyrannosaurus-like skull and wide blunt snout as the first frame; no elongated narrow skull, no dome head, no beak, no crest, no feathers. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Dino Guest, the humanoid dinosaur (deep warm slightly raspy adult male Mandarin voice, playful and clear, deeply relaxed, speaking directly to camera) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.8s and finishing before 3.0s: 泡到尾巴都软了 Then Dino Guest, the humanoid dinosaur (deep warm slightly raspy adult male Mandarin voice, playful and clear, comic reluctance, speaking directly to camera) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.4s: 真不想回侏罗纪了 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. Only very low-level ambience underneath: gentle warm water lapping and quiet pool hall room tone, no other voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+    }
+  ],
+  "tail_subtitle": "顺风顺水 · 侏罗纪都来泡",
+  "role_contract": {
+    "total_roles": [
+      "dino_guest",
+      "regular_guest",
+      "front_desk"
+    ],
+    "total_role_count": 3,
+    "speaking_roles": [
+      "dino_guest"
+    ],
+    "dialogue_mode": "Only the dinosaur speaks directly to camera; Lao Zhou and the attendant never speak; no interpersonal dialogue",
+    "shot_cast_source": "episode.json shots[].cast_ids",
+    "shot_whitelist": {
+      "shot_01": {
+        "dino_guest": 1,
+        "total_people": 1
+      },
+      "shot_02": {
+        "dino_guest": 1,
+        "total_people": 1
+      },
+      "shot_03": {
+        "dino_guest": 1,
+        "regular_guest": 1,
+        "total_people": 2
+      },
+      "shot_04": {
+        "dino_guest": 1,
+        "front_desk": 1,
+        "total_people": 2
+      },
+      "shot_05": {
+        "dino_guest": 1,
+        "total_people": 1
+      }
+    },
+    "rule": "每镜严格执行人数白名单；全片不加技师、顾客、路人、其他恐龙或任何背景人形；恐龙的长尾必须每镜可见。"
+  },
+  "av_policy": {
+    "generator": "MiniMaxH3ImageToVideo",
+    "audio_video_joint": "画面、恐龙对白与环境声在同一个 H3 工作流一次生成；禁止 TTS、后期配音和独立人声对齐。",
+    "h3_no_subtitles": "H3 原片不加字幕、文字、店名或 BGM。",
+    "jianying_only": [
+      "subtitles",
+      "bgm"
+    ],
+    "subtitle_timeline_source": "asr_measured",
+    "subtitle_timeline_rule": "字幕仅按 fast_XX.mp4 的 ASR 实测语音起止映射到成片；本片 1.3x，ASR 时间即变速后时间。",
+    "bgm_rule": "仅在剪映添加一条连续 BGM，-26dB，末尾 0.4s 淡出。"
+  }
+}

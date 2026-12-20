@@ -2,7 +2,7 @@
   "schema": "ai-video-cast-bible/v1",
   "store_name": "顺风顺水休闲洗浴",
   "updated_at": "2026-12-19T16:31:30",
-  "note": "顺风顺水系列常驻角色库（外星来客短剧）。英文 lock 与 wardrobe 跨集逐字复用；只保留一处奇幻特征（一对短银色触角），其余全部写实。",
+  "note": "顺风顺水系列常驻角色库（外星来客短剧 + 侏罗纪恐龙短剧）。英文 lock 与 wardrobe 跨集逐字复用；每条片只强化一处奇幻特征（阿星=一对短银色触角；恐龙=人形恐龙外形与长尾），其余全部写实。",
   "characters": [
     {
       "id": "alien_guest",
@@ -27,6 +27,14 @@
       "lock": "Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform. ",
       "wardrobe": "dark charcoal short-sleeve staff uniform with small stand collar",
       "voice_en": "polite clear neutral young female Mandarin voice"
+    },
+    {
+      "id": "dino_guest",
+      "name": "大角（人形恐龙）",
+      "name_en": "Dino Guest, the humanoid dinosaur",
+      "lock": "Dino Guest: a tall upright humanoid Tyrannosaurus about two meters tall with realistic olive-green and warm brown scales, a broad heavy Tyrannosaurus-like skull with a wide blunt snout and powerful jaws, large expressive amber eyes, small rounded horn ridges above the brow, a thick muscular neck, a row of soft rounded dorsal ridges running from the neck down the back and along one long thick dinosaur tail, strong arms and legs with three rounded fingers, no wings, no feathers, no extra heads, no extra tails, no extra limbs, no sharp spikes other than the soft dorsal ridges, no beak, no dome-shaped skull, no elongated narrow skull, no armor, no lettering on clothing; keep identical broad skull shape, scale colors, eye color and long thick tail in every shot; wardrobe follows the scene. ",
+      "wardrobe": "plain light grey cotton bathrobe, same as the regular guest",
+      "voice_en": "deep warm slightly raspy adult male Mandarin voice, playful and clear"
     },
     {
       "id": "therapist",

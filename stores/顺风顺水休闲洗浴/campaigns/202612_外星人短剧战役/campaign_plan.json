@@ -1,9 +1,9 @@
 {
   "schema": "ai-video-campaign/v1",
   "campaign_id": "202612_外星人短剧战役",
-  "title": "顺风顺水 11 条宣传矩阵（新增：外星人地球首泡）",
+  "title": "顺风顺水 12 条宣传矩阵（新增：外星人地球首泡 + 侏罗纪恐龙首泡）",
   "store_name": "顺风顺水休闲洗浴",
-  "target_count": 11,
+  "target_count": 12,
   "created_at": "2026-12-19T16:33:31",
   "recommended_template_mix": {
     "storefront_progressive": "约 35-45%（经典门头递进种草）",
@@ -267,6 +267,30 @@
         "front_desk"
       ],
       "tail_subtitle": "顺风顺水 · 地球泡澡第一站"
+    },
+    {
+      "id": "ep_12",
+      "title": "侏罗纪首泡·恐龙冲进浴场",
+      "template": "hook_first",
+      "pacing_preset": "vlog_standard",
+      "primary_selling_point": "sp_02",
+      "secondary_selling_points": [
+        "sp_04",
+        "sp_14"
+      ],
+      "pilot": false,
+      "hook": "侏罗纪太冷，一只人形恐龙冲出原始森林，专程来泡顺风顺水",
+      "plot_summary": "5镜约41秒，1.3x 标准探店语速：恐龙从侏罗纪森林冲出→穿过空街直冲玻璃门→老周门口递毛巾→前台店员无声指路→蓝色马赛克大浴池泡到尾巴发软。全片只有恐龙对镜头自述，老周与店员静默配合；每镜人数严格白名单，无背景路人。",
+      "photo_refs": [
+        "photo_05",
+        "photo_02"
+      ],
+      "cast_ids": [
+        "dino_guest",
+        "regular_guest",
+        "front_desk"
+      ],
+      "tail_subtitle": "顺风顺水 · 侏罗纪都来泡"
     }
   ]
 }
