@@ -1,0 +1,73 @@
+{
+  "run_id": "20261220_122500_WIN-3080",
+  "machine": "WIN-3080",
+  "hostname": "武装直升机",
+  "platform": "Windows 11",
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "commit": "cfedabc",
+  "started_at": "2026-12-20T12:25:00",
+  "shots_path": "E:\\video\\_sync\\AI-video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_外星人短剧战役\\episodes\\ep_11_外星人地球首泡·从太空到浴池\\05_ComfyUI工作流\\shots.json",
+  "args": {
+    "i2v": true,
+    "only": [
+      "shot_02",
+      "shot_03"
+    ],
+    "force": true,
+    "retry": 1,
+    "timeout": 5400,
+    "asr_model": "small",
+    "asr_device": "cpu",
+    "vad": true
+  },
+  "shots": [
+    {
+      "id": "shot_02",
+      "attempt": 1,
+      "seed": 20263202,
+      "prompt_id": "b2856efb-c10b-49cd-931d-12e50ed34509",
+      "verdict": "fail",
+      "reasons": [
+        "多出人声：0.00–2.78s「鼎命挨万尽玩七只空鼠」"
+      ],
+      "duration": 5.208
+    },
+    {
+      "id": "shot_02",
+      "attempt": 2,
+      "seed": 20263203,
+      "prompt_id": "8720d9fd-b7fe-464c-9ab2-9f94b85383eb",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 5.208
+    },
+    {
+      "id": "shot_03",
+      "attempt": 1,
+      "seed": 20263203,
+      "prompt_id": "cb298fe6-f8c9-43aa-8ca5-b87b2010da5e",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 5.208
+    }
+  ],
+  "speedup": [
+    {
+      "id": "shot_02",
+      "fast": "fast_02.mp4",
+      "factor": 1.0,
+      "verdict": "pass",
+      "duration": 5.25
+    },
+    {
+      "id": "shot_03",
+      "fast": "fast_03.mp4",
+      "factor": 1.0,
+      "verdict": "pass",
+      "duration": 5.25
+    }
+  ],
+  "status": "success",
+  "finished_at": "2026-12-20T12:35:37",
+  "elapsed_sec": 636.4
+}

@@ -1,0 +1,177 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_11 外星人地球首泡·从太空到浴池",
+  "grid": 6,
+  "seed_base": 20266100,
+  "narrative_template": "hook_first",
+  "speedup": {
+    "factor": 1.0,
+    "tool": "pipeline/local_speedup.py",
+    "method": "original 1.0x speed + scale to 720x1280"
+  },
+  "style": "cinematic realistic science-fiction comedy with a consistent young Chinese man wearing silver antennae, vertical 9:16 composition, natural skin texture, restrained cool space blues transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark",
+  "negative": "no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers",
+  "characters": [
+    {
+      "id": "alien_guest",
+      "name": "阿星（外星来客）",
+      "lock": "A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the regular guest"
+    },
+    {
+      "id": "regular_guest",
+      "name": "老周（懂行老客）",
+      "lock": "Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the alien visitor"
+    },
+    {
+      "id": "front_desk",
+      "name": "店员",
+      "lock": "Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform. ",
+      "wardrobe": "dark charcoal short-sleeve staff uniform with small stand collar"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_01",
+      "name": "近地轨道 / 小型旅行舱",
+      "lock": "A small realistic private space travel cabin in near-Earth orbit, a large round observation window filled with the blue Earth and cloud swirls, cool soft cabin light, uncluttered blank surfaces with no displays, vertical 9:16 composition",
+      "ref_photo": ""
+    },
+    {
+      "id": "scene_02",
+      "name": "云层上空 / 旅行舱舷窗",
+      "lock": "A compact unmarked private space capsule descending from the edge of space into bright Earth clouds, a large round window revealing A-Xing inside, blue atmosphere and soft white cloud layers, realistic cinematic scale, vertical 9:16 composition",
+      "ref_photo": ""
+    },
+    {
+      "id": "scene_03",
+      "name": "顺风顺水玻璃门入口 / 无字安全裁切",
+      "lock": "A generic warm contemporary bathhouse glass entrance with plain dark metal door frames, completely blank glass and walls, warm amber interior light, no signs or notices anywhere, vertical 9:16 composition",
+      "ref_photo": ""
+    },
+    {
+      "id": "scene_04",
+      "name": "暖木前台大堂",
+      "lock": "The real warm contemporary bathhouse lobby from the supplied photo, pale wood lattice ceiling, beige stone front desk, warm amber wall lamps and blank landscape artwork, vertical 9:16 composition",
+      "ref_photo": "photo_05_20261213-182422.jpg"
+    },
+    {
+      "id": "scene_05",
+      "name": "蓝色马赛克大浴池",
+      "lock": "The real spacious indoor bathhouse pool hall from the supplied photo, large blue mosaic pool, grey granite pool edge, pale ceiling with recessed downlights and glass shower partitions, thin soft steam, vertical 9:16 composition",
+      "ref_photo": "photo_02_20261213-182411.jpg"
+    },
+    {
+      "id": "scene_06",
+      "name": "全木桑拿休息区",
+      "lock": "The real warm all-wood sauna rest room from the supplied photo, two tiers of pale wooden benches, soft ceiling downlight and slanted natural light across the wood grain, vertical 9:16 composition",
+      "ref_photo": "photo_09_20261213-182434.jpg"
+    }
+  ],
+  "beats": [
+    {
+      "cell": 1,
+      "shot": "shot_01",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_t2i",
+      "ref_image": "",
+      "denoise": 1.0,
+      "scene": "scene_01",
+      "characters": [
+        "alien_guest"
+      ],
+      "shot_type": "medium close-up",
+      "composition": "vertical 9:16 medium close-up of A-Xing beside the round window, Earth clearly visible behind him, exactly one person",
+      "action": "A-Xing wears a plain light grey cotton bathrobe and sits beside the observation window as the capsule gently approaches Earth. He turns directly to the camera and speaks his single line with curious delight, not talking to anyone else. Exactly one person and one alien in the entire shot; no crew, no passengers, no reflections of people.",
+      "dialogue": "目标地球，先去泡澡"
+    },
+    {
+      "cell": 2,
+      "shot": "shot_02",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_t2i",
+      "ref_image": "",
+      "denoise": 1.0,
+      "scene": "scene_02",
+      "characters": [
+        "alien_guest"
+      ],
+      "shot_type": "exterior tracking shot",
+      "composition": "vertical 9:16 exterior tracking view of one capsule with A-Xing visibly seated behind its round window, exactly one person",
+      "action": "The single capsule descends smoothly through the cloud layer toward the green landscape below. A-Xing, wearing the same plain light grey cotton bathrobe, remains visible through the round window with identical face, hair and silver antennae, turning toward the camera and speaking the single line clearly. Exactly one person and one alien; no other aircraft, no crowds, no other speaker.",
+      "image_prompt_extra": "The capsule exterior is completely blank and unmarked: no letters, no numbers, no logos, no glyphs, no text-like markings anywhere. A-Xing has an ordinary young Chinese human face with natural warm skin and normal human eyes, only two short silver antennae.",
+      "dialogue": "穿过云层，马上就到"
+    },
+    {
+      "cell": 3,
+      "shot": "shot_03",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_t2i",
+      "ref_image": "",
+      "denoise": 1.0,
+      "scene": "scene_03",
+      "characters": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "shot_type": "medium two-shot",
+      "composition": "vertical 9:16 medium two-shot at the glass entrance, A-Xing enters and Lao Zhou waits inside, exactly two people",
+      "action": "A-Xing and Lao Zhou wear identical plain light grey cotton bathrobes. A-Xing steps through the glass door, then turns directly to the camera and says the single line. Lao Zhou only gives a silent welcoming wave and a knowing smile with his mouth closed; he does not answer and does not converse with A-Xing. Exactly two people: A-Xing with silver antennae and the human Lao Zhou; no staff, no guests, no passers-by, no background silhouettes.",
+      "image_prompt_extra": "A-Xing must look like the same ordinary young Chinese man as the orbit image, with natural warm human skin, normal human eyes, nose and ears, short black hair and only two short silver antennae. Lao Zhou is an ordinary middle-aged Chinese human with closely cropped dark hair and absolutely NO antennae, NO horns and NO head accessories; only A-Xing has antennae. Absolutely no green or grey skin, no oversized eyes, no pointed ears. The glass and walls are completely blank: no notice board, no plaque, no rectangular signs, no lettering, no text-like marks.",
+      "dialogue": "顺风顺水，总算到了"
+    },
+    {
+      "cell": 4,
+      "shot": "shot_04",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_05_20261213-182422.jpg",
+      "denoise": 0.65,
+      "scene": "scene_04",
+      "characters": [
+        "alien_guest",
+        "front_desk"
+      ],
+      "shot_type": "medium two-shot",
+      "composition": "vertical 9:16 tight waist-up two-shot of A-Xing and exactly one front desk attendant on the left, empty background, no Lao Zhou and no other person in this shot",
+      "action": "A-Xing wears the same plain light grey cotton bathrobe. Exactly one front desk attendant in a dark charcoal uniform silently welcomes him and points toward the bathing area, keeping her mouth closed. A-Xing turns directly to the camera and speaks his single line; he is not talking to the attendant. Exactly two people: one alien and one attendant; no Lao Zhou, no other staff, no extra guests, no background humans.",
+      "image_prompt_extra": "A-Xing must be an ordinary young Chinese man with natural warm human skin, normal human eyes, nose and ears, short black hair and only two short silver antennae. Exactly ONE attendant stands beside him; no second attendant, nobody behind A-Xing, nobody behind the counter, no background people, no human reflections. Absolutely no green or grey skin, no oversized eyes, no pointed ears. No readable badge, no screen, no text.",
+      "dialogue": "飞这么远，就为这一泡"
+    },
+    {
+      "cell": 5,
+      "shot": "shot_05",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_02_20261213-182411.jpg",
+      "denoise": 0.65,
+      "scene": "scene_05",
+      "characters": [
+        "alien_guest"
+      ],
+      "shot_type": "medium close-up",
+      "composition": "vertical 9:16 medium close-up from the pool edge, A-Xing alone chest-deep in the pool with shoulders and silver antennae visible",
+      "action": "A-Xing is already seated alone chest-deep in the warm blue mosaic pool, with bare natural human-like shoulders and modest dark swim shorts fully hidden below the water; his bathrobe is off-screen. His face, short black hair and silver antennae remain identical. He relaxes into the water, gently moves one hand through the surface, then speaks directly to the camera with a contented smile. Exactly one person and one alien; no attendant, no Lao Zhou, no other bathers, no reflections of people.",
+      "image_prompt_extra": "For this bathing image only, override and REMOVE the default bathrobe wardrobe: A-Xing is not wearing any bathrobe or shirt, bare ordinary human shoulders above the water, modest dark swim shorts below the water, non-explicit bathing scene. He is an ordinary young Chinese man with natural warm human skin, normal human eyes, nose and ears, short black hair and only two short silver antennae. Absolutely no green or grey skin, no oversized eyes, no bald head, no pointed ears. Preserve exactly the same human face, hair and silver antennae.",
+      "dialogue": "这池热水，值得跨星球"
+    },
+    {
+      "cell": 6,
+      "shot": "shot_06",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_09_20261213-182434.jpg",
+      "denoise": 0.65,
+      "scene": "scene_06",
+      "characters": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "shot_type": "medium two-shot",
+      "composition": "vertical 9:16 settled medium two-shot after bathing, A-Xing and Lao Zhou seated separately on wooden benches, exactly two people",
+      "action": "After bathing, A-Xing and Lao Zhou both wear identical plain light grey cotton bathrobes and sit separately on the wooden benches. A-Xing leans back in complete relaxation and speaks directly to the camera. Lao Zhou only smiles silently with his mouth closed and gives a small relaxed nod; no conversation occurs between them. Exactly two people: A-Xing with silver antennae and the human Lao Zhou; no staff, no guests, no background humans.",
+      "image_prompt_extra": "A-Xing must be the same ordinary young Chinese man as the entrance image, with natural warm human skin, normal human eyes, nose and ears, short black hair and only two short silver antennae. Lao Zhou must be the same middle-aged Chinese man as the entrance image with a round friendly face and short neat black hair; no bald head, no shaved head, no antennae. Absolutely no green or grey skin, no oversized eyes, no pointed ears. Exactly two people, no staff or background people.",
+      "dialogue": "地球第一站，泡得不想走"
+    }
+  ]
+}

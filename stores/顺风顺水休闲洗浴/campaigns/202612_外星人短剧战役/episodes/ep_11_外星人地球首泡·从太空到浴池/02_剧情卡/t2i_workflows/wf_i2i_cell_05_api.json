@@ -1,0 +1,135 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "z_image_turbo_bf16.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_4b.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "cinematic realistic science-fiction comedy with a consistent young Chinese man wearing silver antennae, vertical 9:16 composition, natural skin texture, restrained cool space blues transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark Scene: The real spacious indoor bathhouse pool hall from the supplied photo, large blue mosaic pool, grey granite pool edge, pale ceiling with recessed downlights and glass shower partitions, thin soft steam, vertical 9:16 composition Character alien_guest (阿星（外星来客）): A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene. Character alien_guest wardrobe: plain light grey cotton bathrobe, identical to the regular guest Shot: medium close-up. Composition: vertical 9:16 medium close-up from the pool edge, A-Xing alone chest-deep in the pool with shoulders and silver antennae visible. Action: A-Xing is already seated alone chest-deep in the warm blue mosaic pool, with bare natural human-like shoulders and modest dark swim shorts fully hidden below the water; his bathrobe is off-screen. His face, short black hair and silver antennae remain identical. He relaxes into the water, gently moves one hand through the surface, then speaks directly to the camera with a contented smile. Exactly one person and one alien; no attendant, no Lao Zhou, no other bathers, no reflections of people.. Emotion: natural. For this bathing image only, override and REMOVE the default bathrobe wardrobe: A-Xing is not wearing any bathrobe or shirt, bare ordinary human shoulders above the water, modest dark swim shorts below the water, non-explicit bathing scene. He is an ordinary young Chinese man with natural warm human skin, normal human eyes, nose and ears, short black hair and only two short silver antennae. Absolutely no green or grey skin, no oversized eyes, no bald head, no pointed ears. Preserve exactly the same human face, hair and silver antennae. no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers"
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers"
+    }
+  },
+  "13": {
+    "class_type": "ModelSamplingAuraFlow",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "shift": 3.0
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "photo_02_20261213-182411.jpg"
+    }
+  },
+  "11": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "10",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 544,
+      "height": 960,
+      "crop": "center"
+    }
+  },
+  "6": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "11",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "13",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 20266105,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 0.65
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "storyboard/cell_05"
+    }
+  }
+}

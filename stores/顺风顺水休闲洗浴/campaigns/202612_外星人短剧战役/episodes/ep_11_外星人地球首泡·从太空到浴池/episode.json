@@ -1,0 +1,133 @@
+{
+  "schema": "ai-video-episode/v1",
+  "episode_id": "ep_11",
+  "title": "外星人地球首泡·从太空到浴池",
+  "pilot": false,
+  "narrative_template": "hook_first",
+  "pacing_preset": "ambient_chill",
+  "primary_selling_point": "sp_02",
+  "secondary_selling_points": ["sp_04", "sp_14"],
+  "hook": "阿星从地球外飞到地球，专程来泡一池热水",
+  "plot_summary": "6镜约34秒：太空锁定地球→穿云下降→老周门口接应→一名前台店员无声引导→阿星独自泡澡→老周陪坐收尾。全片仅阿星对镜头自述，老周和店员均不说话，不出现人物间对话；每镜只保留剧情需要的角色，无背景路人。",
+  "cast_ids": ["alien_guest", "regular_guest", "front_desk"],
+  "opening_card": null,
+  "tail_subtitle": "顺风顺水 · 地球泡澡第一站",
+  "seed_base": 20263100,
+  "style_override": "cinematic realistic science-fiction comedy with a consistent young Chinese man wearing silver antennae, vertical 9:16 composition, natural skin texture, restrained cool space blues transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark",
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "太空出发：目标地球，先去泡澡",
+      "scene_name": "近地轨道 / 小型旅行舱",
+      "scene_lock": "A small realistic private space travel cabin in near-Earth orbit, a large round observation window filled with the blue Earth and cloud swirls, cool soft cabin light, uncluttered blank surfaces with no displays, vertical 9:16 composition",
+      "first_frame_mode": "comfy_t2i",
+      "ref_photo_id": "",
+      "denoise": 1.0,
+      "cast_ids": ["alien_guest"],
+      "composition": "vertical 9:16 medium close-up of A-Xing beside the round window, Earth clearly visible behind him, exactly one person",
+      "shot_type": "medium close-up",
+      "visual_action": "A-Xing wears a plain light grey cotton bathrobe and sits beside the observation window as the capsule gently approaches Earth. He turns directly to the camera and speaks his single line with curious delight, not talking to anyone else. Exactly one person and one alien in the entire shot; no crew, no passengers, no reflections of people.",
+      "camera_move": "Slow steady push-in toward A-Xing while Earth gradually grows larger through the round window, one continuous take",
+      "ambience": "soft spacecraft cabin hum and gentle airflow, no alarms, no radio voices",
+      "forbidden_visuals": "No visible user interface, no readable instruments, no signage, no shop name, no subtitles, no captions, no watermark, no on-screen text of any kind, no extra people, no extra aliens, no green skin, no extra limbs, no helmet, no spacesuit.",
+      "dialogues": [
+        {"speaker_id": "alien_guest", "text": "目标地球，先去泡澡", "start_s": 0.5, "end_s": 3.8, "tone": "curious delighted, speaking directly to camera"}
+      ]
+    },
+    {
+      "id": "shot_02",
+      "title": "穿云下降：从地球外进入地球",
+      "scene_name": "云层上空 / 旅行舱舷窗",
+      "scene_lock": "A compact unmarked private space capsule descending from the edge of space into bright Earth clouds, a large round window revealing A-Xing inside, blue atmosphere and soft white cloud layers, realistic cinematic scale, vertical 9:16 composition",
+      "first_frame_mode": "comfy_t2i",
+      "ref_photo_id": "",
+      "denoise": 1.0,
+      "cast_ids": ["alien_guest"],
+      "composition": "vertical 9:16 exterior tracking view of one capsule with A-Xing visibly seated behind its round window, exactly one person",
+      "shot_type": "exterior tracking shot",
+      "visual_action": "The single capsule descends smoothly through the cloud layer toward the green landscape below. A-Xing, wearing the same plain light grey cotton bathrobe, remains visible through the round window with identical face, hair and silver antennae, turning toward the camera and speaking the single line clearly. Exactly one person and one alien; no other aircraft, no crowds, no other speaker.",
+      "camera_move": "Smooth exterior tracking shot following the capsule downward as clouds stream past, continuous motion with no cut",
+      "ambience": "low spacecraft hum blending into soft atmospheric wind rush, no voices, no radio, no music",
+      "forbidden_visuals": "No city signage, no readable instruments, no subtitles, no captions, no watermark, no on-screen text of any kind, no extra people, no extra aliens, no additional capsules, no explosions, no green skin, no extra limbs.",
+      "dialogues": [
+        {"speaker_id": "alien_guest", "text": "穿过云层，马上就到", "start_s": 0.5, "end_s": 3.8, "tone": "calm anticipation, speaking directly to camera"}
+      ]
+    },
+    {
+      "id": "shot_03",
+      "title": "抵达门店：老周无声接应",
+      "scene_name": "顺风顺水玻璃门入口 / 无字安全裁切",
+      "scene_lock": "A generic warm contemporary bathhouse glass entrance with plain dark metal door frames, completely blank glass and walls, warm amber interior light, no signs or notices anywhere, vertical 9:16 composition",
+      "first_frame_mode": "comfy_t2i",
+      "ref_photo_id": "",
+      "denoise": 1.0,
+      "cast_ids": ["alien_guest", "regular_guest"],
+      "composition": "vertical 9:16 medium two-shot at the glass entrance, A-Xing enters and Lao Zhou waits inside, exactly two people",
+      "shot_type": "medium two-shot",
+      "visual_action": "A-Xing and Lao Zhou wear identical plain light grey cotton bathrobes. A-Xing steps through the glass door, then turns directly to the camera and says the single line. Lao Zhou only gives a silent welcoming wave and a knowing smile with his mouth closed; he does not answer and does not converse with A-Xing. Exactly two people: A-Xing with silver antennae and the human Lao Zhou; no staff, no guests, no passers-by, no background silhouettes.",
+      "camera_move": "Gentle side-follow from the glass doorway into the warm entrance, settling on the two-shot",
+      "ambience": "soft glass door movement and quiet lobby room tone, no other voices",
+      "forbidden_visuals": "No store sign generated in-frame, no posters, no recruitment notice, no street number, no logo, no subtitles, no captions, no watermark, no on-screen text, no staff, no extra guests, no extra aliens, no background humans.",
+      "dialogues": [
+        {"speaker_id": "alien_guest", "text": "顺风顺水，总算到了", "start_s": 0.5, "end_s": 3.8, "tone": "relieved and delighted, speaking directly to camera"}
+      ]
+    },
+    {
+      "id": "shot_04",
+      "title": "前台引导：一名店员无声指路",
+      "scene_name": "暖木前台大堂",
+      "scene_lock": "The real warm contemporary bathhouse lobby from the supplied photo, pale wood lattice ceiling, beige stone front desk, warm amber wall lamps and blank landscape artwork, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_05",
+      "denoise": 0.65,
+      "cast_ids": ["alien_guest", "front_desk"],
+      "composition": "vertical 9:16 medium two-shot of A-Xing and exactly one front desk attendant, no Lao Zhou in this shot",
+      "shot_type": "medium two-shot",
+      "visual_action": "A-Xing wears the same plain light grey cotton bathrobe. Exactly one front desk attendant in a dark charcoal uniform silently welcomes him and points toward the bathing area, keeping her mouth closed. A-Xing turns directly to the camera and speaks his single line; he is not talking to the attendant. Exactly two people: one alien and one attendant; no Lao Zhou, no other staff, no extra guests, no background humans.",
+      "camera_move": "Slow lateral follow past the front desk, keeping both faces and the attendant's guiding gesture visible",
+      "ambience": "quiet lobby room tone and faint distant water sound, no attendant voice, no other speech",
+      "forbidden_visuals": "No signage, no logo, no readable screen, no posters, no subtitles, no captions, no watermark, no on-screen text, no Lao Zhou, no extra staff, no extra guests, no extra aliens, no background silhouettes.",
+      "dialogues": [
+        {"speaker_id": "alien_guest", "text": "飞这么远，就为这一泡", "start_s": 0.5, "end_s": 3.8, "tone": "earnest comic wonder, speaking directly to camera"}
+      ]
+    },
+    {
+      "id": "shot_05",
+      "title": "独自泡澡：一池热水值回星际旅程",
+      "scene_name": "蓝色马赛克大浴池",
+      "scene_lock": "The real spacious indoor bathhouse pool hall from the supplied photo, large blue mosaic pool, grey granite pool edge, pale ceiling with recessed downlights and glass shower partitions, thin soft steam, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_02",
+      "denoise": 0.65,
+      "cast_ids": ["alien_guest"],
+      "composition": "vertical 9:16 medium close-up from the pool edge, A-Xing alone chest-deep in the pool with shoulders and silver antennae visible",
+      "shot_type": "medium close-up",
+      "visual_action": "A-Xing is already seated alone chest-deep in the warm blue mosaic pool, with bare natural human-like shoulders and modest dark swim shorts fully hidden below the water; his bathrobe is off-screen. His face, short black hair and silver antennae remain identical. He relaxes into the water, gently moves one hand through the surface, then speaks directly to the camera with a contented smile. Exactly one person and one alien; no attendant, no Lao Zhou, no other bathers, no reflections of people.",
+      "camera_move": "Steady pool-edge medium close-up with a very slow push-in, gentle ripples and steam drifting naturally",
+      "ambience": "gentle warm water lapping and quiet pool hall room tone, no other voices",
+      "forbidden_visuals": "No nudity, no transparent water body exposure, no other bathers, no staff, no Lao Zhou, no extra aliens, no signage, no logo, no subtitles, no captions, no watermark, no on-screen text, no extra limbs.",
+      "dialogues": [
+        {"speaker_id": "alien_guest", "text": "这池热水，值得跨星球", "start_s": 0.5, "end_s": 3.8, "tone": "deeply relaxed and satisfied, speaking directly to camera"}
+      ]
+    },
+    {
+      "id": "shot_06",
+      "title": "收尾：地球第一站，泡得不想走",
+      "scene_name": "全木桑拿休息区",
+      "scene_lock": "The real warm all-wood sauna rest room from the supplied photo, two tiers of pale wooden benches, soft ceiling downlight and slanted natural light across the wood grain, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_09",
+      "denoise": 0.65,
+      "cast_ids": ["alien_guest", "regular_guest"],
+      "composition": "vertical 9:16 settled medium two-shot after bathing, A-Xing and Lao Zhou seated separately on wooden benches, exactly two people",
+      "shot_type": "medium two-shot",
+      "visual_action": "After bathing, A-Xing and Lao Zhou both wear identical plain light grey cotton bathrobes and sit separately on the wooden benches. A-Xing leans back in complete relaxation and speaks directly to the camera. Lao Zhou only smiles silently with his mouth closed and gives a small relaxed nod; no conversation occurs between them. Exactly two people: A-Xing with silver antennae and the human Lao Zhou; no staff, no guests, no background humans.",
+      "camera_move": "Very slow settled dolly-out from the relaxed two-shot, leaving a calm final expression before the tail card",
+      "ambience": "hushed wooden room tone and very faint warm air hum, no other voices",
+      "forbidden_visuals": "No staff, no extra guests, no extra aliens, no background humans, no signage, no logo, no subtitles, no captions, no watermark, no on-screen text, no extra limbs.",
+      "dialogues": [
+        {"speaker_id": "alien_guest", "text": "地球第一站，泡得不想走", "start_s": 0.5, "end_s": 3.8, "tone": "warm relaxed comic satisfaction, speaking directly to camera"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "round": "r02",
+  "title": "字号校准",
+  "mode": "followup",
+  "name": "顺风顺水休闲洗浴 · ep_11 外星人地球首泡·从太空到浴池",
+  "prompt_file": "r02_字号校准.md",
+  "attachments": [],
+  "export_title": "ep_11_外星人地球首泡·从太空到浴池_r02",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 33.5,
+    "transitions": [
+      5.25,
+      10.5,
+      15.75,
+      21.0,
+      26.25
+    ],
+    "tail": {
+      "start": 31.5,
+      "end": 33.5
+    },
+    "subtitles": [
+      {
+        "start": 18.992,
+        "end": 20.948,
+        "text": "飞这么远，／就为这一泡"
+      },
+      {
+        "start": 26.93,
+        "end": 31.33,
+        "text": "地球第一站，／泡得不想走"
+      }
+    ],
+    "tail_subtitle": null,
+    "bgm": false
+  }
+}

@@ -1,0 +1,23 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_02 第 1 次生成，seed 20263202
+[run] 已提交 prompt_id=b2856efb-c10b-49cd-931d-12e50ed34509
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_11_外星人地球首泡·从太空到浴池\04_切片视频\shot_02_00005_.mp4 (1128730 bytes)
+[run-project]   0.00–5.00  鼎命,挨万尽玩七只空鼠,穿过云层,马上就到。
+[run-project] shot_02 不通过：多出人声：0.00–2.78s「鼎命挨万尽玩七只空鼠」
+[run-project] shot_02 多出人声 → 已在 audio_prompt 追加静默强约束并换 seed
+[run-project] shot_02 第 2 次生成，seed 20263203
+[run] 已提交 prompt_id=8720d9fd-b7fe-464c-9ab2-9f94b85383eb
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_11_外星人地球首泡·从太空到浴池\04_切片视频\shot_02_00006_.mp4 (1438215 bytes)
+[run-project]   2.42–5.42  穿过云层,马上就到。
+[run-project] shot_03 第 1 次生成，seed 20263203
+[run] 已提交 prompt_id=cb298fe6-f8c9-43aa-8ca5-b87b2010da5e
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_11_外星人地球首泡·从太空到浴池\04_切片视频\shot_03_00002_.mp4 (1678123 bytes)
+[run-project]   2.00–5.00  顺风顺水,总算到了。
+[speedup] shot_02.mp4 -> fast_02.mp4  factor=1.0  1848575 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_11_外星人地球首泡·从太空到浴池\04_切片视频\fast\fast_02.mp4
+[speedup] shot_03.mp4 -> fast_03.mp4  factor=1.0  2105670 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_11_外星人地球首泡·从太空到浴池\04_切片视频\fast\fast_03.mp4
+[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_11_外星人地球首泡·从太空到浴池\05_ComfyUI工作流\shots.json

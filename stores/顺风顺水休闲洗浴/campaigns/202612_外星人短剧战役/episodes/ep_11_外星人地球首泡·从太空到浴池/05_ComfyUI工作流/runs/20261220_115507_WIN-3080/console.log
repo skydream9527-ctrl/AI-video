@@ -1,0 +1,17 @@
+[run-project] 提示: shot_02: 缺少 lines 字段，run-project 将无法自动台词质检（老项目可从 subtitle[].text 迁移）
+[run-project] shots.json 校验通过（1 条提示）
+[run-project] shot_01 第 1 次生成，seed 20263101
+[run] 已提交 prompt_id=9413bdff-50c1-43d2-a9b6-e4c5c149e9c1
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_11_外星人地球首泡·从太空到浴池\04_切片视频\shot_01_00002_.mp4 (1376954 bytes)
+[run-project]   0.08–5.08  嘴儿排船 畅荣意西叶 目标地球 先去泡澡
+[run-project] shot_01 不通过：多出人声：0.08–2.73s「嘴儿排船畅荣意西叶」
+[run-project] shot_01 多出人声 → 已在 audio_prompt 追加静默强约束并换 seed
+[run-project] shot_01 第 2 次生成，seed 20263102
+[run] 已提交 prompt_id=cec44f9b-2489-4831-b74f-172781169e13
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_11_外星人地球首泡·从太空到浴池\04_切片视频\shot_01_00003_.mp4 (1259706 bytes)
+[run-project]   2.64–5.04  目标地球,先去泡澡。
+[speedup] shot_01.mp4 -> fast_01.mp4  factor=1.0  1603235 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_11_外星人地球首泡·从太空到浴池\04_切片视频\fast\fast_01.mp4
+[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_11_外星人地球首泡·从太空到浴池\05_ComfyUI工作流\shots.json

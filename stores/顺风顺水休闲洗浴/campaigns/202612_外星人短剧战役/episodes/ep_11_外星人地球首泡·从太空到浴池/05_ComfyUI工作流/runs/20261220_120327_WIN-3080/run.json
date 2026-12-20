@@ -1,0 +1,113 @@
+{
+  "run_id": "20261220_120327_WIN-3080",
+  "machine": "WIN-3080",
+  "hostname": "武装直升机",
+  "platform": "Windows 11",
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "commit": "cfedabc",
+  "started_at": "2026-12-20T12:03:27",
+  "shots_path": "E:\\video\\_sync\\AI-video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_外星人短剧战役\\episodes\\ep_11_外星人地球首泡·从太空到浴池\\05_ComfyUI工作流\\shots.json",
+  "args": {
+    "i2v": true,
+    "only": [
+      "shot_02",
+      "shot_03",
+      "shot_04",
+      "shot_05",
+      "shot_06"
+    ],
+    "force": false,
+    "retry": 1,
+    "timeout": 5400,
+    "asr_model": "small",
+    "asr_device": "cpu",
+    "vad": true
+  },
+  "shots": [
+    {
+      "id": "shot_02",
+      "attempt": 1,
+      "seed": 20263102,
+      "prompt_id": "4d1bd6c7-0522-4e41-b1e3-a346f241864e",
+      "verdict": "unchecked",
+      "reasons": [],
+      "duration": 5.208
+    },
+    {
+      "id": "shot_03",
+      "attempt": 1,
+      "seed": 20263103,
+      "prompt_id": "1904d56b-f75e-40d6-b73e-c3a00c5c09a3",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 5.208
+    },
+    {
+      "id": "shot_04",
+      "attempt": 1,
+      "seed": 20263104,
+      "prompt_id": "8c9fee27-5c7b-4282-a7de-54e9dbc99daf",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 5.208
+    },
+    {
+      "id": "shot_05",
+      "attempt": 1,
+      "seed": 20263105,
+      "prompt_id": "498b7318-0d17-4197-b60b-f08c70ad282d",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 5.208
+    },
+    {
+      "id": "shot_06",
+      "attempt": 1,
+      "seed": 20263106,
+      "prompt_id": "81c9e4df-7134-45b1-a382-898535517f46",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 5.208
+    }
+  ],
+  "speedup": [
+    {
+      "id": "shot_02",
+      "fast": "fast_02.mp4",
+      "factor": 1.0,
+      "verdict": "unchecked",
+      "duration": 5.25
+    },
+    {
+      "id": "shot_03",
+      "fast": "fast_03.mp4",
+      "factor": 1.0,
+      "verdict": "pass",
+      "duration": 5.25
+    },
+    {
+      "id": "shot_04",
+      "fast": "fast_04.mp4",
+      "factor": 1.0,
+      "verdict": "pass",
+      "duration": 5.25
+    },
+    {
+      "id": "shot_05",
+      "fast": "fast_05.mp4",
+      "factor": 1.0,
+      "verdict": "pass",
+      "duration": 5.25
+    },
+    {
+      "id": "shot_06",
+      "fast": "fast_06.mp4",
+      "factor": 1.0,
+      "verdict": "pass",
+      "duration": 5.25
+    }
+  ],
+  "status": "success",
+  "finished_at": "2026-12-20T12:20:46",
+  "elapsed_sec": 1038.6
+}

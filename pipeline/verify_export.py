@@ -45,6 +45,7 @@ TAIL_DEVIATION = 0.25
 
 VIDEO_RE = re.compile(r"Video: [^,]+.*?, (\d{2,5})x(\d{2,5})[ ,].*?([\d.]+) fps")
 FRAME_RE = re.compile(r"pts_time:([\d.]+)")
+LEGACY_FRAME_RE = re.compile(r"frame\s+\d+\s+pts\s+(\d+)")
 KEY_RE = re.compile(r"lavfi\.signalstats\.(YAVG|YDIF)=([\d.]+)")
 
 
@@ -76,10 +77,15 @@ def frame_stats(ff: str, video: Path, start: float, dur: float) -> list[dict]:
     r = _ff(ff, ["-ss", f"{max(start, 0):.3f}", "-t", f"{dur:.3f}", "-i", str(video), "-an",
                  "-vf", "scale=64:36,signalstats,metadata=print:file=-", "-f", "null", "-"], timeout=300)
     rows: list[dict] = []
+    fps = probe(ff, video).get("fps", 24.0)
     for line in r.stdout.splitlines():
         pm = FRAME_RE.search(line)
+        legacy = LEGACY_FRAME_RE.search(line)
         if pm:
             rows.append({"t": float(pm[1])})
+            continue
+        if legacy:
+            rows.append({"t": int(legacy[1]) / fps})
             continue
         km = KEY_RE.search(line)
         if km and rows:
@@ -249,9 +255,15 @@ def check_audio(ff: str, video: Path, exp: dict) -> list[dict]:
             out.append({"item": "bgm", "verdict": "WARN", "detail": "无尾卡无对白区间，BGM 是否在位需人工听"})
         else:
             mean, _ = volume(ff, video, tail["start"] + 0.4, tail["end"] - tail["start"] - 0.6)
-            ok = mean is not None and mean > BGM_MIN_DB
-            out.append({"item": "bgm", "verdict": "OK" if ok else "FAIL",
-                        "detail": f"尾卡区间平均音量 {mean}dB（> {BGM_MIN_DB}dB 视为 BGM 在位）；是否好听需人工听"})
+            target = exp.get("bgm_target_mean_db")
+            if target is None:
+                ok = mean is not None and mean > BGM_MIN_DB
+                detail = f"尾卡区间平均音量 {mean}dB（> {BGM_MIN_DB}dB 视为 BGM 在位）；是否好听需人工听"
+            else:
+                tolerance = exp.get("bgm_tolerance_db", 2.0)
+                ok = mean is not None and abs(mean - target) <= tolerance
+                detail = f"尾卡区间平均音量 {mean}dB，源音乐目标 {target}±{tolerance}dB；是否好听需人工听"
+            out.append({"item": "bgm", "verdict": "OK" if ok else "FAIL", "detail": detail})
     return out
 
 

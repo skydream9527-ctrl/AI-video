@@ -1,0 +1,329 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_11 外星人地球首泡·从太空到浴池",
+  "speedup_factor": 1.0,
+  "opening_card": null,
+  "segments": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 5.25,
+      "duration": 5.25
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 5.25,
+      "end": 10.5,
+      "duration": 5.25
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 10.5,
+      "end": 15.75,
+      "duration": 5.25
+    },
+    {
+      "id": "shot_04",
+      "file": "fast_04.mp4",
+      "start": 15.75,
+      "end": 21.0,
+      "duration": 5.25
+    },
+    {
+      "id": "shot_05",
+      "file": "fast_05.mp4",
+      "start": 21.0,
+      "end": 26.25,
+      "duration": 5.25
+    },
+    {
+      "id": "shot_06",
+      "file": "fast_06.mp4",
+      "start": 26.25,
+      "end": 31.5,
+      "duration": 5.25
+    }
+  ],
+  "transitions": [
+    {
+      "time": 5.25,
+      "duration": 0.15
+    },
+    {
+      "time": 10.5,
+      "duration": 0.15
+    },
+    {
+      "time": 15.75,
+      "duration": 0.15
+    },
+    {
+      "time": 21.0,
+      "duration": 0.15
+    },
+    {
+      "time": 26.25,
+      "duration": 0.15
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 2.47,
+      "end": 5.25,
+      "lines": [
+        "目标地球，",
+        "先去泡澡"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 7.5,
+      "end": 10.5,
+      "lines": [
+        "穿过云层，",
+        "马上就到"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 12.33,
+      "end": 15.73,
+      "lines": [
+        "顺风顺水，",
+        "总算到了"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 18.992,
+      "end": 20.948,
+      "lines": [
+        "飞这么远，",
+        "就为这一泡"
+      ]
+    },
+    {
+      "shot": "shot_05",
+      "start": 23.02,
+      "end": 26.25,
+      "lines": [
+        "这池热水，",
+        "值得跨星球"
+      ]
+    },
+    {
+      "shot": "shot_06",
+      "start": 26.93,
+      "end": 31.33,
+      "lines": [
+        "地球第一站，",
+        "泡得不想走"
+      ]
+    }
+  ],
+  "bgm": {
+    "start": 0,
+    "end": 33.5,
+    "volume_db": -26,
+    "fade_out": 0.4
+  },
+  "tail_card": {
+    "file": "门头尾卡_720x1280.jpg",
+    "start": 31.5,
+    "end": 33.5,
+    "dissolve": 0.3,
+    "subtitle": [
+      "顺风顺水 · ",
+      "地球泡澡第一站"
+    ]
+  },
+  "total": 33.5,
+  "name": "ep_11_外星人地球首泡·从太空到浴池",
+  "display_name": "顺风顺水休闲洗浴 · ep_11 外星人地球首泡·从太空到浴池",
+  "rounds": [
+    {
+      "id": "r01",
+      "title": "画面骨架",
+      "mode": "new",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 33.5,
+        "transitions": [
+          5.25,
+          10.5,
+          15.75,
+          21.0,
+          26.25
+        ],
+        "tail": {
+          "start": 31.5,
+          "end": 33.5
+        },
+        "subtitles": [],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r02",
+      "title": "字号校准",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 33.5,
+        "transitions": [
+          5.25,
+          10.5,
+          15.75,
+          21.0,
+          26.25
+        ],
+        "tail": {
+          "start": 31.5,
+          "end": 33.5
+        },
+        "subtitles": [
+          {
+            "start": 18.992,
+            "end": 20.948,
+            "text": "飞这么远，／就为这一泡"
+          },
+          {
+            "start": 26.93,
+            "end": 31.33,
+            "text": "地球第一站，／泡得不想走"
+          }
+        ],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r03",
+      "title": "字幕补齐",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 33.5,
+        "transitions": [
+          5.25,
+          10.5,
+          15.75,
+          21.0,
+          26.25
+        ],
+        "tail": {
+          "start": 31.5,
+          "end": 33.5
+        },
+        "subtitles": [
+          {
+            "start": 2.47,
+            "end": 5.25,
+            "text": "目标地球，／先去泡澡"
+          },
+          {
+            "start": 7.5,
+            "end": 10.5,
+            "text": "穿过云层，／马上就到"
+          },
+          {
+            "start": 12.33,
+            "end": 15.73,
+            "text": "顺风顺水，／总算到了"
+          },
+          {
+            "start": 18.992,
+            "end": 20.948,
+            "text": "飞这么远，／就为这一泡"
+          },
+          {
+            "start": 23.02,
+            "end": 26.25,
+            "text": "这池热水，／值得跨星球"
+          },
+          {
+            "start": 26.93,
+            "end": 31.33,
+            "text": "地球第一站，／泡得不想走"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 31.5,
+          "end": 33.5,
+          "text": "顺风顺水 · ／地球泡澡第一站"
+        },
+        "bgm": false
+      }
+    },
+    {
+      "id": "r04",
+      "title": "BGM",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 33.5,
+        "transitions": [
+          5.25,
+          10.5,
+          15.75,
+          21.0,
+          26.25
+        ],
+        "tail": {
+          "start": 31.5,
+          "end": 33.5
+        },
+        "subtitles": [
+          {
+            "start": 2.47,
+            "end": 5.25,
+            "text": "目标地球，／先去泡澡"
+          },
+          {
+            "start": 7.5,
+            "end": 10.5,
+            "text": "穿过云层，／马上就到"
+          },
+          {
+            "start": 12.33,
+            "end": 15.73,
+            "text": "顺风顺水，／总算到了"
+          },
+          {
+            "start": 18.992,
+            "end": 20.948,
+            "text": "飞这么远，／就为这一泡"
+          },
+          {
+            "start": 23.02,
+            "end": 26.25,
+            "text": "这池热水，／值得跨星球"
+          },
+          {
+            "start": 26.93,
+            "end": 31.33,
+            "text": "地球第一站，／泡得不想走"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 31.5,
+          "end": 33.5,
+          "text": "顺风顺水 · ／地球泡澡第一站"
+        },
+        "bgm": true
+      }
+    }
+  ]
+}

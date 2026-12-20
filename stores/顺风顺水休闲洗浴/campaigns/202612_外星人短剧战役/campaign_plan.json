@@ -1,9 +1,9 @@
 {
   "schema": "ai-video-campaign/v1",
   "campaign_id": "202612_外星人短剧战役",
-  "title": "顺风顺水 10 条宣传矩阵（Pilot：外星人降临 45s 短剧）",
+  "title": "顺风顺水 11 条宣传矩阵（新增：外星人地球首泡）",
   "store_name": "顺风顺水休闲洗浴",
-  "target_count": 10,
+  "target_count": 11,
   "created_at": "2026-12-19T16:33:31",
   "recommended_template_mix": {
     "storefront_progressive": "约 35-45%（经典门头递进种草）",
@@ -241,6 +241,32 @@
         "regular_guest"
       ],
       "tail_subtitle": ""
+    },
+    {
+      "id": "ep_11",
+      "title": "外星人地球首泡·从太空到浴池",
+      "template": "hook_first",
+      "pacing_preset": "ambient_chill",
+      "primary_selling_point": "sp_02",
+      "secondary_selling_points": [
+        "sp_04",
+        "sp_14"
+      ],
+      "pilot": false,
+      "hook": "阿星从地球外飞到地球，专程来泡一池热水",
+      "plot_summary": "6镜约34秒：太空锁定地球→穿云下降→老周门口接应→一名前台店员无声引导→阿星独自泡澡→老周陪坐收尾。全片仅阿星对镜头自述，老周和店员均不说话，不出现人物间对话；每镜只保留剧情需要的角色，无背景路人。",
+      "photo_refs": [
+        "photo_01",
+        "photo_05",
+        "photo_02",
+        "photo_09"
+      ],
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest",
+        "front_desk"
+      ],
+      "tail_subtitle": "顺风顺水 · 地球泡澡第一站"
     }
   ]
 }

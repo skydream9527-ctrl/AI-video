@@ -1,0 +1,39 @@
+[run-project] 提示: shot_02: 缺少 lines 字段，run-project 将无法自动台词质检（老项目可从 subtitle[].text 迁移）
+[run-project] shots.json 校验通过（1 条提示）
+[run-project] shot_02 第 1 次生成，seed 20263102
+[run] 已提交 prompt_id=4d1bd6c7-0522-4e41-b1e3-a346f241864e
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_11_外星人地球首泡·从太空到浴池\04_切片视频\shot_02_00004_.mp4 (1163420 bytes)
+[run-project]   0.91–4.91  事，臣武士，心中好事。
+[run-project] shot_02 未做台词质检（缺 lines），请人工听一遍；不算通过
+[run-project] shot_03 第 1 次生成，seed 20263103
+[run] 已提交 prompt_id=1904d56b-f75e-40d6-b73e-c3a00c5c09a3
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_11_外星人地球首泡·从太空到浴池\04_切片视频\shot_03_00001_.mp4 (1669395 bytes)
+[run-project]   0.62–5.62  杰二,顺风顺水,总算到了。
+[run-project] shot_04 第 1 次生成，seed 20263104
+[run] 已提交 prompt_id=8c9fee27-5c7b-4282-a7de-54e9dbc99daf
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_11_外星人地球首泡·从太空到浴池\04_切片视频\shot_04_00001_.mp4 (1373850 bytes)
+[run-project]   3.18–5.18  非这么远,就为这一炮。
+[run-project] shot_05 第 1 次生成，seed 20263105
+[run] 已提交 prompt_id=498b7318-0d17-4197-b60b-f08c70ad282d
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_11_外星人地球首泡·从太空到浴池\04_切片视频\shot_05_00001_.mp4 (3311394 bytes)
+[run-project]   2.19–5.19  这池热水,值得跨星球。
+[run-project] shot_06 第 1 次生成，seed 20263106
+[run] 已提交 prompt_id=81c9e4df-7134-45b1-a382-898535517f46
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_11_外星人地球首泡·从太空到浴池\04_切片视频\shot_06_00001_.mp4 (983617 bytes)
+[run-project]   0.85–4.85  地球第一站,炮得不想走。
+[speedup] shot_02.mp4 -> fast_02.mp4  factor=1.0  1764826 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_11_外星人地球首泡·从太空到浴池\04_切片视频\fast\fast_02.mp4
+[speedup] shot_03.mp4 -> fast_03.mp4  factor=1.0  2079931 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_11_外星人地球首泡·从太空到浴池\04_切片视频\fast\fast_03.mp4
+[speedup] shot_04.mp4 -> fast_04.mp4  factor=1.0  1867875 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_11_外星人地球首泡·从太空到浴池\04_切片视频\fast\fast_04.mp4
+[speedup] shot_05.mp4 -> fast_05.mp4  factor=1.0  4064185 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_11_外星人地球首泡·从太空到浴池\04_切片视频\fast\fast_05.mp4
+[speedup] shot_06.mp4 -> fast_06.mp4  factor=1.0  1324756 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_11_外星人地球首泡·从太空到浴池\04_切片视频\fast\fast_06.mp4
+[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py E:\video\_sync\AI-video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_11_外星人地球首泡·从太空到浴池\05_ComfyUI工作流\shots.json

@@ -1,0 +1,56 @@
+{
+  "run_id": "20261220_115507_WIN-3080",
+  "machine": "WIN-3080",
+  "hostname": "武装直升机",
+  "platform": "Windows 11",
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "commit": "cfedabc",
+  "started_at": "2026-12-20T11:55:07",
+  "shots_path": "E:\\video\\_sync\\AI-video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_外星人短剧战役\\episodes\\ep_11_外星人地球首泡·从太空到浴池\\05_ComfyUI工作流\\shots.json",
+  "args": {
+    "i2v": true,
+    "only": [
+      "shot_01"
+    ],
+    "force": false,
+    "retry": 1,
+    "timeout": 5400,
+    "asr_model": "small",
+    "asr_device": "cpu",
+    "vad": true
+  },
+  "shots": [
+    {
+      "id": "shot_01",
+      "attempt": 1,
+      "seed": 20263101,
+      "prompt_id": "9413bdff-50c1-43d2-a9b6-e4c5c149e9c1",
+      "verdict": "fail",
+      "reasons": [
+        "多出人声：0.08–2.73s「嘴儿排船畅荣意西叶」"
+      ],
+      "duration": 5.208
+    },
+    {
+      "id": "shot_01",
+      "attempt": 2,
+      "seed": 20263102,
+      "prompt_id": "cec44f9b-2489-4831-b74f-172781169e13",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 5.208
+    }
+  ],
+  "speedup": [
+    {
+      "id": "shot_01",
+      "fast": "fast_01.mp4",
+      "factor": 1.0,
+      "verdict": "pass",
+      "duration": 5.25
+    }
+  ],
+  "status": "success",
+  "finished_at": "2026-12-20T12:02:29",
+  "elapsed_sec": 441.9
+}

@@ -1,0 +1,141 @@
+{
+  "name": "顺风顺水休闲洗浴 · ep_11 外星人地球首泡·从太空到浴池",
+  "tasks": [
+    {
+      "round": "r01",
+      "kind": "new",
+      "requestId": "aiv-6d92a3-r01-edit-1220133420-f4e8",
+      "taskId": "aiv-6d92a3-r01-edit-1220133420-f4e8",
+      "time": "2026-12-20T13:37:25",
+      "status": "completed",
+      "outcome": "unverified",
+      "code": null,
+      "lastMessage": "画面结构已搭好并落轨（未导出）。以下是实际时间线读数。\n\n**画布**：720×1280（竖版 9:16）。工程时间线帧率为 30fps（草稿的工程帧率，无法在时间线内改成 24fps；素材本身是 24fps，落轨时按工程帧网格取整，每段因此少约 8ms）。\n\n**各段起止（实际回读）**\n\n| 片段 | 素材 | 成片时间 |\n| --- | --- | --- |\n| 1 | fast_01.mp4 | 0.000–5.200s |\n| 2 | fast_02.mp4 | 5.200–10.400s |\n| 3 | fast_03.mp4 | 10.400–15.600s |\n| 4 | fast_04.mp4 | 15.600–20.800s |\n| 5 | fast_05.mp4 | 20.800–26.000s |\n| 6 | fast_06.mp4 | 26.000–31.200s |\n| 尾卡 | 门头尾卡_720x1280.jpg | 31.200–33.533s |\n\n**转场**：5 处均使用「叠化」（交叉溶解），时长 0.15s，位置在 5.200 / 10.40"
+    },
+    {
+      "round": "r01",
+      "kind": "export",
+      "requestId": "aiv-6d92a3-r01-export-1220133753-4abb",
+      "taskId": "aiv-6d92a3-r01-export-1220133753-4abb",
+      "time": "2026-12-20T13:38:02",
+      "status": "completed",
+      "outcome": null,
+      "code": null,
+      "lastMessage": "",
+      "videoPath": "E:\\video\\_sync\\AI-video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_外星人短剧战役\\episodes\\ep_11_外星人地球首泡·从太空到浴池\\07_交付\\剪映轮次\\ep_11_外星人地球首泡·从太空到浴池_r01_1220_133753.mp4"
+    },
+    {
+      "round": "r02",
+      "kind": "followup",
+      "requestId": "aiv-6d92a3-r02-edit-1220134218-e66d",
+      "taskId": "aiv-6d92a3-r02-edit-1220134218-e66d",
+      "time": "2026-12-20T13:44:39",
+      "status": "completed",
+      "outcome": "unverified",
+      "code": null,
+      "lastMessage": "我已添加这 2 条校准字幕，画面骨架、各段时长与转场、原声均未改动，本轮未导出。\n\n**字幕 1**：起止 19.000–20.967s（目标 18.99–20.95）；文字为「飞这么远，」换行「就为这一泡」\n**字幕 2**：起止 26.933–31.333s（目标 26.93–31.33）；文字为「地球第一站，」换行「泡得不想走」\n\n**样式参数**\n- 字号：`size=20`，白色 `#FFFFFF`，不透明度 1，无描边、无阴影\n- 位置：底部居中锚点布局（`justify-self=center` / `align-self=end`）；`padding-bottom=16.5%`，双行文本块中心实测落在画面高度约 76%，处于 70%–82% 区间内；水平居中，未遮挡人脸\n- 文本框宽：`max_width=77%`（约 554px，即每侧距画面边缘约 83px，满足左右至少 80px 的要求）；文本实际每行最多 6 个汉字，无折行；首尾字符完整，未裁切\n- 文本对齐居中，已关闭动画、花字、贴纸、转场与特效；字体、字号与位置按上述固定参数写入，没有按界面观感再调整\n\n**"
+    },
+    {
+      "round": "r02",
+      "kind": "export",
+      "requestId": "aiv-6d92a3-r02-export-1220134439-1eef",
+      "taskId": "aiv-6d92a3-r02-export-1220134439-1eef",
+      "time": "2026-12-20T13:44:47",
+      "status": "completed",
+      "outcome": null,
+      "code": null,
+      "lastMessage": "",
+      "videoPath": "E:\\video\\_sync\\AI-video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_外星人短剧战役\\episodes\\ep_11_外星人地球首泡·从太空到浴池\\07_交付\\剪映轮次\\ep_11_外星人地球首泡·从太空到浴池_r02_1220_134439.mp4"
+    },
+    {
+      "round": "r03",
+      "kind": "followup",
+      "requestId": "aiv-6d92a3-r03-edit-1220134551-c692",
+      "taskId": "aiv-6d92a3-r03-edit-1220134551-c692",
+      "time": "2026-12-20T13:47:47",
+      "status": "completed",
+      "outcome": "unverified",
+      "code": null,
+      "lastMessage": "其余 4 条正片字幕加上尾卡文案，现已全部写入时间线；已有画面、转场、原声与已校准的 2 条字幕均未改动，本轮未导出。\n\n**全片共 7 条文字：6 条正片台词字幕，以及 1 条尾卡文案**\n\n| # | 起止时间 | 文本 |\n| --- | --- | --- |\n| 1 | 2.467–5.267s | 目标地球，／先去泡澡 |\n| 2 | 7.500–10.500s | 穿过云层，／马上就到 |\n| 3 | 12.333–15.733s | 顺风顺水，／总算到了 |\n| 4 | 19.000–20.967s | 飞这么远，／就为这一泡 |\n| 5 | 23.033–26.267s | 这池热水，／值得跨星球 |\n| 6 | 26.933–31.333s | 地球第一站，／泡得不想走 |\n| 7（尾卡） | 31.500–33.500s | 顺风顺水 · ／地球泡澡第一站 |\n\n**样式参数（7 条一致）**：白色普通字体 `#FFFFFF`、不透明度 1、无描边、无阴影、无动画、花字、贴纸或特效；字号 `size=20`；采用底部居中锚点布局 `justify-self=cen"
+    },
+    {
+      "round": "r03",
+      "kind": "export",
+      "requestId": "aiv-6d92a3-r03-export-1220134747-c6b4",
+      "taskId": "aiv-6d92a3-r03-export-1220134747-c6b4",
+      "time": "2026-12-20T13:47:56",
+      "status": "completed",
+      "outcome": null,
+      "code": null,
+      "lastMessage": "",
+      "videoPath": "E:\\video\\_sync\\AI-video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_外星人短剧战役\\episodes\\ep_11_外星人地球首泡·从太空到浴池\\07_交付\\剪映轮次\\ep_11_外星人地球首泡·从太空到浴池_r03_1220_134747.mp4"
+    },
+    {
+      "round": "r04",
+      "kind": "followup",
+      "requestId": "aiv-6d92a3-r04-edit-1220134843-0a3c",
+      "taskId": "aiv-6d92a3-r04-edit-1220134843-0a3c",
+      "time": "2026-12-20T13:49:48",
+      "status": "waiting_user",
+      "outcome": null,
+      "code": null,
+      "lastMessage": ""
+    },
+    {
+      "round": "r04",
+      "kind": "export",
+      "requestId": "aiv-6d92a3-r04-export-1220134949-17e9",
+      "taskId": "aiv-6d92a3-r04-export-1220134949-17e9",
+      "time": "2026-12-20T13:49:57",
+      "status": "completed",
+      "outcome": null,
+      "code": null,
+      "lastMessage": "",
+      "videoPath": "E:\\video\\_sync\\AI-video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_外星人短剧战役\\episodes\\ep_11_外星人地球首泡·从太空到浴池\\07_交付\\剪映轮次\\ep_11_外星人地球首泡·从太空到浴池_r04_1220_134949.mp4"
+    },
+    {
+      "round": "r04",
+      "kind": "export",
+      "requestId": "aiv-6d92a3-r04-export-1220135708-9df7",
+      "taskId": "aiv-6d92a3-r04-export-1220135708-9df7",
+      "time": "2026-12-20T13:57:17",
+      "status": "completed",
+      "outcome": null,
+      "code": null,
+      "lastMessage": "",
+      "videoPath": "E:\\video\\_sync\\AI-video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_外星人短剧战役\\episodes\\ep_11_外星人地球首泡·从太空到浴池\\07_交付\\剪映轮次\\ep_11_外星人地球首泡·从太空到浴池_r04_1220_135708.mp4"
+    }
+  ],
+  "exports": [
+    {
+      "round": "r01",
+      "path": "E:\\video\\_sync\\AI-video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_外星人短剧战役\\episodes\\ep_11_外星人地球首泡·从太空到浴池\\07_交付\\剪映轮次\\ep_11_外星人地球首泡·从太空到浴池_r01_1220_133753.mp4",
+      "time": "2026-12-20T13:38:03"
+    },
+    {
+      "round": "r02",
+      "path": "E:\\video\\_sync\\AI-video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_外星人短剧战役\\episodes\\ep_11_外星人地球首泡·从太空到浴池\\07_交付\\剪映轮次\\ep_11_外星人地球首泡·从太空到浴池_r02_1220_134439.mp4",
+      "time": "2026-12-20T13:44:47"
+    },
+    {
+      "round": "r03",
+      "path": "E:\\video\\_sync\\AI-video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_外星人短剧战役\\episodes\\ep_11_外星人地球首泡·从太空到浴池\\07_交付\\剪映轮次\\ep_11_外星人地球首泡·从太空到浴池_r03_1220_134747.mp4",
+      "time": "2026-12-20T13:47:56"
+    },
+    {
+      "round": "r04",
+      "path": "E:\\video\\_sync\\AI-video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_外星人短剧战役\\episodes\\ep_11_外星人地球首泡·从太空到浴池\\07_交付\\剪映轮次\\ep_11_外星人地球首泡·从太空到浴池_r04_1220_134949.mp4",
+      "time": "2026-12-20T13:49:57"
+    },
+    {
+      "round": "r04",
+      "path": "E:\\video\\_sync\\AI-video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_外星人短剧战役\\episodes\\ep_11_外星人地球首泡·从太空到浴池\\07_交付\\剪映轮次\\ep_11_外星人地球首泡·从太空到浴池_r04_1220_135708.mp4",
+      "time": "2026-12-20T13:57:17"
+    }
+  ],
+  "hostConversationId": "aiv-6d92a3-202612201237",
+  "projectId": "8170BDBF-44DC-487B-B59E-097EE3D198DC",
+  "projectName": "顺风顺水休闲洗浴 · ep_11 外星人地球首泡·从太空到浴池",
+  "timelineId": "50648CAD-E117-4b53-A4A5-50A503AF60C5",
+  "agentSessionId": "f8e87ab9-fbc1-4edf-a7cf-49de6243f4d4"
+}
