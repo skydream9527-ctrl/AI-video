@@ -1,0 +1,88 @@
+{
+  "round": "r04",
+  "title": "BGM",
+  "mode": "followup",
+  "name": "顺风顺水休闲洗浴 · ep_01 动物园小猫·隔着栏杆闻到热水",
+  "prompt_file": "r04_BGM.md",
+  "attachments": [
+    {
+      "path": "D:\\video\\stores\\顺风顺水休闲洗浴\\shared_assets\\BGM_剪映素材库_轻柔纯音乐.mp3",
+      "name": "BGM_剪映素材库_轻柔纯音乐.mp3"
+    }
+  ],
+  "export_title": "ep_01_动物园小猫·隔着栏杆闻到热水_r04",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 41.375,
+    "transitions": [
+      7.875,
+      15.75,
+      23.625,
+      31.5
+    ],
+    "tail": {
+      "start": 39.375,
+      "end": 41.375
+    },
+    "subtitles": [
+      {
+        "start": 1.06,
+        "end": 4.46,
+        "text": "这热水味，／比罐头香"
+      },
+      {
+        "start": 4.06,
+        "end": 7.46,
+        "text": "溜出去看看，／就一趟"
+      },
+      {
+        "start": 9.165,
+        "end": 11.565,
+        "text": "顺着水汽走，／准没错"
+      },
+      {
+        "start": 11.165,
+        "end": 14.905,
+        "text": "下班就能去，正好"
+      },
+      {
+        "start": 16.97,
+        "end": 19.941,
+        "text": "第一次来，怎么泡"
+      },
+      {
+        "start": 20.827,
+        "end": 23.37,
+        "text": "七十分钟，交给我"
+      },
+      {
+        "start": 24.625,
+        "end": 27.025,
+        "text": "两百多，能退吗"
+      },
+      {
+        "start": 26.625,
+        "end": 30.025,
+        "text": "随时退，放心来"
+      },
+      {
+        "start": 31.5,
+        "end": 35.519,
+        "text": "这七十分钟，值了"
+      },
+      {
+        "start": 35.658,
+        "end": 38.75,
+        "text": "泡完，真不想走"
+      }
+    ],
+    "tail_subtitle": {
+      "start": 39.375,
+      "end": 41.375,
+      "text": "顺风顺水 ·／ 小猫都来泡"
+    },
+    "bgm": true
+  }
+}

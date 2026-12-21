@@ -1,0 +1,135 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "z_image_turbo_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_4b_fp8_mixed.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "cinematic realistic talking-animal comedy with a consistent Tutu the groundhog, vertical 9:16 composition, earthy brown burrow soil and soft green grass transitioning to clean pale tile and warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark Scene: The same real clean bathhouse grooming area with a grey double-basin vanity, square mirrors, light wood cabinets, warm pale ceiling and completely blank walls, no readable screens, vertical 9:16 composition Character groundhog (土土（土拨鼠）): Tutu the groundhog: a compact rounded brown groundhog with dense warm chestnut-brown fur, a lighter buff muzzle and belly, small rounded ears, large dark round eyes, short sturdy forepaws with small digging claws, prominent pale front incisors and exactly one short slightly bushy brown tail, natural quadrupedal marmot anatomy with a fully rodent face, earnest slightly worried expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical chestnut fur, buff muzzle, round ears, front teeth and single short tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). Character groundhog wardrobe: plain light grey cotton bathrobe draped over the back after entering the bathhouse Character front_desk (店员): Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform. Character front_desk wardrobe: dark charcoal short-sleeve staff uniform with small stand collar Shot: tight over-the-shoulder close-up. Composition: vertical 9:16 tight over-the-shoulder close-up at the vanity: the groundhog head with round ears and front teeth large on the left, exactly one front desk attendant in a dark charcoal uniform large on the right, plain mirror behind. Action: The groundhog rests his front paws on the vanity edge and asks one short worried line; the single front desk attendant gives a small polite nod and replies one short reassuring line, only these two figures in frame. Exactly two figures in the entire frame: Tutu the groundhog and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes.. Emotion: natural. no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers, two animals, duplicate animal, second animal, multiple animals, duplicate characters, extra people, background humans, human silhouettes, reflections of people, mirror reflections, subtitles, captions, on-screen text, lettering, watermark, colored text blocks, gibberish text, speech bubbles"
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers, two animals, duplicate animal, second animal, multiple animals, duplicate characters, extra people, background humans, human silhouettes, reflections of people, mirror reflections, subtitles, captions, on-screen text, lettering, watermark, colored text blocks, gibberish text, speech bubbles"
+    }
+  },
+  "13": {
+    "class_type": "ModelSamplingAuraFlow",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "shift": 3.0
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "photo_08_20261213-182432.jpg"
+    }
+  },
+  "11": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "10",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 544,
+      "height": 960,
+      "crop": "center"
+    }
+  },
+  "6": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "11",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "13",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 20262404,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 0.65
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "storyboard/cell_04"
+    }
+  }
+}

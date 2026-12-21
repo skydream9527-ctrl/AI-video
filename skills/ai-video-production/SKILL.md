@@ -24,6 +24,12 @@ agent_created: true
 3. **生成正常语速铁律**：无论后期用哪种节奏档位，生成阶段 `dialogue_style` 与 `audio_prompt` 一律保持**正常语速、清晰咬字**，严禁写 `faster` / `语速加快` 等加速词（防止二次提速吞字）。
 4. **单一数据源与串行算力铁律**：创意源在 `store_profile.json` + `cast_bible.json` + `episode.json`，由编译器自动生成 `shots.json` 与 `story_cards.json`，禁止手工在多份文档间来回复制粘贴；ComfyUI 显存一次只提交一条任务，必须串行。
 
+**补强细则（2026-12-19 Pilot 复盘）**：画面与人物对白在**同一个** `MiniMaxH3ImageToVideo` 工作流一次生成；
+H3 生成段**不配字幕、不配 BGM**，字幕与一条连续 BGM 只在剪映添加，且字幕时间轴必须由变速后素材的
+**ASR 实测**逐句匹配（严禁用预排锚点推算）；每段画面人数写死（1 外星人 + 1 地球人类，
+仅服务镜头白名单多 1 名不出声技师），并在 `kf_prompt` / `motion_prompt` 逐字写入人数锚。
+详见 `references/提示词规范.md` §6，校验由 `check_shots.check_av_cast()` 保证。
+
 ### 已放开的弹性创作空间（v2.0 批量防同质化）
 - **不再要求每条都从门头开场**：按战役目标灵活混搭 4 类叙事模板：
   - `storefront_progressive`（经典门头递进探店）：按 `references/门头递进铁律.md` 从门头→环境→情节递进；

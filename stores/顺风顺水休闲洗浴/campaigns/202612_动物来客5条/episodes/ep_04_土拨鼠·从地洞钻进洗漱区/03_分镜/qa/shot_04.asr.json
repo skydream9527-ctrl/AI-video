@@ -1,0 +1,44 @@
+{
+  "clip": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_04_土拨鼠·从地洞钻进洗漱区\\04_切片视频\\shot_04.mp4",
+  "model": "pipeline/_work/asr_models/small",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.05,
+      "text": "过期了怎么办?"
+    },
+    {
+      "start": 5.05,
+      "end": 8.05,
+      "text": "过期不怕,随时退。"
+    }
+  ],
+  "expected": [
+    "过期了怎么办",
+    "过期不怕，随时退"
+  ],
+  "matches": [
+    {
+      "line": "过期了怎么办",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.0,
+      "end": 5.05
+    },
+    {
+      "line": "过期不怕，随时退",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 1,
+      "start": 5.05,
+      "end": 8.05
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.167
+}

@@ -1,0 +1,388 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_02 沙漠狐狸·沙丘尽头有间澡堂",
+  "speedup_factor": 1.7,
+  "opening_card": {
+    "file": "门头尾卡_720x1280.jpg",
+    "start": 0.0,
+    "end": 0.8,
+    "duration": 0.8,
+    "mode": "overlay"
+  },
+  "segments": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 6.0,
+      "duration": 6.0
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 6.0,
+      "end": 12.0,
+      "duration": 6.0
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 12.0,
+      "end": 18.0,
+      "duration": 6.0
+    },
+    {
+      "id": "shot_04",
+      "file": "fast_04.mp4",
+      "start": 18.0,
+      "end": 24.0,
+      "duration": 6.0
+    },
+    {
+      "id": "shot_05",
+      "file": "fast_05.mp4",
+      "start": 24.0,
+      "end": 30.0,
+      "duration": 6.0
+    }
+  ],
+  "transitions": [
+    {
+      "time": 6.0,
+      "duration": 0.15
+    },
+    {
+      "time": 12.0,
+      "duration": 0.15
+    },
+    {
+      "time": 18.0,
+      "duration": 0.15
+    },
+    {
+      "time": 24.0,
+      "duration": 0.15
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 2.06,
+      "end": 4.26,
+      "lines": [
+        "这风太干，受不了"
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "start": 3.86,
+      "end": 6.0,
+      "lines": [
+        "门口有蒸汽，进去"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 8.5,
+      "end": 10.4,
+      "lines": [
+        "沙子全沾身上了"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 10.0,
+      "end": 11.686,
+      "lines": [
+        "先冲一冲，再去蒸"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 12.0,
+      "end": 13.8,
+      "lines": [
+        "哪儿最解乏"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 13.8,
+      "end": 17.2,
+      "lines": [
+        "桑拿汗蒸，",
+        "坐一会儿"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 19.06,
+      "end": 21.46,
+      "lines": [
+        "不合适能退吗"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 21.06,
+      "end": 23.46,
+      "lines": [
+        "随时退，放心"
+      ]
+    },
+    {
+      "shot": "shot_05",
+      "start": 24.55,
+      "end": 26.45,
+      "lines": [
+        "蒸完，真不想走"
+      ]
+    },
+    {
+      "shot": "shot_05",
+      "start": 26.8,
+      "end": 30.0,
+      "lines": [
+        "去了舍不得走，",
+        "真的"
+      ]
+    }
+  ],
+  "bgm": {
+    "start": 0,
+    "end": 32.0,
+    "volume_db": -26,
+    "fade_out": 0.4
+  },
+  "tail_card": {
+    "file": "门头尾卡_720x1280.jpg",
+    "start": 30.0,
+    "end": 32.0,
+    "dissolve": 0.3,
+    "subtitle": [
+      "顺风顺水 · ",
+      "沙漠来客不想走"
+    ]
+  },
+  "total": 32.0,
+  "name": "ep_02_沙漠狐狸·沙丘尽头有间澡堂",
+  "display_name": "顺风顺水休闲洗浴 · ep_02 沙漠狐狸·沙丘尽头有间澡堂",
+  "rounds": [
+    {
+      "id": "r01",
+      "title": "画面骨架",
+      "mode": "new",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 32.0,
+        "transitions": [
+          6.0,
+          12.0,
+          18.0,
+          24.0
+        ],
+        "tail": {
+          "start": 30.0,
+          "end": 32.0
+        },
+        "subtitles": [],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r02",
+      "title": "字号校准",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 32.0,
+        "transitions": [
+          6.0,
+          12.0,
+          18.0,
+          24.0
+        ],
+        "tail": {
+          "start": 30.0,
+          "end": 32.0
+        },
+        "subtitles": [
+          {
+            "start": 13.8,
+            "end": 17.2,
+            "text": "桑拿汗蒸，／坐一会儿"
+          },
+          {
+            "start": 26.8,
+            "end": 30.0,
+            "text": "去了舍不得走，／真的"
+          }
+        ],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r03",
+      "title": "字幕补齐",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 32.0,
+        "transitions": [
+          6.0,
+          12.0,
+          18.0,
+          24.0
+        ],
+        "tail": {
+          "start": 30.0,
+          "end": 32.0
+        },
+        "subtitles": [
+          {
+            "start": 2.06,
+            "end": 4.26,
+            "text": "这风太干，受不了"
+          },
+          {
+            "start": 3.86,
+            "end": 6.0,
+            "text": "门口有蒸汽，进去"
+          },
+          {
+            "start": 8.5,
+            "end": 10.4,
+            "text": "沙子全沾身上了"
+          },
+          {
+            "start": 10.0,
+            "end": 11.686,
+            "text": "先冲一冲，再去蒸"
+          },
+          {
+            "start": 12.0,
+            "end": 13.8,
+            "text": "哪儿最解乏"
+          },
+          {
+            "start": 13.8,
+            "end": 17.2,
+            "text": "桑拿汗蒸，／坐一会儿"
+          },
+          {
+            "start": 19.06,
+            "end": 21.46,
+            "text": "不合适能退吗"
+          },
+          {
+            "start": 21.06,
+            "end": 23.46,
+            "text": "随时退，放心"
+          },
+          {
+            "start": 24.55,
+            "end": 26.45,
+            "text": "蒸完，真不想走"
+          },
+          {
+            "start": 26.8,
+            "end": 30.0,
+            "text": "去了舍不得走，／真的"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 30.0,
+          "end": 32.0,
+          "text": "顺风顺水 · ／沙漠来客不想走"
+        },
+        "bgm": false
+      }
+    },
+    {
+      "id": "r04",
+      "title": "BGM",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 32.0,
+        "transitions": [
+          6.0,
+          12.0,
+          18.0,
+          24.0
+        ],
+        "tail": {
+          "start": 30.0,
+          "end": 32.0
+        },
+        "subtitles": [
+          {
+            "start": 2.06,
+            "end": 4.26,
+            "text": "这风太干，受不了"
+          },
+          {
+            "start": 3.86,
+            "end": 6.0,
+            "text": "门口有蒸汽，进去"
+          },
+          {
+            "start": 8.5,
+            "end": 10.4,
+            "text": "沙子全沾身上了"
+          },
+          {
+            "start": 10.0,
+            "end": 11.686,
+            "text": "先冲一冲，再去蒸"
+          },
+          {
+            "start": 12.0,
+            "end": 13.8,
+            "text": "哪儿最解乏"
+          },
+          {
+            "start": 13.8,
+            "end": 17.2,
+            "text": "桑拿汗蒸，／坐一会儿"
+          },
+          {
+            "start": 19.06,
+            "end": 21.46,
+            "text": "不合适能退吗"
+          },
+          {
+            "start": 21.06,
+            "end": 23.46,
+            "text": "随时退，放心"
+          },
+          {
+            "start": 24.55,
+            "end": 26.45,
+            "text": "蒸完，真不想走"
+          },
+          {
+            "start": 26.8,
+            "end": 30.0,
+            "text": "去了舍不得走，／真的"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 30.0,
+          "end": 32.0,
+          "text": "顺风顺水 · ／沙漠来客不想走"
+        },
+        "bgm": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "schema": "ai-video-episode/v1",
+  "episode_id": "ep_02",
+  "title": "沙漠狐狸·沙丘尽头有间澡堂",
+  "pilot": false,
+  "narrative_template": "storefront_progressive",
+  "pacing_preset": "comedy_fast",
+  "primary_selling_point": "sp_06",
+  "secondary_selling_points": [
+    "sp_10",
+    "sp_14"
+  ],
+  "hook": "沙漠狐狸大耳朵一抖：这风太干，得找个有蒸汽的地方",
+  "plot_summary": "5 镜约 30 秒，1.7x 快节奏：门头/门口环境交代→沙漠狐狸进店→老周讲桑拿汗蒸→店员补随时退→桑拿房体验收尾。门头递进模板开场，动物主角与老周、店员各有一段一问一答，画面不出招牌文字。",
+  "cast_ids": [
+    "desert_fox",
+    "regular_guest",
+    "front_desk"
+  ],
+  "opening_card": {
+    "file": "门头尾卡_720x1280.jpg",
+    "duration": 0.8,
+    "mode": "overlay"
+  },
+  "tail_subtitle": "顺风顺水 · 沙漠来客不想走",
+  "seed_base": 20262200,
+  "style_override": "cinematic realistic talking-animal comedy with a consistent Shasha the desert fennec fox, vertical 9:16 composition, pale desert sand and dry golden dunes transitioning to warm amber bathhouse light and soft steam, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark",
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "门口环境：风太干",
+      "scene_name": "浴场玻璃门入口 / 店外",
+      "scene_lock": "A clean contemporary bathhouse glass entrance and doorway seen from outside with plain dark metal frames, completely blank glass and blank exterior wall, warm amber interior light and a thin ribbon of steam at the door gap, no signs or notices anywhere, vertical 9:16 composition",
+      "first_frame_mode": "comfy_t2i",
+      "ref_photo_id": "",
+      "denoise": 1.0,
+      "cast_ids": [
+        "desert_fox"
+      ],
+      "composition": "vertical 9:16 low wide establishing shot of the blank glass entrance with the single small fennec fox sitting on the pale stone step in the foreground, oversized ears lifted, dry sand dust on her fur",
+      "shot_type": "low wide establishing shot",
+      "visual_action": "The single fennec fox sits on the pale stone step before the blank glass entrance, shakes dry sand dust from her fur and turns her oversized ears toward the thin warm steam at the door, then speaks two short lines to the camera. Exactly one animal figure in the entire frame: Shasha the desert fennec fox; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "camera_move": "Slow low wide push-in from the doorway exterior toward the fox and the blank glass doors",
+      "ambience": "dry desert wind and very faint warm room hum behind the glass, no voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same pale sand fur, oversized upright ears and single bushy tail with dark tip as the first frame; no human face, no humanoid body, no extra tails, no extra ears. Exactly one animal figure in the entire frame: Shasha the desert fennec fox; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "dialogues": [
+        {
+          "speaker_id": "desert_fox",
+          "text": "这风太干，受不了",
+          "start_s": 0.6,
+          "end_s": 3.0,
+          "tone": "dry comic complaint"
+        },
+        {
+          "speaker_id": "desert_fox",
+          "text": "门口有蒸汽，进去",
+          "start_s": 3.8,
+          "end_s": 6.4,
+          "tone": "eager and clear"
+        }
+      ]
+    },
+    {
+      "id": "shot_02",
+      "title": "进店第一层环境：先冲冲",
+      "scene_name": "暖木前台大堂",
+      "scene_lock": "The real warm contemporary bathhouse lobby from the supplied photo, pale wood lattice ceiling, beige stone front desk, warm amber wall lamps and blank landscape artwork, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_05",
+      "denoise": 0.65,
+      "cast_ids": [
+        "desert_fox"
+      ],
+      "composition": "vertical 9:16 low medium shot of the single fennec fox walking across the pale stone lobby floor, oversized ears and single bushy tail clearly visible, warm wood lattice ceiling above",
+      "shot_type": "low medium tracking shot",
+      "visual_action": "The fennec fox pads across the pale stone lobby floor, pauses to shake the last sand from her pale fur and looks around the warm wood lattice ceiling, then speaks two short lines to the camera. Exactly one animal figure in the entire frame: Shasha the desert fennec fox; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "camera_move": "Low steady tracking shot beside the fox as she crosses the lobby",
+      "ambience": "quiet lobby room tone and soft paw steps on stone, no voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same pale sand fur, oversized upright ears and single bushy tail with dark tip as the first frame; no human face, no humanoid body, no extra tails, no extra ears. Exactly one animal figure in the entire frame: Shasha the desert fennec fox; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "dialogues": [
+        {
+          "speaker_id": "desert_fox",
+          "text": "沙子全沾身上了",
+          "start_s": 0.6,
+          "end_s": 3.0,
+          "tone": "amused and light"
+        },
+        {
+          "speaker_id": "desert_fox",
+          "text": "先冲一冲，再去蒸",
+          "start_s": 3.8,
+          "end_s": 6.4,
+          "tone": "practical and clear"
+        }
+      ]
+    },
+    {
+      "id": "shot_03",
+      "title": "桑拿房外：老周说解乏",
+      "scene_name": "桑拿房 / 暖木长凳",
+      "scene_lock": "The real warm all-wood sauna room with two tiers of pale wooden benches, a round ceiling downlight and soft slanted daylight across the wood, blank walls, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_09",
+      "denoise": 0.65,
+      "cast_ids": [
+        "desert_fox",
+        "regular_guest"
+      ],
+      "composition": "vertical 9:16 medium two-shot on the lower pale wooden bench: the fennec fox sitting on the left with ears upright, Lao Zhou in a plain light grey bathrobe seated on the right, warm wood wall behind",
+      "shot_type": "seated medium two-shot",
+      "visual_action": "The fennec fox hops onto the lower wooden bench and looks at Lao Zhou with a questioning tilt of her large ears; Lao Zhou leans back comfortably and answers one short line, both lips moving in sync, no one else in frame. Exactly two figures in the entire frame: Shasha the desert fennec fox and Lao Zhou the only human regular guest; no other people, no staff, no attendant, no third person, no background humans, no silhouettes.",
+      "camera_move": "Steady seated medium two-shot with a slow drift along the wooden bench",
+      "ambience": "quiet warm wood room tone and faint steam hiss, no other voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same pale sand fur, oversized upright ears and single bushy tail with dark tip as the first frame; no human face, no humanoid body, no extra tails, no extra ears. Exactly two figures in the entire frame: Shasha the desert fennec fox and Lao Zhou the only human regular guest; no other people, no staff, no attendant, no third person, no background humans, no silhouettes.",
+      "dialogues": [
+        {
+          "speaker_id": "desert_fox",
+          "text": "哪儿最解乏",
+          "start_s": 0.6,
+          "end_s": 3.0,
+          "tone": "curious and quick"
+        },
+        {
+          "speaker_id": "regular_guest",
+          "text": "桑拿汗蒸，坐一会儿",
+          "start_s": 3.8,
+          "end_s": 6.4,
+          "tone": "warm low and matter-of-fact"
+        }
+      ]
+    },
+    {
+      "id": "shot_04",
+      "title": "前台一问一答：随时退",
+      "scene_name": "暖木前台大堂 / 近景",
+      "scene_lock": "The same real warm contemporary bathhouse lobby front desk, beige stone counter, warm amber wall lamp, pale wood lattice ceiling and completely blank wall, no readable screens, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_05",
+      "denoise": 0.65,
+      "cast_ids": [
+        "desert_fox",
+        "front_desk"
+      ],
+      "composition": "vertical 9:16 tight over-the-shoulder close-up at the front desk: the fennec fox head with oversized ears large on the left, exactly one front desk attendant in a dark charcoal uniform large on the right",
+      "shot_type": "tight over-the-shoulder close-up",
+      "visual_action": "The fennec fox rises on her hind paws at the counter and asks one short line; the single front desk attendant nods politely and replies one short line, then closes her mouth, only these two figures in frame. Exactly two figures in the entire frame: Shasha the desert fennec fox and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes.",
+      "camera_move": "Tight over-the-shoulder close-up with a very slow lateral drift",
+      "ambience": "quiet lobby room tone, no other voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same pale sand fur, oversized upright ears and single bushy tail with dark tip as the first frame; no human face, no humanoid body, no extra tails, no extra ears. Exactly two figures in the entire frame: Shasha the desert fennec fox and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes.",
+      "dialogues": [
+        {
+          "speaker_id": "desert_fox",
+          "text": "不合适能退吗",
+          "start_s": 0.6,
+          "end_s": 3.0,
+          "tone": "slightly skeptical"
+        },
+        {
+          "speaker_id": "front_desk",
+          "text": "随时退，放心",
+          "start_s": 3.8,
+          "end_s": 6.4,
+          "tone": "polite clear and neutral"
+        }
+      ]
+    },
+    {
+      "id": "shot_05",
+      "title": "桑拿房体验：不想走",
+      "scene_name": "桑拿房 / 暖木长凳",
+      "scene_lock": "The same real warm all-wood sauna room with two tiers of pale wooden benches, a round ceiling downlight, soft slanted daylight and gentle steam, blank walls, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_09",
+      "denoise": 0.65,
+      "cast_ids": [
+        "desert_fox"
+      ],
+      "composition": "vertical 9:16 medium close shot of the single fennec fox stretched out on the lower pale wooden bench, ears relaxed and single bushy tail draped along the wood, warm steam drifting past",
+      "shot_type": "medium close shot",
+      "visual_action": "The fennec fox stretches out on the warm wooden bench, eyes half closed, oversized ears slowly relaxing as gentle steam drifts past, then speaks two short lines to the camera with deep comic relief. Exactly one animal figure in the entire frame: Shasha the desert fennec fox; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "camera_move": "Very slow push-in on the fox face through drifting steam",
+      "ambience": "soft warm wood room tone and gentle steam hiss, no voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same pale sand fur, oversized upright ears and single bushy tail with dark tip as the first frame; no human face, no humanoid body, no extra tails, no extra ears. Exactly one animal figure in the entire frame: Shasha the desert fennec fox; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "dialogues": [
+        {
+          "speaker_id": "desert_fox",
+          "text": "蒸完，真不想走",
+          "start_s": 0.6,
+          "end_s": 3.0,
+          "tone": "deeply relaxed"
+        },
+        {
+          "speaker_id": "desert_fox",
+          "text": "去了舍不得走，真的",
+          "start_s": 3.8,
+          "end_s": 6.4,
+          "tone": "soft comic reluctance"
+        }
+      ]
+    }
+  ]
+}

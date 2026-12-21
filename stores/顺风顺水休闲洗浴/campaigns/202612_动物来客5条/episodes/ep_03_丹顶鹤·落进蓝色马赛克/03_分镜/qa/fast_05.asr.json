@@ -1,0 +1,49 @@
+{
+  "clip": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_03_丹顶鹤·落进蓝色马赛克\\04_切片视频\\fast\\fast_05.mp4",
+  "model": "pipeline/_work/asr_models/small",
+  "segments": [
+    {
+      "start": 0.08,
+      "end": 9.9,
+      "text": "翅膀都不想抬了﹐嘻嘻﹐这趟,非得直。"
+    }
+  ],
+  "expected": [
+    "翅膀都不想抬了",
+    "这趟，飞得值"
+  ],
+  "matches": [
+    {
+      "line": "翅膀都不想抬了",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.08,
+      "end": 4.99
+    },
+    {
+      "line": "这趟，飞得值",
+      "matched": true,
+      "similarity": 0.6,
+      "segment": 0,
+      "start": 6.393,
+      "end": 9.199
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [
+    {
+      "start": 4.99,
+      "end": 6.393,
+      "text": "嘻嘻",
+      "chars": 2,
+      "alignment": "insert"
+    }
+  ],
+  "warnings": [
+    "短插入/语气词（未达 3 字阈值，仅提示）：4.99–6.39s「嘻嘻」"
+  ],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.208
+}

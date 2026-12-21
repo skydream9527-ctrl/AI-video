@@ -1,0 +1,195 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "lora_name": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "3": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "6": {
+    "class_type": "MiniMaxH3ImageToVideo",
+    "inputs": {
+      "clip": [
+        "3",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ],
+      "prompt": "cinematic realistic talking-animal comedy with a consistent Mizi the zoo kitten, vertical 9:16 composition, soft daytime zoo greens and pale concrete paths transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Mizi the zoo kitten: a small slender young silver-grey tabby cat with short soft fur, narrow dark tabby stripes, large round amber eyes, a small pink nose, upright triangular ears and exactly one long thin striped tail, natural quadrupedal cat anatomy with a fully feline face and soft paws, calm curious expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical silver tabby fur pattern, amber eyes, ear shape and single striped tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. The real warm contemporary bathhouse lobby from the supplied photo, pale wood lattice ceiling, beige stone front desk, warm amber wall lamps and blank landscape artwork, vertical 9:16 composition\n\nOne single continuous 10-second take, no cuts, no dissolves. The real warm contemporary bathhouse lobby from the supplied photo, pale wood lattice ceiling, beige stone front desk, warm amber wall lamps and blank landscape artwork, vertical 9:16 composition. The silver tabby kitten hops lightly onto the near edge of the beige stone desk and looks up at Lao Zhou, who turns with a knowing smile and answers; the kitten asks one short line and Lao Zhou replies one short line, both lips moving naturally in sync, no one else in frame. Exactly two figures in the entire frame: Mizi the zoo kitten and Lao Zhou the only human regular guest; no other people, no staff, no attendant, no third person, no background humans, no silhouettes. Camera: Steady eye-level medium two-shot with a very slow drift toward the two faces. Mizi the zoo kitten: a small slender young silver-grey tabby cat with short soft fur, narrow dark tabby stripes, large round amber eyes, a small pink nose, upright triangular ears and exactly one long thin striped tail, natural quadrupedal cat anatomy with a fully feline face and soft paws, calm curious expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical silver tabby fur pattern, amber eyes, ear shape and single striped tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing.  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same silver tabby fur, amber eyes, upright ears and single striped tail as the first frame; no human face, no humanoid body, no extra tails, no collar. Exactly two figures in the entire frame: Mizi the zoo kitten and Lao Zhou the only human regular guest; no other people, no staff, no attendant, no third person, no background humans, no silhouettes. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.\n\nAudio: Mizi, the zoo kitten (bright soft high young female Mandarin voice, playful and clear, curious and polite) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 第一次来，怎么泡 Then Lao Zhou, the seasoned regular (warm low steady middle-aged male Mandarin voice, dry and matter-of-fact, warm low and reassuring) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.4s: 七十分钟，交给我 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: quiet lobby room tone and faint distant water sound, no other voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing.\nABSOLUTE COMPLETE SILENCE between and after the spoken lines. No mumbling, no gibberish, no extra words, no third voice, no whispering.",
+      "width": 544,
+      "height": 960,
+      "length": 243,
+      "first_frame": [
+        "16",
+        0
+      ]
+    }
+  },
+  "7": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 20262104
+    }
+  },
+  "8": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "res_multistep"
+    }
+  },
+  "9": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "scheduler": "simple",
+      "steps": 6,
+      "denoise": 1.0
+    }
+  },
+  "17": {
+    "class_type": "AIVideoH3MemoryBridge",
+    "inputs": {
+      "conditioning": [
+        "6",
+        0
+      ],
+      "latent": [
+        "6",
+        1
+      ]
+    }
+  },
+  "10": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "conditioning": [
+        "17",
+        0
+      ]
+    }
+  },
+  "11": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "7",
+        0
+      ],
+      "guider": [
+        "10",
+        0
+      ],
+      "sampler": [
+        "8",
+        0
+      ],
+      "sigmas": [
+        "9",
+        0
+      ],
+      "latent_image": [
+        "17",
+        1
+      ]
+    }
+  },
+  "12": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ]
+    }
+  },
+  "13": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "5",
+        0
+      ]
+    }
+  },
+  "14": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "12",
+        0
+      ],
+      "audio": [
+        "13",
+        0
+      ],
+      "fps": 24,
+      "bit_depth": 8
+    }
+  },
+  "15": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "14",
+        0
+      ],
+      "filename_prefix": "video/shot_03",
+      "format": "auto",
+      "codec": "auto"
+    }
+  },
+  "16": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "shot_03_firstframe (3).jpg"
+    }
+  }
+}

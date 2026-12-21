@@ -1,0 +1,230 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_02 沙漠狐狸·沙丘尽头有间澡堂",
+  "version": "compiled-from-episode/v1",
+  "episode_id": "ep_02",
+  "narrative_template": "storefront_progressive",
+  "require_storefront_opening": true,
+  "fact_guardrails": {
+    "confirmed_facts": [
+      "店名：顺风顺水休闲洗浴",
+      "70 分钟云舒意境 SPA（主商品/服务）",
+      "男士浴资含泡澡",
+      "专业技师手法（一人一床一技师）",
+      "蓝色马赛克大浴池",
+      "暖木 SPA 房与扇形灯",
+      "搓澡/按摩床",
+      "桑拿汗蒸",
+      "更衣柜与洗漱区",
+      "休息大厅山水墙",
+      "两百多",
+      "随时退",
+      "过期不怕",
+      "能送兄弟",
+      "团购",
+      "下班就能去",
+      "去了舍不得走"
+    ],
+    "forbidden_claims": [
+      "24小时营业",
+      "免费停车",
+      "全场五折",
+      "包治百病",
+      "祖传秘方",
+      "连锁加盟",
+      "充值返现",
+      "医保可用",
+      "五星级",
+      "米其林"
+    ],
+    "note": "仅可使用门店实拍、用户提供信息及已确认卖点；严禁编造地址、电话、营业时间或未核实价格优惠。"
+  },
+  "spec": {
+    "width": 544,
+    "height": 960,
+    "fps": 24,
+    "frames": 243,
+    "seconds": 10.125,
+    "steps": 6,
+    "scheduler": "simple",
+    "sampler": "res_multistep",
+    "diffusion_model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "text_encoder": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "video_vae": "minimax_h3_video_vae_int8_convrot.safetensors",
+    "audio_vae": "minimax_h3_audio_vae_fp32.safetensors",
+    "turbo_lora": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors"
+  },
+  "speedup": {
+    "factor": 1.7,
+    "tool": "pipeline/local_speedup.py",
+    "method": "setpts=PTS/1.7 + atempo=1.7 (pitch-preserving) + scale to 720x1280"
+  },
+  "style": "cinematic realistic talking-animal comedy with a consistent Shasha the desert fennec fox, vertical 9:16 composition, pale desert sand and dry golden dunes transitioning to warm amber bathhouse light and soft steam, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark",
+  "characters": {
+    "desert_fox": "Shasha the desert fennec fox: a small slender fennec fox with warm pale sand-coloured short fur, a creamy white belly and face, very large upright triangular ears with pale inner fur, large dark almond eyes, a small pointed black nose, a slender muzzle and exactly one long bushy sand-coloured tail with a dark tip, natural quadrupedal fox anatomy with a fully fox face and paws, alert slightly amused expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no extra ears, no collar, no props, no lettering on clothing; keep identical pale sand fur, oversized ears, eye shape and single bushy tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).",
+    "regular_guest": "Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing.",
+    "front_desk": "Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform."
+  },
+  "dialogue_style": "Natural conversational Mandarin pace with crisp articulation, clear comedic inflection, every Chinese syllable pronounced clearly, no slurring, no long pauses.",
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "门口环境：风太干",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262201,
+      "speaker": "沙沙（沙漠狐狸）",
+      "first_frame": "shot_01_firstframe.jpg",
+      "first_frame_mode": "comfy_t2i",
+      "ref_photo_id": "",
+      "scene": "浴场玻璃门入口 / 店外",
+      "lines": [
+        "这风太干，受不了",
+        "门口有蒸汽，进去"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "这风太干，受不了"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "门口有蒸汽，进去"
+        }
+      ],
+      "kf_prompt": "cinematic realistic talking-animal comedy with a consistent Shasha the desert fennec fox, vertical 9:16 composition, pale desert sand and dry golden dunes transitioning to warm amber bathhouse light and soft steam, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Shasha the desert fennec fox: a small slender fennec fox with warm pale sand-coloured short fur, a creamy white belly and face, very large upright triangular ears with pale inner fur, large dark almond eyes, a small pointed black nose, a slender muzzle and exactly one long bushy sand-coloured tail with a dark tip, natural quadrupedal fox anatomy with a fully fox face and paws, alert slightly amused expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no extra ears, no collar, no props, no lettering on clothing; keep identical pale sand fur, oversized ears, eye shape and single bushy tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). A clean contemporary bathhouse glass entrance and doorway seen from outside with plain dark metal frames, completely blank glass and blank exterior wall, warm amber interior light and a thin ribbon of steam at the door gap, no signs or notices anywhere, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. A clean contemporary bathhouse glass entrance and doorway seen from outside with plain dark metal frames, completely blank glass and blank exterior wall, warm amber interior light and a thin ribbon of steam at the door gap, no signs or notices anywhere, vertical 9:16 composition. The single fennec fox sits on the pale stone step before the blank glass entrance, shakes dry sand dust from her fur and turns her oversized ears toward the thin warm steam at the door, then speaks two short lines to the camera. Exactly one animal figure in the entire frame: Shasha the desert fennec fox; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Camera: Slow low wide push-in from the doorway exterior toward the fox and the blank glass doors. Shasha the desert fennec fox: a small slender fennec fox with warm pale sand-coloured short fur, a creamy white belly and face, very large upright triangular ears with pale inner fur, large dark almond eyes, a small pointed black nose, a slender muzzle and exactly one long bushy sand-coloured tail with a dark tip, natural quadrupedal fox anatomy with a fully fox face and paws, alert slightly amused expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no extra ears, no collar, no props, no lettering on clothing; keep identical pale sand fur, oversized ears, eye shape and single bushy tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same pale sand fur, oversized upright ears and single bushy tail with dark tip as the first frame; no human face, no humanoid body, no extra tails, no extra ears. Exactly one animal figure in the entire frame: Shasha the desert fennec fox; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Shasha, the desert fennec fox (light airy young female Mandarin voice, quick-witted and clear, dry comic complaint) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 这风太干，受不了 Then Shasha, the desert fennec fox (light airy young female Mandarin voice, quick-witted and clear, eager and clear) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.4s: 门口有蒸汽，进去 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: dry desert wind and very faint warm room hum behind the glass, no voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+    },
+    {
+      "id": "shot_02",
+      "title": "进店第一层环境：先冲冲",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262202,
+      "speaker": "沙沙（沙漠狐狸）",
+      "first_frame": "shot_02_firstframe.jpg",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_05",
+      "scene": "暖木前台大堂",
+      "lines": [
+        "沙子全沾身上了",
+        "先冲一冲，再去蒸"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "沙子全沾身上了"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "先冲一冲，再去蒸"
+        }
+      ],
+      "kf_prompt": "cinematic realistic talking-animal comedy with a consistent Shasha the desert fennec fox, vertical 9:16 composition, pale desert sand and dry golden dunes transitioning to warm amber bathhouse light and soft steam, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Shasha the desert fennec fox: a small slender fennec fox with warm pale sand-coloured short fur, a creamy white belly and face, very large upright triangular ears with pale inner fur, large dark almond eyes, a small pointed black nose, a slender muzzle and exactly one long bushy sand-coloured tail with a dark tip, natural quadrupedal fox anatomy with a fully fox face and paws, alert slightly amused expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no extra ears, no collar, no props, no lettering on clothing; keep identical pale sand fur, oversized ears, eye shape and single bushy tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). The real warm contemporary bathhouse lobby from the supplied photo, pale wood lattice ceiling, beige stone front desk, warm amber wall lamps and blank landscape artwork, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. The real warm contemporary bathhouse lobby from the supplied photo, pale wood lattice ceiling, beige stone front desk, warm amber wall lamps and blank landscape artwork, vertical 9:16 composition. The fennec fox pads across the pale stone lobby floor, pauses to shake the last sand from her pale fur and looks around the warm wood lattice ceiling, then speaks two short lines to the camera. Exactly one animal figure in the entire frame: Shasha the desert fennec fox; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Camera: Low steady tracking shot beside the fox as she crosses the lobby. Shasha the desert fennec fox: a small slender fennec fox with warm pale sand-coloured short fur, a creamy white belly and face, very large upright triangular ears with pale inner fur, large dark almond eyes, a small pointed black nose, a slender muzzle and exactly one long bushy sand-coloured tail with a dark tip, natural quadrupedal fox anatomy with a fully fox face and paws, alert slightly amused expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no extra ears, no collar, no props, no lettering on clothing; keep identical pale sand fur, oversized ears, eye shape and single bushy tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same pale sand fur, oversized upright ears and single bushy tail with dark tip as the first frame; no human face, no humanoid body, no extra tails, no extra ears. Exactly one animal figure in the entire frame: Shasha the desert fennec fox; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Shasha, the desert fennec fox (light airy young female Mandarin voice, quick-witted and clear, amused and light) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 沙子全沾身上了 Then Shasha, the desert fennec fox (light airy young female Mandarin voice, quick-witted and clear, practical and clear) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.4s: 先冲一冲，再去蒸 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: quiet lobby room tone and soft paw steps on stone, no voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+    },
+    {
+      "id": "shot_03",
+      "title": "桑拿房外：老周说解乏",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262204,
+      "speaker": "沙沙（沙漠狐狸） + 老周（懂行老客）",
+      "first_frame": "shot_03_firstframe.jpg",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_09",
+      "scene": "桑拿房 / 暖木长凳",
+      "lines": [
+        "哪儿最解乏",
+        "桑拿汗蒸，坐一会儿"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "哪儿最解乏"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "桑拿汗蒸，坐一会儿"
+        }
+      ],
+      "kf_prompt": "cinematic realistic talking-animal comedy with a consistent Shasha the desert fennec fox, vertical 9:16 composition, pale desert sand and dry golden dunes transitioning to warm amber bathhouse light and soft steam, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Shasha the desert fennec fox: a small slender fennec fox with warm pale sand-coloured short fur, a creamy white belly and face, very large upright triangular ears with pale inner fur, large dark almond eyes, a small pointed black nose, a slender muzzle and exactly one long bushy sand-coloured tail with a dark tip, natural quadrupedal fox anatomy with a fully fox face and paws, alert slightly amused expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no extra ears, no collar, no props, no lettering on clothing; keep identical pale sand fur, oversized ears, eye shape and single bushy tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. The real warm all-wood sauna room with two tiers of pale wooden benches, a round ceiling downlight and soft slanted daylight across the wood, blank walls, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. The real warm all-wood sauna room with two tiers of pale wooden benches, a round ceiling downlight and soft slanted daylight across the wood, blank walls, vertical 9:16 composition. The fennec fox hops onto the lower wooden bench and looks at Lao Zhou with a questioning tilt of her large ears; Lao Zhou leans back comfortably and answers one short line, both lips moving in sync, no one else in frame. Exactly two figures in the entire frame: Shasha the desert fennec fox and Lao Zhou the only human regular guest; no other people, no staff, no attendant, no third person, no background humans, no silhouettes. Camera: Steady seated medium two-shot with a slow drift along the wooden bench. Shasha the desert fennec fox: a small slender fennec fox with warm pale sand-coloured short fur, a creamy white belly and face, very large upright triangular ears with pale inner fur, large dark almond eyes, a small pointed black nose, a slender muzzle and exactly one long bushy sand-coloured tail with a dark tip, natural quadrupedal fox anatomy with a fully fox face and paws, alert slightly amused expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no extra ears, no collar, no props, no lettering on clothing; keep identical pale sand fur, oversized ears, eye shape and single bushy tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing.  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same pale sand fur, oversized upright ears and single bushy tail with dark tip as the first frame; no human face, no humanoid body, no extra tails, no extra ears. Exactly two figures in the entire frame: Shasha the desert fennec fox and Lao Zhou the only human regular guest; no other people, no staff, no attendant, no third person, no background humans, no silhouettes. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Shasha, the desert fennec fox (light airy young female Mandarin voice, quick-witted and clear, curious and quick) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 哪儿最解乏 Then Lao Zhou, the seasoned regular (warm low steady middle-aged male Mandarin voice, dry and matter-of-fact, warm low and matter-of-fact) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.4s: 桑拿汗蒸，坐一会儿 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: quiet warm wood room tone and faint steam hiss, no other voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing.",
+      "failed_seeds": [
+        20262203
+      ],
+      "revision": "质检不合格，第 1 次重出（缺句/含混 → 换 seed 重出），seed 改为 20262204"
+    },
+    {
+      "id": "shot_04",
+      "title": "前台一问一答：随时退",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262206,
+      "speaker": "沙沙（沙漠狐狸） + 店员",
+      "first_frame": "shot_04_firstframe.jpg",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_05",
+      "scene": "暖木前台大堂 / 近景",
+      "lines": [
+        "不合适能退吗",
+        "随时退，放心"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "不合适能退吗"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "随时退，放心"
+        }
+      ],
+      "kf_prompt": "cinematic realistic talking-animal comedy with a consistent Shasha the desert fennec fox, vertical 9:16 composition, pale desert sand and dry golden dunes transitioning to warm amber bathhouse light and soft steam, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Shasha the desert fennec fox: a small slender fennec fox with warm pale sand-coloured short fur, a creamy white belly and face, very large upright triangular ears with pale inner fur, large dark almond eyes, a small pointed black nose, a slender muzzle and exactly one long bushy sand-coloured tail with a dark tip, natural quadrupedal fox anatomy with a fully fox face and paws, alert slightly amused expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no extra ears, no collar, no props, no lettering on clothing; keep identical pale sand fur, oversized ears, eye shape and single bushy tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform. The same real warm contemporary bathhouse lobby front desk, beige stone counter, warm amber wall lamp, pale wood lattice ceiling and completely blank wall, no readable screens, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. The same real warm contemporary bathhouse lobby front desk, beige stone counter, warm amber wall lamp, pale wood lattice ceiling and completely blank wall, no readable screens, vertical 9:16 composition. The fennec fox rises on her hind paws at the counter and asks one short line; the single front desk attendant nods politely and replies one short line, then closes her mouth, only these two figures in frame. Exactly two figures in the entire frame: Shasha the desert fennec fox and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes. Camera: Tight over-the-shoulder close-up with a very slow lateral drift. Shasha the desert fennec fox: a small slender fennec fox with warm pale sand-coloured short fur, a creamy white belly and face, very large upright triangular ears with pale inner fur, large dark almond eyes, a small pointed black nose, a slender muzzle and exactly one long bushy sand-coloured tail with a dark tip, natural quadrupedal fox anatomy with a fully fox face and paws, alert slightly amused expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no extra ears, no collar, no props, no lettering on clothing; keep identical pale sand fur, oversized ears, eye shape and single bushy tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform.  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same pale sand fur, oversized upright ears and single bushy tail with dark tip as the first frame; no human face, no humanoid body, no extra tails, no extra ears. Exactly two figures in the entire frame: Shasha the desert fennec fox and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: STRICT AUDIO RULES, HIGHEST PRIORITY: there are exactly two spoken lines in this clip, one per speaker, each spoken only once; no third voice, no improvised words, no mumbling, no gibberish; complete silence between the two lines and from the last line until the clip ends; both speakers keep their mouths closed outside their own line. Shasha, the desert fennec fox (light airy young female Mandarin voice, quick-witted and clear, slightly skeptical) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 不合适能退吗 Then the front desk attendant (polite clear neutral young female Mandarin voice, polite clear and neutral) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 4.0s and finishing before 7.2s: 随时退，放心 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: quiet lobby room tone, no other voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing.\nABSOLUTE COMPLETE SILENCE between and after the spoken lines. No mumbling, no gibberish, no extra words, no third voice, no whispering.",
+      "failed_seeds": [
+        20262204,
+        20262205
+      ],
+      "revision": "质检不合格，第 1 次重出（多出人声 → 已在 audio_prompt 追加静默强约束并换 seed），seed 改为 20262205；人工调整台词节奏：句间静默 0.8s -> 1.4s（第二句 4.0–7.2s）、严格音频规则前置到开头"
+    },
+    {
+      "id": "shot_05",
+      "title": "桑拿房体验：不想走",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262205,
+      "speaker": "沙沙（沙漠狐狸）",
+      "first_frame": "shot_05_firstframe.jpg",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_09",
+      "scene": "桑拿房 / 暖木长凳",
+      "lines": [
+        "蒸完，真不想走",
+        "去了舍不得走，真的"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "蒸完，真不想走"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "去了舍不得走，真的"
+        }
+      ],
+      "kf_prompt": "cinematic realistic talking-animal comedy with a consistent Shasha the desert fennec fox, vertical 9:16 composition, pale desert sand and dry golden dunes transitioning to warm amber bathhouse light and soft steam, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Shasha the desert fennec fox: a small slender fennec fox with warm pale sand-coloured short fur, a creamy white belly and face, very large upright triangular ears with pale inner fur, large dark almond eyes, a small pointed black nose, a slender muzzle and exactly one long bushy sand-coloured tail with a dark tip, natural quadrupedal fox anatomy with a fully fox face and paws, alert slightly amused expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no extra ears, no collar, no props, no lettering on clothing; keep identical pale sand fur, oversized ears, eye shape and single bushy tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). The same real warm all-wood sauna room with two tiers of pale wooden benches, a round ceiling downlight, soft slanted daylight and gentle steam, blank walls, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. The same real warm all-wood sauna room with two tiers of pale wooden benches, a round ceiling downlight, soft slanted daylight and gentle steam, blank walls, vertical 9:16 composition. The fennec fox stretches out on the warm wooden bench, eyes half closed, oversized ears slowly relaxing as gentle steam drifts past, then speaks two short lines to the camera with deep comic relief. Exactly one animal figure in the entire frame: Shasha the desert fennec fox; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Camera: Very slow push-in on the fox face through drifting steam. Shasha the desert fennec fox: a small slender fennec fox with warm pale sand-coloured short fur, a creamy white belly and face, very large upright triangular ears with pale inner fur, large dark almond eyes, a small pointed black nose, a slender muzzle and exactly one long bushy sand-coloured tail with a dark tip, natural quadrupedal fox anatomy with a fully fox face and paws, alert slightly amused expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no extra ears, no collar, no props, no lettering on clothing; keep identical pale sand fur, oversized ears, eye shape and single bushy tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same pale sand fur, oversized upright ears and single bushy tail with dark tip as the first frame; no human face, no humanoid body, no extra tails, no extra ears. Exactly one animal figure in the entire frame: Shasha the desert fennec fox; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Shasha, the desert fennec fox (light airy young female Mandarin voice, quick-witted and clear, deeply relaxed) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 蒸完，真不想走 Then Shasha, the desert fennec fox (light airy young female Mandarin voice, quick-witted and clear, soft comic reluctance) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.4s: 去了舍不得走，真的 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: soft warm wood room tone and gentle steam hiss, no voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+    }
+  ],
+  "opening_card": {
+    "file": "门头尾卡_720x1280.jpg",
+    "duration": 0.8,
+    "mode": "overlay"
+  },
+  "tail_subtitle": "顺风顺水 · 沙漠来客不想走"
+}

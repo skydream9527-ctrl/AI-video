@@ -1,0 +1,44 @@
+{
+  "clip": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_外星人短剧战役\\episodes\\ep_01_外星人降临·专程来泡汤（45s_短剧_Pilot\\04_切片视频\\shot_07.mp4",
+  "model": "pipeline/_work/asr_models/small",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.0,
+      "text": "两百多?不合适呢?"
+    },
+    {
+      "start": 4.0,
+      "end": 7.0,
+      "text": "随时退,还能送兄弟。"
+    }
+  ],
+  "expected": [
+    "两百多？不合适呢",
+    "随时退，还能送兄弟"
+  ],
+  "matches": [
+    {
+      "line": "两百多？不合适呢",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.0,
+      "end": 3.0
+    },
+    {
+      "line": "随时退，还能送兄弟",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 1,
+      "start": 4.0,
+      "end": 7.0
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.167
+}

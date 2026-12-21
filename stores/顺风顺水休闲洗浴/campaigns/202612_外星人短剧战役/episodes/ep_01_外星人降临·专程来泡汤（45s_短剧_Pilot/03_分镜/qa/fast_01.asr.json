@@ -1,0 +1,44 @@
+{
+  "clip": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_外星人短剧战役\\episodes\\ep_01_外星人降临·专程来泡汤（45s_短剧_Pilot\\04_切片视频\\fast\\fast_01.mp4",
+  "model": "D:\\video\\pipeline\\_work\\asr_models\\small",
+  "segments": [
+    {
+      "start": 0.94,
+      "end": 2.94,
+      "text": "别报警,我只泡个汤。"
+    },
+    {
+      "start": 3.94,
+      "end": 5.94,
+      "text": "您是来修飞碟的?"
+    }
+  ],
+  "expected": [
+    "别报警，我只泡个汤",
+    "您…是来修飞碟的？"
+  ],
+  "matches": [
+    {
+      "line": "别报警，我只泡个汤",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.94,
+      "end": 2.94
+    },
+    {
+      "line": "您…是来修飞碟的？",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 1,
+      "start": 3.94,
+      "end": 5.94
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 6.0
+}

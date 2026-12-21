@@ -1,0 +1,107 @@
+{
+  "run_id": "20261221_100155_WIN-4090D",
+  "machine": "WIN-4090D",
+  "hostname": "DESKTOP-5SV9MKH",
+  "platform": "Windows 11",
+  "gpu": "NVIDIA GeForce RTX 4090 D",
+  "commit": "8bfb6e2",
+  "started_at": "2026-12-21T10:01:55",
+  "shots_path": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_03_丹顶鹤·落进蓝色马赛克\\05_ComfyUI工作流\\shots.json",
+  "args": {
+    "i2v": true,
+    "only": null,
+    "force": false,
+    "retry": 1,
+    "timeout": 5400,
+    "asr_model": "pipeline/_work/asr_models/small",
+    "asr_device": "cpu",
+    "vad": true
+  },
+  "shots": [
+    {
+      "id": "shot_01",
+      "attempt": 1,
+      "seed": 20262301,
+      "prompt_id": "9f5c4b21-e409-4fc7-aa88-497335f29d08",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.167
+    },
+    {
+      "id": "shot_02",
+      "attempt": 1,
+      "seed": 20262302,
+      "prompt_id": "e1f8cb1d-be8d-4e37-9226-39e37af7e0b7",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.167
+    },
+    {
+      "id": "shot_03",
+      "attempt": 1,
+      "seed": 20262303,
+      "prompt_id": "ce22348e-5a70-4a0d-85b4-e33c64260da9",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.167
+    },
+    {
+      "id": "shot_04",
+      "attempt": 1,
+      "seed": 20262304,
+      "prompt_id": "7179132d-046c-40b3-92bb-b385e3aaf588",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.167
+    },
+    {
+      "id": "shot_05",
+      "attempt": 1,
+      "seed": 20262305,
+      "prompt_id": "359da612-a379-484c-8d42-71a44b6bdd0f",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.167
+    }
+  ],
+  "speedup": [
+    {
+      "id": "shot_01",
+      "fast": "fast_01.mp4",
+      "factor": 1.0,
+      "verdict": "pass",
+      "duration": 10.208
+    },
+    {
+      "id": "shot_02",
+      "fast": "fast_02.mp4",
+      "factor": 1.0,
+      "verdict": "pass",
+      "duration": 10.208
+    },
+    {
+      "id": "shot_03",
+      "fast": "fast_03.mp4",
+      "factor": 1.0,
+      "verdict": "pass",
+      "duration": 10.208
+    },
+    {
+      "id": "shot_04",
+      "fast": "fast_04.mp4",
+      "factor": 1.0,
+      "verdict": "pass",
+      "duration": 10.208
+    },
+    {
+      "id": "shot_05",
+      "fast": "fast_05.mp4",
+      "factor": 1.0,
+      "verdict": "pass",
+      "duration": 10.208
+    }
+  ],
+  "status": "success",
+  "finished_at": "2026-12-21T10:15:56",
+  "elapsed_sec": 840.8
+}

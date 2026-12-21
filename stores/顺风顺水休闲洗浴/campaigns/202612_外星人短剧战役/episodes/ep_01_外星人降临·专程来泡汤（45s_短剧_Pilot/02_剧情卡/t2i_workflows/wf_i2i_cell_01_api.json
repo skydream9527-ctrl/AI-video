@@ -27,7 +27,7 @@
         "2",
         0
       ],
-      "text": "warm contemporary Chinese bathhouse interior, vertical 9:16 composition, cinematic, warm amber ceiling lights, pale wood and beige marble, pale blue massage beds, blue mosaic pool, soft steam, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark Scene: A warm contemporary Chinese bathhouse lobby with pale wood lattice ceiling, beige marble front desk, warm amber wall lamps and a framed ink landscape painting, soft steam haze, vertical 9:16 composition Character alien_guest (阿星（外星来客）): Alien visitor A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright eyes, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression, wearing the same plain light grey cotton bathrobe as his companion; no spacesuit, no helmet, no glowing skin, no green skin, no extra limbs, no props, no lettering on clothing. Face and hands stay fully human-like. Character alien_guest wardrobe: plain light grey cotton bathrobe, identical to the regular guest Character regular_guest (老周（懂行老客）): Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. Character regular_guest wardrobe: plain light grey cotton bathrobe, identical to the alien visitor Character front_desk (店员): Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform. Character front_desk wardrobe: dark charcoal short-sleeve staff uniform with small stand collar Shot: medium shot. Composition: vertical 9:16 medium shot, warm amber practical lights, shallow depth of field. Action: A-Xing the alien visitor with short silver antennae pushes open the glass door and steps into the lobby in a plain light grey cotton bathrobe, raising one open palm calmly toward the front desk attendant; Lao Zhou the regular stands beside him in the identical bathrobe with a relaxed knowing smile; the attendant in a dark charcoal uniform looks politely puzzled and half-rises from behind the desk. A-Xing turns his head slightly to speak, the attendant answers with a small bewildered nod.. Emotion: natural. no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers"
+      "text": "warm contemporary Chinese bathhouse interior, vertical 9:16 composition, cinematic, warm amber ceiling lights, pale wood and beige marble, pale blue massage beds, blue mosaic pool, soft steam, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark Scene: A warm contemporary Chinese bathhouse lobby with pale wood lattice ceiling, beige marble counter, warm amber wall lamps and a framed ink landscape painting, soft steam haze, vertical 9:16 composition Character alien_guest (阿星（外星来客）): Alien visitor A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright eyes, TWO PROMINENT LONG SLENDER SILVER HORNS (about 12 cm, gently curved, symmetrical) rising clearly from the top of his head, unmistakably visible from every angle and against every background, as the ONLY fantasy feature, calm slightly wondering expression, wearing the same plain light grey cotton bathrobe as his companion; no spacesuit, no helmet, no glowing skin, no green skin, no extra limbs, no props, no lettering on clothing. Face and hands stay fully human-like. Character alien_guest wardrobe: plain light grey cotton bathrobe, identical to the regular guest Character regular_guest (老周（懂行老客）): Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. Character regular_guest wardrobe: plain light grey cotton bathrobe, identical to the alien visitor Shot: medium two-shot. Composition: vertical 9:16 medium shot, warm amber practical lights, shallow depth of field. Action: A-Xing the alien visitor with two prominent long silver horns pushes open the glass door and steps into the lobby in a plain light grey cotton bathrobe, raising one open palm calmly toward Lao Zhou; Lao Zhou the regular stands beside him in the identical bathrobe with a relaxed knowing smile and a small politely puzzled nod. A-Xing turns his head slightly to speak; Lao Zhou answers with a small bewildered nod.. Emotion: natural. Exactly two people in the entire frame: A-Xing the alien visitor and Lao Zhou the regular guest. No other people, no staff, no attendant, no receptionist, no extra guests, no background humans, no silhouettes, no passers-by. Exactly ONE horned alien (A-Xing) in the whole image; no duplicate alien, no second horned figure, no horned staff or therapist; all other people have fully human faces and normal skin tone. no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers, duplicate characters, second alien, second horned figure, horned staff, horned therapist, alien face on human characters, grey or green skin on human characters, extra people, crowd, reflections of people"
     }
   },
   "5": {
@@ -37,7 +37,17 @@
         "2",
         0
       ],
-      "text": "no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers"
+      "text": "no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers, duplicate characters, second alien, second horned figure, horned staff, horned therapist, alien face on human characters, grey or green skin on human characters, extra people, crowd, reflections of people"
+    }
+  },
+  "13": {
+    "class_type": "ModelSamplingAuraFlow",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "shift": 3.0
     }
   },
   "10": {
@@ -76,7 +86,7 @@
     "class_type": "KSampler",
     "inputs": {
       "model": [
-        "1",
+        "13",
         0
       ],
       "positive": [
@@ -91,7 +101,7 @@
         "6",
         0
       ],
-      "seed": 20261401,
+      "seed": 20261421,
       "steps": 8,
       "cfg": 1.0,
       "sampler_name": "res_multistep",

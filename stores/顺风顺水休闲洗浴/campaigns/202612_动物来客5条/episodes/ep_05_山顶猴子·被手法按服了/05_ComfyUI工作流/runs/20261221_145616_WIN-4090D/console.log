@@ -1,0 +1,41 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 已通过质检，跳过（--force 可重出）
+[run-project] shot_02 已通过质检，跳过（--force 可重出）
+[run-project] shot_03 旧片重判仍不通过（多出人声：0.18–3.36s「手法到家啊」）；多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏
+[run-project] shot_03 seed 20262516 已判不合格过，顺延到 20262517
+[run-project] shot_03 第 1 次生成，seed 20262517
+[run] 已提交 prompt_id=6c5bf4b6-759a-46d5-bbc8-569716c0af1d
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\shot_03_00038_.mp4 (2789598 bytes)
+[run-project]   0.21–5.45  这手法谁教的?
+[run-project]   5.45–7.45  手法到家
+[run-project] shot_04 第 1 次生成，seed 20262504
+[run] 已提交 prompt_id=62110965-8de6-4370-8fd6-bc61a2d0105c
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\shot_04_00009_.mp4 (1993028 bytes)
+[run-project]   2.16–6.16  宋元柱,您本招式机呀,能带兄弟来吗?
+[run-project]   6.16–10.16  能送兄弟,随时退。
+[run-project] shot_04 不通过：多出人声：2.16–4.56s「宋元柱您本招式机呀」
+[run-project] shot_04 多出人声 → 已在 audio_prompt 追加静默强约束并换 seed
+[run-project] shot_04 第 2 次生成，seed 20262505
+[run] 已提交 prompt_id=febd5ebb-97c5-454d-a422-ce557f35a996
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\shot_04_00010_.mp4 (2350158 bytes)
+[run-project]   1.39–3.39  能带兄弟来吗?
+[run-project]   3.39–9.50  能送兄弟随时退。
+[run-project] shot_05 第 1 次生成，seed 20262505
+[run] 已提交 prompt_id=2d19dc5a-9c8e-46fe-8a7d-a0c92d44b8f4
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\shot_05_00007_.mp4 (2847734 bytes)
+[run-project]   0.62–9.87  这手劲扶了下山就为这一下。
+[speedup] shot_01.mp4 -> fast_01.mp4  factor=1.7  2604431 bytes
+[run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\fast\fast_01.mp4
+[speedup] shot_02.mp4 -> fast_02.mp4  factor=1.7  3902038 bytes
+[run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\fast\fast_02.mp4
+[speedup] shot_03.mp4 -> fast_03.mp4  factor=1.7  2503586 bytes
+[run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\fast\fast_03.mp4
+[speedup] shot_04.mp4 -> fast_04.mp4  factor=1.7  2188126 bytes
+[run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\fast\fast_04.mp4
+[speedup] shot_05.mp4 -> fast_05.mp4  factor=1.7  2602346 bytes
+[run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\fast\fast_05.mp4
+[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\05_ComfyUI工作流\shots.json

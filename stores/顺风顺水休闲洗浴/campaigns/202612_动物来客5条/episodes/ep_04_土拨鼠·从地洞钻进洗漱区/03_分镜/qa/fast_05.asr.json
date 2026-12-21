@@ -1,0 +1,39 @@
+{
+  "clip": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_04_土拨鼠·从地洞钻进洗漱区\\04_切片视频\\fast\\fast_05.mp4",
+  "model": "pipeline/_work/asr_models/small",
+  "segments": [
+    {
+      "start": 0.62,
+      "end": 6.62,
+      "text": "洗完蓬松多了,这洞口直荡。"
+    }
+  ],
+  "expected": [
+    "洗完，蓬松多了",
+    "这洞口，值当"
+  ],
+  "matches": [
+    {
+      "line": "洗完，蓬松多了",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.62,
+      "end": 3.893
+    },
+    {
+      "line": "这洞口，值当",
+      "matched": true,
+      "similarity": 0.6,
+      "segment": 0,
+      "start": 3.893,
+      "end": 5.529
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 7.875
+}

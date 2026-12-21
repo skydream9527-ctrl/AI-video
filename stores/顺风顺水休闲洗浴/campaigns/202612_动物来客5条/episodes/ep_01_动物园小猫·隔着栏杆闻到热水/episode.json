@@ -1,0 +1,198 @@
+{
+  "schema": "ai-video-episode/v1",
+  "episode_id": "ep_01",
+  "title": "动物园小猫·隔着栏杆闻到热水",
+  "pilot": true,
+  "narrative_template": "hook_first",
+  "pacing_preset": "vlog_standard",
+  "primary_selling_point": "sp_01",
+  "secondary_selling_points": [
+    "sp_09",
+    "sp_13"
+  ],
+  "hook": "动物园笼舍边的小猫忽然站起来：这热水味，比罐头香",
+  "plot_summary": "5 镜约 39 秒，1.3x 标准探店语速：小猫从动物园笼舍旁溜出→沿街循着水汽走→玻璃门口与老周一问一答→前台与店员一问一答确认七十分钟 SPA 与随时退→暖木 SPA 房体验收尾。全片只有动物主角、老周、店员三人交互，无背景路人，生成画面不出招牌文字。",
+  "cast_ids": [
+    "zoo_cat",
+    "regular_guest",
+    "front_desk"
+  ],
+  "opening_card": null,
+  "tail_subtitle": "顺风顺水 · 小猫都来泡",
+  "seed_base": 20262100,
+  "style_override": "cinematic realistic talking-animal comedy with a consistent Mizi the zoo kitten, vertical 9:16 composition, soft daytime zoo greens and pale concrete paths transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark",
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "笼舍边：这热水味",
+      "scene_name": "动物园笼舍旁 / 清晨",
+      "scene_lock": "A quiet zoo enclosure edge at soft morning light with low pale concrete kerb, green shrub border and an empty service path, no people, no text boards, vertical 9:16 composition",
+      "first_frame_mode": "comfy_t2i",
+      "ref_photo_id": "",
+      "denoise": 1.0,
+      "cast_ids": [
+        "zoo_cat"
+      ],
+      "composition": "vertical 9:16 low medium close shot of the single silver tabby kitten sitting on the kerb beside the shrub border, muzzle lifted toward the warm air, empty path behind",
+      "shot_type": "low medium close shot",
+      "visual_action": "The single silver tabby kitten sits on the pale kerb, lifts her muzzle and sniffs the warm drifting steam, ears turning toward the path, then speaks two short lines directly to the camera with bright playful curiosity. Exactly one animal figure in the entire frame: Mizi the zoo kitten; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "camera_move": "Slow low push-in on the kitten face, shrub leaves drifting slightly in the foreground",
+      "ambience": "quiet zoo birds far away and soft breeze through shrubs, no voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same silver tabby fur, amber eyes, upright ears and single striped tail as the first frame; no human face, no humanoid body, no extra tails, no collar. Exactly one animal figure in the entire frame: Mizi the zoo kitten; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "dialogues": [
+        {
+          "speaker_id": "zoo_cat",
+          "text": "这热水味，比罐头香",
+          "start_s": 0.6,
+          "end_s": 3.0,
+          "tone": "bright playful curiosity"
+        },
+        {
+          "speaker_id": "zoo_cat",
+          "text": "溜出去看看，就一趟",
+          "start_s": 3.8,
+          "end_s": 6.4,
+          "tone": "mischievous and clear"
+        }
+      ]
+    },
+    {
+      "id": "shot_02",
+      "title": "循着水汽：下班就能去",
+      "scene_name": "街边人行道 / 无字",
+      "scene_lock": "A clean empty pavement at warm late afternoon with a blank pale wall, soft amber light and a faint ribbon of steam drifting past, no signs, no screens, no people, vertical 9:16 composition",
+      "first_frame_mode": "comfy_t2i",
+      "ref_photo_id": "",
+      "denoise": 1.0,
+      "cast_ids": [
+        "zoo_cat"
+      ],
+      "composition": "vertical 9:16 low rear tracking shot of the single silver tabby kitten trotting along the empty pavement toward a warm glowing doorway far ahead, faint steam above the ground",
+      "shot_type": "low rear tracking shot",
+      "visual_action": "The same silver tabby kitten trots along the empty pavement following the faint steam, her single striped tail held upright, pausing once to glance back at the camera and speak two short lines. Exactly one animal figure in the entire frame: Mizi the zoo kitten; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "camera_move": "Low steady rear tracking shot following the kitten toward the warm doorway",
+      "ambience": "soft footsteps on pavement and distant city hum, no voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same silver tabby fur, amber eyes, upright ears and single striped tail as the first frame; no human face, no humanoid body, no extra tails, no collar. Exactly one animal figure in the entire frame: Mizi the zoo kitten; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "dialogues": [
+        {
+          "speaker_id": "zoo_cat",
+          "text": "顺着水汽走，准没错",
+          "start_s": 0.6,
+          "end_s": 3.0,
+          "tone": "confident and light"
+        },
+        {
+          "speaker_id": "zoo_cat",
+          "text": "下班就能去，正好",
+          "start_s": 3.8,
+          "end_s": 6.4,
+          "tone": "pleased and clear"
+        }
+      ]
+    },
+    {
+      "id": "shot_03",
+      "title": "门口接应：老周讲七十分钟",
+      "scene_name": "暖木前台大堂",
+      "scene_lock": "The real warm contemporary bathhouse lobby from the supplied photo, pale wood lattice ceiling, beige stone front desk, warm amber wall lamps and blank landscape artwork, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_05",
+      "denoise": 0.65,
+      "cast_ids": [
+        "zoo_cat",
+        "regular_guest"
+      ],
+      "composition": "vertical 9:16 medium two-shot at the beige stone front desk: the silver tabby kitten on the near edge of the desk on the left, Lao Zhou in a plain light grey bathrobe on the right, blank warm wall behind",
+      "shot_type": "medium two-shot",
+      "visual_action": "The silver tabby kitten hops lightly onto the near edge of the beige stone desk and looks up at Lao Zhou, who turns with a knowing smile and answers; the kitten asks one short line and Lao Zhou replies one short line, both lips moving naturally in sync, no one else in frame. Exactly two figures in the entire frame: Mizi the zoo kitten and Lao Zhou the only human regular guest; no other people, no staff, no attendant, no third person, no background humans, no silhouettes.",
+      "camera_move": "Steady eye-level medium two-shot with a very slow drift toward the two faces",
+      "ambience": "quiet lobby room tone and faint distant water sound, no other voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same silver tabby fur, amber eyes, upright ears and single striped tail as the first frame; no human face, no humanoid body, no extra tails, no collar. Exactly two figures in the entire frame: Mizi the zoo kitten and Lao Zhou the only human regular guest; no other people, no staff, no attendant, no third person, no background humans, no silhouettes.",
+      "dialogues": [
+        {
+          "speaker_id": "zoo_cat",
+          "text": "第一次来，怎么泡",
+          "start_s": 0.6,
+          "end_s": 3.0,
+          "tone": "curious and polite"
+        },
+        {
+          "speaker_id": "regular_guest",
+          "text": "七十分钟，交给我",
+          "start_s": 3.8,
+          "end_s": 6.4,
+          "tone": "warm low and reassuring"
+        }
+      ]
+    },
+    {
+      "id": "shot_04",
+      "title": "前台一问一答：随时退",
+      "scene_name": "暖木前台大堂 / 近景",
+      "scene_lock": "The same real warm contemporary bathhouse lobby front desk, pale wood lattice ceiling, beige stone counter, warm amber wall lamp and completely blank wall, no readable screens, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_05",
+      "denoise": 0.65,
+      "cast_ids": [
+        "zoo_cat",
+        "front_desk"
+      ],
+      "composition": "vertical 9:16 tight over-the-shoulder close-up at the front desk: the kitten head and shoulders large on the left, exactly one front desk attendant in a dark charcoal uniform large on the right, plain warm wall behind",
+      "shot_type": "tight over-the-shoulder close-up",
+      "visual_action": "The kitten looks up from the counter and asks one short line; the single front desk attendant in the dark charcoal uniform bends slightly with a polite nod and replies one short line with a closed-mouth smile afterwards, only these two figures in frame. Exactly two figures in the entire frame: Mizi the zoo kitten and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes.",
+      "camera_move": "Tight over-the-shoulder close-up with a slow lateral drift keeping both faces large",
+      "ambience": "quiet lobby room tone and soft paper rustle, no other voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same silver tabby fur, amber eyes, upright ears and single striped tail as the first frame; no human face, no humanoid body, no extra tails, no collar. Exactly two figures in the entire frame: Mizi the zoo kitten and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes.",
+      "dialogues": [
+        {
+          "speaker_id": "zoo_cat",
+          "text": "两百多，能退吗",
+          "start_s": 0.6,
+          "end_s": 3.0,
+          "tone": "slightly cautious"
+        },
+        {
+          "speaker_id": "front_desk",
+          "text": "随时退，放心来",
+          "start_s": 3.8,
+          "end_s": 6.4,
+          "tone": "polite clear and neutral"
+        }
+      ]
+    },
+    {
+      "id": "shot_05",
+      "title": "暖木 SPA 房：值了",
+      "scene_name": "暖木 SPA 房 / 扇形灯",
+      "scene_lock": "The real warm wood-panelled SPA treatment room with one shell-shaped amber wall lamp, one massage bed with a dark cushion, soft golden light and plain blank walls, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_07",
+      "denoise": 0.65,
+      "cast_ids": [
+        "zoo_cat"
+      ],
+      "composition": "vertical 9:16 medium close shot of the single silver tabby kitten curled on the dark cushion of the one massage bed under the amber shell lamp, warm wood wall behind",
+      "shot_type": "medium close shot",
+      "visual_action": "The silver tabby kitten curls contentedly on the dark cushion under the warm amber lamp, kneads once with her front paws, half closes her amber eyes and speaks two short lines directly to the camera with deep relaxation. Exactly one animal figure in the entire frame: Mizi the zoo kitten; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "camera_move": "Very slow push-in on the kitten face, warm lamp glow steady in the background",
+      "ambience": "quiet warm room tone and very soft distant water ambience, no voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same silver tabby fur, amber eyes, upright ears and single striped tail as the first frame; no human face, no humanoid body, no extra tails, no collar. Exactly one animal figure in the entire frame: Mizi the zoo kitten; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "dialogues": [
+        {
+          "speaker_id": "zoo_cat",
+          "text": "这七十分钟，值了",
+          "start_s": 0.6,
+          "end_s": 3.0,
+          "tone": "deeply satisfied"
+        },
+        {
+          "speaker_id": "zoo_cat",
+          "text": "泡完，真不想走",
+          "start_s": 3.8,
+          "end_s": 6.4,
+          "tone": "soft comic reluctance"
+        }
+      ]
+    }
+  ]
+}

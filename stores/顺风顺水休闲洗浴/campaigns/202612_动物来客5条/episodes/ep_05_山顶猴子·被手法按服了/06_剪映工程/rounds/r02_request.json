@@ -1,0 +1,39 @@
+{
+  "round": "r02",
+  "title": "字号校准",
+  "mode": "followup",
+  "name": "顺风顺水休闲洗浴 · ep_05 山顶猴子·被手法按服了",
+  "prompt_file": "r02_字号校准.md",
+  "attachments": [],
+  "export_title": "ep_05_山顶猴子·被手法按服了_r02",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 32.0,
+    "transitions": [
+      6.0,
+      12.0,
+      18.0,
+      24.0
+    ],
+    "tail": {
+      "start": 30.0,
+      "end": 32.0
+    },
+    "subtitles": [
+      {
+        "start": 1.61,
+        "end": 3.724,
+        "text": "爬一天山，肩报废"
+      },
+      {
+        "start": 6.0,
+        "end": 7.6,
+        "text": "顺着山路，快下去"
+      }
+    ],
+    "tail_subtitle": null,
+    "bgm": false
+  }
+}

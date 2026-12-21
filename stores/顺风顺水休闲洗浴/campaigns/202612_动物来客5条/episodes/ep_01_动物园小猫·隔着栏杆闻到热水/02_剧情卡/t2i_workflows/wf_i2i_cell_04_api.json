@@ -1,0 +1,135 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "z_image_turbo_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_4b_fp8_mixed.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "cinematic realistic talking-animal comedy with a consistent Mizi the zoo kitten, vertical 9:16 composition, soft daytime zoo greens and pale concrete paths transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark Scene: The same real warm contemporary bathhouse lobby front desk, pale wood lattice ceiling, beige stone counter, warm amber wall lamp and completely blank wall, no readable screens, vertical 9:16 composition Character zoo_cat (咪仔（动物园小猫）): Mizi the zoo kitten: a small slender young silver-grey tabby cat with short soft fur, narrow dark tabby stripes, large round amber eyes, a small pink nose, upright triangular ears and exactly one long thin striped tail, natural quadrupedal cat anatomy with a fully feline face and soft paws, calm curious expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical silver tabby fur pattern, amber eyes, ear shape and single striped tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). Character zoo_cat wardrobe: plain light grey cotton bathrobe draped over the back after entering the bathhouse Character front_desk (店员): Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform. Character front_desk wardrobe: dark charcoal short-sleeve staff uniform with small stand collar Shot: tight over-the-shoulder close-up. Composition: vertical 9:16 tight over-the-shoulder close-up at the front desk: the kitten head and shoulders large on the left, exactly one front desk attendant in a dark charcoal uniform large on the right, plain warm wall behind. Action: The kitten looks up from the counter and asks one short line; the single front desk attendant in the dark charcoal uniform bends slightly with a polite nod and replies one short line with a closed-mouth smile afterwards, only these two figures in frame. Exactly two figures in the entire frame: Mizi the zoo kitten and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes.. Emotion: natural. no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers, two animals, duplicate animal, second animal, multiple animals, duplicate characters, extra people, background humans, human silhouettes, reflections of people, mirror reflections, subtitles, captions, on-screen text, lettering, watermark, colored text blocks, gibberish text, speech bubbles"
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers, two animals, duplicate animal, second animal, multiple animals, duplicate characters, extra people, background humans, human silhouettes, reflections of people, mirror reflections, subtitles, captions, on-screen text, lettering, watermark, colored text blocks, gibberish text, speech bubbles"
+    }
+  },
+  "13": {
+    "class_type": "ModelSamplingAuraFlow",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "shift": 3.0
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "photo_05_20261213-182422.jpg"
+    }
+  },
+  "11": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "10",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 544,
+      "height": 960,
+      "crop": "center"
+    }
+  },
+  "6": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "11",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "13",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 20262104,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 0.65
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "storyboard/cell_04"
+    }
+  }
+}

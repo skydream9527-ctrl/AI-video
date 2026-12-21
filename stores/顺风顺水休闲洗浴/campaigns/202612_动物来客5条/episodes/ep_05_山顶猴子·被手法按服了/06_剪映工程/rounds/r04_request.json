@@ -1,0 +1,88 @@
+{
+  "round": "r04",
+  "title": "BGM",
+  "mode": "followup",
+  "name": "顺风顺水休闲洗浴 · ep_05 山顶猴子·被手法按服了",
+  "prompt_file": "r04_BGM.md",
+  "attachments": [
+    {
+      "path": "D:\\video\\stores\\顺风顺水休闲洗浴\\shared_assets\\BGM_剪映素材库_轻柔纯音乐.mp3",
+      "name": "BGM_剪映素材库_轻柔纯音乐.mp3"
+    }
+  ],
+  "export_title": "ep_05_山顶猴子·被手法按服了_r04",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 32.0,
+    "transitions": [
+      6.0,
+      12.0,
+      18.0,
+      24.0
+    ],
+    "tail": {
+      "start": 30.0,
+      "end": 32.0
+    },
+    "subtitles": [
+      {
+        "start": 1.61,
+        "end": 3.724,
+        "text": "爬一天山，肩报废"
+      },
+      {
+        "start": 3.61,
+        "end": 5.439,
+        "text": "听说下面能按按"
+      },
+      {
+        "start": 6.0,
+        "end": 7.6,
+        "text": "顺着山路，快下去"
+      },
+      {
+        "start": 7.843,
+        "end": 9.1,
+        "text": "两百多，试试看"
+      },
+      {
+        "start": 12.0,
+        "end": 14.22,
+        "text": "这手法，谁教的"
+      },
+      {
+        "start": 14.82,
+        "end": 17.22,
+        "text": "手法到家"
+      },
+      {
+        "start": 18.49,
+        "end": 22.36,
+        "text": "能带兄弟来吗"
+      },
+      {
+        "start": 21.96,
+        "end": 24.0,
+        "text": "能送兄弟，随时退"
+      },
+      {
+        "start": 24.04,
+        "end": 26.523,
+        "text": "这手劲，服了"
+      },
+      {
+        "start": 26.123,
+        "end": 29.44,
+        "text": "下山，就为这一下"
+      }
+    ],
+    "tail_subtitle": {
+      "start": 30.0,
+      "end": 32.0,
+      "text": "顺风顺水 ·／ 猴子也叫好"
+    },
+    "bgm": true
+  }
+}

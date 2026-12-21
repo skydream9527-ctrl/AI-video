@@ -1,0 +1,70 @@
+{
+  "run_id": "20261221_144809_WIN-4090D",
+  "machine": "WIN-4090D",
+  "hostname": "DESKTOP-5SV9MKH",
+  "platform": "Windows 11",
+  "gpu": "NVIDIA GeForce RTX 4090 D",
+  "commit": "8bfb6e2",
+  "started_at": "2026-12-21T14:48:09",
+  "shots_path": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_05_山顶猴子·被手法按服了\\05_ComfyUI工作流\\shots.json",
+  "args": {
+    "i2v": true,
+    "only": null,
+    "force": false,
+    "retry": 2,
+    "timeout": 5400,
+    "asr_model": "pipeline/_work/asr_models/small",
+    "asr_device": "cpu",
+    "vad": true
+  },
+  "shots": [
+    {
+      "id": "shot_01",
+      "skipped": true,
+      "note": "已通过质检，跳过"
+    },
+    {
+      "id": "shot_02",
+      "skipped": true,
+      "note": "已通过质检，跳过"
+    },
+    {
+      "id": "shot_03",
+      "attempt": 1,
+      "seed": 20262514,
+      "prompt_id": "8c8ac64c-1c7a-4580-a964-e2c99da9a116",
+      "verdict": "fail",
+      "reasons": [
+        "多出人声：3.25–7.18s「叫道家这手法谁叫」"
+      ],
+      "duration": 10.167
+    },
+    {
+      "id": "shot_03",
+      "attempt": 2,
+      "seed": 20262515,
+      "prompt_id": "97f7a61a-8dd6-4c74-b48d-73d7c03072cd",
+      "verdict": "fail",
+      "reasons": [
+        "多出人声：0.00–2.21s「手法到家」"
+      ],
+      "duration": 10.167
+    },
+    {
+      "id": "shot_03",
+      "attempt": 3,
+      "seed": 20262516,
+      "prompt_id": "075cfb06-5dd7-495e-923c-684672f28b77",
+      "verdict": "fail",
+      "reasons": [
+        "多出人声：0.18–3.36s「手法到家啊」"
+      ],
+      "duration": 10.167
+    }
+  ],
+  "speedup": [],
+  "status": "failed",
+  "finished_at": "2026-12-21T14:55:53",
+  "elapsed_sec": 463.3,
+  "error": "[run-project] shot_03 连续 3 次质检不合格，已停止；调整提示词后用 --only shot_03 重跑"
+}

@@ -1,0 +1,39 @@
+{
+  "clip": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_05_山顶猴子·被手法按服了\\04_切片视频\\fast\\fast_01.mp4",
+  "model": "pipeline/_work/asr_models/small",
+  "segments": [
+    {
+      "start": 1.81,
+      "end": 5.81,
+      "text": "爬一天山,兼报费,听说下面能暗暗。"
+    }
+  ],
+  "expected": [
+    "爬一天山，肩报废",
+    "听说下面能按按"
+  ],
+  "matches": [
+    {
+      "line": "爬一天山，肩报废",
+      "matched": true,
+      "similarity": 0.714,
+      "segment": 0,
+      "start": 1.81,
+      "end": 3.524
+    },
+    {
+      "line": "听说下面能按按",
+      "matched": true,
+      "similarity": 0.714,
+      "segment": 0,
+      "start": 3.81,
+      "end": 5.239
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 6.0
+}

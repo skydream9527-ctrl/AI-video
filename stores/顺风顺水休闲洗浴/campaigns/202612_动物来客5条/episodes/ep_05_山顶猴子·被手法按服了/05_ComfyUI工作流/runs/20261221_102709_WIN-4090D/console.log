@@ -1,0 +1,35 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 第 1 次生成，seed 20262501
+[run] 已提交 prompt_id=e93f39bc-9026-4ca2-accc-eee010eea333
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\shot_01_00013_.mp4 (2968403 bytes)
+[run-project]   3.22–9.22  爬一天山,兼报废,听说下面能暗暗。
+[run-project] shot_02 第 1 次生成，seed 20262502
+[run] 已提交 prompt_id=509a93fc-e853-4297-b5fd-ccc9b413e5ec
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\shot_02_00015_.mp4 (3836893 bytes)
+[run-project]   0.08–2.08  顺着山路,快下去!
+[run-project]   2.08–4.08  两百多,试试看!
+[run-project]   4.08–10.02  两百多,试试看!
+[run-project] shot_02 不通过：多出人声：4.08–10.02s「两百多试试看」
+[run-project] shot_02 多出人声 → 已在 audio_prompt 追加静默强约束并换 seed
+[run-project] shot_02 第 2 次生成，seed 20262503
+[run] 已提交 prompt_id=8a66eec2-e94a-4766-93d2-acd5af740087
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\shot_02_00016_.mp4 (4449433 bytes)
+[run-project]   0.00–2.50  顺着山路,快下去，
+[run-project]   2.50–5.00  两百多,试试看!
+[run-project] shot_03 第 1 次生成，seed 20262503
+[run] 已提交 prompt_id=feb3dc88-597e-4b43-b2d6-18d8aefbcee3
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\shot_03_00022_.mp4 (3007347 bytes)
+[run-project]   1.49–4.49  这手法 谁教的?
+[run-project] shot_03 不通过：缺句或含混：「一人一床一技师」没有对上听写结果
+[run-project] shot_03 缺句/含混 → 换 seed 重出
+[run-project] shot_03 第 2 次生成，seed 20262504
+[run] 已提交 prompt_id=e01e86ef-b4cd-4b0b-ad23-b2864587c7c1
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\shot_03_00023_.mp4 (3025581 bytes)
+[run-project]   2.19–4.69  这手法,谁教的?
+[run-project]   4.69–9.69  喊那仙桃呀,一人一筹法,一人一床一计师。
+[run-project] shot_03 不通过：多出人声：4.69–7.63s「喊那仙桃呀一人一筹法」

@@ -1,0 +1,39 @@
+{
+  "clip": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_01_动物园小猫·隔着栏杆闻到热水\\04_切片视频\\fast\\fast_01.mp4",
+  "model": "pipeline/_work/asr_models/small",
+  "segments": [
+    {
+      "start": 1.26,
+      "end": 7.26,
+      "text": "这热水味比罐头香﹐溜出去看看,就一趟。"
+    }
+  ],
+  "expected": [
+    "这热水味，比罐头香",
+    "溜出去看看，就一趟"
+  ],
+  "matches": [
+    {
+      "line": "这热水味，比罐头香",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 1.26,
+      "end": 4.26
+    },
+    {
+      "line": "溜出去看看，就一趟",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 4.26,
+      "end": 7.26
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 7.875
+}

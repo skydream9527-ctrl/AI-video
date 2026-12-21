@@ -1,0 +1,49 @@
+{
+  "clip": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_02_沙漠狐狸·沙丘尽头有间澡堂\\04_切片视频\\fast\\fast_05.mp4",
+  "model": "pipeline/_work/asr_models/small",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 6.0,
+      "text": "真玩,真不想走,去了去了舍不得走。真的。"
+    }
+  ],
+  "expected": [
+    "蒸完，真不想走",
+    "去了舍不得走，真的"
+  ],
+  "matches": [
+    {
+      "line": "蒸完，真不想走",
+      "matched": true,
+      "similarity": 0.667,
+      "segment": 0,
+      "start": 0.75,
+      "end": 2.25
+    },
+    {
+      "line": "去了舍不得走，真的",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 3.0,
+      "end": 6.0
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [
+    {
+      "start": 2.25,
+      "end": 3.0,
+      "text": "去了",
+      "chars": 2,
+      "alignment": "insert"
+    }
+  ],
+  "warnings": [
+    "短插入/语气词（未达 3 字阈值，仅提示）：2.25–3.00s「去了」"
+  ],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 6.0
+}

@@ -1,0 +1,26 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 已通过质检，跳过（--force 可重出）
+[run-project] shot_02 已通过质检，跳过（--force 可重出）
+[run-project] shot_03 旧片重判仍不通过（缺句或含混：「手法到家」没有对上听写结果；多出人声：0.00–2.77s「既失到位」）；多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏
+[run-project] shot_03 seed 20262513 已判不合格过，顺延到 20262514
+[run-project] shot_03 第 1 次生成，seed 20262514
+[run] 已提交 prompt_id=8c8ac64c-1c7a-4580-a964-e2c99da9a116
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\shot_03_00035_.mp4 (2644475 bytes)
+[run-project]   0.30–9.64  手法﹑这手法﹑谁叫道家﹑这手法﹑谁叫的﹑手法道家。
+[run-project] shot_03 不通过：多出人声：3.25–7.18s「叫道家这手法谁叫」
+[run-project] shot_03 多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏
+[run-project] shot_03 第 2 次生成，seed 20262515
+[run] 已提交 prompt_id=97f7a61a-8dd6-4c74-b48d-73d7c03072cd
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\shot_03_00036_.mp4 (2673426 bytes)
+[run-project]   0.00–7.75  手法到家，这手法，谁教的，手法到家。
+[run-project] shot_03 不通过：多出人声：0.00–2.21s「手法到家」
+[run-project] shot_03 多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏
+[run-project] shot_03 第 3 次生成，seed 20262516
+[run] 已提交 prompt_id=075cfb06-5dd7-495e-923c-684672f28b77
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\shot_03_00037_.mp4 (2980452 bytes)
+[run-project]   0.18–7.18  手法到家 啊﹐这手法谁教的?
+[run-project]   7.18–10.18  手法到家
+[run-project] shot_03 不通过：多出人声：0.18–3.36s「手法到家啊」

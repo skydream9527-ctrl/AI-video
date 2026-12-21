@@ -1,0 +1,31 @@
+[run-project] 提示: shot_01: 第 1 与第 2 句只隔 0.30s，变速 1.7x 后字幕前后各留 0.2s 会贴在一起甚至重叠（需 ≥0.68s）；H3 也容易在句间多出含混人声
+[run-project] 提示: shot_02: 第 1 与第 2 句只隔 0.30s，变速 1.7x 后字幕前后各留 0.2s 会贴在一起甚至重叠（需 ≥0.68s）；H3 也容易在句间多出含混人声
+[run-project] 提示: shot_03: 第 1 与第 2 句只隔 0.30s，变速 1.7x 后字幕前后各留 0.2s 会贴在一起甚至重叠（需 ≥0.68s）；H3 也容易在句间多出含混人声
+[run-project] 提示: shot_04: 第 1 与第 2 句只隔 0.30s，变速 1.7x 后字幕前后各留 0.2s 会贴在一起甚至重叠（需 ≥0.68s）；H3 也容易在句间多出含混人声
+[run-project] 提示: shot_05: 第 1 与第 2 句只隔 0.30s，变速 1.7x 后字幕前后各留 0.2s 会贴在一起甚至重叠（需 ≥0.68s）；H3 也容易在句间多出含混人声
+[run-project] 提示: shot_06: 第 1 与第 2 句只隔 0.30s，变速 1.7x 后字幕前后各留 0.2s 会贴在一起甚至重叠（需 ≥0.68s）；H3 也容易在句间多出含混人声
+[run-project] 提示: shot_07: 第 1 与第 2 句只隔 0.30s，变速 1.7x 后字幕前后各留 0.2s 会贴在一起甚至重叠（需 ≥0.68s）；H3 也容易在句间多出含混人声
+[run-project] shots.json 校验通过（7 条提示）
+[run-project] shot_01 第 1 次生成，seed 20262101
+[run] 已提交 prompt_id=f917b76a-efe3-4670-b8b7-cb5204bb8bb4
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_01_外星人降临·专程来泡汤（45s_短剧_Pilot\04_切片视频\shot_01_00007_.mp4 (2007279 bytes)
+[run-project]   1.10–4.10  别报警,我只泡个汤。
+[run-project]   4.10–10.25  您是来修飞碟的?
+[run-project] shot_02 第 1 次生成，seed 20262102
+[run] 已提交 prompt_id=68a0d6d5-ede2-494d-ba79-53bc521a4c14
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_01_外星人降临·专程来泡汤（45s_短剧_Pilot\04_切片视频\shot_02_00008_.mp4 (3633305 bytes)
+[run-project]   1.36–3.86  扫描全程﹑就这家俩。
+[run-project]   4.36–9.36  扫描全程﹑先换袍﹑换袍﹑别处着。
+[run-project] shot_02 不通过：多出人声：3.55–6.03s「俩扫描全程」
+[run-project] shot_02 多出人声 → 已在 audio_prompt 追加静默强约束并换 seed
+[run-project] shot_02 第 2 次生成，seed 20262103
+[run] 已提交 prompt_id=690eee41-a075-4f2b-ae3b-40f3b8e70cae
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_01_外星人降临·专程来泡汤（45s_短剧_Pilot\04_切片视频\shot_02_00009_.mp4 (4138466 bytes)
+[run-project]   2.13–4.63  扫描全程,就这加量。
+[run-project]   4.63–5.63  嗯。
+[run-project]   5.63–7.63  就不许好。
+[run-project]   7.63–10.13  先换袍,别处着。
+[run-project] shot_02 不通过：多出人声：4.00–7.63s「加量嗯就不许好」

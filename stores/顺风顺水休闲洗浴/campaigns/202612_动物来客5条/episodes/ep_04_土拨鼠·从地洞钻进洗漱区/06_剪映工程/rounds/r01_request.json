@@ -1,0 +1,53 @@
+{
+  "round": "r01",
+  "title": "画面骨架",
+  "mode": "new",
+  "name": "顺风顺水休闲洗浴 · ep_04 土拨鼠·从地洞钻进洗漱区",
+  "prompt_file": "r01_画面骨架.md",
+  "attachments": [
+    {
+      "path": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_04_土拨鼠·从地洞钻进洗漱区\\04_切片视频\\fast\\fast_01.mp4",
+      "name": "fast_01.mp4"
+    },
+    {
+      "path": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_04_土拨鼠·从地洞钻进洗漱区\\04_切片视频\\fast\\fast_02.mp4",
+      "name": "fast_02.mp4"
+    },
+    {
+      "path": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_04_土拨鼠·从地洞钻进洗漱区\\04_切片视频\\fast\\fast_03.mp4",
+      "name": "fast_03.mp4"
+    },
+    {
+      "path": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_04_土拨鼠·从地洞钻进洗漱区\\04_切片视频\\fast\\fast_04.mp4",
+      "name": "fast_04.mp4"
+    },
+    {
+      "path": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_04_土拨鼠·从地洞钻进洗漱区\\04_切片视频\\fast\\fast_05.mp4",
+      "name": "fast_05.mp4"
+    },
+    {
+      "path": "D:\\video\\stores\\顺风顺水休闲洗浴\\shared_assets\\门头尾卡_720x1280.jpg",
+      "name": "门头尾卡_720x1280.jpg"
+    }
+  ],
+  "export_title": "ep_04_土拨鼠·从地洞钻进洗漱区_r01",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 41.375,
+    "transitions": [
+      7.875,
+      15.75,
+      23.625,
+      31.5
+    ],
+    "tail": {
+      "start": 39.375,
+      "end": 41.375
+    },
+    "subtitles": [],
+    "tail_subtitle": null,
+    "bgm": false
+  }
+}

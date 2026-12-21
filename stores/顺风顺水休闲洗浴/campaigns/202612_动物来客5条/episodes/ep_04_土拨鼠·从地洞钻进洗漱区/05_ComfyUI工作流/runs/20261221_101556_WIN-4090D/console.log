@@ -1,0 +1,29 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 第 1 次生成，seed 20262401
+[run] 已提交 prompt_id=c09d5160-0b5c-439e-b5fa-4be852feca5a
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\04_切片视频\shot_01_00012_.mp4 (3810815 bytes)
+[run-project]   1.39–8.88  下面太极喘不过气, 上头居然能洗澡。
+[run-project] shot_02 第 1 次生成，seed 20262402
+[run] 已提交 prompt_id=4ad9f313-ba8e-4928-96de-d4150774d1c4
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\04_切片视频\shot_02_00014_.mp4 (3895511 bytes)
+[run-project]   0.50–5.50  一身土,得冲冲。
+[run-project]   5.50–9.50  顺着这条路,走!
+[run-project] shot_03 第 1 次生成，seed 20262403
+[run] 已提交 prompt_id=b8514a21-02c7-4857-ac05-df96805bbdbb
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\04_切片视频\shot_03_00020_.mp4 (3332130 bytes)
+[run-project]   0.00–7.00  扔地柜顺啊﹐更地柜在哪边﹐跟着我﹐跟着我,先放东西。
+[run-project] shot_03 不通过：多出人声：0.00–1.67s「扔地柜顺啊」
+[run-project] shot_03 不通过：多出人声：4.67–5.67s「跟着我」
+[run-project] shot_03 多出人声 → 已在 audio_prompt 追加静默强约束并换 seed
+[run-project] shot_03 第 2 次生成，seed 20262404
+[run] 已提交 prompt_id=8143ad0c-80a3-435a-8967-6e60092605bb
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\04_切片视频\shot_03_00021_.mp4 (2941337 bytes)
+[run-project]   0.18–3.18  更计贵在哪边?
+[run-project]   3.18–5.18  跟着我 先放东西
+[run-project]   5.18–7.18  周主啊 写脸病
+[run-project]   7.18–10.18  我知证你个要地数 女生记步
+[run-project] shot_03 不通过：多出人声：5.18–10.18s「周主啊写脸病我知证你个要地数女生记步」

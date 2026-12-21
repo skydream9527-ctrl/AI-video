@@ -244,5 +244,107 @@ class EditabilityTest(unittest.TestCase):
         self.assertTrue(any("矛盾" in e for e in errors), errors)
 
 
+ALIEN = "Alien A-Xing: TWO PROMINENT LONG SILVER HORNS, slim young Chinese man in a grey bathrobe."
+HUMAN = "Regular Lao Zhou: middle-aged Chinese man in the same grey bathrobe."
+THERAPIST = "Professional therapist: dark charcoal uniform, silent with face angled down."
+A2 = "Exactly two people in the entire frame: A-Xing and Lao Zhou. No other people."
+A3 = "Exactly three people in the entire frame: A-Xing, Lao Zhou, and ONE silent professional therapist."
+
+
+def av_cast_data(therapist_shot=True, **overrides):
+    """构造声明了 cast_policy / av_policy 的最小可用数据。"""
+    data = shots_data(
+        characters={"alien_guest": ALIEN, "regular_guest": HUMAN, "therapist": THERAPIST},
+        cast_policy={"base_cast": ["alien_guest", "regular_guest"],
+                     "therapist_shots": ["shot_01"] if therapist_shot else [],
+                     "frame_anchor_two": A2, "frame_anchor_three": A3},
+        av_policy={"generator": "MiniMaxH3ImageToVideo",
+                   "subtitle_timeline_source": "asr_measured",
+                   "jianying_only": ["subtitles", "bgm"]},
+    )
+    shot = data["shots"][0]
+    anchor = A3 if therapist_shot else A2
+    shot["kf_prompt"] = " ".join([STYLE, ALIEN, HUMAN] + ([THERAPIST] if therapist_shot else []) + [anchor])
+    shot["motion_prompt"] = " ".join(["storefront entrance push in", ALIEN, HUMAN]
+                                     + ([THERAPIST] if therapist_shot else []) + [anchor])
+    shot["cast"] = {"alien_guest": 1, "regular_guest": 1,
+                    "therapist": 1 if therapist_shot else 0,
+                    "total_people": 3 if therapist_shot else 2}
+    shot["subtitle"] = [{"time": "ASR实测", "text": "牛哥，角都累歪了！"}]
+    for key, value in overrides.items():
+        data[key] = value
+    return data
+
+
+class CheckAVCastTest(unittest.TestCase):
+    def test_valid_policy_passes(self):
+        self.assertEqual(check(av_cast_data(), i2v=True), ([], []))
+
+    def test_legacy_data_without_policy_unchanged(self):
+        self.assertEqual(check(shots_data(), i2v=True), ([], []))
+
+    def test_subtitle_timeline_must_be_asr_measured(self):
+        data = av_cast_data()
+        data["av_policy"]["subtitle_timeline_source"] = "planned_anchors"
+        errors, _ = check(data)
+        self.assertTrue(any("asr_measured" in e for e in errors), errors)
+
+    def test_joint_generator_required(self):
+        data = av_cast_data()
+        data["av_policy"]["generator"] = "TTS + I2V"
+        errors, _ = check(data)
+        self.assertTrue(any("MiniMaxH3ImageToVideo" in e for e in errors), errors)
+
+    def test_cast_count_mismatch(self):
+        data = av_cast_data(therapist_shot=False)
+        data["shots"][0]["cast"]["total_people"] = 3
+        errors, _ = check(data)
+        self.assertTrue(any("角色数量不一致" in e for e in errors), errors)
+
+    def test_missing_frame_anchor(self):
+        data = av_cast_data()
+        data["shots"][0]["motion_prompt"] = data["shots"][0]["motion_prompt"].replace(A3, "")
+        errors, _ = check(data)
+        self.assertTrue(any("人数锚" in e for e in errors), errors)
+
+    def test_wrong_frame_anchor(self):
+        data = av_cast_data()
+        data["shots"][0]["motion_prompt"] = data["shots"][0]["motion_prompt"].replace(A3, A2)
+        errors, _ = check(data)
+        self.assertTrue(any("用错了人数锚" in e for e in errors), errors)
+
+    def test_therapist_description_forbidden_outside_whitelist(self):
+        data = av_cast_data(therapist_shot=False)
+        data["shots"][0]["kf_prompt"] += " " + THERAPIST
+        errors, _ = check(data)
+        self.assertTrue(any("不该出现服务人员" in e for e in errors), errors)
+
+    def test_front_desk_character_forbidden(self):
+        data = av_cast_data()
+        data["characters"]["front_desk"] = "Front desk attendant: dark uniform."
+        errors, _ = check(data)
+        self.assertTrue(any("front_desk" in e for e in errors), errors)
+
+    def test_tts_or_dub_forbidden_in_prompt(self):
+        data = av_cast_data()
+        data["shots"][0]["audio_prompt"] += " Use TTS to generate the voice."
+        errors, _ = check(data)
+        self.assertTrue(any("use TTS" in e for e in errors), errors)
+
+    def test_todo_subtitle_time_forbidden(self):
+        data = av_cast_data()
+        data["shots"][0]["subtitle"][0]["time"] = "TODO-按ASR实测"
+        errors, _ = check(data)
+        self.assertTrue(any("TODO" in e for e in errors), errors)
+
+    def test_faint_horn_warning(self):
+        data = av_cast_data()
+        data["characters"]["alien_guest"] = "Alien A-Xing: short thin antennae."
+        for key in ("kf_prompt", "motion_prompt"):
+            data["shots"][0][key] = data["shots"][0][key].replace(ALIEN, data["characters"]["alien_guest"])
+        _, warnings = check(data)
+        self.assertTrue(any("醒目长角" in w for w in warnings), warnings)
+
+
 if __name__ == "__main__":
     unittest.main()

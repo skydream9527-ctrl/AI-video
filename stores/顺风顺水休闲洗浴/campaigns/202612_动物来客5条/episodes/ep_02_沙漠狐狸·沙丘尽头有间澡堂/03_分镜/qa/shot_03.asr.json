@@ -1,0 +1,44 @@
+{
+  "clip": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_02_沙漠狐狸·沙丘尽头有间澡堂\\04_切片视频\\shot_03.mp4",
+  "model": "pipeline/_work/asr_models/small",
+  "segments": [
+    {
+      "start": 2.16,
+      "end": 4.16,
+      "text": "哪儿最解乏?"
+    },
+    {
+      "start": 4.16,
+      "end": 8.82,
+      "text": "桑拿汉征 坐一会儿。"
+    }
+  ],
+  "expected": [
+    "哪儿最解乏",
+    "桑拿汗蒸，坐一会儿"
+  ],
+  "matches": [
+    {
+      "line": "哪儿最解乏",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 2.16,
+      "end": 4.16
+    },
+    {
+      "line": "桑拿汗蒸，坐一会儿",
+      "matched": true,
+      "similarity": 0.75,
+      "segment": 1,
+      "start": 4.16,
+      "end": 8.82
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.167
+}

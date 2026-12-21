@@ -1,0 +1,42 @@
+{
+  "clip": "D:\\video\\视频项目\\004_顺风顺水_悟空牛魔王快节奏版\\04_切片视频\\shot_02.mp4",
+  "model": "pipeline/_work/models/faster-whisper-medium",
+  "expected": [
+    "谁按？俺老孙怕痒！",
+    "七十分钟云舒意境，专业手法。"
+  ],
+  "segments": [
+    {
+      "start": 1.84,
+      "end": 4.6,
+      "text": "- 谁啊?俺老孙怕痒!"
+    },
+    {
+      "start": 4.6,
+      "end": 10.24,
+      "text": "- 唉,七十分钟云梳易境,专业手法。"
+    }
+  ],
+  "matches": [
+    {
+      "line": "谁按？俺老孙怕痒！",
+      "matched": true,
+      "similarity": 0.857,
+      "segment": 0,
+      "start": 1.84,
+      "end": 4.6
+    },
+    {
+      "line": "七十分钟云舒意境，专业手法。",
+      "matched": true,
+      "similarity": 0.8,
+      "segment": 1,
+      "start": 4.6,
+      "end": 10.24
+    }
+  ],
+  "extra": [],
+  "duration": 10.167,
+  "verdict": "pass",
+  "reasons": []
+}

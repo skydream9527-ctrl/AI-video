@@ -1,0 +1,44 @@
+{
+  "clip": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_05_山顶猴子·被手法按服了\\04_切片视频\\shot_04.mp4",
+  "model": "pipeline/_work/asr_models/small",
+  "segments": [
+    {
+      "start": 1.39,
+      "end": 3.39,
+      "text": "能带兄弟来吗?"
+    },
+    {
+      "start": 3.39,
+      "end": 9.5,
+      "text": "能送兄弟随时退。"
+    }
+  ],
+  "expected": [
+    "能带兄弟来吗",
+    "能送兄弟，随时退"
+  ],
+  "matches": [
+    {
+      "line": "能带兄弟来吗",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 1.39,
+      "end": 3.39
+    },
+    {
+      "line": "能送兄弟，随时退",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 1,
+      "start": 3.39,
+      "end": 9.5
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.167
+}

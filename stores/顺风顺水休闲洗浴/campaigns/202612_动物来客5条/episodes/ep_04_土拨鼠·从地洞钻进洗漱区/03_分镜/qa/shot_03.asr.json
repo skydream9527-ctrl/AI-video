@@ -1,0 +1,44 @@
+{
+  "clip": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_04_土拨鼠·从地洞钻进洗漱区\\04_切片视频\\shot_03.mp4",
+  "model": "pipeline/_work/asr_models/small",
+  "segments": [
+    {
+      "start": 0.14,
+      "end": 2.14,
+      "text": "更低贵在哪边?"
+    },
+    {
+      "start": 2.14,
+      "end": 5.14,
+      "text": "跟着我,先放东西。"
+    }
+  ],
+  "expected": [
+    "更衣柜在哪边",
+    "跟着我，先放东西"
+  ],
+  "matches": [
+    {
+      "line": "更衣柜在哪边",
+      "matched": true,
+      "similarity": 0.667,
+      "segment": 0,
+      "start": 0.14,
+      "end": 2.14
+    },
+    {
+      "line": "跟着我，先放东西",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 1,
+      "start": 2.14,
+      "end": 5.14
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.167
+}

@@ -1,0 +1,39 @@
+{
+  "round": "r02",
+  "title": "字号校准",
+  "mode": "followup",
+  "name": "顺风顺水休闲洗浴 · ep_04 土拨鼠·从地洞钻进洗漱区",
+  "prompt_file": "r02_字号校准.md",
+  "attachments": [],
+  "export_title": "ep_04_土拨鼠·从地洞钻进洗漱区_r02",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 41.375,
+    "transitions": [
+      7.875,
+      15.75,
+      23.625,
+      31.5
+    ],
+    "tail": {
+      "start": 39.375,
+      "end": 41.375
+    },
+    "subtitles": [
+      {
+        "start": 0.81,
+        "end": 4.591,
+        "text": "下面太挤，／喘不过气"
+      },
+      {
+        "start": 4.191,
+        "end": 7.55,
+        "text": "上头，居然能洗澡"
+      }
+    ],
+    "tail_subtitle": null,
+    "bgm": false
+  }
+}

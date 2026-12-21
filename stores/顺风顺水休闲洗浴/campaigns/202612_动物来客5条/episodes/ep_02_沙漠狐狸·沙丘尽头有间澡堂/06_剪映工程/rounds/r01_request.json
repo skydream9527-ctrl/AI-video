@@ -1,0 +1,57 @@
+{
+  "round": "r01",
+  "title": "画面骨架",
+  "mode": "new",
+  "name": "顺风顺水休闲洗浴 · ep_02 沙漠狐狸·沙丘尽头有间澡堂",
+  "prompt_file": "r01_画面骨架.md",
+  "attachments": [
+    {
+      "path": "D:\\video\\stores\\顺风顺水休闲洗浴\\shared_assets\\门头尾卡_720x1280.jpg",
+      "name": "门头尾卡_720x1280.jpg"
+    },
+    {
+      "path": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_02_沙漠狐狸·沙丘尽头有间澡堂\\04_切片视频\\fast\\fast_01.mp4",
+      "name": "fast_01.mp4"
+    },
+    {
+      "path": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_02_沙漠狐狸·沙丘尽头有间澡堂\\04_切片视频\\fast\\fast_02.mp4",
+      "name": "fast_02.mp4"
+    },
+    {
+      "path": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_02_沙漠狐狸·沙丘尽头有间澡堂\\04_切片视频\\fast\\fast_03.mp4",
+      "name": "fast_03.mp4"
+    },
+    {
+      "path": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_02_沙漠狐狸·沙丘尽头有间澡堂\\04_切片视频\\fast\\fast_04.mp4",
+      "name": "fast_04.mp4"
+    },
+    {
+      "path": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_02_沙漠狐狸·沙丘尽头有间澡堂\\04_切片视频\\fast\\fast_05.mp4",
+      "name": "fast_05.mp4"
+    },
+    {
+      "path": "D:\\video\\stores\\顺风顺水休闲洗浴\\shared_assets\\门头尾卡_720x1280.jpg",
+      "name": "门头尾卡_720x1280.jpg"
+    }
+  ],
+  "export_title": "ep_02_沙漠狐狸·沙丘尽头有间澡堂_r01",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 32.0,
+    "transitions": [
+      6.0,
+      12.0,
+      18.0,
+      24.0
+    ],
+    "tail": {
+      "start": 30.0,
+      "end": 32.0
+    },
+    "subtitles": [],
+    "tail_subtitle": null,
+    "bgm": false
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "z_image_turbo_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_4b_fp8_mixed.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "cinematic realistic talking-animal comedy with a consistent Tutu the groundhog, vertical 9:16 composition, earthy brown burrow soil and soft green grass transitioning to clean pale tile and warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. ONLY ONE animal figure in the entire image, no second animal, no duplicate animal, no people, no humans, no human silhouettes, no reflections of people, no mirror reflections, no text of any kind, no subtitles, no captions, no lettering, no watermark, no speech bubbles, no colored text blocks. Scene: A low grassy earth bank at soft morning light with one small round burrow hole, loose brown soil and short green grass, completely empty of other animals and people, no text, vertical 9:16 composition Character groundhog (土土（土拨鼠）): Tutu the groundhog: a compact rounded brown groundhog with dense warm chestnut-brown fur, a lighter buff muzzle and belly, small rounded ears, large dark round eyes, short sturdy forepaws with small digging claws, prominent pale front incisors and exactly one short slightly bushy brown tail, natural quadrupedal marmot anatomy with a fully rodent face, earnest slightly worried expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical chestnut fur, buff muzzle, round ears, front teeth and single short tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). Character groundhog wardrobe: plain light grey cotton bathrobe draped over the back after entering the bathhouse Shot: low medium close shot. Composition: vertical 9:16 low medium close shot of the single brown groundhog poking his head and shoulders out of the round burrow hole, front paws on the soil rim, buff muzzle and front teeth clearly visible. Action: The single groundhog pushes his head and shoulders out of the burrow, blinks in the morning light, twitches his buff muzzle and speaks two short earnest lines directly to the camera. Exactly one animal figure in the entire frame: Tutu the groundhog; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.. Emotion: natural. no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers, two animals, duplicate animal, second animal, multiple animals, duplicate characters, extra people, background humans, human silhouettes, reflections of people, mirror reflections, subtitles, captions, on-screen text, lettering, watermark, colored text blocks, gibberish text, speech bubbles"
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers, two animals, duplicate animal, second animal, multiple animals, duplicate characters, extra people, background humans, human silhouettes, reflections of people, mirror reflections, subtitles, captions, on-screen text, lettering, watermark, colored text blocks, gibberish text, speech bubbles"
+    }
+  },
+  "13": {
+    "class_type": "ModelSamplingAuraFlow",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "shift": 3.0
+    }
+  },
+  "6": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 544,
+      "height": 960,
+      "batch_size": 1
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "13",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 20264019,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 1.0
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "storyboard/cell_01"
+    }
+  }
+}

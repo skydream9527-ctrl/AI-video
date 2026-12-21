@@ -1,0 +1,198 @@
+{
+  "schema": "ai-video-episode/v1",
+  "episode_id": "ep_03",
+  "title": "丹顶鹤·落进蓝色马赛克",
+  "pilot": false,
+  "narrative_template": "ambient_showcase",
+  "pacing_preset": "ambient_chill",
+  "primary_selling_point": "sp_04",
+  "secondary_selling_points": [
+    "sp_05",
+    "sp_07"
+  ],
+  "hook": "一只丹顶鹤收起翅膀：飞了三千里，就为这一池温水",
+  "plot_summary": "5 镜约 50 秒，1.0x 原速治愈氛围：云端飞行→落在休息大厅山水墙前→老周轻声讲蓝色大浴池→店员指向暖木 SPA 房与扇形灯→池边长时间静谧体验。台词短而慢，重环境质感与信任感，三人各有一次交流，画面不出招牌文字。",
+  "cast_ids": [
+    "red_crowned_crane",
+    "regular_guest",
+    "front_desk"
+  ],
+  "opening_card": null,
+  "tail_subtitle": "顺风顺水 · 飞再远也要泡",
+  "seed_base": 20262300,
+  "style_override": "cinematic realistic talking-animal comedy with a consistent Dandan the red-crowned crane, vertical 9:16 composition, cool pale blue open sky and soft cloud light transitioning to warm amber bathhouse light and blue mosaic water, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark",
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "云端：飞了三千里",
+      "scene_name": "高空云层 / 晨光",
+      "scene_lock": "A wide quiet high-altitude sky with soft layered pale clouds and cool early morning light, no birds, no aircraft, no buildings, no text, vertical 9:16 composition",
+      "first_frame_mode": "comfy_t2i",
+      "ref_photo_id": "",
+      "denoise": 1.0,
+      "cast_ids": [
+        "red_crowned_crane"
+      ],
+      "composition": "vertical 9:16 wide side profile of the single red-crowned crane gliding through soft cloud light, long neck extended, wide white wings with black tips fully spread, red crown clearly visible",
+      "shot_type": "wide aerial side profile",
+      "visual_action": "The single red-crowned crane glides calmly through the soft cloud light with slow steady wingbeats, turns her long neck slightly toward the camera and speaks two short unhurried lines. Exactly one animal figure in the entire frame: Dandan the red-crowned crane; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "camera_move": "Slow wide aerial side tracking shot keeping the whole crane in frame",
+      "ambience": "high thin wind and soft air currents, no voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same bright red crown, white plumage, black wing tips, long beak and long neck as the first frame; no human face, no humanoid body, no extra heads, no extra wings. Exactly one animal figure in the entire frame: Dandan the red-crowned crane; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "dialogues": [
+        {
+          "speaker_id": "red_crowned_crane",
+          "text": "飞了三千里，累了",
+          "start_s": 0.6,
+          "end_s": 3.0,
+          "tone": "calm dignified and unhurried"
+        },
+        {
+          "speaker_id": "red_crowned_crane",
+          "text": "下面有股暖水汽",
+          "start_s": 3.8,
+          "end_s": 6.4,
+          "tone": "gentle and curious"
+        }
+      ]
+    },
+    {
+      "id": "shot_02",
+      "title": "山水墙前：收起翅膀",
+      "scene_name": "休息大厅 / 山水墙",
+      "scene_lock": "The real calm bathhouse lounge from the supplied photo with beige walls, dark reclining chairs with pale cushions, a warm wood lattice ceiling and an ink landscape feature wall, blank of any text, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_03",
+      "denoise": 0.65,
+      "cast_ids": [
+        "red_crowned_crane"
+      ],
+      "composition": "vertical 9:16 full-body medium shot of the single red-crowned crane standing calmly before the ink landscape feature wall, wings folded, long neck held high, dark reclining chairs to the side",
+      "shot_type": "full-body medium shot",
+      "visual_action": "The red-crowned crane folds her wide white wings slowly and stands still before the ink landscape wall, lowering her long neck once to look at the pale cushions, then speaks two short gentle lines to the camera. Exactly one animal figure in the entire frame: Dandan the red-crowned crane; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "camera_move": "Very slow steady push-in from the lounge chairs toward the standing crane",
+      "ambience": "quiet lounge room tone and very soft distant water ambience, no voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same bright red crown, white plumage, black wing tips, long beak and long neck as the first frame; no human face, no humanoid body, no extra heads, no extra wings. Exactly one animal figure in the entire frame: Dandan the red-crowned crane; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "dialogues": [
+        {
+          "speaker_id": "red_crowned_crane",
+          "text": "这面山水墙，安静",
+          "start_s": 0.6,
+          "end_s": 3.0,
+          "tone": "soft and appreciative"
+        },
+        {
+          "speaker_id": "red_crowned_crane",
+          "text": "收起翅膀，歇一歇",
+          "start_s": 3.8,
+          "end_s": 6.4,
+          "tone": "calm and unhurried"
+        }
+      ]
+    },
+    {
+      "id": "shot_03",
+      "title": "池边与老周：慢慢泡",
+      "scene_name": "蓝色马赛克大浴池",
+      "scene_lock": "The real blue mosaic pool hall from the supplied photo with a large blue mosaic pool, grey granite pool edge, pale wood ceiling with recessed downlights and soft steam, blank tiled walls, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_02",
+      "denoise": 0.65,
+      "cast_ids": [
+        "red_crowned_crane",
+        "regular_guest"
+      ],
+      "composition": "vertical 9:16 medium two-shot at the grey granite pool edge: the red-crowned crane standing tall on the left with folded wings, Lao Zhou in a plain light grey bathrobe seated on the right, blue mosaic water and steam behind",
+      "shot_type": "medium two-shot at pool edge",
+      "visual_action": "The crane dips the tip of her long beak toward the blue mosaic water and looks to Lao Zhou, who answers one short gentle line with a small sure nod; the crane asks one short line, both lips moving in sync, no one else in frame. Exactly two figures in the entire frame: Dandan the red-crowned crane and Lao Zhou the only human regular guest; no other people, no staff, no attendant, no third person, no background humans, no silhouettes.",
+      "camera_move": "Slow settled medium two-shot at pool height, steam drifting across the frame",
+      "ambience": "gentle warm water lapping and quiet pool hall room tone, no other voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same bright red crown, white plumage, black wing tips, long beak and long neck as the first frame; no human face, no humanoid body, no extra heads, no extra wings. Exactly two figures in the entire frame: Dandan the red-crowned crane and Lao Zhou the only human regular guest; no other people, no staff, no attendant, no third person, no background humans, no silhouettes.",
+      "dialogues": [
+        {
+          "speaker_id": "red_crowned_crane",
+          "text": "这池水，蓝得好看",
+          "start_s": 0.6,
+          "end_s": 3.0,
+          "tone": "calm and appreciative"
+        },
+        {
+          "speaker_id": "regular_guest",
+          "text": "马赛克大浴池，慢慢泡",
+          "start_s": 3.8,
+          "end_s": 6.4,
+          "tone": "warm low and reassuring"
+        }
+      ]
+    },
+    {
+      "id": "shot_04",
+      "title": "暖木房与店员：扇形灯",
+      "scene_name": "暖木 SPA 房 / 扇形灯",
+      "scene_lock": "The real warm wood-panelled SPA treatment room with one shell-shaped amber wall lamp, one massage bed with a dark cushion, soft golden light and plain blank walls, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_07",
+      "denoise": 0.65,
+      "cast_ids": [
+        "red_crowned_crane",
+        "front_desk"
+      ],
+      "composition": "vertical 9:16 tight over-the-shoulder close-up in the warm SPA room: the crane long neck and red crown large on the left, exactly one front desk attendant in a dark charcoal uniform large on the right, amber shell lamp glowing behind",
+      "shot_type": "tight over-the-shoulder close-up",
+      "visual_action": "The crane bends her long neck slightly toward the amber shell lamp and asks one short line; the single front desk attendant gestures gently toward the warm wood room and replies one short line, then stays silent, only these two figures in frame. Exactly two figures in the entire frame: Dandan the red-crowned crane and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes.",
+      "camera_move": "Tight over-the-shoulder close-up with a very slow lateral drift",
+      "ambience": "quiet warm room tone, no other voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same bright red crown, white plumage, black wing tips, long beak and long neck as the first frame; no human face, no humanoid body, no extra heads, no extra wings. Exactly two figures in the entire frame: Dandan the red-crowned crane and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes.",
+      "dialogues": [
+        {
+          "speaker_id": "red_crowned_crane",
+          "text": "里头还有暖木房？",
+          "start_s": 0.6,
+          "end_s": 3.0,
+          "tone": "gentle and curious"
+        },
+        {
+          "speaker_id": "front_desk",
+          "text": "扇形灯下，安静些",
+          "start_s": 3.8,
+          "end_s": 6.4,
+          "tone": "polite clear and soft"
+        }
+      ]
+    },
+    {
+      "id": "shot_05",
+      "title": "池边静谧：飞得值",
+      "scene_name": "蓝色马赛克大浴池 / 近景",
+      "scene_lock": "The same real blue mosaic pool with steaming pale blue water, grey granite edge, pale tiled wall and soft recessed downlights, completely blank of text, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_02",
+      "denoise": 0.65,
+      "cast_ids": [
+        "red_crowned_crane"
+      ],
+      "composition": "vertical 9:16 medium close shot of the single red-crowned crane standing at the pool edge with wings fully folded, red crown bright against the pale steam, blue mosaic water filling the lower frame",
+      "shot_type": "medium close shot",
+      "visual_action": "The crane stands perfectly still in the warm steam with her wings folded, lowers her long neck to rest almost parallel to the water, closes her eyes briefly and speaks two short calm lines. Exactly one animal figure in the entire frame: Dandan the red-crowned crane; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "camera_move": "Very slow push-in on the crane head with steam drifting across the lens",
+      "ambience": "gentle warm water lapping and quiet pool hall room tone, no voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same bright red crown, white plumage, black wing tips, long beak and long neck as the first frame; no human face, no humanoid body, no extra heads, no extra wings. Exactly one animal figure in the entire frame: Dandan the red-crowned crane; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "dialogues": [
+        {
+          "speaker_id": "red_crowned_crane",
+          "text": "翅膀都不想抬了",
+          "start_s": 0.6,
+          "end_s": 3.0,
+          "tone": "deeply calm"
+        },
+        {
+          "speaker_id": "red_crowned_crane",
+          "text": "这趟，飞得值",
+          "start_s": 3.8,
+          "end_s": 6.4,
+          "tone": "soft satisfied and unhurried"
+        }
+      ]
+    }
+  ]
+}

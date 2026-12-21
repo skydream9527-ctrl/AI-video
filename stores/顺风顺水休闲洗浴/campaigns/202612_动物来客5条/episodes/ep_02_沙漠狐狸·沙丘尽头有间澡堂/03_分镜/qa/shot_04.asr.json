@@ -1,0 +1,44 @@
+{
+  "clip": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_02_沙漠狐狸·沙丘尽头有间澡堂\\04_切片视频\\shot_04.mp4",
+  "model": "pipeline/_work/asr_models/small",
+  "segments": [
+    {
+      "start": 2.51,
+      "end": 4.51,
+      "text": "不合适，能退吗?"
+    },
+    {
+      "start": 5.51,
+      "end": 7.51,
+      "text": "随时退，放心。"
+    }
+  ],
+  "expected": [
+    "不合适能退吗",
+    "随时退，放心"
+  ],
+  "matches": [
+    {
+      "line": "不合适能退吗",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 2.51,
+      "end": 4.51
+    },
+    {
+      "line": "随时退，放心",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 1,
+      "start": 5.51,
+      "end": 7.51
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.167
+}

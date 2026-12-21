@@ -11,6 +11,12 @@
   2. 用「计划锚点 ÷ 变速倍率」推算变速后的语音时间，模拟出剪辑计划与 4 轮需求；
   3. 检查每轮字符数与附件数、尾卡时长与图片、BGM 是否找得到且够长、总长是否符合目标。
 
+注意：第 2 步的「伪听写片段」只用于**出片前预估剪映接不接得住**，不是交付字幕时间轴。
+H3 实际出声常明显晚于 audio_prompt 的计划锚点（12-19 实测最大偏差约 1.9s），
+所以成片字幕必须由 `edit_plan.py` 读取变速后素材的 `fast_XX.asr.json`
+做逐句字符级时间匹配（av_policy.subtitle_timeline_source = asr_measured），
+严禁把本脚本推算的时间写进剪映需求。
+
 用法：
   python pipeline/preflight.py <项目>/05_ComfyUI工作流/shots.json [--tail 2.0] [--target-total 45]
 退出码：0 可出片（可含提示）；1 有错误，先修再出片。

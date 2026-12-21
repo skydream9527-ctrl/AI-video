@@ -1,0 +1,86 @@
+{
+  "schema": "ai-video-campaign/v1",
+  "campaign_id": "202612_动物来客5条",
+  "title": "顺风顺水 · 动物来客五条宣传视频战役",
+  "store_name": "顺风顺水休闲洗浴",
+  "target_count": 5,
+  "created_at": "2026-12-21T09:01:14",
+  "recommended_template_mix": {
+    "storefront_progressive": "约 35-45%（经典门头递进种草）",
+    "hook_first": "约 25-35%（痛点/反差前置钩子）",
+    "ip_series": "约 15-25%（常驻角色连续剧）",
+    "ambient_showcase": "约 10%（质感/单品沉浸氛围）"
+  },
+  "episodes": [
+    {
+      "id": "ep_01",
+      "title": "动物园小猫·隔着栏杆闻到热水",
+      "pilot": true,
+      "template": "hook_first",
+      "pacing_preset": "vlog_standard",
+      "primary_selling_point": "sp_01",
+      "secondary_selling_points": ["sp_09", "sp_13"],
+      "cast_ids": ["zoo_cat", "regular_guest", "front_desk"],
+      "hook": "动物园笼舍边的小猫忽然站起来：这热水味，比罐头香",
+      "plot_summary": "5 镜约 41 秒，1.3x 标准探店语速：小猫从动物园笼舍旁溜出→沿街循着水汽走→玻璃门口与老周一问一答→前台与店员一问一答确认 70 分钟 SPA 与随时退→暖木 SPA 房体验收尾。全片只有动物主角、老周、店员三人交互，无背景路人，生成画面不出招牌文字。",
+      "photo_refs": ["photo_05", "photo_07"],
+      "tail_subtitle": "顺风顺水 · 小猫都来泡"
+    },
+    {
+      "id": "ep_02",
+      "title": "沙漠狐狸·沙丘尽头有间澡堂",
+      "pilot": false,
+      "template": "storefront_progressive",
+      "pacing_preset": "comedy_fast",
+      "primary_selling_point": "sp_06",
+      "secondary_selling_points": ["sp_10", "sp_14"],
+      "cast_ids": ["desert_fox", "regular_guest", "front_desk"],
+      "hook": "沙漠狐狸大耳朵一抖：这风太干，得找个有蒸汽的地方",
+      "plot_summary": "5 镜约 30 秒，1.7x 快节奏：门头/门口环境交代→沙漠狐狸进店→老周讲桑拿汗蒸→店员补随时退与能送兄弟→桑拿房体验收尾。门头递进模板开场，动物主角与老周、店员各有一段一问一答，画面不出招牌文字。",
+      "photo_refs": ["photo_09", "photo_02"],
+      "tail_subtitle": "顺风顺水 · 沙漠来客不想走"
+    },
+    {
+      "id": "ep_03",
+      "title": "丹顶鹤·落进蓝色马赛克",
+      "pilot": false,
+      "template": "ambient_showcase",
+      "pacing_preset": "ambient_chill",
+      "primary_selling_point": "sp_04",
+      "secondary_selling_points": ["sp_05", "sp_07"],
+      "cast_ids": ["red_crowned_crane", "regular_guest", "front_desk"],
+      "hook": "一只丹顶鹤收起翅膀：飞了三千里，就为这一池温水",
+      "plot_summary": "5 镜约 50 秒，1.0x 原速治愈氛围：云端飞行→落在休息大厅山水墙前→老周轻声讲蓝色大浴池→店员指向暖木 SPA 房与扇形灯→池边长时间静谧体验。台词短而慢，重环境质感与信任感，三人各有一次交流，画面不出招牌文字。",
+      "photo_refs": ["photo_02", "photo_03"],
+      "tail_subtitle": "顺风顺水 · 飞再远也要泡"
+    },
+    {
+      "id": "ep_04",
+      "title": "土拨鼠·从地洞钻进洗漱区",
+      "pilot": false,
+      "template": "ip_series",
+      "pacing_preset": "vlog_standard",
+      "primary_selling_point": "sp_08",
+      "secondary_selling_points": ["sp_11", "sp_10"],
+      "cast_ids": ["groundhog", "regular_guest", "front_desk"],
+      "hook": "土拨鼠从洞口探头：下面太挤，上面居然能洗澡",
+      "plot_summary": "5 镜约 41 秒，1.3x 标准探店语速：洞口探头→钻出地面抖土→更衣柜前与老周一问一答→洗漱区与店员一问一答讲过期不怕、随时退→梳妆镜前收尾。常驻老周与店员串场，动物主角换成本集土拨鼠，画面不出招牌文字。",
+      "photo_refs": ["photo_08", "photo_04"],
+      "tail_subtitle": "顺风顺水 · 出土先洗个澡"
+    },
+    {
+      "id": "ep_05",
+      "title": "山顶猴子·被手法按服了",
+      "pilot": false,
+      "template": "hook_first",
+      "pacing_preset": "comedy_fast",
+      "primary_selling_point": "sp_03",
+      "secondary_selling_points": ["sp_12", "sp_09"],
+      "cast_ids": ["mountain_monkey", "regular_guest", "front_desk"],
+      "hook": "山顶猴子揉着肩膀：爬了一天山，这手法比攀岩管用",
+      "plot_summary": "5 镜约 30 秒，1.7x 快节奏：山顶揉肩反差钩子→顺着山路奔向城里→按摩床边与老周一问一答讲一人一床一技师→前台与店员一问一答确认能送兄弟与两百多→技师手法体验收尾。全片只有动物主角、老周、店员交互（技师镜头不出声），画面不出招牌文字。",
+      "photo_refs": ["photo_04", "photo_05"],
+      "tail_subtitle": "顺风顺水 · 猴子也叫好"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "clip": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_05_山顶猴子·被手法按服了\\04_切片视频\\shot_05.mp4",
+  "model": "pipeline/_work/asr_models/small",
+  "segments": [
+    {
+      "start": 0.62,
+      "end": 9.87,
+      "text": "这手劲扶了下山就为这一下。"
+    }
+  ],
+  "expected": [
+    "这手劲，服了",
+    "下山，就为这一下"
+  ],
+  "matches": [
+    {
+      "line": "这手劲，服了",
+      "matched": true,
+      "similarity": 0.8,
+      "segment": 0,
+      "start": 0.62,
+      "end": 4.474
+    },
+    {
+      "line": "下山，就为这一下",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 4.474,
+      "end": 9.87
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.167
+}

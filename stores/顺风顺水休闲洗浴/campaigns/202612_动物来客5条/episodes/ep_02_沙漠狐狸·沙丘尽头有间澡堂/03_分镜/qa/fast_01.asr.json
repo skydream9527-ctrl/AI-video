@@ -1,0 +1,39 @@
+{
+  "clip": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_02_沙漠狐狸·沙丘尽头有间澡堂\\04_切片视频\\fast\\fast_01.mp4",
+  "model": "pipeline/_work/asr_models/small",
+  "segments": [
+    {
+      "start": 2.26,
+      "end": 5.86,
+      "text": "这风太干,受不了。门口有蒸汽,进去。"
+    }
+  ],
+  "expected": [
+    "这风太干，受不了",
+    "门口有蒸汽，进去"
+  ],
+  "matches": [
+    {
+      "line": "这风太干，受不了",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 2.26,
+      "end": 4.06
+    },
+    {
+      "line": "门口有蒸汽，进去",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 4.06,
+      "end": 5.86
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 6.0
+}

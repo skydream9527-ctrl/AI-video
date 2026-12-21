@@ -1,0 +1,202 @@
+
+===== ep_01_动物园小猫·隔着栏杆闻到热水 =====
+[cmd] pipeline/storyboard.py tasks D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\02_剧情卡\story_cards.json --backend comfy --images-dir D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\02_剧情卡\设定图
+    [tasks] 5 个本地 ComfyUI 工作流（共 5 格，清单见 comfy_tasks.json）-> D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\02_剧情卡\t2i_workflows
+    [tasks] 模型 z_image_turbo_int8_convrot.safetensors + qwen_3_4b_fp8_mixed.safetensors + ae.safetensors，种子基数 20262100（comfy_i2i 格提交前需先 bridge.py stage <清单里的 stage 文件>）
+    [tasks] 逐格提交: python pipeline/bridge.py run <wf.json> --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\02_剧情卡\设定图
+  cell_01: 已有 cell_01_00004_.png，跳过
+[cmd] pipeline/bridge.py run D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\02_剧情卡\t2i_workflows\wf_t2i_cell_02_api.json --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\02_剧情卡\设定图 --timeout 600
+    [run] 已提交 prompt_id=edf4e8b9-8556-4054-b38f-ed23e96ad7ca
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\02_剧情卡\设定图\cell_02_00010_.png (547618 bytes)
+[cmd] pipeline/bridge.py stage D:\video\stores\顺风顺水休闲洗浴\raw_photos\photo_05_20261213-182422.jpg
+      "name": "photo_05_20261213-182422.jpg",
+      "subfolder": "",
+      "type": "input"
+    }
+[cmd] pipeline/bridge.py run D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\02_剧情卡\t2i_workflows\wf_i2i_cell_03_api.json --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\02_剧情卡\设定图 --timeout 600
+    [run] 已提交 prompt_id=61351b13-570d-4ed0-aff9-dd308edc6ea8
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\02_剧情卡\设定图\cell_03_00004_.png (510416 bytes)
+[cmd] pipeline/bridge.py run D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\02_剧情卡\t2i_workflows\wf_i2i_cell_04_api.json --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\02_剧情卡\设定图 --timeout 600
+    [run] 已提交 prompt_id=6cfefd90-eaf2-40b2-9817-14f5727e7389
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\02_剧情卡\设定图\cell_04_00007_.png (504278 bytes)
+[cmd] pipeline/bridge.py stage D:\video\stores\顺风顺水休闲洗浴\raw_photos\photo_07_20261213-182429.jpg
+      "name": "photo_07_20261213-182429.jpg",
+      "subfolder": "",
+      "type": "input"
+    }
+[cmd] pipeline/bridge.py run D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\02_剧情卡\t2i_workflows\wf_i2i_cell_05_api.json --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\02_剧情卡\设定图 --timeout 600
+    [run] 已提交 prompt_id=eb8bfb50-8b83-4b9b-965f-e8285a334a0b
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\02_剧情卡\设定图\cell_05_00004_.png (587309 bytes)
+[cmd] pipeline/storyboard.py sheet D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\02_剧情卡\story_cards.json --images-dir D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\02_剧情卡\设定图
+    [sheet] 3x2 总览图 -> D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\02_剧情卡\storyboard_sheet_5grid.png
+[cmd] pipeline/storyboard.py link D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\02_剧情卡\story_cards.json --images-dir D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\02_剧情卡\设定图 --shots D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\05_ComfyUI工作流\shots.json
+    [link] shot_04 <- cell_04_00007_.png
+    [link] shot_05 <- cell_05_00004_.png
+    [link] 5 张首帧 -> D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\02_素材\first_frames
+    [link] 已回写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\05_ComfyUI工作流\shots.json 的 first_frame；run-project 会自动上传首帧
+===== ep_01_动物园小猫·隔着栏杆闻到热水 完成 =====
+
+===== ep_02_沙漠狐狸·沙丘尽头有间澡堂 =====
+[cmd] pipeline/storyboard.py tasks D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\02_剧情卡\story_cards.json --backend comfy --images-dir D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\02_剧情卡\设定图
+    [tasks] 5 个本地 ComfyUI 工作流（共 5 格，清单见 comfy_tasks.json）-> D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\02_剧情卡\t2i_workflows
+    [tasks] 模型 z_image_turbo_int8_convrot.safetensors + qwen_3_4b_fp8_mixed.safetensors + ae.safetensors，种子基数 20262200（comfy_i2i 格提交前需先 bridge.py stage <清单里的 stage 文件>）
+    [tasks] 逐格提交: python pipeline/bridge.py run <wf.json> --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\02_剧情卡\设定图
+[cmd] pipeline/bridge.py run D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\02_剧情卡\t2i_workflows\wf_t2i_cell_01_api.json --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\02_剧情卡\设定图 --timeout 600
+    [run] 已提交 prompt_id=e3e7f92e-392d-4ff3-aaeb-e6e6941431ac
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\02_剧情卡\设定图\cell_01_00005_.png (561483 bytes)
+[cmd] pipeline/bridge.py run D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\02_剧情卡\t2i_workflows\wf_i2i_cell_02_api.json --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\02_剧情卡\设定图 --timeout 600
+    [run] 已提交 prompt_id=bec37b45-e4e7-47ed-b3ca-fc48fd2ca4b0
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\02_剧情卡\设定图\cell_02_00011_.png (507374 bytes)
+[cmd] pipeline/bridge.py stage D:\video\stores\顺风顺水休闲洗浴\raw_photos\photo_09_20261213-182434.jpg
+      "name": "photo_09_20261213-182434.jpg",
+      "subfolder": "",
+      "type": "input"
+    }
+[cmd] pipeline/bridge.py run D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\02_剧情卡\t2i_workflows\wf_i2i_cell_03_api.json --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\02_剧情卡\设定图 --timeout 600
+    [run] 已提交 prompt_id=afaae204-19f2-4d99-83d3-afcb7044ad17
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\02_剧情卡\设定图\cell_03_00005_.png (621778 bytes)
+[cmd] pipeline/bridge.py run D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\02_剧情卡\t2i_workflows\wf_i2i_cell_04_api.json --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\02_剧情卡\设定图 --timeout 600
+    [run] 已提交 prompt_id=35444693-c85f-44d1-bd07-bbc4ba5943c5
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\02_剧情卡\设定图\cell_04_00008_.png (493255 bytes)
+[cmd] pipeline/bridge.py run D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\02_剧情卡\t2i_workflows\wf_i2i_cell_05_api.json --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\02_剧情卡\设定图 --timeout 600
+    [run] 已提交 prompt_id=6ae24e8d-000d-4335-ab9a-d7bc8a7a4d9b
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\02_剧情卡\设定图\cell_05_00005_.png (596309 bytes)
+[cmd] pipeline/storyboard.py sheet D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\02_剧情卡\story_cards.json --images-dir D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\02_剧情卡\设定图
+    [sheet] 3x2 总览图 -> D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\02_剧情卡\storyboard_sheet_5grid.png
+[cmd] pipeline/storyboard.py link D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\02_剧情卡\story_cards.json --images-dir D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\02_剧情卡\设定图 --shots D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\05_ComfyUI工作流\shots.json
+    [link] shot_04 <- cell_04_00008_.png
+    [link] shot_05 <- cell_05_00005_.png
+    [link] 5 张首帧 -> D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\02_素材\first_frames
+    [link] 已回写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\05_ComfyUI工作流\shots.json 的 first_frame；run-project 会自动上传首帧
+===== ep_02_沙漠狐狸·沙丘尽头有间澡堂 完成 =====
+
+===== ep_03_丹顶鹤·落进蓝色马赛克 =====
+[cmd] pipeline/storyboard.py tasks D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\02_剧情卡\story_cards.json --backend comfy --images-dir D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\02_剧情卡\设定图
+    [tasks] 5 个本地 ComfyUI 工作流（共 5 格，清单见 comfy_tasks.json）-> D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\02_剧情卡\t2i_workflows
+    [tasks] 模型 z_image_turbo_int8_convrot.safetensors + qwen_3_4b_fp8_mixed.safetensors + ae.safetensors，种子基数 20262300（comfy_i2i 格提交前需先 bridge.py stage <清单里的 stage 文件>）
+    [tasks] 逐格提交: python pipeline/bridge.py run <wf.json> --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\02_剧情卡\设定图
+[cmd] pipeline/bridge.py run D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\02_剧情卡\t2i_workflows\wf_t2i_cell_01_api.json --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\02_剧情卡\设定图 --timeout 600
+    [run] 已提交 prompt_id=946c7ba4-259e-4ed1-be8c-23e6321bc613
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\02_剧情卡\设定图\cell_01_00006_.png (568316 bytes)
+[cmd] pipeline/bridge.py stage D:\video\stores\顺风顺水休闲洗浴\raw_photos\photo_03_20261213-182415.jpg
+      "name": "photo_03_20261213-182415.jpg",
+      "subfolder": "",
+      "type": "input"
+    }
+[cmd] pipeline/bridge.py run D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\02_剧情卡\t2i_workflows\wf_i2i_cell_02_api.json --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\02_剧情卡\设定图 --timeout 600
+    [run] 已提交 prompt_id=f5824aa8-0285-47cf-9bd2-500c416c6013
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\02_剧情卡\设定图\cell_02_00012_.png (670439 bytes)
+[cmd] pipeline/bridge.py stage D:\video\stores\顺风顺水休闲洗浴\raw_photos\photo_02_20261213-182411.jpg
+      "name": "photo_02_20261213-182411.jpg",
+      "subfolder": "",
+      "type": "input"
+    }
+[cmd] pipeline/bridge.py run D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\02_剧情卡\t2i_workflows\wf_i2i_cell_03_api.json --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\02_剧情卡\设定图 --timeout 600
+    [run] 已提交 prompt_id=1b085aa0-aaa3-4314-afab-6038e2d1c4a0
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\02_剧情卡\设定图\cell_03_00006_.png (835466 bytes)
+[cmd] pipeline/bridge.py run D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\02_剧情卡\t2i_workflows\wf_i2i_cell_04_api.json --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\02_剧情卡\设定图 --timeout 600
+    [run] 已提交 prompt_id=c31cbb9e-b8bf-4281-ba90-8ab05b8dde48
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\02_剧情卡\设定图\cell_04_00009_.png (597882 bytes)
+[cmd] pipeline/bridge.py run D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\02_剧情卡\t2i_workflows\wf_i2i_cell_05_api.json --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\02_剧情卡\设定图 --timeout 600
+    [run] 已提交 prompt_id=02be4efd-137c-4dd1-bc76-44e4091e2f7d
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\02_剧情卡\设定图\cell_05_00006_.png (814432 bytes)
+[cmd] pipeline/storyboard.py sheet D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\02_剧情卡\story_cards.json --images-dir D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\02_剧情卡\设定图
+    [sheet] 3x2 总览图 -> D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\02_剧情卡\storyboard_sheet_5grid.png
+[cmd] pipeline/storyboard.py link D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\02_剧情卡\story_cards.json --images-dir D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\02_剧情卡\设定图 --shots D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\05_ComfyUI工作流\shots.json
+    [link] shot_04 <- cell_04_00009_.png
+    [link] shot_05 <- cell_05_00006_.png
+    [link] 5 张首帧 -> D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\02_素材\first_frames
+    [link] 已回写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\05_ComfyUI工作流\shots.json 的 first_frame；run-project 会自动上传首帧
+===== ep_03_丹顶鹤·落进蓝色马赛克 完成 =====
+
+===== ep_04_土拨鼠·从地洞钻进洗漱区 =====
+[cmd] pipeline/storyboard.py tasks D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\02_剧情卡\story_cards.json --backend comfy --images-dir D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\02_剧情卡\设定图
+    [tasks] 5 个本地 ComfyUI 工作流（共 5 格，清单见 comfy_tasks.json）-> D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\02_剧情卡\t2i_workflows
+    [tasks] 模型 z_image_turbo_int8_convrot.safetensors + qwen_3_4b_fp8_mixed.safetensors + ae.safetensors，种子基数 20262400（comfy_i2i 格提交前需先 bridge.py stage <清单里的 stage 文件>）
+    [tasks] 逐格提交: python pipeline/bridge.py run <wf.json> --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\02_剧情卡\设定图
+[cmd] pipeline/bridge.py run D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\02_剧情卡\t2i_workflows\wf_t2i_cell_01_api.json --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\02_剧情卡\设定图 --timeout 600
+    [run] 已提交 prompt_id=7de0555a-ae5e-4361-b13e-00e15f4582c2
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\02_剧情卡\设定图\cell_01_00007_.png (715168 bytes)
+[cmd] pipeline/bridge.py run D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\02_剧情卡\t2i_workflows\wf_t2i_cell_02_api.json --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\02_剧情卡\设定图 --timeout 600
+    [run] 已提交 prompt_id=1246d432-3a5e-40ac-ab08-540f9f990ee0
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\02_剧情卡\设定图\cell_02_00013_.png (650859 bytes)
+[cmd] pipeline/bridge.py stage D:\video\stores\顺风顺水休闲洗浴\raw_photos\photo_08_20261213-182432.jpg
+      "name": "photo_08_20261213-182432.jpg",
+      "subfolder": "",
+      "type": "input"
+    }
+[cmd] pipeline/bridge.py run D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\02_剧情卡\t2i_workflows\wf_i2i_cell_03_api.json --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\02_剧情卡\设定图 --timeout 600
+    [run] 已提交 prompt_id=c2f54331-b5de-42f5-ba90-e9eae4d391a9
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\02_剧情卡\设定图\cell_03_00007_.png (606551 bytes)
+[cmd] pipeline/bridge.py run D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\02_剧情卡\t2i_workflows\wf_i2i_cell_04_api.json --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\02_剧情卡\设定图 --timeout 600
+    [run] 已提交 prompt_id=8359803a-7fc3-4a88-b811-6af85f3ca5bd
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\02_剧情卡\设定图\cell_04_00010_.png (606707 bytes)
+[cmd] pipeline/bridge.py run D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\02_剧情卡\t2i_workflows\wf_i2i_cell_05_api.json --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\02_剧情卡\设定图 --timeout 600
+    [run] 已提交 prompt_id=9d188188-e674-4021-8347-f7dc1bcb99cc
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\02_剧情卡\设定图\cell_05_00007_.png (602165 bytes)
+[cmd] pipeline/storyboard.py sheet D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\02_剧情卡\story_cards.json --images-dir D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\02_剧情卡\设定图
+    [sheet] 3x2 总览图 -> D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\02_剧情卡\storyboard_sheet_5grid.png
+[cmd] pipeline/storyboard.py link D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\02_剧情卡\story_cards.json --images-dir D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\02_剧情卡\设定图 --shots D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\05_ComfyUI工作流\shots.json
+    [link] shot_04 <- cell_04_00010_.png
+    [link] shot_05 <- cell_05_00007_.png
+    [link] 5 张首帧 -> D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\02_素材\first_frames
+    [link] 已回写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\05_ComfyUI工作流\shots.json 的 first_frame；run-project 会自动上传首帧
+===== ep_04_土拨鼠·从地洞钻进洗漱区 完成 =====
+
+===== ep_05_山顶猴子·被手法按服了 =====
+[cmd] pipeline/storyboard.py tasks D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\02_剧情卡\story_cards.json --backend comfy --images-dir D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\02_剧情卡\设定图
+    [tasks] 5 个本地 ComfyUI 工作流（共 5 格，清单见 comfy_tasks.json）-> D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\02_剧情卡\t2i_workflows
+    [tasks] 模型 z_image_turbo_int8_convrot.safetensors + qwen_3_4b_fp8_mixed.safetensors + ae.safetensors，种子基数 20262500（comfy_i2i 格提交前需先 bridge.py stage <清单里的 stage 文件>）
+    [tasks] 逐格提交: python pipeline/bridge.py run <wf.json> --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\02_剧情卡\设定图
+[cmd] pipeline/bridge.py run D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\02_剧情卡\t2i_workflows\wf_t2i_cell_01_api.json --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\02_剧情卡\设定图 --timeout 600
+    [run] 已提交 prompt_id=7ba36067-018a-4fb2-b3c9-89dfb67a0345
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\02_剧情卡\设定图\cell_01_00008_.png (714271 bytes)
+[cmd] pipeline/bridge.py run D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\02_剧情卡\t2i_workflows\wf_t2i_cell_02_api.json --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\02_剧情卡\设定图 --timeout 600
+    [run] 已提交 prompt_id=e9471c2a-0413-49cc-a2ad-0759906afb4d
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\02_剧情卡\设定图\cell_02_00014_.png (659214 bytes)
+[cmd] pipeline/bridge.py stage D:\video\stores\顺风顺水休闲洗浴\raw_photos\photo_04_20261213-182419.jpg
+      "name": "photo_04_20261213-182419.jpg",
+      "subfolder": "",
+      "type": "input"
+    }
+[cmd] pipeline/bridge.py run D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\02_剧情卡\t2i_workflows\wf_i2i_cell_03_api.json --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\02_剧情卡\设定图 --timeout 600
+    [run] 已提交 prompt_id=59ff40f4-32a8-4200-a779-bbbdc3c7d9be
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\02_剧情卡\设定图\cell_03_00008_.png (629082 bytes)
+[cmd] pipeline/bridge.py run D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\02_剧情卡\t2i_workflows\wf_i2i_cell_04_api.json --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\02_剧情卡\设定图 --timeout 600
+    [run] 已提交 prompt_id=67727929-31d3-4a71-9c74-95fce21d7fd0
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\02_剧情卡\设定图\cell_04_00011_.png (503221 bytes)
+[cmd] pipeline/bridge.py run D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\02_剧情卡\t2i_workflows\wf_i2i_cell_05_api.json --out D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\02_剧情卡\设定图 --timeout 600
+    [run] 已提交 prompt_id=b7c6c2f9-4063-4b6e-8612-f258f964ede6
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\02_剧情卡\设定图\cell_05_00008_.png (626980 bytes)
+[cmd] pipeline/storyboard.py sheet D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\02_剧情卡\story_cards.json --images-dir D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\02_剧情卡\设定图
+    [sheet] 3x2 总览图 -> D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\02_剧情卡\storyboard_sheet_5grid.png
+[cmd] pipeline/storyboard.py link D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\02_剧情卡\story_cards.json --images-dir D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\02_剧情卡\设定图 --shots D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\05_ComfyUI工作流\shots.json
+    [link] shot_04 <- cell_04_00011_.png
+    [link] shot_05 <- cell_05_00008_.png
+    [link] 5 张首帧 -> D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\02_素材\first_frames
+    [link] 已回写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\05_ComfyUI工作流\shots.json 的 first_frame；run-project 会自动上传首帧
+===== ep_05_山顶猴子·被手法按服了 完成 =====

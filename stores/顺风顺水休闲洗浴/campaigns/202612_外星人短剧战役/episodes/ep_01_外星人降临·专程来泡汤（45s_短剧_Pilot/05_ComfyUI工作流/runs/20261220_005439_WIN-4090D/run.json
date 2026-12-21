@@ -1,0 +1,118 @@
+{
+  "run_id": "20261220_005439_WIN-4090D",
+  "machine": "WIN-4090D",
+  "hostname": "DESKTOP-5SV9MKH",
+  "platform": "Windows 11",
+  "gpu": "NVIDIA GeForce RTX 4090 D",
+  "commit": "cfedabc",
+  "started_at": "2026-12-20T00:54:39",
+  "shots_path": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_外星人短剧战役\\episodes\\ep_01_外星人降临·专程来泡汤（45s_短剧_Pilot\\05_ComfyUI工作流\\shots.json",
+  "args": {
+    "i2v": true,
+    "only": [
+      "shot_04",
+      "shot_05",
+      "shot_06",
+      "shot_07"
+    ],
+    "force": true,
+    "retry": 2,
+    "timeout": 5400,
+    "asr_model": "pipeline/_work/asr_models/small",
+    "asr_device": "cpu",
+    "vad": true
+  },
+  "shots": [
+    {
+      "id": "shot_04",
+      "attempt": 1,
+      "seed": 20262104,
+      "prompt_id": "fcc08f82-1792-4981-bd85-9489ce1e79ce",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.167
+    },
+    {
+      "id": "shot_05",
+      "attempt": 1,
+      "seed": 20262105,
+      "prompt_id": "2dd05045-58f9-41c5-a61d-13fa2a7f663b",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.167
+    },
+    {
+      "id": "shot_06",
+      "attempt": 1,
+      "seed": 20262106,
+      "prompt_id": "63139420-145b-4c81-9358-0759fc214ce1",
+      "verdict": "fail",
+      "reasons": [
+        "多出人声：1.17–3.67s「啊这物业争」"
+      ],
+      "duration": 10.167
+    },
+    {
+      "id": "shot_06",
+      "attempt": 2,
+      "seed": 20262107,
+      "prompt_id": "06e00b59-d651-4115-8121-0bb170e35568",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.167
+    },
+    {
+      "id": "shot_07",
+      "attempt": 1,
+      "seed": 20262109,
+      "prompt_id": "1ddc0e2c-d41e-413a-8c89-90dd80d7c569",
+      "verdict": "fail",
+      "reasons": [
+        "多出人声：5.31–10.14s「李荣成鸣怒晚而不一散嘎巴自拔」"
+      ],
+      "duration": 10.167
+    },
+    {
+      "id": "shot_07",
+      "attempt": 2,
+      "seed": 20262110,
+      "prompt_id": "0eb2c02f-5847-4235-a421-e95dea3021ef",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.167
+    }
+  ],
+  "speedup": [
+    {
+      "id": "shot_04",
+      "fast": "fast_04.mp4",
+      "factor": 1.7,
+      "verdict": "pass",
+      "duration": 6.0
+    },
+    {
+      "id": "shot_05",
+      "fast": "fast_05.mp4",
+      "factor": 1.7,
+      "verdict": "pass",
+      "duration": 6.0
+    },
+    {
+      "id": "shot_06",
+      "fast": "fast_06.mp4",
+      "factor": 1.7,
+      "verdict": "pass",
+      "duration": 6.0
+    },
+    {
+      "id": "shot_07",
+      "fast": "fast_07.mp4",
+      "factor": 1.7,
+      "verdict": "pass",
+      "duration": 6.0
+    }
+  ],
+  "status": "success",
+  "finished_at": "2026-12-20T01:15:38",
+  "elapsed_sec": 1259.4
+}

@@ -1,0 +1,381 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_04 土拨鼠·从地洞钻进洗漱区",
+  "speedup_factor": 1.3,
+  "opening_card": null,
+  "segments": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 7.875,
+      "duration": 7.875
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 7.875,
+      "end": 15.75,
+      "duration": 7.875
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 15.75,
+      "end": 23.625,
+      "duration": 7.875
+    },
+    {
+      "id": "shot_04",
+      "file": "fast_04.mp4",
+      "start": 23.625,
+      "end": 31.5,
+      "duration": 7.875
+    },
+    {
+      "id": "shot_05",
+      "file": "fast_05.mp4",
+      "start": 31.5,
+      "end": 39.375,
+      "duration": 7.875
+    }
+  ],
+  "transitions": [
+    {
+      "time": 7.875,
+      "duration": 0.15
+    },
+    {
+      "time": 15.75,
+      "duration": 0.15
+    },
+    {
+      "time": 23.625,
+      "duration": 0.15
+    },
+    {
+      "time": 31.5,
+      "duration": 0.15
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 0.81,
+      "end": 4.591,
+      "lines": [
+        "下面太挤，",
+        "喘不过气"
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "start": 4.191,
+      "end": 7.55,
+      "lines": [
+        "上头，居然能洗澡"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 8.265,
+      "end": 11.665,
+      "lines": [
+        "一身土，得冲冲"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 12.265,
+      "end": 15.665,
+      "lines": [
+        "顺着这条路，走"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 15.75,
+      "end": 18.0,
+      "lines": [
+        "更衣柜在哪边"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 17.6,
+      "end": 20.0,
+      "lines": [
+        "跟着我，先放东西"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 23.625,
+      "end": 27.265,
+      "lines": [
+        "过期了怎么办"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 26.865,
+      "end": 29.265,
+      "lines": [
+        "过期不怕，随时退"
+      ]
+    },
+    {
+      "shot": "shot_05",
+      "start": 31.92,
+      "end": 35.593,
+      "lines": [
+        "洗完，蓬松多了"
+      ]
+    },
+    {
+      "shot": "shot_05",
+      "start": 35.193,
+      "end": 37.229,
+      "lines": [
+        "这洞口，值当"
+      ]
+    }
+  ],
+  "bgm": {
+    "start": 0,
+    "end": 41.375,
+    "volume_db": -26,
+    "fade_out": 0.4
+  },
+  "tail_card": {
+    "file": "门头尾卡_720x1280.jpg",
+    "start": 39.375,
+    "end": 41.375,
+    "dissolve": 0.3,
+    "subtitle": [
+      "顺风顺水 ·",
+      " 出土先洗个澡"
+    ]
+  },
+  "total": 41.375,
+  "name": "ep_04_土拨鼠·从地洞钻进洗漱区",
+  "display_name": "顺风顺水休闲洗浴 · ep_04 土拨鼠·从地洞钻进洗漱区",
+  "rounds": [
+    {
+      "id": "r01",
+      "title": "画面骨架",
+      "mode": "new",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 41.375,
+        "transitions": [
+          7.875,
+          15.75,
+          23.625,
+          31.5
+        ],
+        "tail": {
+          "start": 39.375,
+          "end": 41.375
+        },
+        "subtitles": [],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r02",
+      "title": "字号校准",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 41.375,
+        "transitions": [
+          7.875,
+          15.75,
+          23.625,
+          31.5
+        ],
+        "tail": {
+          "start": 39.375,
+          "end": 41.375
+        },
+        "subtitles": [
+          {
+            "start": 0.81,
+            "end": 4.591,
+            "text": "下面太挤，／喘不过气"
+          },
+          {
+            "start": 4.191,
+            "end": 7.55,
+            "text": "上头，居然能洗澡"
+          }
+        ],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r03",
+      "title": "字幕补齐",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 41.375,
+        "transitions": [
+          7.875,
+          15.75,
+          23.625,
+          31.5
+        ],
+        "tail": {
+          "start": 39.375,
+          "end": 41.375
+        },
+        "subtitles": [
+          {
+            "start": 0.81,
+            "end": 4.591,
+            "text": "下面太挤，／喘不过气"
+          },
+          {
+            "start": 4.191,
+            "end": 7.55,
+            "text": "上头，居然能洗澡"
+          },
+          {
+            "start": 8.265,
+            "end": 11.665,
+            "text": "一身土，得冲冲"
+          },
+          {
+            "start": 12.265,
+            "end": 15.665,
+            "text": "顺着这条路，走"
+          },
+          {
+            "start": 15.75,
+            "end": 18.0,
+            "text": "更衣柜在哪边"
+          },
+          {
+            "start": 17.6,
+            "end": 20.0,
+            "text": "跟着我，先放东西"
+          },
+          {
+            "start": 23.625,
+            "end": 27.265,
+            "text": "过期了怎么办"
+          },
+          {
+            "start": 26.865,
+            "end": 29.265,
+            "text": "过期不怕，随时退"
+          },
+          {
+            "start": 31.92,
+            "end": 35.593,
+            "text": "洗完，蓬松多了"
+          },
+          {
+            "start": 35.193,
+            "end": 37.229,
+            "text": "这洞口，值当"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 39.375,
+          "end": 41.375,
+          "text": "顺风顺水 ·／ 出土先洗个澡"
+        },
+        "bgm": false
+      }
+    },
+    {
+      "id": "r04",
+      "title": "BGM",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 41.375,
+        "transitions": [
+          7.875,
+          15.75,
+          23.625,
+          31.5
+        ],
+        "tail": {
+          "start": 39.375,
+          "end": 41.375
+        },
+        "subtitles": [
+          {
+            "start": 0.81,
+            "end": 4.591,
+            "text": "下面太挤，／喘不过气"
+          },
+          {
+            "start": 4.191,
+            "end": 7.55,
+            "text": "上头，居然能洗澡"
+          },
+          {
+            "start": 8.265,
+            "end": 11.665,
+            "text": "一身土，得冲冲"
+          },
+          {
+            "start": 12.265,
+            "end": 15.665,
+            "text": "顺着这条路，走"
+          },
+          {
+            "start": 15.75,
+            "end": 18.0,
+            "text": "更衣柜在哪边"
+          },
+          {
+            "start": 17.6,
+            "end": 20.0,
+            "text": "跟着我，先放东西"
+          },
+          {
+            "start": 23.625,
+            "end": 27.265,
+            "text": "过期了怎么办"
+          },
+          {
+            "start": 26.865,
+            "end": 29.265,
+            "text": "过期不怕，随时退"
+          },
+          {
+            "start": 31.92,
+            "end": 35.593,
+            "text": "洗完，蓬松多了"
+          },
+          {
+            "start": 35.193,
+            "end": 37.229,
+            "text": "这洞口，值当"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 39.375,
+          "end": 41.375,
+          "text": "顺风顺水 ·／ 出土先洗个澡"
+        },
+        "bgm": true
+      }
+    }
+  ]
+}

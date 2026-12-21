@@ -1,0 +1,23 @@
+[run-project] 提示: shot_01: 第 1 与第 2 句只隔 0.30s，变速 1.7x 后字幕前后各留 0.2s 会贴在一起甚至重叠（需 ≥0.68s）；H3 也容易在句间多出含混人声
+[run-project] 提示: shot_02: 第 1 与第 2 句只隔 0.30s，变速 1.7x 后字幕前后各留 0.2s 会贴在一起甚至重叠（需 ≥0.68s）；H3 也容易在句间多出含混人声
+[run-project] 提示: shot_03: 第 1 与第 2 句只隔 0.30s，变速 1.7x 后字幕前后各留 0.2s 会贴在一起甚至重叠（需 ≥0.68s）；H3 也容易在句间多出含混人声
+[run-project] 提示: shot_04: 第 1 与第 2 句只隔 0.30s，变速 1.7x 后字幕前后各留 0.2s 会贴在一起甚至重叠（需 ≥0.68s）；H3 也容易在句间多出含混人声
+[run-project] 提示: shot_05: 第 1 与第 2 句只隔 0.30s，变速 1.7x 后字幕前后各留 0.2s 会贴在一起甚至重叠（需 ≥0.68s）；H3 也容易在句间多出含混人声
+[run-project] 提示: shot_06: 第 1 与第 2 句只隔 0.30s，变速 1.7x 后字幕前后各留 0.2s 会贴在一起甚至重叠（需 ≥0.68s）；H3 也容易在句间多出含混人声
+[run-project] 提示: shot_07: 第 1 与第 2 句只隔 0.30s，变速 1.7x 后字幕前后各留 0.2s 会贴在一起甚至重叠（需 ≥0.68s）；H3 也容易在句间多出含混人声
+[run-project] shots.json 校验通过（7 条提示）
+[run-project] shot_03 第 1 次生成，seed 20262104
+[run] 已提交 prompt_id=239e2e80-7b62-4371-8634-ff5a892f63d6
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_01_外星人降临·专程来泡汤（45s_短剧_Pilot\04_切片视频\shot_03_00009_.mp4 (5263513 bytes)
+[run-project]   1.01–4.01  母心没热水,懂吧?
+[run-project]   5.01–10.01  所以你专程来泡汤,来泡汤。
+[run-project] shot_03 不通过：多出人声：8.65–10.01s「来泡汤」
+[run-project] shot_03 多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏
+[run-project] shot_03 第 2 次生成，seed 20262105
+[run] 已提交 prompt_id=f31c06a2-9a38-4904-ac2b-557500a84cc8
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_01_外星人降临·专程来泡汤（45s_短剧_Pilot\04_切片视频\shot_03_00010_.mp4 (5150214 bytes)
+[run-project]   0.85–6.35  英国想的到,母星没热水,懂吧?
+[run-project]   6.35–9.35  所以你专程来泡汤。
+[run-project] shot_03 不通过：多出人声：0.85–3.14s「英国想的到」

@@ -1,0 +1,39 @@
+{
+  "clip": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_02_沙漠狐狸·沙丘尽头有间澡堂\\04_切片视频\\fast\\fast_02.mp4",
+  "model": "pipeline/_work/asr_models/small",
+  "segments": [
+    {
+      "start": 2.7,
+      "end": 5.7,
+      "text": "沙子全沾身上了。先冲一冲,再去争。"
+    }
+  ],
+  "expected": [
+    "沙子全沾身上了",
+    "先冲一冲，再去蒸"
+  ],
+  "matches": [
+    {
+      "line": "沙子全沾身上了",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 2.7,
+      "end": 4.2
+    },
+    {
+      "line": "先冲一冲，再去蒸",
+      "matched": true,
+      "similarity": 0.857,
+      "segment": 0,
+      "start": 4.2,
+      "end": 5.486
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 6.0
+}

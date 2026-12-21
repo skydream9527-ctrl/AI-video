@@ -1,0 +1,39 @@
+{
+  "clip": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_外星人短剧战役\\episodes\\ep_01_外星人降临·专程来泡汤（45s_短剧_Pilot\\04_切片视频\\shot_04.mp4",
+  "model": "pipeline/_work/asr_models/small",
+  "segments": [
+    {
+      "start": 0.4,
+      "end": 10.38,
+      "text": "这水比星云舒服,预资含泡澡,先泡开。"
+    }
+  ],
+  "expected": [
+    "这水，比星云舒服",
+    "浴资含泡澡，先泡开"
+  ],
+  "matches": [
+    {
+      "line": "这水，比星云舒服",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.4,
+      "end": 5.057
+    },
+    {
+      "line": "浴资含泡澡，先泡开",
+      "matched": true,
+      "similarity": 0.875,
+      "segment": 0,
+      "start": 5.723,
+      "end": 10.38
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.167
+}

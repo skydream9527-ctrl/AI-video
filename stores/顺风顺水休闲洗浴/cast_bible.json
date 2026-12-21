@@ -2,7 +2,7 @@
   "schema": "ai-video-cast-bible/v1",
   "store_name": "顺风顺水休闲洗浴",
   "updated_at": "2026-12-19T16:31:30",
-  "note": "顺风顺水系列常驻角色库（外星来客短剧 + 侏罗纪恐龙短剧）。英文 lock 与 wardrobe 跨集逐字复用；每条片只强化一处奇幻特征（阿星=一对短银色触角；恐龙=人形恐龙外形与长尾），其余全部写实。",
+  "note": "顺风顺水系列常驻角色库（外星来客短剧 + 侏罗纪恐龙短剧 + 动物来客五条）。英文 lock 与 wardrobe 跨集逐字复用；每条片只强化一处奇幻特征（阿星=一对短银色触角；恐龙=人形恐龙外形与长尾；动物来客=写实但会说话的动物主角），其余全部写实。动物来客五集统一由「动物主角 + 老周（人类） + 前台店员」三人交互沟通，进店后动物主角披同一款浅灰棉浴袍，来源地镜头保持自然外形。",
   "characters": [
     {
       "id": "alien_guest",
@@ -43,6 +43,46 @@
       "lock": "Professional therapist: a calm focused Chinese therapist with hair neatly tied back, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform, silent with face angled down toward the work. ",
       "wardrobe": "dark charcoal short-sleeve staff uniform with small stand collar",
       "voice_en": "silent (no spoken lines)"
+    },
+    {
+      "id": "zoo_cat",
+      "name": "咪仔（动物园小猫）",
+      "name_en": "Mizi, the zoo kitten",
+      "lock": "Mizi the zoo kitten: a small slender young silver-grey tabby cat with short soft fur, narrow dark tabby stripes, large round amber eyes, a small pink nose, upright triangular ears and exactly one long thin striped tail, natural quadrupedal cat anatomy with a fully feline face and soft paws, calm curious expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical silver tabby fur pattern, amber eyes, ear shape and single striped tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). ",
+      "wardrobe": "plain light grey cotton bathrobe draped over the back after entering the bathhouse",
+      "voice_en": "bright soft high young female Mandarin voice, playful and clear"
+    },
+    {
+      "id": "desert_fox",
+      "name": "沙沙（沙漠狐狸）",
+      "name_en": "Shasha, the desert fennec fox",
+      "lock": "Shasha the desert fennec fox: a small slender fennec fox with warm pale sand-coloured short fur, a creamy white belly and face, very large upright triangular ears with pale inner fur, large dark almond eyes, a small pointed black nose, a slender muzzle and exactly one long bushy sand-coloured tail with a dark tip, natural quadrupedal fox anatomy with a fully fox face and paws, alert slightly amused expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no extra ears, no collar, no props, no lettering on clothing; keep identical pale sand fur, oversized ears, eye shape and single bushy tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). ",
+      "wardrobe": "plain light grey cotton bathrobe draped over the back after entering the bathhouse",
+      "voice_en": "light airy young female Mandarin voice, quick-witted and clear"
+    },
+    {
+      "id": "red_crowned_crane",
+      "name": "丹丹（丹顶鹤）",
+      "name_en": "Dandan, the red-crowned crane",
+      "lock": "Dandan the red-crowned crane: a tall elegant red-crowned crane with clean white plumage, black secondary flight feathers and a black neck band, a bare bright red crown patch on top of the head, a long slender black-tipped beak, long thin black legs, a long graceful neck and exactly one pair of wide white wings, natural bird anatomy with a fully avian face, calm dignified expression; no human face, no human hands, no humanoid body, no extra heads, no extra wings, no extra legs, no horns, no feathers dyed other colours, no collar, no props, no lettering on clothing; keep identical red crown, white plumage, black wing tips, long beak and long neck in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). ",
+      "wardrobe": "plain light grey cotton bathrobe draped over the back after entering the bathhouse",
+      "voice_en": "clear calm gentle adult female Mandarin voice, unhurried and dignified"
+    },
+    {
+      "id": "groundhog",
+      "name": "土土（土拨鼠）",
+      "name_en": "Tutu, the groundhog",
+      "lock": "Tutu the groundhog: a compact rounded brown groundhog with dense warm chestnut-brown fur, a lighter buff muzzle and belly, small rounded ears, large dark round eyes, short sturdy forepaws with small digging claws, prominent pale front incisors and exactly one short slightly bushy brown tail, natural quadrupedal marmot anatomy with a fully rodent face, earnest slightly worried expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical chestnut fur, buff muzzle, round ears, front teeth and single short tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). ",
+      "wardrobe": "plain light grey cotton bathrobe draped over the back after entering the bathhouse",
+      "voice_en": "warm low slightly husky young male Mandarin voice, earnest and clear"
+    },
+    {
+      "id": "mountain_monkey",
+      "name": "山哥（山顶猴子）",
+      "name_en": "Shange, the mountain macaque",
+      "lock": "Shange the mountain macaque: a medium-sized sturdy rhesus macaque with short tawny-brown fur, a pale pink hairless face, expressive dark brown eyes, rounded ears, a short muzzle, long agile limbs and exactly one medium-length tawny tail, natural quadrupedal monkey anatomy with a fully primate face and hands, lively mischievous expression; no human face, no humanoid body proportions, no extra tails, no extra limbs, no wings, no horns, no hat, no props, no lettering on clothing; keep identical tawny fur, pink face, eye colour, ear shape and single tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). ",
+      "wardrobe": "plain light grey cotton bathrobe draped over the back after entering the bathhouse",
+      "voice_en": "lively bright young male Mandarin voice, mischievous and clear"
     }
   ],
   "groups": [
@@ -60,6 +100,17 @@
       "cast_ids": [
         "front_desk",
         "therapist"
+      ]
+    },
+    {
+      "id": "g_animal_guests",
+      "name": "动物来客五条（动物园小猫 / 沙漠狐狸 / 丹顶鹤 / 土拨鼠 / 山顶猴子）",
+      "cast_ids": [
+        "zoo_cat",
+        "desert_fox",
+        "red_crowned_crane",
+        "groundhog",
+        "mountain_monkey"
       ]
     }
   ]

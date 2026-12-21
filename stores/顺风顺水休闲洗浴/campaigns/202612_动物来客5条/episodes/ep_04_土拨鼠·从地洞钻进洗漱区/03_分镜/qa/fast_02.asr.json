@@ -1,0 +1,44 @@
+{
+  "clip": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_04_土拨鼠·从地洞钻进洗漱区\\04_切片视频\\fast\\fast_02.mp4",
+  "model": "pipeline/_work/asr_models/small",
+  "segments": [
+    {
+      "start": 0.59,
+      "end": 3.59,
+      "text": "一身土,得冲冲。"
+    },
+    {
+      "start": 4.59,
+      "end": 7.59,
+      "text": "顺着这条路,走!"
+    }
+  ],
+  "expected": [
+    "一身土，得冲冲",
+    "顺着这条路，走"
+  ],
+  "matches": [
+    {
+      "line": "一身土，得冲冲",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.59,
+      "end": 3.59
+    },
+    {
+      "line": "顺着这条路，走",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 1,
+      "start": 4.59,
+      "end": 7.59
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 7.875
+}

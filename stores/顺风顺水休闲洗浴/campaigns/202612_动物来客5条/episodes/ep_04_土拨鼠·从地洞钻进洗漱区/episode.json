@@ -1,0 +1,198 @@
+{
+  "schema": "ai-video-episode/v1",
+  "episode_id": "ep_04",
+  "title": "土拨鼠·从地洞钻进洗漱区",
+  "pilot": false,
+  "narrative_template": "ip_series",
+  "pacing_preset": "vlog_standard",
+  "primary_selling_point": "sp_08",
+  "secondary_selling_points": [
+    "sp_11",
+    "sp_10"
+  ],
+  "hook": "土拨鼠从洞口探头：下面太挤，上面居然能洗澡",
+  "plot_summary": "5 镜约 39 秒，1.3x 标准探店语速：洞口探头→钻出地面抖土→更衣柜前与老周一问一答→洗漱区与店员一问一答讲过期不怕、随时退→梳妆镜前收尾。常驻老周与店员串场，动物主角换成本集土拨鼠，画面不出招牌文字。",
+  "cast_ids": [
+    "groundhog",
+    "regular_guest",
+    "front_desk"
+  ],
+  "opening_card": null,
+  "tail_subtitle": "顺风顺水 · 出土先洗个澡",
+  "seed_base": 20262400,
+  "style_override": "cinematic realistic talking-animal comedy with a consistent Tutu the groundhog, vertical 9:16 composition, earthy brown burrow soil and soft green grass transitioning to clean pale tile and warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark",
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "洞口探头：下面太挤",
+      "scene_name": "草地土洞 / 清晨",
+      "scene_lock": "A low grassy earth bank at soft morning light with one small round burrow hole, loose brown soil and short green grass, completely empty of other animals and people, no text, vertical 9:16 composition",
+      "first_frame_mode": "comfy_t2i",
+      "ref_photo_id": "",
+      "denoise": 1.0,
+      "cast_ids": [
+        "groundhog"
+      ],
+      "composition": "vertical 9:16 low medium close shot of the single brown groundhog poking his head and shoulders out of the round burrow hole, front paws on the soil rim, buff muzzle and front teeth clearly visible",
+      "shot_type": "low medium close shot",
+      "visual_action": "The single groundhog pushes his head and shoulders out of the burrow, blinks in the morning light, twitches his buff muzzle and speaks two short earnest lines directly to the camera. Exactly one animal figure in the entire frame: Tutu the groundhog; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "camera_move": "Slow low push-in on the burrow hole and the groundhog face",
+      "ambience": "soft breeze over grass and faint soil rustle, no voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same chestnut-brown fur, buff muzzle, round ears, front teeth and single short tail as the first frame; no human face, no humanoid body, no extra tails, no collar. Exactly one animal figure in the entire frame: Tutu the groundhog; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "dialogues": [
+        {
+          "speaker_id": "groundhog",
+          "text": "下面太挤，喘不过气",
+          "start_s": 0.6,
+          "end_s": 3.0,
+          "tone": "earnest comic complaint"
+        },
+        {
+          "speaker_id": "groundhog",
+          "text": "上头，居然能洗澡",
+          "start_s": 3.8,
+          "end_s": 6.4,
+          "tone": "surprised and clear"
+        }
+      ]
+    },
+    {
+      "id": "shot_02",
+      "title": "钻出地面：抖抖土",
+      "scene_name": "草地土洞 / 洞口外",
+      "scene_lock": "The same low grassy earth bank with one small round burrow hole and loose brown soil, soft morning light, short green grass and a clean pale path leading away, no people, no text, vertical 9:16 composition",
+      "first_frame_mode": "comfy_t2i",
+      "ref_photo_id": "",
+      "denoise": 1.0,
+      "cast_ids": [
+        "groundhog"
+      ],
+      "composition": "vertical 9:16 low rear tracking shot of the single round brown groundhog waddling away from the burrow toward the clean pale path, short bushy tail and sturdy forepaws visible, soil dust behind him",
+      "shot_type": "low rear tracking shot",
+      "visual_action": "The groundhog climbs fully out of the hole, shakes soil dust from his chestnut fur with one quick full-body wiggle, then waddles toward the pale path and speaks two short lines over his shoulder. Exactly one animal figure in the entire frame: Tutu the groundhog; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "camera_move": "Low steady rear tracking shot following the groundhog along the pale path",
+      "ambience": "soft paw steps on grass and light breeze, no voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same chestnut-brown fur, buff muzzle, round ears, front teeth and single short tail as the first frame; no human face, no humanoid body, no extra tails, no collar. Exactly one animal figure in the entire frame: Tutu the groundhog; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "dialogues": [
+        {
+          "speaker_id": "groundhog",
+          "text": "一身土，得冲冲",
+          "start_s": 0.6,
+          "end_s": 3.0,
+          "tone": "practical and earnest"
+        },
+        {
+          "speaker_id": "groundhog",
+          "text": "顺着这条路，走",
+          "start_s": 3.8,
+          "end_s": 6.4,
+          "tone": "determined and clear"
+        }
+      ]
+    },
+    {
+      "id": "shot_03",
+      "title": "更衣柜前与老周",
+      "scene_name": "洗漱 / 更衣区",
+      "scene_lock": "The real clean bathhouse changing and grooming area from the supplied photo with light wood cabinets, a grey double-basin vanity, square mirrors and a warm pale ceiling, blank of any text, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_08",
+      "denoise": 0.65,
+      "cast_ids": [
+        "groundhog",
+        "regular_guest"
+      ],
+      "composition": "vertical 9:16 medium two-shot beside the light wood lockers: the brown groundhog standing on his hind paws on the left, Lao Zhou in a plain light grey bathrobe on the right holding a folded white towel, pale vanity behind",
+      "shot_type": "medium two-shot",
+      "visual_action": "The groundhog rises on his hind paws beside the light wood lockers and looks up at Lao Zhou with a questioning tilt; Lao Zhou gestures gently toward the cabinet and answers one short line, both lips moving in sync, no one else in frame. Exactly two figures in the entire frame: Tutu the groundhog and Lao Zhou the only human regular guest; no other people, no staff, no attendant, no third person, no background humans, no silhouettes.",
+      "camera_move": "Steady eye-level medium two-shot with a very slow drift toward the two faces",
+      "ambience": "quiet grooming area room tone and soft towel rustle, no other voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same chestnut-brown fur, buff muzzle, round ears, front teeth and single short tail as the first frame; no human face, no humanoid body, no extra tails, no collar. Exactly two figures in the entire frame: Tutu the groundhog and Lao Zhou the only human regular guest; no other people, no staff, no attendant, no third person, no background humans, no silhouettes.",
+      "dialogues": [
+        {
+          "speaker_id": "groundhog",
+          "text": "更衣柜在哪边",
+          "start_s": 0.6,
+          "end_s": 3.0,
+          "tone": "earnest and polite"
+        },
+        {
+          "speaker_id": "regular_guest",
+          "text": "跟着我，先放东西",
+          "start_s": 3.8,
+          "end_s": 6.4,
+          "tone": "warm low and reassuring"
+        }
+      ]
+    },
+    {
+      "id": "shot_04",
+      "title": "洗漱区与店员：过期不怕",
+      "scene_name": "洗漱 / 梳妆区 / 近景",
+      "scene_lock": "The same real clean bathhouse grooming area with a grey double-basin vanity, square mirrors, light wood cabinets, warm pale ceiling and completely blank walls, no readable screens, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_08",
+      "denoise": 0.65,
+      "cast_ids": [
+        "groundhog",
+        "front_desk"
+      ],
+      "composition": "vertical 9:16 tight over-the-shoulder close-up at the vanity: the groundhog head with round ears and front teeth large on the left, exactly one front desk attendant in a dark charcoal uniform large on the right, plain mirror behind",
+      "shot_type": "tight over-the-shoulder close-up",
+      "visual_action": "The groundhog rests his front paws on the vanity edge and asks one short worried line; the single front desk attendant gives a small polite nod and replies one short reassuring line, only these two figures in frame. Exactly two figures in the entire frame: Tutu the groundhog and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes.",
+      "camera_move": "Tight over-the-shoulder close-up with a slow lateral drift",
+      "ambience": "quiet grooming area room tone and very soft water trickle, no other voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same chestnut-brown fur, buff muzzle, round ears, front teeth and single short tail as the first frame; no human face, no humanoid body, no extra tails, no collar. Exactly two figures in the entire frame: Tutu the groundhog and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes.",
+      "dialogues": [
+        {
+          "speaker_id": "groundhog",
+          "text": "过期了怎么办",
+          "start_s": 0.6,
+          "end_s": 3.0,
+          "tone": "slightly worried"
+        },
+        {
+          "speaker_id": "front_desk",
+          "text": "过期不怕，随时退",
+          "start_s": 3.8,
+          "end_s": 6.4,
+          "tone": "polite clear and reassuring"
+        }
+      ]
+    },
+    {
+      "id": "shot_05",
+      "title": "梳妆镜前：蓬松多了",
+      "scene_name": "洗漱 / 梳妆区",
+      "scene_lock": "The same real clean bathhouse grooming area with a grey double-basin vanity, square mirrors, light wood cabinets and warm pale light, blank of any text, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_08",
+      "denoise": 0.65,
+      "cast_ids": [
+        "groundhog"
+      ],
+      "composition": "vertical 9:16 medium close shot of the single brown groundhog sitting up before the square vanity mirror, chestnut fur freshly fluffed, front paws on the vanity edge, warm pale light on his face",
+      "shot_type": "medium close shot",
+      "visual_action": "The groundhog sits before the square mirror, pats his freshly fluffed chestnut fur with both front paws, blinks at his own reflection and speaks two short pleased lines to the camera. Exactly one animal figure in the entire frame: Tutu the groundhog; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "camera_move": "Very slow push-in on the groundhog face with the mirror glow behind",
+      "ambience": "quiet grooming area room tone, no voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same chestnut-brown fur, buff muzzle, round ears, front teeth and single short tail as the first frame; no human face, no humanoid body, no extra tails, no collar. Exactly one animal figure in the entire frame: Tutu the groundhog; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "dialogues": [
+        {
+          "speaker_id": "groundhog",
+          "text": "洗完，蓬松多了",
+          "start_s": 0.6,
+          "end_s": 3.0,
+          "tone": "pleased and earnest"
+        },
+        {
+          "speaker_id": "groundhog",
+          "text": "这洞口，值当",
+          "start_s": 3.8,
+          "end_s": 6.4,
+          "tone": "warm comic approval"
+        }
+      ]
+    }
+  ]
+}

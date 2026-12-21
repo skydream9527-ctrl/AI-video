@@ -1,0 +1,241 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_05 山顶猴子·被手法按服了",
+  "version": "compiled-from-episode/v1",
+  "episode_id": "ep_05",
+  "narrative_template": "hook_first",
+  "require_storefront_opening": false,
+  "fact_guardrails": {
+    "confirmed_facts": [
+      "店名：顺风顺水休闲洗浴",
+      "70 分钟云舒意境 SPA（主商品/服务）",
+      "男士浴资含泡澡",
+      "专业技师手法（一人一床一技师）",
+      "蓝色马赛克大浴池",
+      "暖木 SPA 房与扇形灯",
+      "搓澡/按摩床",
+      "桑拿汗蒸",
+      "更衣柜与洗漱区",
+      "休息大厅山水墙",
+      "两百多",
+      "随时退",
+      "过期不怕",
+      "能送兄弟",
+      "团购",
+      "下班就能去",
+      "去了舍不得走"
+    ],
+    "forbidden_claims": [
+      "24小时营业",
+      "免费停车",
+      "全场五折",
+      "包治百病",
+      "祖传秘方",
+      "连锁加盟",
+      "充值返现",
+      "医保可用",
+      "五星级",
+      "米其林"
+    ],
+    "note": "仅可使用门店实拍、用户提供信息及已确认卖点；严禁编造地址、电话、营业时间或未核实价格优惠。"
+  },
+  "spec": {
+    "width": 544,
+    "height": 960,
+    "fps": 24,
+    "frames": 243,
+    "seconds": 10.125,
+    "steps": 6,
+    "scheduler": "simple",
+    "sampler": "res_multistep",
+    "diffusion_model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "text_encoder": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "video_vae": "minimax_h3_video_vae_int8_convrot.safetensors",
+    "audio_vae": "minimax_h3_audio_vae_fp32.safetensors",
+    "turbo_lora": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors"
+  },
+  "speedup": {
+    "factor": 1.7,
+    "tool": "pipeline/local_speedup.py",
+    "method": "setpts=PTS/1.7 + atempo=1.7 (pitch-preserving) + scale to 720x1280"
+  },
+  "style": "cinematic realistic talking-animal comedy with a consistent Shange the mountain macaque, vertical 9:16 composition, cool grey mountain rock and bright high-altitude daylight transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark",
+  "characters": {
+    "mountain_monkey": "Shange the mountain macaque: a medium-sized sturdy rhesus macaque with short tawny-brown fur, a pale pink hairless face, expressive dark brown eyes, rounded ears, a short muzzle, long agile limbs and exactly one medium-length tawny tail, natural quadrupedal monkey anatomy with a fully primate face and hands, lively mischievous expression; no human face, no humanoid body proportions, no extra tails, no extra limbs, no wings, no horns, no hat, no props, no lettering on clothing; keep identical tawny fur, pink face, eye colour, ear shape and single tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).",
+    "regular_guest": "Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing.",
+    "front_desk": "Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform."
+  },
+  "dialogue_style": "Natural conversational Mandarin pace with crisp articulation, clear comedic inflection, every Chinese syllable pronounced clearly, no slurring, no long pauses.",
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "山顶揉肩：爬一天山",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262501,
+      "speaker": "山哥（山顶猴子）",
+      "first_frame": "shot_01_firstframe.jpg",
+      "first_frame_mode": "comfy_t2i",
+      "ref_photo_id": "",
+      "scene": "山顶岩石 / 白天",
+      "lines": [
+        "爬一天山，肩报废",
+        "听说下面能按按"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "爬一天山，肩报废"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "听说下面能按按"
+        }
+      ],
+      "kf_prompt": "cinematic realistic talking-animal comedy with a consistent Shange the mountain macaque, vertical 9:16 composition, cool grey mountain rock and bright high-altitude daylight transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Shange the mountain macaque: a medium-sized sturdy rhesus macaque with short tawny-brown fur, a pale pink hairless face, expressive dark brown eyes, rounded ears, a short muzzle, long agile limbs and exactly one medium-length tawny tail, natural quadrupedal monkey anatomy with a fully primate face and hands, lively mischievous expression; no human face, no humanoid body proportions, no extra tails, no extra limbs, no wings, no horns, no hat, no props, no lettering on clothing; keep identical tawny fur, pink face, eye colour, ear shape and single tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). An open high mountain summit of pale grey rock under bright clear daylight with a distant soft city haze below, no other animals, no people, no signboards, no text, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. An open high mountain summit of pale grey rock under bright clear daylight with a distant soft city haze below, no other animals, no people, no signboards, no text, vertical 9:16 composition. The single macaque sits on the summit rock, rolls his shoulder and rubs it with one hand, grimaces comically at the stiffness, then speaks two short lively lines directly to the camera. Exactly one animal figure in the entire frame: Shange the mountain macaque; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Camera: Slow low push-in on the macaque face with the hazy valley behind. Shange the mountain macaque: a medium-sized sturdy rhesus macaque with short tawny-brown fur, a pale pink hairless face, expressive dark brown eyes, rounded ears, a short muzzle, long agile limbs and exactly one medium-length tawny tail, natural quadrupedal monkey anatomy with a fully primate face and hands, lively mischievous expression; no human face, no humanoid body proportions, no extra tails, no extra limbs, no wings, no horns, no hat, no props, no lettering on clothing; keep identical tawny fur, pink face, eye colour, ear shape and single tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same tawny fur, pink hairless face and single medium-length tail as the first frame; no human face, no humanoid body proportions, no extra tails, no hat. Exactly one animal figure in the entire frame: Shange the mountain macaque; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Shange, the mountain macaque (lively bright young male Mandarin voice, mischievous and clear, lively comic complaint) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 爬一天山，肩报废 Then Shange, the mountain macaque (lively bright young male Mandarin voice, mischievous and clear, mischievous and eager) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.4s: 听说下面能按按 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: high thin mountain wind and distant valley hum, no voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+    },
+    {
+      "id": "shot_02",
+      "title": "山路奔向城里",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262503,
+      "speaker": "山哥（山顶猴子）",
+      "first_frame": "shot_02_firstframe.jpg",
+      "first_frame_mode": "comfy_t2i",
+      "ref_photo_id": "",
+      "scene": "山间石阶 / 下行",
+      "lines": [
+        "顺着山路，快下去",
+        "两百多，试试看"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "顺着山路，快下去"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "两百多，试试看"
+        }
+      ],
+      "kf_prompt": "cinematic realistic talking-animal comedy with a consistent Shange the mountain macaque, vertical 9:16 composition, cool grey mountain rock and bright high-altitude daylight transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Shange the mountain macaque: a medium-sized sturdy rhesus macaque with short tawny-brown fur, a pale pink hairless face, expressive dark brown eyes, rounded ears, a short muzzle, long agile limbs and exactly one medium-length tawny tail, natural quadrupedal monkey anatomy with a fully primate face and hands, lively mischievous expression; no human face, no humanoid body proportions, no extra tails, no extra limbs, no wings, no horns, no hat, no props, no lettering on clothing; keep identical tawny fur, pink face, eye colour, ear shape and single tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). A clean descending stone mountain path between pale grey rocks with a distant softly glowing city below, bright clear daylight, completely empty of people and animals, no signboards, no text, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. A clean descending stone mountain path between pale grey rocks with a distant softly glowing city below, bright clear daylight, completely empty of people and animals, no signboards, no text, vertical 9:16 composition. The macaque bounds down the empty stone path with quick agile strides, glances back over his shoulder at the camera once and speaks two short eager lines. Exactly one animal figure in the entire frame: Shange the mountain macaque; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Camera: Fast low rear tracking shot following the macaque downhill. Shange the mountain macaque: a medium-sized sturdy rhesus macaque with short tawny-brown fur, a pale pink hairless face, expressive dark brown eyes, rounded ears, a short muzzle, long agile limbs and exactly one medium-length tawny tail, natural quadrupedal monkey anatomy with a fully primate face and hands, lively mischievous expression; no human face, no humanoid body proportions, no extra tails, no extra limbs, no wings, no horns, no hat, no props, no lettering on clothing; keep identical tawny fur, pink face, eye colour, ear shape and single tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same tawny fur, pink hairless face and single medium-length tail as the first frame; no human face, no humanoid body proportions, no extra tails, no hat. Exactly one animal figure in the entire frame: Shange the mountain macaque; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Shange, the mountain macaque (lively bright young male Mandarin voice, mischievous and clear, lively and urgent) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 顺着山路，快下去 Then Shange, the mountain macaque (lively bright young male Mandarin voice, mischievous and clear, playful and clear) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.4s: 两百多，试试看 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: quick paw steps on stone and thin mountain wind, no voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing.\nABSOLUTE COMPLETE SILENCE between and after the spoken lines. No mumbling, no gibberish, no extra words, no third voice, no whispering.",
+      "failed_seeds": [
+        20262502
+      ],
+      "revision": "质检不合格，第 1 次重出（多出人声 → 已在 audio_prompt 追加静默强约束并换 seed），seed 改为 20262503"
+    },
+    {
+      "id": "shot_03",
+      "title": "按摩床边与老周：一人一床一技师",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262517,
+      "speaker": "山哥（山顶猴子） + 老周（懂行老客）",
+      "first_frame": "shot_03_firstframe.jpg",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_04",
+      "scene": "淋浴隔间 / 按摩床区",
+      "lines": [
+        "这手法，谁教的",
+        "手法到家"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "这手法，谁教的"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "手法到家"
+        }
+      ],
+      "kf_prompt": "cinematic realistic talking-animal comedy with a consistent Shange the mountain macaque, vertical 9:16 composition, cool grey mountain rock and bright high-altitude daylight transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Shange the mountain macaque: a medium-sized sturdy rhesus macaque with short tawny-brown fur, a pale pink hairless face, expressive dark brown eyes, rounded ears, a short muzzle, long agile limbs and exactly one medium-length tawny tail, natural quadrupedal monkey anatomy with a fully primate face and hands, lively mischievous expression; no human face, no humanoid body proportions, no extra tails, no extra limbs, no wings, no horns, no hat, no props, no lettering on clothing; keep identical tawny fur, pink face, eye colour, ear shape and single tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. The real bright clean bathhouse treatment area from the supplied photo with a row of frosted glass shower partitions and several pale blue massage beds on a light grey floor, blank walls, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. The real bright clean bathhouse treatment area from the supplied photo with a row of frosted glass shower partitions and several pale blue massage beds on a light grey floor, blank walls, vertical 9:16 composition. The macaque perches on the edge of the pale blue massage bed and rolls his shoulder with a questioning look; Lao Zhou answers one short knowing line with a small open-hand gesture, both lips moving in sync, no one else in frame. Exactly two figures in the entire frame: Shange the mountain macaque and Lao Zhou the only human regular guest; no other people, no staff, no attendant, no third person, no background humans, no silhouettes. Camera: Steady medium two-shot with a slow drift along the massage bed. Shange the mountain macaque: a medium-sized sturdy rhesus macaque with short tawny-brown fur, a pale pink hairless face, expressive dark brown eyes, rounded ears, a short muzzle, long agile limbs and exactly one medium-length tawny tail, natural quadrupedal monkey anatomy with a fully primate face and hands, lively mischievous expression; no human face, no humanoid body proportions, no extra tails, no extra limbs, no wings, no horns, no hat, no props, no lettering on clothing; keep identical tawny fur, pink face, eye colour, ear shape and single tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing.  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same tawny fur, pink hairless face and single medium-length tail as the first frame; no human face, no humanoid body proportions, no extra tails, no hat. Exactly two figures in the entire frame: Shange the mountain macaque and Lao Zhou the only human regular guest; no other people, no staff, no attendant, no third person, no background humans, no silhouettes. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: TWO LINES ONLY, each spoken once, in the given order; no other words, no repetitions, no combined or merged lines, no extra syllables. STRICT AUDIO RULES, HIGHEST PRIORITY: there are exactly two spoken lines in this clip, one per speaker, each spoken only once; no third voice, no improvised words, no mumbling, no gibberish; complete silence between the two lines and from the last line until the clip ends; both speakers keep their mouths closed outside their own line. Shange, the mountain macaque (lively bright young male Mandarin voice, mischievous and clear, mischievous and impressed) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 这手法，谁教的 Then Lao Zhou, the seasoned regular (warm low steady middle-aged male Mandarin voice, dry and matter-of-fact, warm low and matter-of-fact) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 4.5s and finishing before 6.5s: 手法到家 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: quiet treatment area room tone and very soft distant water ambience, no other voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing.\nABSOLUTE COMPLETE SILENCE between and after the spoken lines. No mumbling, no gibberish, no extra words, no third voice, no whispering.",
+      "failed_seeds": [
+        20262503,
+        20262504,
+        20262505,
+        20262506,
+        20262507,
+        20262508,
+        20262509,
+        20262510,
+        20262511,
+        20262512,
+        20262513,
+        20262514,
+        20262515,
+        20262516
+      ],
+      "revision": "质检不合格，第 1 次重出（缺句/含混 → 换 seed 重出），seed 改为 20262504；人工调整台词节奏：句间静默 0.8s -> 1.4s（第二句 4.0–7.2s）、严格音频规则前置到开头；质检不合格，第 1 次重出（多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏），seed 改为 20262506；质检不合格，第 2 次重出（多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏），seed 改为 20262507；人工台词微调：一人一床一技师 -> 一人一床技师到位（H3 连念错 5 个 seed）；质检不合格，第 1 次重出（多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏），seed 改为 20262509；质检不合格，第 2 次重出（缺句/含混 → 换 seed 重出），seed 改为 20262510；第二轮收紧：一人一床技师到位 -> 技师到位，锚点 4.5–6.5s，规则再前置；质检不合格，第 1 次重出（多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏），seed 改为 20262512；质检不合格，第 2 次重出（多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏），seed 改为 20262513；第三轮：技师到位 -> 手法到家（避开「技师」触发额外人声）；质检不合格，第 1 次重出（多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏），seed 改为 20262515；质检不合格，第 2 次重出（多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏），seed 改为 20262516；第四轮：删除前置规则里重复的中文台词串，每句只出现 1 次"
+    },
+    {
+      "id": "shot_04",
+      "title": "前台与店员：能送兄弟",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262505,
+      "speaker": "山哥（山顶猴子） + 店员",
+      "first_frame": "shot_04_firstframe.jpg",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_05",
+      "scene": "暖木前台大堂 / 近景",
+      "lines": [
+        "能带兄弟来吗",
+        "能送兄弟，随时退"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "能带兄弟来吗"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "能送兄弟，随时退"
+        }
+      ],
+      "kf_prompt": "cinematic realistic talking-animal comedy with a consistent Shange the mountain macaque, vertical 9:16 composition, cool grey mountain rock and bright high-altitude daylight transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Shange the mountain macaque: a medium-sized sturdy rhesus macaque with short tawny-brown fur, a pale pink hairless face, expressive dark brown eyes, rounded ears, a short muzzle, long agile limbs and exactly one medium-length tawny tail, natural quadrupedal monkey anatomy with a fully primate face and hands, lively mischievous expression; no human face, no humanoid body proportions, no extra tails, no extra limbs, no wings, no horns, no hat, no props, no lettering on clothing; keep identical tawny fur, pink face, eye colour, ear shape and single tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform. The real warm contemporary bathhouse lobby front desk with beige stone counter, pale wood lattice ceiling, warm amber wall lamp and completely blank wall, no readable screens, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. The real warm contemporary bathhouse lobby front desk with beige stone counter, pale wood lattice ceiling, warm amber wall lamp and completely blank wall, no readable screens, vertical 9:16 composition. The macaque leans both hands on the beige stone counter and asks one short eager line; the single front desk attendant nods politely and replies one short line, then closes her mouth, only these two figures in frame. Exactly two figures in the entire frame: Shange the mountain macaque and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes. Camera: Tight over-the-shoulder close-up with a slow lateral drift. Shange the mountain macaque: a medium-sized sturdy rhesus macaque with short tawny-brown fur, a pale pink hairless face, expressive dark brown eyes, rounded ears, a short muzzle, long agile limbs and exactly one medium-length tawny tail, natural quadrupedal monkey anatomy with a fully primate face and hands, lively mischievous expression; no human face, no humanoid body proportions, no extra tails, no extra limbs, no wings, no horns, no hat, no props, no lettering on clothing; keep identical tawny fur, pink face, eye colour, ear shape and single tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform.  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same tawny fur, pink hairless face and single medium-length tail as the first frame; no human face, no humanoid body proportions, no extra tails, no hat. Exactly two figures in the entire frame: Shange the mountain macaque and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Shange, the mountain macaque (lively bright young male Mandarin voice, mischievous and clear, lively and hopeful) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 能带兄弟来吗 Then the front desk attendant (polite clear neutral young female Mandarin voice, polite clear and neutral) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.4s: 能送兄弟，随时退 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: quiet lobby room tone, no other voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing.\nABSOLUTE COMPLETE SILENCE between and after the spoken lines. No mumbling, no gibberish, no extra words, no third voice, no whispering.",
+      "failed_seeds": [
+        20262504
+      ],
+      "revision": "质检不合格，第 1 次重出（多出人声 → 已在 audio_prompt 追加静默强约束并换 seed），seed 改为 20262505"
+    },
+    {
+      "id": "shot_05",
+      "title": "按摩床体验：服了",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262505,
+      "speaker": "山哥（山顶猴子）",
+      "first_frame": "shot_05_firstframe.jpg",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_04",
+      "scene": "淋浴隔间 / 按摩床区",
+      "lines": [
+        "这手劲，服了",
+        "下山，就为这一下"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "这手劲，服了"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "下山，就为这一下"
+        }
+      ],
+      "kf_prompt": "cinematic realistic talking-animal comedy with a consistent Shange the mountain macaque, vertical 9:16 composition, cool grey mountain rock and bright high-altitude daylight transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Shange the mountain macaque: a medium-sized sturdy rhesus macaque with short tawny-brown fur, a pale pink hairless face, expressive dark brown eyes, rounded ears, a short muzzle, long agile limbs and exactly one medium-length tawny tail, natural quadrupedal monkey anatomy with a fully primate face and hands, lively mischievous expression; no human face, no humanoid body proportions, no extra tails, no extra limbs, no wings, no horns, no hat, no props, no lettering on clothing; keep identical tawny fur, pink face, eye colour, ear shape and single tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). The same real bright clean bathhouse treatment area with pale blue massage beds, frosted glass shower partitions, light grey floor and soft warm light, blank of any text, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. The same real bright clean bathhouse treatment area with pale blue massage beds, frosted glass shower partitions, light grey floor and soft warm light, blank of any text, vertical 9:16 composition. The macaque lies face down on the pale blue massage bed, lets his shoulders drop completely, closes his eyes with a blissful grin and speaks two short satisfied lines directly to the camera. Exactly one animal figure in the entire frame: Shange the mountain macaque; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Camera: Very slow push-in on the relaxed macaque face. Shange the mountain macaque: a medium-sized sturdy rhesus macaque with short tawny-brown fur, a pale pink hairless face, expressive dark brown eyes, rounded ears, a short muzzle, long agile limbs and exactly one medium-length tawny tail, natural quadrupedal monkey anatomy with a fully primate face and hands, lively mischievous expression; no human face, no humanoid body proportions, no extra tails, no extra limbs, no wings, no horns, no hat, no props, no lettering on clothing; keep identical tawny fur, pink face, eye colour, ear shape and single tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same tawny fur, pink hairless face and single medium-length tail as the first frame; no human face, no humanoid body proportions, no extra tails, no hat. Exactly one animal figure in the entire frame: Shange the mountain macaque; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Shange, the mountain macaque (lively bright young male Mandarin voice, mischievous and clear, comic surrender) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 这手劲，服了 Then Shange, the mountain macaque (lively bright young male Mandarin voice, mischievous and clear, lively satisfied approval) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.4s: 下山，就为这一下 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: quiet treatment area room tone and very soft distant water ambience, no voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+    }
+  ],
+  "tail_subtitle": "顺风顺水 · 猴子也叫好"
+}

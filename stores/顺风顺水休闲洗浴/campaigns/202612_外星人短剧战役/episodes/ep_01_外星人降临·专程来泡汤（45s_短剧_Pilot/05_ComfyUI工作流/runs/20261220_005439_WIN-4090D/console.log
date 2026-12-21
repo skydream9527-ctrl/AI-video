@@ -1,0 +1,55 @@
+[run-project] 提示: shot_01: 第 1 与第 2 句只隔 0.30s，变速 1.7x 后字幕前后各留 0.2s 会贴在一起甚至重叠（需 ≥0.68s）；H3 也容易在句间多出含混人声
+[run-project] 提示: shot_02: 第 1 与第 2 句只隔 0.30s，变速 1.7x 后字幕前后各留 0.2s 会贴在一起甚至重叠（需 ≥0.68s）；H3 也容易在句间多出含混人声
+[run-project] 提示: shot_03: 第 1 与第 2 句只隔 0.30s，变速 1.7x 后字幕前后各留 0.2s 会贴在一起甚至重叠（需 ≥0.68s）；H3 也容易在句间多出含混人声
+[run-project] 提示: shot_04: 第 1 与第 2 句只隔 0.30s，变速 1.7x 后字幕前后各留 0.2s 会贴在一起甚至重叠（需 ≥0.68s）；H3 也容易在句间多出含混人声
+[run-project] 提示: shot_05: 第 1 与第 2 句只隔 0.30s，变速 1.7x 后字幕前后各留 0.2s 会贴在一起甚至重叠（需 ≥0.68s）；H3 也容易在句间多出含混人声
+[run-project] 提示: shot_06: 第 1 与第 2 句只隔 0.30s，变速 1.7x 后字幕前后各留 0.2s 会贴在一起甚至重叠（需 ≥0.68s）；H3 也容易在句间多出含混人声
+[run-project] 提示: shot_07: 第 1 与第 2 句只隔 0.30s，变速 1.7x 后字幕前后各留 0.2s 会贴在一起甚至重叠（需 ≥0.68s）；H3 也容易在句间多出含混人声
+[run-project] shots.json 校验通过（7 条提示）
+[run-project] shot_04 第 1 次生成，seed 20262104
+[run] 已提交 prompt_id=fcc08f82-1792-4981-bd85-9489ce1e79ce
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_01_外星人降临·专程来泡汤（45s_短剧_Pilot\04_切片视频\shot_04_00002_.mp4 (2873883 bytes)
+[run-project]   0.40–10.38  这水比星云舒服,预资含泡澡,先泡开。
+[run-project] shot_05 第 1 次生成，seed 20262105
+[run] 已提交 prompt_id=2dd05045-58f9-41c5-a61d-13fa2a7f663b
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_01_外星人降临·专程来泡汤（45s_短剧_Pilot\04_切片视频\shot_05_00002_.mp4 (2499865 bytes)
+[run-project]   0.00–8.33  70分钟 只在哪﹐云输意境 手法揉开。
+[run-project] shot_06 第 1 次生成，seed 20262106
+[run] 已提交 prompt_id=63139420-145b-4c81-9358-0759fc214ce1
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_01_外星人降临·专程来泡汤（45s_短剧_Pilot\04_切片视频\shot_06_00002_.mp4 (2118655 bytes)
+[run-project]   1.17–6.17  啊﹑这物业 争完还能躺平?
+[run-project]   6.17–10.17  嗯﹑躺到舍不得走。
+[run-project] shot_06 不通过：多出人声：1.17–3.67s「啊这物业争」
+[run-project] shot_06 多出人声 → 已在 audio_prompt 追加静默强约束并换 seed
+[run-project] shot_06 第 2 次生成，seed 20262107
+[run] 已提交 prompt_id=06e00b59-d651-4115-8121-0bb170e35568
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_01_外星人降临·专程来泡汤（45s_短剧_Pilot\04_切片视频\shot_06_00003_.mp4 (1984182 bytes)
+[run-project]   0.00–3.00  真完还能躺平?
+[run-project]   3.00–7.02  躺到舍不得走。
+[run-project] shot_07 seed 20262108 已判不合格过，顺延到 20262109
+[run-project] shot_07 第 1 次生成，seed 20262109
+[run] 已提交 prompt_id=1ddc0e2c-d41e-413a-8c89-90dd80d7c569
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_01_外星人降临·专程来泡汤（45s_短剧_Pilot\04_切片视频\shot_07_00004_.mp4 (2620124 bytes)
+[run-project]   0.14–10.14  两百多,不合适呢﹐ 随时退,还能送兄弟﹐李荣成鸣怒,晚而不一散,嘎巴自拔。
+[run-project] shot_07 不通过：多出人声：5.31–10.14s「李荣成鸣怒晚而不一散嘎巴自拔」
+[run-project] shot_07 多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏
+[run-project] shot_07 第 2 次生成，seed 20262110
+[run] 已提交 prompt_id=0eb2c02f-5847-4235-a421-e95dea3021ef
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_01_外星人降临·专程来泡汤（45s_短剧_Pilot\04_切片视频\shot_07_00005_.mp4 (1664104 bytes)
+[run-project]   0.00–3.00  两百多?不合适呢?
+[run-project]   4.00–7.00  随时退,还能送兄弟。
+[speedup] shot_04.mp4 -> fast_04.mp4  factor=1.7  2571232 bytes
+[run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_01_外星人降临·专程来泡汤（45s_短剧_Pilot\04_切片视频\fast\fast_04.mp4
+[speedup] shot_05.mp4 -> fast_05.mp4  factor=1.7  2326230 bytes
+[run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_01_外星人降临·专程来泡汤（45s_短剧_Pilot\04_切片视频\fast\fast_05.mp4
+[speedup] shot_06.mp4 -> fast_06.mp4  factor=1.7  1793217 bytes
+[run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_01_外星人降临·专程来泡汤（45s_短剧_Pilot\04_切片视频\fast\fast_06.mp4
+[speedup] shot_07.mp4 -> fast_07.mp4  factor=1.7  1525511 bytes
+[run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_01_外星人降临·专程来泡汤（45s_短剧_Pilot\04_切片视频\fast\fast_07.mp4
+[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_外星人短剧战役\episodes\ep_01_外星人降临·专程来泡汤（45s_短剧_Pilot\05_ComfyUI工作流\shots.json

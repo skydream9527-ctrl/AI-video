@@ -1,0 +1,39 @@
+{
+  "round": "r02g",
+  "title": "字幕校准重做（补轮）",
+  "mode": "followup",
+  "name": "顺风顺水休闲洗浴 · ep_01 动物园小猫·隔着栏杆闻到热水",
+  "prompt_file": "r02g_字幕校准重做.md",
+  "attachments": [],
+  "export_title": "ep_01_动物园小猫·隔着栏杆闻到热水_r02g",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 41.375,
+    "transitions": [
+      7.875,
+      15.75,
+      23.625,
+      31.5
+    ],
+    "tail": {
+      "start": 39.375,
+      "end": 41.375
+    },
+    "subtitles": [
+      {
+        "start": 1.06,
+        "end": 4.46,
+        "text": "这热水味，／比罐头香"
+      },
+      {
+        "start": 4.06,
+        "end": 7.46,
+        "text": "溜出去看看，／就一趟"
+      }
+    ],
+    "tail_subtitle": null,
+    "bgm": false
+  }
+}

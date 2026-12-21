@@ -1,0 +1,195 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "lora_name": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "3": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "6": {
+    "class_type": "MiniMaxH3ImageToVideo",
+    "inputs": {
+      "clip": [
+        "3",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ],
+      "prompt": "cinematic realistic talking-animal comedy with a consistent Shasha the desert fennec fox, vertical 9:16 composition, pale desert sand and dry golden dunes transitioning to warm amber bathhouse light and soft steam, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Shasha the desert fennec fox: a small slender fennec fox with warm pale sand-coloured short fur, a creamy white belly and face, very large upright triangular ears with pale inner fur, large dark almond eyes, a small pointed black nose, a slender muzzle and exactly one long bushy sand-coloured tail with a dark tip, natural quadrupedal fox anatomy with a fully fox face and paws, alert slightly amused expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no extra ears, no collar, no props, no lettering on clothing; keep identical pale sand fur, oversized ears, eye shape and single bushy tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform. The same real warm contemporary bathhouse lobby front desk, beige stone counter, warm amber wall lamp, pale wood lattice ceiling and completely blank wall, no readable screens, vertical 9:16 composition\n\nOne single continuous 10-second take, no cuts, no dissolves. The same real warm contemporary bathhouse lobby front desk, beige stone counter, warm amber wall lamp, pale wood lattice ceiling and completely blank wall, no readable screens, vertical 9:16 composition. The fennec fox rises on her hind paws at the counter and asks one short line; the single front desk attendant nods politely and replies one short line, then closes her mouth, only these two figures in frame. Exactly two figures in the entire frame: Shasha the desert fennec fox and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes. Camera: Tight over-the-shoulder close-up with a very slow lateral drift. Shasha the desert fennec fox: a small slender fennec fox with warm pale sand-coloured short fur, a creamy white belly and face, very large upright triangular ears with pale inner fur, large dark almond eyes, a small pointed black nose, a slender muzzle and exactly one long bushy sand-coloured tail with a dark tip, natural quadrupedal fox anatomy with a fully fox face and paws, alert slightly amused expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no extra ears, no collar, no props, no lettering on clothing; keep identical pale sand fur, oversized ears, eye shape and single bushy tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform.  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same pale sand fur, oversized upright ears and single bushy tail with dark tip as the first frame; no human face, no humanoid body, no extra tails, no extra ears. Exactly two figures in the entire frame: Shasha the desert fennec fox and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.\n\nAudio: STRICT AUDIO RULES, HIGHEST PRIORITY: there are exactly two spoken lines in this clip, one per speaker, each spoken only once; no third voice, no improvised words, no mumbling, no gibberish; complete silence between the two lines and from the last line until the clip ends; both speakers keep their mouths closed outside their own line. Shasha, the desert fennec fox (light airy young female Mandarin voice, quick-witted and clear, slightly skeptical) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 不合适能退吗 Then the front desk attendant (polite clear neutral young female Mandarin voice, polite clear and neutral) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 4.0s and finishing before 7.2s: 随时退，放心 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: quiet lobby room tone, no other voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing.\nABSOLUTE COMPLETE SILENCE between and after the spoken lines. No mumbling, no gibberish, no extra words, no third voice, no whispering.",
+      "width": 544,
+      "height": 960,
+      "length": 243,
+      "first_frame": [
+        "16",
+        0
+      ]
+    }
+  },
+  "7": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 20262206
+    }
+  },
+  "8": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "res_multistep"
+    }
+  },
+  "9": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "scheduler": "simple",
+      "steps": 6,
+      "denoise": 1.0
+    }
+  },
+  "17": {
+    "class_type": "AIVideoH3MemoryBridge",
+    "inputs": {
+      "conditioning": [
+        "6",
+        0
+      ],
+      "latent": [
+        "6",
+        1
+      ]
+    }
+  },
+  "10": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "conditioning": [
+        "17",
+        0
+      ]
+    }
+  },
+  "11": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "7",
+        0
+      ],
+      "guider": [
+        "10",
+        0
+      ],
+      "sampler": [
+        "8",
+        0
+      ],
+      "sigmas": [
+        "9",
+        0
+      ],
+      "latent_image": [
+        "17",
+        1
+      ]
+    }
+  },
+  "12": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ]
+    }
+  },
+  "13": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "5",
+        0
+      ]
+    }
+  },
+  "14": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "12",
+        0
+      ],
+      "audio": [
+        "13",
+        0
+      ],
+      "fps": 24,
+      "bit_depth": 8
+    }
+  },
+  "15": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "14",
+        0
+      ],
+      "filename_prefix": "video/shot_04",
+      "format": "auto",
+      "codec": "auto"
+    }
+  },
+  "16": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "shot_04_firstframe (3).jpg"
+    }
+  }
+}

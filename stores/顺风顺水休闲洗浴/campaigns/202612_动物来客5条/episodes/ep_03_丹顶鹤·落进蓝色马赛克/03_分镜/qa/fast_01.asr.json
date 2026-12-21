@@ -1,0 +1,39 @@
+{
+  "clip": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_03_丹顶鹤·落进蓝色马赛克\\04_切片视频\\fast\\fast_01.mp4",
+  "model": "pipeline/_work/asr_models/small",
+  "segments": [
+    {
+      "start": 3.86,
+      "end": 9.86,
+      "text": "飞了三千里,累了,下面有股暖水气。"
+    }
+  ],
+  "expected": [
+    "飞了三千里，累了",
+    "下面有股暖水汽"
+  ],
+  "matches": [
+    {
+      "line": "飞了三千里，累了",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 3.86,
+      "end": 6.86
+    },
+    {
+      "line": "下面有股暖水汽",
+      "matched": true,
+      "similarity": 0.857,
+      "segment": 0,
+      "start": 6.86,
+      "end": 9.431
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.208
+}

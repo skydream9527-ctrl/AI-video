@@ -1,0 +1,127 @@
+
+===== ep_02_沙漠狐狸·沙丘尽头有间澡堂 · H3 出片 =====
+[cmd] pipeline/bridge.py run-project D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\05_ComfyUI工作流\shots.json --i2v --retry 2 --asr-model pipeline/_work/asr_models/small
+    [runlog] 机器 WIN-4090D，运行记录目录: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\05_ComfyUI工作流\runs\20261221_104156_WIN-4090D
+    [run-project] shots.json 校验通过（0 条提示）
+    [run-project] shot_01 已通过质检，跳过（--force 可重出）
+    [run-project] shot_02 已通过质检，跳过（--force 可重出）
+    [run-project] shot_03 已通过质检，跳过（--force 可重出）
+    [run-project] shot_04 旧片重判仍不通过（多出人声：1.23–3.68s「早冒或是吧退可」）；多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏
+    [run-project] shot_04 seed 20262205 已判不合格过，顺延到 20262206
+    [run-project] shot_04 第 1 次生成，seed 20262206
+    [run] 已提交 prompt_id=5934d10e-f798-4a6b-9af8-b1e586e97001
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\04_切片视频\shot_04_00007_.mp4 (1931531 bytes)
+    [run-project]   2.51–4.51  不合适，能退吗?
+    [run-project]   5.51–7.51  随时退，放心。
+    [run-project] shot_05 第 1 次生成，seed 20262205
+    [run] 已提交 prompt_id=937e76f2-99d6-42f8-b67e-d2b660382192
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\04_切片视频\shot_05_00005_.mp4 (2042754 bytes)
+    [run-project]   0.00–10.00  啊﹐扔完真不想走,去了去了舍不得走。真的。
+    [speedup] shot_01.mp4 -> fast_01.mp4  factor=1.7  2893926 bytes
+    [run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\04_切片视频\fast\fast_01.mp4
+    [speedup] shot_02.mp4 -> fast_02.mp4  factor=1.7  2119734 bytes
+    [run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\04_切片视频\fast\fast_02.mp4
+    [speedup] shot_03.mp4 -> fast_03.mp4  factor=1.7  2430788 bytes
+    [run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\04_切片视频\fast\fast_03.mp4
+    [speedup] shot_04.mp4 -> fast_04.mp4  factor=1.7  1799834 bytes
+    [run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\04_切片视频\fast\fast_04.mp4
+    [speedup] shot_05.mp4 -> fast_05.mp4  factor=1.7  1960432 bytes
+    [run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\04_切片视频\fast\fast_05.mp4
+    [run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\05_ComfyUI工作流\shots.json
+    [runlog] 运行记录: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\05_ComfyUI工作流\runs\20261221_104156_WIN-4090D\run.json
+[cmd] pipeline/edit_plan.py D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\05_ComfyUI工作流\shots.json
+    [edit_plan] 成片约 32.00s，10 条字幕，4 轮（r01画面骨架 → r02字号校准 → r03字幕补齐 → r04BGM）-> D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\06_剪映工程\rounds
+===== ep_02_沙漠狐狸·沙丘尽头有间澡堂 结束（完成）=====
+
+===== ep_04_土拨鼠·从地洞钻进洗漱区 · H3 出片 =====
+[cmd] pipeline/bridge.py run-project D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\05_ComfyUI工作流\shots.json --i2v --retry 2 --asr-model pipeline/_work/asr_models/small
+    [runlog] 机器 WIN-4090D，运行记录目录: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\05_ComfyUI工作流\runs\20261221_104802_WIN-4090D
+    [run-project] shots.json 校验通过（0 条提示）
+    [run-project] shot_01 已通过质检，跳过（--force 可重出）
+    [run-project] shot_02 已通过质检，跳过（--force 可重出）
+    [run-project] shot_03 旧片重判仍不通过（多出人声：5.18–10.18s「周主啊写脸病我知证你个要地数女生记步」）；多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏
+    [run-project] shot_03 seed 20262404 已判不合格过，顺延到 20262405
+    [run-project] shot_03 第 1 次生成，seed 20262405
+    [run] 已提交 prompt_id=06650da3-d2c3-4898-bc9d-32e968f51b42
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\04_切片视频\shot_03_00024_.mp4 (3393372 bytes)
+    [run-project]   0.00–3.00  更积贵在哪边，更积贵在哪边。
+    [run-project]   4.00–10.00  跟着我，先放东西，试试拔运蛮，由有少醋吃我够表变。
+    [run-project] shot_03 不通过：多出人声：0.25–2.25s「积贵在哪边更积贵」
+    [run-project] shot_03 不通过：多出人声：6.00–10.00s「试试拔运蛮由有少醋吃我够表变」
+    [run-project] shot_03 多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏
+    [run-project] shot_03 第 2 次生成，seed 20262406
+    [run] 已提交 prompt_id=161101dd-529d-4c9a-a5fb-a1c59f47c9bf
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\04_切片视频\shot_03_00025_.mp4 (1721189 bytes)
+    [run-project]   0.14–2.14  更低贵在哪边?
+    [run-project]   2.14–5.14  跟着我,先放东西。
+    [run-project] shot_04 第 1 次生成，seed 20262404
+    [run] 已提交 prompt_id=8083ac60-c849-4cf5-8d63-030f70e8231c
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\04_切片视频\shot_04_00008_.mp4 (3614498 bytes)
+    [run-project]   0.00–5.05  过期了怎么办?
+    [run-project]   5.05–8.05  过期不怕,随时退。
+    [run-project] shot_05 第 1 次生成，seed 20262405
+    [run] 已提交 prompt_id=de7148e1-1e2f-4747-a9fe-971b3aa67553
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\04_切片视频\shot_05_00006_.mp4 (3066066 bytes)
+    [run-project]   3.12–9.12  喜完蓬松多了，这洞口直荡。
+    [speedup] shot_01.mp4 -> fast_01.mp4  factor=1.3  3879746 bytes
+    [run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\04_切片视频\fast\fast_01.mp4
+    [speedup] shot_02.mp4 -> fast_02.mp4  factor=1.3  4076997 bytes
+    [run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\04_切片视频\fast\fast_02.mp4
+    [speedup] shot_03.mp4 -> fast_03.mp4  factor=1.3  1975351 bytes
+    [run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\04_切片视频\fast\fast_03.mp4
+    [speedup] shot_04.mp4 -> fast_04.mp4  factor=1.3  3591548 bytes
+    [run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\04_切片视频\fast\fast_04.mp4
+    [speedup] shot_05.mp4 -> fast_05.mp4  factor=1.3  3296489 bytes
+    [run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\04_切片视频\fast\fast_05.mp4
+    [run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\05_ComfyUI工作流\shots.json
+    [runlog] 运行记录: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\05_ComfyUI工作流\runs\20261221_104802_WIN-4090D\run.json
+[cmd] pipeline/edit_plan.py D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\05_ComfyUI工作流\shots.json
+    [edit_plan] 成片约 41.38s，10 条字幕，4 轮（r01画面骨架 → r02字号校准 → r03字幕补齐 → r04BGM）-> D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\06_剪映工程\rounds
+===== ep_04_土拨鼠·从地洞钻进洗漱区 结束（完成）=====
+
+===== ep_05_山顶猴子·被手法按服了 · H3 出片 =====
+[cmd] pipeline/bridge.py run-project D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\05_ComfyUI工作流\shots.json --i2v --retry 2 --asr-model pipeline/_work/asr_models/small
+    [runlog] 机器 WIN-4090D，运行记录目录: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\05_ComfyUI工作流\runs\20261221_110005_WIN-4090D
+    [run-project] shots.json 校验通过（0 条提示）
+    [run-project] shot_01 已通过质检，跳过（--force 可重出）
+    [run-project] shot_02 已通过质检，跳过（--force 可重出）
+    [run-project] shot_03 旧片重判仍不通过（多出人声：4.69–7.63s「喊那仙桃呀一人一筹法」）；多出人声 → 已在 audio_prompt 追加静默强约束并换 seed
+    [run-project] shot_03 seed 20262504 已判不合格过，顺延到 20262505
+    [run-project] shot_03 第 1 次生成，seed 20262505
+    [run] 已提交 prompt_id=0ec52cc3-dd44-49ab-b2ff-9edb16377e75
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\shot_03_00026_.mp4 (2956449 bytes)
+    [run-project]   0.00–10.00  这和诗的，这手法谁教的，这手法双楼谁教的，一人一床一计诗。
+    [run-project] shot_03 不通过：多出人声：0.00–1.60s「这和诗的」
+    [run-project] shot_03 不通过：多出人声：2.80–6.00s「谁教的这手法双楼」
+    [run-project] shot_03 多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏
+    [run-project] shot_03 第 2 次生成，seed 20262506
+    [run] 已提交 prompt_id=b3b68bad-3c3e-450b-853b-34ad847e6666
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\shot_03_00027_.mp4 (2506935 bytes)
+    [run-project]   0.00–2.00  这手法谁教的，
+    [run-project]   2.00–3.00  谁教的，
+    [run-project]   3.00–7.38  一人一床一计师。
+    [run-project]   7.38–9.38  诸敏啊!
+    [run-project] shot_03 不通过：多出人声：1.00–2.00s「谁教的」
+    [run-project] shot_03 不通过：多出人声：7.38–9.38s「诸敏啊」
+    [run-project] shot_03 多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏
+    [run-project] shot_03 第 3 次生成，seed 20262507
+    [run] 已提交 prompt_id=8dd8aa50-ef81-4bb5-991e-1ac3ee9e8a42
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\shot_03_00028_.mp4 (2932412 bytes)
+    [run-project]   1.52–4.02  这手法谁教的?
+    [run-project]   4.02–10.02  哥教二学然,日祥一法兼受的,一人一床以计施。
+    [run-project] shot_03 不通过：多出人声：4.02–7.81s「哥教二学然日祥一法兼受的」
+    [runlog] 运行记录（失败）: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\05_ComfyUI工作流\runs\20261221_110005_WIN-4090D\run.json
+   [FAIL] [2026-12-21 11:03:02.200] [ctranslate2] [thread 511484] [warning] The compute type inferred from the saved model is float16, but the target device or backend do not support efficient float16 computation. The model weights have been automatically converted to use the float32 compute type instead.
+[run-project] shot_03 连续 3 次质检不合格，已停止；调整提示词后用 --only shot_03 重跑
+
+   本集出片未完成，剪映需求延后；修好失败段后重跑同一命令即可续跑
+===== ep_05_山顶猴子·被手法按服了 结束（未完成）=====

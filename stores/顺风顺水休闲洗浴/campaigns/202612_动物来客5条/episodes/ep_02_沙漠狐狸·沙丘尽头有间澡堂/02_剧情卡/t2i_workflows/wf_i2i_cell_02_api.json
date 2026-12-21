@@ -1,0 +1,135 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "z_image_turbo_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_4b_fp8_mixed.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "cinematic realistic talking-animal comedy with a consistent Shasha the desert fennec fox, vertical 9:16 composition, pale desert sand and dry golden dunes transitioning to warm amber bathhouse light and soft steam, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark Scene: The real warm contemporary bathhouse lobby from the supplied photo, pale wood lattice ceiling, beige stone front desk, warm amber wall lamps and blank landscape artwork, vertical 9:16 composition Character desert_fox (沙沙（沙漠狐狸）): Shasha the desert fennec fox: a small slender fennec fox with warm pale sand-coloured short fur, a creamy white belly and face, very large upright triangular ears with pale inner fur, large dark almond eyes, a small pointed black nose, a slender muzzle and exactly one long bushy sand-coloured tail with a dark tip, natural quadrupedal fox anatomy with a fully fox face and paws, alert slightly amused expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no extra ears, no collar, no props, no lettering on clothing; keep identical pale sand fur, oversized ears, eye shape and single bushy tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). Character desert_fox wardrobe: plain light grey cotton bathrobe draped over the back after entering the bathhouse Shot: low medium tracking shot. Composition: vertical 9:16 low medium shot of the single fennec fox walking across the pale stone lobby floor, oversized ears and single bushy tail clearly visible, warm wood lattice ceiling above. Action: The fennec fox pads across the pale stone lobby floor, pauses to shake the last sand from her pale fur and looks around the warm wood lattice ceiling, then speaks two short lines to the camera. Exactly one animal figure in the entire frame: Shasha the desert fennec fox; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.. Emotion: natural. no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers, two animals, duplicate animal, second animal, multiple animals, duplicate characters, extra people, background humans, human silhouettes, reflections of people, mirror reflections, subtitles, captions, on-screen text, lettering, watermark, colored text blocks, gibberish text, speech bubbles"
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers, two animals, duplicate animal, second animal, multiple animals, duplicate characters, extra people, background humans, human silhouettes, reflections of people, mirror reflections, subtitles, captions, on-screen text, lettering, watermark, colored text blocks, gibberish text, speech bubbles"
+    }
+  },
+  "13": {
+    "class_type": "ModelSamplingAuraFlow",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "shift": 3.0
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "photo_05_20261213-182422.jpg"
+    }
+  },
+  "11": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "10",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 544,
+      "height": 960,
+      "crop": "center"
+    }
+  },
+  "6": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "11",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "13",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 20262202,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 0.65
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "storyboard/cell_02"
+    }
+  }
+}

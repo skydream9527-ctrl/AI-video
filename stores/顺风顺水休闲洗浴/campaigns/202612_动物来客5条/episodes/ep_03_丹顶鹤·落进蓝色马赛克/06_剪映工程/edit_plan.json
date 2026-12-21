@@ -1,0 +1,381 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_03 丹顶鹤·落进蓝色马赛克",
+  "speedup_factor": 1.0,
+  "opening_card": null,
+  "segments": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 10.208,
+      "duration": 10.208
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 10.208,
+      "end": 20.416,
+      "duration": 10.208
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 20.416,
+      "end": 30.624,
+      "duration": 10.208
+    },
+    {
+      "id": "shot_04",
+      "file": "fast_04.mp4",
+      "start": 30.624,
+      "end": 40.832,
+      "duration": 10.208
+    },
+    {
+      "id": "shot_05",
+      "file": "fast_05.mp4",
+      "start": 40.832,
+      "end": 51.04,
+      "duration": 10.208
+    }
+  ],
+  "transitions": [
+    {
+      "time": 10.208,
+      "duration": 0.15
+    },
+    {
+      "time": 20.416,
+      "duration": 0.15
+    },
+    {
+      "time": 30.624,
+      "duration": 0.15
+    },
+    {
+      "time": 40.832,
+      "duration": 0.15
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 3.66,
+      "end": 7.06,
+      "lines": [
+        "飞了三千里，累了"
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "start": 6.66,
+      "end": 9.631,
+      "lines": [
+        "下面有股暖水汽"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 10.208,
+      "end": 15.258,
+      "lines": [
+        "这面山水墙，安静"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 15.525,
+      "end": 19.928,
+      "lines": [
+        "收起翅膀，歇一歇"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 21.386,
+      "end": 25.01,
+      "lines": [
+        "这池水，蓝得好看"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 24.61,
+      "end": 29.156,
+      "lines": [
+        "马赛克大浴池，",
+        "慢慢泡"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 30.624,
+      "end": 35.084,
+      "lines": [
+        "里头还有暖木房？"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 36.51,
+      "end": 39.344,
+      "lines": [
+        "扇形灯下，安静些"
+      ]
+    },
+    {
+      "shot": "shot_05",
+      "start": 40.832,
+      "end": 46.022,
+      "lines": [
+        "翅膀都不想抬了"
+      ]
+    },
+    {
+      "shot": "shot_05",
+      "start": 47.025,
+      "end": 50.231,
+      "lines": [
+        "这趟，飞得值"
+      ]
+    }
+  ],
+  "bgm": {
+    "start": 0,
+    "end": 53.04,
+    "volume_db": -26,
+    "fade_out": 0.4
+  },
+  "tail_card": {
+    "file": "门头尾卡_720x1280.jpg",
+    "start": 51.04,
+    "end": 53.04,
+    "dissolve": 0.3,
+    "subtitle": [
+      "顺风顺水 ·",
+      " 飞再远也要泡"
+    ]
+  },
+  "total": 53.04,
+  "name": "ep_03_丹顶鹤·落进蓝色马赛克",
+  "display_name": "顺风顺水休闲洗浴 · ep_03 丹顶鹤·落进蓝色马赛克",
+  "rounds": [
+    {
+      "id": "r01",
+      "title": "画面骨架",
+      "mode": "new",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 53.04,
+        "transitions": [
+          10.208,
+          20.416,
+          30.624,
+          40.832
+        ],
+        "tail": {
+          "start": 51.04,
+          "end": 53.04
+        },
+        "subtitles": [],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r02",
+      "title": "字号校准",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 53.04,
+        "transitions": [
+          10.208,
+          20.416,
+          30.624,
+          40.832
+        ],
+        "tail": {
+          "start": 51.04,
+          "end": 53.04
+        },
+        "subtitles": [
+          {
+            "start": 3.66,
+            "end": 7.06,
+            "text": "飞了三千里，累了"
+          },
+          {
+            "start": 24.61,
+            "end": 29.156,
+            "text": "马赛克大浴池，／慢慢泡"
+          }
+        ],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r03",
+      "title": "字幕补齐",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 53.04,
+        "transitions": [
+          10.208,
+          20.416,
+          30.624,
+          40.832
+        ],
+        "tail": {
+          "start": 51.04,
+          "end": 53.04
+        },
+        "subtitles": [
+          {
+            "start": 3.66,
+            "end": 7.06,
+            "text": "飞了三千里，累了"
+          },
+          {
+            "start": 6.66,
+            "end": 9.631,
+            "text": "下面有股暖水汽"
+          },
+          {
+            "start": 10.208,
+            "end": 15.258,
+            "text": "这面山水墙，安静"
+          },
+          {
+            "start": 15.525,
+            "end": 19.928,
+            "text": "收起翅膀，歇一歇"
+          },
+          {
+            "start": 21.386,
+            "end": 25.01,
+            "text": "这池水，蓝得好看"
+          },
+          {
+            "start": 24.61,
+            "end": 29.156,
+            "text": "马赛克大浴池，／慢慢泡"
+          },
+          {
+            "start": 30.624,
+            "end": 35.084,
+            "text": "里头还有暖木房？"
+          },
+          {
+            "start": 36.51,
+            "end": 39.344,
+            "text": "扇形灯下，安静些"
+          },
+          {
+            "start": 40.832,
+            "end": 46.022,
+            "text": "翅膀都不想抬了"
+          },
+          {
+            "start": 47.025,
+            "end": 50.231,
+            "text": "这趟，飞得值"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 51.04,
+          "end": 53.04,
+          "text": "顺风顺水 ·／ 飞再远也要泡"
+        },
+        "bgm": false
+      }
+    },
+    {
+      "id": "r04",
+      "title": "BGM",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 53.04,
+        "transitions": [
+          10.208,
+          20.416,
+          30.624,
+          40.832
+        ],
+        "tail": {
+          "start": 51.04,
+          "end": 53.04
+        },
+        "subtitles": [
+          {
+            "start": 3.66,
+            "end": 7.06,
+            "text": "飞了三千里，累了"
+          },
+          {
+            "start": 6.66,
+            "end": 9.631,
+            "text": "下面有股暖水汽"
+          },
+          {
+            "start": 10.208,
+            "end": 15.258,
+            "text": "这面山水墙，安静"
+          },
+          {
+            "start": 15.525,
+            "end": 19.928,
+            "text": "收起翅膀，歇一歇"
+          },
+          {
+            "start": 21.386,
+            "end": 25.01,
+            "text": "这池水，蓝得好看"
+          },
+          {
+            "start": 24.61,
+            "end": 29.156,
+            "text": "马赛克大浴池，／慢慢泡"
+          },
+          {
+            "start": 30.624,
+            "end": 35.084,
+            "text": "里头还有暖木房？"
+          },
+          {
+            "start": 36.51,
+            "end": 39.344,
+            "text": "扇形灯下，安静些"
+          },
+          {
+            "start": 40.832,
+            "end": 46.022,
+            "text": "翅膀都不想抬了"
+          },
+          {
+            "start": 47.025,
+            "end": 50.231,
+            "text": "这趟，飞得值"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 51.04,
+          "end": 53.04,
+          "text": "顺风顺水 ·／ 飞再远也要泡"
+        },
+        "bgm": true
+      }
+    }
+  ]
+}

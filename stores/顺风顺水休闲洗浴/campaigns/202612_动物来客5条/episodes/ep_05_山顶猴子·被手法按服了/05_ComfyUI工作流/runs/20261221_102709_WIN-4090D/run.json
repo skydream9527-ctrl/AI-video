@@ -1,0 +1,78 @@
+{
+  "run_id": "20261221_102709_WIN-4090D",
+  "machine": "WIN-4090D",
+  "hostname": "DESKTOP-5SV9MKH",
+  "platform": "Windows 11",
+  "gpu": "NVIDIA GeForce RTX 4090 D",
+  "commit": "8bfb6e2",
+  "started_at": "2026-12-21T10:27:09",
+  "shots_path": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_05_山顶猴子·被手法按服了\\05_ComfyUI工作流\\shots.json",
+  "args": {
+    "i2v": true,
+    "only": null,
+    "force": false,
+    "retry": 1,
+    "timeout": 5400,
+    "asr_model": "pipeline/_work/asr_models/small",
+    "asr_device": "cpu",
+    "vad": true
+  },
+  "shots": [
+    {
+      "id": "shot_01",
+      "attempt": 1,
+      "seed": 20262501,
+      "prompt_id": "e93f39bc-9026-4ca2-accc-eee010eea333",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.167
+    },
+    {
+      "id": "shot_02",
+      "attempt": 1,
+      "seed": 20262502,
+      "prompt_id": "509a93fc-e853-4297-b5fd-ccc9b413e5ec",
+      "verdict": "fail",
+      "reasons": [
+        "多出人声：4.08–10.02s「两百多试试看」"
+      ],
+      "duration": 10.167
+    },
+    {
+      "id": "shot_02",
+      "attempt": 2,
+      "seed": 20262503,
+      "prompt_id": "8a66eec2-e94a-4766-93d2-acd5af740087",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.167
+    },
+    {
+      "id": "shot_03",
+      "attempt": 1,
+      "seed": 20262503,
+      "prompt_id": "feb3dc88-597e-4b43-b2d6-18d8aefbcee3",
+      "verdict": "fail",
+      "reasons": [
+        "缺句或含混：「一人一床一技师」没有对上听写结果"
+      ],
+      "duration": 10.167
+    },
+    {
+      "id": "shot_03",
+      "attempt": 2,
+      "seed": 20262504,
+      "prompt_id": "e01e86ef-b4cd-4b0b-ad23-b2864587c7c1",
+      "verdict": "fail",
+      "reasons": [
+        "多出人声：4.69–7.63s「喊那仙桃呀一人一筹法」"
+      ],
+      "duration": 10.167
+    }
+  ],
+  "speedup": [],
+  "status": "failed",
+  "finished_at": "2026-12-21T10:41:18",
+  "elapsed_sec": 849.1,
+  "error": "[run-project] shot_03 连续 2 次质检不合格，已停止；调整提示词后用 --only shot_03 重跑"
+}

@@ -1,0 +1,380 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_05 山顶猴子·被手法按服了",
+  "speedup_factor": 1.7,
+  "opening_card": null,
+  "segments": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 6.0,
+      "duration": 6.0
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 6.0,
+      "end": 12.0,
+      "duration": 6.0
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 12.0,
+      "end": 18.0,
+      "duration": 6.0
+    },
+    {
+      "id": "shot_04",
+      "file": "fast_04.mp4",
+      "start": 18.0,
+      "end": 24.0,
+      "duration": 6.0
+    },
+    {
+      "id": "shot_05",
+      "file": "fast_05.mp4",
+      "start": 24.0,
+      "end": 30.0,
+      "duration": 6.0
+    }
+  ],
+  "transitions": [
+    {
+      "time": 6.0,
+      "duration": 0.15
+    },
+    {
+      "time": 12.0,
+      "duration": 0.15
+    },
+    {
+      "time": 18.0,
+      "duration": 0.15
+    },
+    {
+      "time": 24.0,
+      "duration": 0.15
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 1.61,
+      "end": 3.724,
+      "lines": [
+        "爬一天山，肩报废"
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "start": 3.61,
+      "end": 5.439,
+      "lines": [
+        "听说下面能按按"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 6.0,
+      "end": 7.6,
+      "lines": [
+        "顺着山路，快下去"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 7.843,
+      "end": 9.1,
+      "lines": [
+        "两百多，试试看"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 12.0,
+      "end": 14.22,
+      "lines": [
+        "这手法，谁教的"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 14.82,
+      "end": 17.22,
+      "lines": [
+        "手法到家"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 18.49,
+      "end": 22.36,
+      "lines": [
+        "能带兄弟来吗"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 21.96,
+      "end": 24.0,
+      "lines": [
+        "能送兄弟，随时退"
+      ]
+    },
+    {
+      "shot": "shot_05",
+      "start": 24.04,
+      "end": 26.523,
+      "lines": [
+        "这手劲，服了"
+      ]
+    },
+    {
+      "shot": "shot_05",
+      "start": 26.123,
+      "end": 29.44,
+      "lines": [
+        "下山，就为这一下"
+      ]
+    }
+  ],
+  "bgm": {
+    "start": 0,
+    "end": 32.0,
+    "volume_db": -26,
+    "fade_out": 0.4
+  },
+  "tail_card": {
+    "file": "门头尾卡_720x1280.jpg",
+    "start": 30.0,
+    "end": 32.0,
+    "dissolve": 0.3,
+    "subtitle": [
+      "顺风顺水 ·",
+      " 猴子也叫好"
+    ]
+  },
+  "total": 32.0,
+  "name": "ep_05_山顶猴子·被手法按服了",
+  "display_name": "顺风顺水休闲洗浴 · ep_05 山顶猴子·被手法按服了",
+  "rounds": [
+    {
+      "id": "r01",
+      "title": "画面骨架",
+      "mode": "new",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 32.0,
+        "transitions": [
+          6.0,
+          12.0,
+          18.0,
+          24.0
+        ],
+        "tail": {
+          "start": 30.0,
+          "end": 32.0
+        },
+        "subtitles": [],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r02",
+      "title": "字号校准",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 32.0,
+        "transitions": [
+          6.0,
+          12.0,
+          18.0,
+          24.0
+        ],
+        "tail": {
+          "start": 30.0,
+          "end": 32.0
+        },
+        "subtitles": [
+          {
+            "start": 1.61,
+            "end": 3.724,
+            "text": "爬一天山，肩报废"
+          },
+          {
+            "start": 6.0,
+            "end": 7.6,
+            "text": "顺着山路，快下去"
+          }
+        ],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r03",
+      "title": "字幕补齐",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 32.0,
+        "transitions": [
+          6.0,
+          12.0,
+          18.0,
+          24.0
+        ],
+        "tail": {
+          "start": 30.0,
+          "end": 32.0
+        },
+        "subtitles": [
+          {
+            "start": 1.61,
+            "end": 3.724,
+            "text": "爬一天山，肩报废"
+          },
+          {
+            "start": 3.61,
+            "end": 5.439,
+            "text": "听说下面能按按"
+          },
+          {
+            "start": 6.0,
+            "end": 7.6,
+            "text": "顺着山路，快下去"
+          },
+          {
+            "start": 7.843,
+            "end": 9.1,
+            "text": "两百多，试试看"
+          },
+          {
+            "start": 12.0,
+            "end": 14.22,
+            "text": "这手法，谁教的"
+          },
+          {
+            "start": 14.82,
+            "end": 17.22,
+            "text": "手法到家"
+          },
+          {
+            "start": 18.49,
+            "end": 22.36,
+            "text": "能带兄弟来吗"
+          },
+          {
+            "start": 21.96,
+            "end": 24.0,
+            "text": "能送兄弟，随时退"
+          },
+          {
+            "start": 24.04,
+            "end": 26.523,
+            "text": "这手劲，服了"
+          },
+          {
+            "start": 26.123,
+            "end": 29.44,
+            "text": "下山，就为这一下"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 30.0,
+          "end": 32.0,
+          "text": "顺风顺水 ·／ 猴子也叫好"
+        },
+        "bgm": false
+      }
+    },
+    {
+      "id": "r04",
+      "title": "BGM",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 32.0,
+        "transitions": [
+          6.0,
+          12.0,
+          18.0,
+          24.0
+        ],
+        "tail": {
+          "start": 30.0,
+          "end": 32.0
+        },
+        "subtitles": [
+          {
+            "start": 1.61,
+            "end": 3.724,
+            "text": "爬一天山，肩报废"
+          },
+          {
+            "start": 3.61,
+            "end": 5.439,
+            "text": "听说下面能按按"
+          },
+          {
+            "start": 6.0,
+            "end": 7.6,
+            "text": "顺着山路，快下去"
+          },
+          {
+            "start": 7.843,
+            "end": 9.1,
+            "text": "两百多，试试看"
+          },
+          {
+            "start": 12.0,
+            "end": 14.22,
+            "text": "这手法，谁教的"
+          },
+          {
+            "start": 14.82,
+            "end": 17.22,
+            "text": "手法到家"
+          },
+          {
+            "start": 18.49,
+            "end": 22.36,
+            "text": "能带兄弟来吗"
+          },
+          {
+            "start": 21.96,
+            "end": 24.0,
+            "text": "能送兄弟，随时退"
+          },
+          {
+            "start": 24.04,
+            "end": 26.523,
+            "text": "这手劲，服了"
+          },
+          {
+            "start": 26.123,
+            "end": 29.44,
+            "text": "下山，就为这一下"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 30.0,
+          "end": 32.0,
+          "text": "顺风顺水 ·／ 猴子也叫好"
+        },
+        "bgm": true
+      }
+    }
+  ]
+}

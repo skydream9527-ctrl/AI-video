@@ -1,0 +1,31 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 已通过质检，跳过（--force 可重出）
+[run-project] shot_02 已通过质检，跳过（--force 可重出）
+[run-project] shot_03 旧片重判仍不通过（多出人声：4.69–7.63s「喊那仙桃呀一人一筹法」）；多出人声 → 已在 audio_prompt 追加静默强约束并换 seed
+[run-project] shot_03 seed 20262504 已判不合格过，顺延到 20262505
+[run-project] shot_03 第 1 次生成，seed 20262505
+[run] 已提交 prompt_id=0ec52cc3-dd44-49ab-b2ff-9edb16377e75
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\shot_03_00026_.mp4 (2956449 bytes)
+[run-project]   0.00–10.00  这和诗的，这手法谁教的，这手法双楼谁教的，一人一床一计诗。
+[run-project] shot_03 不通过：多出人声：0.00–1.60s「这和诗的」
+[run-project] shot_03 不通过：多出人声：2.80–6.00s「谁教的这手法双楼」
+[run-project] shot_03 多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏
+[run-project] shot_03 第 2 次生成，seed 20262506
+[run] 已提交 prompt_id=b3b68bad-3c3e-450b-853b-34ad847e6666
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\shot_03_00027_.mp4 (2506935 bytes)
+[run-project]   0.00–2.00  这手法谁教的，
+[run-project]   2.00–3.00  谁教的，
+[run-project]   3.00–7.38  一人一床一计师。
+[run-project]   7.38–9.38  诸敏啊!
+[run-project] shot_03 不通过：多出人声：1.00–2.00s「谁教的」
+[run-project] shot_03 不通过：多出人声：7.38–9.38s「诸敏啊」
+[run-project] shot_03 多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏
+[run-project] shot_03 第 3 次生成，seed 20262507
+[run] 已提交 prompt_id=8dd8aa50-ef81-4bb5-991e-1ac3ee9e8a42
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\shot_03_00028_.mp4 (2932412 bytes)
+[run-project]   1.52–4.02  这手法谁教的?
+[run-project]   4.02–10.02  哥教二学然,日祥一法兼受的,一人一床以计施。
+[run-project] shot_03 不通过：多出人声：4.02–7.81s「哥教二学然日祥一法兼受的」

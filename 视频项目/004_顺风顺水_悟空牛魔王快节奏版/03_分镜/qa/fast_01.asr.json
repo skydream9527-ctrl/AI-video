@@ -1,0 +1,42 @@
+{
+  "clip": "D:\\video\\视频项目\\004_顺风顺水_悟空牛魔王快节奏版\\04_切片视频\\fast\\fast_01.mp4",
+  "model": "pipeline/_work/models/faster-whisper-medium",
+  "expected": [
+    "牛哥，角都累歪了！",
+    "别硬扛，先泡开再按散。"
+  ],
+  "segments": [
+    {
+      "start": 0.91,
+      "end": 2.91,
+      "text": "牛哥﹔脚都累歪了﹔"
+    },
+    {
+      "start": 4.91,
+      "end": 7.91,
+      "text": "别硬扛﹔先泡开再按伞。"
+    }
+  ],
+  "matches": [
+    {
+      "line": "牛哥，角都累歪了！",
+      "matched": true,
+      "similarity": 0.857,
+      "segment": 0,
+      "start": 0.91,
+      "end": 2.91
+    },
+    {
+      "line": "别硬扛，先泡开再按散。",
+      "matched": true,
+      "similarity": 0.889,
+      "segment": 1,
+      "start": 4.91,
+      "end": 7.91
+    }
+  ],
+  "extra": [],
+  "duration": 8.875,
+  "verdict": "pass",
+  "reasons": []
+}

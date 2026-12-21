@@ -1,0 +1,68 @@
+{
+  "run_id": "20261221_101556_WIN-4090D",
+  "machine": "WIN-4090D",
+  "hostname": "DESKTOP-5SV9MKH",
+  "platform": "Windows 11",
+  "gpu": "NVIDIA GeForce RTX 4090 D",
+  "commit": "8bfb6e2",
+  "started_at": "2026-12-21T10:15:56",
+  "shots_path": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_04_土拨鼠·从地洞钻进洗漱区\\05_ComfyUI工作流\\shots.json",
+  "args": {
+    "i2v": true,
+    "only": null,
+    "force": false,
+    "retry": 1,
+    "timeout": 5400,
+    "asr_model": "pipeline/_work/asr_models/small",
+    "asr_device": "cpu",
+    "vad": true
+  },
+  "shots": [
+    {
+      "id": "shot_01",
+      "attempt": 1,
+      "seed": 20262401,
+      "prompt_id": "c09d5160-0b5c-439e-b5fa-4be852feca5a",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.167
+    },
+    {
+      "id": "shot_02",
+      "attempt": 1,
+      "seed": 20262402,
+      "prompt_id": "4ad9f313-ba8e-4928-96de-d4150774d1c4",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.167
+    },
+    {
+      "id": "shot_03",
+      "attempt": 1,
+      "seed": 20262403,
+      "prompt_id": "b8514a21-02c7-4857-ac05-df96805bbdbb",
+      "verdict": "fail",
+      "reasons": [
+        "多出人声：0.00–1.67s「扔地柜顺啊」",
+        "多出人声：4.67–5.67s「跟着我」"
+      ],
+      "duration": 10.167
+    },
+    {
+      "id": "shot_03",
+      "attempt": 2,
+      "seed": 20262404,
+      "prompt_id": "8143ad0c-80a3-435a-8967-6e60092605bb",
+      "verdict": "fail",
+      "reasons": [
+        "多出人声：5.18–10.18s「周主啊写脸病我知证你个要地数女生记步」"
+      ],
+      "duration": 10.167
+    }
+  ],
+  "speedup": [],
+  "status": "failed",
+  "finished_at": "2026-12-21T10:27:09",
+  "elapsed_sec": 672.9,
+  "error": "[run-project] shot_03 连续 2 次质检不合格，已停止；调整提示词后用 --only shot_03 重跑"
+}

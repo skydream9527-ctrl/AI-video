@@ -38,3 +38,37 @@
 - 创作方法 Skill：`skills/promo-video-pipeline/SKILL.md` + `references/探店宣传_脚本与思路.md`，备份 `skills/promo-video-pipeline.zip`
 - 流水线与硬约束：`README.md`；当日工作记录：`.workbuddy/memory/YYYY-MM-DD.md`
 - GitHub：`https://github.com/skydream9527-ctrl/AI-video`（main），文本资产随代码同步，媒体按 `.gitignore` 不进仓库
+
+## 视听分工与角色一致性底线（2026-12-19 用户复盘后新增，全局适用）
+
+- **画面 + 人物对白在同一个 `MiniMaxH3ImageToVideo` 工作流一次生成**：`kf_prompt + motion_prompt + audio_prompt`
+  拼成同一个 prompt，H3 原生出声口型同步；禁 TTS / 配音 / 后期替换人声，不做额外音画对齐。
+- **H3 生成段不配字幕、不配 BGM**；字幕与一条连续 BGM（-26dB、末 0.4s 淡出）只在剪映添加。
+  **字幕时间轴只能用变速后 `fast_XX.asr.json` 的 ASR 实测逐句匹配**（`edit_plan.py` + `qa_shot.match_lines`，
+  段内偏移 + 段起始绝对时间 ± SUB_PAD=0.2s，fast 已变速不再除倍率）；
+  `audio_prompt` 预排锚点只用于出片前 `preflight.py` 预估，**绝不可写进剪映需求**。
+  12-19 实测：预排字幕与实测最大错位 2.52s、14 条全部对不上；相邻句交叠按重叠中点切分留 0.08s。
+- **逐镜角色数量写死**：基础 1 外星人 + 1 地球人类；仅 `cast_policy.therapist_shots` 白名单镜头多
+  1 名不出声技师；其余镜头禁店员/接待/顾客/背景路人。`kf_prompt` 与 `motion_prompt` 逐字写入
+  `frame_anchor_two/three` 人数锚，每镜显式 `cast` 人数声明，`check_shots.check_av_cast()` 统一拦截。
+- 外形微调只改 `characters` 并同步全文替换所有提示词；外星人的角要醒目
+  （`TWO PROMINENT LONG SLENDER SILVER HORNS`），**人类造型/浴袍/五官保持用户认可的版本**。
+- 规范落地：`skills/ai-video-production/references/提示词规范.md` §6、SKILL.md 铁律补强细则、
+  `docs/优化方案_20261219_视听一致_时间轴匹配_角色一致性.md`。
+
+## H3 实操经验（2026-12-20 全量重出 7 段后实测）
+
+- **句间静默比负面词更管用**：`audio_prompt` 两句锚点间隔 0.30s 时，H3 高频「多出人声」
+  （shot_03 连续 5 个 seed 失败）；把第二句从 2.9–6.5s 拉开到 4.0–7.2s（静默 1.4s）后一次通过。
+  `check_shots` 的 need_gap 提示（≥0.68s）不是可忽略的软提示。
+- **长提示词会稀释尾部约束**：`kf + motion + audio` 拼装后 audio 在最后，
+  把禁字幕/禁重复角色规则插到 `kf_prompt` 的 style 原文之后、严格音频规则插到 `audio_prompt` 开头，
+  比在末尾追加 `SILENCE_BOOST` 有效；注意 `kf_prompt` 必须以 style 原文开头否则 check_shots 报错。
+- **H3 会自发渲染中英双语台词字幕**（新旧版均出现，仅人物说话时动态出现），`no subtitles` +
+  换 seed 均不能稳定抑制。这是「字幕只在剪映配」的实质障碍，需剪映侧裁切/遮挡画面底部
+  约 78%–92% 的字幕带，否则与剪映字幕重影。
+- **i2i 角色复制**：实拍底图含镜子/多人时 Z-Image 会画出两个带角外星人或把技师"外星化"；
+  人数锚须写「Exactly ONE horned alien / no horned staff」，`negative` 加
+  duplicate characters / alien face on human characters；多 seed 候选目视挑图（每格约 3s）最省卡。
+- `run-project` 因某段连续质检失败异常退出时，变速阶段不会执行，fast 段会滞后于源片；
+  用 `pipeline/_work/refresh_fast.py <镜头序号...>` 补跑（speed_up + qa_shot.run 同源）。

@@ -1,0 +1,44 @@
+{
+  "clip": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_05_山顶猴子·被手法按服了\\04_切片视频\\fast\\fast_03.mp4",
+  "model": "pipeline/_work/asr_models/small",
+  "segments": [
+    {
+      "start": 0.02,
+      "end": 2.02,
+      "text": "这手法谁教的?"
+    },
+    {
+      "start": 3.02,
+      "end": 5.02,
+      "text": "手法道家"
+    }
+  ],
+  "expected": [
+    "这手法，谁教的",
+    "手法到家"
+  ],
+  "matches": [
+    {
+      "line": "这手法，谁教的",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.02,
+      "end": 2.02
+    },
+    {
+      "line": "手法到家",
+      "matched": true,
+      "similarity": 0.75,
+      "segment": 1,
+      "start": 3.02,
+      "end": 5.02
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 6.0
+}

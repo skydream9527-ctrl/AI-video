@@ -1,0 +1,52 @@
+[
+  {
+    "cell": 1,
+    "id": "cell_01",
+    "shot": "shot_01",
+    "seed": 20262501,
+    "mode": "comfy_t2i",
+    "ref_image": "",
+    "stage": "",
+    "workflow": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_05_山顶猴子·被手法按服了\\02_剧情卡\\t2i_workflows\\wf_t2i_cell_01_api.json"
+  },
+  {
+    "cell": 2,
+    "id": "cell_02",
+    "shot": "shot_02",
+    "seed": 20262502,
+    "mode": "comfy_t2i",
+    "ref_image": "",
+    "stage": "",
+    "workflow": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_05_山顶猴子·被手法按服了\\02_剧情卡\\t2i_workflows\\wf_t2i_cell_02_api.json"
+  },
+  {
+    "cell": 3,
+    "id": "cell_03",
+    "shot": "shot_03",
+    "seed": 20262503,
+    "mode": "comfy_i2i",
+    "ref_image": "photo_04_20261213-182419.jpg",
+    "stage": "D:\\video\\stores\\顺风顺水休闲洗浴\\raw_photos\\photo_04_20261213-182419.jpg",
+    "workflow": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_05_山顶猴子·被手法按服了\\02_剧情卡\\t2i_workflows\\wf_i2i_cell_03_api.json"
+  },
+  {
+    "cell": 4,
+    "id": "cell_04",
+    "shot": "shot_04",
+    "seed": 20262504,
+    "mode": "comfy_i2i",
+    "ref_image": "photo_05_20261213-182422.jpg",
+    "stage": "D:\\video\\stores\\顺风顺水休闲洗浴\\raw_photos\\photo_05_20261213-182422.jpg",
+    "workflow": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_05_山顶猴子·被手法按服了\\02_剧情卡\\t2i_workflows\\wf_i2i_cell_04_api.json"
+  },
+  {
+    "cell": 5,
+    "id": "cell_05",
+    "shot": "shot_05",
+    "seed": 20262505,
+    "mode": "comfy_i2i",
+    "ref_image": "photo_04_20261213-182419.jpg",
+    "stage": "D:\\video\\stores\\顺风顺水休闲洗浴\\raw_photos\\photo_04_20261213-182419.jpg",
+    "workflow": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_05_山顶猴子·被手法按服了\\02_剧情卡\\t2i_workflows\\wf_i2i_cell_05_api.json"
+  }
+]

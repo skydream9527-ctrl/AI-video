@@ -1,0 +1,222 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_04 土拨鼠·从地洞钻进洗漱区",
+  "version": "compiled-from-episode/v1",
+  "episode_id": "ep_04",
+  "narrative_template": "ip_series",
+  "require_storefront_opening": false,
+  "fact_guardrails": {
+    "confirmed_facts": [
+      "店名：顺风顺水休闲洗浴",
+      "70 分钟云舒意境 SPA（主商品/服务）",
+      "男士浴资含泡澡",
+      "专业技师手法（一人一床一技师）",
+      "蓝色马赛克大浴池",
+      "暖木 SPA 房与扇形灯",
+      "搓澡/按摩床",
+      "桑拿汗蒸",
+      "更衣柜与洗漱区",
+      "休息大厅山水墙",
+      "两百多",
+      "随时退",
+      "过期不怕",
+      "能送兄弟",
+      "团购",
+      "下班就能去",
+      "去了舍不得走"
+    ],
+    "forbidden_claims": [
+      "24小时营业",
+      "免费停车",
+      "全场五折",
+      "包治百病",
+      "祖传秘方",
+      "连锁加盟",
+      "充值返现",
+      "医保可用",
+      "五星级",
+      "米其林"
+    ],
+    "note": "仅可使用门店实拍、用户提供信息及已确认卖点；严禁编造地址、电话、营业时间或未核实价格优惠。"
+  },
+  "spec": {
+    "width": 544,
+    "height": 960,
+    "fps": 24,
+    "frames": 243,
+    "seconds": 10.125,
+    "steps": 6,
+    "scheduler": "simple",
+    "sampler": "res_multistep",
+    "diffusion_model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "text_encoder": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "video_vae": "minimax_h3_video_vae_int8_convrot.safetensors",
+    "audio_vae": "minimax_h3_audio_vae_fp32.safetensors",
+    "turbo_lora": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors"
+  },
+  "speedup": {
+    "factor": 1.3,
+    "tool": "pipeline/local_speedup.py",
+    "method": "setpts=PTS/1.3 + atempo=1.3 (pitch-preserving) + scale to 720x1280"
+  },
+  "style": "cinematic realistic talking-animal comedy with a consistent Tutu the groundhog, vertical 9:16 composition, earthy brown burrow soil and soft green grass transitioning to clean pale tile and warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark",
+  "characters": {
+    "groundhog": "Tutu the groundhog: a compact rounded brown groundhog with dense warm chestnut-brown fur, a lighter buff muzzle and belly, small rounded ears, large dark round eyes, short sturdy forepaws with small digging claws, prominent pale front incisors and exactly one short slightly bushy brown tail, natural quadrupedal marmot anatomy with a fully rodent face, earnest slightly worried expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical chestnut fur, buff muzzle, round ears, front teeth and single short tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).",
+    "regular_guest": "Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing.",
+    "front_desk": "Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform."
+  },
+  "dialogue_style": "Natural relaxed conversational Mandarin pace with crisp articulation, warm friendly tone, every Chinese syllable pronounced clearly, no slurring.",
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "洞口探头：下面太挤",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262401,
+      "speaker": "土土（土拨鼠）",
+      "first_frame": "shot_01_firstframe.jpg",
+      "first_frame_mode": "comfy_t2i",
+      "ref_photo_id": "",
+      "scene": "草地土洞 / 清晨",
+      "lines": [
+        "下面太挤，喘不过气",
+        "上头，居然能洗澡"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "下面太挤，喘不过气"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "上头，居然能洗澡"
+        }
+      ],
+      "kf_prompt": "cinematic realistic talking-animal comedy with a consistent Tutu the groundhog, vertical 9:16 composition, earthy brown burrow soil and soft green grass transitioning to clean pale tile and warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Tutu the groundhog: a compact rounded brown groundhog with dense warm chestnut-brown fur, a lighter buff muzzle and belly, small rounded ears, large dark round eyes, short sturdy forepaws with small digging claws, prominent pale front incisors and exactly one short slightly bushy brown tail, natural quadrupedal marmot anatomy with a fully rodent face, earnest slightly worried expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical chestnut fur, buff muzzle, round ears, front teeth and single short tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). A low grassy earth bank at soft morning light with one small round burrow hole, loose brown soil and short green grass, completely empty of other animals and people, no text, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. A low grassy earth bank at soft morning light with one small round burrow hole, loose brown soil and short green grass, completely empty of other animals and people, no text, vertical 9:16 composition. The single groundhog pushes his head and shoulders out of the burrow, blinks in the morning light, twitches his buff muzzle and speaks two short earnest lines directly to the camera. Exactly one animal figure in the entire frame: Tutu the groundhog; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Camera: Slow low push-in on the burrow hole and the groundhog face. Tutu the groundhog: a compact rounded brown groundhog with dense warm chestnut-brown fur, a lighter buff muzzle and belly, small rounded ears, large dark round eyes, short sturdy forepaws with small digging claws, prominent pale front incisors and exactly one short slightly bushy brown tail, natural quadrupedal marmot anatomy with a fully rodent face, earnest slightly worried expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical chestnut fur, buff muzzle, round ears, front teeth and single short tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same chestnut-brown fur, buff muzzle, round ears, front teeth and single short tail as the first frame; no human face, no humanoid body, no extra tails, no collar. Exactly one animal figure in the entire frame: Tutu the groundhog; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Tutu, the groundhog (warm low slightly husky young male Mandarin voice, earnest and clear, earnest comic complaint) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 下面太挤，喘不过气 Then Tutu, the groundhog (warm low slightly husky young male Mandarin voice, earnest and clear, surprised and clear) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.4s: 上头，居然能洗澡 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: soft breeze over grass and faint soil rustle, no voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+    },
+    {
+      "id": "shot_02",
+      "title": "钻出地面：抖抖土",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262402,
+      "speaker": "土土（土拨鼠）",
+      "first_frame": "shot_02_firstframe.jpg",
+      "first_frame_mode": "comfy_t2i",
+      "ref_photo_id": "",
+      "scene": "草地土洞 / 洞口外",
+      "lines": [
+        "一身土，得冲冲",
+        "顺着这条路，走"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "一身土，得冲冲"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "顺着这条路，走"
+        }
+      ],
+      "kf_prompt": "cinematic realistic talking-animal comedy with a consistent Tutu the groundhog, vertical 9:16 composition, earthy brown burrow soil and soft green grass transitioning to clean pale tile and warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Tutu the groundhog: a compact rounded brown groundhog with dense warm chestnut-brown fur, a lighter buff muzzle and belly, small rounded ears, large dark round eyes, short sturdy forepaws with small digging claws, prominent pale front incisors and exactly one short slightly bushy brown tail, natural quadrupedal marmot anatomy with a fully rodent face, earnest slightly worried expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical chestnut fur, buff muzzle, round ears, front teeth and single short tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). The same low grassy earth bank with one small round burrow hole and loose brown soil, soft morning light, short green grass and a clean pale path leading away, no people, no text, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. The same low grassy earth bank with one small round burrow hole and loose brown soil, soft morning light, short green grass and a clean pale path leading away, no people, no text, vertical 9:16 composition. The groundhog climbs fully out of the hole, shakes soil dust from his chestnut fur with one quick full-body wiggle, then waddles toward the pale path and speaks two short lines over his shoulder. Exactly one animal figure in the entire frame: Tutu the groundhog; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Camera: Low steady rear tracking shot following the groundhog along the pale path. Tutu the groundhog: a compact rounded brown groundhog with dense warm chestnut-brown fur, a lighter buff muzzle and belly, small rounded ears, large dark round eyes, short sturdy forepaws with small digging claws, prominent pale front incisors and exactly one short slightly bushy brown tail, natural quadrupedal marmot anatomy with a fully rodent face, earnest slightly worried expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical chestnut fur, buff muzzle, round ears, front teeth and single short tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same chestnut-brown fur, buff muzzle, round ears, front teeth and single short tail as the first frame; no human face, no humanoid body, no extra tails, no collar. Exactly one animal figure in the entire frame: Tutu the groundhog; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Tutu, the groundhog (warm low slightly husky young male Mandarin voice, earnest and clear, practical and earnest) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 一身土，得冲冲 Then Tutu, the groundhog (warm low slightly husky young male Mandarin voice, earnest and clear, determined and clear) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.4s: 顺着这条路，走 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: soft paw steps on grass and light breeze, no voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+    },
+    {
+      "id": "shot_03",
+      "title": "更衣柜前与老周",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262406,
+      "speaker": "土土（土拨鼠） + 老周（懂行老客）",
+      "first_frame": "shot_03_firstframe.jpg",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_08",
+      "scene": "洗漱 / 更衣区",
+      "lines": [
+        "更衣柜在哪边",
+        "跟着我，先放东西"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "更衣柜在哪边"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "跟着我，先放东西"
+        }
+      ],
+      "kf_prompt": "cinematic realistic talking-animal comedy with a consistent Tutu the groundhog, vertical 9:16 composition, earthy brown burrow soil and soft green grass transitioning to clean pale tile and warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Tutu the groundhog: a compact rounded brown groundhog with dense warm chestnut-brown fur, a lighter buff muzzle and belly, small rounded ears, large dark round eyes, short sturdy forepaws with small digging claws, prominent pale front incisors and exactly one short slightly bushy brown tail, natural quadrupedal marmot anatomy with a fully rodent face, earnest slightly worried expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical chestnut fur, buff muzzle, round ears, front teeth and single short tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. The real clean bathhouse changing and grooming area from the supplied photo with light wood cabinets, a grey double-basin vanity, square mirrors and a warm pale ceiling, blank of any text, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. The real clean bathhouse changing and grooming area from the supplied photo with light wood cabinets, a grey double-basin vanity, square mirrors and a warm pale ceiling, blank of any text, vertical 9:16 composition. The groundhog rises on his hind paws beside the light wood lockers and looks up at Lao Zhou with a questioning tilt; Lao Zhou gestures gently toward the cabinet and answers one short line, both lips moving in sync, no one else in frame. Exactly two figures in the entire frame: Tutu the groundhog and Lao Zhou the only human regular guest; no other people, no staff, no attendant, no third person, no background humans, no silhouettes. Camera: Steady eye-level medium two-shot with a very slow drift toward the two faces. Tutu the groundhog: a compact rounded brown groundhog with dense warm chestnut-brown fur, a lighter buff muzzle and belly, small rounded ears, large dark round eyes, short sturdy forepaws with small digging claws, prominent pale front incisors and exactly one short slightly bushy brown tail, natural quadrupedal marmot anatomy with a fully rodent face, earnest slightly worried expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical chestnut fur, buff muzzle, round ears, front teeth and single short tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing.  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same chestnut-brown fur, buff muzzle, round ears, front teeth and single short tail as the first frame; no human face, no humanoid body, no extra tails, no collar. Exactly two figures in the entire frame: Tutu the groundhog and Lao Zhou the only human regular guest; no other people, no staff, no attendant, no third person, no background humans, no silhouettes. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: STRICT AUDIO RULES, HIGHEST PRIORITY: there are exactly two spoken lines in this clip, one per speaker, each spoken only once; no third voice, no improvised words, no mumbling, no gibberish; complete silence between the two lines and from the last line until the clip ends; both speakers keep their mouths closed outside their own line. Tutu, the groundhog (warm low slightly husky young male Mandarin voice, earnest and clear, earnest and polite) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 更衣柜在哪边 Then Lao Zhou, the seasoned regular (warm low steady middle-aged male Mandarin voice, dry and matter-of-fact, warm low and reassuring) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 4.0s and finishing before 7.2s: 跟着我，先放东西 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: quiet grooming area room tone and soft towel rustle, no other voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing.\nABSOLUTE COMPLETE SILENCE between and after the spoken lines. No mumbling, no gibberish, no extra words, no third voice, no whispering.",
+      "failed_seeds": [
+        20262403,
+        20262404,
+        20262405
+      ],
+      "revision": "质检不合格，第 1 次重出（多出人声 → 已在 audio_prompt 追加静默强约束并换 seed），seed 改为 20262404；人工调整台词节奏：句间静默 0.8s -> 1.4s（第二句 4.0–7.2s）、严格音频规则前置到开头；质检不合格，第 1 次重出（多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏），seed 改为 20262406"
+    },
+    {
+      "id": "shot_04",
+      "title": "洗漱区与店员：过期不怕",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262404,
+      "speaker": "土土（土拨鼠） + 店员",
+      "first_frame": "shot_04_firstframe.jpg",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_08",
+      "scene": "洗漱 / 梳妆区 / 近景",
+      "lines": [
+        "过期了怎么办",
+        "过期不怕，随时退"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "过期了怎么办"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "过期不怕，随时退"
+        }
+      ],
+      "kf_prompt": "cinematic realistic talking-animal comedy with a consistent Tutu the groundhog, vertical 9:16 composition, earthy brown burrow soil and soft green grass transitioning to clean pale tile and warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Tutu the groundhog: a compact rounded brown groundhog with dense warm chestnut-brown fur, a lighter buff muzzle and belly, small rounded ears, large dark round eyes, short sturdy forepaws with small digging claws, prominent pale front incisors and exactly one short slightly bushy brown tail, natural quadrupedal marmot anatomy with a fully rodent face, earnest slightly worried expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical chestnut fur, buff muzzle, round ears, front teeth and single short tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform. The same real clean bathhouse grooming area with a grey double-basin vanity, square mirrors, light wood cabinets, warm pale ceiling and completely blank walls, no readable screens, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. The same real clean bathhouse grooming area with a grey double-basin vanity, square mirrors, light wood cabinets, warm pale ceiling and completely blank walls, no readable screens, vertical 9:16 composition. The groundhog rests his front paws on the vanity edge and asks one short worried line; the single front desk attendant gives a small polite nod and replies one short reassuring line, only these two figures in frame. Exactly two figures in the entire frame: Tutu the groundhog and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes. Camera: Tight over-the-shoulder close-up with a slow lateral drift. Tutu the groundhog: a compact rounded brown groundhog with dense warm chestnut-brown fur, a lighter buff muzzle and belly, small rounded ears, large dark round eyes, short sturdy forepaws with small digging claws, prominent pale front incisors and exactly one short slightly bushy brown tail, natural quadrupedal marmot anatomy with a fully rodent face, earnest slightly worried expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical chestnut fur, buff muzzle, round ears, front teeth and single short tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform.  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same chestnut-brown fur, buff muzzle, round ears, front teeth and single short tail as the first frame; no human face, no humanoid body, no extra tails, no collar. Exactly two figures in the entire frame: Tutu the groundhog and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Tutu, the groundhog (warm low slightly husky young male Mandarin voice, earnest and clear, slightly worried) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 过期了怎么办 Then the front desk attendant (polite clear neutral young female Mandarin voice, polite clear and reassuring) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.4s: 过期不怕，随时退 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: quiet grooming area room tone and very soft water trickle, no other voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+    },
+    {
+      "id": "shot_05",
+      "title": "梳妆镜前：蓬松多了",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262405,
+      "speaker": "土土（土拨鼠）",
+      "first_frame": "shot_05_firstframe.jpg",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_08",
+      "scene": "洗漱 / 梳妆区",
+      "lines": [
+        "洗完，蓬松多了",
+        "这洞口，值当"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "洗完，蓬松多了"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "这洞口，值当"
+        }
+      ],
+      "kf_prompt": "cinematic realistic talking-animal comedy with a consistent Tutu the groundhog, vertical 9:16 composition, earthy brown burrow soil and soft green grass transitioning to clean pale tile and warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Tutu the groundhog: a compact rounded brown groundhog with dense warm chestnut-brown fur, a lighter buff muzzle and belly, small rounded ears, large dark round eyes, short sturdy forepaws with small digging claws, prominent pale front incisors and exactly one short slightly bushy brown tail, natural quadrupedal marmot anatomy with a fully rodent face, earnest slightly worried expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical chestnut fur, buff muzzle, round ears, front teeth and single short tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). The same real clean bathhouse grooming area with a grey double-basin vanity, square mirrors, light wood cabinets and warm pale light, blank of any text, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. The same real clean bathhouse grooming area with a grey double-basin vanity, square mirrors, light wood cabinets and warm pale light, blank of any text, vertical 9:16 composition. The groundhog sits before the square mirror, pats his freshly fluffed chestnut fur with both front paws, blinks at his own reflection and speaks two short pleased lines to the camera. Exactly one animal figure in the entire frame: Tutu the groundhog; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Camera: Very slow push-in on the groundhog face with the mirror glow behind. Tutu the groundhog: a compact rounded brown groundhog with dense warm chestnut-brown fur, a lighter buff muzzle and belly, small rounded ears, large dark round eyes, short sturdy forepaws with small digging claws, prominent pale front incisors and exactly one short slightly bushy brown tail, natural quadrupedal marmot anatomy with a fully rodent face, earnest slightly worried expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical chestnut fur, buff muzzle, round ears, front teeth and single short tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same chestnut-brown fur, buff muzzle, round ears, front teeth and single short tail as the first frame; no human face, no humanoid body, no extra tails, no collar. Exactly one animal figure in the entire frame: Tutu the groundhog; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Tutu, the groundhog (warm low slightly husky young male Mandarin voice, earnest and clear, pleased and earnest) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 洗完，蓬松多了 Then Tutu, the groundhog (warm low slightly husky young male Mandarin voice, earnest and clear, warm comic approval) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.4s: 这洞口，值当 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: quiet grooming area room tone, no voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+    }
+  ],
+  "tail_subtitle": "顺风顺水 · 出土先洗个澡"
+}

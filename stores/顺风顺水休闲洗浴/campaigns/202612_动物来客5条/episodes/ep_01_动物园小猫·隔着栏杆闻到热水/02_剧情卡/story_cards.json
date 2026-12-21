@@ -1,0 +1,149 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_01 动物园小猫·隔着栏杆闻到热水",
+  "grid": 5,
+  "seed_base": 20262100,
+  "narrative_template": "hook_first",
+  "speedup": {
+    "factor": 1.3,
+    "tool": "pipeline/local_speedup.py",
+    "method": "setpts=PTS/1.3 + atempo=1.3 (pitch-preserving) + scale to 720x1280"
+  },
+  "style": "cinematic realistic talking-animal comedy with a consistent Mizi the zoo kitten, vertical 9:16 composition, soft daytime zoo greens and pale concrete paths transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark",
+  "negative": "no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers, two animals, duplicate animal, second animal, multiple animals, duplicate characters, extra people, background humans, human silhouettes, reflections of people, mirror reflections, subtitles, captions, on-screen text, lettering, watermark, colored text blocks, gibberish text, speech bubbles",
+  "characters": [
+    {
+      "id": "zoo_cat",
+      "name": "咪仔（动物园小猫）",
+      "lock": "Mizi the zoo kitten: a small slender young silver-grey tabby cat with short soft fur, narrow dark tabby stripes, large round amber eyes, a small pink nose, upright triangular ears and exactly one long thin striped tail, natural quadrupedal cat anatomy with a fully feline face and soft paws, calm curious expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical silver tabby fur pattern, amber eyes, ear shape and single striped tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). ",
+      "wardrobe": "plain light grey cotton bathrobe draped over the back after entering the bathhouse"
+    },
+    {
+      "id": "regular_guest",
+      "name": "老周（懂行老客）",
+      "lock": "Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the alien visitor"
+    },
+    {
+      "id": "front_desk",
+      "name": "店员",
+      "lock": "Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform. ",
+      "wardrobe": "dark charcoal short-sleeve staff uniform with small stand collar"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_01",
+      "name": "动物园笼舍旁 / 清晨",
+      "lock": "A quiet zoo enclosure edge at soft morning light with low pale concrete kerb, green shrub border and an empty service path, no people, no text boards, vertical 9:16 composition",
+      "ref_photo": ""
+    },
+    {
+      "id": "scene_02",
+      "name": "街边人行道 / 无字",
+      "lock": "A clean empty pavement at warm late afternoon with a blank pale wall, soft amber light and a faint ribbon of steam drifting past, no signs, no screens, no people, vertical 9:16 composition",
+      "ref_photo": ""
+    },
+    {
+      "id": "scene_03",
+      "name": "暖木前台大堂",
+      "lock": "The real warm contemporary bathhouse lobby from the supplied photo, pale wood lattice ceiling, beige stone front desk, warm amber wall lamps and blank landscape artwork, vertical 9:16 composition",
+      "ref_photo": "photo_05_20261213-182422.jpg"
+    },
+    {
+      "id": "scene_04",
+      "name": "暖木前台大堂 / 近景",
+      "lock": "The same real warm contemporary bathhouse lobby front desk, pale wood lattice ceiling, beige stone counter, warm amber wall lamp and completely blank wall, no readable screens, vertical 9:16 composition",
+      "ref_photo": "photo_05_20261213-182422.jpg"
+    },
+    {
+      "id": "scene_05",
+      "name": "暖木 SPA 房 / 扇形灯",
+      "lock": "The real warm wood-panelled SPA treatment room with one shell-shaped amber wall lamp, one massage bed with a dark cushion, soft golden light and plain blank walls, vertical 9:16 composition",
+      "ref_photo": "photo_07_20261213-182429.jpg"
+    }
+  ],
+  "beats": [
+    {
+      "cell": 1,
+      "shot": "shot_01",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_t2i",
+      "ref_image": "",
+      "denoise": 1.0,
+      "scene": "scene_01",
+      "characters": [
+        "zoo_cat"
+      ],
+      "shot_type": "low medium close shot",
+      "composition": "vertical 9:16 low medium close shot of the single silver tabby kitten sitting on the kerb beside the shrub border, muzzle lifted toward the warm air, empty path behind",
+      "action": "The single silver tabby kitten sits on the pale kerb, lifts her muzzle and sniffs the warm drifting steam, ears turning toward the path, then speaks two short lines directly to the camera with bright playful curiosity. Exactly one animal figure in the entire frame: Mizi the zoo kitten; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "dialogue": "这热水味，比罐头香 / 溜出去看看，就一趟"
+    },
+    {
+      "cell": 2,
+      "shot": "shot_02",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_t2i",
+      "ref_image": "",
+      "denoise": 1.0,
+      "scene": "scene_02",
+      "characters": [
+        "zoo_cat"
+      ],
+      "shot_type": "low rear tracking shot",
+      "composition": "vertical 9:16 low rear tracking shot of the single silver tabby kitten trotting along the empty pavement toward a warm glowing doorway far ahead, faint steam above the ground",
+      "action": "The same silver tabby kitten trots along the empty pavement following the faint steam, her single striped tail held upright, pausing once to glance back at the camera and speak two short lines. Exactly one animal figure in the entire frame: Mizi the zoo kitten; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "dialogue": "顺着水汽走，准没错 / 下班就能去，正好"
+    },
+    {
+      "cell": 3,
+      "shot": "shot_03",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_05_20261213-182422.jpg",
+      "denoise": 0.65,
+      "scene": "scene_03",
+      "characters": [
+        "zoo_cat",
+        "regular_guest"
+      ],
+      "shot_type": "medium two-shot",
+      "composition": "vertical 9:16 medium two-shot at the beige stone front desk: the silver tabby kitten on the near edge of the desk on the left, Lao Zhou in a plain light grey bathrobe on the right, blank warm wall behind",
+      "action": "The silver tabby kitten hops lightly onto the near edge of the beige stone desk and looks up at Lao Zhou, who turns with a knowing smile and answers; the kitten asks one short line and Lao Zhou replies one short line, both lips moving naturally in sync, no one else in frame. Exactly two figures in the entire frame: Mizi the zoo kitten and Lao Zhou the only human regular guest; no other people, no staff, no attendant, no third person, no background humans, no silhouettes.",
+      "dialogue": "第一次来，怎么泡 / 七十分钟，交给我"
+    },
+    {
+      "cell": 4,
+      "shot": "shot_04",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_05_20261213-182422.jpg",
+      "denoise": 0.65,
+      "scene": "scene_04",
+      "characters": [
+        "zoo_cat",
+        "front_desk"
+      ],
+      "shot_type": "tight over-the-shoulder close-up",
+      "composition": "vertical 9:16 tight over-the-shoulder close-up at the front desk: the kitten head and shoulders large on the left, exactly one front desk attendant in a dark charcoal uniform large on the right, plain warm wall behind",
+      "action": "The kitten looks up from the counter and asks one short line; the single front desk attendant in the dark charcoal uniform bends slightly with a polite nod and replies one short line with a closed-mouth smile afterwards, only these two figures in frame. Exactly two figures in the entire frame: Mizi the zoo kitten and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes.",
+      "dialogue": "两百多，能退吗 / 随时退，放心来"
+    },
+    {
+      "cell": 5,
+      "shot": "shot_05",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_07_20261213-182429.jpg",
+      "denoise": 0.65,
+      "scene": "scene_05",
+      "characters": [
+        "zoo_cat"
+      ],
+      "shot_type": "medium close shot",
+      "composition": "vertical 9:16 medium close shot of the single silver tabby kitten curled on the dark cushion of the one massage bed under the amber shell lamp, warm wood wall behind",
+      "action": "The silver tabby kitten curls contentedly on the dark cushion under the warm amber lamp, kneads once with her front paws, half closes her amber eyes and speaks two short lines directly to the camera with deep relaxation. Exactly one animal figure in the entire frame: Mizi the zoo kitten; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "dialogue": "这七十分钟，值了 / 泡完，真不想走"
+    }
+  ]
+}

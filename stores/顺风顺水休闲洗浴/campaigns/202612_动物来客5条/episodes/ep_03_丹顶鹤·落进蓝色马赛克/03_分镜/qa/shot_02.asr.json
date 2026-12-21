@@ -1,0 +1,39 @@
+{
+  "clip": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_03_丹顶鹤·落进蓝色马赛克\\04_切片视频\\shot_02.mp4",
+  "model": "pipeline/_work/asr_models/small",
+  "segments": [
+    {
+      "start": 0.14,
+      "end": 9.49,
+      "text": "这面山水墙,安静, 手起翅膀,歇一歇。"
+    }
+  ],
+  "expected": [
+    "这面山水墙，安静",
+    "收起翅膀，歇一歇"
+  ],
+  "matches": [
+    {
+      "line": "这面山水墙，安静",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.14,
+      "end": 4.815
+    },
+    {
+      "line": "收起翅膀，歇一歇",
+      "matched": true,
+      "similarity": 0.857,
+      "segment": 0,
+      "start": 5.483,
+      "end": 9.49
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.167
+}

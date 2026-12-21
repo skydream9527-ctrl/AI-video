@@ -1,0 +1,39 @@
+{
+  "clip": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_03_丹顶鹤·落进蓝色马赛克\\04_切片视频\\fast\\fast_04.mp4",
+  "model": "pipeline/_work/asr_models/small",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 8.52,
+      "text": "里头还有暖木房,善行登下,安静些。"
+    }
+  ],
+  "expected": [
+    "里头还有暖木房？",
+    "扇形灯下，安静些"
+  ],
+  "matches": [
+    {
+      "line": "里头还有暖木房？",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.0,
+      "end": 4.26
+    },
+    {
+      "line": "扇形灯下，安静些",
+      "matched": true,
+      "similarity": 0.571,
+      "segment": 0,
+      "start": 6.086,
+      "end": 8.52
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.208
+}

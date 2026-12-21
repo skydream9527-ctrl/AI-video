@@ -1,0 +1,195 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "lora_name": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "3": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "6": {
+    "class_type": "MiniMaxH3ImageToVideo",
+    "inputs": {
+      "clip": [
+        "3",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ],
+      "prompt": "cinematic realistic talking-animal comedy with a consistent Dandan the red-crowned crane, vertical 9:16 composition, cool pale blue open sky and soft cloud light transitioning to warm amber bathhouse light and blue mosaic water, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Dandan the red-crowned crane: a tall elegant red-crowned crane with clean white plumage, black secondary flight feathers and a black neck band, a bare bright red crown patch on top of the head, a long slender black-tipped beak, long thin black legs, a long graceful neck and exactly one pair of wide white wings, natural bird anatomy with a fully avian face, calm dignified expression; no human face, no human hands, no humanoid body, no extra heads, no extra wings, no extra legs, no horns, no feathers dyed other colours, no collar, no props, no lettering on clothing; keep identical red crown, white plumage, black wing tips, long beak and long neck in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform. The real warm wood-panelled SPA treatment room with one shell-shaped amber wall lamp, one massage bed with a dark cushion, soft golden light and plain blank walls, vertical 9:16 composition\n\nOne single continuous 10-second take, no cuts, no dissolves. The real warm wood-panelled SPA treatment room with one shell-shaped amber wall lamp, one massage bed with a dark cushion, soft golden light and plain blank walls, vertical 9:16 composition. The crane bends her long neck slightly toward the amber shell lamp and asks one short line; the single front desk attendant gestures gently toward the warm wood room and replies one short line, then stays silent, only these two figures in frame. Exactly two figures in the entire frame: Dandan the red-crowned crane and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes. Camera: Tight over-the-shoulder close-up with a very slow lateral drift. Dandan the red-crowned crane: a tall elegant red-crowned crane with clean white plumage, black secondary flight feathers and a black neck band, a bare bright red crown patch on top of the head, a long slender black-tipped beak, long thin black legs, a long graceful neck and exactly one pair of wide white wings, natural bird anatomy with a fully avian face, calm dignified expression; no human face, no human hands, no humanoid body, no extra heads, no extra wings, no extra legs, no horns, no feathers dyed other colours, no collar, no props, no lettering on clothing; keep identical red crown, white plumage, black wing tips, long beak and long neck in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform.  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same bright red crown, white plumage, black wing tips, long beak and long neck as the first frame; no human face, no humanoid body, no extra heads, no extra wings. Exactly two figures in the entire frame: Dandan the red-crowned crane and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.\n\nAudio: Dandan, the red-crowned crane (clear calm gentle adult female Mandarin voice, unhurried and dignified, gentle and curious) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 里头还有暖木房？ Then the front desk attendant (polite clear neutral young female Mandarin voice, polite clear and soft) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.4s: 扇形灯下，安静些 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: quiet warm room tone, no other voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing.",
+      "width": 544,
+      "height": 960,
+      "length": 243,
+      "first_frame": [
+        "16",
+        0
+      ]
+    }
+  },
+  "7": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 20262304
+    }
+  },
+  "8": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "res_multistep"
+    }
+  },
+  "9": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "scheduler": "simple",
+      "steps": 6,
+      "denoise": 1.0
+    }
+  },
+  "17": {
+    "class_type": "AIVideoH3MemoryBridge",
+    "inputs": {
+      "conditioning": [
+        "6",
+        0
+      ],
+      "latent": [
+        "6",
+        1
+      ]
+    }
+  },
+  "10": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "conditioning": [
+        "17",
+        0
+      ]
+    }
+  },
+  "11": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "7",
+        0
+      ],
+      "guider": [
+        "10",
+        0
+      ],
+      "sampler": [
+        "8",
+        0
+      ],
+      "sigmas": [
+        "9",
+        0
+      ],
+      "latent_image": [
+        "17",
+        1
+      ]
+    }
+  },
+  "12": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ]
+    }
+  },
+  "13": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "5",
+        0
+      ]
+    }
+  },
+  "14": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "12",
+        0
+      ],
+      "audio": [
+        "13",
+        0
+      ],
+      "fps": 24,
+      "bit_depth": 8
+    }
+  },
+  "15": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "14",
+        0
+      ],
+      "filename_prefix": "video/shot_04",
+      "format": "auto",
+      "codec": "auto"
+    }
+  },
+  "16": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "shot_04_firstframe (4).jpg"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 已通过质检，跳过（--force 可重出）
+[run-project] shot_02 已通过质检，跳过（--force 可重出）
+[run-project] shot_03 已通过质检，跳过（--force 可重出）
+[run-project] shot_04 旧片重判仍不通过（多出人声：1.23–3.68s「早冒或是吧退可」）；多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏
+[run-project] shot_04 seed 20262205 已判不合格过，顺延到 20262206
+[run-project] shot_04 第 1 次生成，seed 20262206
+[run] 已提交 prompt_id=5934d10e-f798-4a6b-9af8-b1e586e97001
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\04_切片视频\shot_04_00007_.mp4 (1931531 bytes)
+[run-project]   2.51–4.51  不合适，能退吗?
+[run-project]   5.51–7.51  随时退，放心。
+[run-project] shot_05 第 1 次生成，seed 20262205
+[run] 已提交 prompt_id=937e76f2-99d6-42f8-b67e-d2b660382192
+[run] 状态: success
+[run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\04_切片视频\shot_05_00005_.mp4 (2042754 bytes)
+[run-project]   0.00–10.00  啊﹐扔完真不想走,去了去了舍不得走。真的。
+[speedup] shot_01.mp4 -> fast_01.mp4  factor=1.7  2893926 bytes
+[run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\04_切片视频\fast\fast_01.mp4
+[speedup] shot_02.mp4 -> fast_02.mp4  factor=1.7  2119734 bytes
+[run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\04_切片视频\fast\fast_02.mp4
+[speedup] shot_03.mp4 -> fast_03.mp4  factor=1.7  2430788 bytes
+[run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\04_切片视频\fast\fast_03.mp4
+[speedup] shot_04.mp4 -> fast_04.mp4  factor=1.7  1799834 bytes
+[run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\04_切片视频\fast\fast_04.mp4
+[speedup] shot_05.mp4 -> fast_05.mp4  factor=1.7  1960432 bytes
+[run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\04_切片视频\fast\fast_05.mp4
+[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\05_ComfyUI工作流\shots.json

@@ -1,0 +1,198 @@
+{
+  "schema": "ai-video-episode/v1",
+  "episode_id": "ep_05",
+  "title": "山顶猴子·被手法按服了",
+  "pilot": false,
+  "narrative_template": "hook_first",
+  "pacing_preset": "comedy_fast",
+  "primary_selling_point": "sp_03",
+  "secondary_selling_points": [
+    "sp_12",
+    "sp_09"
+  ],
+  "hook": "山顶猴子揉着肩膀：爬了一天山，这手法比攀岩管用",
+  "plot_summary": "5 镜约 30 秒，1.7x 快节奏：山顶揉肩反差钩子→顺着山路奔向城里→按摩床边与老周一问一答讲一人一床一技师→前台与店员一问一答确认能送兄弟与两百多→按摩床体验收尾。全片只有动物主角、老周、店员交互，画面不出招牌文字。",
+  "cast_ids": [
+    "mountain_monkey",
+    "regular_guest",
+    "front_desk"
+  ],
+  "opening_card": null,
+  "tail_subtitle": "顺风顺水 · 猴子也叫好",
+  "seed_base": 20262500,
+  "style_override": "cinematic realistic talking-animal comedy with a consistent Shange the mountain macaque, vertical 9:16 composition, cool grey mountain rock and bright high-altitude daylight transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark",
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "山顶揉肩：爬一天山",
+      "scene_name": "山顶岩石 / 白天",
+      "scene_lock": "An open high mountain summit of pale grey rock under bright clear daylight with a distant soft city haze below, no other animals, no people, no signboards, no text, vertical 9:16 composition",
+      "first_frame_mode": "comfy_t2i",
+      "ref_photo_id": "",
+      "denoise": 1.0,
+      "cast_ids": [
+        "mountain_monkey"
+      ],
+      "composition": "vertical 9:16 low medium shot of the single tawny macaque sitting on a pale grey summit rock, pink face squinting, one hand reaching over his own shoulder, single tail curled behind him, distant city haze below",
+      "shot_type": "low medium shot",
+      "visual_action": "The single macaque sits on the summit rock, rolls his shoulder and rubs it with one hand, grimaces comically at the stiffness, then speaks two short lively lines directly to the camera. Exactly one animal figure in the entire frame: Shange the mountain macaque; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "camera_move": "Slow low push-in on the macaque face with the hazy valley behind",
+      "ambience": "high thin mountain wind and distant valley hum, no voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same tawny fur, pink hairless face and single medium-length tail as the first frame; no human face, no humanoid body proportions, no extra tails, no hat. Exactly one animal figure in the entire frame: Shange the mountain macaque; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "dialogues": [
+        {
+          "speaker_id": "mountain_monkey",
+          "text": "爬一天山，肩报废",
+          "start_s": 0.6,
+          "end_s": 3.0,
+          "tone": "lively comic complaint"
+        },
+        {
+          "speaker_id": "mountain_monkey",
+          "text": "听说下面能按按",
+          "start_s": 3.8,
+          "end_s": 6.4,
+          "tone": "mischievous and eager"
+        }
+      ]
+    },
+    {
+      "id": "shot_02",
+      "title": "山路奔向城里",
+      "scene_name": "山间石阶 / 下行",
+      "scene_lock": "A clean descending stone mountain path between pale grey rocks with a distant softly glowing city below, bright clear daylight, completely empty of people and animals, no signboards, no text, vertical 9:16 composition",
+      "first_frame_mode": "comfy_t2i",
+      "ref_photo_id": "",
+      "denoise": 1.0,
+      "cast_ids": [
+        "mountain_monkey"
+      ],
+      "composition": "vertical 9:16 low rear tracking shot of the single tawny macaque bounding down the stone path toward the distant city, long agile limbs and single tail clearly visible",
+      "shot_type": "low rear tracking shot",
+      "visual_action": "The macaque bounds down the empty stone path with quick agile strides, glances back over his shoulder at the camera once and speaks two short eager lines. Exactly one animal figure in the entire frame: Shange the mountain macaque; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "camera_move": "Fast low rear tracking shot following the macaque downhill",
+      "ambience": "quick paw steps on stone and thin mountain wind, no voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same tawny fur, pink hairless face and single medium-length tail as the first frame; no human face, no humanoid body proportions, no extra tails, no hat. Exactly one animal figure in the entire frame: Shange the mountain macaque; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "dialogues": [
+        {
+          "speaker_id": "mountain_monkey",
+          "text": "顺着山路，快下去",
+          "start_s": 0.6,
+          "end_s": 3.0,
+          "tone": "lively and urgent"
+        },
+        {
+          "speaker_id": "mountain_monkey",
+          "text": "两百多，试试看",
+          "start_s": 3.8,
+          "end_s": 6.4,
+          "tone": "playful and clear"
+        }
+      ]
+    },
+    {
+      "id": "shot_03",
+      "title": "按摩床边与老周：一人一床一技师",
+      "scene_name": "淋浴隔间 / 按摩床区",
+      "scene_lock": "The real bright clean bathhouse treatment area from the supplied photo with a row of frosted glass shower partitions and several pale blue massage beds on a light grey floor, blank walls, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_04",
+      "denoise": 0.65,
+      "cast_ids": [
+        "mountain_monkey",
+        "regular_guest"
+      ],
+      "composition": "vertical 9:16 medium two-shot beside one pale blue massage bed: the tawny macaque perched on the bed edge on the left, Lao Zhou in a plain light grey bathrobe standing on the right, frosted glass partitions behind",
+      "shot_type": "medium two-shot",
+      "visual_action": "The macaque perches on the edge of the pale blue massage bed and rolls his shoulder with a questioning look; Lao Zhou answers one short knowing line with a small open-hand gesture, both lips moving in sync, no one else in frame. Exactly two figures in the entire frame: Shange the mountain macaque and Lao Zhou the only human regular guest; no other people, no staff, no attendant, no third person, no background humans, no silhouettes.",
+      "camera_move": "Steady medium two-shot with a slow drift along the massage bed",
+      "ambience": "quiet treatment area room tone and very soft distant water ambience, no other voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same tawny fur, pink hairless face and single medium-length tail as the first frame; no human face, no humanoid body proportions, no extra tails, no hat. Exactly two figures in the entire frame: Shange the mountain macaque and Lao Zhou the only human regular guest; no other people, no staff, no attendant, no third person, no background humans, no silhouettes.",
+      "dialogues": [
+        {
+          "speaker_id": "mountain_monkey",
+          "text": "这手法，谁教的",
+          "start_s": 0.6,
+          "end_s": 3.0,
+          "tone": "mischievous and impressed"
+        },
+        {
+          "speaker_id": "regular_guest",
+          "text": "手法到家",
+          "start_s": 3.8,
+          "end_s": 6.4,
+          "tone": "warm low and matter-of-fact"
+        }
+      ]
+    },
+    {
+      "id": "shot_04",
+      "title": "前台与店员：能送兄弟",
+      "scene_name": "暖木前台大堂 / 近景",
+      "scene_lock": "The real warm contemporary bathhouse lobby front desk with beige stone counter, pale wood lattice ceiling, warm amber wall lamp and completely blank wall, no readable screens, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_05",
+      "denoise": 0.65,
+      "cast_ids": [
+        "mountain_monkey",
+        "front_desk"
+      ],
+      "composition": "vertical 9:16 tight over-the-shoulder close-up at the front desk: the macaque head with pink face large on the left, exactly one front desk attendant in a dark charcoal uniform large on the right, plain warm wall behind",
+      "shot_type": "tight over-the-shoulder close-up",
+      "visual_action": "The macaque leans both hands on the beige stone counter and asks one short eager line; the single front desk attendant nods politely and replies one short line, then closes her mouth, only these two figures in frame. Exactly two figures in the entire frame: Shange the mountain macaque and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes.",
+      "camera_move": "Tight over-the-shoulder close-up with a slow lateral drift",
+      "ambience": "quiet lobby room tone, no other voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same tawny fur, pink hairless face and single medium-length tail as the first frame; no human face, no humanoid body proportions, no extra tails, no hat. Exactly two figures in the entire frame: Shange the mountain macaque and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes.",
+      "dialogues": [
+        {
+          "speaker_id": "mountain_monkey",
+          "text": "能带兄弟来吗",
+          "start_s": 0.6,
+          "end_s": 3.0,
+          "tone": "lively and hopeful"
+        },
+        {
+          "speaker_id": "front_desk",
+          "text": "能送兄弟，随时退",
+          "start_s": 3.8,
+          "end_s": 6.4,
+          "tone": "polite clear and neutral"
+        }
+      ]
+    },
+    {
+      "id": "shot_05",
+      "title": "按摩床体验：服了",
+      "scene_name": "淋浴隔间 / 按摩床区",
+      "scene_lock": "The same real bright clean bathhouse treatment area with pale blue massage beds, frosted glass shower partitions, light grey floor and soft warm light, blank of any text, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_04",
+      "denoise": 0.65,
+      "cast_ids": [
+        "mountain_monkey"
+      ],
+      "composition": "vertical 9:16 medium close shot of the single tawny macaque lying face down on one pale blue massage bed, pink face turned toward the camera, shoulders visibly relaxed, single tail hanging loosely",
+      "shot_type": "medium close shot",
+      "visual_action": "The macaque lies face down on the pale blue massage bed, lets his shoulders drop completely, closes his eyes with a blissful grin and speaks two short satisfied lines directly to the camera. Exactly one animal figure in the entire frame: Shange the mountain macaque; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "camera_move": "Very slow push-in on the relaxed macaque face",
+      "ambience": "quiet treatment area room tone and very soft distant water ambience, no voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same tawny fur, pink hairless face and single medium-length tail as the first frame; no human face, no humanoid body proportions, no extra tails, no hat. Exactly one animal figure in the entire frame: Shange the mountain macaque; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people.",
+      "dialogues": [
+        {
+          "speaker_id": "mountain_monkey",
+          "text": "这手劲，服了",
+          "start_s": 0.6,
+          "end_s": 3.0,
+          "tone": "comic surrender"
+        },
+        {
+          "speaker_id": "mountain_monkey",
+          "text": "下山，就为这一下",
+          "start_s": 3.8,
+          "end_s": 6.4,
+          "tone": "lively satisfied approval"
+        }
+      ]
+    }
+  ]
+}

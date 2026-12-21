@@ -1,0 +1,216 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_03 丹顶鹤·落进蓝色马赛克",
+  "version": "compiled-from-episode/v1",
+  "episode_id": "ep_03",
+  "narrative_template": "ambient_showcase",
+  "require_storefront_opening": false,
+  "fact_guardrails": {
+    "confirmed_facts": [
+      "店名：顺风顺水休闲洗浴",
+      "70 分钟云舒意境 SPA（主商品/服务）",
+      "男士浴资含泡澡",
+      "专业技师手法（一人一床一技师）",
+      "蓝色马赛克大浴池",
+      "暖木 SPA 房与扇形灯",
+      "搓澡/按摩床",
+      "桑拿汗蒸",
+      "更衣柜与洗漱区",
+      "休息大厅山水墙",
+      "两百多",
+      "随时退",
+      "过期不怕",
+      "能送兄弟",
+      "团购",
+      "下班就能去",
+      "去了舍不得走"
+    ],
+    "forbidden_claims": [
+      "24小时营业",
+      "免费停车",
+      "全场五折",
+      "包治百病",
+      "祖传秘方",
+      "连锁加盟",
+      "充值返现",
+      "医保可用",
+      "五星级",
+      "米其林"
+    ],
+    "note": "仅可使用门店实拍、用户提供信息及已确认卖点；严禁编造地址、电话、营业时间或未核实价格优惠。"
+  },
+  "spec": {
+    "width": 544,
+    "height": 960,
+    "fps": 24,
+    "frames": 243,
+    "seconds": 10.125,
+    "steps": 6,
+    "scheduler": "simple",
+    "sampler": "res_multistep",
+    "diffusion_model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "text_encoder": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "video_vae": "minimax_h3_video_vae_int8_convrot.safetensors",
+    "audio_vae": "minimax_h3_audio_vae_fp32.safetensors",
+    "turbo_lora": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors"
+  },
+  "speedup": {
+    "factor": 1.0,
+    "tool": "pipeline/local_speedup.py",
+    "method": "original 1.0x speed + scale to 720x1280"
+  },
+  "style": "cinematic realistic talking-animal comedy with a consistent Dandan the red-crowned crane, vertical 9:16 composition, cool pale blue open sky and soft cloud light transitioning to warm amber bathhouse light and blue mosaic water, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark",
+  "characters": {
+    "red_crowned_crane": "Dandan the red-crowned crane: a tall elegant red-crowned crane with clean white plumage, black secondary flight feathers and a black neck band, a bare bright red crown patch on top of the head, a long slender black-tipped beak, long thin black legs, a long graceful neck and exactly one pair of wide white wings, natural bird anatomy with a fully avian face, calm dignified expression; no human face, no human hands, no humanoid body, no extra heads, no extra wings, no extra legs, no horns, no feathers dyed other colours, no collar, no props, no lettering on clothing; keep identical red crown, white plumage, black wing tips, long beak and long neck in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).",
+    "regular_guest": "Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing.",
+    "front_desk": "Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform."
+  },
+  "dialogue_style": "Calm gentle natural Mandarin pace, clear warm articulation, unhurried soothing delivery, every Chinese syllable pronounced clearly.",
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "云端：飞了三千里",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262301,
+      "speaker": "丹丹（丹顶鹤）",
+      "first_frame": "shot_01_firstframe.jpg",
+      "first_frame_mode": "comfy_t2i",
+      "ref_photo_id": "",
+      "scene": "高空云层 / 晨光",
+      "lines": [
+        "飞了三千里，累了",
+        "下面有股暖水汽"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "飞了三千里，累了"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "下面有股暖水汽"
+        }
+      ],
+      "kf_prompt": "cinematic realistic talking-animal comedy with a consistent Dandan the red-crowned crane, vertical 9:16 composition, cool pale blue open sky and soft cloud light transitioning to warm amber bathhouse light and blue mosaic water, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Dandan the red-crowned crane: a tall elegant red-crowned crane with clean white plumage, black secondary flight feathers and a black neck band, a bare bright red crown patch on top of the head, a long slender black-tipped beak, long thin black legs, a long graceful neck and exactly one pair of wide white wings, natural bird anatomy with a fully avian face, calm dignified expression; no human face, no human hands, no humanoid body, no extra heads, no extra wings, no extra legs, no horns, no feathers dyed other colours, no collar, no props, no lettering on clothing; keep identical red crown, white plumage, black wing tips, long beak and long neck in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). A wide quiet high-altitude sky with soft layered pale clouds and cool early morning light, no birds, no aircraft, no buildings, no text, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. A wide quiet high-altitude sky with soft layered pale clouds and cool early morning light, no birds, no aircraft, no buildings, no text, vertical 9:16 composition. The single red-crowned crane glides calmly through the soft cloud light with slow steady wingbeats, turns her long neck slightly toward the camera and speaks two short unhurried lines. Exactly one animal figure in the entire frame: Dandan the red-crowned crane; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Camera: Slow wide aerial side tracking shot keeping the whole crane in frame. Dandan the red-crowned crane: a tall elegant red-crowned crane with clean white plumage, black secondary flight feathers and a black neck band, a bare bright red crown patch on top of the head, a long slender black-tipped beak, long thin black legs, a long graceful neck and exactly one pair of wide white wings, natural bird anatomy with a fully avian face, calm dignified expression; no human face, no human hands, no humanoid body, no extra heads, no extra wings, no extra legs, no horns, no feathers dyed other colours, no collar, no props, no lettering on clothing; keep identical red crown, white plumage, black wing tips, long beak and long neck in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same bright red crown, white plumage, black wing tips, long beak and long neck as the first frame; no human face, no humanoid body, no extra heads, no extra wings. Exactly one animal figure in the entire frame: Dandan the red-crowned crane; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Dandan, the red-crowned crane (clear calm gentle adult female Mandarin voice, unhurried and dignified, calm dignified and unhurried) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 飞了三千里，累了 Then Dandan, the red-crowned crane (clear calm gentle adult female Mandarin voice, unhurried and dignified, gentle and curious) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.4s: 下面有股暖水汽 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: high thin wind and soft air currents, no voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+    },
+    {
+      "id": "shot_02",
+      "title": "山水墙前：收起翅膀",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262302,
+      "speaker": "丹丹（丹顶鹤）",
+      "first_frame": "shot_02_firstframe.jpg",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_03",
+      "scene": "休息大厅 / 山水墙",
+      "lines": [
+        "这面山水墙，安静",
+        "收起翅膀，歇一歇"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "这面山水墙，安静"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "收起翅膀，歇一歇"
+        }
+      ],
+      "kf_prompt": "cinematic realistic talking-animal comedy with a consistent Dandan the red-crowned crane, vertical 9:16 composition, cool pale blue open sky and soft cloud light transitioning to warm amber bathhouse light and blue mosaic water, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Dandan the red-crowned crane: a tall elegant red-crowned crane with clean white plumage, black secondary flight feathers and a black neck band, a bare bright red crown patch on top of the head, a long slender black-tipped beak, long thin black legs, a long graceful neck and exactly one pair of wide white wings, natural bird anatomy with a fully avian face, calm dignified expression; no human face, no human hands, no humanoid body, no extra heads, no extra wings, no extra legs, no horns, no feathers dyed other colours, no collar, no props, no lettering on clothing; keep identical red crown, white plumage, black wing tips, long beak and long neck in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). The real calm bathhouse lounge from the supplied photo with beige walls, dark reclining chairs with pale cushions, a warm wood lattice ceiling and an ink landscape feature wall, blank of any text, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. The real calm bathhouse lounge from the supplied photo with beige walls, dark reclining chairs with pale cushions, a warm wood lattice ceiling and an ink landscape feature wall, blank of any text, vertical 9:16 composition. The red-crowned crane folds her wide white wings slowly and stands still before the ink landscape wall, lowering her long neck once to look at the pale cushions, then speaks two short gentle lines to the camera. Exactly one animal figure in the entire frame: Dandan the red-crowned crane; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Camera: Very slow steady push-in from the lounge chairs toward the standing crane. Dandan the red-crowned crane: a tall elegant red-crowned crane with clean white plumage, black secondary flight feathers and a black neck band, a bare bright red crown patch on top of the head, a long slender black-tipped beak, long thin black legs, a long graceful neck and exactly one pair of wide white wings, natural bird anatomy with a fully avian face, calm dignified expression; no human face, no human hands, no humanoid body, no extra heads, no extra wings, no extra legs, no horns, no feathers dyed other colours, no collar, no props, no lettering on clothing; keep identical red crown, white plumage, black wing tips, long beak and long neck in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same bright red crown, white plumage, black wing tips, long beak and long neck as the first frame; no human face, no humanoid body, no extra heads, no extra wings. Exactly one animal figure in the entire frame: Dandan the red-crowned crane; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Dandan, the red-crowned crane (clear calm gentle adult female Mandarin voice, unhurried and dignified, soft and appreciative) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 这面山水墙，安静 Then Dandan, the red-crowned crane (clear calm gentle adult female Mandarin voice, unhurried and dignified, calm and unhurried) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.4s: 收起翅膀，歇一歇 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: quiet lounge room tone and very soft distant water ambience, no voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+    },
+    {
+      "id": "shot_03",
+      "title": "池边与老周：慢慢泡",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262303,
+      "speaker": "丹丹（丹顶鹤） + 老周（懂行老客）",
+      "first_frame": "shot_03_firstframe.jpg",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_02",
+      "scene": "蓝色马赛克大浴池",
+      "lines": [
+        "这池水，蓝得好看",
+        "马赛克大浴池，慢慢泡"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "这池水，蓝得好看"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "马赛克大浴池，慢慢泡"
+        }
+      ],
+      "kf_prompt": "cinematic realistic talking-animal comedy with a consistent Dandan the red-crowned crane, vertical 9:16 composition, cool pale blue open sky and soft cloud light transitioning to warm amber bathhouse light and blue mosaic water, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Dandan the red-crowned crane: a tall elegant red-crowned crane with clean white plumage, black secondary flight feathers and a black neck band, a bare bright red crown patch on top of the head, a long slender black-tipped beak, long thin black legs, a long graceful neck and exactly one pair of wide white wings, natural bird anatomy with a fully avian face, calm dignified expression; no human face, no human hands, no humanoid body, no extra heads, no extra wings, no extra legs, no horns, no feathers dyed other colours, no collar, no props, no lettering on clothing; keep identical red crown, white plumage, black wing tips, long beak and long neck in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. The real blue mosaic pool hall from the supplied photo with a large blue mosaic pool, grey granite pool edge, pale wood ceiling with recessed downlights and soft steam, blank tiled walls, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. The real blue mosaic pool hall from the supplied photo with a large blue mosaic pool, grey granite pool edge, pale wood ceiling with recessed downlights and soft steam, blank tiled walls, vertical 9:16 composition. The crane dips the tip of her long beak toward the blue mosaic water and looks to Lao Zhou, who answers one short gentle line with a small sure nod; the crane asks one short line, both lips moving in sync, no one else in frame. Exactly two figures in the entire frame: Dandan the red-crowned crane and Lao Zhou the only human regular guest; no other people, no staff, no attendant, no third person, no background humans, no silhouettes. Camera: Slow settled medium two-shot at pool height, steam drifting across the frame. Dandan the red-crowned crane: a tall elegant red-crowned crane with clean white plumage, black secondary flight feathers and a black neck band, a bare bright red crown patch on top of the head, a long slender black-tipped beak, long thin black legs, a long graceful neck and exactly one pair of wide white wings, natural bird anatomy with a fully avian face, calm dignified expression; no human face, no human hands, no humanoid body, no extra heads, no extra wings, no extra legs, no horns, no feathers dyed other colours, no collar, no props, no lettering on clothing; keep identical red crown, white plumage, black wing tips, long beak and long neck in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing.  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same bright red crown, white plumage, black wing tips, long beak and long neck as the first frame; no human face, no humanoid body, no extra heads, no extra wings. Exactly two figures in the entire frame: Dandan the red-crowned crane and Lao Zhou the only human regular guest; no other people, no staff, no attendant, no third person, no background humans, no silhouettes. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Dandan, the red-crowned crane (clear calm gentle adult female Mandarin voice, unhurried and dignified, calm and appreciative) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 这池水，蓝得好看 Then Lao Zhou, the seasoned regular (warm low steady middle-aged male Mandarin voice, dry and matter-of-fact, warm low and reassuring) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.4s: 马赛克大浴池，慢慢泡 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: gentle warm water lapping and quiet pool hall room tone, no other voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+    },
+    {
+      "id": "shot_04",
+      "title": "暖木房与店员：扇形灯",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262304,
+      "speaker": "丹丹（丹顶鹤） + 店员",
+      "first_frame": "shot_04_firstframe.jpg",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_07",
+      "scene": "暖木 SPA 房 / 扇形灯",
+      "lines": [
+        "里头还有暖木房？",
+        "扇形灯下，安静些"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "里头还有暖木房？"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "扇形灯下，安静些"
+        }
+      ],
+      "kf_prompt": "cinematic realistic talking-animal comedy with a consistent Dandan the red-crowned crane, vertical 9:16 composition, cool pale blue open sky and soft cloud light transitioning to warm amber bathhouse light and blue mosaic water, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Dandan the red-crowned crane: a tall elegant red-crowned crane with clean white plumage, black secondary flight feathers and a black neck band, a bare bright red crown patch on top of the head, a long slender black-tipped beak, long thin black legs, a long graceful neck and exactly one pair of wide white wings, natural bird anatomy with a fully avian face, calm dignified expression; no human face, no human hands, no humanoid body, no extra heads, no extra wings, no extra legs, no horns, no feathers dyed other colours, no collar, no props, no lettering on clothing; keep identical red crown, white plumage, black wing tips, long beak and long neck in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform. The real warm wood-panelled SPA treatment room with one shell-shaped amber wall lamp, one massage bed with a dark cushion, soft golden light and plain blank walls, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. The real warm wood-panelled SPA treatment room with one shell-shaped amber wall lamp, one massage bed with a dark cushion, soft golden light and plain blank walls, vertical 9:16 composition. The crane bends her long neck slightly toward the amber shell lamp and asks one short line; the single front desk attendant gestures gently toward the warm wood room and replies one short line, then stays silent, only these two figures in frame. Exactly two figures in the entire frame: Dandan the red-crowned crane and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes. Camera: Tight over-the-shoulder close-up with a very slow lateral drift. Dandan the red-crowned crane: a tall elegant red-crowned crane with clean white plumage, black secondary flight feathers and a black neck band, a bare bright red crown patch on top of the head, a long slender black-tipped beak, long thin black legs, a long graceful neck and exactly one pair of wide white wings, natural bird anatomy with a fully avian face, calm dignified expression; no human face, no human hands, no humanoid body, no extra heads, no extra wings, no extra legs, no horns, no feathers dyed other colours, no collar, no props, no lettering on clothing; keep identical red crown, white plumage, black wing tips, long beak and long neck in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform.  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same bright red crown, white plumage, black wing tips, long beak and long neck as the first frame; no human face, no humanoid body, no extra heads, no extra wings. Exactly two figures in the entire frame: Dandan the red-crowned crane and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Dandan, the red-crowned crane (clear calm gentle adult female Mandarin voice, unhurried and dignified, gentle and curious) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 里头还有暖木房？ Then the front desk attendant (polite clear neutral young female Mandarin voice, polite clear and soft) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.4s: 扇形灯下，安静些 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: quiet warm room tone, no other voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+    },
+    {
+      "id": "shot_05",
+      "title": "池边静谧：飞得值",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262305,
+      "speaker": "丹丹（丹顶鹤）",
+      "first_frame": "shot_05_firstframe.jpg",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_02",
+      "scene": "蓝色马赛克大浴池 / 近景",
+      "lines": [
+        "翅膀都不想抬了",
+        "这趟，飞得值"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "翅膀都不想抬了"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "这趟，飞得值"
+        }
+      ],
+      "kf_prompt": "cinematic realistic talking-animal comedy with a consistent Dandan the red-crowned crane, vertical 9:16 composition, cool pale blue open sky and soft cloud light transitioning to warm amber bathhouse light and blue mosaic water, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Dandan the red-crowned crane: a tall elegant red-crowned crane with clean white plumage, black secondary flight feathers and a black neck band, a bare bright red crown patch on top of the head, a long slender black-tipped beak, long thin black legs, a long graceful neck and exactly one pair of wide white wings, natural bird anatomy with a fully avian face, calm dignified expression; no human face, no human hands, no humanoid body, no extra heads, no extra wings, no extra legs, no horns, no feathers dyed other colours, no collar, no props, no lettering on clothing; keep identical red crown, white plumage, black wing tips, long beak and long neck in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). The same real blue mosaic pool with steaming pale blue water, grey granite edge, pale tiled wall and soft recessed downlights, completely blank of text, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. The same real blue mosaic pool with steaming pale blue water, grey granite edge, pale tiled wall and soft recessed downlights, completely blank of text, vertical 9:16 composition. The crane stands perfectly still in the warm steam with her wings folded, lowers her long neck to rest almost parallel to the water, closes her eyes briefly and speaks two short calm lines. Exactly one animal figure in the entire frame: Dandan the red-crowned crane; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Camera: Very slow push-in on the crane head with steam drifting across the lens. Dandan the red-crowned crane: a tall elegant red-crowned crane with clean white plumage, black secondary flight feathers and a black neck band, a bare bright red crown patch on top of the head, a long slender black-tipped beak, long thin black legs, a long graceful neck and exactly one pair of wide white wings, natural bird anatomy with a fully avian face, calm dignified expression; no human face, no human hands, no humanoid body, no extra heads, no extra wings, no extra legs, no horns, no feathers dyed other colours, no collar, no props, no lettering on clothing; keep identical red crown, white plumage, black wing tips, long beak and long neck in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same bright red crown, white plumage, black wing tips, long beak and long neck as the first frame; no human face, no humanoid body, no extra heads, no extra wings. Exactly one animal figure in the entire frame: Dandan the red-crowned crane; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Dandan, the red-crowned crane (clear calm gentle adult female Mandarin voice, unhurried and dignified, deeply calm) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 翅膀都不想抬了 Then Dandan, the red-crowned crane (clear calm gentle adult female Mandarin voice, unhurried and dignified, soft satisfied and unhurried) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.4s: 这趟，飞得值 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: gentle warm water lapping and quiet pool hall room tone, no voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+    }
+  ],
+  "tail_subtitle": "顺风顺水 · 飞再远也要泡"
+}

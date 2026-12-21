@@ -1,0 +1,42 @@
+{
+  "clip": "D:\\video\\视频项目\\004_顺风顺水_悟空牛魔王快节奏版\\04_切片视频\\fast\\fast_03.mp4",
+  "model": "pipeline/_work/models/faster-whisper-medium",
+  "expected": [
+    "哎，比筋斗云还飘！",
+    "两百多，随时退，还能送兄弟。"
+  ],
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.4,
+      "text": "哎﹔比金斗云还飘﹔"
+    },
+    {
+      "start": 4.72,
+      "end": 8.52,
+      "text": "两百多﹔随时退﹔还能送兄弟。"
+    }
+  ],
+  "matches": [
+    {
+      "line": "哎，比筋斗云还飘！",
+      "matched": true,
+      "similarity": 0.857,
+      "segment": 0,
+      "start": 0.0,
+      "end": 2.4
+    },
+    {
+      "line": "两百多，随时退，还能送兄弟。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 1,
+      "start": 4.72,
+      "end": 8.52
+    }
+  ],
+  "extra": [],
+  "duration": 8.875,
+  "verdict": "pass",
+  "reasons": []
+}

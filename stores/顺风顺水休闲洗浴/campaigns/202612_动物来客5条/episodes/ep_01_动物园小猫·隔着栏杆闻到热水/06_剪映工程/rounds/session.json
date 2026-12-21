@@ -1,0 +1,22 @@
+{
+  "name": "顺风顺水休闲洗浴 · ep_01 动物园小猫·隔着栏杆闻到热水",
+  "tasks": [
+    {
+      "round": "r01",
+      "kind": "export",
+      "requestId": "aiv-e0f528-r01-export-1221153744-c520",
+      "taskId": "aiv-e0f528-r01-export-1221153744-c520",
+      "time": "2026-12-21T15:37:51",
+      "status": null,
+      "outcome": null,
+      "code": "window_not_ready",
+      "lastMessage": "",
+      "videoPath": null
+    }
+  ],
+  "exports": [],
+  "hostConversationId": "aiv-e0f528-202612211522",
+  "projectId": "E4A596BD-9418-446E-AF94-6907183641C7",
+  "projectName": "顺风顺水休闲洗浴 · ep_01 动物园小猫·隔着栏杆闻到热水 (1)",
+  "timelineId": "0E30D619-BF6E-4980-957F-01614B393ACA"
+}

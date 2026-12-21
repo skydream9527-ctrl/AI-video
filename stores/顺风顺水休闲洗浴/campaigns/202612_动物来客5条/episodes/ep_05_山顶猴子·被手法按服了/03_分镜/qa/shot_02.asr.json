@@ -1,0 +1,44 @@
+{
+  "clip": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_05_山顶猴子·被手法按服了\\04_切片视频\\shot_02.mp4",
+  "model": "pipeline/_work/asr_models/small",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.5,
+      "text": "顺着山路,快下去，"
+    },
+    {
+      "start": 2.5,
+      "end": 5.0,
+      "text": "两百多,试试看!"
+    }
+  ],
+  "expected": [
+    "顺着山路，快下去",
+    "两百多，试试看"
+  ],
+  "matches": [
+    {
+      "line": "顺着山路，快下去",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.0,
+      "end": 2.5
+    },
+    {
+      "line": "两百多，试试看",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 1,
+      "start": 2.5,
+      "end": 5.0
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.167
+}

@@ -1,0 +1,39 @@
+{
+  "clip": "D:\\video\\stores\\顺风顺水休闲洗浴\\campaigns\\202612_动物来客5条\\episodes\\ep_01_动物园小猫·隔着栏杆闻到热水\\04_切片视频\\shot_05.mp4",
+  "model": "pipeline/_work/asr_models/small",
+  "segments": [
+    {
+      "start": 0.14,
+      "end": 9.14,
+      "text": "这七十分钟， 值了， 跑完真不想走。"
+    }
+  ],
+  "expected": [
+    "这七十分钟，值了",
+    "泡完，真不想走"
+  ],
+  "matches": [
+    {
+      "line": "这七十分钟，值了",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.14,
+      "end": 4.986
+    },
+    {
+      "line": "泡完，真不想走",
+      "matched": true,
+      "similarity": 0.833,
+      "segment": 0,
+      "start": 5.678,
+      "end": 9.14
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.167
+}

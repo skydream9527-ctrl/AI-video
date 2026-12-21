@@ -1,0 +1,233 @@
+
+===== ep_01_动物园小猫·隔着栏杆闻到热水 · H3 出片 =====
+[cmd] pipeline/bridge.py run-project D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\05_ComfyUI工作流\shots.json --i2v --retry 1 --asr-model pipeline/_work/asr_models/small
+    [runlog] 机器 WIN-4090D，运行记录目录: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\05_ComfyUI工作流\runs\20261221_092857_WIN-4090D
+    [run-project] shots.json 校验通过（0 条提示）
+    [run-project] shot_01 第 1 次生成，seed 20262101
+    [run] 已提交 prompt_id=a04fb921-f4fc-4f8e-b4d1-0111941b1277
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\04_切片视频\shot_01_00009_.mp4 (2848313 bytes)
+    [run-project]   1.68–9.18  这热水味比罐头香,溜出去看看,就一趟。
+    [run-project] shot_02 第 1 次生成，seed 20262102
+    [run] 已提交 prompt_id=f9ab08b0-ac18-414c-91ce-01810851aed0
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\04_切片视频\shot_02_00011_.mp4 (2185008 bytes)
+    [run-project]   2.00–9.02  顺着水气走 准没错 下班就能去 正好。
+    [run-project] shot_03 第 1 次生成，seed 20262103
+    [run] 已提交 prompt_id=9ff10ee8-b901-491f-8635-7fa178f746c9
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\04_切片视频\shot_03_00015_.mp4 (2123400 bytes)
+    [run-project]   2.06–4.06  第一次来,怎么炮?
+    [run-project]   4.06–7.06  只人无事,大把了实习坏导。
+    [run-project]   7.06–10.06  七十分钟,交给我。
+    [run-project] shot_03 不通过：多出人声：3.77–7.06s「炮只人无事大把了实习坏导」
+    [run-project] shot_03 多出人声 → 已在 audio_prompt 追加静默强约束并换 seed
+    [run-project] shot_03 第 2 次生成，seed 20262104
+    [run] 已提交 prompt_id=d69d65d2-ff29-46e0-b267-197c771724b4
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\04_切片视频\shot_03_00016_.mp4 (1209871 bytes)
+    [run-project]   1.55–4.05  第一次来,怎么泡?
+    [run-project]   4.05–8.40  七十分钟,交给我。
+    [run-project] shot_04 第 1 次生成，seed 20262104
+    [run] 已提交 prompt_id=a5e4e654-40cd-4c04-8d87-a0d7660188d7
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\04_切片视频\shot_04_00003_.mp4 (1640740 bytes)
+    [run-project]   1.62–4.12  两百多，能退吗?
+    [run-project]   5.12–7.62  随时退，放心来。
+    [run-project] shot_05 第 1 次生成，seed 20262105
+    [run] 已提交 prompt_id=03265482-d58e-4cf5-b37b-6502af5bc251
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\04_切片视频\shot_05_00003_.mp4 (3199650 bytes)
+    [run-project]   0.14–9.14  这七十分钟， 值了， 跑完真不想走。
+    [speedup] shot_01.mp4 -> fast_01.mp4  factor=1.3  2970066 bytes
+    [run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\04_切片视频\fast\fast_01.mp4
+    [speedup] shot_02.mp4 -> fast_02.mp4  factor=1.3  2445652 bytes
+    [run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\04_切片视频\fast\fast_02.mp4
+    [speedup] shot_03.mp4 -> fast_03.mp4  factor=1.3  1521146 bytes
+    [run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\04_切片视频\fast\fast_03.mp4
+    [speedup] shot_04.mp4 -> fast_04.mp4  factor=1.3  1937985 bytes
+    [run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\04_切片视频\fast\fast_04.mp4
+    [speedup] shot_05.mp4 -> fast_05.mp4  factor=1.3  3278339 bytes
+    [run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\04_切片视频\fast\fast_05.mp4
+    [run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\05_ComfyUI工作流\shots.json
+    [runlog] 运行记录: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\05_ComfyUI工作流\runs\20261221_092857_WIN-4090D\run.json
+[cmd] pipeline/edit_plan.py D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\05_ComfyUI工作流\shots.json
+    [edit_plan] 成片约 41.38s，10 条字幕，4 轮（r01画面骨架 → r02字号校准 → r03字幕补齐 → r04BGM）-> D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_01_动物园小猫·隔着栏杆闻到热水\06_剪映工程\rounds
+===== ep_01_动物园小猫·隔着栏杆闻到热水 结束（完成）=====
+
+===== ep_02_沙漠狐狸·沙丘尽头有间澡堂 · H3 出片 =====
+[cmd] pipeline/bridge.py run-project D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\05_ComfyUI工作流\shots.json --i2v --retry 1 --asr-model pipeline/_work/asr_models/small
+    [runlog] 机器 WIN-4090D，运行记录目录: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\05_ComfyUI工作流\runs\20261221_094539_WIN-4090D
+    [run-project] shots.json 校验通过（0 条提示）
+    [run-project] shot_01 第 1 次生成，seed 20262201
+    [run] 已提交 prompt_id=c5d3e5ae-9b1b-4950-9a77-474f706eab5a
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\04_切片视频\shot_01_00010_.mp4 (3160433 bytes)
+    [run-project]   4.05–10.05  这风太干,受不了。门口有蒸汽,进去。
+    [run-project] shot_02 第 1 次生成，seed 20262202
+    [run] 已提交 prompt_id=e76aecd8-714d-4426-a397-a3b52b7c2ad3
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\04_切片视频\shot_02_00012_.mp4 (2196374 bytes)
+    [run-project]   4.85–9.85  沙子全沾身上了。先冲一冲,再去争。
+    [run-project] shot_03 第 1 次生成，seed 20262203
+    [run] 已提交 prompt_id=f1176484-77f1-4439-bc73-643d5aa03b7c
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\04_切片视频\shot_03_00017_.mp4 (1390321 bytes)
+    [run-project]   1.20–5.70  哪罪解罚?
+    [run-project]   5.70–7.70  桑拿汉征,坐一会儿。
+    [run-project] shot_03 不通过：缺句或含混：「哪儿最解乏」没有对上听写结果
+    [run-project] shot_03 缺句/含混 → 换 seed 重出
+    [run-project] shot_03 第 2 次生成，seed 20262204
+    [run] 已提交 prompt_id=4ec7c837-0042-4904-8846-cd56886c731d
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\04_切片视频\shot_03_00018_.mp4 (2774657 bytes)
+    [run-project]   2.16–4.16  哪儿最解乏?
+    [run-project]   4.16–8.82  桑拿汉征 坐一会儿。
+    [run-project] shot_04 第 1 次生成，seed 20262204
+    [run] 已提交 prompt_id=99766f07-8e3c-4f7f-ad92-fd92d68915bd
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\04_切片视频\shot_04_00004_.mp4 (1628194 bytes)
+    [run-project]   2.90–9.90  不合适能退吗? 随时退 放心 随时退 放心
+    [run-project] shot_04 不通过：多出人声：7.71–9.90s「随时退放心」
+    [run-project] shot_04 多出人声 → 已在 audio_prompt 追加静默强约束并换 seed
+    [run-project] shot_04 第 2 次生成，seed 20262205
+    [run] 已提交 prompt_id=9ebc1d52-a758-4a14-a9ce-0ebb2ef20755
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\04_切片视频\shot_04_00005_.mp4 (1279652 bytes)
+    [run-project]   1.23–7.53  早冒 或是吧﹐退﹐可﹐不合适能退吗﹐随时退﹐放心。
+    [run-project] shot_04 不通过：多出人声：1.23–3.68s「早冒或是吧退可」
+    [runlog] 运行记录（失败）: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_02_沙漠狐狸·沙丘尽头有间澡堂\05_ComfyUI工作流\runs\20261221_094539_WIN-4090D\run.json
+   [FAIL] [2026-12-21 09:48:22.076] [ctranslate2] [thread 493680] [warning] The compute type inferred from the saved model is float16, but the target device or backend do not support efficient float16 computation. The model weights have been automatically converted to use the float32 compute type instead.
+[run-project] shot_04 连续 2 次质检不合格，已停止；调整提示词后用 --only shot_04 重跑
+
+   本集出片未完成，剪映需求延后；修好失败段后重跑同一命令即可续跑
+===== ep_02_沙漠狐狸·沙丘尽头有间澡堂 结束（未完成）=====
+
+===== ep_03_丹顶鹤·落进蓝色马赛克 · H3 出片 =====
+[cmd] pipeline/bridge.py run-project D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\05_ComfyUI工作流\shots.json --i2v --retry 1 --asr-model pipeline/_work/asr_models/small
+    [runlog] 机器 WIN-4090D，运行记录目录: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\05_ComfyUI工作流\runs\20261221_100155_WIN-4090D
+    [run-project] shots.json 校验通过（0 条提示）
+    [run-project] shot_01 第 1 次生成，seed 20262301
+    [run] 已提交 prompt_id=9f5c4b21-e409-4fc7-aa88-497335f29d08
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\04_切片视频\shot_01_00011_.mp4 (2347529 bytes)
+    [run-project]   3.82–9.82  飞了三千里,累了,下面有股暖水气。
+    [run-project] shot_02 第 1 次生成，seed 20262302
+    [run] 已提交 prompt_id=e1f8cb1d-be8d-4e37-9226-39e37af7e0b7
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\04_切片视频\shot_02_00013_.mp4 (2276338 bytes)
+    [run-project]   0.14–9.49  这面山水墙,安静, 手起翅膀,歇一歇。
+    [run-project] shot_03 第 1 次生成，seed 20262303
+    [run] 已提交 prompt_id=ce22348e-5a70-4a0d-85b4-e33c64260da9
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\04_切片视频\shot_03_00019_.mp4 (3150944 bytes)
+    [run-project]   1.14–8.51  这池水蓝的好看,马塞克大雨池满满泡。
+    [run-project] shot_04 第 1 次生成，seed 20262304
+    [run] 已提交 prompt_id=7179132d-046c-40b3-92bb-b385e3aaf588
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\04_切片视频\shot_04_00006_.mp4 (2367713 bytes)
+    [run-project]   0.00–8.52  里头还有暖木房,善行登下,安静些。
+    [run-project] shot_05 第 1 次生成，seed 20262305
+    [run] 已提交 prompt_id=359da612-a379-484c-8d42-71a44b6bdd0f
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\04_切片视频\shot_05_00004_.mp4 (3850880 bytes)
+    [run-project]   0.05–9.90  翅膀都不想抬了﹐嘻嘻﹐这趟,非得值。
+    [speedup] shot_01.mp4 -> fast_01.mp4  factor=1.0  3214466 bytes
+    [run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\04_切片视频\fast\fast_01.mp4
+    [speedup] shot_02.mp4 -> fast_02.mp4  factor=1.0  3002791 bytes
+    [run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\04_切片视频\fast\fast_02.mp4
+    [speedup] shot_03.mp4 -> fast_03.mp4  factor=1.0  3721314 bytes
+    [run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\04_切片视频\fast\fast_03.mp4
+    [speedup] shot_04.mp4 -> fast_04.mp4  factor=1.0  3211218 bytes
+    [run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\04_切片视频\fast\fast_04.mp4
+    [speedup] shot_05.mp4 -> fast_05.mp4  factor=1.0  4755249 bytes
+    [run-project] 已变速并听写 D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\04_切片视频\fast\fast_05.mp4
+    [run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\05_ComfyUI工作流\shots.json
+    [runlog] 运行记录: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\05_ComfyUI工作流\runs\20261221_100155_WIN-4090D\run.json
+[cmd] pipeline/edit_plan.py D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\05_ComfyUI工作流\shots.json
+    [edit_plan] 成片约 53.04s，10 条字幕，4 轮（r01画面骨架 → r02字号校准 → r03字幕补齐 → r04BGM）-> D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_03_丹顶鹤·落进蓝色马赛克\06_剪映工程\rounds
+===== ep_03_丹顶鹤·落进蓝色马赛克 结束（完成）=====
+
+===== ep_04_土拨鼠·从地洞钻进洗漱区 · H3 出片 =====
+[cmd] pipeline/bridge.py run-project D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\05_ComfyUI工作流\shots.json --i2v --retry 1 --asr-model pipeline/_work/asr_models/small
+    [runlog] 机器 WIN-4090D，运行记录目录: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\05_ComfyUI工作流\runs\20261221_101556_WIN-4090D
+    [run-project] shots.json 校验通过（0 条提示）
+    [run-project] shot_01 第 1 次生成，seed 20262401
+    [run] 已提交 prompt_id=c09d5160-0b5c-439e-b5fa-4be852feca5a
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\04_切片视频\shot_01_00012_.mp4 (3810815 bytes)
+    [run-project]   1.39–8.88  下面太极喘不过气, 上头居然能洗澡。
+    [run-project] shot_02 第 1 次生成，seed 20262402
+    [run] 已提交 prompt_id=4ad9f313-ba8e-4928-96de-d4150774d1c4
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\04_切片视频\shot_02_00014_.mp4 (3895511 bytes)
+    [run-project]   0.50–5.50  一身土,得冲冲。
+    [run-project]   5.50–9.50  顺着这条路,走!
+    [run-project] shot_03 第 1 次生成，seed 20262403
+    [run] 已提交 prompt_id=b8514a21-02c7-4857-ac05-df96805bbdbb
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\04_切片视频\shot_03_00020_.mp4 (3332130 bytes)
+    [run-project]   0.00–7.00  扔地柜顺啊﹐更地柜在哪边﹐跟着我﹐跟着我,先放东西。
+    [run-project] shot_03 不通过：多出人声：0.00–1.67s「扔地柜顺啊」
+    [run-project] shot_03 不通过：多出人声：4.67–5.67s「跟着我」
+    [run-project] shot_03 多出人声 → 已在 audio_prompt 追加静默强约束并换 seed
+    [run-project] shot_03 第 2 次生成，seed 20262404
+    [run] 已提交 prompt_id=8143ad0c-80a3-435a-8967-6e60092605bb
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\04_切片视频\shot_03_00021_.mp4 (2941337 bytes)
+    [run-project]   0.18–3.18  更计贵在哪边?
+    [run-project]   3.18–5.18  跟着我 先放东西
+    [run-project]   5.18–7.18  周主啊 写脸病
+    [run-project]   7.18–10.18  我知证你个要地数 女生记步
+    [run-project] shot_03 不通过：多出人声：5.18–10.18s「周主啊写脸病我知证你个要地数女生记步」
+    [runlog] 运行记录（失败）: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_04_土拨鼠·从地洞钻进洗漱区\05_ComfyUI工作流\runs\20261221_101556_WIN-4090D\run.json
+   [FAIL] [2026-12-21 10:18:38.470] [ctranslate2] [thread 500648] [warning] The compute type inferred from the saved model is float16, but the target device or backend do not support efficient float16 computation. The model weights have been automatically converted to use the float32 compute type instead.
+[run-project] shot_03 连续 2 次质检不合格，已停止；调整提示词后用 --only shot_03 重跑
+
+   本集出片未完成，剪映需求延后；修好失败段后重跑同一命令即可续跑
+===== ep_04_土拨鼠·从地洞钻进洗漱区 结束（未完成）=====
+
+===== ep_05_山顶猴子·被手法按服了 · H3 出片 =====
+[cmd] pipeline/bridge.py run-project D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\05_ComfyUI工作流\shots.json --i2v --retry 1 --asr-model pipeline/_work/asr_models/small
+    [runlog] 机器 WIN-4090D，运行记录目录: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\05_ComfyUI工作流\runs\20261221_102709_WIN-4090D
+    [run-project] shots.json 校验通过（0 条提示）
+    [run-project] shot_01 第 1 次生成，seed 20262501
+    [run] 已提交 prompt_id=e93f39bc-9026-4ca2-accc-eee010eea333
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\shot_01_00013_.mp4 (2968403 bytes)
+    [run-project]   3.22–9.22  爬一天山,兼报废,听说下面能暗暗。
+    [run-project] shot_02 第 1 次生成，seed 20262502
+    [run] 已提交 prompt_id=509a93fc-e853-4297-b5fd-ccc9b413e5ec
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\shot_02_00015_.mp4 (3836893 bytes)
+    [run-project]   0.08–2.08  顺着山路,快下去!
+    [run-project]   2.08–4.08  两百多,试试看!
+    [run-project]   4.08–10.02  两百多,试试看!
+    [run-project] shot_02 不通过：多出人声：4.08–10.02s「两百多试试看」
+    [run-project] shot_02 多出人声 → 已在 audio_prompt 追加静默强约束并换 seed
+    [run-project] shot_02 第 2 次生成，seed 20262503
+    [run] 已提交 prompt_id=8a66eec2-e94a-4766-93d2-acd5af740087
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\shot_02_00016_.mp4 (4449433 bytes)
+    [run-project]   0.00–2.50  顺着山路,快下去，
+    [run-project]   2.50–5.00  两百多,试试看!
+    [run-project] shot_03 第 1 次生成，seed 20262503
+    [run] 已提交 prompt_id=feb3dc88-597e-4b43-b2d6-18d8aefbcee3
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\shot_03_00022_.mp4 (3007347 bytes)
+    [run-project]   1.49–4.49  这手法 谁教的?
+    [run-project] shot_03 不通过：缺句或含混：「一人一床一技师」没有对上听写结果
+    [run-project] shot_03 缺句/含混 → 换 seed 重出
+    [run-project] shot_03 第 2 次生成，seed 20262504
+    [run] 已提交 prompt_id=e01e86ef-b4cd-4b0b-ad23-b2864587c7c1
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\shot_03_00023_.mp4 (3025581 bytes)
+    [run-project]   2.19–4.69  这手法,谁教的?
+    [run-project]   4.69–9.69  喊那仙桃呀,一人一筹法,一人一床一计师。
+    [run-project] shot_03 不通过：多出人声：4.69–7.63s「喊那仙桃呀一人一筹法」
+    [runlog] 运行记录（失败）: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\05_ComfyUI工作流\runs\20261221_102709_WIN-4090D\run.json
+   [FAIL] [2026-12-21 10:29:51.692] [ctranslate2] [thread 503068] [warning] The compute type inferred from the saved model is float16, but the target device or backend do not support efficient float16 computation. The model weights have been automatically converted to use the float32 compute type instead.
+[run-project] shot_03 连续 2 次质检不合格，已停止；调整提示词后用 --only shot_03 重跑
+
+   本集出片未完成，剪映需求延后；修好失败段后重跑同一命令即可续跑
+===== ep_05_山顶猴子·被手法按服了 结束（未完成）=====

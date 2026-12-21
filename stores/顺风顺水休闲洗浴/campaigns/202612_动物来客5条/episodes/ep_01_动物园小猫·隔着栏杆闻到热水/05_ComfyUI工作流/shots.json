@@ -1,0 +1,220 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_01 动物园小猫·隔着栏杆闻到热水",
+  "version": "compiled-from-episode/v1",
+  "episode_id": "ep_01",
+  "narrative_template": "hook_first",
+  "require_storefront_opening": false,
+  "fact_guardrails": {
+    "confirmed_facts": [
+      "店名：顺风顺水休闲洗浴",
+      "70 分钟云舒意境 SPA（主商品/服务）",
+      "男士浴资含泡澡",
+      "专业技师手法（一人一床一技师）",
+      "蓝色马赛克大浴池",
+      "暖木 SPA 房与扇形灯",
+      "搓澡/按摩床",
+      "桑拿汗蒸",
+      "更衣柜与洗漱区",
+      "休息大厅山水墙",
+      "两百多",
+      "随时退",
+      "过期不怕",
+      "能送兄弟",
+      "团购",
+      "下班就能去",
+      "去了舍不得走"
+    ],
+    "forbidden_claims": [
+      "24小时营业",
+      "免费停车",
+      "全场五折",
+      "包治百病",
+      "祖传秘方",
+      "连锁加盟",
+      "充值返现",
+      "医保可用",
+      "五星级",
+      "米其林"
+    ],
+    "note": "仅可使用门店实拍、用户提供信息及已确认卖点；严禁编造地址、电话、营业时间或未核实价格优惠。"
+  },
+  "spec": {
+    "width": 544,
+    "height": 960,
+    "fps": 24,
+    "frames": 243,
+    "seconds": 10.125,
+    "steps": 6,
+    "scheduler": "simple",
+    "sampler": "res_multistep",
+    "diffusion_model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "text_encoder": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "video_vae": "minimax_h3_video_vae_int8_convrot.safetensors",
+    "audio_vae": "minimax_h3_audio_vae_fp32.safetensors",
+    "turbo_lora": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors"
+  },
+  "speedup": {
+    "factor": 1.3,
+    "tool": "pipeline/local_speedup.py",
+    "method": "setpts=PTS/1.3 + atempo=1.3 (pitch-preserving) + scale to 720x1280"
+  },
+  "style": "cinematic realistic talking-animal comedy with a consistent Mizi the zoo kitten, vertical 9:16 composition, soft daytime zoo greens and pale concrete paths transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark",
+  "characters": {
+    "zoo_cat": "Mizi the zoo kitten: a small slender young silver-grey tabby cat with short soft fur, narrow dark tabby stripes, large round amber eyes, a small pink nose, upright triangular ears and exactly one long thin striped tail, natural quadrupedal cat anatomy with a fully feline face and soft paws, calm curious expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical silver tabby fur pattern, amber eyes, ear shape and single striped tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).",
+    "regular_guest": "Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing.",
+    "front_desk": "Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform."
+  },
+  "dialogue_style": "Natural relaxed conversational Mandarin pace with crisp articulation, warm friendly tone, every Chinese syllable pronounced clearly, no slurring.",
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "笼舍边：这热水味",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262101,
+      "speaker": "咪仔（动物园小猫）",
+      "first_frame": "shot_01_firstframe.jpg",
+      "first_frame_mode": "comfy_t2i",
+      "ref_photo_id": "",
+      "scene": "动物园笼舍旁 / 清晨",
+      "lines": [
+        "这热水味，比罐头香",
+        "溜出去看看，就一趟"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "这热水味，比罐头香"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "溜出去看看，就一趟"
+        }
+      ],
+      "kf_prompt": "cinematic realistic talking-animal comedy with a consistent Mizi the zoo kitten, vertical 9:16 composition, soft daytime zoo greens and pale concrete paths transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Mizi the zoo kitten: a small slender young silver-grey tabby cat with short soft fur, narrow dark tabby stripes, large round amber eyes, a small pink nose, upright triangular ears and exactly one long thin striped tail, natural quadrupedal cat anatomy with a fully feline face and soft paws, calm curious expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical silver tabby fur pattern, amber eyes, ear shape and single striped tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). A quiet zoo enclosure edge at soft morning light with low pale concrete kerb, green shrub border and an empty service path, no people, no text boards, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. A quiet zoo enclosure edge at soft morning light with low pale concrete kerb, green shrub border and an empty service path, no people, no text boards, vertical 9:16 composition. The single silver tabby kitten sits on the pale kerb, lifts her muzzle and sniffs the warm drifting steam, ears turning toward the path, then speaks two short lines directly to the camera with bright playful curiosity. Exactly one animal figure in the entire frame: Mizi the zoo kitten; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Camera: Slow low push-in on the kitten face, shrub leaves drifting slightly in the foreground. Mizi the zoo kitten: a small slender young silver-grey tabby cat with short soft fur, narrow dark tabby stripes, large round amber eyes, a small pink nose, upright triangular ears and exactly one long thin striped tail, natural quadrupedal cat anatomy with a fully feline face and soft paws, calm curious expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical silver tabby fur pattern, amber eyes, ear shape and single striped tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same silver tabby fur, amber eyes, upright ears and single striped tail as the first frame; no human face, no humanoid body, no extra tails, no collar. Exactly one animal figure in the entire frame: Mizi the zoo kitten; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Mizi, the zoo kitten (bright soft high young female Mandarin voice, playful and clear, bright playful curiosity) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 这热水味，比罐头香 Then Mizi, the zoo kitten (bright soft high young female Mandarin voice, playful and clear, mischievous and clear) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.4s: 溜出去看看，就一趟 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: quiet zoo birds far away and soft breeze through shrubs, no voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+    },
+    {
+      "id": "shot_02",
+      "title": "循着水汽：下班就能去",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262102,
+      "speaker": "咪仔（动物园小猫）",
+      "first_frame": "shot_02_firstframe.jpg",
+      "first_frame_mode": "comfy_t2i",
+      "ref_photo_id": "",
+      "scene": "街边人行道 / 无字",
+      "lines": [
+        "顺着水汽走，准没错",
+        "下班就能去，正好"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "顺着水汽走，准没错"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "下班就能去，正好"
+        }
+      ],
+      "kf_prompt": "cinematic realistic talking-animal comedy with a consistent Mizi the zoo kitten, vertical 9:16 composition, soft daytime zoo greens and pale concrete paths transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Mizi the zoo kitten: a small slender young silver-grey tabby cat with short soft fur, narrow dark tabby stripes, large round amber eyes, a small pink nose, upright triangular ears and exactly one long thin striped tail, natural quadrupedal cat anatomy with a fully feline face and soft paws, calm curious expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical silver tabby fur pattern, amber eyes, ear shape and single striped tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). A clean empty pavement at warm late afternoon with a blank pale wall, soft amber light and a faint ribbon of steam drifting past, no signs, no screens, no people, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. A clean empty pavement at warm late afternoon with a blank pale wall, soft amber light and a faint ribbon of steam drifting past, no signs, no screens, no people, vertical 9:16 composition. The same silver tabby kitten trots along the empty pavement following the faint steam, her single striped tail held upright, pausing once to glance back at the camera and speak two short lines. Exactly one animal figure in the entire frame: Mizi the zoo kitten; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Camera: Low steady rear tracking shot following the kitten toward the warm doorway. Mizi the zoo kitten: a small slender young silver-grey tabby cat with short soft fur, narrow dark tabby stripes, large round amber eyes, a small pink nose, upright triangular ears and exactly one long thin striped tail, natural quadrupedal cat anatomy with a fully feline face and soft paws, calm curious expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical silver tabby fur pattern, amber eyes, ear shape and single striped tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same silver tabby fur, amber eyes, upright ears and single striped tail as the first frame; no human face, no humanoid body, no extra tails, no collar. Exactly one animal figure in the entire frame: Mizi the zoo kitten; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Mizi, the zoo kitten (bright soft high young female Mandarin voice, playful and clear, confident and light) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 顺着水汽走，准没错 Then Mizi, the zoo kitten (bright soft high young female Mandarin voice, playful and clear, pleased and clear) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.4s: 下班就能去，正好 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: soft footsteps on pavement and distant city hum, no voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+    },
+    {
+      "id": "shot_03",
+      "title": "门口接应：老周讲七十分钟",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262104,
+      "speaker": "咪仔（动物园小猫） + 老周（懂行老客）",
+      "first_frame": "shot_03_firstframe.jpg",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_05",
+      "scene": "暖木前台大堂",
+      "lines": [
+        "第一次来，怎么泡",
+        "七十分钟，交给我"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "第一次来，怎么泡"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "七十分钟，交给我"
+        }
+      ],
+      "kf_prompt": "cinematic realistic talking-animal comedy with a consistent Mizi the zoo kitten, vertical 9:16 composition, soft daytime zoo greens and pale concrete paths transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Mizi the zoo kitten: a small slender young silver-grey tabby cat with short soft fur, narrow dark tabby stripes, large round amber eyes, a small pink nose, upright triangular ears and exactly one long thin striped tail, natural quadrupedal cat anatomy with a fully feline face and soft paws, calm curious expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical silver tabby fur pattern, amber eyes, ear shape and single striped tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. The real warm contemporary bathhouse lobby from the supplied photo, pale wood lattice ceiling, beige stone front desk, warm amber wall lamps and blank landscape artwork, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. The real warm contemporary bathhouse lobby from the supplied photo, pale wood lattice ceiling, beige stone front desk, warm amber wall lamps and blank landscape artwork, vertical 9:16 composition. The silver tabby kitten hops lightly onto the near edge of the beige stone desk and looks up at Lao Zhou, who turns with a knowing smile and answers; the kitten asks one short line and Lao Zhou replies one short line, both lips moving naturally in sync, no one else in frame. Exactly two figures in the entire frame: Mizi the zoo kitten and Lao Zhou the only human regular guest; no other people, no staff, no attendant, no third person, no background humans, no silhouettes. Camera: Steady eye-level medium two-shot with a very slow drift toward the two faces. Mizi the zoo kitten: a small slender young silver-grey tabby cat with short soft fur, narrow dark tabby stripes, large round amber eyes, a small pink nose, upright triangular ears and exactly one long thin striped tail, natural quadrupedal cat anatomy with a fully feline face and soft paws, calm curious expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical silver tabby fur pattern, amber eyes, ear shape and single striped tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing.  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same silver tabby fur, amber eyes, upright ears and single striped tail as the first frame; no human face, no humanoid body, no extra tails, no collar. Exactly two figures in the entire frame: Mizi the zoo kitten and Lao Zhou the only human regular guest; no other people, no staff, no attendant, no third person, no background humans, no silhouettes. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Mizi, the zoo kitten (bright soft high young female Mandarin voice, playful and clear, curious and polite) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 第一次来，怎么泡 Then Lao Zhou, the seasoned regular (warm low steady middle-aged male Mandarin voice, dry and matter-of-fact, warm low and reassuring) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.4s: 七十分钟，交给我 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: quiet lobby room tone and faint distant water sound, no other voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing.\nABSOLUTE COMPLETE SILENCE between and after the spoken lines. No mumbling, no gibberish, no extra words, no third voice, no whispering.",
+      "failed_seeds": [
+        20262103
+      ],
+      "revision": "质检不合格，第 1 次重出（多出人声 → 已在 audio_prompt 追加静默强约束并换 seed），seed 改为 20262104"
+    },
+    {
+      "id": "shot_04",
+      "title": "前台一问一答：随时退",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262104,
+      "speaker": "咪仔（动物园小猫） + 店员",
+      "first_frame": "shot_04_firstframe.jpg",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_05",
+      "scene": "暖木前台大堂 / 近景",
+      "lines": [
+        "两百多，能退吗",
+        "随时退，放心来"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "两百多，能退吗"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "随时退，放心来"
+        }
+      ],
+      "kf_prompt": "cinematic realistic talking-animal comedy with a consistent Mizi the zoo kitten, vertical 9:16 composition, soft daytime zoo greens and pale concrete paths transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Mizi the zoo kitten: a small slender young silver-grey tabby cat with short soft fur, narrow dark tabby stripes, large round amber eyes, a small pink nose, upright triangular ears and exactly one long thin striped tail, natural quadrupedal cat anatomy with a fully feline face and soft paws, calm curious expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical silver tabby fur pattern, amber eyes, ear shape and single striped tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform. The same real warm contemporary bathhouse lobby front desk, pale wood lattice ceiling, beige stone counter, warm amber wall lamp and completely blank wall, no readable screens, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. The same real warm contemporary bathhouse lobby front desk, pale wood lattice ceiling, beige stone counter, warm amber wall lamp and completely blank wall, no readable screens, vertical 9:16 composition. The kitten looks up from the counter and asks one short line; the single front desk attendant in the dark charcoal uniform bends slightly with a polite nod and replies one short line with a closed-mouth smile afterwards, only these two figures in frame. Exactly two figures in the entire frame: Mizi the zoo kitten and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes. Camera: Tight over-the-shoulder close-up with a slow lateral drift keeping both faces large. Mizi the zoo kitten: a small slender young silver-grey tabby cat with short soft fur, narrow dark tabby stripes, large round amber eyes, a small pink nose, upright triangular ears and exactly one long thin striped tail, natural quadrupedal cat anatomy with a fully feline face and soft paws, calm curious expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical silver tabby fur pattern, amber eyes, ear shape and single striped tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform.  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same silver tabby fur, amber eyes, upright ears and single striped tail as the first frame; no human face, no humanoid body, no extra tails, no collar. Exactly two figures in the entire frame: Mizi the zoo kitten and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Mizi, the zoo kitten (bright soft high young female Mandarin voice, playful and clear, slightly cautious) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 两百多，能退吗 Then the front desk attendant (polite clear neutral young female Mandarin voice, polite clear and neutral) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.4s: 随时退，放心来 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: quiet lobby room tone and soft paper rustle, no other voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+    },
+    {
+      "id": "shot_05",
+      "title": "暖木 SPA 房：值了",
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262105,
+      "speaker": "咪仔（动物园小猫）",
+      "first_frame": "shot_05_firstframe.jpg",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_07",
+      "scene": "暖木 SPA 房 / 扇形灯",
+      "lines": [
+        "这七十分钟，值了",
+        "泡完，真不想走"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "这七十分钟，值了"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "泡完，真不想走"
+        }
+      ],
+      "kf_prompt": "cinematic realistic talking-animal comedy with a consistent Mizi the zoo kitten, vertical 9:16 composition, soft daytime zoo greens and pale concrete paths transitioning to warm amber bathhouse light, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no subtitles, no captions, no watermark. Mizi the zoo kitten: a small slender young silver-grey tabby cat with short soft fur, narrow dark tabby stripes, large round amber eyes, a small pink nose, upright triangular ears and exactly one long thin striped tail, natural quadrupedal cat anatomy with a fully feline face and soft paws, calm curious expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical silver tabby fur pattern, amber eyes, ear shape and single striped tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse). The real warm wood-panelled SPA treatment room with one shell-shaped amber wall lamp, one massage bed with a dark cushion, soft golden light and plain blank walls, vertical 9:16 composition",
+      "motion_prompt": "One single continuous 10-second take, no cuts, no dissolves. The real warm wood-panelled SPA treatment room with one shell-shaped amber wall lamp, one massage bed with a dark cushion, soft golden light and plain blank walls, vertical 9:16 composition. The silver tabby kitten curls contentedly on the dark cushion under the warm amber lamp, kneads once with her front paws, half closes her amber eyes and speaks two short lines directly to the camera with deep relaxation. Exactly one animal figure in the entire frame: Mizi the zoo kitten; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Camera: Very slow push-in on the kitten face, warm lamp glow steady in the background. Mizi the zoo kitten: a small slender young silver-grey tabby cat with short soft fur, narrow dark tabby stripes, large round amber eyes, a small pink nose, upright triangular ears and exactly one long thin striped tail, natural quadrupedal cat anatomy with a fully feline face and soft paws, calm curious expression; no human face, no human hands, no humanoid body, no extra tails, no extra limbs, no wings, no horns, no collar, no props, no lettering on clothing; keep identical silver tabby fur pattern, amber eyes, ear shape and single striped tail in every shot; wardrobe follows the scene (a plain light grey cotton bathrobe draped over the back after entering the bathhouse).  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same silver tabby fur, amber eyes, upright ears and single striped tail as the first frame; no human face, no humanoid body, no extra tails, no collar. Exactly one animal figure in the entire frame: Mizi the zoo kitten; no other animals, no humans, no staff, no attendant, no background humans, no silhouettes, no reflections of people. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
+      "audio_prompt": "Audio: Mizi, the zoo kitten (bright soft high young female Mandarin voice, playful and clear, deeply satisfied) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.6s and finishing before 3.0s: 这七十分钟，值了 Then Mizi, the zoo kitten (bright soft high young female Mandarin voice, playful and clear, soft comic reluctance) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 3.8s and finishing before 6.4s: 泡完，真不想走 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: quiet warm room tone and very soft distant water ambience, no voices. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing."
+    }
+  ],
+  "tail_subtitle": "顺风顺水 · 小猫都来泡"
+}

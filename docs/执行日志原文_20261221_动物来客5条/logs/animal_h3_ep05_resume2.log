@@ -1,0 +1,41 @@
+
+===== ep_05_山顶猴子·被手法按服了 · H3 出片 =====
+[cmd] pipeline/bridge.py run-project D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\05_ComfyUI工作流\shots.json --i2v --retry 2 --asr-model pipeline/_work/asr_models/small
+    [runlog] 机器 WIN-4090D，运行记录目录: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\05_ComfyUI工作流\runs\20261221_144003_WIN-4090D
+    [run-project] shots.json 校验通过（0 条提示）
+    [run-project] shot_01 已通过质检，跳过（--force 可重出）
+    [run-project] shot_02 已通过质检，跳过（--force 可重出）
+    [run-project] shot_03 旧片重判仍不通过（多出人声：2.00–8.88s「诶娘妹眼儿啊这手法正人计到位一人一床计」）；多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏
+    [run-project] shot_03 seed 20262510 已判不合格过，顺延到 20262511
+    [run-project] shot_03 第 1 次生成，seed 20262511
+    [run] 已提交 prompt_id=15bfb919-d37f-4427-a352-bf2dfe402b9f
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\shot_03_00032_.mp4 (2928305 bytes)
+    [run-project]   0.00–2.00  既失到位，
+    [run-project]   2.00–5.00  这手法谁教的?
+    [run-project]   5.00–7.00  舒适啊，
+    [run-project]   7.00–10.00  既失到位，
+    [run-project] shot_03 不通过：多出人声：0.00–2.00s「既失到位」
+    [run-project] shot_03 不通过：多出人声：5.00–8.50s「舒适啊既失」
+    [run-project] shot_03 多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏
+    [run-project] shot_03 第 2 次生成，seed 20262512
+    [run] 已提交 prompt_id=c5f62ec7-727e-4b34-9a09-e79c62da82e7
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\shot_03_00033_.mp4 (2754245 bytes)
+    [run-project]   0.85–3.85  技师法 心 到 位
+    [run-project]   3.85–6.85  这手法 谁教的?
+    [run-project]   6.85–10.19  技师 到 位
+    [run-project] shot_03 不通过：多出人声：0.85–3.85s「技师法心到位」
+    [run-project] shot_03 多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏
+    [run-project] shot_03 第 3 次生成，seed 20262513
+    [run] 已提交 prompt_id=e3595942-89a9-49b0-aa0a-9ed90393d4b4
+    [run] 状态: success
+    [run] 产物: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\04_切片视频\shot_03_00034_.mp4 (2806823 bytes)
+    [run-project]   0.00–9.70  既失到位，这手法谁教的，既失到位。
+    [run-project] shot_03 不通过：多出人声：0.00–2.77s「既失到位」
+    [runlog] 运行记录（失败）: D:\video\stores\顺风顺水休闲洗浴\campaigns\202612_动物来客5条\episodes\ep_05_山顶猴子·被手法按服了\05_ComfyUI工作流\runs\20261221_144003_WIN-4090D\run.json
+   [FAIL] [2026-12-21 14:42:47.357] [ctranslate2] [thread 560184] [warning] The compute type inferred from the saved model is float16, but the target device or backend do not support efficient float16 computation. The model weights have been automatically converted to use the float32 compute type instead.
+[run-project] shot_03 连续 3 次质检不合格，已停止；调整提示词后用 --only shot_03 重跑
+
+   本集出片未完成，剪映需求延后；修好失败段后重跑同一命令即可续跑
+===== ep_05_山顶猴子·被手法按服了 结束（未完成）=====

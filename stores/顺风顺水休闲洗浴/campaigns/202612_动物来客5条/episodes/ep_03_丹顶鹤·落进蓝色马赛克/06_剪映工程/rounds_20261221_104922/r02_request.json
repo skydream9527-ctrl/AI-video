@@ -1,0 +1,39 @@
+{
+  "round": "r02",
+  "title": "字号校准",
+  "mode": "followup",
+  "name": "顺风顺水休闲洗浴 · ep_03 丹顶鹤·落进蓝色马赛克",
+  "prompt_file": "r02_字号校准.md",
+  "attachments": [],
+  "export_title": "ep_03_丹顶鹤·落进蓝色马赛克_r02",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 53.04,
+    "transitions": [
+      10.208,
+      20.416,
+      30.624,
+      40.832
+    ],
+    "tail": {
+      "start": 51.04,
+      "end": 53.04
+    },
+    "subtitles": [
+      {
+        "start": 3.66,
+        "end": 7.06,
+        "text": "飞了三千里，累了"
+      },
+      {
+        "start": 24.61,
+        "end": 29.156,
+        "text": "马赛克大浴池，／慢慢泡"
+      }
+    ],
+    "tail_subtitle": null,
+    "bgm": false
+  }
+}
