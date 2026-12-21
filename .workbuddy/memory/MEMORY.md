@@ -72,3 +72,17 @@
   duplicate characters / alien face on human characters；多 seed 候选目视挑图（每格约 3s）最省卡。
 - `run-project` 因某段连续质检失败异常退出时，变速阶段不会执行，fast 段会滞后于源片；
   用 `pipeline/_work/refresh_fast.py <镜头序号...>` 补跑（speed_up + qa_shot.run 同源）。
+
+## H3 提示词铁律（2026-12-21 ep_05 shot_03 累计 11 seed 失败后确立，全局适用）
+
+- **`audio_prompt` 中每句中文台词只能出现一次**。H3 会把提示词里出现的中文串当作要念的词块，
+  出现几次就念几次：前置规则里写了 `...4 Chinese characters 手法到家`，第二句就被念两遍、
+  台词顺序打乱，换 seed / 拉长静默 / 改台词都无效。规则与音色描述一律用英文，
+  中文台词只在各自的 `speaks ... : <台词>` 处出现一次。检查方法：统计中文串在
+  `kf_prompt + motion_prompt + audio_prompt` 拼成的总 prompt 中出现次数。
+- 剪映 Agent 不可用时的合规降级：`pipeline/_work/local_finish_animal.py` 用两份 ffmpeg 能力互补
+  （剪映版 `xfade` 叠化拼接、bilibili 版 libass 烧字幕 + 混音 + `libx264`），
+  只用变速后 fast 段 + `fast_XX.asr.json` 实测时间轴（叠化段偏移 0/-0.15/-0.30/-0.45/-0.60s），
+  ASS `Fontsize=100` + `ScaleX=70` + `MarginV=230` 才够验收行高 ≥60px。
+- 完整复盘见 `docs/执行全过程日志_20261221_动物来客5条.md`，日志原文与脚本快照见
+  `docs/执行日志原文_20261221_动物来客5条/`。
