@@ -78,9 +78,12 @@ H3 生成段**不配字幕、不配 BGM**，字幕与一条连续 BGM 只在剪�
 2. 运行 `campaign.py scaffold-episodes <campaign_plan.json>` 生成各集目录与 `episode.json` 骨架；
 3. 逐集（优先先做 Pilot 集，再补齐其余集）填写 `episode.json`：每镜写清场景、台词（`dialogues`：说话人/台词/起止时间/语气，单句 ≤12~14 字）、可见动作（`visual_action`）、运镜（`camera_move`）、首帧模式（`first_frame_mode`：`photo_crop` / `comfy_i2i` / `comfy_t2i`）与实拍参考图（`ref_photo_id`）；
 4. 运行 `campaign.py compile <episode.json>`（或 `compile-all`），**一键自动编译**出：
-   - `05_ComfyUI工作流/shots.json`（并自动跑 `check_shots.py` 含事实边界与模板校验）；
+   - `05_ComfyUI工作流/shots.json`（顶部带 `compiled_from` 来源哈希；自动跑 `check_shots.py` 与规则包 `pipeline/rules.py`：每句中文台词在总 prompt 恰好出现 1 次、句间静默 <0.8s 拦截 / <1.4s 提示、声明 `cast_ids` 的镜头必须有一致的人数锚（缺了编译器自动补进 motion））；
    - `02_剧情卡/story_cards.json`（紧凑网格等于本集镜头数，支持 1~16，省本地生图时间）；
    - `审阅单.md`（交用户完成 **Gate 3 抽检**）。
+   - **有 error 时不写任何文件**，旧产物保持可用；规则清单：`python pipeline/rules.py list --md`。
+5. **修复一律写进 `episode.json` 对应镜头的 `overrides`，不要改 `shots.json`**（重编译会被拒绝或覆盖）。可用字段：`audio_rules_en`（prepend，严格音频规则置顶）、`kf_extra_en`、`motion_extra_en`、`negative_extra`、`dialogue_timing`（`[{"line":2,"start_s":4.0,"end_s":7.2}]`）、`denoise`、`seed_start`；每条必须写 `reason`（可加 `incident` 事故号），英文字段不得含中文。说明见 `pipeline/overrides.py`，实例见动物来客 ep_02 / ep_04 / ep_05。
+   - 旧 `shots.json` 有不在 episode.json 里的改动时 compile 会停下并列出改动；确认可丢弃才加 `--force`（先备份为 `shots_<时间>.bak.json`）。
 
 ### Stage 3｜本地 ComfyUI 首帧生成与场景融合（零云端额度）
 按每镜的 `first_frame_mode` 自动分流，全部在本地 Windows（ComfyUI + ffmpeg）完成：
@@ -106,7 +109,9 @@ python pipeline/bridge.py run-project <ep>/05_ComfyUI工作流/shots.json --i2v
 # 听写默认 CPU，3080 12GB 与 4090D 24GB 共用同一条命令；需要改设备时再加 --asr-device
 ```
 - 自动完成：上传首帧 → H3 串行出片 → VAD+全局字符对齐 ASR 质检 → 失败按原因分流（多出人声强化静默约束再换 seed）→ 按本集 `speedup.factor` 变速并统一 720×1280 → 变速后二次 ASR 对齐 → 落盘 `run.json` 与通过版 `*_sheet.jpg`。
-- 续跑更省卡：判不合格的 seed 记入 `shots.json` 的 `failed_seeds`，下次自动顺延，不会再用同一 seed 重出同一条坏片；旧片 + 旧听写都在时先用当前质检算法重判（不耗 GPU），通过就不重出。
+- **运行只写 `<ep>/state.json`，不再回写 `shots.json`**：每次尝试的 seed / 质检结论 / 静默加强、选中的 seed、片子哈希、变速记录都在账本里；新 seed = 编译 seed（没试过时）或「已试最大 seed + 1」，不会重出同一条坏片；旧 `failed_seeds` 会自动迁入账本。
+- **单镜失败不再中断整集**：连续不合格 / 首帧缺失 / 没产出的镜头记账后继续下一镜，结束时退出码 **5** 并列出失败镜头与原因（0 = 全部完成）；按原因写 override → 重编译 → `--only <镜头>` 重跑。
+- 续跑更省卡：已通过且听写哈希与片子一致的镜头跳过；旧片 + 旧听写都在时先用当前质检算法重判（不耗 GPU），通过就不重出；变速段按源片哈希判断是否需要重做（不看文件修改时间）。
 - 随时运行 `python pipeline/campaign.py status <campaign_plan.json>` 查看整批 10~20 条的全局进度看板。
 
 ### Stage 5｜剪映分轮剪辑 + 每轮导出验收
@@ -130,9 +135,17 @@ python pipeline/bridge.py run-project <ep>/05_ComfyUI工作流/shots.json --i2v
 
 ---
 
-## 单条快捷模式（兼容旧项目）
+## 单条模式（与批量的集同一套代码）
 
-若只需要快速制作单条独立视频（不建多条战役），仍可沿用 `pipeline/flow.py init / ingest / status` + `docs/单条视频生产框架_v2.md`，现有 `视频项目/001~004` 与全部底层命令完全兼容。
+- 复用已建档门店做单条：`python pipeline/flow.py init 视频项目/<名称> --store stores/<门店>`，写出 `project.json`（`store_ref`）与 `episode.json` 骨架，之后 `campaign.py compile <项目>/episode.json` → Stage 3~5 命令照常；门店照片 / BGM / 尾卡经 `store_ref` 自动找到。
+- 独立单条也可把 `store_profile.json` + `cast_bible.json` 直接放项目目录。
+- 旧项目 `视频项目/001~004`（只有手写 `shots.json`）走兼容路径，`run-project` / `edit_plan` 照常可用，不迁移。
+
+## 改动验证（工作流有任何改动都按此顺序，T2 不过不上真实战役）
+
+1. **T0 Mac 单测**：`python -m unittest discover -s tests` 全过（含动物来客 5 集重编译逐字重现生产提示词）；
+2. **T1 4090D 无 GPU 回放**：对已有产物的集重跑编译 / `edit_plan`，ASR 用缓存；
+3. **T2 4090D 回归样片**：全量跑 `视频项目/T01_回归样片`（3 镜覆盖 photo_crop / comfy_i2i / comfy_t2i，固定 seed，参数见其 `project.json` 的 `regression.run_project_args`），跑到 `edit_plan` 为止；首跑 `python pipeline/baseline.py capture 视频项目/T01_回归样片` 生成基线，之后每次 `baseline.py compare`，退出码 1 = 有回退（基线通过的镜头现在失败、字幕重叠、run 非 success），其余差异要能解释。
 
 ## 配套参考资料
 

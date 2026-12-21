@@ -20,9 +20,17 @@ ComfyUI（MiniMax H3 音视频联合生成）+ 剪映专业版（MCP 自动化�
 ```
 pipeline/
   store_intake.py      # 门店资产入库与视觉建档（Stage 0：init/ingest/validate/summary，产出 store_profile.json 与 cast_bible.json）
-  campaign.py          # 10~20 条战役批量策划、防同质化校验、总企划表渲染、单集编译（episode.json → shots.json + story_cards.json + 审阅单.md）与进度看板
+  campaign.py          # 10~20 条战役批量策划、防同质化校验、总企划表渲染、进度看板；compile / compile-all 命令入口
+  campaign_common.py   # 战役与编译共用：叙事模板、节奏档位、episode.json 骨架、JSON 读写
+  episode_compiler.py  # 单集编译（episode.json → shots.json + story_cards.json + 审阅单.md）：应用 overrides → 跑全部规则 → 无 error 才写
+  overrides.py         # episode.json 镜头级 overrides（修复写在创意源里，重编译不丢；每条必须带 reason）
+  provenance.py        # 编译产物来源哈希 compiled_from + 防手改（旧 shots.json 有额外改动时拒绝覆盖，--force 先备份）
+  rules.py             # 规则即代码：R-H3-01 台词恰好一次 / R-H3-02 句间静默 / R-H3-05 人数锚 / R-IMG-01 生图正向无否定 / R-SUB-01 字幕不重叠；list --md、scan
+  state.py             # 执行账本 <集>/state.json：seed、质检结论、静默加强、变速记录（run-project 不再回写 shots.json）
+  store_locator.py     # 门店定位：向上找 store_profile.json，或单条项目 project.json 的 store_ref
+  baseline.py          # 回归样片基线：capture 采集 / compare 对比（退出码 1 = 有回退）
   bridge.py            # ComfyUI(HTTP) ↔ 剪映(MCP) 桥接：check/stage/run/run-project
-  flow.py              # 单条视频九阶段框架：init/ingest/status（兼容单条独立项目）
+  flow.py              # 单条视频九阶段框架：init [--store 门店]/ingest/status（--store 写 project.json + episode.json 骨架）
   runlog.py            # 结构化运行记录：run-project 自动落 run.json + console.log（机器ID/GPU/commit/逐段verdict）
   ffmpeg_path.py       # ffmpeg 统一探测与时长读取（所有本地脚本共用，消除硬编码）
   build_workflows.py   # shots.json -> H3 ComfyUI API 工作流（T2V / I2V，全项目唯一入口，生成前自动校验）
@@ -128,7 +136,8 @@ python pipeline/bridge.py stage <首帧.jpg>
 python pipeline/bridge.py run <wf_api.json> --out <项目>/04_切片视频 --timeout 5400
 
 # 一条命令跑完出片段：上传首帧 → 串行出片 → 逐段听写质检（不合格按原因处置后换 seed 重出）→ 1.7x 变速 → 变速后听写
-# 判不合格的 seed 记入 failed_seeds 续跑自动顺延；旧片+旧听写都在时先按当前质检重判，通过就不重出（不耗 GPU）
+# 运行记录写 <项目>/state.json（seed / 质检 / 静默加强 / 变速），不回写 shots.json；新 seed 永不重用试过的
+# 单镜失败记账后继续下一镜，结束退出码 5 列出失败镜头（0 = 全部完成）；旧片+旧听写都在时先按当前质检重判，通过就不重出
 # 已通过质检的段落自动跳过（verdict=unchecked 不算通过），中断后重跑同一命令即可续跑
 # --only 只出所选段并只刷新对应 fast 段；听写默认 CPU，两台 Windows 都不用再手写 --asr-device cpu
 python pipeline/bridge.py run-project <项目>/05_ComfyUI工作流/shots.json --i2v

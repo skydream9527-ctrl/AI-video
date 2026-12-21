@@ -8,7 +8,8 @@ H3 会「加戏」（两句台词之间多出含混人声）或吞字，抽帧�
 用法：
   python pipeline/qa_shot.py <clip.mp4> --shots <shots.json> --shot shot_01 [--out DIR] [--asr-model medium]
 产物（默认 <项目>/03_分镜/qa/）：
-  <clip 名>.asr.json    听写片段、逐句比对结果、verdict（pass/fail/unchecked）及原因
+  <clip 名>.asr.json    听写片段、逐句比对结果、verdict（pass/fail/unchecked）及原因、
+                       clip_sha（片子内容哈希，续跑据此判断听写是不是这条片的）
   <clip 名>_sheet.png   等间隔抽帧拼图（口型同步需要目视确认）
 退出码：0 通过或未质检（verdict=unchecked，续跑不认作通过）；1 不通过或参数/环境错误。
 
@@ -27,6 +28,7 @@ from pathlib import Path, PureWindowsPath
 
 from ffmpeg_path import probe_duration, require_ffmpeg
 from machine_profile import default_asr_device
+from state import file_sha256
 
 MATCH_THRESHOLD = 0.5      # 台词与听写片段的相似度下限
 EXTRA_CHARS = 3            # 未被任何台词覆盖的字数达到该值即判为多出人声
@@ -297,7 +299,8 @@ def run(clip: Path, lines: list[str], out_dir: Path, model_name: str = "medium",
     out_dir.mkdir(parents=True, exist_ok=True)
     segments = transcribe(clip, model_name, device or default_asr_device(), vad)
     result: dict = {
-        "clip": str(clip), "model": model_name, "segments": segments,
+        "clip": str(clip), "clip_sha": file_sha256(clip), "model": model_name,
+        "segments": segments,
     }
     apply_match_result(result, lines, segments)
 

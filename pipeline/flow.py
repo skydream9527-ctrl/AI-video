@@ -20,7 +20,9 @@
 不复制 shots.json 中的执行数据。
 
 用法：
-  python pipeline/flow.py init <项目目录> [--title 项目名]
+  python pipeline/flow.py init <项目目录> [--title 项目名] [--store <门店目录>]
+      --store：单条项目复用已建档门店（写 project.json 的 store_ref + episode.json 骨架，
+               之后走 campaign.py compile <项目>/episode.json，与批量的集同一套编译/出片/剪辑）
   python pipeline/flow.py ingest <项目目录> <素材文件...>
   python pipeline/flow.py status <项目目录> [--json]
 """
@@ -32,6 +34,9 @@ import shutil
 import sys
 from datetime import datetime
 from pathlib import Path
+
+from campaign_common import episode_skeleton
+from store_locator import write_project_file
 
 SCHEMA = "ai-video-flow/v2"
 
@@ -218,7 +223,8 @@ def _load_json(path: Path) -> dict | list | None:
         return None
 
 
-def init_project(root: Path, title: str | None = None) -> dict:
+def init_project(root: Path, title: str | None = None, store: Path | None = None) -> dict:
+    """建 01–07 目录与阶段模板；给 store 时再写 project.json（store_ref）与 episode.json 骨架（已有不覆盖）。"""
     root = root.resolve()
     root.mkdir(parents=True, exist_ok=True)
     created_dirs: list[str] = []
@@ -242,18 +248,29 @@ def init_project(root: Path, title: str | None = None) -> dict:
             "schema": SCHEMA,
             "project": title or root.name,
             "created_at": _now(),
-            "source_of_truth": "05_ComfyUI工作流/shots.json",
+            "source_of_truth": "episode.json" if store else "05_ComfyUI工作流/shots.json",
             "note": "阶段清单用于导航；镜头执行参数、seed、提示词和质检结果仍以 shots.json / runs/ 为准。",
             "stages": STAGES,
         }
         manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    return {
+    result = {
         "root": str(root),
         "created_dirs": created_dirs,
         "created_docs": created_docs,
         "manifest": str(manifest_path),
     }
+    return {**result, **_bind_store(root, title or root.name, store)} if store else result
+
+
+def _bind_store(root: Path, title: str, store: Path) -> dict:
+    project_file = write_project_file(root, store, title)
+    episode = root / "episode.json"
+    created = not episode.exists()
+    if created:
+        doc = episode_skeleton(root.name, title=title, template="hook_first", pacing="vlog_standard")
+        episode.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    return {"project_file": str(project_file), "episode": str(episode), "episode_created": created}
 
 
 def ingest_files(root: Path, sources: list[str], kind: str | None = None) -> dict:
@@ -479,6 +496,7 @@ def main() -> None:
     init_p = sub.add_parser("init", help="初始化视频项目目录和阶段模板")
     init_p.add_argument("project", help="项目目录")
     init_p.add_argument("--title", default=None)
+    init_p.add_argument("--store", default=None, help="复用已建档门店目录（单条模式）")
 
     ingest_p = sub.add_parser("ingest", help="把原始素材复制归档到 02_素材/raw")
     ingest_p.add_argument("project", help="项目目录")
@@ -491,7 +509,7 @@ def main() -> None:
 
     args = parser.parse_args()
     if args.cmd == "init":
-        result = init_project(Path(args.project), args.title)
+        result = init_project(Path(args.project), args.title, Path(args.store) if args.store else None)
         print(json.dumps(result, ensure_ascii=False, indent=2))
     elif args.cmd == "ingest":
         result = ingest_files(Path(args.project), args.files, args.kind)

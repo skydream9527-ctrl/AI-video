@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v2 Pilot 修复的小单测：坏 seed 顺延、旧片重判、剪映桥接检查、安全裁切框、设定图命名。
+"""v2 Pilot 修复的小单测：旧片重判（坏 seed 顺延已移到 test_state）、剪映桥接检查、安全裁切框、设定图命名。
 
 不依赖 ComfyUI / 剪映 / 显卡；只有 ffmpeg 相关的不在这里测（交给 4090D 实跑）。
 """
@@ -18,24 +18,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
 import bridge  # noqa: E402
 from safe_crop import crop_vf, parse_safe_crop  # noqa: E402
 from storyboard import find_cell_image  # noqa: E402
-
-
-class FailedSeedTest(unittest.TestCase):
-    def test_skips_every_failed_seed(self):
-        shot = {"seed": 20261503, "failed_seeds": [20261503, 20261504]}
-        self.assertEqual(bridge._skip_failed_seeds(shot), 20261503)
-        self.assertEqual(shot["seed"], 20261505)
-
-    def test_untouched_when_seed_is_clean(self):
-        shot = {"seed": 7}
-        self.assertIsNone(bridge._skip_failed_seeds(shot))
-        self.assertEqual(shot["seed"], 7)
-
-    def test_mark_is_deduplicated(self):
-        shot = {"seed": 7}
-        bridge._mark_failed_seed(shot, 7)
-        bridge._mark_failed_seed(shot, 7)
-        self.assertEqual(shot["failed_seeds"], [7])
 
 
 class RejudgeCachedTest(unittest.TestCase):
@@ -69,6 +51,24 @@ class RejudgeCachedTest(unittest.TestCase):
             clip, qa_file = self._write(root, "fail", [])
             past = time.time() - 60
             os.utime(qa_file, (past, past))
+            self.assertIsNone(bridge._rejudge_cached(clip, qa_file, self.LINES, root))
+
+    def test_hash_decides_when_cache_has_clip_sha(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            segs = [{"start": 0.4, "end": 2.5, "text": "脖子快断了哪能按"},
+                    {"start": 2.9, "end": 7.8, "text": "跟我走七十分钟按透"}]
+            clip, qa_file = self._write(root, "fail", segs)
+            cached = json.loads(qa_file.read_text(encoding="utf-8"))
+            # 听写比片子旧，但哈希对得上：仍是这条片的听写，照样重判
+            qa_file.write_text(json.dumps({**cached, "clip_sha": bridge.ledger.file_sha256(clip)},
+                                          ensure_ascii=False), encoding="utf-8")
+            past = time.time() - 60
+            os.utime(qa_file, (past, past))
+            self.assertEqual(bridge._rejudge_cached(clip, qa_file, self.LINES, root)["verdict"], "pass")
+            # 片子换了（哈希不同），哪怕听写更新也不重判
+            qa_file.write_text(json.dumps({**cached, "clip_sha": "0" * 64}, ensure_ascii=False),
+                               encoding="utf-8")
             self.assertIsNone(bridge._rejudge_cached(clip, qa_file, self.LINES, root))
 
     def test_ignores_pass_and_missing(self):

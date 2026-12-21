@@ -162,6 +162,30 @@
           "end_s": 6.4,
           "tone": "polite clear and neutral"
         }
+      ],
+      "overrides": [
+        {
+          "field": "dialogue_timing",
+          "op": "set",
+          "value": [
+            {
+              "line": 2,
+              "start_s": 4.0,
+              "end_s": 7.2
+            }
+          ],
+          "reason": "多出人声：句间静默 0.8s→1.4s（第二句 4.0–7.2s），严格音频规则前置到开头",
+          "incident": "P22",
+          "at": "2026-12-21"
+        },
+        {
+          "field": "audio_rules_en",
+          "op": "prepend",
+          "value": "STRICT AUDIO RULES, HIGHEST PRIORITY: there are exactly two spoken lines in this clip, one per speaker, each spoken only once; no third voice, no improvised words, no mumbling, no gibberish; complete silence between the two lines and from the last line until the clip ends; both speakers keep their mouths closed outside their own line.",
+          "reason": "多出人声：句间静默 0.8s→1.4s（第二句 4.0–7.2s），严格音频规则前置到开头",
+          "incident": "P22",
+          "at": "2026-12-21"
+        }
       ]
     },
     {

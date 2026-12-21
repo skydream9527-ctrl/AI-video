@@ -23,6 +23,8 @@ import tempfile
 from pathlib import Path
 
 from ffmpeg_path import require_ffmpeg
+from rules import CJK_RUN_RE, split_negations
+from store_locator import store_subdir
 from safe_crop import crop_vf, parse_safe_crop, pre_crop_vf
 
 GRID_LAYOUT = {3: (3, 1), 4: (2, 2), 6: (3, 2), 9: (3, 3), 16: (4, 4)}
@@ -125,7 +127,7 @@ def _index(cards: dict, key: str) -> dict:
     return {item["id"]: item for item in cards[key]}
 
 
-def compose_prompt(cards: dict, beat: dict) -> str:
+def _raw_prompt_parts(cards: dict, beat: dict) -> list[str]:
     scenes = _index(cards, "scenes")
     chars = _index(cards, "characters")
     scene = scenes[beat["scene"]]
@@ -133,9 +135,10 @@ def compose_prompt(cards: dict, beat: dict) -> str:
     parts = [cards["style"].strip(), f"Scene: {scene_desc}".strip()]
     for cid in beat["characters"]:
         c = chars[cid]
-        name = c.get("name", "")
-        lock = c.get("lock", "")
-        parts.append(f"Character {cid} ({name}): {lock}".strip())
+        # 只用英文名：中文进正向提示词会诱发模型在画面里写字（R-IMG-01）
+        name = str(c.get("name_en") or "").strip()
+        label = f"Character {cid} ({name})" if name else f"Character {cid}"
+        parts.append(f"{label}: {c.get('lock', '')}".strip())
         if c.get("wardrobe"):
             parts.append(f"Character {cid} wardrobe: {c['wardrobe']}".strip())
     shot_type = beat.get("shot_type", "medium shot")
@@ -145,8 +148,36 @@ def compose_prompt(cards: dict, beat: dict) -> str:
     )
     if beat.get("image_prompt_extra"):
         parts.append(str(beat["image_prompt_extra"]).strip())
-    parts.append(cards["negative"])
-    return " ".join(p for p in parts if p)
+    return [p for p in parts if p]
+
+
+def compose_prompts(cards: dict, beat: dict) -> tuple[str, str]:
+    """返回 (正向, 负向)。R-IMG-01（P18 2026-12-21）：正向只留纯净描述，否定子句一律移进负向。
+
+    第二轮把 no subtitles / no text 堆进正向，Z-Image 反而画出字幕；第三轮正向零否定才稳定。
+    """
+    positives: list[str] = []
+    moved: list[str] = []
+    for part in _raw_prompt_parts(cards, beat):
+        pos, negs = split_negations(part)
+        pos = CJK_RUN_RE.sub("", pos).strip(" ,")
+        if pos:
+            positives.append(pos)
+        moved.extend(negs)
+    negative = str(cards.get("negative") or DEFAULT_NEGATIVE).strip()
+    raw_extra = beat.get("negative_extra") or []
+    extra = [str(x).strip() for x in (raw_extra if isinstance(raw_extra, list) else [raw_extra])]
+    seen = {t.strip().lower() for t in negative.split(",")}
+    for term in [*moved, *extra]:
+        if term and term.lower() not in seen and f"no {term.lower()}" not in seen:
+            negative += f", {term}"
+            seen.add(term.lower())
+    return ". ".join(positives), negative
+
+
+def compose_prompt(cards: dict, beat: dict) -> str:
+    """正向提示词（兼容旧调用）；负向见 compose_prompts。"""
+    return compose_prompts(cards, beat)[0]
 
 
 def cell_filename(cell: int) -> str:
@@ -172,13 +203,16 @@ def find_cell_image(images_dir: Path, cell: int) -> Path | None:
 
 
 def ref_search_dirs(cards_path: Path, project: Path) -> list[Path]:
-    """实拍底图查找顺序：剧情卡目录 → 项目 02_素材/raw → 02_素材 → 上层门店 raw_photos。"""
+    """实拍底图查找顺序：剧情卡目录 → 项目 02_素材/raw → 02_素材 → 上层门店 raw_photos → store_ref 门店 raw_photos。"""
     dirs = [cards_path.parent, project / "02_素材" / "raw", project / "02_素材"]
     for parent in project.parents:
         raw_photos = parent / "raw_photos"
         if raw_photos.is_dir():
             dirs.append(raw_photos)
             break
+    store_raw = store_subdir(project, "raw_photos")  # 单条项目经 project.json 的 store_ref 复用门店
+    if store_raw and store_raw.resolve() not in {d.resolve() for d in dirs}:
+        dirs.append(store_raw)
     return dirs
 
 
@@ -205,6 +239,7 @@ def build_comfy_image_workflow(cards: dict, beat: dict, seed: int) -> tuple[dict
     use_i2i = bool(ref_image) and mode != "comfy_t2i"
     # 纯文生图（EmptySD3LatentImage 16 通道）必须 denoise=1.0；仅图生图融合模式使用较低 denoise 保留真实门店底图
     denoise = float(beat.get("denoise", 0.65)) if use_i2i else 1.0
+    positive, negative = compose_prompts(cards, beat)
 
     wf = {
         "1": {"class_type": "UNETLoader", "inputs": {
@@ -212,8 +247,8 @@ def build_comfy_image_workflow(cards: dict, beat: dict, seed: int) -> tuple[dict
         "2": {"class_type": "CLIPLoader", "inputs": {
             "clip_name": t2i["clip"], "type": t2i["clip_type"], "device": "default"}},
         "3": {"class_type": "VAELoader", "inputs": {"vae_name": t2i["vae"]}},
-        "4": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["2", 0], "text": compose_prompt(cards, beat)}},
-        "5": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["2", 0], "text": cards["negative"]}},
+        "4": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["2", 0], "text": positive}},
+        "5": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["2", 0], "text": negative}},
     }
     wf["13"] = {"class_type": "ModelSamplingAuraFlow", "inputs": {
         "model": ["1", 0], "shift": AURAFLOW_SHIFT}}

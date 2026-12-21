@@ -180,7 +180,7 @@ class RunLogger:
     # ---------- 收尾 ----------
 
     def finish(self, status: str, error: str | None = None) -> Path:
-        """写 run.json 并关闭 console.log；status: success / failed / interrupted。"""
+        """写 run.json 并关闭 console.log；status: success / partial（部分镜头未完成）/ failed / interrupted。"""
         self.data["status"] = status
         self.data["finished_at"] = datetime.now().isoformat(timespec="seconds")
         self.data["elapsed_sec"] = round(time.monotonic() - self._started_monotonic, 1)

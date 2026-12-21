@@ -123,6 +123,30 @@
           "end_s": 6.4,
           "tone": "warm low and matter-of-fact"
         }
+      ],
+      "overrides": [
+        {
+          "field": "dialogue_timing",
+          "op": "set",
+          "value": [
+            {
+              "line": 2,
+              "start_s": 4.5,
+              "end_s": 6.5
+            }
+          ],
+          "reason": "第二句连续 11 个 seed 念错/多出人声：锚点收紧到 4.5–6.5s，严格规则前置且不含中文台词串",
+          "incident": "P23",
+          "at": "2026-12-21"
+        },
+        {
+          "field": "audio_rules_en",
+          "op": "prepend",
+          "value": "TWO LINES ONLY, each spoken once, in the given order; no other words, no repetitions, no combined or merged lines, no extra syllables. STRICT AUDIO RULES, HIGHEST PRIORITY: there are exactly two spoken lines in this clip, one per speaker, each spoken only once; no third voice, no improvised words, no mumbling, no gibberish; complete silence between the two lines and from the last line until the clip ends; both speakers keep their mouths closed outside their own line.",
+          "reason": "第二句连续 11 个 seed 念错/多出人声：锚点收紧到 4.5–6.5s，严格规则前置且不含中文台词串",
+          "incident": "P23",
+          "at": "2026-12-21"
+        }
       ]
     },
     {

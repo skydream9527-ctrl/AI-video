@@ -67,6 +67,15 @@ def build(shot: dict, spec: dict, i2v: bool) -> dict:
     return wf
 
 
+def set_first_frame(wf: dict, image: str) -> dict:
+    """把首帧文件名写进唯一的 LoadImage 节点（按 class_type 找，不写死节点号）；返回新工作流。"""
+    node_ids = [k for k, node in wf.items() if node.get("class_type") == "LoadImage"]
+    if len(node_ids) != 1:
+        raise SystemExit(f"[build] 工作流应恰好有 1 个 LoadImage 节点，实际 {len(node_ids)} 个: {node_ids}")
+    node = wf[node_ids[0]]
+    return {**wf, node_ids[0]: {**node, "inputs": {**node["inputs"], "image": image}}}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="shots.json -> MiniMax H3 ComfyUI API 工作流")
     ap.add_argument("--shots", required=True, help="shots.json 路径（唯一数据源）")

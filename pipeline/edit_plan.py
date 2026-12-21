@@ -31,6 +31,9 @@ from ffmpeg_path import probe_duration, require_ffmpeg
 from jy_rounds import BGM_DB, TRANSITION, build_rounds, check_limits, subtitle_style
 from jy_rounds import SUB_LINE_LIMIT as LINE_LIMIT
 from qa_shot import match_lines
+from rules import resolve_subtitle_overlaps
+from state import file_sha256
+from store_locator import store_subdir
 
 TAIL_DISSOLVE = 0.3  # 尾卡入场叠化时长（秒）
 SUB_PAD = 0.2        # 字幕比语音提前/延后的余量（秒）
@@ -71,6 +74,9 @@ def _shared_asset_dirs(project: Path) -> list[Path]:
         if shared.is_dir():
             dirs.append(shared)
             break
+    store_shared = store_subdir(project, "shared_assets")  # 单条项目经 project.json 的 store_ref 复用门店
+    if store_shared and store_shared.resolve() not in {d.resolve() for d in dirs}:
+        dirs.append(store_shared)
     legacy_shared = project.parent / "_系列共享"
     if legacy_shared.is_dir():
         dirs.append(legacy_shared)
@@ -139,6 +145,16 @@ def build_plan(data: dict, durations: dict, asr: dict, tail_file: str | None,
         if i < len(shots):
             transitions.append({"time": round(t, 3), "duration": TRANSITION})
 
+    # R-SUB-01：相邻字幕交叠（各加 SUB_PAD 后常见）按重叠中点切分并留 0.08s，剪映文字轨 / ASS 都不叠字
+    resolved = resolve_subtitle_overlaps(subtitles)
+    adjustments = [
+        {"shot": new["shot"], "lines": new["lines"], "from": [old["start"], old["end"]],
+         "to": [new["start"], new["end"]]}
+        for old, new in zip(sorted(subtitles, key=lambda s: s["start"]), resolved)
+        if (old["start"], old["end"]) != (new["start"], new["end"])
+    ]
+    subtitles = resolved
+
     body_end = round(t, 3)
     total = body_end
     tail = None
@@ -157,6 +173,7 @@ def build_plan(data: dict, durations: dict, asr: dict, tail_file: str | None,
         "segments": segments,
         "transitions": transitions,
         "subtitles": subtitles,
+        "subtitle_adjustments": adjustments,
         "bgm": {"start": 0, "end": total, "volume_db": BGM_DB, "fade_out": 0.4},
         "tail_card": tail,
         "total": total,
@@ -303,9 +320,9 @@ def main() -> None:
             raise SystemExit(f"[edit_plan] 缺少变速后听写结果 {asr_file}，先运行 bridge.py run-project 或 qa_shot.py")
         qa = json.loads(asr_file.read_text(encoding="utf-8-sig"))
         asr[shot["id"]] = qa["segments"]
-        # 复用 qa_shot 已实测的时长（mtime 不早于素材才可信），避免重复全量解码
+        # 复用 qa_shot 已实测的时长（听写确实是这条素材的才可信），避免重复全量解码
         d = qa.get("duration")
-        if isinstance(d, (int, float)) and d > 0 and asr_file.stat().st_mtime >= fast.stat().st_mtime:
+        if isinstance(d, (int, float)) and d > 0 and _asr_matches(qa, asr_file, fast):
             durations[shot["id"]] = float(d)
         else:
             ffmpeg = ffmpeg or require_ffmpeg()
@@ -374,13 +391,46 @@ def main() -> None:
         raise SystemExit("[edit_plan] 以下轮次超出剪映提交限制，需先精简：\n  " + "\n  ".join(problems))
 
 
+def _asr_matches(qa: dict, asr_file: Path, clip: Path) -> bool:
+    """听写结果是否对应这条素材：有 clip_sha 比内容哈希；老听写没有哈希时退回比较修改时间（A10）。"""
+    if qa.get("clip_sha"):
+        return qa["clip_sha"] == file_sha256(clip)
+    return asr_file.stat().st_mtime >= clip.stat().st_mtime
+
+
+# 剪映工程绑定字段（jy_flow.remember 写入）；归档 rounds/ 时要带到新目录，否则下一轮报「尚未绑定剪映工程」（P29）
+JY_BINDING_KEYS = ("name", "projectId", "projectName", "timelineId", "hostConversationId", "agentSessionId")
+
+
 def _archive_rounds(rounds_dir: Path) -> None:
-    """重跑时把旧 rounds/ 整体归档（含已提交的会话与验收记录），不覆盖。"""
+    """重跑时把旧 rounds/ 整体归档（含已提交的会话与验收记录），不覆盖。
+
+    session.json 里的剪映工程绑定带到新 rounds/（只带绑定字段，旧轮次的提交与导出记录留在归档里，
+    verify_export 不会误取旧导出）。
+    """
     if rounds_dir.is_dir() and any(rounds_dir.iterdir()):
         dest = rounds_dir.with_name(f"rounds_{datetime.now():%Y%m%d_%H%M%S}")
         rounds_dir.rename(dest)
         print(f"[edit_plan] 旧轮次记录已归档 -> {dest.name}（新剪映工程请从 r01 重新提交）")
+        rounds_dir.mkdir(parents=True, exist_ok=True)
+        _carry_jy_binding(dest / "session.json", rounds_dir / "session.json")
     rounds_dir.mkdir(parents=True, exist_ok=True)
+
+
+def _carry_jy_binding(old_session: Path, new_session: Path) -> None:
+    if not old_session.is_file():
+        return
+    try:
+        old = json.loads(old_session.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError) as e:
+        print(f"[edit_plan] 提示：旧 session.json 无法读取（{e}），剪映工程需重新绑定", flush=True)
+        return
+    binding = {k: old[k] for k in JY_BINDING_KEYS if old.get(k)}
+    if not binding.get("projectId"):
+        return
+    carried = {**binding, "tasks": [], "exports": [], "carried_from": old_session.parent.name}
+    new_session.write_text(json.dumps(carried, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[edit_plan] 剪映工程绑定已沿用（{binding.get('projectName') or binding['projectId']}）", flush=True)
 
 
 def write_rounds(rounds_dir: Path, rounds: list[dict], display: str, name: str) -> list[str]:

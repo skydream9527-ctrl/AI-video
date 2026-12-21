@@ -1,12 +1,19 @@
+import io
+import json
+import os
 import sys
+import tempfile
+import time
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
 
-from bridge import _fail_action, _migrate_lines  # noqa: E402
+from bridge import _effective_shot, _fail_action, _migrate_lines  # noqa: E402
 from build_workflows import build  # noqa: E402
-from edit_plan import build_plan, render_markdown, wrap_line  # noqa: E402
+from edit_plan import _archive_rounds, _asr_matches, build_plan, render_markdown, wrap_line  # noqa: E402
+from state import file_sha256  # noqa: E402
 from storyboard import validate_cards  # noqa: E402
 
 DUR = {"shot_01": 5.88, "shot_02": 5.88, "shot_03": 5.88}
@@ -64,8 +71,12 @@ class BuildPlanTest(unittest.TestCase):
     def test_subtitles_are_shifted_onto_timeline_with_padding(self):
         plan = build_plan(data(), DUR, ASR, None)
         first, second, third = plan["subtitles"][:3]
-        self.assertEqual((first["start"], first["end"]), (0.96, 2.885))
-        self.assertEqual((second["start"], second["end"]), (2.8, 5.4))
+        # 原始 0.96–2.885 与 2.8–5.4 交叠 0.085s → R-SUB-01 按中点 2.8425 切分并留 0.08s
+        self.assertEqual(first["start"], 0.96)
+        self.assertAlmostEqual(first["end"], 2.8025, delta=0.001)
+        self.assertAlmostEqual(second["start"], 2.8825, delta=0.001)
+        self.assertEqual(second["end"], 5.4)
+        self.assertEqual(plan["subtitle_adjustments"][0]["from"], [0.96, 2.885])
         self.assertAlmostEqual(third["start"], 5.88 + 0.8)
         self.assertEqual(third["lines"], ["谁按？", "俺老孙怕痒！"])
 
@@ -86,7 +97,7 @@ class RenderMarkdownTest(unittest.TestCase):
         plan = build_plan(data(), DUR, ASR, "门头尾卡_720x1280.jpg")
         md = render_markdown(plan, "顺风顺水_外星人探店", "final_x_720P.mp4", "BGM_系列同款.mp3")
         for needle in ("1.7 倍整体变速", "`fast_01.mp4` 放 0.00–5.88s", "**5.88s** 与 **11.76s**",
-                       "| 1.0–2.9 | 牛哥，／角都累歪了！ |", "**17.64–19.64s**", "final_x_720P.mp4",
+                       "| 1.0–2.8 | 牛哥，／角都累歪了！ |", "**17.64–19.64s**", "final_x_720P.mp4",
                        "BGM_系列同款.mp3", "连续覆盖 0–19.64s"):
             self.assertIn(needle, md)
         self.assertNotIn("None", md)
@@ -184,22 +195,29 @@ class MigrateLinesTest(unittest.TestCase):
 
 
 class FailActionTest(unittest.TestCase):
-    def test_extra_voice_boosts_silence_once(self):
-        shot = {"audio_prompt": "Audio: A says line one."}
+    def test_extra_voice_asks_for_boost_once(self):
         result = {"extra": [{"start": 3.0, "end": 5.0, "text": "含混人声"}]}
-        action = _fail_action(result, shot)
+        action, boost = _fail_action(result, False)
         self.assertIn("静默", action)
-        self.assertIn("COMPLETE SILENCE", shot["audio_prompt"])
-        boosted = shot["audio_prompt"]
-        action2 = _fail_action(result, shot)
-        self.assertEqual(shot["audio_prompt"], boosted)  # 不重复追加
+        self.assertTrue(boost)
+        action2, boost2 = _fail_action(result, True)
+        self.assertFalse(boost2)  # 已加强过不再重复要求
         self.assertIn("仍复现", action2)
 
-    def test_missing_line_keeps_prompt(self):
-        shot = {"audio_prompt": "Audio: A says line one."}
-        action = _fail_action({"extra": []}, shot)
+    def test_missing_line_only_changes_seed(self):
+        action, boost = _fail_action({"extra": []}, False)
         self.assertIn("换 seed", action)
-        self.assertEqual(shot["audio_prompt"], "Audio: A says line one.")
+        self.assertFalse(boost)
+
+    def test_effective_shot_leaves_source_untouched(self):
+        shot = {"id": "shot_01", "seed": 1, "audio_prompt": "Audio: A says line one."}
+        eff = _effective_shot(shot, 5, True)
+        self.assertEqual(eff["seed"], 5)
+        self.assertIn("COMPLETE SILENCE", eff["audio_prompt"])
+        self.assertEqual(shot, {"id": "shot_01", "seed": 1, "audio_prompt": "Audio: A says line one."})
+        again = _effective_shot(eff, 5, True)
+        self.assertEqual(again["audio_prompt"].count("COMPLETE SILENCE"), 1)
+        self.assertEqual(_effective_shot(shot, 5, False)["audio_prompt"], shot["audio_prompt"])
 
 
 class StoryboardTest(unittest.TestCase):
@@ -209,6 +227,52 @@ class StoryboardTest(unittest.TestCase):
                             "composition": "c", "action": "a"}]}
         with self.assertRaises(SystemExit):
             validate_cards(cards)
+
+
+class ArchiveRoundsTest(unittest.TestCase):
+    """P29：重跑 edit_plan 归档 rounds/ 时，剪映工程绑定要带到新目录，旧提交/导出记录留在归档里。"""
+
+    def test_binding_survives_archive(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rounds = Path(tmp) / "rounds"
+            rounds.mkdir()
+            (rounds / "session.json").write_text(json.dumps({
+                "name": "ep_01", "projectId": "P1", "projectName": "动物来客01", "hostConversationId": "H1",
+                "agentSessionId": "S1", "tasks": [{"round": "r01"}], "exports": [{"round": "r01", "path": "x.mp4"}],
+            }, ensure_ascii=False), encoding="utf-8")
+            (rounds / "r01_request.json").write_text("{}", encoding="utf-8")
+            with redirect_stdout(io.StringIO()):
+                _archive_rounds(rounds)
+            archived = [d for d in Path(tmp).iterdir() if d.name.startswith("rounds_")]
+            self.assertEqual(len(archived), 1)
+            self.assertTrue((archived[0] / "r01_request.json").is_file())
+            carried = json.loads((rounds / "session.json").read_text(encoding="utf-8"))
+            self.assertEqual((carried["projectId"], carried["hostConversationId"], carried["agentSessionId"]),
+                             ("P1", "H1", "S1"))
+            self.assertEqual((carried["tasks"], carried["exports"]), ([], []))
+            self.assertEqual(carried["carried_from"], archived[0].name)
+
+    def test_no_binding_no_session(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rounds = Path(tmp) / "rounds"
+            rounds.mkdir()
+            (rounds / "session.json").write_text(json.dumps({"name": "x", "tasks": []}), encoding="utf-8")
+            with redirect_stdout(io.StringIO()):
+                _archive_rounds(rounds)
+            self.assertFalse((rounds / "session.json").exists())
+
+
+class AsrMatchesTest(unittest.TestCase):
+    def test_hash_beats_mtime(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            clip, asr = Path(tmp) / "fast_01.mp4", Path(tmp) / "fast_01.asr.json"
+            clip.write_bytes(b"clip")
+            asr.write_text("{}", encoding="utf-8")
+            past = time.time() - 60
+            os.utime(asr, (past, past))  # 听写比片子旧（跨机拷贝常见），但哈希对得上
+            self.assertTrue(_asr_matches({"clip_sha": file_sha256(clip)}, asr, clip))
+            self.assertFalse(_asr_matches({"clip_sha": "0" * 64}, asr, clip))
+            self.assertFalse(_asr_matches({}, asr, clip))  # 老听写无哈希：退回 mtime
 
 
 if __name__ == "__main__":

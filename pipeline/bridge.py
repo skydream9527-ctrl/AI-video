@@ -17,6 +17,8 @@
                                  --timeout  轮询上限秒数（默认 5400）
   run-project <shots.json>      一条命令跑完出片段：上传首帧 → 串行出片 → 逐段听写质检
                                  （不合格按原因处置后换 seed 重出）→ 整体变速 → 变速后听写，可中断续跑
+                                 运行记录写 <项目>/state.json（不回写 shots.json）；单镜失败记账后继续，
+                                 结束时退出码 0 全部完成 / 5 有镜头未完成
                                  --i2v --only <id...> --force --retry N --timeout 秒
                                  --asr-device cpu|auto|cuda（默认 cpu，两台 Windows 通用） --no-vad
                                  老项目缺 lines 自动从 subtitle[].text 回填；缺 speedup 报错提示补字段
@@ -33,12 +35,13 @@ import sys
 import tempfile
 import time
 import uuid
+from dataclasses import dataclass
 from pathlib import Path
 from urllib import error, parse, request
 
 from ffmpeg_path import find_ffmpeg, require_ffmpeg  # noqa: F401  保留 bridge.find_ffmpeg 兼容旧调用
 
-from build_workflows import build
+from build_workflows import build, set_first_frame
 from check_shots import check as check_shots, report
 from local_speedup import speed_up
 from machine_profile import (
@@ -50,6 +53,8 @@ from machine_profile import (
 )
 import qa_shot
 import runlog
+import state as ledger
+from store_locator import store_subdir
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -358,51 +363,120 @@ def _migrate_lines(data: dict) -> list[str]:
     return migrated
 
 
-def _fail_action(result: dict, shot: dict) -> str:
-    """按质检失败原因决定重出策略：多出人声先强化静默约束，缺句/含混换 seed 即可。"""
+class PartialFailure(SystemExit):
+    """部分镜头没做完、其余已完成：退出码 5（设计稿 §4.3）；失败镜头和原因见消息与 state.json。"""
+
+    def __init__(self, message: str):
+        super().__init__(5)
+        self.message = message
+
+    def __str__(self) -> str:
+        return self.message
+
+
+class _ShotError(Exception):
+    """只影响当前镜头的失败（首帧缺失、没产出 mp4）：记账后继续下一镜。"""
+
+
+@dataclass(frozen=True)
+class _RunContext:
+    shots_path: Path
+    project: Path
+    out_dir: Path
+    qa_dir: Path
+    state_path: Path
+    spec: dict
+    i2v: bool
+    timeout: int
+    retry: int
+    force: bool
+    asr_model: str
+    asr_device: str
+    vad: bool
+    logger: runlog.RunLogger
+
+
+def _fail_action(result: dict, boosted: bool) -> tuple[str, bool]:
+    """按质检失败原因决定重出策略，返回 (说明, 是否要追加静默强约束)；不改任何入参。"""
     if result.get("extra"):
-        if qa_shot.SILENCE_BOOST not in shot["audio_prompt"]:
-            shot["audio_prompt"] = shot["audio_prompt"].rstrip() + "\n" + qa_shot.SILENCE_BOOST
-            return "多出人声 → 已在 audio_prompt 追加静默强约束并换 seed"
-        return "多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏"
-    return "缺句/含混 → 换 seed 重出"
+        if not boosted:
+            return "多出人声 → 追加静默强约束（记在 state.json）并换 seed", True
+        return "多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏", False
+    return "缺句/含混 → 换 seed 重出", False
 
 
-def _skip_failed_seeds(shot: dict) -> int | None:
-    """当前 seed 已质检不合格过就顺延到没失败过的 seed（同 seed 同输入必然出同一条片）。返回被跳过的 seed。"""
-    failed = set(shot.get("failed_seeds") or [])
-    if shot["seed"] not in failed:
+def _effective_shot(shot: dict, seed: int, boosted: bool) -> dict:
+    """本次实际送进工作流的镜头 = 编译产物 + 账本里的 seed / 静默加强；shots.json 原样不动。"""
+    audio = shot["audio_prompt"]
+    if boosted and qa_shot.SILENCE_BOOST not in audio:
+        audio = audio.rstrip() + "\n" + qa_shot.SILENCE_BOOST
+    return {**shot, "seed": int(seed), "audio_prompt": audio}
+
+
+def _input_sha(shot: dict, spec: dict, frame_sha: str | None) -> str:
+    """同 seed 同输入必然出同一条片；输入指纹 = 提示词 + 时长 + 规格 + 首帧内容。"""
+    fields = {k: shot.get(k) for k in ("kf_prompt", "motion_prompt", "audio_prompt",
+                                       "seconds", "frames")}
+    return ledger.text_sha(json.dumps(fields, ensure_ascii=False, sort_keys=True),
+                           json.dumps(spec, ensure_ascii=False, sort_keys=True),
+                           frame_sha or "")
+
+
+def _read_qa(qa_file: Path) -> dict | None:
+    if not qa_file.is_file():
         return None
-    skipped = shot["seed"]
-    while shot["seed"] in failed:
-        shot["seed"] += 1
-    return skipped
+    try:
+        return json.loads(qa_file.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return None
 
 
-def _mark_failed_seed(shot: dict, seed: int) -> None:
-    failed = [int(x) for x in shot.get("failed_seeds") or []]
-    if seed not in failed:
-        shot["failed_seeds"] = failed + [seed]
+def _qa_passed(qa_file: Path, clip: Path) -> bool:
+    """听写判通过且确实是这条片：有 clip_sha 时比哈希；老听写没有哈希时沿用旧判断。"""
+    cached = _read_qa(qa_file)
+    if not cached or cached.get("verdict") != "pass" or not clip.is_file():
+        return False
+    return not cached.get("clip_sha") or cached["clip_sha"] == ledger.file_sha256(clip)
 
 
 def _rejudge_cached(clip: Path, qa_file: Path, lines: list[str], qa_dir: Path) -> dict | None:
     """旧片 + 旧听写都在且上次判不通过时，用当前匹配算法重判（不重新听写/生成）。
 
     004 复盘：3 次「多出人声」不通过按现算法全部是通过，白白重出约 22 分钟 GPU。
-    听写早于片子（中断在替换片子与质检之间）时不重判，返回 None。
+    听写必须是这条片的：有 clip_sha 比哈希；老听写没有哈希时，听写早于片子就不重判，返回 None。
     """
-    if not (clip.is_file() and qa_file.is_file()):
+    if not clip.is_file():
         return None
-    if qa_file.stat().st_mtime < clip.stat().st_mtime:
+    cached = _read_qa(qa_file)
+    if not cached or cached.get("verdict") != "fail" or "segments" not in cached:
         return None
-    try:
-        cached = json.loads(qa_file.read_text(encoding="utf-8-sig"))
-    except Exception:
-        return None
-    if cached.get("verdict") != "fail" or "segments" not in cached:
+    if cached.get("clip_sha"):
+        if cached["clip_sha"] != ledger.file_sha256(clip):
+            return None
+    elif qa_file.stat().st_mtime < clip.stat().st_mtime:
         return None
     result, _ = qa_shot.replay(qa_file, lines, qa_dir)
     return result
+
+
+def _find_first_frame(project: Path, name: str) -> Path | None:
+    assets = project / "02_素材"
+    candidates = [assets / "first_frames" / name, assets / name, assets / "raw" / name]
+    for anc in project.parents:
+        if (anc / "raw_photos").is_dir():
+            candidates.append(anc / "raw_photos" / name)
+        if (anc / "shared_assets").is_dir():
+            candidates.append(anc / "shared_assets" / name)
+            break
+    for sub in ("raw_photos", "shared_assets"):  # 单条项目经 project.json 的 store_ref 复用门店
+        store_dir = store_subdir(project, sub)
+        if store_dir:
+            candidates.append(store_dir / name)
+    return next((p for p in candidates if p.is_file()), None)
+
+
+def _lines_of(shot: dict) -> list[str]:
+    return [str(x) for x in shot.get("lines") or []]
 
 
 def run_project(shots_path: str, out_dir: str | None, timeout: int, i2v: bool,
@@ -422,12 +496,12 @@ def run_project(shots_path: str, out_dir: str | None, timeout: int, i2v: bool,
         with logger.capture():
             _run_project_impl(path, out_dir, timeout, i2v, only, force, retry,
                               asr_model, asr_device, vad, logger)
+    except PartialFailure as e:
+        logger.finish("partial", str(e))
+        print(f"[runlog] 运行记录（部分镜头未完成）: {logger.run_dir / 'run.json'}", flush=True)
+        raise
     except SystemExit as e:
         logger.finish("failed", str(e))
-        print(f"[runlog] 运行记录（失败）: {logger.run_dir / 'run.json'}", flush=True)
-        raise
-    except Exception as e:
-        logger.finish("failed", f"{type(e).__name__}: {e}")
         print(f"[runlog] 运行记录（失败）: {logger.run_dir / 'run.json'}", flush=True)
         raise
     except KeyboardInterrupt:
@@ -448,10 +522,12 @@ def _run_project_impl(path: Path, out_dir: str | None, timeout: int, i2v: bool,
                       asr_device: str, vad: bool, logger: runlog.RunLogger) -> None:
     """一条命令跑完出片段，详见模块说明。
 
-    已通过质检的段落（04_切片视频/shot_XX.mp4 与 03_分镜/qa/shot_XX.asr.json 都在且 verdict=pass）
-    默认跳过，中断后重跑同一命令即可续跑；--force 重出所选段落。重出时采用的新 seed 会写回 shots.json，
-    判不合格的 seed 记入 failed_seeds，续跑时自动顺延，不会再用同一个 seed 重出同一条坏片。
+    已通过质检的段落（04_切片视频/shot_XX.mp4 与 03_分镜/qa/shot_XX.asr.json 都在、verdict=pass、
+    且听写里的 clip_sha 与片子一致）默认跳过，中断后重跑同一命令即可续跑；--force 重出所选段落。
+    运行中产生的 seed、质检结论、静默加强全部记在 <项目>/state.json，不再回写 shots.json；
+    seed 取「编译给的 seed，试过则已试最大 seed + 1」，不会用同一个 seed 重出同一条坏片。
     旧片 + 旧听写都在但上次不通过时，先用当前质检算法重判（不耗 GPU），通过就不重出。
+    单镜失败（连续不合格 / 首帧缺失 / 没产出）记账后继续下一镜，最后以退出码 5 汇总。
     verdict=unchecked（无台词比对）不算通过，续跑不会跳过。
     """
     data = json.loads(path.read_text(encoding="utf-8-sig"))
@@ -469,9 +545,13 @@ def _run_project_impl(path: Path, out_dir: str | None, timeout: int, i2v: bool,
                          '"speedup": {"factor": 1.7}（或该项目实际倍率）后重跑')
 
     project = path.parent.parent
-    out_dir = Path(out_dir).resolve() if out_dir else project / "04_切片视频"
-    qa_dir = project / "03_分镜" / "qa"
-    assets = project / "02_素材"
+    ctx = _RunContext(
+        shots_path=path, project=project,
+        out_dir=Path(out_dir).resolve() if out_dir else project / "04_切片视频",
+        qa_dir=project / "03_分镜" / "qa", state_path=ledger.path_for(path),
+        spec=data["spec"], i2v=i2v, timeout=timeout, retry=retry, force=force,
+        asr_model=asr_model, asr_device=asr_device, vad=vad, logger=logger,
+    )
     ffmpeg = require_ffmpeg()
     if not comfy_status()["ok"]:
         raise SystemExit("[run-project] ComfyUI 服务未启动，先跑 check 确认")
@@ -480,127 +560,175 @@ def _run_project_impl(path: Path, out_dir: str | None, timeout: int, i2v: bool,
     if not shots:
         raise SystemExit(f"[run-project] --only 没有匹配到任何镜头: {only}")
 
-    def save_shots() -> None:
-        path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    book = ledger.load(ctx.state_path, project.name)
+    book, moved = ledger.migrate_from_shots(book, data, boost_marker=qa_shot.SILENCE_BOOST)
+    if moved:
+        ledger.save(ctx.state_path, book)
+        print(f"[run-project] 旧 shots.json 的 failed_seeds/revision 已记入 {ctx.state_path.name}: "
+              f"{moved}", flush=True)
 
-    def lines_of(shot: dict) -> list[str]:
-        return [str(x) for x in shot.get("lines") or []]
-
-    def qa_passed(qa_file: Path) -> bool:
-        if not qa_file.is_file():
-            return False
-        try:
-            return json.loads(qa_file.read_text(encoding="utf-8-sig")).get("verdict") == "pass"
-        except Exception:
-            return False
-
+    failures: dict[str, str] = {}
     for shot in shots:
-        sid = shot["id"]
-        clip = out_dir / f"{sid}.mp4"
-        qa_file = qa_dir / f"{sid}.asr.json"
-        if not force and clip.is_file() and qa_passed(qa_file):
-            print(f"[run-project] {sid} 已通过质检，跳过（--force 可重出）", flush=True)
-            logger.record_skip(sid, "已通过质检，跳过")
-            continue
-        rejudged = None if force else _rejudge_cached(clip, qa_file, lines_of(shot), qa_dir)
-        if rejudged and rejudged["verdict"] == "pass":
-            print(f"[run-project] {sid} 旧片按当前质检算法重判为通过，不重出", flush=True)
-            logger.record_shot(sid, 0, shot["seed"], rejudged, note="旧听写重判通过，未重新生成")
-            continue
-        if rejudged:
-            # 旧片在当前算法下仍不合格：记下坏 seed，并按失败原因先调整提示词
-            _mark_failed_seed(shot, shot["seed"])
-            print(f"[run-project] {sid} 旧片重判仍不通过（{'；'.join(rejudged['reasons'])}）；"
-                  f"{_fail_action(rejudged, shot)}", flush=True)
-            save_shots()
-        for attempt in range(retry + 1):
-            if attempt:
-                action = _fail_action(result, shot)
-                shot["seed"] += 1
-                note = f"质检不合格，第 {attempt} 次重出（{action}），seed 改为 {shot['seed']}"
-                shot["revision"] = f"{shot['revision']}；{note}" if shot.get("revision") else note
-                save_shots()
-                print(f"[run-project] {sid} {action}", flush=True)
-            skipped_seed = _skip_failed_seeds(shot)
-            if skipped_seed is not None:
-                print(f"[run-project] {sid} seed {skipped_seed} 已判不合格过，顺延到 {shot['seed']}", flush=True)
-                save_shots()
-            wf = build(shot, data["spec"], i2v)
-            if i2v:
-                frame_candidates = [
-                    assets / "first_frames" / shot["first_frame"],
-                    assets / shot["first_frame"],
-                    assets / "raw" / shot["first_frame"],
-                ]
-                for anc in project.parents:
-                    if (anc / "raw_photos").is_dir():
-                        frame_candidates.append(anc / "raw_photos" / shot["first_frame"])
-                    if (anc / "shared_assets").is_dir():
-                        frame_candidates.append(anc / "shared_assets" / shot["first_frame"])
-                        break
-                frame = next((p for p in frame_candidates if p.is_file()), None)
-                if frame is None:
-                    raise SystemExit(f"[run-project] 首帧不存在: {shot['first_frame']}（02_素材、02_素材/first_frames 或门店 raw_photos）")
-                res = stage(str(frame))
-                # 同名文件重复上传时 ComfyUI 可能改名，LoadImage 必须用上传后返回的名字
-                wf["16"]["inputs"]["image"] = "/".join(p for p in (res.get("subfolder"), res.get("name")) if p)
-            wf_path = path.parent / f"wf_{'h3_i2v' if i2v else 'h3_t2v'}_{sid}_api.json"
-            wf_path.write_text(json.dumps(wf, ensure_ascii=False, indent=2), encoding="utf-8")
-            print(f"[run-project] {sid} 第 {attempt + 1} 次生成，seed {shot['seed']}", flush=True)
-            meta: dict = {}
-            saved = run_workflow(str(wf_path), str(out_dir), timeout, meta=meta)
-            videos = [p for p in saved if p.endswith(".mp4")]
-            if not videos:
-                raise SystemExit(f"[run-project] {sid} 没有产出 mp4: {saved}")
-            if len(videos) > 1:
-                raise SystemExit(f"[run-project] {sid} 产出多个 mp4，无法确定哪个是正片: {videos}；"
-                                 "请检查 SaveVideo 节点配置")
-            os.replace(videos[0], clip)
-            result = qa_shot.run(clip, lines_of(shot), qa_dir, asr_model,
-                                 device=asr_device, vad=vad)
-            logger.record_shot(sid, attempt, shot["seed"], result,
-                               prompt_id=meta.get("prompt_id"))
-            for s in result["segments"]:
-                print(f"[run-project]   {s['start']:.2f}–{s['end']:.2f}  {s['text']}", flush=True)
-            if result["verdict"] == "pass":
-                break
-            if result["verdict"] == "fail":
-                _mark_failed_seed(shot, shot["seed"])
-                save_shots()
-            if result["verdict"] == "unchecked":
-                print(f"[run-project] {sid} 未做台词质检（缺 lines），请人工听一遍；不算通过", flush=True)
-                break
-            for r in result["reasons"]:
-                print(f"[run-project] {sid} 不通过：{r}", flush=True)
-        else:
-            raise SystemExit(f"[run-project] {sid} 连续 {retry + 1} 次质检不合格，已停止；"
-                             f"调整提示词后用 --only {sid} 重跑")
+        book, err = _generate_shot(ctx, shot, book)
+        if err:
+            failures = {**failures, shot["id"]: err}
+            print(f"[run-project] {shot['id']} 未完成，已记入 state.json，继续下一镜：{err}", flush=True)
 
-    # 整体变速：编号跟随 shots.json 的镜头顺序；变速后再听写一次，作为字幕时间依据。
-    # --only 时只刷新所选镜头的 fast 段；fast 段已存在、听写通过且比源片新时跳过（续跑不重复编码）。
-    fast_dir = out_dir / "fast"
+    book, speed_failures = _speed_all(ctx, data, only, set(failures), book, ffmpeg)
+    failures = {**failures, **speed_failures}
+    if failures:
+        detail = "\n".join(f"  - {sid}: {msg}" for sid, msg in failures.items())
+        message = (f"[run-project] {len(failures)} 个镜头未完成，其余已完成：\n{detail}\n"
+                   f"处理后用 --only {' '.join(failures)} 重跑")
+        print(message, flush=True)
+        raise PartialFailure(message)
+    print(f"[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py {path}")
+
+
+def _save(ctx: _RunContext, book: dict) -> dict:
+    ledger.save(ctx.state_path, book)
+    return book
+
+
+def _generate_shot(ctx: _RunContext, shot: dict, book: dict) -> tuple[dict, str | None]:
+    """出一个镜头（含重出）；返回 (新账本, 失败原因或 None)。每次生成后立即落账。"""
+    sid = shot["id"]
+    book, done = _reuse_existing(ctx, shot, book)
+    if done:
+        return book, None
+    for attempt in range(ctx.retry + 1):
+        boosted = ledger.is_boosted(book, sid)
+        seed = ledger.next_seed(ledger.h3_of(book, sid), shot["seed"])
+        try:
+            result, input_sha = _render_and_check(ctx, _effective_shot(shot, seed, boosted), attempt)
+        except _ShotError as e:
+            return _save(ctx, ledger.mark_failed(book, sid, str(e))), str(e)
+        book = ledger.record_attempt(book, sid, seed=seed, input_sha=input_sha,
+                                     verdict=result["verdict"], reasons=result.get("reasons") or [],
+                                     run=ctx.logger.run_dir.name, boost=boosted)
+        if result["verdict"] == "pass":
+            return _save(ctx, ledger.mark_passed(book, sid, seed, result.get("clip_sha"))), None
+        if result["verdict"] == "unchecked":
+            print(f"[run-project] {sid} 未做台词质检（缺 lines），请人工听一遍；不算通过", flush=True)
+            return _save(ctx, book), None
+        for r in result["reasons"]:
+            print(f"[run-project] {sid} 不通过：{r}", flush=True)
+        if attempt < ctx.retry:
+            action, boost = _fail_action(result, boosted)
+            book = ledger.set_boost(book, sid) if boost else book
+            print(f"[run-project] {sid} {action}", flush=True)
+        _save(ctx, book)
+    error = (f"连续 {ctx.retry + 1} 次质检不合格；在 episode.json 的 overrides 调整后"
+             f"用 --only {sid} 重跑")
+    return _save(ctx, ledger.mark_failed(book, sid, error)), error
+
+
+def _reuse_existing(ctx: _RunContext, shot: dict, book: dict) -> tuple[dict, bool]:
+    """已通过的片子跳过；上次不通过的旧片先按当前算法重判。返回 (新账本, 是否已完成)。"""
+    sid = shot["id"]
+    clip, qa_file = ctx.out_dir / f"{sid}.mp4", ctx.qa_dir / f"{sid}.asr.json"
+    if ctx.force:
+        return book, False
+    h3 = ledger.h3_of(book, sid)
+    if _qa_passed(qa_file, clip):
+        print(f"[run-project] {sid} 已通过质检，跳过（--force 可重出）", flush=True)
+        ctx.logger.record_skip(sid, "已通过质检，跳过")
+        if h3.get("status") != "passed":
+            book = _save(ctx, ledger.mark_passed(book, sid, None, ledger.file_sha256(clip)))
+        return book, True
+    rejudged = _rejudge_cached(clip, qa_file, _lines_of(shot), ctx.qa_dir)
+    if not rejudged:
+        return book, False
+    if rejudged["verdict"] == "pass":
+        print(f"[run-project] {sid} 旧片按当前质检算法重判为通过，不重出", flush=True)
+        ctx.logger.record_shot(sid, 0, shot["seed"], rejudged, note="旧听写重判通过，未重新生成")
+        return _save(ctx, ledger.mark_passed(book, sid, None, ledger.file_sha256(clip))), True
+    # 旧片在当前算法下仍不合格：老项目这条片的 seed 可能还没进账本，补记为失败，再按原因决定加不加静默约束
+    if int(shot["seed"]) not in ledger.tried_seeds(h3):
+        book = ledger.record_attempt(book, sid, seed=shot["seed"], input_sha="",
+                                     verdict="fail", reasons=rejudged.get("reasons") or [],
+                                     run=ctx.logger.run_dir.name, boost=ledger.is_boosted(book, sid))
+    action, boost = _fail_action(rejudged, ledger.is_boosted(book, sid))
+    book = ledger.set_boost(book, sid) if boost else book
+    print(f"[run-project] {sid} 旧片重判仍不通过（{'；'.join(rejudged['reasons'])}）；{action}",
+          flush=True)
+    return _save(ctx, book), False
+
+
+def _render_and_check(ctx: _RunContext, shot: dict, attempt: int) -> tuple[dict, str]:
+    """提交一次 H3 生成并听写质检；返回 (质检结果, 输入指纹)。镜头级问题抛 _ShotError。"""
+    sid = shot["id"]
+    wf = build(shot, ctx.spec, ctx.i2v)
+    frame_sha = None
+    if ctx.i2v:
+        frame = _find_first_frame(ctx.project, shot["first_frame"])
+        if frame is None:
+            raise _ShotError(f"首帧不存在: {shot['first_frame']}"
+                             "（02_素材、02_素材/first_frames 或门店 raw_photos）")
+        frame_sha = ledger.file_sha256(frame)
+        res = stage(str(frame))
+        # 同名文件重复上传时 ComfyUI 可能改名，LoadImage 必须用上传后返回的名字
+        wf = set_first_frame(wf, "/".join(p for p in (res.get("subfolder"), res.get("name")) if p))
+    input_sha = _input_sha(shot, ctx.spec, frame_sha)
+    wf_path = ctx.shots_path.parent / f"wf_{'h3_i2v' if ctx.i2v else 'h3_t2v'}_{sid}_api.json"
+    wf_path.write_text(json.dumps(wf, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[run-project] {sid} 第 {attempt + 1} 次生成，seed {shot['seed']}", flush=True)
+    meta: dict = {}
+    saved = run_workflow(str(wf_path), str(ctx.out_dir), ctx.timeout, meta=meta)
+    videos = [p for p in saved if p.endswith(".mp4")]
+    if not videos:
+        raise _ShotError(f"没有产出 mp4: {saved}")
+    if len(videos) > 1:
+        raise SystemExit(f"[run-project] {sid} 产出多个 mp4，无法确定哪个是正片: {videos}；"
+                         "请检查 SaveVideo 节点配置")
+    clip = ctx.out_dir / f"{sid}.mp4"
+    os.replace(videos[0], clip)
+    result = qa_shot.run(clip, _lines_of(shot), ctx.qa_dir, ctx.asr_model,
+                         device=ctx.asr_device, vad=ctx.vad)
+    ctx.logger.record_shot(sid, attempt, shot["seed"], result, prompt_id=meta.get("prompt_id"))
+    for s in result["segments"]:
+        print(f"[run-project]   {s['start']:.2f}–{s['end']:.2f}  {s['text']}", flush=True)
+    return result, input_sha
+
+
+def _speed_all(ctx: _RunContext, data: dict, only: list[str] | None, skip: set[str],
+               book: dict, ffmpeg: str) -> tuple[dict, dict[str, str]]:
+    """整体变速：编号跟随 shots.json 的镜头顺序；变速后再听写一次，作为字幕时间依据。
+
+    --only 时只刷新所选镜头；出片失败的镜头跳过；fast 段对应的源片哈希和倍率都没变、
+    且听写通过时跳过（续跑不重复编码）。返回 (新账本, 缺源片的镜头及原因)。
+    """
+    fast_dir = ctx.out_dir / "fast"
     fast_dir.mkdir(parents=True, exist_ok=True)
     factor = data["speedup"]["factor"]
+    missing: dict[str, str] = {}
     for i, shot in enumerate(data["shots"], 1):
         sid = shot["id"]
-        if only and sid not in only:
+        if (only and sid not in only) or sid in skip:
             continue
-        clip = out_dir / f"{sid}.mp4"
+        clip = ctx.out_dir / f"{sid}.mp4"
         if not clip.is_file():
-            raise SystemExit(f"[run-project] 缺少 {clip}，无法完成变速；用 --only {sid} 生成后重跑")
-        dst = fast_dir / f"fast_{i:02d}.mp4"
-        fast_qa = qa_dir / f"fast_{i:02d}.asr.json"
-        if (not force and dst.is_file() and qa_passed(fast_qa)
-                and dst.stat().st_mtime >= clip.stat().st_mtime):
+            missing = {**missing, sid: f"缺少 {clip.name}，无法变速；用 --only {sid} 生成后重跑"}
+            continue
+        dst, fast_qa = fast_dir / f"fast_{i:02d}.mp4", ctx.qa_dir / f"fast_{i:02d}.asr.json"
+        src_sha = ledger.file_sha256(clip)
+        fresh = ledger.speed_fresh(book, sid, factor, src_sha)
+        if fresh is None:  # 账本里没记录（老项目）：退回比较修改时间
+            fresh = dst.is_file() and dst.stat().st_mtime >= clip.stat().st_mtime
+        if not ctx.force and fresh and _qa_passed(fast_qa, dst):
             print(f"[run-project] {dst.name} 已变速且听写通过，跳过", flush=True)
-            logger.record_speedup(sid, dst.name, factor, skipped=True)
+            ctx.logger.record_speedup(sid, dst.name, factor, skipped=True)
+            book = _save(ctx, ledger.record_speed(book, sid, factor=factor, src_sha=src_sha,
+                                                  dst=dst.name, asr="pass"))
             continue
         speed_up(clip, dst, factor, ffmpeg)
-        fast_result = qa_shot.run(dst, lines_of(shot), qa_dir, asr_model, make_sheet=False,
-                                  device=asr_device, vad=vad)
-        logger.record_speedup(sid, dst.name, factor, fast_result)
+        fast_result = qa_shot.run(dst, _lines_of(shot), ctx.qa_dir, ctx.asr_model, make_sheet=False,
+                                  device=ctx.asr_device, vad=ctx.vad)
+        ctx.logger.record_speedup(sid, dst.name, factor, fast_result)
+        book = _save(ctx, ledger.record_speed(book, sid, factor=factor, src_sha=src_sha,
+                                              dst=dst.name, asr=fast_result["verdict"]))
         print(f"[run-project] 已变速并听写 {dst}", flush=True)
-    print(f"[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py {path}")
+    return book, missing
 
 
 def main():

@@ -7,6 +7,7 @@
 build_workflows.py 与 bridge.py run-project 生成工作流前会自动调用同一套校验。
 
 check() 返回 (errors, warnings)：errors 非空时不应继续出片；warnings 只提示。
+check() 末尾再跑 rules.run("shots")（v3 规则即代码）。
 check() 内含 check_editability()：字幕文本是否与 H3 出声一致、字幕是否两行内、
 语音锚点是否压到片尾衔接处、镜头数是否超出剪映单轮附件上限。
 路径/时长类检查（BGM、片头尾卡图、总长）见 pipeline/preflight.py。
@@ -19,6 +20,7 @@ import re
 import sys
 from pathlib import Path
 
+import rules
 from jy_rounds import ATTACH_LIMIT, SUB_LINE_LIMIT
 
 # 语速铁律：生成阶段不得写加速表述，快节奏只靠 local_speedup.py
@@ -404,6 +406,10 @@ def check(data: dict, i2v: bool = False, need_speedup: bool = True) -> tuple[lis
     av_errors, av_warnings = check_av_cast(data)
     errors += av_errors
     warnings += av_warnings
+    # v3 规则即代码（R-H3-01 中文台词只出现一次 / R-H3-02 句间静默 / R-H3-05 人数锚），见 rules.py
+    rule_errors, rule_warnings = rules.run("shots", data)
+    errors += rule_errors
+    warnings += rule_warnings
     return errors, warnings
 
 

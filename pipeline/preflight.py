@@ -81,12 +81,14 @@ def _probe_seconds(path: Path) -> float | None:
 
 
 def _overlapping_subtitles(plan: dict) -> list[str]:
-    """预演计划里互相重叠的字幕（剪映文字轨会叠字）。"""
-    subs = plan.get("subtitles") or []
+    """预演计划里原本会重叠、已被 edit_plan 按中点切分的字幕（R-SUB-01）。
+
+    切分后剪映 / ASS 不会叠字，但说明句间静默偏紧，H3 也更容易多出人声，仍值得提示。
+    """
     hits = []
-    for prev, cur in zip(subs, subs[1:]):
-        if cur["start"] < prev["end"]:
-            hits.append(f"{prev['shot']}「{''.join(prev['lines'])}」{prev['end']}s 与 {cur['shot']}「{''.join(cur['lines'])}」{cur['start']}s")
+    for adj in plan.get("subtitle_adjustments") or []:
+        (a0, a1), (b0, b1) = adj["from"], adj["to"]
+        hits.append(f"{adj['shot']}「{''.join(adj['lines'])}」{a0}–{a1}s → {b0}–{b1}s")
     return hits
 
 
@@ -161,8 +163,8 @@ def preflight(shots_path: Path, tail: float = 2.0, target_total: float | None = 
     overlaps = _overlapping_subtitles(plan)
     if overlaps:
         warnings.append(
-            "按计划锚点推算，以下字幕会贴在一起甚至重叠（出片后以变速后 ASR 为准；"
-            "要避免需把句间静默拉宽到 ≥2×字幕余量×变速倍率）：" + "；".join(overlaps)
+            "按计划锚点推算，以下字幕原本会贴在一起甚至重叠，edit_plan 已按中点切分（R-SUB-01；"
+            "出片后以变速后 ASR 为准；要从源头避免需把句间静默拉宽到 ≥1.4s）：" + "；".join(overlaps)
         )
 
     total = plan["total"]
