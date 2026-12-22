@@ -1,7 +1,7 @@
 # AI-video 短视频生成流水线
 
 ComfyUI（MiniMax H3 音视频联合生成）+ 剪映专业版（MCP 自动化）的竖版短视频生产流水线，
-配合本地 ffmpeg 兜底字幕、片尾与电平校准。每个视频项目一个目录，`shots.json` 是唯一数据源。
+配合本地 ffmpeg 兜底字幕、片尾与电平校准。每条视频一个目录。创意源写在 episode.json，运行账本写在 state.json。
 
 ## 环境准备
 
@@ -19,6 +19,12 @@ ComfyUI（MiniMax H3 音视频联合生成）+ 剪映专业版（MCP 自动化�
 
 ```
 pipeline/
+  aiv.py               # 新批量项目统一入口，子命令支持 --json
+  orchestrator.py      # 逐批调度、恢复与看板
+  creative.py          # 候选评分、重复检测、重点覆盖和备用池
+  editing.py           # 剪映分轮、草稿、素材包和本地粗剪
+  delivery.py          # 校验导出、留存审阅依据和正式交付
+  media.py             # 按单集显式推送、恢复和核对 NAS 媒体
   store_intake.py      # 门店资产入库与视觉建档（Stage 0：init/ingest/validate/summary，产出 store_profile.json 与 cast_bible.json）
   campaign.py          # 10~20 条战役批量策划、防同质化校验、总企划表渲染、进度看板；compile / compile-all 命令入口
   campaign_common.py   # 战役与编译共用：叙事模板、节奏档位、episode.json 骨架、JSON 读写
@@ -57,31 +63,29 @@ pipeline/
   machine_profile.py   # 双机探测：GPU / Comfy 共享目录 / 剪映 runtime / 听写默认 CPU
   comfyui_nodes/       # 自定义 ComfyUI 节点（AIVideoH3MemoryBridge，12GB 与 24GB 都要装入 custom_nodes/）
 docs/                  # 单条视频生产框架_v2.md、机器与分工.md、协作SOP.md
-tests/                 # 单元测试：python -m unittest discover -s tests（不需要 ComfyUI / 剪映 / ffmpeg）
+tests/                 # 单元测试：python -m unittest discover -s tests（需要 ffmpeg，模拟 ComfyUI 和剪映，可选 pyJianYingDraft）
 stores/<门店名>/       # 【v2.0 批量模式】store_profile.json + cast_bible.json + raw_photos/ + shared_assets/ + campaigns/<战役>/episodes/<ep_XX>/
 视频项目/00X_…/        # 【单条/历史项目】每条视频一个目录：01 脚本 / 02 素材 / 02 剧情卡 / 03 分镜 / 04 切片 / 05 工作流 / 06 剪映工程 / 07 交付
 视频项目/_系列共享/    # 旧项目系列一致性资产：BGM_*.mp3、门头尾卡*.jpg（edit_plan 自动回退查找）
 ```
 
-## 批量宣传视频标准流程（v2.0 · 门店照片 + 店名 + 卖点 → 10~20 条成片）
+## 批量制作 15～20 条门店宣传片
 
-采用 **方案 A（统一主 Skill `skills/ai-video-production` v2.0 + 三级 JSON 数据协议 + 本地 Python 编排）**：
-- **本地 ComfyUI 生图 + 出片**（支持 `photo_crop` 实拍直裁 / `comfy_i2i` 实拍底图融合角色 / `comfy_t2i`，零云端生图额度依赖）；
-- **多叙事模板 + 三档节奏防同质化**：不再要求每条必从门头开场或全线 1.7x，可按配比混搭 `storefront_progressive`（经典门头递进）、`hook_first`（痛点/反差前置钩子）、`ip_series`（常驻 IP 连续剧）、`ambient_showcase`（沉浸氛围）与 `comedy_fast 1.7x / vlog_standard 1.3x / ambient_chill 1.0x`；
-- **剪映 MCP 交付**：每集由 `edit_plan.py` 自动算出含片头静帧（可选）、叠化、字幕时间、BGM 与尾卡，拆成 4 轮小需求；
-  每轮 `jy_flow.py` 提交并导出、`verify_export.py` 验收导出文件本身，FAIL 不进下一轮。
+从 [Agent 作业手册](skills/ai-video-production/SKILL.md) 和 [批量命令指南](skills/ai-video-production/references/批量命令.md) 开始。进度和实机验收记录见 [开发计划](开发计划与进度.md)。
 
-```
-用户输入（门店照片 + 店名 + 卖点 + 条数 N）
-  → Stage 0 store_intake.py init + AI 多模态看图打标 → store_profile.json   [Gate 1 确认]
-  → Stage 1 campaign.py init/validate/render-plan → 10~20 条《总企划表.md》  [Gate 2 审批 + 圈 Pilot]
-  → Stage 2 cast_bible.json + episode.json → campaign.py compile → shots.json + story_cards.json + 审阅单.md [Gate 3 抽检]
-  → Stage 3 storyboard.py tasks --backend comfy / sheet / link（本地 ComfyUI 首帧融合或直裁） [Gate 4 看图定妆]
-  → Stage 4 bridge.py run-project（先跑 1~2 条 Pilot 校准，再批量串行出片/质检/变速）
-  → Stage 5 edit_plan.py → 每轮 jy_flow.py submit/export + verify_export.py（r01~r04）→ 07_交付
+1. 导入 N 张实拍照，Agent 对照原图标记用途、场景、文字与安全裁切，核实宣传事实。用户确认门店档案。
+2. 设定目标、受众、重点和时长，Agent 提交 1.5～2 倍候选。程序排序并提示相似项，用户审总企划和两条试片。
+3. 只展开当前批次的单集目录。Agent 写剧本、人物、对白和镜头动作，程序编译和预检。查看候选首帧并逐镜选定。
+4. 在 Windows 上运行 ComfyUI，检查生成片与变速片。用剪映按时间线编辑和导出。逐片完成技术、视觉、内容及宣传验收。
+5. 用户确认试片后再分批推进。20 条默认分为 2、4、4、5、5 条。正式成片、封面、SRT、报告和交付清单位于每集的 `07_交付/`。
+
+```sh
+python pipeline/aiv.py --help
+python pipeline/aiv.py status "stores/示例门店/campaigns/开业宣传"
+python pipeline/aiv.py stats "stores/示例门店/campaigns/开业宣传" --json
 ```
 
-完整批量流程字段说明与命令见 [skills/ai-video-production/SKILL.md](skills/ai-video-production/SKILL.md) 与 [skills/ai-video-production/references/批量战役策划与编译指南.md](skills/ai-video-production/references/批量战役策划与编译指南.md)。
+本地预览用于检查节奏，正式成片走剪映。早期架构设计记录保留当时的默认值。实际批量命令和审批顺序以本页及主 Skill 为准。
 
 ## 单条项目流程（兼容旧项目）
 
@@ -97,7 +101,7 @@ brief / 口播脚本
   → ③ storyboard.py link 裁成 544×960 首帧并回写 shots.json
   → ④ build_workflows.py --i2v 生成 H3 工作流；bridge.py run-project 串行出片、逐段听写质检、整体变速
   → ⑤ edit_plan.py 自动算出剪辑计划并生成剪辑需求，剪映拼接/字幕/BGM（jy_mcp/jy_follow/jy_export）
-  → ⑥ local_finish.py 等本地兜底收尾 → 07_交付
+  → ⑥ local_finish.py 等本地兜底收尾 → 07_交付（试片确认 Gate 3）
 ```
 
 剧情卡环节的完整说明见 [pipeline/docs/剧情卡设定图工作流.md](pipeline/docs/剧情卡设定图工作流.md)，
@@ -112,16 +116,8 @@ brief / 口播脚本
 # 环境自检
 python pipeline/bridge.py check
 
-# 门店建档与 10~20 条战役批量策划（Stage 0~2，Mac/Win 均可跑）
-python pipeline/store_intake.py init "stores/示例门店" --name "示例门店" --industry "洗浴SPA" --feature "核心服务" --reason "价格随时退" --photo "<照片目录>"
-python pipeline/store_intake.py validate "stores/示例门店/store_profile.json"
-python pipeline/store_intake.py summary  "stores/示例门店/store_profile.json"
-python pipeline/campaign.py init "stores/示例门店" "202612_开业10条" --count 10
-python pipeline/campaign.py validate "stores/示例门店/campaigns/202612_开业10条/campaign_plan.json"
-python pipeline/campaign.py render-plan "stores/示例门店/campaigns/202612_开业10条/campaign_plan.json"
-python pipeline/campaign.py scaffold-episodes "stores/示例门店/campaigns/202612_开业10条/campaign_plan.json"
-python pipeline/campaign.py compile-all "stores/示例门店/campaigns/202612_开业10条/campaign_plan.json"
-python pipeline/campaign.py status "stores/示例门店/campaigns/202612_开业10条/campaign_plan.json"
+# 新的批量项目使用 aiv.py，以下接口用于已有项目和逐步排查。
+python pipeline/aiv.py --help
 
 # 剧情卡 → 设定图任务（默认本地 ComfyUI，支持 photo_crop / comfy_i2i 实拍融合 / comfy_t2i）
 python pipeline/storyboard.py validate <项目>/02_剧情卡/story_cards.json
@@ -163,44 +159,9 @@ python pipeline/verify_export.py  <项目>/06_剪映工程/rounds/r01_request.js
 python pipeline/local_finish.py <干净画面.mp4> <字幕表.json> <输出.mp4> --fade-start 18.65
 ```
 
-## Skill 与文档资产（随仓库同步）
+## 维护
 
-| 路径 | 作用 |
-|---|---|
-| `skills/ai-video-production/` | **全流程执行 Skill**：从立项、脚本、剧情卡、shots.json、H3 出片、剪映、变速到交付与 GitHub 同步的 12 步作业规范；`references/` 内含作业手册、提示词规范、语速与变速联动、门头递进铁律 |
-| `skills/promo-video-pipeline/` | 创作方法 Skill：探店脚本方法、卖点提炼、小情节设计、005 定稿方案 |
-| `idea/` | 未落地创意与待确认脚本思路 |
-| `视频项目/00X_…/` | 每条片的 brief / 口播脚本 / 分镜表 / `shots.json`（提示词） / 工作流 / 剪映需求 / 试跑记录 / 质检报告 |
-| `.workbuddy/memory/` | 项目长期创作约定（`MEMORY.md`）与当日工作日志（`YYYY-MM-DD.md`） |
-| `全流程汇总_流程_日志_提示词.md` | 旧机器历史归档（20 镜 4.5s 版本），路径已失效，仅作提示词体系经验参考 |
-| `项目检查报告_20261213.md` | 项目检查、问题与修复记录 |
-| `本地归档_E-video/` | 另一工作区 `E:\video` 合入的文本资产（2026-12-19 增量同步）：12 个脚本 + API 工作流模板 + 双机配置、流程手册、项目模板、提示词库、6 个项目文档（含 12-18 35s 流程实测与字幕返修全记录）、skill 全文本备份 + zip、历史日志；**仅供经验查阅与脚本复用，非当前执行标准**，详见该目录 `README.md` |
-| `docs/执行全过程日志_20261221_动物来客5条.md` | 「动物来客五条」批量战役的完整执行复盘：时间线、分阶段记录、日志索引、39 项问题与修复、新增铁律、交付验收数据；原始日志与本次专用脚本快照见 `docs/执行日志原文_20261221_动物来客5条/` |
-
-当前创作口径见 `skills/ai-video-production/SKILL.md`（v2.0）：支持任意门店 10~20 条批量策划，
-4 类叙事模板与 3 档节奏（1.7x / 1.3x / 1.0x，生成阶段一律正常语速）；坚持本地 ComfyUI 跑图 + 剪映 MCP 剪辑；
-`store_profile.json` + `cast_bible.json` + `episode.json` 编译产出 `shots.json` 唯一执行数据源。
-两份 Skill 各有 `skills/*.zip` 备份，改动 Skill 后需重新打包。
-
-## 约定与经验
-
-- **多机协作**：两台 Windows（4090D/3080）各自独立全流程、按项目分跑、互为备份；Mac 只开发与 Review。
-  机器注册表与 `AIVIDEO_MACHINE_ID` 设置见 [docs/机器与分工.md](docs/机器与分工.md)，
-  迭代循环与 Windows 提示词模板见 [docs/协作SOP.md](docs/协作SOP.md)；
-- **运行记录自动落盘**：`run-project` 每次执行在 `05_ComfyUI工作流/runs/YYYYMMDD_HHMMSS_<机器ID>/`
-  写 `run.json`（机器/GPU/commit/逐段 seed/verdict/耗时，失败与中断也记录）+ `console.log`，两者都进 git；
-  **通过版**抽帧拼图另存 `03_分镜/qa/*_sheet.jpg`（≤280KB）进 git，Mac 端可直接看图 Review；
-  手写试跑记录.md 记结论与经验，run.json 记事实，两者互补；
-
-- H3 帧数必须落在 **17k+5** 网格；语音实际起始比提示词预定晚约 **1.1s**，字幕时间以 ASR 实测为准；
-- **`audio_prompt` 里中文台词只能出现一次**：H3 会把提示词中出现的中文串当作要念的词块，出现几次就念几次；
-  往 `audio_prompt` 加规则/音色描述一律用英文，不得重复抄写台词原文（2026-12-21 ep_05 shot_03 累计 11 seed 失败的根因）；
-- 显存一次只够一条任务，ComfyUI 提交必须串行；
-- 生成类媒体（mp4/wav/抽帧/过程稿）不进 git，只跟踪代码、`shots.json`、剧情卡、工作流 JSON 与文档（见 `.gitignore`）；
-- 根目录 `全流程汇总_流程_日志_提示词.md` 为旧机器历史归档，路径已失效，仅作经验参考；
-- 检查与修复记录见 `项目检查报告_20261213.md`；
-- 变速倍率只写在 `shots.json` 的 `speedup.factor`：`bridge.py run-project` 直接读取它，剪辑需求里的每段时长、叠化点、
-  字幕时间、BGM 区间都由 `edit_plan.py` 按实测自动计算，不要再手算后写进文档；
-- 字幕由剪映文字轨出，`qa_shot.py` 的听写结果只用来检查台词和提供字幕时间，本地烧字幕（`local_finish.py`）仅作兜底；
-- 段尾默认秒数已改为必填参数（`--fade-start` / `--cut` / `--total`），按每条片子的实际时长填写；
-- `本地归档_E-video/` 是另一台工作区的历史资产归档，与主干口径（剧情卡前置、1.7x 变速、`视频项目/00X_` 编号）不混用；其中的绝对路径与失效路径仅作历史记录。
+- 生产标准见 [Agent 入口](AGENTS.md)、[主 Skill](skills/ai-video-production/SKILL.md) 和 [程序规则](docs/执行规则.md)。
+- 修改主 Skill 或规则后运行 `python pipeline/package_skill.py`，再用 `--check` 校验分发包。
+- [示例](examples/README.md) 与 [历史资料](archive/README.md) 保留原生产记录。旧文档中的确认环节、重试参数和交付路线以当前版本为准。
+- 运行 `python -m unittest discover -s tests` 验证本地修改。T01 的 Windows 生产基线仅在实跑成功后采集。

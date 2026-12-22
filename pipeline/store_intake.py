@@ -21,12 +21,17 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
+import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import quote
 
+from ffmpeg_path import find_ffmpeg
 from safe_crop import parse_safe_crop
+from state import file_sha256
 
 STORE_SCHEMA = "ai-video-store-profile/v1"
 CAST_SCHEMA = "ai-video-cast-bible/v1"
@@ -115,7 +120,7 @@ def init_store(
                     "type": "product_feature",
                     "label": text,
                     "detail": "",
-                    "evidence_photos": [],
+                    "evidence_photos": [], "status": "pending", "source": "user", "source_note": "",
                 })
                 sp_idx += 1
         for reason in reasons or []:
@@ -126,7 +131,7 @@ def init_store(
                     "type": "decision_reason",
                     "label": text,
                     "detail": "",
-                    "evidence_photos": [],
+                    "evidence_photos": [], "status": "pending", "source": "user", "source_note": "",
                 })
                 sp_idx += 1
 
@@ -177,10 +182,44 @@ def init_store(
     }
 
 
+def image_info(src: Path) -> dict:
+    """Decode a small luminance plane. Low contrast is a review hint, not a rejection."""
+    ff = find_ffmpeg()
+    if not ff:
+        return {"decode": "unchecked"}
+    try:
+        proc = subprocess.run([ff, "-hide_banner", "-nostdin", "-i", str(src), "-frames:v", "1",
+                               "-vf", "scale=128:128,format=gray", "-f", "rawvideo", "-"],
+                              capture_output=True, timeout=20, check=False)
+    except (OSError, subprocess.TimeoutExpired):
+        return {"decode": "unchecked"}
+    dims = re.search(rb"Video: [^\n]*?\b(\d+)x(\d+)\b", proc.stderr)
+    pix = proc.stdout
+    if proc.returncode or not dims or len(pix) != 128 * 128:
+        return {"decode": "invalid"}
+    w, h = map(int, dims.groups())
+    edge = sum(abs(pix[i-1] + pix[i+1] + pix[i-128] + pix[i+128] - 4*pix[i])
+               for i in range(129, len(pix)-129) if i % 128 not in (0, 127)) / (126*126)
+    return {"decode": "ok", "width": w, "height": h, "ratio": round(w/h, 3),
+            "orientation": "portrait" if h>w else "landscape" if w>h else "square",
+            "edge_strength": round(edge, 2), "review_blur": edge < 4}
+
+
+def contact_sheet(store: Path, photos: list[dict]) -> None:
+    lines = ["# 素材总览", "", "| 编号 | 图片 | 尺寸 | 检查 |", "|---|---|---|---|"]
+    for p in photos:
+        info = p.get("image_info", {})
+        link = quote(p["file"])
+        flag = "复核清晰度" if info.get("review_blur") else info.get("decode", "待检查")
+        lines.append(f"| {p['id']} | ![](raw_photos/{link}) | {info.get('width','?')}×{info.get('height','?')} | {flag} |")
+    (store / "素材总览.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
+
+
 def ingest_store_media(store_dir: Path, sources: list[str], shared: bool = False) -> dict:
     store_dir = store_dir.resolve()
     profile_path = store_dir / "store_profile.json"
     profile = _load_json(profile_path)
+    original = json.dumps(profile, sort_keys=True)
     media_files = _collect_media(sources)
 
     target_dir = store_dir / ("shared_assets" if shared else "raw_photos")
@@ -188,15 +227,24 @@ def ingest_store_media(store_dir: Path, sources: list[str], shared: bool = False
     photos = profile.setdefault("photos", [])
     shared_cfg = profile.setdefault("shared_assets", {"opening_card": "", "tail_card": "", "bgm_files": []})
 
-    existing_originals = {p.get("original_name") for p in photos if isinstance(p, dict)}
-    next_num = len(photos) + 1
+    existing = set()
+    for p in photos:
+        raw = store_dir / "raw_photos" / p["file"]
+        if raw.is_file():
+            if not p.get("sha256"):
+                p["sha256"] = file_sha256(raw)
+            existing.add(p["sha256"])
+    next_num = 1 + max((int(p["id"][6:]) for p in photos if re.fullmatch(r"photo_\d+", p["id"])), default=0)
     imported: list[dict] = []
 
     for src in media_files:
         kind = _media_kind(src)
         if shared:
             dest = target_dir / src.name
-            shutil.copy2(src, dest)
+            if dest.exists() and file_sha256(dest) != file_sha256(src):
+                raise SystemExit(f"共享素材同名但内容不同，请先另命名: {dest}")
+            if not dest.exists():
+                shutil.copy2(src, dest)
             if kind == "audio":
                 bgms = shared_cfg.setdefault("bgm_files", [])
                 if dest.name not in bgms:
@@ -205,20 +253,26 @@ def ingest_store_media(store_dir: Path, sources: list[str], shared: bool = False
             imported.append(rec)
             continue
 
-        if src.name in existing_originals:
+        digest = file_sha256(src)
+        if digest in existing:
             continue
         pid = f"photo_{next_num:02d}"
         dest_name = f"{pid}_{src.name}"
         dest = target_dir / dest_name
+        if dest.exists():
+            raise SystemExit(f"已有未登记素材 {dest}")
         shutil.copy2(src, dest)
         rec = {
             "id": pid,
             "file": dest_name,
-            "original_name": src.name,
+            "original_name": src.name, "sha256": digest,
+            "image_info": image_info(src) if kind == "image" else {},
             "kind": kind,
             "size": dest.stat().st_size,
             "area": "",
-            "has_text": None,
+            "has_text": None, "has_screen": None, "scene_type": "",
+            "visible_objects": [], "visual_anchors": [], "camera_options": [],
+            "selling_point_ids": [], "generation_risk": "",
             "usable_as": [],
             "safe_crop": None,
             "safe_crop_note": "",
@@ -226,12 +280,14 @@ def ingest_store_media(store_dir: Path, sources: list[str], shared: bool = False
             "imported_at": _now(),
         }
         photos.append(rec)
-        existing_originals.add(src.name)
+        existing.add(digest)
         imported.append(rec)
         next_num += 1
 
-    profile["updated_at"] = _now()
-    _save_json(profile_path, profile)
+    if json.dumps(profile, sort_keys=True) != original:
+        profile["updated_at"] = _now()
+        _save_json(profile_path, profile)
+    contact_sheet(store_dir, photos)
     return {"profile": str(profile_path), "imported": imported}
 
 
@@ -292,7 +348,7 @@ def validate_store(profile: dict, store_dir: Path | None = None) -> tuple[list[s
             if crop_err:
                 errors.append(f"照片 {pid} 的 safe_crop 格式错误：{crop_err}")
             gen_roles = sorted(GENERATION_ROLES.intersection(roles))
-            if p.get("has_text") is True and gen_roles and crop is None and not crop_err:
+            if (p.get("has_text") or p.get("has_screen")) and gen_roles and crop is None and not crop_err:
                 warnings.append(
                     f"照片 {pid} 含文字/亮屏（has_text=true）却标为 {gen_roles}：须填 safe_crop "
                     "{x,y,w,h}（0~1 比例框，框内无字无亮屏），否则 compile 会拒绝用它生成；"

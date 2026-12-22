@@ -28,9 +28,9 @@ from datetime import datetime
 from pathlib import Path
 
 from ffmpeg_path import probe_duration, require_ffmpeg
-from jy_rounds import BGM_DB, TRANSITION, build_rounds, check_limits, subtitle_style
 from jy_rounds import SUB_LINE_LIMIT as LINE_LIMIT
-from qa_shot import match_lines
+from jy_rounds import build_rounds, check_limits, preset, subtitle_style
+from qa_shot import accepted, match_lines
 from rules import resolve_subtitle_overlaps
 from state import file_sha256
 from store_locator import store_subdir
@@ -103,8 +103,11 @@ def _find_bgm(project: Path) -> Path | None:
 
 
 def build_plan(data: dict, durations: dict, asr: dict, tail_file: str | None,
-               tail_duration: float = 2.0, opening_card: dict | None = None) -> dict:
+               tail_duration: float | None = None, opening_card: dict | None = None) -> dict:
     """data 为 shots.json；durations 为 {镜头 id: 变速后时长}；asr 为 {镜头 id: 听写片段列表}。"""
+    style = preset(data.get("edit_style"))
+    if tail_duration is None:
+        tail_duration = style["tail"]
     factor = data["speedup"]["factor"]
     opening_cfg = opening_card if opening_card is not None else data.get("opening_card")
     opening = None
@@ -143,7 +146,7 @@ def build_plan(data: dict, durations: dict, asr: dict, tail_file: str | None,
                                   "lines": wrap_line(x["line"])})
         t += d
         if i < len(shots):
-            transitions.append({"time": round(t, 3), "duration": TRANSITION})
+            transitions.append({"time": round(t, 3), "duration": style["transition"]})
 
     # R-SUB-01：相邻字幕交叠（各加 SUB_PAD 后常见）按重叠中点切分并留 0.08s，剪映文字轨 / ASS 都不叠字
     resolved = resolve_subtitle_overlaps(subtitles)
@@ -169,12 +172,13 @@ def build_plan(data: dict, durations: dict, asr: dict, tail_file: str | None,
     return {
         "project": data.get("project", ""),
         "speedup_factor": factor,
+        "style": style,
         "opening_card": opening,
         "segments": segments,
         "transitions": transitions,
         "subtitles": subtitles,
         "subtitle_adjustments": adjustments,
-        "bgm": {"start": 0, "end": total, "volume_db": BGM_DB, "fade_out": 0.4},
+        "bgm": {"start": 0, "end": total, "volume_db": style["gain"], "fade_out": 0.4},
         "tail_card": tail,
         "total": total,
     }
@@ -231,7 +235,7 @@ def render_markdown(plan: dict, name: str, export_name: str, bgm_file: str | Non
         table = "\n".join(f"| {s['start']:.1f}–{s['end']:.1f} | {'／'.join(s['lines'])} |" for s in subs)
         sub_block = (
             f"**字幕（{len(subs)} 条，必须加在剪映文字轨）**：按台词原文逐字添加。\n"
-            f"{subtitle_style()}\n\n"
+            f"{subtitle_style(plan)}\n\n"
             f"**字幕时间已按各段实测语音对齐**，`／` 表示换行：\n\n| 起止时间 | 字幕文本 |\n|---|---|\n{table}\n\n"
             f"每行文字必须逐字与台词一致，不得改写、删字或合并成一行；{last_rule}\n\n"
         )
@@ -240,7 +244,7 @@ def render_markdown(plan: dict, name: str, export_name: str, bgm_file: str | Non
     if bgm_file:
         bgm_source = f"**沿用本系列同一首曲子**（附件 `{bgm_file}`，可直接导入），不上第二条"
     else:
-        bgm_source = "**沿用本系列同一首曲子**，不上第二条"
+        bgm_source = "选 1 条" + plan["style"]["music"]
     factor = plan["speedup_factor"]
     if abs(factor - 1.0) <= 1e-6:
         speed_note = "本版保持 1.0 倍原速（未提速、仅统一 720×1280 规格），**不是配音**。"
@@ -256,7 +260,7 @@ def render_markdown(plan: dict, name: str, export_name: str, bgm_file: str | Non
         summary_items.append(f"片头静帧 `{opening_card['file']} ({opening_card['duration']:.2f}s/{opening_card['mode']})`")
     if tail:
         summary_items.append(f"尾卡 `{tail['file']} ({tail['end'] - tail['start']:.1f}s)`")
-    summary_items.append(f"BGM `{bgm_file or '沿用同系列'} (0–{total:.2f}s, {BGM_DB}dB)`")
+    summary_items.append(f"BGM `{bgm_file or '沿用同系列'} (0–{total:.2f}s, {plan['bgm']['volume_db']}dB)`")
     summary_line = "**本轮规格速览**：" + " ｜ ".join(summary_items) + "。\n\n"
     return (
         f"新建**竖版 9:16（720×1280）**工程「{name}」，{opening}\n\n"
@@ -265,7 +269,7 @@ def render_markdown(plan: dict, name: str, export_name: str, bgm_file: str | Non
         f"**素材与缩放**：{seg_text}。\n"
         "各段素材已是 720×1280 / 24fps，**等比例铺满画面、不加模糊背景、不裁切、不非等比拉伸**；"
         "以素材实际时长首尾相接为准，误差不超过 0.05s。画面轨道除转场、片头静帧、尾卡外不改动。\n\n"
-        f"**转场**：{points} 处各用 **{TRANSITION:.2f} 秒「叠化」（交叉溶解）**，画面不经过黑场；叠化不得让成片变短。"
+        f"**节奏**：{plan['style']['rhythm']}。**转场**：{points} 处各用 **{plan['style']['transition']:.2f} 秒「叠化」（交叉溶解）**，画面不经过黑场；叠化不得让成片变短。"
         "禁止闪黑、马赛克、碎片/网格溶解、百叶窗、缩放、旋转以及任何其它转场。"
         "衔接处音频做 0.15s 交叉淡化，**不得切掉任何一句台词的尾字**；若交叉淡化会切字，只对画面叠化、音频不做淡化。\n\n"
         f"**原声（最高优先级）**：各段自带中文对白是视频模型（MiniMax H3）原生生成、口型与语音已对齐，"
@@ -276,7 +280,7 @@ def render_markdown(plan: dict, name: str, export_name: str, bgm_file: str | Non
         f"**BGM（必须随本轮导出）**：只选 **1 条**舒缓治愈轻音乐（钢琴 / 木吉他 / 轻氛围，BPM 60–75），"
         f"为与同系列前几条保持一致，{bgm_source}；"
         f"**这条连续覆盖 0–{total:.2f}s**，不分段、不重起播、不换曲、不加第二段音乐；"
-        f"**音量约 {BGM_DB}dB，比常规再小一点**，明显低于人声，只为保持全片氛围一致；"
+        f"**音量约 {plan['bgm']['volume_db']}dB，比常规再小一点**，明显低于人声，只为保持全片氛围一致；"
         "不加 ducking / 自动音量，只在最后 0.4s 做自然音量淡出。**总线峰值 ≤ -1.5dB**。禁止本地叠 BGM。\n\n"
         f"{tail_block}"
         "其它：不添加贴纸、滤镜、片头片尾模板、logo、水印或本说明之外的任何元素"
@@ -291,7 +295,7 @@ def main() -> None:
         sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description="shots.json + 实测时长 + 听写 -> 剪辑计划与剪映需求")
     ap.add_argument("shots", help="shots.json 路径")
-    ap.add_argument("--tail", type=float, default=2.0, help="门头尾卡时长（秒），0 表示不加尾卡")
+    ap.add_argument("--tail", type=float, default=None, help="门头尾卡时长（秒），0 表示不加尾卡")
     ap.add_argument("--target-total", type=float, default=None,
                     help="目标成片总长（秒）；给出后按实测正片反算尾卡时长，覆盖 --tail")
     ap.add_argument("--opening", default=None, help="片头真实门头静帧文件名或路径（覆盖 shots.json 的 opening_card）")
@@ -319,6 +323,8 @@ def main() -> None:
         if not asr_file.is_file():
             raise SystemExit(f"[edit_plan] 缺少变速后听写结果 {asr_file}，先运行 bridge.py run-project 或 qa_shot.py")
         qa = json.loads(asr_file.read_text(encoding="utf-8-sig"))
+        if not accepted(qa, shot, fast):
+            raise SystemExit(f"[edit_plan] {fast.name} 听写未通过或已过期，重新质检后再剪辑")
         asr[shot["id"]] = qa["segments"]
         # 复用 qa_shot 已实测的时长（听写确实是这条素材的才可信），避免重复全量解码
         d = qa.get("duration")
@@ -328,7 +334,7 @@ def main() -> None:
             ffmpeg = ffmpeg or require_ffmpeg()
             durations[shot["id"]] = probe_duration(ffmpeg, fast)
 
-    tail_duration = a.tail
+    tail_duration = a.tail if a.tail is not None else preset(data.get("edit_style"))["tail"]
     if a.target_total is not None:
         body = sum(durations[s["id"]] for s in data["shots"])
         opening_dur = 0.0
@@ -371,6 +377,8 @@ def main() -> None:
     if opening_cfg and opening_path is None:
         raise SystemExit(f"[edit_plan] 片头静帧文件找不到: {opening_cfg['file']}（02_素材 / 门店 shared_assets）")
     plan = build_plan(data, durations, asr, tail.name if tail else None, tail_duration, opening_card=opening_cfg)
+    import timeline
+    plan["bgm"]["file"] = bgm.name if bgm else None
     name = re.sub(r"^\d+_", "", project.name)
     display = str(data.get("project") or name)
     segment_files = [fast_dir / s["file"] for s in plan["segments"]]
@@ -382,6 +390,8 @@ def main() -> None:
     problems = write_rounds(rounds_dir, rounds, display, name)
     overview = render_markdown(plan, display, f"final_{name}_720P.mp4", bgm.name if bgm else None)
     (rounds_dir / "总览_整片需求.md").write_text(overview, encoding="utf-8")
+    if not problems:
+        timeline.write(out_dir,plan,[*segment_files,opening_path,tail,bgm])
     plan_out = dict(plan, name=name, display_name=display, rounds=[
         {"id": r["id"], "title": r["title"], "mode": r["mode"], "expect": r["expect"]} for r in rounds])
     (out_dir / "edit_plan.json").write_text(json.dumps(plan_out, ensure_ascii=False, indent=2), encoding="utf-8")

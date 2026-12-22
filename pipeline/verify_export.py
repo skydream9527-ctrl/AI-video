@@ -327,7 +327,8 @@ def main() -> None:
     for r in results:
         print(f"[verify] {r['verdict']:<4} {r['item']:<16} {r['detail']}")
     verdict = "FAIL" if any(r["verdict"] == "FAIL" for r in results) else "PASS"
-    report = {"round": rid, "video": str(video), "baseline": str(base) if base else None,
+    from state import file_sha256
+    report = {"round": rid, "video": str(video.resolve()), "video_sha": file_sha256(video), "baseline": str(base) if base else None,
               "verdict": verdict, "info": info, "results": results}
     (req_path.parent / f"{rid}_verify.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     (req_path.parent / f"{rid}_verify.md").write_text(render_md(rid, video, base, results), encoding="utf-8")

@@ -367,7 +367,7 @@ def check(data: dict, i2v: bool = False, need_speedup: bool = True) -> tuple[lis
                 present += 1
             elif len(desc) > 12 and desc[:12] in kf:
                 errors.append(f"{sid}: kf_prompt 里的 characters.{cid} 与原文不一致（请逐字复制）")
-        if characters and kf and present == 0:
+        if characters and kf and present == 0 and shot.get("cast_ids") != []:
             errors.append(f"{sid}: kf_prompt 没有包含任何 characters 描述（人物会变样）")
 
         if i2v and not str(shot.get("first_frame") or "").strip():
@@ -397,7 +397,7 @@ def check(data: dict, i2v: bool = False, need_speedup: bool = True) -> tuple[lis
             if not any(w in opening_text for w in OPENING_WORDS):
                 warnings.append(f"{sid}: 第一镜未见门头/环境关键词（门头递进模板：门头·门牌 → 店的环境 → 再进入情节），请人工确认开场")
 
-        if not shot.get("lines"):
+        if not shot.get("lines") and not shot.get("no_dialogue"):
             warnings.append(f"{sid}: 缺少 lines 字段，run-project 将无法自动台词质检（老项目可从 subtitle[].text 迁移）")
 
     edit_errors, edit_warnings = check_editability(data)

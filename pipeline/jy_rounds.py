@@ -30,10 +30,27 @@ BGM_DB = -26
 CALIBRATION_COUNT = 2
 
 
-def subtitle_style() -> str:
+STYLES = {
+    "ambient": (FONT_SIZE, BGM_DB, TRANSITION, 2.0, "舒缓治愈轻音乐，钢琴或木吉他，60–75 BPM", "舒缓"),
+    "comedy": (21, -25, 0.10, 1.5, "俏皮拨弦，110–125 BPM", "快切，包袱后留白"),
+    "vlog": (19, -24, 0.18, 2.0, "轻快木吉他，90–105 BPM", "自然跟拍"),
+    "drama": (20, -28, 0.25, 2.5, "轻弦乐，70–85 BPM", "对话停顿与反应镜头"),
+    "product": (21, -26, 0.12, 1.8, "轻电子节拍，95–110 BPM", "细节展示与重点定格"),
+}
+
+
+def preset(name=None):
+    key = name or "ambient"
+    if key not in STYLES:
+        raise ValueError(f"未知剪辑风格 {key}")
+    return dict(name=key, **dict(zip(("font","gain","transition","tail","music","rhythm"),STYLES[key])))
+
+
+def subtitle_style(plan=None) -> str:
+    size = (plan or {}).get("style", {}).get("font", FONT_SIZE)
     return (
-        f"**字幕样式（写死，不按界面观感调）**：白色普通字体、不透明、无描边动效；**字号 {FONT_SIZE}**"
-        f"（下限 {FONT_MIN}，禁止 12——12 号在导出画面里几乎看不见），导出画面上单个汉字高约 {CHAR_PX} 像素；"
+        f"**字幕样式（写死，不按界面观感调）**：白色普通字体、不透明、无描边动效；**字号 {size}**"
+        f"（下限 {FONT_MIN}，禁止 12——12 号在导出画面里几乎看不见），导出画面上单个汉字高约 {round(CHAR_PX * size / FONT_SIZE)} 像素；"
         f"每行最多 {SUB_LINE_LIMIT} 个汉字，文本框宽 ≤560 像素，左右距画面边缘各 ≥80 像素，首尾汉字不得被裁切；"
         f"水平居中，用「底部居中」位置预设，字幕块中心在画面高度 **{SUB_CENTER:.0%}**（整体落在 70%–82%），"
         "不遮挡人脸、不放画面顶部；若只有坐标参数：量程 -1~+1 时 `x=0, y=+0.52`，量程 0~1 时 `x=0.5, y=0.76`。"
@@ -68,7 +85,7 @@ def _skeleton_state(plan: dict) -> str:
     """描述 r01 之后工程里已有的画面骨架，供后续轮次写「保持不动」。"""
     parts = [f"{len(plan['segments'])} 段素材落轨"]
     if plan["transitions"]:
-        parts.append(f"{len(plan['transitions'])} 处 {TRANSITION:.2f}s 叠化")
+        parts.append(f"{len(plan['transitions'])} 处 {plan.get('style', {}).get('transition', TRANSITION):.2f}s 叠化")
     if plan.get("opening_card"):
         oc = plan["opening_card"]
         parts.append(f"片头静帧 {oc['start']:.2f}–{oc['end']:.2f}s")
@@ -108,7 +125,7 @@ def _r01(plan: dict, name: str) -> str:
         f"**素材落轨**：{seg_text}。各段已是 720×1280/24fps，等比例铺满、不裁切、不加模糊背景、不非等比拉伸；"
         "按素材实际时长首尾相接，误差 ≤0.05s。\n\n"
         f"{_opening_block(plan.get('opening_card'))}"
-        f"**转场**：{points} 处各用 **{TRANSITION:.2f} 秒「叠化」（交叉溶解）**，画面不经过黑场，叠化不得让成片变短；"
+        f"**转场**：{points} 处各用 **{plan.get('style', {}).get('transition', TRANSITION):.2f} 秒「叠化」（交叉溶解）**，画面不经过黑场，叠化不得让成片变短；"
         "禁止闪黑、马赛克、碎片、百叶窗、缩放、旋转等其它转场。音频交叉淡化若会切掉台词尾字，只叠化画面。\n\n"
         f"{_tail_block(plan.get('tail_card'))}"
         f"{voice_rules()}\n\n"
@@ -121,7 +138,7 @@ def _r02(plan: dict, name: str, calib: list[dict]) -> str:
     return (
         f"**接着工程「{name}」继续**。工程现状：{_skeleton_state(plan)}，**全部保持不动**（不改时长、位置、转场、原声）。\n\n"
         f"**本轮只加 {len(calib)} 条字幕做字号校准**（其余字幕下一轮再补，本轮不要多加）。\n\n"
-        f"{subtitle_style()}\n\n{_sub_table(calib)}\n\n"
+        f"{subtitle_style(plan)}\n\n{_sub_table(calib)}\n\n"
         "文字逐字与表格一致，不改写、不删字、不合并成一行；第二行为空即单行字幕。\n\n"
         f"{voice_rules()}\n\n"
         f"完成后列出：这 {len(calib)} 条字幕的起止时间、实际字号与位置参数。**本轮不要导出**。\n"
@@ -140,14 +157,14 @@ def _r03(plan: dict, name: str, calib: list[dict], rest: list[dict]) -> str:
         last_end = plan["subtitles"][-1]["end"]
         body += (
             f"**本轮补齐其余 {len(rest)} 条字幕**，字号、字体、颜色、位置与已有 {len(calib)} 条**完全相同**。\n\n"
-            f"{subtitle_style()}\n\n{_sub_table(rest)}\n\n"
+            f"{subtitle_style(plan)}\n\n{_sub_table(rest)}\n\n"
             f"文字逐字与表格一致；正片字幕共 {total_subs} 条（含已有 {len(calib)} 条），不要再多加；"
             f"最后一条 {last_end:.2f}s 结束{'，不跨进门头尾卡区间' if tc else ''}。\n\n"
         )
     if tc.get("subtitle"):
         body += (
             f"**尾卡字幕**：在尾卡区间 {tc['start']:.2f}–{tc['end']:.2f}s 加 1 条，文本逐字为「{'／'.join(tc['subtitle'])}」"
-            f"（`／` 表示换行）；字号 {FONT_SIZE}、白色普通字体、水平居中，放在画面高度约 60%（招牌下方），"
+            f"（`／` 表示换行）；字号 {plan.get('style', {}).get('font', FONT_SIZE)}、白色普通字体、水平居中，放在画面高度约 60%（招牌下方），"
             "不遮挡招牌文字、不加动画。这是台词之外的补充文案，不配语音。\n\n"
         )
     return body + f"{voice_rules()}\n\n完成后列出：全片字幕条数、每条起止时间、字号与位置。**本轮不要导出**。\n"
@@ -158,14 +175,14 @@ def _r04(plan: dict, name: str, bgm_name: str | None, has_subs: bool) -> str:
     if bgm_name:
         source = f"使用附件 `{bgm_name}`（本系列同一首曲子，**不要从素材库另选**）"
     else:
-        source = "从剪映素材库选 1 条舒缓治愈轻音乐（钢琴 / 木吉他 / 轻氛围，BPM 60–75）"
+        source = "从剪映素材库选 1 条" + plan.get("style", preset())["music"]
     state = _skeleton_state(plan) + (f"、全部 {len(plan['subtitles'])} 条字幕" if has_subs else "")
     if (plan.get("tail_card") or {}).get("subtitle"):
         state += "、尾卡字幕"
     return (
         f"**接着工程「{name}」继续**。工程现状：{state}，**全部保持不动**。\n\n"
         f"**本轮只加 1 条 BGM**：{source}；**连续覆盖 0–{total:.2f}s**，不分段、不重起播、不换曲、不加第二条音乐；"
-        f"音量约 **{BGM_DB}dB**，明显低于人声；不加 ducking / 自动音量，只在最后 0.4s 自然淡出；"
+        f"音量约 **{plan.get('bgm', {}).get('volume_db', BGM_DB)}dB**，明显低于人声；不加 ducking / 自动音量，只在最后 0.4s 自然淡出；"
         "**总线峰值 ≤ -1.5dB**。\n\n"
         f"{voice_rules()}\n\n"
         "完成后列出：BGM 文件名、条数、起止区间与音量。**本轮不要导出**。\n"

@@ -92,10 +92,13 @@ def _overlapping_subtitles(plan: dict) -> list[str]:
     return hits
 
 
-def preflight(shots_path: Path, tail: float = 2.0, target_total: float | None = None) -> dict:
+def preflight(shots_path: Path, tail: float | None = None, target_total: float | None = None) -> dict:
     """返回 {errors, warnings, plan, rounds, bgm, tail_path, opening_path}；只读，不写任何文件。"""
     shots_path = Path(shots_path)
     data = json.loads(shots_path.read_text(encoding="utf-8-sig"))
+    if tail is None:
+        from jy_rounds import preset
+        tail = preset(data.get("edit_style"))["tail"]
     project = shots_path.resolve().parent.parent
     shots = data.get("shots") or []
     i2v = bool(shots) and all(str(s.get("first_frame") or "").strip() for s in shots)
@@ -203,7 +206,7 @@ def main() -> None:
         sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description="脚本/分镜阶段剪映可剪辑性预检（只读，不出片）")
     ap.add_argument("shots", help="shots.json 路径")
-    ap.add_argument("--tail", type=float, default=2.0, help="门头尾卡时长（秒），0 表示不加尾卡")
+    ap.add_argument("--tail", type=float, default=None, help="门头尾卡时长（秒），0 表示不加尾卡")
     ap.add_argument("--target-total", type=float, default=None, help="目标成片总长（秒），用于反算尾卡")
     a = ap.parse_args()
 

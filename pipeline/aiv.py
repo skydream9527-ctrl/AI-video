@@ -1,0 +1,211 @@
+"""Agent CLI. All state belongs to a specified store, campaign, or episode."""
+
+import argparse
+import contextlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import campaign
+import creative
+import gates
+import orchestrator
+import store_intake
+import store_review
+
+
+def parser():
+    cli = argparse.ArgumentParser(
+        description="门店宣传生产。位置参数为项目目录，--json 只在标准输出写结果。"
+    )
+    sub = cli.add_subparsers(dest="cmd", required=True)
+
+    def add(name, desc):
+        p = sub.add_parser(name, help=desc)
+        p.add_argument("root", type=Path, help="门店、战役或单集目录，依子命令而定")
+        p.add_argument("--json", action="store_true")
+        return p
+
+    p = add("store", "创建门店或导入照片")
+    p.add_argument("--name")
+    p.add_argument("--industry", default="")
+    p.add_argument("--feature", action="append", default=[])
+    p.add_argument("--reason", action="append", default=[])
+    p.add_argument("--photos", nargs="+")
+    add("review", "核对门店并生成分析和场景库")
+    p = add("create", "建立战役 brief 和候选池，root 为门店")
+    p.add_argument("name")
+    p.add_argument("--count", type=int, required=True)
+    p.add_argument("--points", nargs="+", required=True)
+    p.add_argument("--batch-size", type=int, default=4)
+    p = add("plan", "校验与排序，默认按分数筛选，可指定正式创意")
+    p.add_argument("--ideas", nargs="+")
+    add("stats", "按生成记录统计重试、首过率、耗时和交付率")
+    add("status", "查看进度与下一步")
+    for cmd in ("batch", "run", "resume"):
+        p = add(
+            cmd,
+            {
+                "batch": "分批建项目，0 为试片",
+                "run": "按阶段执行",
+                "resume": "续跑未完成的项目",
+            }[cmd],
+        )
+        p.add_argument("--batch", type=int)
+        p.add_argument("--episodes", nargs="+")
+        p.add_argument("--shots", nargs="+")
+        p.add_argument(
+            "--stage",
+            choices=["compile", "firstframe", "video", "edit", "all"],
+            default="all",
+        )
+        if cmd == "resume":
+            p.add_argument("--failed", action="store_true")
+    p = add("pick", "锁定已审查的候选图，root 为单集")
+    p.add_argument("shot")
+    p.add_argument("number", type=int)
+    for cmd in ("run", "resume"):
+        sub.choices[cmd].add_argument("--candidates", type=int, default=1)
+    p = add(
+        "approve", "仅在用户确认对应版本后记录审批。store 用门店目录，其余用战役目录"
+    )
+    p.add_argument("gate", choices=gates.ORDER)
+    p.add_argument("--note", required=True)
+    for cmd, help_text in (
+        ("package", "打包剪映素材与 SRT"),
+        ("preview", "制作离线粗剪预览"),
+        ("draft", "创建新剪映草稿"),
+        ("jy", "剪映分轮操作"),
+    ):
+        p = add(cmd, help_text + "，root 为单集")
+        if cmd == "draft":
+            p.add_argument("--output", required=True, type=Path)
+        if cmd == "jy":
+            p.add_argument("action", choices=["submit", "poll", "export", "check"])
+            p.add_argument("round", choices=["r01", "r02", "r03", "r04"])
+    for cmd in ("verify", "deliver"):
+        p = add(
+            cmd, "检查导出文件" if cmd == "verify" else "记录三项已通过的审查证据并交付"
+        )
+        p.add_argument("--video", required=True, type=Path)
+        if cmd == "deliver":
+            for name in ("visual", "content", "promotion"):
+                p.add_argument("--" + name, required=True)
+    add("claim", "认领单集，跨机时请设置 AIVIDEO_MEDIA")
+    add("release", "释放本机认领的单集")
+    p = sub.add_parser("media", help="按集同步媒体，依赖 AIVIDEO_MEDIA")
+    p.add_argument("action", choices=("push", "pull", "verify"))
+    p.add_argument("root", type=Path)
+    p.add_argument("--include-candidates", action="store_true")
+    p.add_argument("--json", action="store_true")
+    return cli
+
+
+def dispatch(a):
+    root = a.root.resolve()
+    import ownership
+
+    if a.cmd == "stats":
+        from production_stats import summarize
+
+        return summarize(root)
+    if a.cmd == "media":
+        import media
+
+        return media.sync(root, a.action, a.include_candidates)
+    if a.cmd == "claim":
+        return ownership.claim(root)
+    if a.cmd == "release":
+        return ownership.release(root)
+    if a.cmd in ("verify", "deliver", "draft", "preview", "package", "jy", "pick"):
+        ownership.check(root, required=bool(ownership.mount()))
+        campaign_dir = root.parent.parent
+        if (campaign_dir / "brief.json").is_file():
+            plan = orchestrator.read(campaign_dir / "campaign_plan.json")
+            item = next(
+                (
+                    r
+                    for r in plan["episodes"]
+                    if campaign._resolve_episode_dir(campaign_dir, r) == root
+                ),
+                None,
+            )
+            if item is None:
+                raise ValueError("本集不在已选企划内")
+            due = gates.needed(campaign_dir, "plan" if item.get("pilot") else "pilot")
+            if due:
+                return {"exit_code": 6, "waiting": "approve_" + due}
+    if a.cmd == "store":
+        if not a.name and not (root / "store_profile.json").exists():
+            raise ValueError("新门店须指定 --name")
+        return store_intake.init_store(
+            root, a.name or root.name, a.industry, a.feature, a.reason, a.photos
+        )
+    if a.cmd in ("verify", "deliver"):
+        import delivery
+
+        if a.cmd == "verify":
+            return delivery.verify(root, a.video.resolve())
+        return delivery.deliver(
+            root, a.video.resolve(), a.visual, a.content, a.promotion
+        )
+    if a.cmd in ("draft", "preview", "package", "jy"):
+        import editing
+
+        if a.cmd == "jy":
+            return editing.jy(root, a.action, a.round)
+        return editing.render(root, a.cmd, getattr(a, "output", None))
+    if a.cmd == "pick":
+        from frames import pick
+
+        return pick(root, a.shot, a.number)
+    if a.cmd == "review":
+        return {"pending": store_review.review_store(root)}
+    if a.cmd == "approve":
+        return gates.approve(root, a.gate, a.note)
+    if a.cmd in ("create", "plan") and gates.needed(root, "store"):
+        return {"exit_code": 6, "waiting": "approve_store"}
+    if a.cmd == "create":
+        if a.name in ("", ".", "..") or "/" in a.name or "\\" in a.name:
+            raise ValueError("战役名不能包含路径")
+        folder = root / "campaigns" / a.name
+        if folder.exists():
+            raise ValueError("战役已存在，请用 status 续跑")
+        creative.brief(a.count, a.points, a.batch_size)
+        creative.validate_points(root, a.points)
+        campaign.init_campaign(root, a.name, a.count)
+        return creative.setup(folder, a.count, a.points, a.batch_size)
+    if a.cmd == "plan":
+        return creative.plan_campaign(root, a.ideas)
+    if a.cmd in ("batch", "run", "resume"):
+        return orchestrator.run(root, a)
+    return orchestrator.status(root)
+
+
+def main(argv=None):
+    a = parser().parse_args(argv)
+    try:
+        with contextlib.redirect_stdout(sys.stderr):
+            result = dispatch(a)
+        code = result.get("exit_code", 0)
+    except (
+        ValueError,
+        KeyError,
+        TypeError,
+        IndexError,
+        OSError,
+        subprocess.SubprocessError,
+        SystemExit,
+    ) as exc:
+        result = {"error": str(exc)}
+        code = 2
+    if not a.json and a.cmd == "status" and not code:
+        print(orchestrator.status_text(result))
+    else:
+        print(json.dumps(result, ensure_ascii=False, indent=None if a.json else 2))
+    return code
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -89,7 +89,7 @@ class CampaignWorkflowTest(unittest.TestCase):
         photo_dir = root / "src_photos"
         photo_dir.mkdir()
         for name in ("door.jpg", "lobby.jpg", "spa.jpg", "lounge.jpg"):
-            (photo_dir / name).write_bytes(b"img")
+            (photo_dir / name).write_bytes(b"P6\n1 1\n255\n" + name[:3].encode())
 
         store_dir = root / "stores" / "demo_store"
         init_store(

@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import script_v2
 import overrides
 import provenance
 import rules
@@ -112,15 +113,17 @@ def _shot_ref_crop(sh: dict, photo: dict | None, mode: str, where: str) -> dict 
     含文字/亮屏的照片（has_text=true）要用于 photo_crop / comfy_i2i 时必须有裁切框，
     否则生成模型会把招牌、价目表、屏幕重绘成乱码或假 UI（12-18 E-video 复盘）。
     """
-    if mode == "photo_crop" and photo is None:
-        raise SystemExit(f"[compile] {where}: photo_crop 必须指定 ref_photo_id（实拍首帧来源）")
+    if mode in PHOTO_FRAME_MODES and photo is None:
+        raise SystemExit(f"[compile] {where}: {mode} 必须指定 ref_photo_id（实拍首帧来源）")
     if photo is None or mode not in PHOTO_FRAME_MODES:
         return None
     raw = sh.get("ref_crop") if sh.get("ref_crop") not in (None, "", {}) else photo.get("safe_crop")
     crop, err = parse_safe_crop(raw)
     if err:
         raise SystemExit(f"[compile] {where}: 照片 {photo.get('id')} 裁切框无效：{err}")
-    if crop is None and photo.get("has_text") is True:
+    if "exclude" in (photo.get("usable_as") or []) or photo.get("image_info", {}).get("decode") == "invalid":
+        raise SystemExit(f"[compile] {where}: 不可用照片 {photo['id']}")
+    if crop is None and (photo.get("has_text") or photo.get("has_screen")):
         raise SystemExit(
             f"[compile] {where}: 照片 {photo.get('id')} 含文字/亮屏（has_text=true），"
             f"不能直接用于 {mode}。请在 store_profile.json 给该照片填 safe_crop {{x,y,w,h}}"
@@ -150,11 +153,23 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
     """编译单镜：返回 {"shot", "beat", "scene", "timed"}（timed 是应用 dialogue_timing 后的创意源镜头）。"""
     ep_id, char_map, photo_map = ctx["episode_id"], ctx["char_map"], ctx["photo_map"]
     sid = str(sh.get("id") or f"shot_{idx:02d}")
+    if sid in (".", "..") or any(c in sid for c in '/\\:*?"<>|') or not sid.strip():
+        raise SystemExit(f"[compile] 非法镜头编号 {sid}")
     where = f"{ep_id}/{sid}"
     ovs = overrides.validate(sh, where)
     timed = {**sh, "dialogues": overrides.apply_dialogue_timing(sh.get("dialogues") or [], ovs, where)}
     explicit_cast = isinstance(sh.get("cast_ids"), list) and bool(sh.get("cast_ids"))
-    shot_cids = [c for c in (sh.get("cast_ids") or ctx["used_cids"]) if c in char_map]
+    shot_cids = sh.get("cast_ids", ctx["used_cids"])
+    if not isinstance(shot_cids, list) or len(set(shot_cids)) != len(shot_cids):
+        raise SystemExit(f"[compile] {where} cast_ids 必须是不重复的数组")
+    for cid in shot_cids:
+        if cid not in char_map:
+            raise SystemExit(f"[compile] {where} 未定义角色 {cid}")
+    for line in timed["dialogues"]:
+        if line.get("text", "").strip() and line.get("speaker_id") not in shot_cids:
+            raise SystemExit(f"[compile] {where} 说话人未出镜 {line.get('speaker_id')}")
+    if not shot_cids and not sh.get("no_dialogue"):
+        raise SystemExit(f"[compile] {where} 无人空镜须声明 no_dialogue")
     scene_lock = str(sh.get("scene_lock") or "").strip()
     locks = [str(char_map[cid].get("lock") or "").strip() for cid in shot_cids]
 
@@ -189,12 +204,14 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
     shot = {
         "id": sid,
         "title": str(sh.get("title") or sid),
+        **({"director":sh["director"]} if "director" in sh else {}),
         "seconds": spec["seconds"],
         "frames": spec["frames"],
         "seed": int(seed_override if seed_override is not None
                     else sh.get("seed") or (ctx["seed_base"] + idx)),
         "speaker": " + ".join(char_map[c].get("name") or c for c in shot_cids),
-        **({"cast_ids": shot_cids} if explicit_cast else {}),
+        **({"cast_ids": shot_cids} if "cast_ids" in sh else {}),
+        **({"no_dialogue": True} if sh.get("no_dialogue") else {}),
         "first_frame": str(sh.get("first_frame") or f"{sid}_firstframe.jpg"),
         "first_frame_mode": mode,
         "ref_photo_id": ref_photo_id,
@@ -269,6 +286,7 @@ def compile_episode(episode_path: Path, force: bool = False) -> dict:
     ep_dir = episode_path.parent
     store_dir = _locate_store_dir(episode_path)
     profile = _load_json(store_dir / "store_profile.json")
+    ep = script_v2.expand(ep, profile)
     cast_bible = _load_json(store_dir / "cast_bible.json")
 
     style = str(ep.get("style_override") or profile.get("style_lock") or "").strip()
@@ -282,6 +300,9 @@ def compile_episode(episode_path: Path, force: bool = False) -> dict:
     pacing_key = str(ep.get("pacing_preset") or tpl_meta["default_pacing"]).strip()
     pacing_meta = PACING_PRESETS.get(pacing_key, PACING_PRESETS["comedy_fast"])
     factor = pacing_meta["factor"]
+    for cid in ep.get("cast_ids") or []:
+        if cid not in char_map:
+            raise SystemExit(f"[compile] 未定义角色 {cid}")
     used_cids = _collect_cast(ep, char_map)
     seed_base = int(ep.get("seed_base") or 20262000)
     spec = _resolve_spec(ep, ep_dir)
@@ -312,6 +333,9 @@ def compile_episode(episode_path: Path, force: bool = False) -> dict:
         "dialogue_style": pacing_meta["dialogue_style"],
         "shots": [c["shot"] for c in compiled],
     }
+    if ep.get("edit_style"):
+        from jy_rounds import preset
+        shots_data["edit_style"] = preset(ep["edit_style"])["name"]
     if isinstance(ep.get("opening_card"), dict) and ep["opening_card"].get("file"):
         shots_data["opening_card"] = ep["opening_card"]
     if str(ep.get("tail_subtitle") or "").strip():
@@ -321,6 +345,7 @@ def compile_episode(episode_path: Path, force: bool = False) -> dict:
     if not (1 <= n_beats <= 16):
         raise SystemExit(f"[compile] 本集 {n_beats} 镜，storyboard 网格只支持 1~16 镜")
     cards_data = {
+
         "project": shots_data["project"],
         "grid": n_beats,
         "seed_base": seed_base,
@@ -337,9 +362,15 @@ def compile_episode(episode_path: Path, force: bool = False) -> dict:
         "beats": [c["beat"] for c in compiled],
     }
 
+    if ep.get("schema") == script_v2.SCHEMA:
+        cards_data["cast_review"] = script_v2.cast_references(store_dir, list(char_map.values()),used_cids)
     ep_errors, ep_warnings = rules.run("episode", ep_timed)
     errors, warnings = check_shots(shots_data, i2v=True)
     errors, warnings = ep_errors + errors, ep_warnings + warnings
+    if ep.get("schema") == script_v2.SCHEMA:
+        timing, notes = script_v2.inspect_script(ep_timed,spec["seconds"],factor)
+        shots_data["planned_exposure_s"] = timing
+        warnings.extend(notes)
     shots_out = ep_dir / "05_ComfyUI工作流" / "shots.json"
     cards_out = ep_dir / "02_剧情卡" / "story_cards.json"
     review_out = ep_dir / "审阅单.md"
@@ -363,6 +394,8 @@ def compile_episode(episode_path: Path, force: bool = False) -> dict:
     _save_json(cards_out, provenance.stamp(cards_data, *sources))
     review_out.write_text(render_episode_review(ep_timed, shots_data, profile), encoding="utf-8")
     _write_dialogue_sheet(ep_dir, ep_timed, shots_data)
+    if ep.get("schema") == script_v2.SCHEMA:
+        script_v2.write_script(ep_dir, ep_timed)
     return {**result, "written": True, "notes": notes}
 
 
@@ -470,6 +503,7 @@ def render_episode_review(ep: dict, shots_data: dict, profile: dict) -> str:
         f"- 片头门头静帧：{shots_data.get('opening_card') or '无'}",
         f"- 尾卡字幕：{shots_data.get('tail_subtitle') or '无'}",
         "",
+        f"计划首次露出（秒） {shots_data.get('planned_exposure_s', '旧格式未估算')}",
         "## 分镜与台词表",
         "| 镜头 | 场景 | 首帧方式 | 实拍参考 | 台词（逐句） |",
         "|---|---|---|---|---|",

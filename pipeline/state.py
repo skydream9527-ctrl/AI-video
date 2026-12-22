@@ -110,9 +110,15 @@ def record_attempt(state: dict, sid: str, *, seed: int, input_sha: str, verdict:
     return _with_section(state, sid, "h3", h3)
 
 
-def mark_passed(state: dict, sid: str, seed: int, clip_sha: str) -> dict:
+def bind_generation(state: dict, sid: str, key: str | None) -> dict:
+    h3 = h3_of(state, sid)
+    h3["attempts"][-1]["generation_key"] = key
+    return _with_section(state, sid, "h3", {**h3, "generation_key": key})
+
+
+def mark_passed(state: dict, sid: str, seed: int | None, clip_sha: str) -> dict:
     h3 = {k: v for k, v in h3_of(state, sid).items() if k != "error"}
-    h3 = {**h3, "status": "passed", "selected_seed": int(seed), "clip_sha": clip_sha}
+    h3 = {**h3, "status": "passed", "selected_seed": int(seed) if seed is not None else None, "clip_sha": clip_sha}
     return _with_section(state, sid, "h3", h3)
 
 
@@ -131,8 +137,8 @@ def is_boosted(state: dict, sid: str) -> bool:
 
 
 def record_speed(state: dict, sid: str, *, factor: float, src_sha: str, dst: str,
-                 asr: str) -> dict:
-    speed = {"status": "done", "factor": factor, "src_sha": src_sha, "dst": dst, "asr": asr,
+                 asr: str, dst_sha: str | None = None) -> dict:
+    speed = {"status": "done", "factor": factor, "src_sha": src_sha, "dst": dst, "asr": asr, "dst_sha": dst_sha,
              "at": _now()}
     return _with_section(state, sid, "speed", speed)
 

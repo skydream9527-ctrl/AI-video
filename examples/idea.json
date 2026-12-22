@@ -1,0 +1,10 @@
+{
+  "id": "idea_01", "title": "只坐一分钟", "template": "hook_first",
+  "hook": "进门前说好只坐一分钟", "plot_summary": "原本催着走的人，坐到窗边后主动把闹钟调晚。",
+  "primary_selling_point": "sp_01", "photo_refs": ["photo_01"],
+  "audience": "附近上班族", "structure": "前后反差", "relationship": "同事",
+  "ending": "同伴笑着递来靠垫", "difficulty": "中", "duration": 30,
+  "estimated_shots": 4, "edit_style": "vlog", "pacing_preset": "vlog_standard",
+  "scores": {"hook": 16, "selling": 17, "originality": 10, "assets": 12, "feasibility": 13, "conversion": 7, "cost": 4},
+  "rationale": "用行为变化表达座位舒适度，拍摄前需确认实拍窗景、座位与道具。"
+}

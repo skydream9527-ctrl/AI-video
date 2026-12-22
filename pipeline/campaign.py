@@ -64,6 +64,8 @@ def _slug(text: str, limit: int = 40) -> str:
 
 def _episode_dir_name(ep: dict) -> str:
     eid = str(ep.get("id") or "ep_00").strip()
+    if not eid or eid in (".","..") or any(c in eid for c in '/\\:*?"<>|'):
+        raise ValueError(f"非法剧集 ID {eid}")
     title = _slug(ep.get("title") or "")
     return f"{eid}_{title}" if title and not eid.endswith(title) else eid
 
@@ -372,22 +374,45 @@ def _shot_qa_passed(ep_dir: Path, shot_id: str, idx: int, fast: bool) -> bool:
     else:
         qa = ep_dir / "03_分镜" / "qa" / f"{shot_id}.asr.json"
         sheet = ep_dir / "03_分镜" / "qa" / f"{shot_id}_sheet.jpg"
-    if _qa_verdict(qa) == "pass":
-        return True
+    verdict = _qa_verdict(qa)
+    if verdict:
+        return verdict == "pass"
     if sheet.is_file() and not fast:
         return True
     return (not fast) and _latest_run_verdict(ep_dir, shot_id) == "pass"
 
 
-def _episode_delivered(ep_dir: Path) -> bool:
+def delivery_status(ep_dir: Path) -> str:
+    from state import file_sha256
     deliver = ep_dir / "07_交付"
-    if deliver.is_dir() and (any(deliver.glob("*.mp4")) or (deliver / "质检报告.md").is_file()
-                             or (deliver / "README.md").is_file()):
-        return True
-    verify = ep_dir / "06_剪映工程" / "rounds" / "r04_verify.md"
-    if verify.is_file() and "PASS" in verify.read_text(encoding="utf-8"):
-        return True
-    return False
+    manifest = deliver / "delivery.json"
+    if manifest.is_file():
+        data = _load_json(manifest)
+        artifact = deliver / Path(data.get("file", "")).name
+        if not artifact.is_file():
+            return "media_missing"
+        if data.get("sha256") != file_sha256(artifact):
+            return "stale"
+        for name, digest in data.get("dependencies", {}).items():
+            path = ep_dir / name
+            if (not path.resolve().is_relative_to(ep_dir.resolve()) or not path.is_file()
+                    or file_sha256(path) != digest):
+                return "stale"
+        if data.get("verdict") == "PASS" and data.get("report_sha"):
+            report = deliver / "质检报告.md"
+            if report.is_file() and file_sha256(report) == data["report_sha"]:
+                return "delivered"
+        return "exported"
+    verify = ep_dir / "06_剪映工程/rounds/r04_verify.json"
+    if verify.is_file() and _load_json(verify).get("verdict") == "PASS":
+        return "verified"
+    if any(deliver.glob("*.mp4")):
+        return "exported"
+    return "legacy_report" if (deliver / "质检报告.md").is_file() else "pending"
+
+
+def _episode_delivered(ep_dir: Path) -> bool:
+    return delivery_status(ep_dir) == "delivered"
 
 
 def campaign_status(plan_path: Path) -> list[dict]:
@@ -430,7 +455,8 @@ def campaign_status(plan_path: Path) -> list[dict]:
             or (rounds / "r01_request.json").is_file()
             or (rounds / "r04_verify.json").is_file()
         )
-        delivered = _episode_delivered(ep_dir)
+        delivery = delivery_status(ep_dir)
+        delivered = delivery == "delivered"
         rows.append({
             "id": ep["id"],
             "title": ep.get("title", ""),
@@ -444,7 +470,7 @@ def campaign_status(plan_path: Path) -> list[dict]:
             "h3_pass": f"{src_pass}/{shot_total}" if shot_total else "0/0",
             "fast_pass": f"{fast_pass}/{shot_total}" if shot_total else "0/0",
             "jianying_ready": jy_req,
-            "delivered": delivered,
+            "delivered": delivered, "delivery": delivery,
         })
     return rows
 
@@ -516,13 +542,19 @@ def main() -> None:
         pp = Path(a.plan).resolve()
         plan = _load_json(pp)
         camp_dir = pp.parent
-        failed = 0
+        failed = int(not plan.get("episodes") or len(plan["episodes"]) != plan.get("target_count", len(plan["episodes"])))
         for ep in plan.get("episodes") or []:
             ep_file = _resolve_episode_dir(camp_dir, ep) / "episode.json"
             if not ep_file.is_file():
                 print(f"[compile-all] 跳过 {ep['id']}：缺少 episode.json")
+                failed += 1
                 continue
-            res = compile_episode(ep_file, force=a.force)
+            try:
+                res = compile_episode(ep_file, force=a.force)
+            except (SystemExit, ValueError, OSError, KeyError) as exc:
+                print(f"[compile-all] {ep['id']}: {exc}")
+                failed += 1
+                continue
             _print_compile_result(res)
             if res["errors"]:
                 failed += 1

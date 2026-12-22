@@ -35,6 +35,8 @@ import sys
 import tempfile
 import time
 import uuid
+import shutil
+import production_guard
 from dataclasses import dataclass
 from pathlib import Path
 from urllib import error, parse, request
@@ -133,15 +135,28 @@ def run_workflow(workflow_path: str, out_dir: str, timeout: int, meta: dict | No
         data=payload,
         headers={"Content-Type": "application/json"},
     )
-    try:
-        with request.urlopen(req, timeout=15) as r:
-            submitted = json.loads(r.read().decode("utf-8"))
-    except error.HTTPError as e:
-        detail = e.read().decode("utf-8", "replace")[:800]
-        raise SystemExit(f"[run] 工作流被拒绝（{e.code}）：{detail}")
-    prompt_id = submitted.get("prompt_id")
-    if not prompt_id:
-        raise SystemExit(f"[run] 提交成功但无 prompt_id: {submitted}")
+    # The scheduler writes the input digest, so retries can resume polling even
+    # if ComfyUI renames a newly staged copy of the same input file.
+    pending = p.with_suffix(".pending.json")
+    key = (meta or {}).get("input_sha") or ledger.text_sha(json.dumps(wf,sort_keys=True))
+    if pending.exists():
+        prior = json.loads(pending.read_text(encoding="utf-8"))
+        if prior["key"] != key or prior.get("url")!=COMFY_URL:
+            raise SystemExit(f"尚有其他输入的任务 {prior['prompt_id']}，先复核 {pending}")
+        prompt_id = prior["prompt_id"]
+    else:
+        try:
+            with request.urlopen(req, timeout=15) as r:
+                submitted = json.loads(r.read().decode("utf-8"))
+        except error.HTTPError as e:
+            detail = e.read().decode("utf-8", "replace")[:800]
+            raise SystemExit(f"[run] 工作流被拒绝（{e.code}）：{detail}")
+        prompt_id = submitted.get("prompt_id")
+        if not prompt_id:
+            raise SystemExit(f"[run] 提交成功但无 prompt_id: {submitted}")
+        tmp = pending.with_suffix(".tmp")
+        tmp.write_text(json.dumps({"key":key,"url":COMFY_URL,"prompt_id":prompt_id}), encoding="utf-8")
+        tmp.replace(pending)
     print(f"[run] 已提交 prompt_id={prompt_id}", flush=True)
     if meta is not None:
         meta["prompt_id"] = prompt_id
@@ -174,7 +189,8 @@ def run_workflow(workflow_path: str, out_dir: str, timeout: int, meta: dict | No
 
     status = (history.get("status") or {}).get("status_str", "?")
     print(f"[run] 状态: {status}", flush=True)
-    if status not in ("success", "completed") and not history.get("outputs"):
+    if status not in ("success", "completed"):
+        pending.unlink(missing_ok=True)
         print(json.dumps(history.get("status", {}), ensure_ascii=False, indent=2))
         raise SystemExit("[run] 任务未成功，未下载产物")
 
@@ -194,12 +210,13 @@ def run_workflow(workflow_path: str, out_dir: str, timeout: int, meta: dict | No
                 })
                 with request.urlopen(COMFY_URL + "/view?" + q, timeout=60) as r:
                     data = r.read()
-                dest = outdir / filename
+                dest = outdir / Path(filename).name
                 if dest.exists():
-                    print(f"[run] 警告: 同名产物已存在，覆盖 {dest}", flush=True)
+                    dest = dest.with_name(f"{dest.stem}_{uuid.uuid4().hex[:10]}{dest.suffix}")
                 dest.write_bytes(data)
                 saved.append(str(dest))
                 print(f"[run] 产物: {dest} ({len(data)} bytes)", flush=True)
+    pending.unlink(missing_ok=True)
     return saved
 
 
@@ -422,6 +439,15 @@ def _input_sha(shot: dict, spec: dict, frame_sha: str | None) -> str:
                            frame_sha or "")
 
 
+def generation_key(project: Path, shot: dict, spec: dict, i2v: bool) -> str | None:
+    """Base inputs, independent of the retry seed or transient silence boost."""
+    frame = _find_first_frame(project, shot["first_frame"]) if i2v else None
+    if i2v and not frame:
+        return None
+    return ledger.text_sha(_input_sha(shot, spec, ledger.file_sha256(frame) if frame else None),
+                           str(shot["seed"]), str(bool(shot.get("no_dialogue"))), json.dumps(_lines_of(shot), ensure_ascii=False))
+
+
 def _read_qa(qa_file: Path) -> dict | None:
     if not qa_file.is_file():
         return None
@@ -596,7 +622,11 @@ def _generate_shot(ctx: _RunContext, shot: dict, book: dict) -> tuple[dict, str 
     book, done = _reuse_existing(ctx, shot, book)
     if done:
         return book, None
+    key = generation_key(ctx.project, shot, ctx.spec, ctx.i2v)
     for attempt in range(ctx.retry + 1):
+        denied = production_guard.check(ctx.project,book,sid,key)
+        if denied:
+            return _save(ctx, ledger.mark_failed(book,sid,denied)), denied
         boosted = ledger.is_boosted(book, sid)
         seed = ledger.next_seed(ledger.h3_of(book, sid), shot["seed"])
         try:
@@ -606,11 +636,12 @@ def _generate_shot(ctx: _RunContext, shot: dict, book: dict) -> tuple[dict, str 
         book = ledger.record_attempt(book, sid, seed=seed, input_sha=input_sha,
                                      verdict=result["verdict"], reasons=result.get("reasons") or [],
                                      run=ctx.logger.run_dir.name, boost=boosted)
+        book = ledger.bind_generation(book, sid, key)
         if result["verdict"] == "pass":
             return _save(ctx, ledger.mark_passed(book, sid, seed, result.get("clip_sha"))), None
         if result["verdict"] == "unchecked":
             print(f"[run-project] {sid} 未做台词质检（缺 lines），请人工听一遍；不算通过", flush=True)
-            return _save(ctx, book), None
+            return _save(ctx, ledger.mark_failed(book, sid, "未质检")), "未质检"
         for r in result["reasons"]:
             print(f"[run-project] {sid} 不通过：{r}", flush=True)
         if attempt < ctx.retry:
@@ -630,7 +661,12 @@ def _reuse_existing(ctx: _RunContext, shot: dict, book: dict) -> tuple[dict, boo
     if ctx.force:
         return book, False
     h3 = ledger.h3_of(book, sid)
-    if _qa_passed(qa_file, clip):
+    key = generation_key(ctx.project, shot, ctx.spec, ctx.i2v)
+    if h3.get("status") == "passed" and (not clip.is_file() or h3.get("clip_sha") != ledger.file_sha256(clip)):
+        return book, False
+    if not key or h3.get("generation_key") != key:
+        return book, False
+    if qa_shot.accepted(_read_qa(qa_file) or {}, shot, clip):
         print(f"[run-project] {sid} 已通过质检，跳过（--force 可重出）", flush=True)
         ctx.logger.record_skip(sid, "已通过质检，跳过")
         if h3.get("status") != "passed":
@@ -673,8 +709,10 @@ def _render_and_check(ctx: _RunContext, shot: dict, attempt: int) -> tuple[dict,
     wf_path = ctx.shots_path.parent / f"wf_{'h3_i2v' if ctx.i2v else 'h3_t2v'}_{sid}_api.json"
     wf_path.write_text(json.dumps(wf, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[run-project] {sid} 第 {attempt + 1} 次生成，seed {shot['seed']}", flush=True)
-    meta: dict = {}
+    meta: dict = {"input_sha":ledger.text_sha(input_sha,str(shot["seed"]))}
+    started = time.monotonic()
     saved = run_workflow(str(wf_path), str(ctx.out_dir), ctx.timeout, meta=meta)
+    elapsed = round(time.monotonic() - started, 3)
     videos = [p for p in saved if p.endswith(".mp4")]
     if not videos:
         raise _ShotError(f"没有产出 mp4: {saved}")
@@ -682,10 +720,17 @@ def _render_and_check(ctx: _RunContext, shot: dict, attempt: int) -> tuple[dict,
         raise SystemExit(f"[run-project] {sid} 产出多个 mp4，无法确定哪个是正片: {videos}；"
                          "请检查 SaveVideo 节点配置")
     clip = ctx.out_dir / f"{sid}.mp4"
+    # Keep the previous accepted source even when a later retry fails.
+    if clip.is_file() and _qa_passed(ctx.qa_dir / f"{sid}.asr.json", clip):
+        archive = ctx.out_dir / "_accepted" / ledger.file_sha256(clip)
+        archive.mkdir(parents=True, exist_ok=True)
+        if not (archive / clip.name).exists():
+            shutil.copy2(clip, archive / clip.name)
+            shutil.copy2(ctx.qa_dir / f"{sid}.asr.json", archive / f"{sid}.asr.json")
     os.replace(videos[0], clip)
     result = qa_shot.run(clip, _lines_of(shot), ctx.qa_dir, ctx.asr_model,
-                         device=ctx.asr_device, vad=ctx.vad)
-    ctx.logger.record_shot(sid, attempt, shot["seed"], result, prompt_id=meta.get("prompt_id"))
+                         device=ctx.asr_device, vad=ctx.vad, no_dialogue=bool(shot.get("no_dialogue")))
+    ctx.logger.record_shot(sid, attempt, shot["seed"], result, prompt_id=meta.get("prompt_id"), generation_sec=elapsed)
     for s in result["segments"]:
         print(f"[run-project]   {s['start']:.2f}–{s['end']:.2f}  {s['text']}", flush=True)
     return result, input_sha
@@ -713,20 +758,23 @@ def _speed_all(ctx: _RunContext, data: dict, only: list[str] | None, skip: set[s
         dst, fast_qa = fast_dir / f"fast_{i:02d}.mp4", ctx.qa_dir / f"fast_{i:02d}.asr.json"
         src_sha = ledger.file_sha256(clip)
         fresh = ledger.speed_fresh(book, sid, factor, src_sha)
-        if fresh is None:  # 账本里没记录（老项目）：退回比较修改时间
-            fresh = dst.is_file() and dst.stat().st_mtime >= clip.stat().st_mtime
-        if not ctx.force and fresh and _qa_passed(fast_qa, dst):
+        speed = book["shots"].get(sid, {}).get("speed", {})
+        fresh = (fresh and speed.get("dst") == dst.name and dst.is_file()
+                 and speed.get("dst_sha") == ledger.file_sha256(dst))
+        if not ctx.force and fresh and qa_shot.accepted(_read_qa(fast_qa) or {}, shot, dst):
             print(f"[run-project] {dst.name} 已变速且听写通过，跳过", flush=True)
             ctx.logger.record_speedup(sid, dst.name, factor, skipped=True)
             book = _save(ctx, ledger.record_speed(book, sid, factor=factor, src_sha=src_sha,
-                                                  dst=dst.name, asr="pass"))
+                                                  dst=dst.name, dst_sha=ledger.file_sha256(dst), asr="pass"))
             continue
         speed_up(clip, dst, factor, ffmpeg)
         fast_result = qa_shot.run(dst, _lines_of(shot), ctx.qa_dir, ctx.asr_model, make_sheet=False,
-                                  device=ctx.asr_device, vad=ctx.vad)
+                                  device=ctx.asr_device, vad=ctx.vad, no_dialogue=bool(shot.get("no_dialogue")))
         ctx.logger.record_speedup(sid, dst.name, factor, fast_result)
         book = _save(ctx, ledger.record_speed(book, sid, factor=factor, src_sha=src_sha,
-                                              dst=dst.name, asr=fast_result["verdict"]))
+                                              dst=dst.name, dst_sha=ledger.file_sha256(dst), asr=fast_result["verdict"]))
+        if fast_result["verdict"] != "pass":
+            missing[sid] = "变速后质检未通过：" + "，".join(fast_result.get("reasons", []))
         print(f"[run-project] 已变速并听写 {dst}", flush=True)
     return book, missing
 

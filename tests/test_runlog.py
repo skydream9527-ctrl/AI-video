@@ -118,9 +118,13 @@ class RunLoggerTest(unittest.TestCase):
     def test_second_run_gets_distinct_dir(self):
         logger1 = self.make_logger()
         logger1.finish("success")
-        # 同一秒内第二次执行：目录已存在时应报错而不是覆盖（exist_ok=False）
-        with self.assertRaises(FileExistsError):
-            self.make_logger()
+        # 快速续跑保留第一份日志，第二次用独立目录。
+        before = (logger1.run_dir / "run.json").read_bytes()
+        logger2 = self.make_logger()
+        logger2.finish("success")
+        self.assertNotEqual(logger1.run_dir, logger2.run_dir)
+        self.assertEqual(before, (logger1.run_dir / "run.json").read_bytes())
+        self.assertTrue((logger2.run_dir / "run.json").is_file())
 
 
 class BridgeRegressionTest(unittest.TestCase):

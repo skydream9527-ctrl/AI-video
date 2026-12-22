@@ -50,9 +50,9 @@ def _fake_run_workflow(wf_path, out_dir, timeout, meta=None):
     return [str(out)]
 
 
-def _fake_qa_run(clip, lines, out_dir, model_name="medium", make_sheet=True, device=None, vad=True):
+def _fake_qa_run(clip, lines, out_dir, model_name="medium", make_sheet=True, device=None, vad=True, no_dialogue=False):
     bad = clip.stem == "shot_01"
-    result = {"clip": str(clip), "clip_sha": state.file_sha256(clip), "segments": [],
+    result = {"qa_version": bridge.qa_shot.QA_VERSION, "expected": lines, "clip": str(clip), "clip_sha": state.file_sha256(clip), "segments": [],
               "verdict": "fail" if bad else "pass",
               "reasons": ["多出人声"] if bad else [],
               "extra": [{"text": "含混"}] if bad else []}
@@ -137,6 +137,38 @@ class RunProjectIsolationTest(unittest.TestCase):
         attempts = state.h3_of(state.load(self.state_path, "ep_01"), "shot_01")["attempts"]
         self.assertEqual([a["run"] for a in attempts], ["run1", "run1", "run2", "run2"])
         self.assertEqual(self.shots_path.read_bytes(), self.original)
+
+
+    def test_fast_failure_reaches_exit_status(self):
+        def fail_fast(clip, *args, **kwargs):
+            result = _fake_qa_run(clip, *args, **kwargs)
+            if clip.stem.startswith("fast"):
+                result["verdict"] = "fail"
+            return result
+
+        bridge.qa_shot.run.side_effect = fail_fast
+        exc, _ = self._run("fast")
+        self.assertIn("shot_02", str(exc))
+
+    def test_explicit_silence(self):
+        score = bridge.qa_shot.apply_match_result
+        self.assertEqual(score({}, [], [])["verdict"], "unchecked")
+        self.assertEqual(score({"no_dialogue": True}, [], [])["verdict"], "pass")
+        self.assertEqual(score({"no_dialogue": True}, [], [{"text": "不该说话"}])["verdict"], "fail")
+
+    def test_changed_motion_requires_rerender(self):
+        self._run("run1")
+        changed = json.loads(self.original)
+        changed["shots"][1]["motion_prompt"] = "walk"
+        self.shots_path.write_text(json.dumps(changed))
+        self.seeds.clear()
+        self._run("run2")
+        self.assertIn(201, self.seeds)
+        self.assertTrue(list((self.shots_path.parents[1] / "04_切片视频/_accepted").glob("*/shot_02.mp4")))
+
+    def test_legacy_seed_can_be_unknown(self):
+        book = state.mark_passed(state.empty_state("test"), "01", None, "old")
+        self.assertIsNone(state.h3_of(book, "01")["selected_seed"])
 
 
 class PartialStatusTest(unittest.TestCase):

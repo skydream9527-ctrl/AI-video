@@ -1,0 +1,11 @@
+{
+  "schema": "ai-video-episode/v2", "episode_id": "ep_01", "title": "先坐一会儿",
+  "narrative_template": "hook_first", "pacing_preset": "vlog_standard",
+  "primary_selling_point": "sp_01", "cast_ids": ["A"],
+  "hook": "说好只坐一分钟", "plot_summary": "从催促到放松", "motivation":"想休息",
+  "conflict":"急着回家", "emotion":"急躁到放松", "cta":"看看店内环境",
+  "shots": [
+    {"scene":"quiet lounge","action":"The guest sits down and smiles","purpose":"反转",
+     "cast":["A"], "say":[["A","就坐一分钟","playful"]], "point":"sp_01"}
+  ]
+}

@@ -102,6 +102,9 @@ class RunLogger:
         self.run_id = started.strftime("%Y%m%d_%H%M%S") + "_" + self.machine
         # runs/ 与 shots.json 同层（05_ComfyUI工作流/runs/）
         self.run_dir = self.shots_path.parent / "runs" / self.run_id
+        if self.run_dir.exists():
+            self.run_id = started.strftime("%Y%m%d_%H%M%S_%f") + "_" + self.machine
+            self.run_dir = self.run_dir.with_name(self.run_id)
         self.run_dir.mkdir(parents=True, exist_ok=False)
         self._started_monotonic = time.monotonic()
         self._log_file = (self.run_dir / "console.log").open("w", encoding="utf-8")
@@ -149,9 +152,11 @@ class RunLogger:
 
     def record_shot(self, shot_id: str, attempt: int, seed: int,
                     result: dict | None = None, prompt_id: str | None = None,
-                    note: str | None = None) -> None:
+                    note: str | None = None, generation_sec: float | None = None) -> None:
         """每段每次生成（含重出）记一条；result 为 qa_shot.run 的返回。"""
         entry: dict = {"id": shot_id, "attempt": attempt + 1, "seed": seed}
+        if generation_sec is not None:
+            entry["generation_sec"] = generation_sec
         if prompt_id:
             entry["prompt_id"] = prompt_id
         if note:

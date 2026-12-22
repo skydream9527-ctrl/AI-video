@@ -32,3 +32,9 @@ Desktop.ini
 *.swp
 .vscode/
 .idea/
+
+# 本机或共享盘的运行互斥和重复素材
+.aiv-claims/
+**/06_剪映工程/素材包/
+**/02_剧情卡/候选/**/*.jpg
+*.conflict

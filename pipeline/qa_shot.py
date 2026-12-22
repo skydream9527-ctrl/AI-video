@@ -268,10 +268,26 @@ def export_sheet_jpg(ffmpeg: str, png_path: Path, max_bytes: int = SHEET_JPG_MAX
     return jpg_path if jpg_path.is_file() else None
 
 
+QA_VERSION = 2
+
+
+def accepted(result: dict, shot: dict, clip: Path) -> bool:
+    return (result.get("verdict") == "pass" and result.get("qa_version") == QA_VERSION
+            and result.get("expected") == (shot.get("lines") or [])
+            and bool(result.get("no_dialogue")) == bool(shot.get("no_dialogue"))
+            and clip.is_file() and result.get("clip_sha") == file_sha256(clip))
+
+
 def apply_match_result(result: dict, lines: list[str], segments: list[dict]) -> dict:
     """把台词匹配结果写入 ASR 记录，并统一生成 verdict/reasons/warnings。"""
     reasons: list[str] = []
-    if lines:
+    result["qa_version"] = QA_VERSION
+    if not lines and result.get("no_dialogue"):
+        result["expected"] = []
+        if any(normalize(s.get("text", "")) for s in segments):
+            reasons.append("无对白镜检测到人声")
+        result["verdict"] = "fail" if reasons else "pass"
+    elif lines:
         m = match_lines(lines, segments)
         result["expected"] = lines
         result["matches"] = m["matches"]
@@ -295,12 +311,12 @@ def apply_match_result(result: dict, lines: list[str], segments: list[dict]) -> 
 
 
 def run(clip: Path, lines: list[str], out_dir: Path, model_name: str = "medium",
-        make_sheet: bool = True, device: str | None = None, vad: bool = True) -> dict:
+        make_sheet: bool = True, device: str | None = None, vad: bool = True, no_dialogue: bool = False) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     segments = transcribe(clip, model_name, device or default_asr_device(), vad)
     result: dict = {
         "clip": str(clip), "clip_sha": file_sha256(clip), "model": model_name,
-        "segments": segments,
+        "segments": segments, "no_dialogue": no_dialogue,
     }
     apply_match_result(result, lines, segments)
 

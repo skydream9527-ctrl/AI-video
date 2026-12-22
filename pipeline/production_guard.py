@@ -1,0 +1,66 @@
+"""Local interprocess lock and cumulative generation budgets."""
+
+import os
+import tempfile
+from contextlib import contextmanager
+from pathlib import Path
+
+from campaign_common import _load_json
+from state import load
+
+
+@contextmanager
+def gpu():
+    path = Path(tempfile.gettempdir()) / "ai-video-comfy.lock"
+    with path.open("a+b") as stream:
+        try:
+            if os.name == "nt":
+                import msvcrt
+
+                stream.seek(0)
+                msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+
+                fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:
+            raise ValueError("本机 GPU 已由另一批次占用") from exc
+        yield
+
+
+def count(book):
+    return sum(
+        len(row.get("h3", {}).get("attempts", [])) for row in book["shots"].values()
+    )
+
+
+def check(root, book, sid, key):
+    folder = root.parent.parent
+    config = folder / "brief.json"
+    if not config.exists():
+        return
+    cfg = _load_json(config)
+    attempts = book["shots"].get(sid, {}).get("h3", {}).get("attempts", [])
+    if sum(a.get("generation_key") == key for a in attempts) >= cfg["attempt_limit"]:
+        return "本镜当前输入重试用尽，请检查台词、首帧或 overrides"
+    if count(book) >= cfg["episode_budget"]:
+        return "单集生成预算已用尽"
+    other = sum(
+        count(load(p, "")) for p in root.parent.glob("*/state.json") if p.parent != root
+    )
+    if other + count(book) >= cfg["campaign_budget"]:
+        return "批次生成预算已用尽"
+
+
+def guidance(message):
+    for issue, action in (
+        ("多出人声", "检查重复台词和静默"),
+        ("缺句", "缩短对白并调整时间"),
+        ("首帧", "复核首帧和人物"),
+        ("超时", "按已提交 ID 查队列，避免重复提交"),
+        ("变速", "重做变速和听写"),
+        ("预算", "检查失败原因和已用成本"),
+    ):
+        if issue in message:
+            return action
+    return "查阅该集 state.json、production.json 与 runs"

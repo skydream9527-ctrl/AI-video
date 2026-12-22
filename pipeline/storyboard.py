@@ -90,7 +90,7 @@ def validate_cards(cards: dict) -> dict:
     grid = cards["grid"]
     if not isinstance(grid, int) or not (GRID_MIN <= grid <= GRID_MAX):
         raise SystemExit(f"[storyboard] grid 须为 {GRID_MIN}~{GRID_MAX} 的整数，当前 {grid}")
-    if not isinstance(cards["characters"], list) or not cards["characters"]:
+    if not isinstance(cards["characters"], list) or (not cards["characters"] and any(b.get("characters") for b in cards["beats"])):
         raise SystemExit("[storyboard] characters 至少需要一张人物设定卡")
     if not isinstance(cards["scenes"], list) or not cards["scenes"]:
         raise SystemExit("[storyboard] scenes 至少需要一张场景卡")
@@ -236,6 +236,8 @@ def build_comfy_image_workflow(cards: dict, beat: dict, seed: int) -> tuple[dict
     t2i.update(cards.get("t2i", {}))
     mode = str(beat.get("first_frame_mode") or "").strip().lower()
     ref_image = str(beat.get("ref_image") or "").strip()
+    if mode == "comfy_i2i" and not ref_image:
+        raise SystemExit("comfy_i2i 缺少 ref_image")
     use_i2i = bool(ref_image) and mode != "comfy_t2i"
     # 纯文生图（EmptySD3LatentImage 16 通道）必须 denoise=1.0；仅图生图融合模式使用较低 denoise 保留真实门店底图
     denoise = float(beat.get("denoise", 0.65)) if use_i2i else 1.0
