@@ -7,7 +7,8 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
 
-from ffmpeg_path import _candidates, _env_dirs, _expand, _search  # noqa: E402
+import ffmpeg_path as fp  # noqa: E402
+from ffmpeg_path import _candidates, _env_dirs, _expand, _search, find_ffmpeg  # noqa: E402
 
 
 class FfmpegPathTest(unittest.TestCase):
@@ -53,6 +54,39 @@ class FfmpegPathTest(unittest.TestCase):
             found = _candidates()
         # 前两位固定是 FFMPEG 环境变量与 PATH；FFMPEG_DIRS 的结果必须紧跟其后，先于所有内置目录
         self.assertEqual(found[2], str(exe))
+
+
+class FindFfmpegPriorityTest(unittest.TestCase):
+    """回归：2026-12-22 Windows 实机发现显式 FFMPEG 被字典序更大的内置候选覆盖。"""
+
+    def _find(self, candidates, has_x264):
+        def fake_run(args, **_kw):
+            from types import SimpleNamespace
+            return SimpleNamespace(stdout=" V..... libx264 " if has_x264.get(args[0], True) else " no encoder ")
+
+        with (
+            mock.patch("pathlib.Path.is_file", return_value=True),
+            mock.patch.object(fp, "_candidates", return_value=list(candidates)),
+            mock.patch.object(fp.subprocess, "run", side_effect=fake_run),
+        ):
+            return find_ffmpeg()
+
+    def test_explicit_ffmpeg_wins_over_larger_path_string(self):
+        # 显式 FFMPEG 路径字典序更小，旧实现按 (bool, path) 倒序会选到 Z: 那份
+        explicit = "A:/AIVideoTools/ffmpeg/bin/ffmpeg.exe"
+        builtin = "Z:/bilibili/ffmpeg/ffmpeg.exe"
+        self.assertEqual(self._find([explicit, builtin], {}), explicit)
+
+    def test_x264_capable_candidate_still_wins(self):
+        plain = "A:/tools/ffmpeg.exe"
+        full = "Z:/tools/ffmpeg.exe"
+        self.assertEqual(self._find([plain, full], {plain: False, full: True}), full)
+        self.assertEqual(self._find([plain, full], {plain: True, full: False}), plain)
+
+    def test_first_usable_when_none_has_x264(self):
+        plain = "A:/tools/ffmpeg.exe"
+        other = "Z:/tools/ffmpeg.exe"
+        self.assertEqual(self._find([plain, other], {plain: False, other: False}), plain)
 
 
 if __name__ == "__main__":

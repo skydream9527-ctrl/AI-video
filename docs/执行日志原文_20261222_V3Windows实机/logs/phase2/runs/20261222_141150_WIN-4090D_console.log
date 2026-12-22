@@ -1,0 +1,11 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 已通过质检，跳过（--force 可重出）
+[run-project] shot_02 已通过质检，跳过（--force 可重出）
+[run-project] shot_03 已通过质检，跳过（--force 可重出）
+[speedup] shot_01.mp4 -> fast_01.mp4  factor=1.7  2665924 bytes
+[run-project] 已变速并听写 D:\video\视频项目\T01_回归样片_WindowsV3_20261222_P2\04_切片视频\fast\fast_01.mp4
+[speedup] shot_02.mp4 -> fast_02.mp4  factor=1.7  1344134 bytes
+[run-project] 已变速并听写 D:\video\视频项目\T01_回归样片_WindowsV3_20261222_P2\04_切片视频\fast\fast_02.mp4
+[speedup] shot_03.mp4 -> fast_03.mp4  factor=1.7  2055529 bytes
+[run-project] 已变速并听写 D:\video\视频项目\T01_回归样片_WindowsV3_20261222_P2\04_切片视频\fast\fast_03.mp4
+[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py D:\video\视频项目\T01_回归样片_WindowsV3_20261222_P2\05_ComfyUI工作流\shots.json

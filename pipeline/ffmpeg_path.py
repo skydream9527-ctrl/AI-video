@@ -86,7 +86,10 @@ def find_ffmpeg() -> str | None:
         usable.append(("libx264" in out, str(exe)))
     if not usable:
         return None
-    usable.sort(reverse=True)
+    # 只按「是否带 libx264」排序，且必须稳定：保留 _candidates() 的优先级顺序
+    # （FFMPEG > PATH > FFMPEG_DIRS > 内置候选）。按 (bool, 路径字符串) 元组倒序
+    # 会让字典序更大的内置候选压过用户显式指定的 FFMPEG，见 Windows 实机 2026-12-22。
+    usable.sort(key=lambda item: item[0], reverse=True)
     return usable[0][1]
 
 

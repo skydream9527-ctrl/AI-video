@@ -141,6 +141,77 @@ class JyFlowTest(unittest.TestCase):
             self.assertEqual(saved["pending_switch"]["round"], "r02")
 
 
+class ConfirmSwitchTest(unittest.TestCase):
+    """回归：2026-12-22 Windows 实机，切换取消后 session 丢绑定且现场被清。"""
+
+    def _setup(self, tmp: str):
+        root = Path(tmp)
+        rdir = root / "proj" / "06_剪映工程" / "rounds"
+        rdir.mkdir(parents=True)
+        (rdir / "r01_画面骨架.md").write_text("搭画面骨架", encoding="utf-8")
+        path = rdir / "r01_request.json"
+        path.write_text(json.dumps({"round": "r01", "title": "画面骨架", "mode": "new", "name": "p",
+                                    "prompt_file": "r01_画面骨架.md", "attachments": [],
+                                    "export_title": "ep_r01", "expect": {}}), encoding="utf-8")
+        req = jy_flow.load_request(path)
+        receipt = {
+            "code": "project_switch_required",
+            "projectId": "NEW",
+            "startup": {"projectId": "NEW"},
+            "switchFromProjectId": "OLD",
+            "resumeAction": {"tool": "open_project", "arguments": {
+                "kind": "editor", "projectId": "NEW", "hostConversationId": "H1",
+                "confirmed": True, "switchFromProjectId": "OLD"}},
+            "blockedRequest": {"arguments": {"requestId": "rid-1"}},
+        }
+        session = {"name": "p", "tasks": [], "exports": [], "hostConversationId": "H1",
+                   "pending_switch": {"round": "r01", "receipt": receipt}}
+        jy_flow.save_session(req, session)
+        return req
+
+    def _run(self, req, state):
+        calls = []
+
+        def fake(tool, args, timeout=180):
+            calls.append(tool)
+            return {"status": "completed"} if tool == "open_project" else state
+
+        args = type("A", (), {"timeout": 10})()
+        with (
+            mock.patch.object(jy_flow, "call", side_effect=fake),
+            mock.patch.object(jy_flow, "follow", return_value={"status": "completed"}),
+            mock.patch.object(jy_flow, "_submit_followup", return_value=("rid", {"status": "completed"})),
+            mock.patch.object(jy_flow, "_finish") as finish,
+        ):
+            try:
+                jy_flow.cmd_confirm_switch(req, args)
+                code = 0
+            except SystemExit as e:
+                code = e.code
+        return code, calls, json.loads(jy_flow.session_path(req).read_text(encoding="utf-8")), finish
+
+    def test_cancelled_switch_keeps_pending_and_does_not_submit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            req = self._setup(tmp)
+            code, calls, saved, finish = self._run(
+                req, {"projectId": "OLD", "error": "project_switch_cancelled"})
+            self.assertEqual(code, 3)
+            self.assertIn("get_jianying_state", calls)
+            self.assertEqual(saved["pending_switch"]["round"], "r01")
+            self.assertNotIn("projectId", saved)
+            self.assertEqual(saved["tasks"], [])
+            finish.assert_not_called()
+
+    def test_successful_switch_binds_target_project(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            req = self._setup(tmp)
+            code, _, saved, finish = self._run(req, {"projectId": "NEW"})
+            self.assertEqual(code, 0)
+            self.assertEqual(saved["projectId"], "NEW")
+            self.assertNotIn("pending_switch", saved)
+            finish.assert_called_once()
+
+
 class VerifyExportTest(unittest.TestCase):
     def test_judge_cut(self):
         def rows(ys, difs):

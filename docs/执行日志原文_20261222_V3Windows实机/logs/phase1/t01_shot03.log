@@ -1,0 +1,15 @@
+start 13:59:51
+[runlog] 机器 WIN-4090D，运行记录目录: D:\video\视频项目\T01_回归样片_WindowsV3_20261222\05_ComfyUI工作流\runs\20261222_135952_WIN-4090D
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_03 第 1 次生成，seed 20269005
+[run] 已提交 prompt_id=9ff72510-9073-48ad-a148-383634d2ed83
+[run] 状态: success
+[run] 产物: D:\video\视频项目\T01_回归样片_WindowsV3_20261222\04_切片视频\shot_03_00041_.mp4 (2030182 bytes)
+[2026-12-22 14:02:34.391] [ctranslate2] [thread 890932] [warning] The compute type inferred from the saved model is float16, but the target device or backend do not support efficient float16 computation. The model weights have been automatically converted to use the float32 compute type instead.
+[run-project]   0.85–9.29  两百多,泡得舒服，随时退,放心来。
+[speedup] shot_03.mp4 -> fast_03.mp4  factor=1.3  2486879 bytes
+[run-project] 已变速并听写 D:\video\视频项目\T01_回归样片_WindowsV3_20261222\04_切片视频\fast\fast_03.mp4
+[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py D:\video\视频项目\T01_回归样片_WindowsV3_20261222\05_ComfyUI工作流\shots.json
+[runlog] 运行记录: D:\video\视频项目\T01_回归样片_WindowsV3_20261222\05_ComfyUI工作流\runs\20261222_135952_WIN-4090D\run.json
+EXIT:0
+end 14:02:42

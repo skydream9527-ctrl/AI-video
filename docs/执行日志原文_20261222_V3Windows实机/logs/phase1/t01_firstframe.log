@@ -1,0 +1,19 @@
+[firstframe] start 13:44:01
+[run] 已提交 prompt_id=f3bd9f9a-82cc-446a-a2e0-a79806eba076
+[run] 状态: success
+[run] 产物: D:\video\视频项目\T01_回归样片_WindowsV3_20261222\02_剧情卡\候选\shot_02\b64abc4e592ba3d15f43495b56e15004aaa2842b51f4199be6afcaa2d35632b6\tmp0ro93_vv\cell_02_00059_.png (493206 bytes)
+[run] 已提交 prompt_id=23d014f1-9f66-415f-89d5-4bee62920cca
+[run] 状态: success
+[run] 产物: D:\video\视频项目\T01_回归样片_WindowsV3_20261222\02_剧情卡\候选\shot_02\b64abc4e592ba3d15f43495b56e15004aaa2842b51f4199be6afcaa2d35632b6\tmpiqmbsx84\cell_02_00060_.png (504783 bytes)
+[run] 已提交 prompt_id=b2c62771-85b6-4d08-a60b-6d40f3938c75
+[run] 状态: success
+[run] 产物: D:\video\视频项目\T01_回归样片_WindowsV3_20261222\02_剧情卡\候选\shot_03\36d25b791b003647808ad444366288797a64f63f13d0e70156e1a5407ec67a0c\tmpzfls1y_b\cell_03_00024_.png (691678 bytes)
+[run] 已提交 prompt_id=4b297669-68ee-44fc-87e8-6ea3f2e41fb0
+[run] 状态: success
+[run] 产物: D:\video\视频项目\T01_回归样片_WindowsV3_20261222\02_剧情卡\候选\shot_03\36d25b791b003647808ad444366288797a64f63f13d0e70156e1a5407ec67a0c\tmpvc9_mmxy\cell_03_00025_.png (676642 bytes)
+[firstframe] reviews: {
+  "shot_01": "视频项目\\T01_回归样片_WindowsV3_20261222\\02_剧情卡\\候选\\shot_01\\92e7661fc27f666a038e7cc1f299495834b6135a11a2d5827178ed49e6c68258\\sheet.jpg",
+  "shot_02": "视频项目\\T01_回归样片_WindowsV3_20261222\\02_剧情卡\\候选\\shot_02\\b64abc4e592ba3d15f43495b56e15004aaa2842b51f4199be6afcaa2d35632b6\\sheet.jpg",
+  "shot_03": "视频项目\\T01_回归样片_WindowsV3_20261222\\02_剧情卡\\候选\\shot_03\\36d25b791b003647808ad444366288797a64f63f13d0e70156e1a5407ec67a0c\\sheet.jpg"
+}
+[firstframe] elapsed 25.8s

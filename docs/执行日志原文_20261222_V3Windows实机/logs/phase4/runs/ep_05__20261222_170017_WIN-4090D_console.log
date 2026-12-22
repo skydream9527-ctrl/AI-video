@@ -1,0 +1,9 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 第 1 次生成，seed 20262504
+[run] 已提交 prompt_id=374118c1-ae64-4869-8117-a66c8a92f998
+[run] 状态: success
+[run] 产物: D:\video\pipeline\_work\v3test\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\04_切片视频\shot_01_00022_.mp4 (2228949 bytes)
+[run-project]   1.20–6.20  先躺一会，这等真暖。
+[speedup] shot_01.mp4 -> fast_01.mp4  factor=1.0  3122315 bytes
+[run-project] 已变速并听写 D:\video\pipeline\_work\v3test\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\04_切片视频\fast\fast_01.mp4
+[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py D:\video\pipeline\_work\v3test\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\05_ComfyUI工作流\shots.json

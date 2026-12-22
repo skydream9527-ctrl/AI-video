@@ -10,10 +10,11 @@ ComfyUI（MiniMax H3 音视频联合生成）+ 剪映专业版（MCP 自动化�
 | Python | ≥ 3.10（出片与收尾脚本仅用标准库；质检听写另需 `faster-whisper`，见 `requirements.txt`） | 流水线在 Windows 台式机运行；ComfyUI 自带 venv 可直接用 |
 | Node.js | ≥ 18（剪映 MCP 脚本为 ESM，见 `package.json`） | 任意 Node 18+ 即可 |
 | Git | 任意近期版本 | 版本管理与 GitHub 同步 |
-| ffmpeg | 含 libx264/aac | 自动探测：`FFMPEG` 环境变量 → PATH → `FFMPEG_DIRS` 指定的目录 → 内置候选（剪映目录、bilibili 目录）；`python pipeline/ffmpeg_path.py` 可查看当前命中 |
+| ffmpeg | 含 libx264/aac，且需支持 `xfade`、`libass`、`amix normalize`（旧版 3.0.1 缺这些能力，会让拼图、预览与离线测试失败） | 自动探测优先级：`FFMPEG` 环境变量 → PATH → `FFMPEG_DIRS` 指定的目录 → 内置候选（剪映目录、bilibili 目录）；显式 `FFMPEG` 优先级最高且不被内置候选覆盖。`python pipeline/ffmpeg_path.py` 可查看当前命中。2026-12-22 实机独立部署 9.0.2 在 `%LOCALAPPDATA%\AIVideoTools\ffmpeg\bin\`，不改 ComfyUI Python 环境 |
 | ComfyUI | 运行在 `http://127.0.0.1:8188`，已装 MiniMax H3 节点与模型 | 共享目录自动探测：`COMFYUI_SHARED` → `%LOCALAPPDATA%\Comfy-Desktop\ComfyUI-Shared` → `C/D/E/F/G:\Comfy-Desktop\ComfyUI-Shared` 与 `X:\ComfyUI-Shared`。两台 Windows 路径可以不同 |
 | ComfyUI 自定义节点（3080 12GB / 4090D 24GB 都要装） | `AIVideoH3MemoryBridge` | 把 `pipeline/comfyui_nodes/ai_video_h3_memory_bridge.py` 放入 ComfyUI `custom_nodes/`。工作流在文本/首帧编码完成后卸载文本编码器与 VAE 再采样；未安装会报未知节点。`python pipeline/bridge.py check` 会检查该节点是否已加载 |
 | 剪映专业版 + JianyingHubMCP | 完整启动过一次客户端 | 以 `%LOCALAPPDATA%\JianyingHubMCP\runtime-builds\*\server.mjs` 为准，可用 `JIANYING_MCP_SERVER` 覆盖。旧的 `shared-backend.json` 不再作为自检通过条件 |
+| pyJianYingDraft（路径 A 草稿） | 0.3.1 及 `pymediainfo`/`imageio`/`uiautomation`/`pillow`/`comtypes` | 可 `pip install --target %LOCALAPPDATA%\AIVideoTools\pydeps` 独立安装，运行时显式设 `PYTHONPATH` 指向该目录；`aiv.py draft` 只新建草稿，不覆盖已有正式草稿 |
 
 ## 仓库地图
 
@@ -62,7 +63,9 @@ pipeline/
   docs/                # 流程文档（剧情卡设定图工作流等）
   machine_profile.py   # 双机探测：GPU / Comfy 共享目录 / 剪映 runtime / 听写默认 CPU
   comfyui_nodes/       # 自定义 ComfyUI 节点（AIVideoH3MemoryBridge，12GB 与 24GB 都要装入 custom_nodes/）
-docs/                  # 单条视频生产框架_v2.md、机器与分工.md、协作SOP.md
+docs/                  # 流程文档、架构设计、复盘与实机报告；日志原文按日期归入 执行日志原文_YYYYMMDD_*/
+                       # V3 Windows 实机：Windows实机测试报告_V3_20261222.md、执行全过程日志_20261222_V3Windows实机.md、
+                       # 执行日志原文_20261222_V3Windows实机/（51 份日志与过程脚本快照，不含生成媒体）
 tests/                 # 单元测试：python -m unittest discover -s tests（需要 ffmpeg，模拟 ComfyUI 和剪映，可选 pyJianYingDraft）
 stores/<门店名>/       # 【v2.0 批量模式】store_profile.json + cast_bible.json + raw_photos/ + shared_assets/ + campaigns/<战役>/episodes/<ep_XX>/
 视频项目/00X_…/        # 【单条/历史项目】每条视频一个目录：01 脚本 / 02 素材 / 02 剧情卡 / 03 分镜 / 04 切片 / 05 工作流 / 06 剪映工程 / 07 交付

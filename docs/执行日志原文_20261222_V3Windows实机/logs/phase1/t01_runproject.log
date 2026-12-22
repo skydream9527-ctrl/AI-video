@@ -1,0 +1,47 @@
+start 13:45:17
+[runlog] 机器 WIN-4090D，运行记录目录: D:\video\视频项目\T01_回归样片_WindowsV3_20261222\05_ComfyUI工作流\runs\20261222_134517_WIN-4090D
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 第 1 次生成，seed 20269001
+[run] 已提交 prompt_id=03d6927a-3164-4b3c-8de7-5d7d496b5a73
+[run] 状态: success
+[run] 产物: D:\video\视频项目\T01_回归样片_WindowsV3_20261222\04_切片视频\shot_01_00014_.mp4 (5305697 bytes)
+[2026-12-22 13:48:02.236] [ctranslate2] [thread 885712] [warning] The compute type inferred from the saved model is float16, but the target device or backend do not support efficient float16 computation. The model weights have been automatically converted to use the float32 compute type instead.
+[run-project]   3.50–9.90  下班了 上台就泡一个 新闻让人尝尝 干 我怕喝狗
+[run-project] shot_01 不通过：多出人声：6.38–9.90s「新闻让人尝尝干我怕喝狗」
+[run-project] shot_01 多出人声 → 追加静默强约束（记在 state.json）并换 seed
+[run-project] shot_01 第 2 次生成，seed 20269002
+[run] 已提交 prompt_id=46ffad27-8bab-44cb-a35f-1f40ce48ee96
+[run] 状态: success
+[run] 产物: D:\video\视频项目\T01_回归样片_WindowsV3_20261222\04_切片视频\shot_01_00015_.mp4 (4842249 bytes)
+[run-project]   0.14–10.14  下班了,上楼泡一个。
+[run-project] shot_02 第 1 次生成，seed 20269002
+[run] 已提交 prompt_id=06914a17-c00c-4daa-9660-cb65d41ba99c
+[run] 状态: success
+[run] 产物: D:\video\视频项目\T01_回归样片_WindowsV3_20261222\04_切片视频\shot_02_00017_.mp4 (1232137 bytes)
+[run-project]   0.43–2.93  老规矩 七十分钟。
+[run-project]   2.93–5.43  好嘞,这边请。
+[run-project] shot_03 第 1 次生成，seed 20269003
+[run] 已提交 prompt_id=957ff34c-0837-40c2-a0cc-01a8e3f2f1b4
+[run] 状态: success
+[run] 产物: D:\video\视频项目\T01_回归样片_WindowsV3_20261222\04_切片视频\shot_03_00039_.mp4 (2181423 bytes)
+[run-project]   0.72–7.32  200多炮的针纸，随时退，放心来。
+[run-project] shot_03 不通过：缺句或含混：「两百多，泡得真值」没有对上听写结果
+[run-project] shot_03 缺句/含混 → 换 seed 重出
+[run-project] shot_03 第 2 次生成，seed 20269004
+[run] 已提交 prompt_id=32b5e64d-e978-4f5e-b4e5-ffc281642bae
+[run] 状态: success
+[run] 产物: D:\video\视频项目\T01_回归样片_WindowsV3_20261222\04_切片视频\shot_03_00040_.mp4 (1776144 bytes)
+[run-project]   1.17–4.17  两百多炮的针指。
+[run-project]   4.17–10.17  良后错真诊了，随时退,放心来。
+[run-project] shot_03 不通过：多出人声：2.46–5.67s「炮的针指良后错」
+[run-project] shot_03 未完成，已记入 state.json，继续下一镜：连续 2 次质检不合格；在 episode.json 的 overrides 调整后用 --only shot_03 重跑
+[speedup] shot_01.mp4 -> fast_01.mp4  factor=1.3  5122175 bytes
+[run-project] 已变速并听写 D:\video\视频项目\T01_回归样片_WindowsV3_20261222\04_切片视频\fast\fast_01.mp4
+[speedup] shot_02.mp4 -> fast_02.mp4  factor=1.3  1605474 bytes
+[run-project] 已变速并听写 D:\video\视频项目\T01_回归样片_WindowsV3_20261222\04_切片视频\fast\fast_02.mp4
+[run-project] 1 个镜头未完成，其余已完成：
+  - shot_03: 连续 2 次质检不合格；在 episode.json 的 overrides 调整后用 --only shot_03 重跑
+处理后用 --only shot_03 重跑
+[runlog] 运行记录（部分镜头未完成）: D:\video\视频项目\T01_回归样片_WindowsV3_20261222\05_ComfyUI工作流\runs\20261222_134517_WIN-4090D\run.json
+EXIT:5
+end 13:58:54

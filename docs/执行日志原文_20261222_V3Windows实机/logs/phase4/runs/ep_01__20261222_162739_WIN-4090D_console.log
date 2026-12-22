@@ -1,0 +1,30 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 第 1 次生成，seed 20262101
+[run] 已提交 prompt_id=99a2ea4a-af02-4a9a-921a-8f60b87263bd
+[run] 状态: success
+[run] 产物: D:\video\pipeline\_work\v3test\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\04_切片视频\shot_01_00017_.mp4 (1839924 bytes)
+[run-project]   1.04–10.04  70分钟是法战吗? 是躺着,不许走,不许走。
+[run-project] shot_01 不通过：多出人声：8.45–10.04s「不许走」
+[run-project] shot_01 多出人声 → 追加静默强约束（记在 state.json）并换 seed
+[run-project] shot_01 第 2 次生成，seed 20262102
+[run] 已提交 prompt_id=364a80c7-ec5a-428c-a4b5-1ddbc4e3ae83
+[run] 状态: success
+[run] 产物: D:\video\pipeline\_work\v3test\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\04_切片视频\shot_01_00018_.mp4 (2830479 bytes)
+[run-project]   2.06–9.06  70分钟是罚站吗? 是躺着不许走。
+[run-project] shot_02 第 1 次生成，seed 20262102
+[run] 已提交 prompt_id=d44bf68e-095c-4fd8-8f7f-faaa4e954902
+[run] 状态: success
+[run] 产物: D:\video\pipeline\_work\v3test\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\04_切片视频\shot_02_00019_.mp4 (2969795 bytes)
+[run-project]   1.84–8.53  原来不用等,70分钟够用。
+[run-project] shot_03 第 1 次生成，seed 20262103
+[run] 已提交 prompt_id=9e6389e6-88fe-4933-9558-a10558a92068
+[run] 状态: success
+[run] 产物: D:\video\pipeline\_work\v3test\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\04_切片视频\shot_03_00042_.mp4 (2236051 bytes)
+[run-project]   1.42–7.42  两百多泡的舒服，下班就能去。
+[speedup] shot_01.mp4 -> fast_01.mp4  factor=1.7  2770891 bytes
+[run-project] 已变速并听写 D:\video\pipeline\_work\v3test\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\04_切片视频\fast\fast_01.mp4
+[speedup] shot_02.mp4 -> fast_02.mp4  factor=1.7  2864968 bytes
+[run-project] 已变速并听写 D:\video\pipeline\_work\v3test\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\04_切片视频\fast\fast_02.mp4
+[speedup] shot_03.mp4 -> fast_03.mp4  factor=1.7  2238328 bytes
+[run-project] 已变速并听写 D:\video\pipeline\_work\v3test\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\04_切片视频\fast\fast_03.mp4
+[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py D:\video\pipeline\_work\v3test\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\05_ComfyUI工作流\shots.json

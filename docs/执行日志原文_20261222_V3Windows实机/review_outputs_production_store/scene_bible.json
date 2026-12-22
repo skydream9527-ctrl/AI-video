@@ -1,0 +1,151 @@
+{
+  "schema": "ai-video-scene/v1",
+  "store": "顺风顺水休闲洗浴",
+  "scenes": {
+    "门头/招牌/玻璃门": [
+      {
+        "id": "photo_01",
+        "file": "photo_01_20261213-182352.jpg",
+        "scene_type": null,
+        "visual_anchors": null,
+        "camera_options": null,
+        "visible_objects": null,
+        "generation_risk": null,
+        "safe_crop": null,
+        "usable_as": [
+          "opening_card",
+          "tail_card",
+          "broll_reference"
+        ]
+      }
+    ],
+    "大浴池区": [
+      {
+        "id": "photo_02",
+        "file": "photo_02_20261213-182411.jpg",
+        "scene_type": null,
+        "visual_anchors": null,
+        "camera_options": null,
+        "visible_objects": null,
+        "generation_risk": null,
+        "safe_crop": null,
+        "usable_as": [
+          "i2v_first_frame",
+          "i2i_background",
+          "broll_reference"
+        ]
+      }
+    ],
+    "休息大厅/躺椅区": [
+      {
+        "id": "photo_03",
+        "file": "photo_03_20261213-182415.jpg",
+        "scene_type": null,
+        "visual_anchors": null,
+        "camera_options": null,
+        "visible_objects": null,
+        "generation_risk": null,
+        "safe_crop": null,
+        "usable_as": [
+          "i2i_background",
+          "broll_reference"
+        ]
+      }
+    ],
+    "淋浴隔间/按摩床": [
+      {
+        "id": "photo_04",
+        "file": "photo_04_20261213-182419.jpg",
+        "scene_type": null,
+        "visual_anchors": null,
+        "camera_options": null,
+        "visible_objects": null,
+        "generation_risk": null,
+        "safe_crop": null,
+        "usable_as": [
+          "i2v_first_frame",
+          "i2i_background"
+        ]
+      }
+    ],
+    "前台/大堂": [
+      {
+        "id": "photo_05",
+        "file": "photo_05_20261213-182422.jpg",
+        "scene_type": null,
+        "visual_anchors": null,
+        "camera_options": null,
+        "visible_objects": null,
+        "generation_risk": null,
+        "safe_crop": null,
+        "usable_as": [
+          "i2i_background",
+          "broll_reference"
+        ]
+      }
+    ],
+    "楼梯/大堂入口": [
+      {
+        "id": "photo_06",
+        "file": "photo_06_20261213-182425.jpg",
+        "scene_type": null,
+        "visual_anchors": null,
+        "camera_options": null,
+        "visible_objects": null,
+        "generation_risk": null,
+        "safe_crop": null,
+        "usable_as": [
+          "broll_reference"
+        ]
+      }
+    ],
+    "暖木 SPA 房": [
+      {
+        "id": "photo_07",
+        "file": "photo_07_20261213-182429.jpg",
+        "scene_type": null,
+        "visual_anchors": null,
+        "camera_options": null,
+        "visible_objects": null,
+        "generation_risk": null,
+        "safe_crop": null,
+        "usable_as": [
+          "i2i_background",
+          "i2v_first_frame"
+        ]
+      }
+    ],
+    "洗漱/梳妆区": [
+      {
+        "id": "photo_08",
+        "file": "photo_08_20261213-182432.jpg",
+        "scene_type": null,
+        "visual_anchors": null,
+        "camera_options": null,
+        "visible_objects": null,
+        "generation_risk": null,
+        "safe_crop": null,
+        "usable_as": [
+          "i2i_background",
+          "broll_reference"
+        ]
+      }
+    ],
+    "桑拿房": [
+      {
+        "id": "photo_09",
+        "file": "photo_09_20261213-182434.jpg",
+        "scene_type": null,
+        "visual_anchors": null,
+        "camera_options": null,
+        "visible_objects": null,
+        "generation_risk": null,
+        "safe_crop": null,
+        "usable_as": [
+          "i2v_first_frame",
+          "i2i_background"
+        ]
+      }
+    ]
+  }
+}

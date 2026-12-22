@@ -270,10 +270,27 @@ def cmd_confirm_switch(req: dict, a: argparse.Namespace) -> None:
     if receipt.get("switchFromProjectId"):
         args.setdefault("switchFromProjectId", receipt["switchFromProjectId"])
     tool = action.get("tool") or "open_project"
-    print(f"[jy_flow] 用户已确认切换草稿 → {tool}")
+    # create_and_submit_task 在切换问询前就建好了目标工程；问询回执里的 projectId 是唯一可靠来源，
+    # open_project 的 follow 终态回执不一定带（2026-12-22 WIN-4090D 实机：回执无 projectId，
+    # 导致 session 丢失绑定、pending_switch 又被清掉，只能报「尚未绑定剪映工程」）。
+    target = (receipt.get("projectId") or (receipt.get("startup") or {}).get("projectId")
+              or args.get("projectId"))
+    print(f"[jy_flow] 用户已确认切换草稿 → {tool}（目标工程 {target or '未知'}）", flush=True)
     opened = follow(call(tool, args, timeout=240), a.timeout)
+    # 只读复核切换是否真的落地：剪映客户端可能因保存弹窗未确认而返回 project_switch_cancelled。
+    # 切换失败时绝不能清掉 pending_switch，否则现场丢失、无法重试。
+    state = call("get_jianying_state", {"kind": KIND}, timeout=90)
+    current = state.get("projectId")
+    if state.get("error") or (target and current and current != target):
+        print(f"[jy_flow] 草稿切换未完成（error={state.get('error') or '-'}，当前工程={current}，目标={target}）；"
+              "保留待确认现场，请在剪映里完成保存/切换后重试 confirm-switch", flush=True)
+        sys.exit(3)
     remember(session, opened)
     remember(session, (receipt.get("blockedRequest") or {}).get("arguments") or {})
+    if target:
+        session["projectId"] = target
+    if not session.get("projectId"):
+        raise SystemExit("[jy_flow] 切换完成但回执未给出目标工程 ID，请用 bind 绑定后重跑")
     session.pop("pending_switch", None)
     save_session(req, session)
     prompt, files = _prompt_and_files(req)
