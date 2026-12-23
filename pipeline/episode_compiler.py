@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import duration
 import script_v2
 import overrides
 import provenance
@@ -54,6 +55,8 @@ def _build_audio_prompt(shot: dict, char_map: dict[str, dict], pacing_meta: dict
         cid = str(d.get("speaker_id") or "").strip()
         c_rec = char_map.get(cid, {})
         cname = c_rec.get("name_en") or c_rec.get("name") or cid or f"Speaker {idx + 1}"
+        if shot.get("cast_positions"):
+            cname = f"{cname.split(',')[0]} ({shot['cast_positions'][cid].split(',')[0]})"
         voice = str(d.get("voice") or c_rec.get("voice_en") or "natural Mandarin voice").strip()
         tone = str(d.get("tone") or "").strip()
         voice_desc = f"{voice}, {tone}" if tone else voice
@@ -172,17 +175,30 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
         raise SystemExit(f"[compile] {where} 无人空镜须声明 no_dialogue")
     scene_lock = str(sh.get("scene_lock") or "").strip()
     locks = [str(char_map[cid].get("lock") or "").strip() for cid in shot_cids]
+    positions = sh.get("cast_positions", {})
+    if "cast_positions" in sh:
+        if (not isinstance(positions, dict) or not explicit_cast or set(positions) != set(shot_cids)
+                or any(not isinstance(v, str) or not v.strip() or not v.isascii()
+                       or not any(c.isalpha() for c in v) for v in positions.values())
+                or len({v.strip().casefold() for v in positions.values()}) != len(positions)):
+            raise ValueError(f"{where} cast_positions 须给每个出镜角色指定不同的英文站位")
     identifiers = []
     for cid in shot_cids:
         char = char_map[cid]
         anchor = char.get("identity_en")
-        if anchor is not None:
+        if anchor is not None or positions:
             name = char.get("name_en") or cid
-            if (not isinstance(anchor, str) or not anchor.strip()
+            if ((anchor is not None and (not isinstance(anchor, str) or not anchor.strip()))
                     or rules.CJK_RUN_RE.search(f"{name} {anchor}")):
                 raise ValueError(f"{where} 角色 {cid} 的 identity_en 和英文名须为英文")
-            identifiers.append(f"{name}: {anchor.strip()}")
+            if positions:
+                identifiers.append(f"{name.split(',')[0]}: {positions[cid].strip()}. {anchor or ''}".strip())
+            else:
+                identifiers.append(f"{name}: {anchor.strip()}")
     identity = " ".join(identifiers)
+    if positions:
+        identity = ("Keep each person's features and wardrobe on the same person throughout. "
+                    + identity)
     if identity:
         locks.append(identity)
 
@@ -194,7 +210,7 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
         motion_prompt = f"{motion_prompt.rstrip()} {motion_anchor}"
     motion_prompt = overrides.apply_extra(motion_prompt, ovs, "motion_extra_en")
     if identity:
-        motion_prompt += " " + identity
+        motion_prompt = (identity + " " + motion_prompt) if positions else (motion_prompt + " " + identity)
 
     audio_prompt, lines = _build_audio_prompt(timed, char_map, ctx["pacing_meta"])
     if str(sh.get("audio_prompt") or "").strip():
@@ -248,6 +264,7 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
         "seed": int(seed_override if seed_override is not None
                     else sh.get("seed") or (ctx["seed_base"] + idx)),
         "speaker": " + ".join(char_map[c].get("name") or c for c in shot_cids),
+        **({"cast_positions": positions} if positions else {}),
         **({"cast_ids": shot_cids} if "cast_ids" in sh else {}),
         **({"no_dialogue": True} if sh.get("no_dialogue") else {}),
         "first_frame": str(sh.get("first_frame") or f"{sid}_firstframe.jpg"),
@@ -276,6 +293,7 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
         "denoise": float(denoise),
         "scene": scene_id,
         "characters": shot_cids,
+        **({"cast_positions": positions} if positions else {}),
         "shot_type": str(sh.get("shot_type") or "medium shot"),
         "composition": str(sh.get("composition") or sh.get("scene_name") or "vertical 9:16 composition"),
         "action": str(sh.get("visual_action") or "natural standing pose"),
@@ -346,7 +364,6 @@ def compile_episode(episode_path: Path, force: bool = False) -> dict:
     tpl_meta = NARRATIVE_TEMPLATES.get(tpl, NARRATIVE_TEMPLATES["storefront_progressive"])
     pacing_key = str(ep.get("pacing_preset") or tpl_meta["default_pacing"]).strip()
     pacing_meta = PACING_PRESETS.get(pacing_key, PACING_PRESETS["comedy_fast"])
-    factor = pacing_meta["factor"]
     for cid in ep.get("cast_ids") or []:
         if cid not in char_map:
             raise SystemExit(f"[compile] 未定义角色 {cid}")
@@ -355,6 +372,7 @@ def compile_episode(episode_path: Path, force: bool = False) -> dict:
               if ep.get("schema") == script_v2.SCHEMA else [])
     seed_base = int(ep.get("seed_base") or 20262000)
     spec = _resolve_spec(ep, ep_dir)
+    factor = duration.fitted_speed(ep_dir, ep, spec, pacing_meta["factor"])
 
     ctx = {"episode_id": ep.get("episode_id"), "char_map": char_map, "photo_map": photo_map,
            "used_cids": used_cids, "style": style, "pacing_meta": pacing_meta, "spec": spec,

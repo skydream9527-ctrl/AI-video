@@ -213,6 +213,26 @@ def check_tail(ff: str, video: Path, exp: dict, duration: float) -> list[dict]:
              "detail": f"{verdict}{'（尾卡出现淡出/闪黑/回亮）' if verdict == 'UNSTABLE' else ''} {stats}"}]
 
 
+def source_text_band(rgb: bytes, w: int, h: int):
+    """Flag clusters of small, light strokes against dark edges on the clean plate.
+
+    This is only a review hint. Never erase an image region based on this heuristic.
+    """
+    step = max(2, round(w / 120))
+    hits = []
+    for y in range(round(h * 0.66), round(h * 0.88)):
+        row = rgb[(y * w) * 3 + 1:((y + 1) * w) * 3:3]
+        edges = sum(
+            row[x] > 190 and row[x-1] <= 190 and min(row[x-step:x]) < 85
+            for x in range(max(step, w // 8), w * 7 // 8)
+        )
+        if edges >= 7:
+            hits.append(y)
+    if any(b - a <= h * 0.045 for a, b in zip(hits, hits[7:])):
+        return hits[0], hits[-1]
+    return None
+
+
 def check_subtitles(ff: str, video: Path, base: Path | None, exp: dict, info: dict, strip_dir: Path) -> list[dict]:
     items = list(exp.get("subtitles") or [])
     if exp.get("tail_subtitle"):
@@ -236,6 +256,15 @@ def check_subtitles(ff: str, video: Path, base: Path | None, exp: dict, info: di
             verdict, level = "MISSING（未渲染或位置不在下方字幕带）", "FAIL"
         strip = strip_dir / f"strip_{i:02d}_t{t:06.2f}.jpg"
         save_strip(ff, video, t, w, h, strip)
+        if base and base_frame is None:
+            out.append({"item": f"baseline{i:02d}@{t:.2f}s", "verdict": "FAIL",
+                        "detail": "验收基线取帧失败，无法判断新增字幕"})
+        elif base_frame and not s.get("tail"):
+            region = source_text_band(base_frame, w, h)
+            if region:
+                out.append({"item": f"source_text{i:02d}@{t:.2f}s", "verdict": "WARN",
+                            "detail": f"基线在高度 {region[0]/h:.1%}–{region[1]/h:.1%} 疑似已有文字，"
+                                      f"复核 {strip.name} 与原片是否重影，按需分时修补 subtitle_mask"})
         out.append({"item": f"{'tail_sub' if s.get('tail') else 'sub'}{i:02d}@{t:.2f}s", "verdict": level,
                     "detail": f"{verdict} 字色像素={n} 行结构={bands} 期望「{s['text']}」 条带图 {strip.name}"})
     return out

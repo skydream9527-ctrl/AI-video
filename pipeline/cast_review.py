@@ -42,6 +42,7 @@ def collect(roots):
                         "scene": shot["scene"],
                         "cast": actors,
                         "cast_reference": shot.get("cast_reference"),
+                        "position": shot.get("cast_positions", {}).get(cid),
                         "clip": str(clip),
                         "sha256": qa["clip_sha"],
                     }
@@ -89,9 +90,17 @@ def render_frames(ff, store, role, dest):
     ]
     for shot in role["shots"]:
         clip = Path(shot["clip"])
-        middle = probe_duration(ff, str(clip)) / 2
+        length = probe_duration(ff, str(clip))
         label = Path(shot["project"]).name + "/" + shot["shot"]
-        images.extend([(clip, 0, label + " 开头"), (clip, middle, label + " 中段")])
+        # A marker can migrate between actors well after the opening frame.
+        times = {0}
+        if length >= 2:
+            times.update(range(1, int(length)))
+            times.add(length - 0.25)
+        else:
+            times.add(length / 2)
+        shot["samples_sec"] = sorted({round(t, 3) for t in times})
+        images.extend((clip, t, f"{label} {t:g}s") for t in shot["samples_sec"])
     role["images"] = [label for _, _, label in images]
     role["sheets"] = []
     with tempfile.TemporaryDirectory(dir=dest) as tmp:
@@ -209,9 +218,18 @@ def build(roots, output=None):
             if actor.get(k)
         ]
         text += ["", *[f"- 需复核　{w}" for w in role["warnings"]], ""]
+        text += [
+            "| 单集 / 镜号 | 站位 | 脸、服装与标志物归属 | 画内字幕及时间段 | 说话人与口型 |",
+            "|---|---|---|---|---|",
+        ]
+        for shot in role["shots"]:
+            text.append(
+                f"| {Path(shot['project']).name} / {shot['shot']} | {shot['position'] or '未指定'} | 待核对 | 待核对 | 待核对 |"
+            )
+        text.append("")
         for i, name in enumerate(role["sheets"]):
             text += [
-                f"![开头与中段]({dest.name}/{name})",
+                f"![原片分时对照]({dest.name}/{name})",
                 "",
                 " · ".join(role["images"][i * 8 : i * 8 + 8]),
                 "",

@@ -22,7 +22,7 @@ from ffmpeg_path import require_ffmpeg
 from safe_crop import parse_safe_crop
 
 
-def subtitle_mask_filter(value: dict) -> str:
+def subtitle_mask_filter(value: dict, factor: float = 1.0) -> str:
     """按成片坐标修补已目视确认的生成字幕，用四周像素插值填充框内区域。"""
     rect, error = parse_safe_crop(value)
     if error or not rect or any(isinstance(value[k], bool) for k in rect):
@@ -34,7 +34,21 @@ def subtitle_mask_filter(value: dict) -> str:
     bottom = 2 * math.ceil((rect["y"] + rect["h"]) * 640)
     if x < 2 or y < 2 or right > 718 or bottom > 1278 or right <= x or bottom <= y:
         raise ValueError("subtitle_mask 必须在 720×1280 画面四边各留至少 2 像素供采样")
-    return f"delogo=x={x}:y={y}:w={right - x}:h={bottom - y}"
+    graph = f"delogo=x={x}:y={y}:w={right - x}:h={bottom - y}"
+    if "spans" not in value:
+        return graph
+    # Intervals are seconds in the native clip. delogo runs after setpts and fps.
+    spans = value["spans"]
+    if not isinstance(spans, list) or not spans:
+        raise ValueError("subtitle_mask.spans 须为非空的原片时间段数组")
+    terms = []
+    for pair in spans:
+        if (not isinstance(pair, list) or len(pair) != 2
+                or any(type(t) not in (int, float) or not math.isfinite(t) for t in pair)
+                or not 0 <= pair[0] < pair[1]):
+            raise ValueError("subtitle_mask.spans 需要 [开始秒, 结束秒]，以原速片计时")
+        terms.append(f"between(t,{pair[0] / factor:.6f},{pair[1] / factor:.6f})")
+    return graph + ":enable='" + "+".join(terms) + "'"
 
 
 def speed_up(src: pathlib.Path, dst: pathlib.Path, factor: float, ffmpeg: str,
@@ -47,7 +61,12 @@ def speed_up(src: pathlib.Path, dst: pathlib.Path, factor: float, ffmpeg: str,
         "crop=720:1280,setsar=1,fps=24,format=yuv420p"
     )
     if subtitle_mask is not None:
-        v_filters.append(subtitle_mask_filter(subtitle_mask))
+        if "clip_sha" in subtitle_mask:
+            from state import file_sha256
+
+            if file_sha256(src) != subtitle_mask["clip_sha"]:
+                raise ValueError("原片已更换，须重新核对 subtitle_mask 位置与时段")
+        v_filters.append(subtitle_mask_filter(subtitle_mask, factor))
     graph = "[0:v]" + ",".join(v_filters) + "[v]"
     cmd = [
         ffmpeg, "-y", "-hide_banner", "-loglevel", "error",

@@ -242,6 +242,24 @@ class ConfirmSwitchTest(unittest.TestCase):
             self.assertNotIn("projectId", saved)
             self.assertEqual(saved["tasks"], [])
             finish.assert_not_called()
+            from jy_progress import pending
+            self.assertEqual(pending(saved)["next"], "manual_switch")
+            code, calls, _, _ = self._run(req, {"draftId": "OLD", "ready": True})
+            self.assertEqual((code, calls), (3, ["get_jianying_state"]))
+            code, calls, saved, _ = self._run(req, {"draftId": "NEW", "ready": True})
+            self.assertEqual((code, calls), (0, ["get_jianying_state"]))
+            self.assertNotIn("pending_switch", saved)
+
+    def test_conflicting_or_busy_state_is_not_an_empty_editor(self):
+        for state in ({"draftId": "THIRD", "projectId": "OLD", "ready": False},
+                      {"ready": False, "openingProjectId": "THIRD"},
+                      {"projectId": "NEW", "taskSwitch": {"busy": True}},
+                      {"draftId": "OLD", "activeTaskId": "OTHER"}):
+            with tempfile.TemporaryDirectory() as tmp:
+                req = self._setup(tmp)
+                code, calls, _, finish = self._run(req, state)
+                self.assertEqual((code, calls), (3, ["get_jianying_state"]))
+                finish.assert_not_called()
 
     def test_close_current_project_first_residual_retries_open_project(self):
         """2026-12-23 实机：客户端残留 close_current_project_first，confirm-switch 仍须按 resumeAction 切换。"""

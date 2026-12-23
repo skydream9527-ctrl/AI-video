@@ -47,7 +47,10 @@ def report(root):
 def export_matches(root, record):
     """ffmpeg 成片与剪映会话无关，未结束或失败的剪映任务不影响它。"""
     if record.get("renderer") == "ffmpeg":
-        return True
+        try:
+            return rendered(root, record["video_sha"], record["inputs"])
+        except (ValueError, KeyError, OSError):
+            return False
     receipt, busy = session_state(root)
     return not busy and record.get("export") == receipt
 
@@ -60,6 +63,9 @@ def rendered(root, sha, inputs):
         return False
     if receipt.get("inputs") != inputs:
         raise ValueError("剪辑依据已变更，成片由旧时间线渲染，请重新执行 render")
+    request = path.with_name("final_request.json")
+    if "request_sha" in receipt and (not request.is_file() or file_sha256(request) != receipt["request_sha"]):
+        raise ValueError("成片验收要求已变化，请重新执行 render")
     clean = path.with_name("clean.mp4")
     if not clean.is_file() or receipt.get("clean_sha") != file_sha256(clean):
         raise ValueError("无字幕基线 clean.mp4 已变化，字幕无法核对，请重新执行 render")
@@ -90,6 +96,10 @@ def verify(root, video):
     sha = file_sha256(video)
     inputs = file_sha256(root / EDIT / "inputs.json")
     local = rendered(root, sha, inputs)
+    if not local and video.resolve() in {
+        (root / EDIT / "render" / name).resolve() for name in ("final.mp4", "clean.mp4")
+    }:
+        raise ValueError("渲染文件与回执不符或仅为无字幕基线，请重新执行 render")
     receipt = None if local else export_receipt(root)
     if (
         video.suffix.lower() != ".mp4"

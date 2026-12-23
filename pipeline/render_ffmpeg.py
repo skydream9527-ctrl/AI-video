@@ -11,6 +11,7 @@ import tempfile
 from pathlib import Path
 from typing import NamedTuple
 
+import duration
 from edit_plan import LINE_LIMIT
 from ffmpeg_path import missing_features, require_ffmpeg
 from jy_rounds import CHAR_PX, FONT_SIZE, SUB_CENTER
@@ -23,7 +24,7 @@ W, H, FPS = 720, 1280, 24
 RATE = 48000
 PER_FRAME = RATE // FPS   # 每帧整 2000 个采样，音画按帧对齐时没有累计误差
 SAFE_WIDTH = 560          # 左右各留 80px
-TAIL_CENTER = 0.60        # 尾卡字幕在招牌下方
+TAIL_CENTER = 0.80        # 两行字约在 72%–88%，避开中部门头和玻璃门海报
 STEREO = "aformat=sample_fmts=fltp:channel_layouts=stereo"
 SEAM = 0.02               # 镜头衔接处的极短淡入淡出，只消除爆音，不切尾字
 LIMIT = 0.7               # 约 -3.1dB，给 AAC 编码后的峰值回弹留余量（验收上限 -1.5dB）
@@ -163,7 +164,7 @@ def ass_text(data: dict, font: Font) -> str:
         "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, "
         "Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
         f"Style: Default,{font.family},{char * font.cell:.2f},&H00FAF9F8,&H00FAF9F8,&H00000000,&H00000000,"
-        f"0,0,0,0,{int(squeeze * 100) / 100},100,0,0,1,0,0,5,0,0,0,1",
+        f"0,0,0,0,{int(squeeze * 100) / 100},100,0,0,1,2,0,5,0,0,0,1",
         "", "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
@@ -255,11 +256,36 @@ def music_target(data: dict, tail: dict | None, gain_db: float) -> float | None:
     return None if mean is None else round(mean + music["volume_db"] + gain_db, 1)
 
 
+def balance_music(data, tail, adjustment=None):
+    """Only change the music bus. Never chase a quiet tail at the expense of speech."""
+    voice, music = data["audio_tracks"]
+    if not music.get("file"):
+        return data, {}
+    gain = music["volume_db"]
+    target = music_target(data, tail, 0)
+    if adjustment is not None:
+        if type(adjustment) not in (int, float) or not -12 <= adjustment <= 12:
+            raise ValueError("bgm_adjust_db 须在 -12 到 +12 dB 之间")
+        delta = adjustment
+    else:
+        delta = 0
+        if target is not None and -85 < target < -48:
+            path = Path(data["assets"][music["file"]]["path"])
+            mean, peak = volume(require_ffmpeg(), path, 0, data["duration"], before=f"{STEREO},")
+            if mean is not None and peak is not None:
+                # Aim for -44 dB in the tail. Bound the mean and peak of the whole bed.
+                delta = round(max(0, min(12, -44 - target, -36 - mean - gain, -18 - peak - gain)), 1)
+    info = {"source_target_db": target, "adjust_db": delta, "volume_db": gain + delta,
+            "mode": "auto" if adjustment is None else "manual"}
+    return {**data, "audio_tracks": [voice, {**music, "volume_db": gain + delta}]}, info
+
+
 def _waiting(root: Path, record: dict) -> dict:
     import delivery
 
     path = delivery.check_path(root, record)
     return {"waiting": "review_delivery", "renderer": record.get("renderer", "jianying"),
+            **({"duration": record["duration"]} if record.get("duration") else {}),
             "video": read(path)["video"], "report": str(path.with_suffix(".md")), "warnings": record["warnings"]}
 
 
@@ -274,26 +300,33 @@ def produce(root: Path, reuse: bool = False) -> dict:
     if prepared.get("ready"):
         return prepared
     if reuse and delivery.verified(root):
-        return _waiting(root, read(root / delivery.EVIDENCE))
+        record = read(root / delivery.EVIDENCE)
+        measured = duration.assess(root, delivery.report(root)["info"]["duration"], "导出")
+        duration.enforce(measured)
+        return {**_waiting(root, record), **({"duration": measured} if measured else {}),
+                "timeline_duration": prepared.get("duration")}
     out, edit = root / RENDER, root / editing.EDIT
     # 渲染要几分钟，先记下依据。途中时间线被重排时，验收会拒绝这条旧成片
     inputs = file_sha256(edit / "inputs.json")
     expect = read(edit / "edit_plan.json")["rounds"][-1]["expect"]
     data = editing.current(root)
+    episode = root / "episode.json"
+    options = read(episode) if episode.is_file() else {}
+    data, mix = balance_music(data, expect.get("tail"), options.get("bgm_adjust_db"))
     receipt = render(data, out)
     expect = {**expect, "bgm": bool(receipt["music"]), "final": True}
     target = music_target(data, expect.get("tail"), receipt["mix_gain_db"])
     if target is not None:
         expect["bgm_target_mean_db"] = target
     save(out / REQUEST, {"round": "final", "expect": expect})
-    save(out / RECEIPT, {**receipt, "inputs": inputs})
+    save(out / RECEIPT, {**receipt, "inputs": inputs, "bgm_mix": mix,
+                         "request_sha": file_sha256(out / REQUEST)})
     try:
         record = delivery.verify(root, out / FINAL)
     except subprocess.CalledProcessError as exc:
         report = read(out / REPORT) if (out / REPORT).is_file() else {"results": []}
         failed = "；".join(f"{r['item']} {r['detail']}" for r in report["results"] if r["verdict"] == "FAIL")
         raise ValueError(f"成片验收未通过：{failed or exc}。报告见 {out / 'final_verify.md'}") from exc
-    result = _waiting(root, record)
-    return {**result, "duration": record["duration"]} if record.get("duration") else result
+    return {**_waiting(root, record), "timeline_duration": prepared.get("duration")}
 
 

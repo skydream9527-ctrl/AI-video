@@ -47,7 +47,13 @@ def pending(session):
             "status": "awaiting_receipt",
         }
     if session.get("pending_switch"):
-        return {"next": "confirm_switch", **switch_details(session["pending_switch"])}
+        switch = session["pending_switch"]
+        return {
+            "next": "manual_switch"
+            if switch.get("manual_required")
+            else "confirm_switch",
+            **switch_details(switch),
+        }
     seen = set()
     for t in reversed(session.get("tasks", [])):
         if t.get("kind") == "export" or t["round"] in seen:

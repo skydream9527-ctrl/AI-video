@@ -42,12 +42,12 @@ def sources(root):
     files = [root / "episode.json", root / SHOTS]
     for n, shot in enumerate(data["shots"], 1):
         sid = shot["id"]
-        if shot.get("cast_reference"):
+        if shot.get("cast_reference") or shot.get("cast_positions"):
             import frames
 
             directory = next(frames.jobs(root, [sid]))[-1]
             if not frames.ready(root, sid, directory):
-                raise ValueError(f"{sid} 角色参考图或所选首帧已改变，请重新审图")
+                raise ValueError(f"{sid} 角色参考图、站位或所选首帧已改变，请重新审图")
         clip = root / CLIPS / (sid + ".mp4")
         qa = root / QA / (sid + ".asr.json")
         fast = root / CLIPS / "fast" / f"fast_{n:02d}.mp4"
@@ -151,8 +151,8 @@ def jy(root, action, rid):
     session_file = rounds / "session.json"
     session = read(session_file) if session_file.exists() else {}
     wait = pending(session)
-    if wait and (rid != wait["round"] or action.replace("-", "_") != wait["next"]):
-        return {"exit_code": 3 if wait["next"] == "confirm_switch" else 4,
+    if wait and (rid != wait["round"] or action != wait.get("resume", wait["next"].replace("_", "-"))):
+        return {"exit_code": 4 if wait["next"] == "poll" else 3,
                 "waiting": wait["next"], **wait}
     if action != "poll":
         for prev in ids[: ids.index(rid)]:
@@ -193,7 +193,7 @@ def jy(root, action, rid):
             if exc.returncode not in (3, 4):
                 raise
             if session.get("pending_switch") and not session.get("pending_edit"):
-                return {"exit_code": 3, "waiting": "confirm_switch",
+                return {"exit_code": 3, "waiting": wait["next"],
                         **switch_details(session["pending_switch"])}
             if exc.returncode == 4:
                 return {"exit_code": 4, "waiting": "poll", "round": rid}

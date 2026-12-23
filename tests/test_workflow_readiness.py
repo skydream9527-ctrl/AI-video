@@ -109,6 +109,39 @@ class Duration(unittest.TestCase):
         self.assertEqual(result["duration"]["stage"], "时间线")
         self.assertEqual(result["duration"]["actual_sec"], 20.5)
 
+    def test_duration_fit_preserves_original_inputs(self):
+        from bridge import _input_sha
+
+        root = self.sample()
+        source = root / "episode.json"
+        ep = read(source)
+        ep["shots"] *= 3
+        save(source, ep)
+        baseline = read(Path(compile_ready(source)["shots_json"]))
+        save(source, {**ep, "fit_duration": True, "planned_duration": 99})
+        result = compile_ready(source)
+        revised = read(Path(result["shots_json"]))
+        self.assertEqual(result["duration"]["target_sec"], 30)
+        self.assertAlmostEqual(result["duration"]["actual_sec"], 30, delta=0.02)
+        self.assertNotEqual(baseline["speedup"], revised["speedup"])
+        for old, new in zip(baseline["shots"], revised["shots"], strict=True):
+            self.assertEqual(
+                _input_sha(old, baseline["spec"], "frame"),
+                _input_sha(new, revised["spec"], "frame"),
+            )
+
+    def test_bounded_fit_and_hard_target_tolerance(self):
+        self.assertEqual(duration.fit(30.375, 1.5, 32)["seconds"], 31.875)
+        self.assertEqual(duration.fit(30.375, 2, 27)["factor"], 1.215)
+        self.assertEqual(duration.fit(90, 1, 25)["factor"], 2)
+        root = self.sample()
+        cfg = self.folder / "brief.json"
+        save(cfg, {**read(cfg), "duration_tolerance_sec": 1})
+        self.assertEqual(duration.assess(root, 31, "导出")["status"], "warning")
+        for stage in ("预演", "时间线", "导出"):
+            with self.assertRaisesRegex(ValueError, "超差"):
+                duration.enforce(duration.assess(root, 32.375, stage))
+
     def test_invalid_policies(self):
         for cfg in (
             {"duration_range": [10, 5]},
@@ -116,6 +149,8 @@ class Duration(unittest.TestCase):
             {"duration_range": [True, 45]},
             {"duration_strict": True},
             {"duration_strict": "false"},
+            {"duration_tolerance_sec": False},
+            {"duration_tolerance_sec": -1},
             {"duration_range": [5, float("nan")]},
         ):
             with self.assertRaises(ValueError):
@@ -377,6 +412,52 @@ class Cast(unittest.TestCase):
         save(self.fx.store / "cast_bible.json", {"characters": [self.actor, CAST[0]]})
         with self.assertRaisesRegex(ValueError, "ID 重复"):
             self.compile(self.shot)
+
+    def test_multicast_positions_are_bound_to_the_right_people(self):
+        save(
+            self.fx.store / "cast_bible.json",
+            {
+                "characters": [
+                    self.actor,
+                    {
+                        **CAST[1],
+                        "lock": "a relaxed man, no hair clip, absolutely no green skin.",
+                    },
+                ]
+            },
+        )
+        row = {
+            **self.shot,
+            "cast": ["A", "B"],
+            "cast_positions": {"A": "left on the bed", "B": "right by the door"},
+        }
+        row.pop("cast_reference")
+        shot = self.compile(row)[0]
+        wf = next(frames.jobs(self.root))[4]
+        neg = next(
+            node["inputs"]["text"]
+            for k, node in wf.items()
+            if k != "4" and "text" in node["inputs"]
+        )
+        self.assertIn("hair clip on Knowing Regular", neg)
+        self.assertNotIn("hair clip", [part.strip() for part in neg.split(",")])
+        self.assertNotIn("green skin", wf["4"]["inputs"]["text"])
+        for value in (
+            shot["motion_prompt"],
+            shot["kf_prompt"],
+            wf["4"]["inputs"]["text"],
+        ):
+            self.assertIn("left on the bed", value)
+            self.assertIn("right by the door", value)
+            self.assertIn("silver hair clip", value)
+        for wrong in (
+            {"A": "left"},
+            {"A": "left", "C": "right"},
+            {"A": "left", "B": "Left"},
+            {"A": "左", "B": "right"},
+        ):
+            with self.assertRaisesRegex(ValueError, "cast_positions"):
+                self.compile({**row, "cast_positions": wrong})
 
     def test_invalid_role_or_scene_mix(self):
         for edit in (

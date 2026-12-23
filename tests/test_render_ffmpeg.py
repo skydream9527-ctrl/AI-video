@@ -112,7 +112,7 @@ class Subtitles(unittest.TestCase):
         self.assertIn(r"\pos(360,973)", rows[0])
         self.assertTrue(rows[0].endswith(r"这热水味，\N比罐头香"))
         self.assertIn("0:01:01.50,0:01:03.00,", rows[1])
-        self.assertIn(r"\pos(360,768)", rows[1])
+        self.assertIn(r"\pos(360,1024)", rows[1])
 
     def test_control_characters_cannot_become_styles(self):
         row = self.lines([{"start": 0, "end": 1, "lines": [r"{\b1}a\Nb"]}])[-1]
@@ -226,6 +226,57 @@ class Render(unittest.TestCase):
                   folder / "missing")
         rows = {r["item"]: r for r in check_audio(require_ffmpeg(), folder / "missing" / rf.FINAL, want)}
         self.assertEqual(rows["bgm"]["verdict"], "FAIL", rows)
+
+    def test_soft_music_is_bounded_and_the_measured_target_follows_it(self):
+        from verify_export import check_audio
+
+        data = self.make()
+        soft = self.root / "low.mp3"
+        ff("-f", "lavfi", "-i", "sine=f=200:d=5,volume=-10dB", soft)
+        data["assets"][self.music.name] = {"path": str(soft)}
+        tail = {"start": 3, "end": 4}
+        before = data["audio_tracks"][1]["volume_db"]
+        tuned, detail = rf.balance_music(data, tail)
+        self.assertTrue(0 < detail["adjust_db"] <= 12)
+        self.assertEqual(data["audio_tracks"][1]["volume_db"], before)
+        self.assertEqual(tuned["audio_tracks"][0], data["audio_tracks"][0])
+        folder = self.root / "balanced"
+        receipt = rf.render(tuned, folder)
+        target = rf.music_target(tuned, tail, receipt["mix_gain_db"])
+        self.assertGreater(target, -50)
+        checks = check_audio(require_ffmpeg(), folder / rf.FINAL,
+                             {"bgm": True, "tail": tail, "final": True, "bgm_target_mean_db": target})
+        self.assertTrue(all(c["verdict"] == "OK" for c in checks), checks)
+        self.assertEqual(rf.balance_music(data, tail, 0)[1]["volume_db"], before)
+        with self.assertRaises(ValueError):
+            rf.balance_music(data, tail, 100)
+
+    def test_detects_caption_risk_on_the_archived_problem_frame(self):
+        from verify_export import source_text_band
+
+        frames = Path(__file__).resolve().parents[1] / "docs/执行日志原文_20261223_ffmpeg渲染与剪映精修复测/frames"
+        def band(name):
+            rgb = subprocess.check_output([require_ffmpeg(), "-loglevel", "error",
+                "-i", str(frames / name), "-frames:v", "1", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"])
+            return source_text_band(rgb, W, H)
+
+        self.assertIsNotNone(band("E05_t2.33.jpg"))
+        self.assertIsNone(band("T01_t7.492.jpg"))
+
+    def test_native_caption_risk_before_any_overlay(self):
+        from verify_export import source_text_band
+
+        grids = Path(__file__).resolve().parents[1] / "docs/执行日志原文_20261223_V3交付时长角色复测/reports/角色对照"
+        for episode, frames in (("01", {2, 3, 7, 8}), ("05", {4, 5, 6})):
+            grid = grids / f"ep_{episode}_shot_02_grid.jpg"
+            hits = set()
+            for n in range(10):
+                crop = f"crop=240:424:{n % 4 * 244}:{n // 4 * 428},scale=720:1280"
+                rgb = subprocess.check_output([require_ffmpeg(), "-loglevel", "error", "-i", str(grid),
+                    "-vf", crop, "-frames:v", "1", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"])
+                if source_text_band(rgb, W, H):
+                    hits.add(n)
+            self.assertEqual(hits, frames)
 
     def test_receipt_binds_the_exact_file(self):
         self.assertEqual(self.receipt["video_sha"], file_sha256(self.final))
@@ -431,6 +482,26 @@ class Produce(unittest.TestCase):
 
         film = Path(rf.produce(self.root)["video"])
         film.with_name(rf.CLEAN).write_bytes(film.read_bytes())
+        self.assertFalse(delivery.verified(self.root))
+        with self.assertRaisesRegex(ValueError, "verify"):
+            delivery.deliver(self.root, film, "ok", "ok", "ok")
+        with self.assertRaisesRegex(ValueError, "重新执行 render"):
+            delivery.verify(self.root, film)
+
+    def test_changed_final_cannot_masquerade_as_a_jianying_export(self):
+        import delivery
+
+        film = Path(rf.produce(self.root)["video"])
+        film.write_bytes(b"replaced film")
+        with self.assertRaisesRegex(ValueError, "重新执行 render"):
+            delivery.verify(self.root, film)
+
+    def test_changed_check_inputs_invalidate_delivery(self):
+        import delivery
+
+        film = Path(rf.produce(self.root)["video"])
+        save(film.with_name(rf.REQUEST), {"round": "final", "expect": {}})
+        self.assertFalse(delivery.verified(self.root))
         with self.assertRaisesRegex(ValueError, "重新执行 render"):
             delivery.verify(self.root, film)
 

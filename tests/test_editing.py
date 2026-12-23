@@ -92,6 +92,16 @@ class Edit(unittest.TestCase):
         center = (1064 * 720 + 360) * 3
         self.assertLess(frame[center], 30)
         self.assertGreater(frame[center + 2], 220)
+        # The mask is timed in the native clip, even after changing the pacing.
+        masked = self.root / "timed.mp4"
+        speed_up(src, masked, 1.5, ff, subtitle_mask={
+            "x": 0.1, "y": 0.78, "w": 0.8, "h": 0.14, "spans": [[0.4, 0.65]]})
+        self.assertGreater(grab_rgb(ff, masked, 0.12, 720, 1280)[center], 220)
+        self.assertLess(grab_rgb(ff, masked, 0.33, 720, 1280)[center], 30)
+        self.assertGreater(grab_rgb(ff, masked, 0.54, 720, 1280)[center], 220)
+        with self.assertRaisesRegex(ValueError, "原片已更换"):
+            speed_up(src, masked, 1.5, ff, subtitle_mask={
+                "x": 0.1, "y": 0.78, "w": 0.8, "h": 0.14, "clip_sha": "old"})
 
 
     @unittest.skipUnless(

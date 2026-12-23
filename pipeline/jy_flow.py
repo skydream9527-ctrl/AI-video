@@ -239,8 +239,12 @@ def switch_details(pending: dict) -> dict:
     args = action.get("arguments") or {}
     target = (receipt.get("projectId") or (receipt.get("startup") or {}).get("projectId")
               or args.get("projectId"))
-    return {"round": pending["round"], "target_project": target,
+    info = {"round": pending["round"], "target_project": target,
             "from_project": receipt.get("switchFromProjectId") or args.get("switchFromProjectId")}
+    if pending.get("manual_required"):
+        info.update(reason=pending["manual_required"], resume="confirm-switch",
+                    guidance="请在剪映保存并关闭原草稿，或手动打开目标。处理后再用原轮号 confirm-switch 续接，勿重新 submit。")
+    return info
 
 
 def _stop_for_switch(session: dict) -> None:
@@ -322,6 +326,12 @@ def _current_project(state: dict) -> str | None:
     return project or draft
 
 
+def _editor_busy(state: dict) -> bool:
+    switch = state.get("taskSwitch") or {}
+    return bool(state.get("activeTaskId") or state.get("openingProjectId")
+                or (isinstance(switch, dict) and switch.get("busy")))
+
+
 # 客户端 /editor/state 的 error 是「上一次」打开/切换尝试的残留码，不代表本次结果。
 # 服务端 server.mjs 的 openFailure()：close_current_project_first 会转成 project_switch_required
 # 并给出 resumeAction=open_project(confirmed=true, switchFromProjectId=...)；
@@ -358,6 +368,12 @@ def cmd_confirm_switch(req: dict, a: argparse.Namespace) -> None:
     current = _current_project(state)
     opened = {}
     did_open = False
+    if _editor_busy(state):
+        print("[jy_flow] 客户端仍在执行任务或打开工程，保留原回执，待客户端空闲后续接")
+        sys.exit(3)
+    if pending.get("manual_required") and current == source and current != target and source:
+        print("[jy_flow] " + info["guidance"])
+        sys.exit(3)
     if current != target and _residual(state.get("error")):
         if source and current == source:
             # 仍停在已授权的原草稿：按 resumeAction 让剪映走自己的保存/关闭流程。
@@ -366,7 +382,8 @@ def cmd_confirm_switch(req: dict, a: argparse.Namespace) -> None:
                   f"客户端残留 error={state.get('error') or '-'}，按 resumeAction 重试）", flush=True)
             opened = follow(call("open_project", args, timeout=240), a.timeout)
             did_open = True
-        elif current is None and state.get("ready") is False:
+        elif (not state.get("projectId") and not state.get("draftId")
+              and state.get("ready") is False):
             # 用户已按提示手动关闭当前草稿：无需 confirmed/switchFromProjectId，
             # 普通 open_project 即可，不会关闭任何其他工程。
             plain = {"kind": KIND, "projectId": target}
@@ -382,8 +399,15 @@ def cmd_confirm_switch(req: dict, a: argparse.Namespace) -> None:
     # 只有非残留（未知/致命）错误才阻断，避免切换已成功却被旧 error 误判为失败。
     err_open, err_state = opened.get("error"), state.get("error")
     fatal = (None if _residual(err_open) else err_open) or (None if _residual(err_state) else err_state)
-    if (fatal or current != target or opened.get("status") in {"cancelled", "error", "failed"}
+    if (fatal or current != target or _editor_busy(state)
+            or opened.get("status") in {"cancelled", "error", "failed"}
             or code_of(opened) == "project_switch_cancelled" or state.get("ready") is False):
+        # A client-side cancellation needs a change of editor state, not another modal.
+        if (did_open and source and current == source and
+                (err_state == "project_switch_cancelled" or code_of(opened) == "project_switch_cancelled"
+                 or opened.get("status") == "cancelled")):
+            pending["manual_required"] = "project_switch_cancelled"
+            save_session(req, session)
         print(f"[jy_flow] 草稿切换未完成（error={fatal or err_state or err_open or '-'}，"
               f"当前工程={current}，目标={target}）；"
               "待确认记录已保留，请在剪映里核对并打开目标工程后重试 confirm-switch", flush=True)

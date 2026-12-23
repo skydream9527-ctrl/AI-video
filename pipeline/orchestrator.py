@@ -285,9 +285,17 @@ def status(folder):
         jy = jy_progress.progress(root, r["delivery"]) if jy_progress.started(session) else None
         if jy:
             r["jianying"] = jy
-        for field in ("duration", "estimated_duration"):
-            if field in receipt:
+        for field in ("duration", "estimated_duration", "timeline_duration"):
+            if receipt.get(field):
                 r[field] = receipt[field]
+        # Standalone render/verify do not update the batch production receipt.
+        if r["delivery"] in ("verified", "delivered"):
+            from delivery import EVIDENCE
+
+            path = root / ("07_交付/delivery.json" if r["delivered"] else EVIDENCE)
+            evidence = read(path) if path.is_file() else {}
+            if evidence.get("duration"):
+                r["duration"] = evidence["duration"]
         if r["delivered"]:
             action = "done"
         elif r["delivery"] in ("media_missing", "stale", "legacy_report"):
@@ -305,7 +313,7 @@ def status(folder):
             action = receipt["waiting"]
         elif jy:
             action = jy["next"]
-            if pending and action == "confirm_switch":
+            if pending and action in ("confirm_switch", "manual_switch"):
                 r["pending_switch"] = {k: v for k, v in jy.items() if k != "next"}
             if session.get("pending_export"):
                 r["pending_export"] = session["pending_export"]["round"]
@@ -362,7 +370,7 @@ def status_text(report):
         step = r.get("jianying", {})
         if r["next_actions"] == ["review_delivery"] and step.get("next") not in (None, "review_delivery"):
             head.append(f"  剪映精修　{step.get('round', '')}　{step['next']}")
-        for field in ("estimated_duration", "duration"):
+        for field in ("estimated_duration", "timeline_duration", "duration"):
             result = r.get(field)
             if isinstance(result, dict) and result.get("message"):
                 head.append("  " + result["message"])

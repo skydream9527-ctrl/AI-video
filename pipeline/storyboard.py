@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import subprocess
 import tempfile
 from pathlib import Path
@@ -127,26 +128,38 @@ def _index(cards: dict, key: str) -> dict:
     return {item["id"]: item for item in cards[key]}
 
 
-def _raw_prompt_parts(cards: dict, beat: dict) -> list[str]:
+def _raw_prompt_parts(cards: dict, beat: dict, exclusions: list[str] | None = None) -> list[str]:
     scenes = _index(cards, "scenes")
     chars = _index(cards, "characters")
     scene = scenes[beat["scene"]]
     scene_desc = scene.get("lock") or scene.get("name", "")
     parts = [cards["style"].strip(), f"Scene: {scene_desc}".strip()]
+    positions = beat.get("cast_positions")
+    if positions and beat.get("image_prompt_extra"):
+        parts.append(beat["image_prompt_extra"])
     for cid in beat["characters"]:
         c = chars[cid]
         # 只用英文名：中文进正向提示词会诱发模型在画面里写字（R-IMG-01）
         name = str(c.get("name_en") or "").strip()
         label = f"Character {cid} ({name})" if name else f"Character {cid}"
-        parts.append(f"{label}: {c.get('lock', '')}".strip())
+        lock = c.get("lock", "")
+        if positions:
+            # A restriction on the second actor must never suppress the first
+            # actor's distinguishing feature across the entire frame.
+            label = name.split(",")[0] or cid
+            lock, terms = split_negations(re.sub(r"(?i)\babsolutely\s+no\s+", "no ", lock))
+            if exclusions is not None:
+                exclusions.extend(f"{term} on {label}" for term in terms)
+        parts.append(f"{label}: {lock}".strip())
         if c.get("wardrobe"):
-            parts.append(f"Character {cid} wardrobe: {c['wardrobe']}".strip())
+            owner = label if positions else f"Character {cid}"
+            parts.append(f"{owner} wardrobe: {c['wardrobe']}".strip())
     shot_type = beat.get("shot_type", "medium shot")
     parts.append(
         f"Shot: {shot_type}. Composition: {beat['composition']}. "
         f"Action: {beat['action']}. Emotion: {beat.get('emotion', 'natural')}."
     )
-    if beat.get("image_prompt_extra"):
+    if beat.get("image_prompt_extra") and not positions:
         parts.append(str(beat["image_prompt_extra"]).strip())
     return [p for p in parts if p]
 
@@ -158,7 +171,7 @@ def compose_prompts(cards: dict, beat: dict) -> tuple[str, str]:
     """
     positives: list[str] = []
     moved: list[str] = []
-    for part in _raw_prompt_parts(cards, beat):
+    for part in _raw_prompt_parts(cards, beat, moved):
         pos, negs = split_negations(part)
         pos = CJK_RUN_RE.sub("", pos).strip(" ,")
         if pos:
