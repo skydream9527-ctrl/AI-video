@@ -172,6 +172,19 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
         raise SystemExit(f"[compile] {where} 无人空镜须声明 no_dialogue")
     scene_lock = str(sh.get("scene_lock") or "").strip()
     locks = [str(char_map[cid].get("lock") or "").strip() for cid in shot_cids]
+    identifiers = []
+    for cid in shot_cids:
+        char = char_map[cid]
+        anchor = char.get("identity_en")
+        if anchor is not None:
+            name = char.get("name_en") or cid
+            if (not isinstance(anchor, str) or not anchor.strip()
+                    or rules.CJK_RUN_RE.search(f"{name} {anchor}")):
+                raise ValueError(f"{where} 角色 {cid} 的 identity_en 和英文名须为英文")
+            identifiers.append(f"{name}: {anchor.strip()}")
+    identity = " ".join(identifiers)
+    if identity:
+        locks.append(identity)
 
     kf_prompt = overrides.apply_extra(_kf_prompt(ctx["style"], locks, scene_lock), ovs, "kf_extra_en")
 
@@ -180,6 +193,8 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
     if motion_anchor:
         motion_prompt = f"{motion_prompt.rstrip()} {motion_anchor}"
     motion_prompt = overrides.apply_extra(motion_prompt, ovs, "motion_extra_en")
+    if identity:
+        motion_prompt += " " + identity
 
     audio_prompt, lines = _build_audio_prompt(timed, char_map, ctx["pacing_meta"])
     if str(sh.get("audio_prompt") or "").strip():
@@ -195,12 +210,33 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
         if ref_photo_id not in photo_map:
             raise SystemExit(f"[compile] {where}: 找不到门店照片 {ref_photo_id!r}")
         ref_file = str(photo_map[ref_photo_id]["file"])
-    ref_crop = _shot_ref_crop(sh, photo_map.get(ref_photo_id), mode, where)
+    role_ref = sh.get("cast_reference")
+    ref_meta = {}
+    if role_ref is not None:
+        if (not isinstance(role_ref, dict) or shot_cids != [role_ref.get("id")]
+                or not isinstance(role_ref.get("view"), str)
+                or ref_photo_id or sh.get("ref_crop") or mode != "comfy_i2i"):
+            raise ValueError(f"{where} cast_reference 仅供同一角色的单人图生图，不能混用门店底图或裁切")
+        view = role_ref["view"]
+        source = ctx["references"].get(shot_cids[0], {}).get(view)
+        if not source:
+            raise ValueError(f"{where} 找不到角色参考图 {view}，请检查 v2 角色库")
+        ref_file = source["file"]
+        ref_meta = {"cast_reference": {"id": shot_cids[0], "view": view, **source}}
+        ref_crop = None
+    else:
+        ref_crop = _shot_ref_crop(sh, photo_map.get(ref_photo_id), mode, where)
 
     seed_override = overrides.last_set(ovs, "seed_start")
     denoise_override = overrides.last_set(ovs, "denoise")
     negative_extra = overrides.negative_extra(ovs)
     frame_extra = overrides.apply_extra("", ovs, "kf_extra_en").strip()
+    if identity:
+        frame_extra = (identity + " " + frame_extra).strip()
+    denoise = denoise_override if denoise_override is not None else sh.get(
+        "denoise", 0.65 if mode == "comfy_i2i" else 1.0)
+    if role_ref is not None and (type(denoise) not in (int, float) or not 0 < denoise < 1):
+        raise ValueError(f"{where} 角色参考图要求 0 < denoise < 1")
     subtitle_mask = overrides.last_set(ovs, "subtitle_mask")
     spec = ctx["spec"]
     shot = {
@@ -217,6 +253,7 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
         "first_frame": str(sh.get("first_frame") or f"{sid}_firstframe.jpg"),
         "first_frame_mode": mode,
         "ref_photo_id": ref_photo_id,
+        **ref_meta,
         **({"ref_crop": ref_crop} if ref_crop else {}),
         "scene": str(sh.get("scene_name") or ""),
         "lines": lines,
@@ -234,9 +271,9 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
         "is_first_frame": True,
         "first_frame_mode": mode,
         "ref_image": ref_file,
+        **ref_meta,
         **({"ref_crop": ref_crop} if ref_crop else {}),
-        "denoise": float(denoise_override if denoise_override is not None
-                         else sh.get("denoise", 0.65 if mode == "comfy_i2i" else 1.0)),
+        "denoise": float(denoise),
         "scene": scene_id,
         "characters": shot_cids,
         "shot_type": str(sh.get("shot_type") or "medium shot"),
@@ -297,7 +334,13 @@ def compile_episode(episode_path: Path, force: bool = False) -> dict:
     if not style:
         raise SystemExit(f"[compile] 门店 {profile.get('store_name')} 缺少 style_lock，请先完成 Stage 0 建档")
 
-    char_map = {c["id"]: c for c in (cast_bible.get("characters") or []) if isinstance(c, dict) and c.get("id")}
+    char_map = {}
+    for actor in cast_bible.get("characters") or []:
+        if not isinstance(actor, dict) or not actor.get("id"):
+            continue
+        if actor["id"] in char_map:
+            raise ValueError(f"角色库中 ID 重复 {actor['id']}，请先核实角色")
+        char_map[actor["id"]] = actor
     photo_map = {p["id"]: p for p in (profile.get("photos") or []) if isinstance(p, dict) and p.get("id")}
     tpl = str(ep.get("narrative_template") or "storefront_progressive").strip()
     tpl_meta = NARRATIVE_TEMPLATES.get(tpl, NARRATIVE_TEMPLATES["storefront_progressive"])
@@ -308,12 +351,14 @@ def compile_episode(episode_path: Path, force: bool = False) -> dict:
         if cid not in char_map:
             raise SystemExit(f"[compile] 未定义角色 {cid}")
     used_cids = _collect_cast(ep, char_map)
+    review = (script_v2.cast_references(store_dir, list(char_map.values()), used_cids)
+              if ep.get("schema") == script_v2.SCHEMA else [])
     seed_base = int(ep.get("seed_base") or 20262000)
     spec = _resolve_spec(ep, ep_dir)
 
     ctx = {"episode_id": ep.get("episode_id"), "char_map": char_map, "photo_map": photo_map,
            "used_cids": used_cids, "style": style, "pacing_meta": pacing_meta, "spec": spec,
-           "seed_base": seed_base}
+           "seed_base": seed_base, "references": {c["id"]: c["references"] for c in review}}
     compiled = [_compile_shot(sh, idx, ctx) for idx, sh in enumerate(ep.get("shots") or [], 1)]
     ep_timed = {**ep, "shots": [c["timed"] for c in compiled]}
 
@@ -367,7 +412,7 @@ def compile_episode(episode_path: Path, force: bool = False) -> dict:
     }
 
     if ep.get("schema") == script_v2.SCHEMA:
-        cards_data["cast_review"] = script_v2.cast_references(store_dir, list(char_map.values()),used_cids)
+        cards_data["cast_review"] = review
     ep_errors, ep_warnings = rules.run("episode", ep_timed)
     errors, warnings = check_shots(shots_data, i2v=True)
     errors, warnings = ep_errors + errors, ep_warnings + warnings

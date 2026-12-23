@@ -197,7 +197,13 @@ def preflight(shots_path: Path, tail: float | None = None, target_total: float |
             f"要达标，尾卡需 {need_tail:.3f}s（片头 {opening_dur:.2f}s + 正片 {body:.2f}s）"
         )
 
+    import duration
+    assessment = duration.preflight(project, plan)
+    if assessment and assessment["status"] != "ok":
+        messages = errors if assessment["status"] == "blocked" else warnings
+        messages.append(assessment["message"])
     return {"errors": errors, "warnings": warnings, "plan": plan, "rounds": rounds,
+            "duration": assessment,
             "bgm": bgm, "tail_path": tail_path, "opening_path": opening_path}
 
 

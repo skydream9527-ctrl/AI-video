@@ -6,6 +6,7 @@ from difflib import SequenceMatcher
 from itertools import combinations
 from pathlib import Path
 
+import duration
 from campaign_common import (
     NARRATIVE_TEMPLATES,
     _load_json,
@@ -31,6 +32,7 @@ def brief(count, points, batch_size=4):
         "schema": "ai-video-brief/v1",
         "target_count": count,
         "duration_range": [25, 45],
+        "duration_strict": False,
         "primary_selling_points": list(points),
         "audience": [],
         "preferred_styles": [],
@@ -68,7 +70,7 @@ def validate_points(store, points):
 
 def rank(ideas, cfg, profile):
     count = cfg["target_count"]
-    lower, upper = cfg["duration_range"]
+    lower, upper = duration.policy(cfg)[0] or (0, 0)
     if not math.ceil(1.5 * count) <= len(ideas) <= 2 * count:
         raise ValueError("候选数量应为目标的 1.5～2 倍")
     if not 1 <= cfg["pilot_count"] <= count or not 0 < lower <= upper:
@@ -117,7 +119,7 @@ def rank(ideas, cfg, profile):
             - confirmed
         ):
             raise ValueError(f"{key} 使用未确认或非目标卖点")
-        if not lower <= item.get("duration", 0) <= upper:
+        if not lower <= duration.seconds(item.get("duration")) <= upper:
             raise ValueError(f"{key} 时长超范围")
         if any(
             type(item["scores"].get(k)) not in (float, int)

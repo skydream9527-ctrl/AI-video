@@ -6,6 +6,8 @@ import tempfile
 from pathlib import Path
 from uuid import uuid4
 
+import duration
+import jy_progress
 from campaign_common import _now
 from editing import EDIT, current
 from ffmpeg_path import require_ffmpeg
@@ -16,8 +18,42 @@ OUT = Path("07_交付")
 CHECK = EDIT / "rounds/r04_verify.json"
 
 
+def session_state(root):
+    path = root / EDIT / "rounds/session.json"
+    session = read(path) if path.is_file() else {}
+    receipt = next((t for t in reversed(session.get("tasks", []))
+                    if t.get("round") == "r04" and t.get("kind") == "export"), None)
+    pending = jy_progress.pending(session)
+    return receipt, bool(pending and pending["next"] == "poll")
+
+
+def export_receipt(root):
+    receipt, busy = session_state(root)
+    if busy:
+        raise ValueError("剪映任务仍未结束，请先 poll 核实结果")
+    return receipt
+
+
+def verified(root):
+    out = root / EDIT
+    evidence = out / "verified_export.json"
+    inputs = out / "inputs.json"
+    if not all(p.is_file() for p in (root / CHECK, evidence, inputs)):
+        return False
+    report = read(root / CHECK)
+    record = read(evidence)
+    video = Path(report.get("video", ""))
+    receipt, busy = session_state(root)
+    return (not busy and report.get("verdict") == "PASS" and video.is_file()
+            and record.get("export") == receipt
+            and record.get("check") == file_sha256(root / CHECK)
+            and record.get("inputs") == file_sha256(inputs)
+            and record.get("video_sha") == report.get("video_sha") == file_sha256(video))
+
+
 def verify(root, video):
     data = current(root)
+    receipt = export_receipt(root)
     preview = root / EDIT / "preview.mp4"
     sha = file_sha256(video)
     if (
@@ -31,9 +67,14 @@ def verify(root, video):
     evidence.unlink(missing_ok=True)
     tool("verify_export.py", root / EDIT / "rounds/r04_request.json", "--video", video)
     report = read(root / CHECK)
-    if report["verdict"] != "PASS" or report.get("video_sha") != sha:
+    if (report["verdict"] != "PASS" or report.get("video_sha") != sha
+            or receipt != export_receipt(root)):
         raise ValueError("导出验收未通过或视频已被替换")
+    actual = duration.assess(root, report["info"]["duration"], "导出")
+    duration.enforce(actual)
     record = {
+        "export": receipt,
+        **({"duration": actual} if actual else {}),
         "video_sha": sha,
         "inputs": inputs,
         "check": file_sha256(root / CHECK),
@@ -50,9 +91,12 @@ def deliver(root, video, visual, content, promotion):
     current(root)
     record = read(root / EDIT / "verified_export.json")
     check = read(root / CHECK)
+    actual = duration.assess(root, check["info"]["duration"], "导出")
+    duration.enforce(actual)
     inputs = root / EDIT / "inputs.json"
     if (
         file_sha256(video) != record["video_sha"]
+        or export_receipt(root) != record.get("export")
         or file_sha256(inputs) != record["inputs"]
         or file_sha256(root / CHECK) != record["check"]
         or check["verdict"] != "PASS"
@@ -116,6 +160,7 @@ def deliver(root, video, visual, content, promotion):
             "sha256": record["video_sha"],
             "report_sha": file_sha256(report),
             "reviews": notes,
+            **({"duration": actual} if actual else {}),
             "dependencies": deps,
         }
         save(stage / "delivery.json", manifest)

@@ -1,0 +1,161 @@
+"""Read-only Jianying recovery from persisted receipts, also used by batch status."""
+
+from pathlib import Path
+
+from campaign_common import _load_json as read
+from state import file_sha256
+
+ACTIVE = {"accepted", "queued", "pending", "running", "in_progress", "waiting_user"}
+FAILED = {"failed", "error", "cancelled", "not_submitted", "blocked"}
+
+
+def last_task(session, rid):
+    return next(
+        (
+            t
+            for t in reversed(session.get("tasks", []))
+            if t["round"] == rid and t.get("kind") != "export"
+        ),
+        None,
+    )
+
+
+def pending(session):
+    from jy_flow import switch_details
+
+    if session.get("pending_export"):
+        op = session["pending_export"]
+        return {
+            "next": "poll",
+            "operation": "export",
+            "round": op["round"],
+            "request_id": op.get("requestId"),
+        }
+    if session.get("pending_edit"):
+        op = session["pending_edit"]
+        return {
+            "next": "poll",
+            "operation": "edit",
+            "round": op["round"],
+            "request_id": op["requestId"],
+            "status": "awaiting_receipt",
+        }
+    if session.get("pending_switch"):
+        return {"next": "confirm_switch", **switch_details(session["pending_switch"])}
+    seen = set()
+    for t in reversed(session.get("tasks", [])):
+        if t.get("kind") == "export" or t["round"] in seen:
+            continue
+        seen.add(t["round"])
+        if t.get("status") in ACTIVE:
+            return {
+                "next": "poll",
+                "operation": "edit",
+                "round": t["round"],
+                "task_id": t.get("taskId"),
+                "request_id": t.get("requestId"),
+                "status": t["status"],
+            }
+    return None
+
+
+def checked(rounds, rid, session):
+    """An earlier PASS cannot authorize a changed file or a newer export."""
+    path = rounds / f"{rid}_verify.json"
+    if not path.is_file():
+        return False
+    latest = next(
+        (t for t in reversed(session.get("tasks", [])) if t["round"] == rid), {}
+    )
+    if latest.get("status") in FAILED | ACTIVE or latest.get("export_failed"):
+        return False
+    report = read(path)
+    video = Path(report.get("video", ""))
+    exports = [e for e in session.get("exports", []) if e["round"] == rid]
+    return (
+        report.get("verdict") == "PASS"
+        and video.is_file()
+        and (not exports or video.resolve() == Path(exports[-1]["path"]).resolve())
+        and (
+            not exports
+            or exports[-1].get("requestId") == report.get("export_request_id")
+        )
+        and file_sha256(video) == report.get("video_sha")
+    )
+
+
+def progress(root, delivered=None):
+    from campaign import delivery_status
+
+    edit = root / "06_剪映工程"
+    rounds = edit / "rounds"
+    path = rounds / "session.json"
+    session = read(path) if path.is_file() else {}
+    waiting = pending(session)
+    if waiting and waiting["next"] == "poll":
+        return waiting
+    plan = edit / "edit_plan.json"
+    if not plan.is_file():
+        return waiting
+    if delivered is None:
+        delivered = delivery_status(root)
+    if delivered == "delivered":
+        return {"next": "done"}
+    if delivered == "verified":
+        return {
+            "next": "review_delivery",
+            "round": "r04",
+            "video": read(rounds / "r04_verify.json")["video"],
+        }
+    if waiting:
+        return waiting
+    for step in read(plan).get("rounds", []):
+        rid = step["id"]
+        latest = next(
+            (t for t in reversed(session.get("tasks", [])) if t["round"] == rid), {}
+        )
+        detail = {
+            "round": rid,
+            "task_id": latest.get("taskId"),
+            "request_id": latest.get("requestId"),
+            "status": latest.get("status"),
+        }
+        if latest.get("status") in FAILED or latest.get("export_failed"):
+            return {
+                **detail,
+                "next": "repair_export"
+                if latest.get("kind") == "export"
+                else "repair_edit",
+                "error": latest.get("code") or latest.get("status"),
+            }
+        exported = next(
+            (e for e in reversed(session.get("exports", [])) if e["round"] == rid), None
+        )
+        report = rounds / f"{rid}_verify.json"
+        if checked(rounds, rid, session):
+            if rid == "r04":
+                return {
+                    **detail,
+                    "next": "verify_delivery",
+                    "video": read(report)["video"],
+                }
+            continue
+        if exported:
+            video = Path(exported["path"])
+            action = "check" if video.is_file() else "repair_export"
+            if report.is_file() and video.is_file():
+                old = read(report)
+                if old.get("verdict") == "FAIL" and old.get("video_sha") == file_sha256(
+                    video
+                ):
+                    action = "repair_check"
+            return {**detail, "next": action, "video": str(video)}
+        if latest:
+            return {
+                **detail,
+                "next": "export"
+                if latest.get("status") == "completed"
+                else "repair_edit",
+            }
+        return {"round": rid, "next": "submit"}
+    return None

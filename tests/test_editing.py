@@ -199,11 +199,29 @@ class Delivery(unittest.TestCase):
                     },
                 },
             )
+            save(root / "episode.json", {"planned_duration": 30})
+            record = delivery.verify(root, final)
+            self.assertEqual(record["duration"]["delta_sec"], -29)
+            self.assertIn("企划时长", [w["item"] for w in record["warnings"]])
+            self.assertEqual(campaign.delivery_status(root), "verified")
+            session = edit / "rounds/session.json"
+            save(session, {"pending_export": {"requestId": "E2", "round": "r04"}})
+            self.assertFalse(delivery.verified(root))
+            with self.assertRaisesRegex(ValueError, "poll"):
+                delivery.deliver(root, final, "test", "test", "test")
+            save(session, {"tasks": [{"requestId": "E2", "kind": "export",
+                                      "round": "r04", "status": "completed"}],
+                           "exports": [{"round": "r04", "path": str(final), "requestId": "E2"}]})
+            self.assertFalse(delivery.verified(root))
+            with self.assertRaisesRegex(ValueError, "verify"):
+                delivery.deliver(root, final, "test", "test", "test")
             delivery.verify(root, final)
+            self.assertEqual(read(root / delivery.CHECK)["export_request_id"], "E2")
             with self.assertRaises(ValueError):
                 delivery.deliver(root, final, "", "test", "test")
             delivery.deliver(root, final, "test", "test", "test")
             self.assertEqual(campaign.delivery_status(root), "delivered")
+            self.assertEqual(read(root / delivery.OUT / "delivery.json")["duration"], record["duration"])
             (root / delivery.OUT / "封面.jpg").unlink()
             self.assertEqual(campaign.delivery_status(root), "stale")
             final.write_bytes(b"other")

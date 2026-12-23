@@ -323,6 +323,13 @@ def main() -> None:
 
     info = probe(ff, video)
     results = check_spec(info, exp) + check_cuts(ff, video, exp) + check_tail(ff, video, exp, info["duration"])
+    if rid == "r04" and req_path.parent.name == "rounds" and info["duration"] > 0:
+        import duration
+
+        assessment = duration.assess(req_path.parents[2], info["duration"], "导出")
+        if assessment:
+            level = {"blocked": "FAIL", "warning": "WARN", "ok": "OK"}[assessment["status"]]
+            results.append({"item": "企划时长", "verdict": level, "detail": assessment["message"]})
     results += check_subtitles(ff, video, base, exp, info, strip_dir) + check_audio(ff, video, exp)
     for r in results:
         print(f"[verify] {r['verdict']:<4} {r['item']:<16} {r['detail']}")
@@ -330,6 +337,12 @@ def main() -> None:
     from state import file_sha256
     report = {"round": rid, "video": str(video.resolve()), "video_sha": file_sha256(video), "baseline": str(base) if base else None,
               "verdict": verdict, "info": info, "results": results}
+    session_path = req_path.parent / "session.json"
+    if session_path.is_file():
+        session = json.loads(session_path.read_text(encoding="utf-8-sig"))
+        export = next((e for e in reversed(session.get("exports", [])) if e.get("round") == rid), None)
+        if export and export.get("requestId") and Path(export["path"]).resolve() == video.resolve():
+            report["export_request_id"] = export["requestId"]
     (req_path.parent / f"{rid}_verify.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     (req_path.parent / f"{rid}_verify.md").write_text(render_md(rid, video, base, results), encoding="utf-8")
     print(f"[verify] {rid} 结论 {verdict} -> {req_path.parent / (rid + '_verify.md')}")

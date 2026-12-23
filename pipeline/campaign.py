@@ -403,8 +403,8 @@ def delivery_status(ep_dir: Path) -> str:
             if report.is_file() and file_sha256(report) == data["report_sha"]:
                 return "delivered"
         return "exported"
-    verify = ep_dir / "06_剪映工程/rounds/r04_verify.json"
-    if verify.is_file() and _load_json(verify).get("verdict") == "PASS":
+    from delivery import verified
+    if verified(ep_dir):
         return "verified"
     if any(deliver.glob("*.mp4")):
         return "exported"

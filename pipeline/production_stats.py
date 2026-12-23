@@ -45,6 +45,7 @@ def summarize(folder):
                 if k in spec
             }
             params["speed"] = data.get("speedup", {}).get("factor")
+            status = delivery_status(root)
             rows.append(
                 {
                     "episode": item["id"],
@@ -62,14 +63,8 @@ def summarize(folder):
                     "run_sec": round(elapsed, 2),
                     "generation_sec": round(sum(timed), 3) if timed else None,
                     "timed_attempts": len(timed),
-                    "verified": int(
-                        (root / "06_剪映工程/rounds/r04_verify.json").is_file()
-                        and read(root / "06_剪映工程/rounds/r04_verify.json").get(
-                            "verdict"
-                        )
-                        == "PASS"
-                    ),
-                    "delivered": int(delivery_status(root) == "delivered"),
+                    "verified": int(status in ("verified", "delivered")),
+                    "delivered": int(status == "delivered"),
                 }
             )
 

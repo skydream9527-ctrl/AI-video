@@ -33,6 +33,7 @@ from datetime import datetime
 from pathlib import Path
 
 from jy_rounds import check_limits
+from jy_progress import ACTIVE, FAILED, last_task
 
 KIND = "editor"
 JY_MCP = Path(__file__).resolve().parent / "jy_mcp.mjs"
@@ -187,7 +188,7 @@ def _submit_new(req: dict, session: dict, prompt: str, files: list[dict]) -> tup
     rid = new_request_id(req, "edit")
     args = {"kind": KIND, "requestId": rid, "hostConversationId": session["hostConversationId"],
             "name": req["name"], "taskPhase": "execute", "prompt": prompt, "attachments": files}
-    save_session(req, session)
+    _before_edit(req, session, rid)
     print(f"[jy_flow] {req['round']} 新建工程「{req['name']}」，附件 {len(files)} 个，requestId={rid}", flush=True)
     return rid, call("create_and_submit_task", args, timeout=240)
 
@@ -217,9 +218,12 @@ def _submit_followup(req: dict, session: dict, prompt: str, files: list[dict]) -
         if files:
             args["attachments"] = files
         print(f"[jy_flow] {req['round']} 续轮提交 requestId={rid}（contextVersion …{version[-12:]}）", flush=True)
+        _before_edit(req, session, rid)
         res = call("submit_task", args, timeout=240)
         if code_of(res) != "agent_context_changed" or attempt:
             break
+        session.pop("pending_edit", None)
+        save_session(req, session)
         print("[jy_flow] agent_context_changed：重新取会话上下文后重提 1 次")
     return rid, res
 
@@ -249,30 +253,49 @@ def _stop_for_switch(session: dict) -> None:
 
 
 def _require_idle_round(req: dict, session: dict) -> None:
-    last = next((t for t in reversed(session.get("tasks", [])) if t["round"] == req["round"]), None)
-    if last and last.get("status") in {"accepted", "queued", "pending", "running", "in_progress"}:
+    if session.get("pending_edit"):
+        print("[jy_flow] 提交回执未返回，先按原请求 poll，勿重复创建工程")
+        sys.exit(4)
+    last = last_task(session, req["round"])
+    if last and last.get("status") in ACTIVE:
         print(f"[jy_flow] {req['round']} 已有任务 {last['taskId']}，请先 poll 续查")
         sys.exit(4)
 
 
+def _before_edit(req, session, rid):
+    # A broken transport may still leave a running task on the client.
+    session["pending_edit"] = {"round": req["round"], "requestId": rid}
+    save_session(req, session)
+
+
+def _check_result(result):
+    if result.get("status") in FAILED:
+        raise JyError(f"剪辑失败，请核对回执与当前草稿：{code_of(result) or result['status']}")
+    if result.get("status") != "completed":
+        print("[jy_flow] 编辑尚未确认完成，请用 poll 续查原任务")
+        sys.exit(4)
+
+
 def _finish(req: dict, session: dict, rid: str, res: dict, timeout: int, kind: str) -> None:
+    session.pop("pending_edit", None)
     if _is_switch_required(res):
         session["pending_switch"] = {"round": req["round"], "receipt": res, "requestId": rid}
         save_session(req, session)
         _stop_for_switch(session)
+    session.pop("pending_switch", None)
     if res.get("status") == "not_submitted":
         summarize(res)
         record(req, session, kind, rid, res)
         print("[jy_flow] 回执为未受理，请先 poll 并检查剪映任务，避免重复执行")
         sys.exit(2)
     # 先持久化受理回执。即使轮询超时或断线，poll 也能找到原任务。
-    session.pop("pending_switch", None)
     record(req, session, kind, rid, res)
     final = follow(res, timeout, res.get("taskId") or rid)
     summarize(final)
     if final is not res:
         session["tasks"].pop()
         record(req, session, kind, rid, {"taskId": res.get("taskId"), **final})
+    _check_result(final)
     print(f"[jy_flow] 下一步：python pipeline/jy_flow.py export {req['_dir'] / (req['round'] + '_request.json')}")
 
 
@@ -302,6 +325,7 @@ def _current_project(state: dict) -> str | None:
 def cmd_confirm_switch(req: dict, a: argparse.Namespace) -> None:
     """仅在用户已明确确认切换草稿后运行：按回执 resumeAction 打开本工程，再把本轮作为续轮提交。"""
     session = load_session(req)
+    _require_idle_round(req, session)
     pending = session.get("pending_switch") or {}
     if pending.get("round") != req["round"]:
         raise SystemExit("[jy_flow] 没有待确认的草稿切换（或不是本轮的），无需 confirm-switch")
@@ -345,13 +369,33 @@ def cmd_poll(req: dict, a: argparse.Namespace) -> None:
     session = load_session(req)
     if (session.get("pending_export") or {}).get("round") == req["round"]:
         return cmd_export(req, a)
-    tasks = [t for t in session.get("tasks") or [] if t.get("round") == req["round"]]
-    if not tasks:
+    unknown = session.get("pending_edit")
+    if unknown and unknown["round"] != req["round"]:
+        raise JyError("请先续查等待回执的原轮次")
+    last = unknown or last_task(session, req["round"])
+    if not last:
         raise SystemExit(f"[jy_flow] {req['round']} 还没有提交记录")
-    last = tasks[-1]
-    final = follow({"heartbeat": {"tool": "get_task", "arguments": {}}}, a.timeout, last["taskId"])
+    task = last.get("taskId") or last["requestId"]
+    final = follow({"heartbeat": {"tool": "get_task", "arguments": {}}}, a.timeout, task)
     summarize(final)
-    record(req, session, "poll", last["requestId"], {"taskId": last["taskId"], **final})
+    if (final.get("requestId") and final["requestId"] != last["requestId"]
+            or last.get("taskId") and last["taskId"] != last["requestId"]
+            and final.get("taskId") and final["taskId"] != task):
+        raise JyError("续查回执与原任务不符，保留原请求并核对剪映客户端")
+    if unknown and _is_switch_required(final):
+        _finish(req, session, last["requestId"], final, a.timeout, "poll")
+    if (session.get("projectId") and final.get("projectId")
+            and session["projectId"] != final["projectId"]):
+        raise JyError("续查回执属于其他工程，请核对原草稿")
+    if unknown:
+        confirmed_failure = (final.get("status") in FAILED
+                             and final.get("requestId") == last["requestId"])
+        if final.get("status") not in ACTIVE | {"completed"} and not confirmed_failure:
+            raise JyError("原提交受理情况未确认，请核对客户端，保留请求号")
+        session.pop("pending_edit")
+        session.pop("pending_switch", None)
+    record(req, session, "poll", last["requestId"], {"taskId": task, **final})
+    _check_result(final)
 
 
 # ---------- 导出 ----------
@@ -369,6 +413,9 @@ def cmd_export(req: dict, a: argparse.Namespace) -> None:
     session = load_session(req)
     _stop_for_switch(session)
     _require_idle_round(req, session)
+    last = last_task(session, req["round"])
+    if last and last.get("status") != "completed":
+        raise JyError("该轮编辑未成功，请先核对任务回执")
     if not session.get("projectId"):
         raise SystemExit("[jy_flow] 尚未绑定剪映工程，先 submit r01")
     out_dir = req["_project"] / "07_交付" / "剪映轮次"
@@ -396,10 +443,10 @@ def cmd_export(req: dict, a: argparse.Namespace) -> None:
         print("[jy_flow] 导出尚未完成，请用 poll 续查同一任务")
         sys.exit(4)
     session.pop("pending_export", None)
-    if path is None or final.get("status") in {"failed", "error", "cancelled", "not_submitted"}:
-        record(req, session, "export", rid, final)
+    if path is None or final.get("status") != "completed":
+        record(req, session, "export", rid, final, {"export_failed": True})
         raise JyError(f"导出未完成或缺少文件（{final.get('status')}），请检查剪映导出队列")
-    session.setdefault("exports", []).append({"round": req["round"], "path": str(path),
+    session.setdefault("exports", []).append({"round": req["round"], "path": str(path), "requestId": rid,
                                               "time": datetime.now().isoformat(timespec="seconds")})
     record(req, session, "export", rid, final, {"videoPath": str(path)})
     print(f"[jy_flow] 下一步：python pipeline/verify_export.py {req['_dir'] / (req['round'] + '_request.json')}")

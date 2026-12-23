@@ -24,6 +24,9 @@ pipeline/
   orchestrator.py      # 逐批调度、恢复与看板
   creative.py          # 候选评分、重复检测、重点覆盖和备用池
   editing.py           # 剪映分轮、草稿、素材包和本地粗剪
+  jy_progress.py       # jy EP status 从本地回执恢复轮次、任务号及下一步
+  duration.py          # 企划片长与预演、实测时间线、导出 MP4 的对照和硬范围检查
+  cast_review.py       # cast-review EP1 --compare EP2 按角色汇集跨镜画面与原速对白
   delivery.py          # 校验导出、留存审阅依据和正式交付
   media.py             # 按单集显式推送、恢复和核对 NAS 媒体
   store_intake.py      # 门店资产入库与视觉建档（Stage 0：init/ingest/validate/summary，产出 store_profile.json 与 cast_bible.json）

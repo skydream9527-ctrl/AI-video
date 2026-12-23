@@ -1,6 +1,7 @@
 {
   "id":"A","name":"小林","name_en":"Lin","scope":"series",
   "lock":"young adult with short wavy black hair and a dark green shirt",
+  "identity_en":"Short wavy black hair parted on the left, small round glasses.",
   "wardrobe":"dark green linen shirt", "voice_en":"calm clear adult Mandarin voice",
   "personality":"慢热，先问清楚再决定", "speech":"偏爱短问句",
   "relations":{"B":"老同事"},

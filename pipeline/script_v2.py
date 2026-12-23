@@ -65,7 +65,7 @@ def expand(ep: dict, profile: dict) -> dict:
                 "visual_action": action,
                 "camera_move": row.get("camera", "slow push in"),
                 "first_frame_mode": row.get(
-                    "mode", "comfy_i2i" if ref else "comfy_t2i"
+                    "mode", "comfy_i2i" if ref or row.get("cast_reference") else "comfy_t2i"
                 ),
             }
         )
@@ -147,7 +147,8 @@ def cast_references(store: Path, characters: list, used: list):
         views = {}
         for view, relative in char.get("references", {}).items():
             path = (store / relative).resolve()
-            if not path.is_relative_to(store.resolve()) or not path.is_file():
+            if (Path(relative).is_absolute() or not path.is_relative_to(store.resolve())
+                    or not path.is_file() or path.suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp"}):
                 raise ValueError(f"角色 {char['id']} 缺少参考图 {view}")
             views[view] = {"file": relative, "sha256": file_sha256(path)}
         result.append({**char, "references": views})
@@ -171,6 +172,10 @@ def compile_ready(path: Path):
         w for w in check["warnings"] if w not in result["warnings"]
     )
     ep = _load_json(path)
+    if check.get("duration"):
+        result["duration"] = check["duration"]
+        with Path(result["review_md"]).open("a", encoding="utf-8") as review:
+            review.write("\n## 企划时长核对\n\n" + check["duration"]["message"] + "\n")
     if ep.get("schema") == SCHEMA:
         expanded = expand(ep, {"photos": []})
 

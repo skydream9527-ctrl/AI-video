@@ -43,6 +43,8 @@ def parser():
     p.add_argument("--ideas", nargs="+")
     add("stats", "按生成记录统计重试、首过率、耗时和交付率")
     add("status", "查看进度与下一步")
+    add("cast-review", "按角色生成跨镜画面与原声对照").add_argument(
+        "--compare", type=Path, nargs="+", default=[])
     for cmd in ("batch", "run", "resume"):
         p = add(
             cmd,
@@ -82,8 +84,8 @@ def parser():
         if cmd == "draft":
             p.add_argument("--output", required=True, type=Path)
         if cmd == "jy":
-            p.add_argument("action", choices=["submit", "confirm-switch", "poll", "export", "check"])
-            p.add_argument("round", choices=["r01", "r02", "r03", "r04"])
+            p.add_argument("action", choices=["status", "prepare", "submit", "confirm-switch", "poll", "export", "check"])
+            p.add_argument("round", nargs="?", choices=["r01", "r02", "r03", "r04"])
     for cmd in ("verify", "deliver"):
         p = add(
             cmd, "检查导出文件" if cmd == "verify" else "记录三项已通过的审查证据并交付"
@@ -106,10 +108,22 @@ def dispatch(a):
     root = a.root.resolve()
     import ownership
 
+    if a.cmd == "cast-review":
+        from cast_review import build
+
+        return build([root, *a.compare])
+
     if a.cmd == "stats":
         from production_stats import summarize
 
         return summarize(root)
+    if a.cmd == "jy":
+        if a.action == "status":
+            from jy_progress import progress
+
+            return progress(root) or {"next": "prepare"}
+        if not a.round and a.action != "prepare":
+            raise ValueError("剪映操作需指定轮号，请先执行 jy 单集目录 status")
     if a.cmd == "media":
         import media
 
@@ -154,6 +168,11 @@ def dispatch(a):
         import editing
 
         if a.cmd == "jy":
+            if a.action == "prepare":
+                result = editing.prepare(root)
+                if result.get("error"):
+                    result["exit_code"] = 5
+                return result
             return editing.jy(root, a.action, a.round)
         return editing.render(root, a.cmd, getattr(a, "output", None))
     if a.cmd == "pick":

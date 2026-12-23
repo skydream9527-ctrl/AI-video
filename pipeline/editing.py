@@ -7,6 +7,7 @@ import tempfile
 import uuid
 from pathlib import Path
 
+import duration
 import state
 import timeline
 from ffmpeg_path import require_ffmpeg
@@ -41,6 +42,12 @@ def sources(root):
     files = [root / "episode.json", root / SHOTS]
     for n, shot in enumerate(data["shots"], 1):
         sid = shot["id"]
+        if shot.get("cast_reference"):
+            import frames
+
+            directory = next(frames.jobs(root, [sid]))[-1]
+            if not frames.ready(root, sid, directory):
+                raise ValueError(f"{sid} 角色参考图或所选首帧已改变，请重新审图")
         clip = root / CLIPS / (sid + ".mp4")
         qa = root / QA / (sid + ".asr.json")
         fast = root / CLIPS / "fast" / f"fast_{n:02d}.mp4"
@@ -84,10 +91,12 @@ def dependencies(root):
     }
 
 
-def current(root):
+def current(root, *, check_duration=True):
     data = timeline.load(root)
     if read(root / EDIT / "inputs.json") != dependencies(root):
         raise ValueError("剪辑依据已变更，请重新执行 edit")
+    if check_duration:
+        duration.enforce(duration.assess(root, data["duration"], "时间线"))
     return data
 
 
@@ -98,7 +107,7 @@ def prepare(root):
     out = root / EDIT
     sources(root)
     try:
-        data = current(root)
+        data = current(root, check_duration=False)
         files = [_find_bgm(root), _find_in_assets(root, "门头尾卡*.jpg")]
         if any(
             p and str(p.resolve()) not in {v["path"] for v in data["assets"].values()}
@@ -106,37 +115,61 @@ def prepare(root):
         ):
             raise ValueError("更新共享素材")
     except (OSError, ValueError, KeyError, SystemExit):
+        from jy_progress import pending
+
+        session_file = out / "rounds/session.json"
+        if session_file.is_file() and pending(read(session_file)):
+            raise ValueError("剪映仍有待处理任务，先查 jy status，保留原轮次和回执")
         tool("edit_plan.py", root / SHOTS)
         save(out / "inputs.json", dependencies(root))
+    measured = duration.assess(root, read(out / "timeline.json")["duration"], "时间线")
+    if measured and measured["status"] == "blocked":
+        return {"duration": measured, "error": measured["message"], "action": "调整镜头数量或节奏"}
     if delivery_status(root) == "delivered":
         return {"ready": "delivered"}
     return {
         "waiting": "edit_in_jianying",
+        **({"duration": measured} if measured else {}),
         "rounds": [r["id"] for r in read(out / "edit_plan.json")["rounds"]],
         "timeline": str(out / "timeline.json"),
     }
 
 
 def jy(root, action, rid):
-    current(root)
+    from jy_progress import FAILED, checked, last_task, pending
+
+    if action != "poll":
+        current(root)
     out = root / EDIT
     rounds = out / "rounds"
     req = rounds / f"{rid}_request.json"
     ids = [r["id"] for r in read(out / "edit_plan.json")["rounds"]]
     if rid not in ids:
         raise ValueError("本集无需该轮")
-    if action in ("submit", "confirm-switch"):
+    session_file = rounds / "session.json"
+    session = read(session_file) if session_file.exists() else {}
+    wait = pending(session)
+    if wait and (rid != wait["round"] or action.replace("-", "_") != wait["next"]):
+        return {"exit_code": 3 if wait["next"] == "confirm_switch" else 4,
+                "waiting": wait["next"], **wait}
+    if action != "poll":
         for prev in ids[: ids.index(rid)]:
-            report = read(rounds / f"{prev}_verify.json")
-            if report["verdict"] != "PASS" or file_sha256(
-                Path(report["video"])
-            ) != report.get("video_sha"):
+            if not checked(rounds, prev, session):
                 raise ValueError(f"{prev} 尚未验收")
-        session_file = rounds / "session.json"
-        session = read(session_file) if session_file.exists() else {}
-        if any(t["round"] == rid for t in session.get("tasks", [])):
-            raise ValueError("已有该轮任务，请先 poll 并检查回执，避免重复提交")
+    if action in ("submit", "confirm-switch") and any(
+        t["round"] == rid for t in session.get("tasks", [])
+    ):
+        raise ValueError("已有该轮任务，请先核对 jy status 和原回执，避免重复提交")
+    if action == "export":
+        task = last_task(session, rid)
+        if not task or task.get("status") != "completed":
+            raise ValueError("未找到本轮完成的剪辑回执，请核对 jy status")
+        if any(e["round"] in ids[ids.index(rid) + 1:] for e in session.get("tasks", [])):
+            raise ValueError("已有后续轮次，不能以当前工程覆盖早期轮次")
     if action == "check":
+        latest = next((t for t in reversed(session.get("tasks", [])) if t["round"] == rid), {})
+        if latest.get("status") in FAILED or latest.get("export_failed"):
+            raise ValueError("本轮最新任务失败，不能复用之前的导出，请先核对 jy status")
         if rid == "r04":
             from delivery import verify
             from verify_export import pick_video
@@ -149,10 +182,15 @@ def jy(root, action, rid):
         except subprocess.CalledProcessError as exc:
             from jy_flow import switch_details
 
+            if not session_file.exists():
+                raise
+            session = read(session_file)
+            wait = pending(session)
+            if wait and wait["next"] == "poll":
+                return {"exit_code": 4, "waiting": "poll", **wait}
             if exc.returncode not in (3, 4):
                 raise
-            session = read(rounds / "session.json")
-            if session.get("pending_switch"):
+            if session.get("pending_switch") and not session.get("pending_edit"):
                 return {"exit_code": 3, "waiting": "confirm_switch",
                         **switch_details(session["pending_switch"])}
             if exc.returncode == 4:

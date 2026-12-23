@@ -27,7 +27,7 @@ def jobs(root, only=None):
         raw = None
         seed = cards["seed_base"] + b["cell"]
         if mode != "comfy_t2i":
-            raw = sb._resolve_ref_image(b["ref_image"], dirs)
+            raw = sb.reference_path(b, dirs)
             if raw is None:
                 raise ValueError(f"{sid} 实拍图缺失")
         wf = (

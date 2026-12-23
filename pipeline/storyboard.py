@@ -368,6 +368,22 @@ def cmd_tasks(a: argparse.Namespace) -> None:
     print(f"[tasks] 逐格提交: python pipeline/bridge.py run <wf.json> --out {images_dir}")
 
 
+def reference_path(beat: dict, search_dirs: list[Path]) -> Path | None:
+    """A cast image may not fall back to a same-named scene photo."""
+    from state import file_sha256
+    from store_locator import require_store_dir
+
+    role = beat.get("cast_reference")
+    if not role:
+        return _resolve_ref_image(beat["ref_image"], search_dirs)
+    store = require_store_dir(search_dirs[0])
+    path = (store / role["file"]).resolve()
+    if (not path.is_relative_to(store) or not path.is_file()
+            or file_sha256(path) != role["sha256"]):
+        raise ValueError("角色参考图缺失或已变化，请检查后重新编译并选择首帧")
+    return path
+
+
 def _prepare_i2i_ref(beat: dict, search_dirs: list[Path], refs_dir: Path, cid: str) -> Path | None:
     """返回图生图需要 stage 到 ComfyUI input 的本地文件（绝对路径）；文生图返回 None。
 
@@ -377,7 +393,7 @@ def _prepare_i2i_ref(beat: dict, search_dirs: list[Path], refs_dir: Path, cid: s
     ref = str(beat.get("ref_image") or "").strip()
     if mode == "comfy_t2i" or not ref:
         return None
-    src = _resolve_ref_image(ref, search_dirs)
+    src = reference_path(beat, search_dirs)
     if src is None:
         raise SystemExit(f"[tasks] {cid} 找不到图生图底图: {ref}（查找目录: {[str(d) for d in search_dirs]}）")
     crop = beat_crop(beat)

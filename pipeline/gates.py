@@ -63,9 +63,14 @@ def approve(root, gate, note):
         plan = read(root / "campaign_plan.json")
         cfg = read(root / "brief.json")
         from creative import brief, validate_points
+        from duration import policy, seconds
 
         brief(cfg["target_count"], cfg["primary_selling_points"], cfg["batch_size"])
         validate_points(_locate_store_dir(root), cfg["primary_selling_points"])
+        bounds, _ = policy(cfg)
+        if bounds and any(not bounds[0] <= seconds(r.get("duration")) <= bounds[1]
+                          for r in plan["episodes"]):
+            raise ValueError("正式企划包含超出需求范围的时长")
         if any(
             type(cfg[k]) is not int or cfg[k] < 1
             for k in (

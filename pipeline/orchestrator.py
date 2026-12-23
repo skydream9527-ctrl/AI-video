@@ -85,6 +85,7 @@ def scaffold(folder, item):
         data["opening_card"] = {"file": opening, "mode": "overlay", "duration": 0.8}
     data.update(
         schema=SCHEMA,
+        **({"planned_duration": item["duration"]} if "duration" in item else {}),
         episode_id=item["id"],
         narrative_template=template,
         seed_base=20262000 + int(item["id"].split("_")[-1]) * 100,
@@ -123,9 +124,16 @@ def advance(folder, item, a):
         return {"waiting": "write_script"}
     check = compile_ready(root / "episode.json")
     if check["errors"]:
-        raise ValueError(" / ".join(check["errors"]))
+        return {**check, "error": " / ".join(check["errors"]), "action": "调整剧本并重新编译"}
     if a.stage == "compile":
         return check
+    result = execute_stage(root, folder, a)
+    if check.get("duration"):
+        result["estimated_duration"] = check["duration"]
+    return result
+
+
+def execute_stage(root, folder, a):
     import frames
 
     if a.stage in ("firstframe", "all"):
@@ -231,6 +239,7 @@ def run(folder, a):
 
 def status(folder):
     import gates
+    import jy_progress
     import state
     from campaign import campaign_status
     from production_guard import count
@@ -273,6 +282,12 @@ def status(folder):
         session_file = root / "06_剪映工程/rounds/session.json"
         session = read(session_file) if session_file.is_file() else {}
         pending = session.get("pending_switch")
+        jy = jy_progress.progress(root, r["delivery"])
+        if jy:
+            r["jianying"] = jy
+        for field in ("duration", "estimated_duration"):
+            if field in receipt:
+                r[field] = receipt[field]
         if r["delivered"]:
             action = "done"
         elif r["delivery"] in ("media_missing", "stale", "legacy_report"):
@@ -281,19 +296,21 @@ def status(folder):
             action = "approve_" + gate
         elif not r["episode_json"]:
             action = "batch"
-        elif receipt.get("error"):
+        elif receipt.get("error") and not (jy and jy["next"] == "poll"):
             action = "repair"
             r["error"] = receipt["error"]
+        elif receipt.get("waiting") in ("review_frames", "write_script") and not pending:
+            action = receipt["waiting"]
+        elif jy:
+            action = jy["next"]
+            if pending and action == "confirm_switch":
+                r["pending_switch"] = {k: v for k, v in jy.items() if k != "next"}
+            if session.get("pending_export"):
+                r["pending_export"] = session["pending_export"]["round"]
+            if action.startswith("repair_"):
+                r["error"] = jy.get("error") or action
         elif r["delivery"] in ("verified", "exported"):
             action = "verify_delivery"
-        elif pending:
-            from jy_flow import switch_details
-
-            r["pending_switch"] = switch_details(pending)
-            action = "confirm_switch"
-        elif session.get("pending_export"):
-            r["pending_export"] = session["pending_export"]["round"]
-            action = "poll"
         elif receipt.get("waiting"):
             action = receipt["waiting"]
         elif not r["compiled"]:
@@ -320,7 +337,7 @@ def status(folder):
 def status_text(report):
     head = [
         f"交付 {report['delivered']}/{report['total']}　镜头 {report['shots']}　尝试 {report['attempts']}/{report['budget'] or '未设'}　异常 {report['errors']}　待审批 {report['approval_due'] or '无'}",
-        "批次　集号　首帧　源片　变速　交付状态　下一步　失败镜头",
+        "批次　集号　首帧　源片　变速　交付状态　下一步　轮号　任务　失败镜头",
     ]
     for r in report["episodes"]:
         head.append(
@@ -333,9 +350,15 @@ def status_text(report):
                     r["fast_pass"],
                     r["delivery"],
                     *r["next_actions"],
+                    r.get("jianying", {}).get("round", ""),
+                    r.get("jianying", {}).get("task_id") or r.get("jianying", {}).get("request_id") or "",
                     ",".join(r["failed_shots"]) or "-",
                     r["title"],
                 ]
             )
         )
+        for field in ("estimated_duration", "duration"):
+            result = r.get(field)
+            if isinstance(result, dict) and result.get("message"):
+                head.append("  " + result["message"])
     return "\n".join(head)
