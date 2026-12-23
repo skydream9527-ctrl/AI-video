@@ -1,0 +1,220 @@
+.........[runlog] 机器 WIN-4090D，运行记录目录: C:\Users\123\AppData\Local\Temp\tmp_tzfa6wx\campaigns\test\episodes\ep_01_sample_0\05_ComfyUI工作流\runs\20261223_173900_WIN-4090D
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 第 1 次生成，seed 20262101
+[speedup] shot_01.mp4 -> fast_01.mp4  factor=1.7  24251 bytes
+[run-project] 已变速并听写 C:\Users\123\AppData\Local\Temp\tmp_tzfa6wx\campaigns\test\episodes\ep_01_sample_0\04_切片视频\fast\fast_01.mp4
+[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py C:\Users\123\AppData\Local\Temp\tmp_tzfa6wx\campaigns\test\episodes\ep_01_sample_0\05_ComfyUI工作流\shots.json
+[runlog] 运行记录: C:\Users\123\AppData\Local\Temp\tmp_tzfa6wx\campaigns\test\episodes\ep_01_sample_0\05_ComfyUI工作流\runs\20261223_173900_WIN-4090D\run.json
+[edit_plan] 提示: 本项目与共享素材目录都没有 BGM_*.mp3，ffmpeg 成片将没有配乐，建议把系列同款曲放到门店 shared_assets/BGM_*.mp3 后重跑
+[edit_plan] 成片约 1.17s，0 条字幕，2 轮（r01画面骨架 → r04BGM）-> C:\Users\123\AppData\Local\Temp\tmp_tzfa6wx\campaigns\test\episodes\ep_01_sample_0\06_剪映工程\rounds
+[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 1.17s，计划 1.17s（差 +0.00s）
+[verify] WARN 企划时长             导出片长 1.167 秒，企划 30 秒，偏差 -28.833 秒，参考范围 25～45 秒，超出范围。请复核镜头数量、节奏档位及尾卡时长
+[verify] OK   peak             峰值 -20.7dB（上限 -1.5dB）
+[verify] WARN bgm              未配背景音乐。需要时把 BGM_*.mp3 放入门店 shared_assets 后重新渲染
+[verify] final 结论 PASS -> C:\Users\123\AppData\Local\Temp\tmp_tzfa6wx\campaigns\test\episodes\ep_01_sample_0\06_剪映工程\render\final_verify.md
+[runlog] 机器 WIN-4090D，运行记录目录: C:\Users\123\AppData\Local\Temp\tmp_tzfa6wx\campaigns\test\episodes\ep_02_sample_1\05_ComfyUI工作流\runs\20261223_173906_WIN-4090D
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 第 1 次生成，seed 20262201
+[speedup] shot_01.mp4 -> fast_01.mp4  factor=1.7  24251 bytes
+[run-project] 已变速并听写 C:\Users\123\AppData\Local\Temp\tmp_tzfa6wx\campaigns\test\episodes\ep_02_sample_1\04_切片视频\fast\fast_01.mp4
+[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py C:\Users\123\AppData\Local\Temp\tmp_tzfa6wx\campaigns\test\episodes\ep_02_sample_1\05_ComfyUI工作流\shots.json
+[runlog] 运行记录: C:\Users\123\AppData\Local\Temp\tmp_tzfa6wx\campaigns\test\episodes\ep_02_sample_1\05_ComfyUI工作流\runs\20261223_173906_WIN-4090D\run.json
+[edit_plan] 提示: 本项目与共享素材目录都没有 BGM_*.mp3，ffmpeg 成片将没有配乐，建议把系列同款曲放到门店 shared_assets/BGM_*.mp3 后重跑
+[edit_plan] 成片约 1.17s，0 条字幕，2 轮（r01画面骨架 → r04BGM）-> C:\Users\123\AppData\Local\Temp\tmp_tzfa6wx\campaigns\test\episodes\ep_02_sample_1\06_剪映工程\rounds
+[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 1.17s，计划 1.17s（差 +0.00s）
+[verify] WARN 企划时长             导出片长 1.167 秒，企划 30 秒，偏差 -28.833 秒，参考范围 25～45 秒，超出范围。请复核镜头数量、节奏档位及尾卡时长
+[verify] OK   peak             峰值 -20.7dB（上限 -1.5dB）
+[verify] WARN bgm              未配背景音乐。需要时把 BGM_*.mp3 放入门店 shared_assets 后重新渲染
+[verify] final 结论 PASS -> C:\Users\123\AppData\Local\Temp\tmp_tzfa6wx\campaigns\test\episodes\ep_02_sample_1\06_剪映工程\render\final_verify.md
+[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 1.17s，计划 1.17s（差 +0.00s）
+[verify] WARN 企划时长             导出片长 1.167 秒，企划 30 秒，偏差 -28.833 秒，参考范围 25～45 秒，超出范围。请复核镜头数量、节奏档位及尾卡时长
+[verify] OK   peak             峰值 -17.5dB（上限 -1.5dB）
+[verify] WARN bgm              无尾卡或尾卡太短，没有可测的无对白区间，BGM 是否在位需人工听
+[verify] r04 结论 PASS -> C:\Users\123\AppData\Local\Temp\tmp_tzfa6wx\campaigns\test\episodes\ep_01_sample_0\06_剪映工程\rounds\r04_verify.md
+....................................................................................................[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 1.00s，计划 1.00s（差 +0.00s）
+[verify] WARN 企划时长             导出片长 1 秒，企划 30 秒，偏差 -29 秒。请复核镜头数量、节奏档位及尾卡时长
+[verify] OK   peak             峰值 -17.6dB（上限 -1.5dB）
+[verify] WARN bgm              无尾卡或尾卡太短，没有可测的无对白区间，BGM 是否在位需人工听
+[verify] r04 结论 PASS -> C:\Users\123\AppData\Local\Temp\tmp0u57j1do\06_剪映工程\rounds\r04_verify.md
+[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 1.00s，计划 1.00s（差 +0.00s）
+[verify] WARN 企划时长             导出片长 1 秒，企划 30 秒，偏差 -29 秒。请复核镜头数量、节奏档位及尾卡时长
+[verify] OK   peak             峰值 -17.6dB（上限 -1.5dB）
+[verify] WARN bgm              无尾卡或尾卡太短，没有可测的无对白区间，BGM 是否在位需人工听
+[verify] r04 结论 PASS -> C:\Users\123\AppData\Local\Temp\tmp0u57j1do\06_剪映工程\rounds\r04_verify.md
+..s.......................[speedup] generated.mp4 -> repaired.mp4  factor=1.0  18683 bytes
+[jy_flow] 用户已确认切换草稿 → open_project（目标工程 NEW；客户端残留 error=project_switch_cancelled，按 resumeAction 重试）
+[jy_flow] 草稿切换未完成（error=project_switch_cancelled，当前工程=OLD，目标=NEW）；待确认记录已保留，请在剪映里核对并打开目标工程后重试 confirm-switch
+.[jy_flow] 用户已确认切换草稿 → open_project（目标工程 NEW；客户端残留 error=close_current_project_first，按 resumeAction 重试）
+..—— 回执 status=completed outcome=None code=-
+  注意：回执只作参考（常为 outcome=unverified），本轮是否落地以导出成片 + verify_export.py 为准。
+[jy_flow] 下一步：python pipeline/jy_flow.py export C:\Users\123\AppData\Local\Temp\tmptmo_oir1\proj\06_剪映工程\rounds\r01_request.json
+—— 回执 status=completed outcome=None code=-
+  注意：回执只作参考（常为 outcome=unverified），本轮是否落地以导出成片 + verify_export.py 为准。
+[jy_flow] 下一步：python pipeline/jy_flow.py export C:\Users\123\AppData\Local\Temp\tmpbf_lujeg\proj\06_剪映工程\rounds\r01_request.json
+[jy_flow] 当前无打开的草稿 → open_project（目标工程 NEW）
+.—— 回执 status=completed outcome=None code=-
+  注意：回执只作参考（常为 outcome=unverified），本轮是否落地以导出成片 + verify_export.py 为准。
+[jy_flow] 下一步：python pipeline/jy_flow.py export C:\Users\123\AppData\Local\Temp\tmp6cnqvlc_\proj\06_剪映工程\rounds\r01_request.json
+[jy_flow] 用户已确认切换草稿 → open_project（目标工程 NEW；客户端残留 error=-，按 resumeAction 重试）
+[jy_flow] 草稿切换未完成（error=-，当前工程=None，目标=NEW）；待确认记录已保留，请在剪映里核对并打开目标工程后重试 confirm-switch
+[jy_flow] 用户已确认切换草稿 → open_project（目标工程 NEW；客户端残留 error=-，按 resumeAction 重试）
+[jy_flow] 草稿切换未完成（error=-，当前工程=OLD，目标=NEW）；待确认记录已保留，请在剪映里核对并打开目标工程后重试 confirm-switch
+[jy_flow] 用户已确认切换草稿 → open_project（目标工程 NEW；客户端残留 error=-，按 resumeAction 重试）
+..—— 回执 status=completed outcome=None code=-
+  注意：回执只作参考（常为 outcome=unverified），本轮是否落地以导出成片 + verify_export.py 为准。
+[jy_flow] 下一步：python pipeline/jy_flow.py export C:\Users\123\AppData\Local\Temp\tmpq8e3syxb\proj\06_剪映工程\rounds\r01_request.json
+—— 回执 status=completed outcome=None code=-
+  注意：回执只作参考（常为 outcome=unverified），本轮是否落地以导出成片 + verify_export.py 为准。
+[jy_flow] 下一步：python pipeline/jy_flow.py export C:\Users\123\AppData\Local\Temp\tmp1d_yotvc\proj\06_剪映工程\rounds\r01_request.json
+—— 回执 status=completed outcome=None code=-
+  注意：回执只作参考（常为 outcome=unverified），本轮是否落地以导出成片 + verify_export.py 为准。
+[jy_flow] 下一步：python pipeline/jy_flow.py export C:\Users\123\AppData\Local\Temp\tmp5o1h3hor\proj\06_剪映工程\rounds\r01_request.json
+[jy_flow] r01 待切换草稿（OLD → NEW）。切换会先保存当前草稿。获得用户授权后运行本轮 confirm-switch，勿重复 submit。
+...—— 回执 status=completed outcome=None code=-
+  注意：回执只作参考（常为 outcome=unverified），本轮是否落地以导出成片 + verify_export.py 为准。
+[jy_flow] 下一步：python pipeline/jy_flow.py export C:\Users\123\AppData\Local\Temp\tmpe58kmsgz\proj\06_剪映工程\rounds\r01_request.json
+[jy_flow] r01 已有任务 T1，请先 poll 续查
+[jy_flow] 草稿切换未完成（error=-，当前工程=None，目标=NEW）；待确认记录已保留，请在剪映里核对并打开目标工程后重试 confirm-switch
+[jy_flow] 草稿切换未完成（error=-，当前工程=THIRD，目标=NEW）；待确认记录已保留，请在剪映里核对并打开目标工程后重试 confirm-switch
+[jy_flow] 草稿切换未完成（error=stale，当前工程=NEW，目标=NEW）；待确认记录已保留，请在剪映里核对并打开目标工程后重试 confirm-switch
+[jy_flow] 草稿切换未完成（error=-，当前工程=NEW，目标=NEW）；待确认记录已保留，请在剪映里核对并打开目标工程后重试 confirm-switch
+[jy_flow] 草稿切换未完成（error=-，当前工程=None，目标=NEW）；待确认记录已保留，请在剪映里核对并打开目标工程后重试 confirm-switch
+..[jy_flow] r02 导出 ep_r02_1223_173937.mp4 -> C:\Users\123\AppData\Local\Temp\tmpwawfhpyl\proj\07_交付\剪映轮次
+[jy_flow] r02 导出 ep_r02_1223_173937.mp4 -> C:\Users\123\AppData\Local\Temp\tmpwawfhpyl\proj\07_交付\剪映轮次
+—— 导出 status=completed phase=None 文件=C:\Users\123\AppData\Local\Temp\tmpwawfhpyl\export.mp4
+[jy_flow] 下一步：python pipeline/verify_export.py C:\Users\123\AppData\Local\Temp\tmpwawfhpyl\proj\06_剪映工程\rounds\r02_request.json
+[jy_flow] r02 续轮提交 requestId=aiv-488d1f-r02-edit-1223173937-03cf（contextVersion …ctx-1）
+[jy_flow] agent_context_changed：重新取会话上下文后重提 1 次
+[jy_flow] r02 续轮提交 requestId=aiv-488d1f-r02-edit-1223173937-98b1（contextVersion …ctx-1）
+...[jy_flow] r02 导出 ep_r02_1223_173937.mp4 -> C:\Users\123\AppData\Local\Temp\tmp8gkqmuqa\proj\07_交付\剪映轮次
+—— 导出 status=running phase=None 文件=C:\Users\123\AppData\Local\Temp\tmp8gkqmuqa\partial.mp4
+[jy_flow] 导出尚未完成，请用 poll 续查同一任务
+[jy_flow] r02 导出 ep_r02_1223_173937.mp4 -> C:\Users\123\AppData\Local\Temp\tmp8gkqmuqa\proj\07_交付\剪映轮次
+—— 导出 status=failed phase=None 文件=C:\Users\123\AppData\Local\Temp\tmp8gkqmuqa\partial.mp4
+[jy_flow] r02 待切换草稿（OLD → None）。切换会先保存当前草稿。获得用户授权后运行本轮 confirm-switch，勿重复 submit。
+...........................[run] 已提交 prompt_id=sample
+[run] 已提交 prompt_id=sample
+[run] 状态: success
+...........................[edit_plan] 提示: 本项目与共享素材目录都没有 BGM_*.mp3，ffmpeg 成片将没有配乐，建议把系列同款曲放到门店 shared_assets/BGM_*.mp3 后重跑
+[edit_plan] 成片约 5.50s，0 条字幕，2 轮（r01画面骨架 → r04BGM）-> C:\Users\123\AppData\Local\Temp\tmppome7gnc\06_剪映工程\rounds
+[edit_plan] 提示：以下轮次超出剪映提交限制，不影响 ffmpeg 成片，精修前需先精简：
+  r01: 附件 11 个，超过剪映上限 10
+..[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 2.00s，计划 2.00s（差 +0.00s）
+[verify] WARN cut@1.00s        UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 127.0, 'min_near_cut': 113.5, 'ydif_peak': 4.5, 'elevated_frames': 4}
+[verify] OK   企划时长             导出片长 2 秒，企划 2 秒，偏差 +0 秒
+[verify] OK   peak             峰值 -21.0dB（上限 -1.5dB）
+[verify] WARN bgm              未配背景音乐。需要时把 BGM_*.mp3 放入门店 shared_assets 后重新渲染
+[verify] final 结论 PASS -> C:\Users\123\AppData\Local\Temp\tmpnu4k92ma\06_剪映工程\render\final_verify.md
+.[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 2.00s，计划 2.00s（差 +0.00s）
+[verify] WARN cut@1.00s        UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 127.0, 'min_near_cut': 113.5, 'ydif_peak': 4.5, 'elevated_frames': 4}
+[verify] OK   企划时长             导出片长 2 秒，企划 2 秒，偏差 +0 秒
+[verify] OK   peak             峰值 -21.0dB（上限 -1.5dB）
+[verify] WARN bgm              未配背景音乐。需要时把 BGM_*.mp3 放入门店 shared_assets 后重新渲染
+[verify] final 结论 PASS -> C:\Users\123\AppData\Local\Temp\tmp9i2xe37x\06_剪映工程\render\final_verify.md
+[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 2.00s，计划 2.00s（差 +0.00s）
+[verify] WARN cut@1.00s        UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 127.0, 'min_near_cut': 113.5, 'ydif_peak': 4.5, 'elevated_frames': 4}
+[verify] OK   企划时长             导出片长 2 秒，企划 2 秒，偏差 +0 秒
+[verify] OK   peak             峰值 -22.0dB（上限 -1.5dB）
+[verify] WARN bgm              无尾卡或尾卡太短，没有可测的无对白区间，BGM 是否在位需人工听
+[verify] r04 结论 PASS -> C:\Users\123\AppData\Local\Temp\tmp9i2xe37x\06_剪映工程\rounds\r04_verify.md
+.[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] FAIL duration         实测 2.00s，计划 9.00s（差 -7.00s）
+[verify] WARN cut@1.00s        UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 127.0, 'min_near_cut': 113.5, 'ydif_peak': 4.5, 'elevated_frames': 4}
+[verify] OK   企划时长             导出片长 2 秒，企划 2 秒，偏差 +0 秒
+[verify] OK   peak             峰值 -21.0dB（上限 -1.5dB）
+[verify] WARN bgm              未配背景音乐。需要时把 BGM_*.mp3 放入门店 shared_assets 后重新渲染
+[verify] final 结论 FAIL -> C:\Users\123\AppData\Local\Temp\tmpw8xpmnyc\06_剪映工程\render\final_verify.md
+.[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 2.00s，计划 2.00s（差 +0.00s）
+[verify] WARN cut@1.00s        UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 127.0, 'min_near_cut': 113.5, 'ydif_peak': 4.5, 'elevated_frames': 4}
+[verify] OK   企划时长             导出片长 2 秒，企划 2 秒，偏差 +0 秒
+[verify] OK   peak             峰值 -21.0dB（上限 -1.5dB）
+[verify] WARN bgm              未配背景音乐。需要时把 BGM_*.mp3 放入门店 shared_assets 后重新渲染
+[verify] final 结论 PASS -> C:\Users\123\AppData\Local\Temp\tmpn54spbtt\06_剪映工程\render\final_verify.md
+.[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 2.00s，计划 2.00s（差 +0.00s）
+[verify] WARN cut@1.00s        UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 127.0, 'min_near_cut': 113.5, 'ydif_peak': 4.5, 'elevated_frames': 4}
+[verify] OK   企划时长             导出片长 2 秒，企划 2 秒，偏差 +0 秒
+[verify] OK   peak             峰值 -21.0dB（上限 -1.5dB）
+[verify] WARN bgm              未配背景音乐。需要时把 BGM_*.mp3 放入门店 shared_assets 后重新渲染
+[verify] final 结论 PASS -> C:\Users\123\AppData\Local\Temp\tmpw_2dfcph\06_剪映工程\render\final_verify.md
+[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 2.00s，计划 2.00s（差 +0.00s）
+[verify] WARN cut@1.00s        UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 127.0, 'min_near_cut': 113.5, 'ydif_peak': 4.5, 'elevated_frames': 4}
+[verify] OK   企划时长             导出片长 2 秒，企划 2 秒，偏差 +0 秒
+[verify] OK   peak             峰值 -22.0dB（上限 -1.5dB）
+[verify] WARN bgm              无尾卡或尾卡太短，没有可测的无对白区间，BGM 是否在位需人工听
+[verify] r04 结论 PASS -> C:\Users\123\AppData\Local\Temp\tmpw_2dfcph\06_剪映工程\rounds\r04_verify.md
+.[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 2.00s，计划 2.00s（差 +0.00s）
+[verify] WARN cut@1.00s        UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 127.0, 'min_near_cut': 113.5, 'ydif_peak': 4.5, 'elevated_frames': 4}
+[verify] OK   企划时长             导出片长 2 秒，企划 2 秒，偏差 +0 秒
+[verify] OK   peak             峰值 -21.0dB（上限 -1.5dB）
+[verify] WARN bgm              未配背景音乐。需要时把 BGM_*.mp3 放入门店 shared_assets 后重新渲染
+[verify] final 结论 PASS -> C:\Users\123\AppData\Local\Temp\tmpn_0d2ct1\06_剪映工程\render\final_verify.md
+.[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 2.00s，计划 2.00s（差 +0.00s）
+[verify] WARN cut@1.00s        UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 127.0, 'min_near_cut': 113.5, 'ydif_peak': 4.5, 'elevated_frames': 4}
+[verify] OK   企划时长             导出片长 2 秒，企划 2 秒，偏差 +0 秒
+[verify] OK   peak             峰值 -21.0dB（上限 -1.5dB）
+[verify] WARN bgm              未配背景音乐。需要时把 BGM_*.mp3 放入门店 shared_assets 后重新渲染
+[verify] final 结论 PASS -> C:\Users\123\AppData\Local\Temp\tmpy49vx95t\06_剪映工程\render\final_verify.md
+[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] FAIL duration         实测 2.00s，计划 9.00s（差 -7.00s）
+[verify] WARN cut@1.00s        UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 127.0, 'min_near_cut': 113.5, 'ydif_peak': 4.5, 'elevated_frames': 4}
+[verify] OK   企划时长             导出片长 2 秒，企划 2 秒，偏差 +0 秒
+[verify] OK   peak             峰值 -22.0dB（上限 -1.5dB）
+[verify] WARN bgm              无尾卡或尾卡太短，没有可测的无对白区间，BGM 是否在位需人工听
+[verify] r04 结论 FAIL -> C:\Users\123\AppData\Local\Temp\tmpy49vx95t\06_剪映工程\rounds\r04_verify.md
+.[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 2.00s，计划 2.00s（差 +0.00s）
+[verify] WARN cut@1.00s        UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 127.0, 'min_near_cut': 113.5, 'ydif_peak': 4.5, 'elevated_frames': 4}
+[verify] OK   企划时长             导出片长 2 秒，企划 2 秒，偏差 +0 秒
+[verify] OK   peak             峰值 -21.0dB（上限 -1.5dB）
+[verify] WARN bgm              未配背景音乐。需要时把 BGM_*.mp3 放入门店 shared_assets 后重新渲染
+[verify] final 结论 PASS -> C:\Users\123\AppData\Local\Temp\tmpz248w3a6\06_剪映工程\render\final_verify.md
+.[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 2.00s，计划 2.00s（差 +0.00s）
+[verify] WARN cut@1.00s        UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 127.0, 'min_near_cut': 113.5, 'ydif_peak': 4.5, 'elevated_frames': 4}
+[verify] OK   企划时长             导出片长 2 秒，企划 2 秒，偏差 +0 秒
+[verify] OK   peak             峰值 -21.0dB（上限 -1.5dB）
+[verify] WARN bgm              未配背景音乐。需要时把 BGM_*.mp3 放入门店 shared_assets 后重新渲染
+[verify] final 结论 PASS -> C:\Users\123\AppData\Local\Temp\tmplr9leyeg\06_剪映工程\render\final_verify.md
+..[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 2.00s，计划 2.00s（差 +0.00s）
+[verify] WARN cut@1.00s        UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 127.0, 'min_near_cut': 113.5, 'ydif_peak': 4.5, 'elevated_frames': 4}
+[verify] OK   企划时长             导出片长 2 秒，企划 2 秒，偏差 +0 秒
+[verify] OK   peak             峰值 -21.0dB（上限 -1.5dB）
+[verify] WARN bgm              未配背景音乐。需要时把 BGM_*.mp3 放入门店 shared_assets 后重新渲染
+[verify] final 结论 PASS -> C:\Users\123\AppData\Local\Temp\tmp6zq_l0zu\06_剪映工程\render\final_verify.md
+..........................................................[runlog] 机器 WIN-3080，运行记录目录: C:\Users\123\AppData\Local\Temp\tmpfc5pbspt\05_ComfyUI工作流\runs\20261223_174115_WIN-3080
+[runlog] 运行记录（失败）: C:\Users\123\AppData\Local\Temp\tmpfc5pbspt\05_ComfyUI工作流\runs\20261223_174115_WIN-3080\run.json
+........................................—— 回执 status=running outcome=None code=-
+  注意：回执只作参考（常为 outcome=unverified），本轮是否落地以导出成片 + verify_export.py 为准。
+[jy_flow] 编辑尚未确认完成，请用 poll 续查原任务
+—— 回执 status=failed outcome=None code=-
+  注意：回执只作参考（常为 outcome=unverified），本轮是否落地以导出成片 + verify_export.py 为准。
+—— 回执 status=completed outcome=None code=-
+  注意：回执只作参考（常为 outcome=unverified），本轮是否落地以导出成片 + verify_export.py 为准。
+—— 回执 status=blocked outcome=None code=project_switch_required
+  projectId: new
+  注意：回执只作参考（常为 outcome=unverified），本轮是否落地以导出成片 + verify_export.py 为准。
+[jy_flow] r01 待切换草稿（old → new）。切换会先保存当前草稿。获得用户授权后运行本轮 confirm-switch，勿重复 submit。
+..[jy_flow] r01 新建工程「sample」，附件 0 个，requestId=aiv-390f00-r01-edit-1223174125-2096
+.
+----------------------------------------------------------------------
+Ran 316 tests in 150.544s
+
+OK (skipped=1)
+[jy_flow] 提交回执未返回，先按原请求 poll，勿重复创建工程
+—— 回执 status=completed outcome=None code=-
+  projectId: P
+  注意：回执只作参考（常为 outcome=unverified），本轮是否落地以导出成片 + verify_export.py 为准。

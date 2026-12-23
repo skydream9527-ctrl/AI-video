@@ -1,0 +1,33 @@
+=== T01_回归 | timeline subs 6 | req subs 5 | tail 两百多随时退，／下班就能去
+    shot_01 0.000-5.380 in 0.000-7.792 OK 下班了，/上楼泡一个
+    shot_02 7.832-9.992 in 7.792-15.584 OK 老规矩，七十分钟
+    shot_02 10.072-12.232 in 7.792-15.584 OK 好嘞，这边请
+    shot_03 15.944-19.873 in 15.584-23.376 OK 两百多，泡得舒服
+    shot_03 19.953-23.344 in 15.584-23.376 OK 随时退，放心来
+    tail sub 23.376-25.376 两百多随时退，/下班就能去
+    CROSS count 0
+    final.mp4 sha match True
+    clean.mp4 sha match True
+    export-like: ['verified_export.json'] | 07_交付 exists False
+=== ep_01_ | timeline subs 7 | req subs 6 | tail 七十分钟云／舒意境SPA
+    shot_01 1.411-3.286 in 0.000-5.958 OK 七十分钟是罚站吗
+    shot_01 3.366-5.240 in 0.000-5.958 OK 是躺着不许走
+    shot_02 6.668-9.341 in 5.958-11.916 OK 原来不用等
+    shot_02 9.850-11.916 in 5.958-11.916 OK 七十分钟够用
+    shot_03 12.376-14.869 in 11.916-17.874 OK 两百多，泡得舒服
+    shot_03 14.949-16.776 in 11.916-17.874 OK 下班就能去
+    tail sub 17.874-19.374 七十分钟云/舒意境SPA
+    CROSS count 0
+    final.mp4 sha match True
+    clean.mp4 sha match True
+    export-like: ['verified_export.json'] | 07_交付 exists False
+=== ep_05_ | timeline subs 5 | req subs 4 | tail 暖木SPA／房与扇形灯
+    shot_01 1.000-3.660 in 0.000-10.125 OK 先躺一会儿
+    shot_01 3.740-6.400 in 0.000-10.125 OK 这灯真暖
+    shot_02 13.555-17.155 in 10.125-20.250 OK 这里不用说话
+    shot_03 24.640-27.040 in 20.250-30.375 OK 再待一会儿
+    tail sub 30.375-32.375 暖木SPA/房与扇形灯
+    CROSS count 0
+    final.mp4 sha match True
+    clean.mp4 sha match True
+    export-like: ['verified_export.json'] | 07_交付 exists False
