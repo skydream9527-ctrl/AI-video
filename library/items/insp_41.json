@@ -1,0 +1,108 @@
+{
+  "id": "insp_41",
+  "title": "洗车时人在休息区等",
+  "industry": "汽车服务",
+  "template": "ambient_showcase",
+  "hook": "车开进工位后，车主被请到能看见进度的休息位",
+  "plot_summary": "车主原本想站在旁边盯着。店员请他到休息位，他仍能看见冲洗过程。洗完后车主绕车看了一圈，没有挑出遗漏。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "洗车过程可见、客人可等候的现场安排",
+  "audience": "把车交给店里清洗的车主",
+  "structure": "盯梢变成可等待",
+  "relationship": "车主与店员",
+  "emotion": "不放心到愿意等",
+  "ending": "车主接过钥匙，绕车看完后点头",
+  "difficulty": "低",
+  "duration": 30,
+  "pacing_preset": "vlog_standard",
+  "edit_style": "product",
+  "tags": [
+    "洗车",
+    "等候",
+    "可见",
+    "车主"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "车主阿路",
+      "role": "想盯着洗的车主",
+      "personality": "不放心",
+      "speech": "反复确认"
+    },
+    {
+      "id": "B",
+      "name": "店员小洗",
+      "role": "接待店员",
+      "personality": "安排清楚",
+      "speech": "请对方坐下"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "想站着盯",
+      "scene": "洗车工位边",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "阿路不肯离开车旁",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "我在这儿看着就行",
+          "wary"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "请到可见位置",
+      "scene": "休息位",
+      "shot_type": "中景",
+      "camera": "横移",
+      "action": "小洗示意座位，窗外能看见工位",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "这边能看见进度",
+          "calm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "交车确认",
+      "scene": "完工车辆旁",
+      "shot_type": "中近景",
+      "camera": "跟随",
+      "action": "阿路绕车看一圈，接过钥匙",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "可以，挺干净",
+          "satisfied"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "洗车工位",
+    "能看见进度的等候位置"
+  ],
+  "adapt_notes": "只有该店确认提供洗车时使用。不要写未确认的镀晶或时长。",
+  "dialogue_preview": "我在这儿看着就行 / 这边能看见进度",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

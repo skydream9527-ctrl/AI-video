@@ -1,0 +1,108 @@
+{
+  "id": "insp_09",
+  "title": "只坐一分钟",
+  "industry": "餐饮咖啡",
+  "template": "hook_first",
+  "hook": "进门前说好只坐一分钟",
+  "plot_summary": "原本催着走的人，坐到窗边后主动把离开时间往后推。同伴把杯子推回去，谁也没再提赶路。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "适合短暂停留的座位与窗边环境",
+  "audience": "附近上班族",
+  "structure": "前后反差",
+  "relationship": "同事",
+  "emotion": "急躁到放松",
+  "ending": "同伴笑着把杯子推回去",
+  "difficulty": "低",
+  "duration": 30,
+  "pacing_preset": "vlog_standard",
+  "edit_style": "vlog",
+  "tags": [
+    "下班",
+    "窗边",
+    "反差",
+    "咖啡"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "小林",
+      "role": "催着离开的同事",
+      "personality": "急性子",
+      "speech": "短句催促"
+    },
+    {
+      "id": "B",
+      "name": "阿宁",
+      "role": "先坐下的同事",
+      "personality": "慢热",
+      "speech": "轻声回应"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "抛出钩子",
+      "scene": "店门口内侧",
+      "shot_type": "中景",
+      "camera": "轻推",
+      "action": "小林抬手看时间，示意只停一下",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "就坐一分钟",
+          "playful"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "进入座位",
+      "scene": "靠窗座位",
+      "shot_type": "近景",
+      "camera": "固定",
+      "action": "阿宁坐下，肩膀松下来",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "你先坐",
+          "calm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "态度反转",
+      "scene": "靠窗座位",
+      "shot_type": "中近景",
+      "camera": "缓移",
+      "action": "小林把外套搭上椅背，不再看时间",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "那就再坐会儿",
+          "relaxed"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "入口",
+    "可坐下的靠窗座位"
+  ],
+  "adapt_notes": "窗景和座位必须来自该店实拍。不要补写价格和营业时间。",
+  "dialogue_preview": "就坐一分钟 / 那就再坐会儿",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

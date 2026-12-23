@@ -1,0 +1,108 @@
+{
+  "id": "insp_19",
+  "title": "美甲做到一半改主意",
+  "industry": "美业美发",
+  "template": "hook_first",
+  "hook": "颜色都涂上了，客人忽然说想换一只手的花样",
+  "plot_summary": "客人临时改主意，美甲师没有不耐烦，先停下来确认哪一只、改到什么程度。改完后客人把手伸到灯下自己看。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "可沟通修改的美甲或手部护理过程",
+  "audience": "选择困难的美甲客人",
+  "structure": "临时改需求仍被接住",
+  "relationship": "顾客与美甲师",
+  "emotion": "慌张到满意",
+  "ending": "客人把手翻过来又翻过去，说这次对了",
+  "difficulty": "中",
+  "duration": 32,
+  "pacing_preset": "vlog_standard",
+  "edit_style": "product",
+  "tags": [
+    "美甲",
+    "改主意",
+    "细节",
+    "沟通"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "果果",
+      "role": "临时改主意的客人",
+      "personality": "选择困难",
+      "speech": "小声改口"
+    },
+    {
+      "id": "B",
+      "name": "小满",
+      "role": "美甲师",
+      "personality": "稳",
+      "speech": "先停再问"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "忽然改口",
+      "scene": "美甲桌",
+      "shot_type": "近景",
+      "camera": "固定",
+      "action": "果果看着刚涂好的指甲，欲言又止",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "能不能换一只手",
+          "hesitant"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "先停再确认",
+      "scene": "美甲桌近景",
+      "shot_type": "近景",
+      "camera": "缓推",
+      "action": "小满放下笔，问清要改的位置",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "改哪一只，改到哪",
+          "calm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "改完自看",
+      "scene": "灯下双手",
+      "shot_type": "特写转近景",
+      "camera": "固定",
+      "action": "果果把手伸到灯下，左右对比",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "这次对了",
+          "pleased"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "美甲操作台",
+    "能看清甲面的灯光"
+  ],
+  "adapt_notes": "只有该店确认提供美甲或手部护理时使用。不要写未确认的甲油品牌。",
+  "dialogue_preview": "能不能换一只手 / 改哪一只，改到哪",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

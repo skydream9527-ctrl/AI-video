@@ -1,4 +1,4 @@
-"""Agent CLI. All state belongs to a specified store, campaign, or episode."""
+"""Agent CLI. Campaign state belongs to a store, campaign, or episode. The inspiration library is repository-wide."""
 
 import argparse
 import contextlib
@@ -102,10 +102,20 @@ def parser():
     p.add_argument("root", type=Path)
     p.add_argument("--include-candidates", action="store_true")
     p.add_argument("--json", action="store_true")
+    p = sub.add_parser("library", help="检索或生成门店宣传灵感库")
+    p.add_argument("action", choices=["list", "show", "search", "render"])
+    p.add_argument("query", nargs="?")
+    p.add_argument("--industry")
+    p.add_argument("--template")
+    p.add_argument("--json", action="store_true")
     return cli
 
 
 def dispatch(a):
+    if a.cmd == "library":
+        import library
+
+        return library.run(a.action, a.query, a.industry, a.template)
     root = a.root.resolve()
     import ownership
 

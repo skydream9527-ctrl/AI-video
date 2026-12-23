@@ -1,0 +1,681 @@
+{
+  "schema": "ai-video-inspiration-catalog/v1",
+  "count": 45,
+  "items": [
+    {
+      "id": "insp_01",
+      "title": "蒸汽先到鼻尖",
+      "industry": "洗浴SPA",
+      "template": "hook_first",
+      "duration": 32,
+      "audience": "下班后的上班族",
+      "tags": [
+        "下班",
+        "浴池",
+        "反差",
+        "同事"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_02",
+      "title": "技师只问酸不酸",
+      "industry": "洗浴SPA",
+      "template": "ambient_showcase",
+      "duration": 36,
+      "audience": "第一次做护理的客人",
+      "tags": [
+        "手法",
+        "技师",
+        "安心",
+        "护理"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_03",
+      "title": "外星人先认浴池",
+      "industry": "洗浴SPA",
+      "template": "ip_series",
+      "duration": 38,
+      "audience": "喜欢系列角色的短视频观众",
+      "tags": [
+        "系列",
+        "外星人",
+        "带路",
+        "浴池"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_04",
+      "title": "门头之后才进热气",
+      "industry": "洗浴SPA",
+      "template": "storefront_progressive",
+      "duration": 40,
+      "audience": "还没来过、需要认路的新客",
+      "tags": [
+        "门头",
+        "递进",
+        "探店",
+        "认路"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_05",
+      "title": "桑拿门口的赌约",
+      "industry": "洗浴SPA",
+      "template": "hook_first",
+      "duration": 30,
+      "audience": "朋友结伴到店的客人",
+      "tags": [
+        "桑拿",
+        "朋友",
+        "打赌",
+        "反转"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_06",
+      "title": "休息大厅不想走",
+      "industry": "洗浴SPA",
+      "template": "ambient_showcase",
+      "duration": 28,
+      "audience": "做完护理还要赶下一场的客人",
+      "tags": [
+        "休息",
+        "大厅",
+        "停留",
+        "朋友"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_07",
+      "title": "券快过期才想起",
+      "industry": "洗浴SPA",
+      "template": "hook_first",
+      "duration": 34,
+      "audience": "手里有券却一直没去的人",
+      "tags": [
+        "体验券",
+        "规则",
+        "误会",
+        "前台"
+      ],
+      "selling_point_kind": "decision_reason"
+    },
+    {
+      "id": "insp_08",
+      "title": "带兄弟来认门",
+      "industry": "洗浴SPA",
+      "template": "ip_series",
+      "duration": 36,
+      "audience": "被朋友带来的新客",
+      "tags": [
+        "兄弟",
+        "带路",
+        "系列",
+        "体验"
+      ],
+      "selling_point_kind": "decision_reason"
+    },
+    {
+      "id": "insp_09",
+      "title": "只坐一分钟",
+      "industry": "餐饮咖啡",
+      "template": "hook_first",
+      "duration": 30,
+      "audience": "附近上班族",
+      "tags": [
+        "下班",
+        "窗边",
+        "反差",
+        "咖啡"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_10",
+      "title": "雨停了再走",
+      "industry": "餐饮咖啡",
+      "template": "ambient_showcase",
+      "duration": 28,
+      "audience": "路过避雨的客人",
+      "tags": [
+        "雨天",
+        "热饮",
+        "窗边",
+        "停留"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_11",
+      "title": "面还没拌开",
+      "industry": "餐饮咖啡",
+      "template": "hook_first",
+      "duration": 32,
+      "audience": "午休很短的上班族",
+      "tags": [
+        "午休",
+        "堂食",
+        "热食",
+        "同事"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_12",
+      "title": "店员只问热不热",
+      "industry": "餐饮咖啡",
+      "template": "storefront_progressive",
+      "duration": 36,
+      "audience": "第一次走进这家店的人",
+      "tags": [
+        "门头",
+        "吧台",
+        "点单",
+        "新客"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_13",
+      "title": "烘焙出炉那一声",
+      "industry": "餐饮咖啡",
+      "template": "ambient_showcase",
+      "duration": 30,
+      "audience": "路过被香气吸引的人",
+      "tags": [
+        "烘焙",
+        "出炉",
+        "路过",
+        "热气"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_14",
+      "title": "两个人只点一份",
+      "industry": "餐饮咖啡",
+      "template": "ip_series",
+      "duration": 34,
+      "audience": "喜欢看固定搭档拌嘴的观众",
+      "tags": [
+        "系列",
+        "分享",
+        "甜品",
+        "拌嘴"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_15",
+      "title": "加班后的第一口热汤",
+      "industry": "餐饮咖啡",
+      "template": "hook_first",
+      "duration": 30,
+      "audience": "加班后觅食的人",
+      "tags": [
+        "下班",
+        "热汤",
+        "加班",
+        "同事"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_16",
+      "title": "座位比想象安静",
+      "industry": "餐饮咖啡",
+      "template": "ambient_showcase",
+      "duration": 32,
+      "audience": "需要临时找位置办事的人",
+      "tags": [
+        "安静",
+        "座位",
+        "办公",
+        "独处"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_17",
+      "title": "镜子前先别急着剪",
+      "industry": "美业美发",
+      "template": "hook_first",
+      "duration": 36,
+      "audience": "想改变又怕失手的客人",
+      "tags": [
+        "剪发",
+        "沟通",
+        "镜子",
+        "顾虑"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_18",
+      "title": "染前先看旧颜色",
+      "industry": "美业美发",
+      "template": "storefront_progressive",
+      "duration": 38,
+      "audience": "想改发色的客人",
+      "tags": [
+        "染发",
+        "沟通",
+        "门头",
+        "发色"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_19",
+      "title": "美甲做到一半改主意",
+      "industry": "美业美发",
+      "template": "hook_first",
+      "duration": 32,
+      "audience": "选择困难的美甲客人",
+      "tags": [
+        "美甲",
+        "改主意",
+        "细节",
+        "沟通"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_20",
+      "title": "皮肤护理先卸防备",
+      "industry": "美业美发",
+      "template": "ambient_showcase",
+      "duration": 36,
+      "audience": "第一次做护理、怕被推销的人",
+      "tags": [
+        "护理",
+        "放松",
+        "防备",
+        "美容"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_21",
+      "title": "男士理发不聊天也行",
+      "industry": "美业美发",
+      "template": "hook_first",
+      "duration": 28,
+      "audience": "不爱在理发时聊天的客人",
+      "tags": [
+        "理发",
+        "男士",
+        "干脆",
+        "习惯"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_22",
+      "title": "闺蜜陪着才敢烫",
+      "industry": "美业美发",
+      "template": "ip_series",
+      "duration": 36,
+      "audience": "需要同伴陪同才敢改变的客人",
+      "tags": [
+        "烫发",
+        "闺蜜",
+        "系列",
+        "尝试"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_23",
+      "title": "只进来买一瓶水",
+      "industry": "零售便利",
+      "template": "hook_first",
+      "duration": 28,
+      "audience": "下班路过的人",
+      "tags": [
+        "下班",
+        "便利",
+        "便当",
+        "顺手"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_24",
+      "title": "货架最底层找到了",
+      "industry": "零售便利",
+      "template": "hook_first",
+      "duration": 26,
+      "audience": "临时进店找特定商品的人",
+      "tags": [
+        "找货",
+        "店员",
+        "货架",
+        "着急"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_25",
+      "title": "雨夜只亮这一排灯",
+      "industry": "零售便利",
+      "template": "ambient_showcase",
+      "duration": 30,
+      "audience": "夜间归家的人",
+      "tags": [
+        "雨夜",
+        "应急",
+        "热饮",
+        "归家"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_26",
+      "title": "小朋友自己选酸奶",
+      "industry": "零售便利",
+      "template": "storefront_progressive",
+      "duration": 32,
+      "audience": "带孩子的家长",
+      "tags": [
+        "亲子",
+        "冷柜",
+        "日常",
+        "门店"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_27",
+      "title": "临期标签被问清楚",
+      "industry": "零售便利",
+      "template": "hook_first",
+      "duration": 30,
+      "audience": "在意日期的谨慎顾客",
+      "tags": [
+        "日期",
+        "规则",
+        "谨慎",
+        "店员"
+      ],
+      "selling_point_kind": "decision_reason"
+    },
+    {
+      "id": "insp_28",
+      "title": "今天只练十分钟",
+      "industry": "健身运动",
+      "template": "hook_first",
+      "duration": 32,
+      "audience": "下班后提不起劲的人",
+      "tags": [
+        "下班",
+        "训练",
+        "朋友",
+        "反差"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_29",
+      "title": "教练先纠正站姿",
+      "industry": "健身运动",
+      "template": "ambient_showcase",
+      "duration": 34,
+      "audience": "刚开始训练的新人",
+      "tags": [
+        "教练",
+        "站姿",
+        "新人",
+        "纠正"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_30",
+      "title": "团课最后一排",
+      "industry": "健身运动",
+      "template": "hook_first",
+      "duration": 36,
+      "audience": "第一次上团课的人",
+      "tags": [
+        "团课",
+        "新人",
+        "节奏",
+        "跟上"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_31",
+      "title": "拉伸比跑步更难停",
+      "industry": "健身运动",
+      "template": "ambient_showcase",
+      "duration": 28,
+      "audience": "练完就想走的人",
+      "tags": [
+        "拉伸",
+        "恢复",
+        "训练后",
+        "停留"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_32",
+      "title": "孩子先摸到材料",
+      "industry": "亲子教育",
+      "template": "hook_first",
+      "duration": 34,
+      "audience": "带孩子试听或体验的家长",
+      "tags": [
+        "亲子",
+        "动手",
+        "试听",
+        "专注"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_33",
+      "title": "家长在门外看见成品",
+      "industry": "亲子教育",
+      "template": "ambient_showcase",
+      "duration": 30,
+      "audience": "接送孩子的家长",
+      "tags": [
+        "作品",
+        "接送",
+        "家长",
+        "展示"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_34",
+      "title": "试听课先不报名",
+      "industry": "亲子教育",
+      "template": "hook_first",
+      "duration": 36,
+      "audience": "谨慎比较的家长",
+      "tags": [
+        "试听",
+        "家长",
+        "防备",
+        "决定"
+      ],
+      "selling_point_kind": "decision_reason"
+    },
+    {
+      "id": "insp_35",
+      "title": "手足一起来才肯进门",
+      "industry": "亲子教育",
+      "template": "ip_series",
+      "duration": 34,
+      "audience": "带两个孩子的家庭",
+      "tags": [
+        "手足",
+        "系列",
+        "课堂",
+        "举手"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_36",
+      "title": "进门先把行李放下",
+      "industry": "酒店民宿",
+      "template": "storefront_progressive",
+      "duration": 36,
+      "audience": "刚抵达的旅客",
+      "tags": [
+        "抵达",
+        "客房",
+        "行李",
+        "安顿"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_37",
+      "title": "窗边的早晨光",
+      "industry": "酒店民宿",
+      "template": "ambient_showcase",
+      "duration": 28,
+      "audience": "住店过夜的旅客",
+      "tags": [
+        "早晨",
+        "窗光",
+        "客房",
+        "停留"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_38",
+      "title": "前台只问睡得如何",
+      "industry": "酒店民宿",
+      "template": "hook_first",
+      "duration": 26,
+      "audience": "短住后离开的旅客",
+      "tags": [
+        "退房",
+        "前台",
+        "安静",
+        "休息"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_39",
+      "title": "民宿厨房煮一碗面",
+      "industry": "酒店民宿",
+      "template": "hook_first",
+      "duration": 32,
+      "audience": "住民宿的结伴旅客",
+      "tags": [
+        "厨房",
+        "雨天",
+        "民宿",
+        "热面"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_40",
+      "title": "保养前先听异响",
+      "industry": "汽车服务",
+      "template": "hook_first",
+      "duration": 36,
+      "audience": "对维修不放心的车主",
+      "tags": [
+        "保养",
+        "检查",
+        "车主",
+        "技师"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_41",
+      "title": "洗车时人在休息区等",
+      "industry": "汽车服务",
+      "template": "ambient_showcase",
+      "duration": 30,
+      "audience": "把车交给店里清洗的车主",
+      "tags": [
+        "洗车",
+        "等候",
+        "可见",
+        "车主"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_42",
+      "title": "轮胎气压当场看表",
+      "industry": "汽车服务",
+      "template": "hook_first",
+      "duration": 32,
+      "audience": "遇到提示灯、心里没底的车主",
+      "tags": [
+        "胎压",
+        "检查",
+        "提示灯",
+        "当场"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_43",
+      "title": "候诊时先把话说完",
+      "industry": "诊所口腔",
+      "template": "hook_first",
+      "duration": 34,
+      "audience": "就诊前紧张的人",
+      "tags": [
+        "候诊",
+        "倾听",
+        "紧张",
+        "沟通"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_44",
+      "title": "洗牙前先看牙椅",
+      "industry": "诊所口腔",
+      "template": "storefront_progressive",
+      "duration": 36,
+      "audience": "第一次做口腔护理的人",
+      "tags": [
+        "口腔",
+        "洁牙",
+        "认路",
+        "害怕"
+      ],
+      "selling_point_kind": "product_feature"
+    },
+    {
+      "id": "insp_45",
+      "title": "复诊的人自己报进度",
+      "industry": "诊所口腔",
+      "template": "hook_first",
+      "duration": 32,
+      "audience": "按约定回来复诊的人",
+      "tags": [
+        "复诊",
+        "核对",
+        "记录",
+        "口腔"
+      ],
+      "selling_point_kind": "product_feature"
+    }
+  ]
+}

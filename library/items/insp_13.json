@@ -1,0 +1,107 @@
+{
+  "id": "insp_13",
+  "title": "烘焙出炉那一声",
+  "industry": "餐饮咖啡",
+  "template": "ambient_showcase",
+  "hook": "烤箱门一开，路过的人脚步慢了半拍",
+  "plot_summary": "原本只是路过的人被出炉的热气吸引进店。店员把刚出炉的面包放到木盘上，客人决定买一份带走，又改口留下吃。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "可见的现烤或现做出品过程",
+  "audience": "路过被香气吸引的人",
+  "structure": "路过变停留",
+  "relationship": "顾客与店员",
+  "emotion": "路过到被吸引",
+  "ending": "客人撕开面包，热气冒出来",
+  "difficulty": "中",
+  "duration": 30,
+  "pacing_preset": "ambient_chill",
+  "edit_style": "product",
+  "tags": [
+    "烘焙",
+    "出炉",
+    "路过",
+    "热气"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "小禾",
+      "role": "路过的客人",
+      "personality": "本来赶路",
+      "speech": "先闻后问"
+    },
+    {
+      "id": "B",
+      "name": "阿麦",
+      "role": "烘焙店员",
+      "personality": "手上有活",
+      "speech": "短句招呼"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "脚步放慢",
+      "scene": "店门口内侧",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "小禾停步，看向出炉方向",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "这是刚出炉吗",
+          "curious"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "出品可见",
+      "scene": "操作台或出炉区",
+      "shot_type": "近景",
+      "camera": "缓推",
+      "action": "阿麦把热面包放到木盘上",
+      "cast": [
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "刚出来，还烫",
+          "warm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "改口留下",
+      "scene": "店内小桌",
+      "shot_type": "中近景",
+      "camera": "固定",
+      "action": "小禾撕开面包，没有立刻离开",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "那我在这儿吃",
+          "pleased"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "可见的出炉或制作区",
+    "出品展示",
+    "可短暂停留的位置"
+  ],
+  "adapt_notes": "只有该店确有现烤或现做过程才能用。不要写未确认的配方和排队神话。",
+  "dialogue_preview": "这是刚出炉吗 / 刚出来，还烫",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

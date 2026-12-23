@@ -1,0 +1,109 @@
+{
+  "id": "insp_44",
+  "title": "洗牙前先看牙椅",
+  "industry": "诊所口腔",
+  "template": "storefront_progressive",
+  "hook": "第一次来的人先认清诊室，再决定躺不躺下",
+  "plot_summary": "怕器械声音的人从入口走到诊室，先看清牙椅和灯。医护人员说明步骤后，她才躺下。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "可参观动线清楚的口腔检查或洁牙环境",
+  "audience": "第一次做口腔护理的人",
+  "structure": "认环境后再接受操作",
+  "relationship": "就诊者与医护人员",
+  "emotion": "害怕到愿意尝试",
+  "ending": "她躺下前问了一句会不会很久，得到清楚回答",
+  "difficulty": "中",
+  "duration": 36,
+  "pacing_preset": "vlog_standard",
+  "edit_style": "vlog",
+  "tags": [
+    "口腔",
+    "洁牙",
+    "认路",
+    "害怕"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "小怕",
+      "role": "第一次来的就诊者",
+      "personality": "怕声音",
+      "speech": "问步骤"
+    },
+    {
+      "id": "B",
+      "name": "口腔医护",
+      "role": "医护人员",
+      "personality": "步骤讲清",
+      "speech": "先说明再开始"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "先认诊室",
+      "scene": "诊室入口",
+      "shot_type": "中景",
+      "camera": "推进",
+      "action": "小怕停在门口，看向牙椅",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "我先看看再决定",
+          "hesitant"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "说明步骤",
+      "scene": "牙椅旁",
+      "shot_type": "中近景",
+      "camera": "固定",
+      "action": "医护人员指了指灯和器械托盘，先讲顺序",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "先清洁，有感觉就举手",
+          "calm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "躺下配合",
+      "scene": "牙椅",
+      "shot_type": "近景",
+      "camera": "缓推",
+      "action": "小怕躺下，手还放在身侧准备举手",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "好，我准备好了",
+          "brave"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "诊室入口",
+    "牙椅",
+    "检查灯"
+  ],
+  "adapt_notes": "洁牙或其他项目须为该机构已确认服务。禁止承诺无痛或一次见效。",
+  "dialogue_preview": "我先看看再决定 / 先清洁，有感觉就举手",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

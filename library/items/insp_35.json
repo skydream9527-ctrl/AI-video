@@ -1,0 +1,122 @@
+{
+  "id": "insp_35",
+  "title": "手足一起来才肯进门",
+  "industry": "亲子教育",
+  "template": "ip_series",
+  "hook": "弟弟躲在姐姐身后：她不进，我也不进",
+  "plot_summary": "系列里的姐弟第一次来体验。姐姐先进去坐下，弟弟才跟上。老师让两人做同一个小任务，弟弟最后自己举手。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "可同时接待手足或同伴的课堂",
+  "audience": "带两个孩子的家庭",
+  "structure": "依赖同伴到各自参与",
+  "relationship": "姐弟",
+  "emotion": "退缩到举手",
+  "ending": "弟弟举起手，姐姐在旁边给他让出位置",
+  "difficulty": "中",
+  "duration": 34,
+  "pacing_preset": "comedy_fast",
+  "edit_style": "comedy",
+  "tags": [
+    "手足",
+    "系列",
+    "课堂",
+    "举手"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "姐姐果果",
+      "role": "先进门的姐姐",
+      "personality": "更大胆",
+      "speech": "回头招呼"
+    },
+    {
+      "id": "B",
+      "name": "弟弟豆豆",
+      "role": "躲着的弟弟",
+      "personality": "依赖姐姐",
+      "speech": "句子短"
+    },
+    {
+      "id": "C",
+      "name": "林老师",
+      "role": "老师",
+      "personality": "不拆散两人",
+      "speech": "给共同任务"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "门口停住",
+      "scene": "教室门口",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "豆豆抓住姐姐衣角，不肯进",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "她不进，我也不进",
+          "timid"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "姐姐带路",
+      "scene": "教室座位",
+      "shot_type": "中景",
+      "camera": "跟随",
+      "action": "果果坐下，拍了拍旁边的位子",
+      "cast": [
+        "A",
+        "B",
+        "C"
+      ],
+      "say": [
+        [
+          "A",
+          "你坐我旁边",
+          "encouraging"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "弟弟举手",
+      "scene": "小桌",
+      "shot_type": "中近景",
+      "camera": "缓推",
+      "action": "豆豆完成任务，自己举起手",
+      "cast": [
+        "A",
+        "B",
+        "C"
+      ],
+      "say": [
+        [
+          "C",
+          "谁愿意来试一下",
+          "inviting"
+        ],
+        [
+          "B",
+          "我来",
+          "brave"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "教室门口",
+    "可并排坐的小桌"
+  ],
+  "adapt_notes": "儿童出镜需授权。不要承诺社交能力立刻改变。",
+  "dialogue_preview": "她不进，我也不进 / 你坐我旁边",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

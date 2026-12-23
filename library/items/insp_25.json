@@ -1,0 +1,108 @@
+{
+  "id": "insp_25",
+  "title": "雨夜只亮这一排灯",
+  "industry": "零售便利",
+  "template": "ambient_showcase",
+  "hook": "雨夜里，橱窗灯比街对面更近",
+  "plot_summary": "加班回家的人被雨拦住，进店买伞和热饮。店里灯光稳定，他在门口把伞撑开前先道了谢。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "夜间可进入的零售空间与应急商品",
+  "audience": "夜间归家的人",
+  "structure": "天气把人送进店",
+  "relationship": "顾客与店员",
+  "emotion": "狼狈到被接住",
+  "ending": "他撑开新伞，回头看了一眼店内灯光",
+  "difficulty": "中",
+  "duration": 30,
+  "pacing_preset": "ambient_chill",
+  "edit_style": "ambient",
+  "tags": [
+    "雨夜",
+    "应急",
+    "热饮",
+    "归家"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "夜归",
+      "role": "淋雨的客人",
+      "personality": "疲惫",
+      "speech": "话少"
+    },
+    {
+      "id": "B",
+      "name": "夜班",
+      "role": "店员",
+      "personality": "平稳",
+      "speech": "先递纸巾"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "雨夜进门",
+      "scene": "入口内侧",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "夜归收住脚步，肩上还带着雨水",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "先擦一下，伞在这边",
+          "soft"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "拿到应急物",
+      "scene": "伞架与热柜",
+      "shot_type": "近景",
+      "camera": "跟随",
+      "action": "夜归拿起伞，又拿了一杯热饮",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "还好你们开着",
+          "relieved"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "撑伞离开",
+      "scene": "门口内侧",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "夜归撑开伞，回头点头",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "路上慢点",
+          "warm"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "入口",
+    "伞或应急商品",
+    "热饮"
+  ],
+  "adapt_notes": "营业时段必须按该店已确认事实，不能默认通宵。没有雨具就改成其他应急商品。",
+  "dialogue_preview": "先擦一下，伞在这边 / 路上慢点",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

@@ -1,0 +1,115 @@
+{
+  "id": "insp_22",
+  "title": "闺蜜陪着才敢烫",
+  "industry": "美业美发",
+  "template": "ip_series",
+  "hook": "自己不敢烫，闺蜜一路催：你先坐下听方案",
+  "plot_summary": "怕卷度夸张的客人被闺蜜拉来。发型师给出可接受的弧度，烫完后客人自己甩了甩头发。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "可沟通卷度的烫发或造型服务",
+  "audience": "需要同伴陪同才敢改变的客人",
+  "structure": "同伴推动，专业收口",
+  "relationship": "闺蜜",
+  "emotion": "害怕到愿意尝试",
+  "ending": "客人把头发拨到耳后，闺蜜比了个拇指",
+  "difficulty": "中",
+  "duration": 36,
+  "pacing_preset": "comedy_fast",
+  "edit_style": "comedy",
+  "tags": [
+    "烫发",
+    "闺蜜",
+    "系列",
+    "尝试"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "桃桃",
+      "role": "不敢烫的客人",
+      "personality": "怕夸张",
+      "speech": "反复确认"
+    },
+    {
+      "id": "B",
+      "name": "圆圆",
+      "role": "陪同闺蜜",
+      "personality": "胆子大",
+      "speech": "催促但护着"
+    },
+    {
+      "id": "C",
+      "name": "南南",
+      "role": "发型师",
+      "personality": "稳",
+      "speech": "给可回退方案"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "被拉进门",
+      "scene": "店内镜前",
+      "shot_type": "中景",
+      "camera": "跟随",
+      "action": "圆圆把桃桃按到椅子上",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "你先坐下听方案",
+          "encouraging"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "方案落地",
+      "scene": "镜前沟通",
+      "shot_type": "中近景",
+      "camera": "固定",
+      "action": "南南用手比出弧度，桃桃盯着看",
+      "cast": [
+        "A",
+        "C"
+      ],
+      "say": [
+        [
+          "C",
+          "只做自然的弧度",
+          "calm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "完成后确认",
+      "scene": "镜前",
+      "shot_type": "近景",
+      "camera": "缓推",
+      "action": "桃桃甩了甩头发，圆圆在旁边看",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "这样我敢出门",
+          "relieved"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "镜前座位",
+    "烫发或造型操作区"
+  ],
+  "adapt_notes": "只有该店确认有烫发或对应造型服务时使用。不要承诺维持时间。",
+  "dialogue_preview": "你先坐下听方案 / 只做自然的弧度",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

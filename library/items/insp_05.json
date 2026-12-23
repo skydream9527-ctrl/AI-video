@@ -1,0 +1,108 @@
+{
+  "id": "insp_05",
+  "title": "桑拿门口的赌约",
+  "industry": "洗浴SPA",
+  "template": "hook_first",
+  "hook": "朋友打赌：你在里面待不住三分钟",
+  "plot_summary": "怕热的人嘴硬进了汗蒸房，出来后没有立刻喊停，而是自己去倒了杯水，承认比预想更能待。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "可体验的桑拿或汗蒸空间",
+  "audience": "朋友结伴到店的客人",
+  "structure": "打赌反转",
+  "relationship": "朋友",
+  "emotion": "逞强到服气",
+  "ending": "打赌的人把水杯递过去，不再起哄",
+  "difficulty": "中",
+  "duration": 30,
+  "pacing_preset": "comedy_fast",
+  "edit_style": "comedy",
+  "tags": [
+    "桑拿",
+    "朋友",
+    "打赌",
+    "反转"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "大刘",
+      "role": "怕热却嘴硬的人",
+      "personality": "好胜",
+      "speech": "爱打赌"
+    },
+    {
+      "id": "B",
+      "name": "阿年",
+      "role": "起哄的朋友",
+      "personality": "爱看热闹",
+      "speech": "短句起哄"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "立下赌约",
+      "scene": "汗蒸房门外",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "阿年抬手比了个三，大刘还没进门就先笑",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "三分钟你就跑",
+          "teasing"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "硬着头皮进",
+      "scene": "汗蒸房内木凳",
+      "shot_type": "中近景",
+      "camera": "缓推",
+      "action": "大刘坐下，抬手擦汗却没有起身",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "这点热不算啥",
+          "strained"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "自己走出来",
+      "scene": "门外休息处",
+      "shot_type": "中景",
+      "camera": "跟随",
+      "action": "大刘接过水杯，没有立刻喊停",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "还能再坐会儿",
+          "surprised"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "汗蒸或桑拿门口",
+    "房内座位",
+    "门外可喝水的休息处"
+  ],
+  "adapt_notes": "只有该店确认有桑拿汗蒸时才能用。不要描写危险高温或身体不适细节。",
+  "dialogue_preview": "三分钟你就跑 / 还能再坐会儿",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

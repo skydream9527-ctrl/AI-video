@@ -1,0 +1,108 @@
+{
+  "id": "insp_15",
+  "title": "加班后的第一口热汤",
+  "industry": "餐饮咖啡",
+  "template": "hook_first",
+  "hook": "电脑合上之后，人只想喝一口热的",
+  "plot_summary": "加班结束的人进店时话很少。一碗热汤放下，他才开始跟同伴说今天终于结束了。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "下班后能吃到的热食或热汤",
+  "audience": "加班后觅食的人",
+  "structure": "沉默被热食打开",
+  "relationship": "同事",
+  "emotion": "耗尽到回过神",
+  "ending": "他把碗捧近一点，说明天再想工作",
+  "difficulty": "低",
+  "duration": 30,
+  "pacing_preset": "vlog_standard",
+  "edit_style": "drama",
+  "tags": [
+    "下班",
+    "热汤",
+    "加班",
+    "同事"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "老韩",
+      "role": "刚加班结束的人",
+      "personality": "话少",
+      "speech": "短句"
+    },
+    {
+      "id": "B",
+      "name": "小叶",
+      "role": "一起离开的同事",
+      "personality": "体贴",
+      "speech": "先点热的"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "人先坐下",
+      "scene": "店内靠墙座",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "老韩坐下，还没看菜单",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "先喝口热的",
+          "soft"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "热汤上桌",
+      "scene": "桌面近景",
+      "shot_type": "近景",
+      "camera": "缓推",
+      "action": "热汤放下，蒸汽升起",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "今天终于结束了",
+          "tired"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "人回过来",
+      "scene": "双人座",
+      "shot_type": "中近景",
+      "camera": "轻移",
+      "action": "老韩捧碗，肩膀松下来",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "明天的事明天说",
+          "warm"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "堂食座位",
+    "热汤或热食"
+  ],
+  "adapt_notes": "菜品以该店实际供应为准。不要写未确认的夜宵时段。",
+  "dialogue_preview": "先喝口热的 / 今天终于结束了",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

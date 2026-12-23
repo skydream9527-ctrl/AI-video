@@ -1,0 +1,134 @@
+{
+  "id": "insp_34",
+  "title": "试听课先不报名",
+  "industry": "亲子教育",
+  "template": "hook_first",
+  "hook": "家长进门就说：今天只试听，先不决定",
+  "plot_summary": "家长怕被当场劝报名。老师同意先看孩子是否适应。试听结束，孩子自己问下次还来不来，家长才开始问安排。",
+  "selling_point_kind": "decision_reason",
+  "selling_point_hint": "可先体验再决定的试听或体验课",
+  "audience": "谨慎比较的家长",
+  "structure": "防备被孩子反应软化",
+  "relationship": "家长与老师",
+  "emotion": "防备到愿意了解",
+  "ending": "家长没有当场交费，但把下次时间记了下来",
+  "difficulty": "中",
+  "duration": 36,
+  "pacing_preset": "vlog_standard",
+  "edit_style": "drama",
+  "tags": [
+    "试听",
+    "家长",
+    "防备",
+    "决定"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "琪妈",
+      "role": "谨慎的家长",
+      "personality": "怕被劝",
+      "speech": "先立边界"
+    },
+    {
+      "id": "B",
+      "name": "琪琪",
+      "role": "试听的孩子",
+      "personality": "适应得快",
+      "speech": "问下次"
+    },
+    {
+      "id": "C",
+      "name": "周老师",
+      "role": "老师",
+      "personality": "不施压",
+      "speech": "先看适应"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "先立边界",
+      "scene": "接待区",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "琪妈牵着孩子，先把话说清",
+      "cast": [
+        "A",
+        "C"
+      ],
+      "say": [
+        [
+          "A",
+          "今天只试听，先不决定",
+          "firm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "孩子进入课堂",
+      "scene": "教室",
+      "shot_type": "中景",
+      "camera": "跟随",
+      "action": "琪琪坐下，跟着老师做一个小动作",
+      "cast": [
+        "B",
+        "C"
+      ],
+      "say": [
+        [
+          "C",
+          "我们先玩这一段",
+          "gentle"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "孩子先开口",
+      "scene": "教室门口",
+      "shot_type": "中近景",
+      "camera": "固定",
+      "action": "琪琪拉着妈妈，回头看教室",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "下次我还来吗",
+          "hopeful"
+        ]
+      ]
+    },
+    {
+      "id": "shot_04",
+      "purpose": "家长开始问",
+      "scene": "接待区",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "琪妈拿出手机，只记下时间",
+      "cast": [
+        "A",
+        "C"
+      ],
+      "say": [
+        [
+          "A",
+          "我先记下安排",
+          "thinking"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "接待区",
+    "教室"
+  ],
+  "adapt_notes": "试听规则、费用和名额必须来自该机构已确认事实。不得制造焦虑逼单。",
+  "dialogue_preview": "今天只试听，先不决定 / 下次我还来吗",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 4
+}

@@ -1,0 +1,128 @@
+{
+  "id": "insp_02",
+  "title": "技师只问酸不酸",
+  "industry": "洗浴SPA",
+  "template": "ambient_showcase",
+  "hook": "客人趴上按摩床后，第一句不是推销，是问哪里酸",
+  "plot_summary": "客人原本担心被推销办卡，技师只确认力度和酸胀位置。一套手法做完，客人自己问起下次怎么预约。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "专业手法与一对一服务过程",
+  "audience": "第一次做护理的客人",
+  "structure": "顾虑被过程打消",
+  "relationship": "顾客与技师",
+  "emotion": "防备到安心",
+  "ending": "客人把预约方式记在备忘录，没有被催促",
+  "difficulty": "中",
+  "duration": 36,
+  "pacing_preset": "ambient_chill",
+  "edit_style": "ambient",
+  "tags": [
+    "手法",
+    "技师",
+    "安心",
+    "护理"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "林姐",
+      "role": "第一次来的客人",
+      "personality": "谨慎，先观察",
+      "speech": "问句多"
+    },
+    {
+      "id": "B",
+      "name": "阿禾",
+      "role": "护理技师",
+      "personality": "稳、话少",
+      "speech": "先确认再动手"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "露出顾虑",
+      "scene": "暖木护理房门口",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "林姐停在门口，看向床和灯",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "会不会一直推销",
+          "wary"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "专业确认",
+      "scene": "淡色按摩床边",
+      "shot_type": "近景",
+      "camera": "缓推",
+      "action": "阿禾示意趴下，先按肩询问反应",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "这里酸不酸",
+          "calm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "手法可见",
+      "scene": "护理床侧面",
+      "shot_type": "特写转近景",
+      "camera": "轻移",
+      "action": "手掌沿肩背缓慢推开，林姐呼吸放慢",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "这个力度刚好",
+          "relieved"
+        ]
+      ]
+    },
+    {
+      "id": "shot_04",
+      "purpose": "客人主动问",
+      "scene": "护理房休息椅",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "林姐坐起，自己打开备忘录",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "下次怎么约",
+          "curious"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "护理房",
+    "按摩床",
+    "能看清手法的近景空间"
+  ],
+  "adapt_notes": "手法和房间陈设必须能被该店实拍或已确认描述支撑。不要承诺疗效，不要编造项目时长以外的未确认细节。",
+  "dialogue_preview": "会不会一直推销 / 这里酸不酸",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 4
+}

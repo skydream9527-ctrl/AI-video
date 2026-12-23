@@ -1,0 +1,126 @@
+{
+  "id": "insp_12",
+  "title": "店员只问热不热",
+  "industry": "餐饮咖啡",
+  "template": "storefront_progressive",
+  "hook": "从门口走到吧台，店员先问要不要热的",
+  "plot_summary": "新客认完门面和座位，才在吧台完成第一次点单。店员没有连珠介绍，只确认温度和是否堂食。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "清楚的到店动线与吧台服务",
+  "audience": "第一次走进这家店的人",
+  "structure": "认门后完成点单",
+  "relationship": "顾客与店员",
+  "emotion": "拘谨到放松",
+  "ending": "客人端着杯子找到座位，回头点了下头",
+  "difficulty": "中",
+  "duration": 36,
+  "pacing_preset": "vlog_standard",
+  "edit_style": "vlog",
+  "tags": [
+    "门头",
+    "吧台",
+    "点单",
+    "新客"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "阿迟",
+      "role": "第一次来的客人",
+      "personality": "怕点错",
+      "speech": "问句短"
+    },
+    {
+      "id": "B",
+      "name": "小周",
+      "role": "吧台店员",
+      "personality": "利落",
+      "speech": "先确认需求"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "认门",
+      "scene": "入口内侧，避开招牌文字",
+      "shot_type": "全景转中景",
+      "camera": "推进",
+      "action": "阿迟停在门口，先看座位方向",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "里面能坐吗",
+          "asking"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "走到吧台",
+      "scene": "吧台",
+      "shot_type": "中景",
+      "camera": "跟随",
+      "action": "小周抬手示意，先问温度",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "要热的还是冰的",
+          "friendly"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "完成点单",
+      "scene": "吧台近景",
+      "shot_type": "近景",
+      "camera": "固定",
+      "action": "阿迟点头，接过叫号牌或杯子",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "热的，我在这儿喝",
+          "sure"
+        ]
+      ]
+    },
+    {
+      "id": "shot_04",
+      "purpose": "落到座位",
+      "scene": "靠墙座位",
+      "shot_type": "中景",
+      "camera": "轻移",
+      "action": "阿迟坐下，杯子放稳",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "这样就不慌了",
+          "relieved"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "入口",
+    "吧台",
+    "堂食座位"
+  ],
+  "adapt_notes": "门头文字只走实拍片头或尾卡。饮品名称以该店实际菜单为准，未确认就只说热饮。",
+  "dialogue_preview": "里面能坐吗 / 要热的还是冰的",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 4
+}

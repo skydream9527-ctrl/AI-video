@@ -1,0 +1,109 @@
+{
+  "id": "insp_08",
+  "title": "带兄弟来认门",
+  "industry": "洗浴SPA",
+  "template": "ip_series",
+  "hook": "老客把兄弟堵在门口：先别问价，先进来看",
+  "plot_summary": "新来的兄弟一路追问贵不贵。老客不报数字，只带他看池、看房、看休息区，最后让他自己决定还来不来。",
+  "selling_point_kind": "decision_reason",
+  "selling_point_hint": "适合结伴到店、由体验决定去留",
+  "audience": "被朋友带来的新客",
+  "structure": "追问被体验替换",
+  "relationship": "兄弟或老友",
+  "emotion": "怀疑到自己点头",
+  "ending": "新客把下次谁请客的玩笑留到出门前",
+  "difficulty": "中",
+  "duration": 36,
+  "pacing_preset": "comedy_fast",
+  "edit_style": "comedy",
+  "tags": [
+    "兄弟",
+    "带路",
+    "系列",
+    "体验"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "阿强",
+      "role": "第一次来的兄弟",
+      "personality": "先问值不值",
+      "speech": "追问"
+    },
+    {
+      "id": "B",
+      "name": "老周",
+      "role": "带路的老客",
+      "personality": "不爱报数字",
+      "speech": "让对方自己看"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "门口追问",
+      "scene": "入口内侧",
+      "shot_type": "中景",
+      "camera": "跟随",
+      "action": "阿强拉住老周，还没换鞋就发问",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "到底贵不贵啊",
+          "impatient"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "先看空间",
+      "scene": "浴池边",
+      "shot_type": "中景",
+      "camera": "横移",
+      "action": "老周不回答价格，只让他看池水",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "你先看完再问",
+          "sure"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "自己改口",
+      "scene": "休息区",
+      "shot_type": "中近景",
+      "camera": "固定",
+      "action": "阿强坐下，不再追问数字",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "那下次我叫人",
+          "convinced"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "入口",
+    "浴池",
+    "休息区"
+  ],
+  "adapt_notes": "价格、赠送和团购只能使用该店已确认口径。没有确认就不要让角色报数字。",
+  "dialogue_preview": "到底贵不贵啊 / 你先看完再问",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

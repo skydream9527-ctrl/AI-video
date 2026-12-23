@@ -1,0 +1,106 @@
+{
+  "id": "insp_16",
+  "title": "座位比想象安静",
+  "industry": "餐饮咖啡",
+  "template": "ambient_showcase",
+  "hook": "想找个能把事情做完的角落，却先被窗边的光留住",
+  "plot_summary": "带电脑来的人原本担心店里太吵。坐下后发现角落足够安静，他把耳机摘了，继续改完最后一页。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "适合短暂办公或停留的安静座位",
+  "audience": "需要临时找位置办事的人",
+  "structure": "担心被现场打消",
+  "relationship": "独处",
+  "emotion": "防备到安心做事",
+  "ending": "他把耳机放进包里，又点了一杯续上",
+  "difficulty": "低",
+  "duration": 32,
+  "pacing_preset": "ambient_chill",
+  "edit_style": "ambient",
+  "tags": [
+    "安静",
+    "座位",
+    "办公",
+    "独处"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "阿简",
+      "role": "带电脑找座位的人",
+      "personality": "怕吵",
+      "speech": "自言自语很少"
+    },
+    {
+      "id": "B",
+      "name": "店员小周",
+      "role": "巡台店员",
+      "personality": "不打扰",
+      "speech": "轻声询问"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "先找角落",
+      "scene": "店内座位区",
+      "shot_type": "中景",
+      "camera": "跟随",
+      "action": "阿简抱着电脑，目光扫过空位",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "有没有安静一点的位子",
+          "asking"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "坐下试环境",
+      "scene": "角落座位",
+      "shot_type": "近景",
+      "camera": "固定",
+      "action": "阿简戴上耳机又摘下，听了一下周围",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "这边会静一些",
+          "calm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "开始做事",
+      "scene": "角落桌面",
+      "shot_type": "中近景",
+      "camera": "缓推",
+      "action": "阿简打开电脑，耳机放在一边",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "那就在这儿改完",
+          "relieved"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "可停留的座位",
+    "相对安静的角落"
+  ],
+  "adapt_notes": "不要承诺插座、无线网络或无限时，除非该店已确认。",
+  "dialogue_preview": "有没有安静一点的位子 / 这边会静一些",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

@@ -1,0 +1,108 @@
+{
+  "id": "insp_23",
+  "title": "只进来买一瓶水",
+  "industry": "零售便利",
+  "template": "hook_first",
+  "hook": "进门只想买水，结账时手里却多了晚饭",
+  "plot_summary": "加班的人冲进店只拿水，看见热柜和便当后停住。他给自己找了个理由：反正也要吃饭。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "即取即走的饮品与简餐",
+  "audience": "下班路过的人",
+  "structure": "单一目的被现场改写",
+  "relationship": "顾客与店员",
+  "emotion": "匆忙到顺手解决晚饭",
+  "ending": "他拎着水和便当出门，步子比进门时慢",
+  "difficulty": "低",
+  "duration": 28,
+  "pacing_preset": "comedy_fast",
+  "edit_style": "comedy",
+  "tags": [
+    "下班",
+    "便利",
+    "便当",
+    "顺手"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "阿奔",
+      "role": "只想买水的客人",
+      "personality": "赶时间",
+      "speech": "短句"
+    },
+    {
+      "id": "B",
+      "name": "小店",
+      "role": "收银店员",
+      "personality": "利落",
+      "speech": "不多问"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "目标单一",
+      "scene": "货架通道",
+      "shot_type": "中景",
+      "camera": "跟随",
+      "action": "阿奔直奔冷柜，只拿了一瓶水",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "我就买瓶水",
+          "hurried"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "看见晚饭",
+      "scene": "热柜或便当架",
+      "shot_type": "近景",
+      "camera": "缓推",
+      "action": "阿奔停住，看向热柜",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "反正也要吃饭",
+          "hesitant"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "结账出门",
+      "scene": "收银台",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "阿奔把水和便当放下，店员扫码",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "需要加热吗",
+          "friendly"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "货架通道",
+    "冷柜",
+    "热柜或简餐架",
+    "收银台"
+  ],
+  "adapt_notes": "商品以该店真实在售为准。不要写未确认的促销。",
+  "dialogue_preview": "我就买瓶水 / 需要加热吗",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

@@ -1,0 +1,128 @@
+{
+  "id": "insp_01",
+  "title": "蒸汽先到鼻尖",
+  "industry": "洗浴SPA",
+  "template": "hook_first",
+  "hook": "加班到肩颈发紧的人，推门前还在回消息",
+  "plot_summary": "同事把手机按灭，先去浴池边站了一会儿。热气上来后，他主动把外套交给同伴，不再提立刻回家。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "可先入浴放松的公共浴池或热水区",
+  "audience": "下班后的上班族",
+  "structure": "身体状态前后反差",
+  "relationship": "同事",
+  "emotion": "紧绷到松开",
+  "ending": "同伴把毛巾递过去，两人不再看时间",
+  "difficulty": "中",
+  "duration": 32,
+  "pacing_preset": "vlog_standard",
+  "edit_style": "vlog",
+  "tags": [
+    "下班",
+    "浴池",
+    "反差",
+    "同事"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "老周",
+      "role": "肩颈发紧的上班族",
+      "personality": "嘴硬，其实已经很累",
+      "speech": "短句抱怨"
+    },
+    {
+      "id": "B",
+      "name": "小陈",
+      "role": "先提议来泡的同事",
+      "personality": "稳，不催",
+      "speech": "轻声建议"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "抛出疲惫",
+      "scene": "更衣区外侧走道",
+      "shot_type": "中景",
+      "camera": "跟随",
+      "action": "老周边走边揉脖子，手机还亮着",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "泡十分钟就走",
+          "tired"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "热气改变节奏",
+      "scene": "蓝色浴池边",
+      "shot_type": "近景",
+      "camera": "缓推",
+      "action": "老周把手机交给小陈，肩线慢慢放下",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "先把气喘匀",
+          "calm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "自己改口",
+      "scene": "浴池边长椅",
+      "shot_type": "中近景",
+      "camera": "固定",
+      "action": "老周把外套叠好，不再伸手要手机",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "那就再待会儿",
+          "relaxed"
+        ]
+      ]
+    },
+    {
+      "id": "shot_04",
+      "purpose": "收在体感",
+      "scene": "休息座位",
+      "shot_type": "中景",
+      "camera": "轻移",
+      "action": "小陈递过毛巾，两人靠着椅背",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "回家也不急",
+          "warm"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "更衣或走道",
+    "可辨认的浴池或热水区",
+    "休息座位"
+  ],
+  "adapt_notes": "只使用该店已确认的浴池或入浴事实。生成画面不出现店名和价目。不要补写营业时间。",
+  "dialogue_preview": "泡十分钟就走 / 那就再待会儿",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 4
+}

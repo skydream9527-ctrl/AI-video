@@ -1,0 +1,107 @@
+{
+  "id": "insp_24",
+  "title": "货架最底层找到了",
+  "industry": "零售便利",
+  "template": "hook_first",
+  "hook": "客人蹲在货架前找了半天，店员没有走开",
+  "plot_summary": "客人要找的东西不在视线高度。店员蹲下去从底层拿出来，客人松了口气，说差点就去下一家。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "店员协助找货的现场服务",
+  "audience": "临时进店找特定商品的人",
+  "structure": "找不到到被帮上",
+  "relationship": "顾客与店员",
+  "emotion": "着急到松口气",
+  "ending": "客人把商品抱在怀里去结账",
+  "difficulty": "低",
+  "duration": 26,
+  "pacing_preset": "vlog_standard",
+  "edit_style": "vlog",
+  "tags": [
+    "找货",
+    "店员",
+    "货架",
+    "着急"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "小找",
+      "role": "找不到货的客人",
+      "personality": "着急",
+      "speech": "反复确认名称"
+    },
+    {
+      "id": "B",
+      "name": "阿架",
+      "role": "理货店员",
+      "personality": "熟悉货位",
+      "speech": "先问再找"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "找不到",
+      "scene": "货架前",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "小找蹲下又站起，来回看标签",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "这个是不是卖完了",
+          "anxious"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "店员来帮",
+      "scene": "货架底层",
+      "shot_type": "近景",
+      "camera": "下摇",
+      "action": "阿架蹲下，从底层取出商品",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "在最下面，我帮你拿",
+          "calm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "松一口气",
+      "scene": "货架通道",
+      "shot_type": "中近景",
+      "camera": "固定",
+      "action": "小找接过商品，肩膀放下",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "还好你在",
+          "relieved"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "货架",
+    "可蹲下取货的通道"
+  ],
+  "adapt_notes": "商品名称换成该店真实在售品。不要贬低其他商店。",
+  "dialogue_preview": "这个是不是卖完了 / 在最下面，我帮你拿",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

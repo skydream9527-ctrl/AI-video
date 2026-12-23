@@ -1,0 +1,107 @@
+{
+  "id": "insp_31",
+  "title": "拉伸比跑步更难停",
+  "industry": "健身运动",
+  "template": "ambient_showcase",
+  "hook": "跑完的人想立刻走，拉伸一开始就坐住了",
+  "plot_summary": "训练结束的人急着赶地铁。拉伸垫上躺下后，他承认腿比刚才更需要这几分钟。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "训练后可完成的拉伸或放松环节",
+  "audience": "练完就想走的人",
+  "structure": "赶路被恢复打断",
+  "relationship": "学员与教练",
+  "emotion": "匆忙到愿意停",
+  "ending": "他坐起来，说下次把拉伸留够",
+  "difficulty": "低",
+  "duration": 28,
+  "pacing_preset": "ambient_chill",
+  "edit_style": "ambient",
+  "tags": [
+    "拉伸",
+    "恢复",
+    "训练后",
+    "停留"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "阿跑",
+      "role": "练完想走的人",
+      "personality": "赶时间",
+      "speech": "先看表"
+    },
+    {
+      "id": "B",
+      "name": "放松教练",
+      "role": "带拉伸的人",
+      "personality": "不催",
+      "speech": "口令轻"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "想立刻走",
+      "scene": "训练区出口",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "阿跑擦汗，已经拎起包",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "我赶下一班",
+          "hurried"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "被留下拉伸",
+      "scene": "拉伸垫",
+      "shot_type": "近景",
+      "camera": "缓推",
+      "action": "阿跑坐下，按口令慢慢前屈",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "腿先松开再走",
+          "calm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "自己改口",
+      "scene": "拉伸垫",
+      "shot_type": "中近景",
+      "camera": "固定",
+      "action": "阿跑坐直，把包放到一边",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "下次把这段留够",
+          "convinced"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "拉伸垫或放松区"
+  ],
+  "adapt_notes": "不要承诺治疗酸痛。交通信息不要写具体线路。",
+  "dialogue_preview": "我赶下一班 / 腿先松开再走",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

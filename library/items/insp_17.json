@@ -1,0 +1,127 @@
+{
+  "id": "insp_17",
+  "title": "镜子前先别急着剪",
+  "industry": "美业美发",
+  "template": "hook_first",
+  "hook": "客人坐下第一句：别剪太短，我还没想好",
+  "plot_summary": "客人怕被剪坏。发型师先问日常怎么打理，再给一个可回退的方案。剪完后客人自己把刘海拨正。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "先沟通再动手的剪发或造型服务",
+  "audience": "想改变又怕失手的客人",
+  "structure": "顾虑被沟通打消",
+  "relationship": "顾客与发型师",
+  "emotion": "紧张到放心",
+  "ending": "客人看着镜子点头，没有再要求改回去",
+  "difficulty": "中",
+  "duration": 36,
+  "pacing_preset": "vlog_standard",
+  "edit_style": "vlog",
+  "tags": [
+    "剪发",
+    "沟通",
+    "镜子",
+    "顾虑"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "小棠",
+      "role": "怕剪坏的客人",
+      "personality": "犹豫",
+      "speech": "反复确认"
+    },
+    {
+      "id": "B",
+      "name": "阿南",
+      "role": "发型师",
+      "personality": "先问再剪",
+      "speech": "短句确认"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "先说出害怕",
+      "scene": "镜前座位",
+      "shot_type": "中近景",
+      "camera": "固定",
+      "action": "小棠按住发尾，看着镜子",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "别剪太短，我怕",
+          "nervous"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "先问习惯",
+      "scene": "镜前侧面",
+      "shot_type": "近景",
+      "camera": "缓推",
+      "action": "阿南拿起梳子，先比划长度",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "你平时怎么打理",
+          "calm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "动手可见",
+      "scene": "剪发过程",
+      "shot_type": "近景",
+      "camera": "轻移",
+      "action": "剪刀落下，发尾整齐一截",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "这样我自己也能弄",
+          "relieved"
+        ]
+      ]
+    },
+    {
+      "id": "shot_04",
+      "purpose": "镜前确认",
+      "scene": "镜前正面",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "小棠把刘海拨正，点了点头",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "回家也好打理",
+          "warm"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "镜前座位",
+    "剪发操作空间"
+  ],
+  "adapt_notes": "不要承诺具体脸型效果或一次永久改变。项目名称以该店已确认服务为准。",
+  "dialogue_preview": "别剪太短，我怕 / 你平时怎么打理",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 4
+}

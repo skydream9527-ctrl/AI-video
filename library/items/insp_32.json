@@ -1,0 +1,115 @@
+{
+  "id": "insp_32",
+  "title": "孩子先摸到材料",
+  "industry": "亲子教育",
+  "template": "hook_first",
+  "hook": "孩子进门不找座位，先伸手去摸桌上的材料",
+  "plot_summary": "家长担心孩子坐不住。老师没有立刻讲规则，先让孩子摸到材料。孩子坐下后，家长才把外套挂好。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "可动手体验的课堂或活动材料",
+  "audience": "带孩子试听或体验的家长",
+  "structure": "坐不住被材料吸引",
+  "relationship": "家长、孩子与老师",
+  "emotion": "担心到看见专注",
+  "ending": "家长在门口停住，没有再催孩子出来",
+  "difficulty": "中",
+  "duration": 34,
+  "pacing_preset": "vlog_standard",
+  "edit_style": "vlog",
+  "tags": [
+    "亲子",
+    "动手",
+    "试听",
+    "专注"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "豆豆",
+      "role": "坐不住的孩子",
+      "personality": "好奇",
+      "speech": "句子短"
+    },
+    {
+      "id": "B",
+      "name": "豆爸",
+      "role": "担心的家长",
+      "personality": "先道歉",
+      "speech": "轻声提醒"
+    },
+    {
+      "id": "C",
+      "name": "林老师",
+      "role": "老师",
+      "personality": "先让孩子动手",
+      "speech": "语速慢"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "进门就摸",
+      "scene": "教室门口到材料桌",
+      "shot_type": "中景",
+      "camera": "跟随",
+      "action": "豆豆伸手摸材料，豆爸想拉住",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "先问好，别乱摸",
+          "reminding"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "老师接住",
+      "scene": "材料桌",
+      "shot_type": "近景",
+      "camera": "固定",
+      "action": "林老师把材料推到豆豆面前",
+      "cast": [
+        "A",
+        "C"
+      ],
+      "say": [
+        [
+          "C",
+          "你可以先摸摸看",
+          "gentle"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "孩子坐下",
+      "scene": "小桌座位",
+      "shot_type": "中近景",
+      "camera": "缓推",
+      "action": "豆豆坐下摆弄材料，豆爸在门口停住",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "这个会动",
+          "delighted"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "教室或活动室",
+    "可上手的材料桌"
+  ],
+  "adapt_notes": "儿童出镜需授权。课程效果不得承诺提分或改变性格。",
+  "dialogue_preview": "先问好，别乱摸 / 你可以先摸摸看",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

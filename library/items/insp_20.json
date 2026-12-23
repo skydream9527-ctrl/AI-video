@@ -1,0 +1,108 @@
+{
+  "id": "insp_20",
+  "title": "皮肤护理先卸防备",
+  "industry": "美业美发",
+  "template": "ambient_showcase",
+  "hook": "客人躺下后还抓着手机，美容师先让她把肩放松",
+  "plot_summary": "客人担心推销套餐。护理过程只围绕清洁和放松，结束时她自己问起日常怎么护理，没有被催着办卡。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "以护理过程为主的面部或皮肤护理",
+  "audience": "第一次做护理、怕被推销的人",
+  "structure": "防备被过程替换",
+  "relationship": "顾客与美容师",
+  "emotion": "警惕到放松",
+  "ending": "客人坐起来照镜子，问回家怎么护理",
+  "difficulty": "中",
+  "duration": 36,
+  "pacing_preset": "ambient_chill",
+  "edit_style": "ambient",
+  "tags": [
+    "护理",
+    "放松",
+    "防备",
+    "美容"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "安安",
+      "role": "第一次护理的客人",
+      "personality": "警惕",
+      "speech": "先声明不办卡"
+    },
+    {
+      "id": "B",
+      "name": "苏师",
+      "role": "美容师",
+      "personality": "轻声",
+      "speech": "只谈护理步骤"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "先声明",
+      "scene": "护理床边",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "安安躺下前把手机握紧",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "我先说，不办卡",
+          "wary"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "开始护理",
+      "scene": "护理床近景",
+      "shot_type": "近景",
+      "camera": "缓推",
+      "action": "苏师把毛巾覆上，动作放轻",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "先放松肩，我们慢慢来",
+          "soft"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "结束自问",
+      "scene": "镜前",
+      "shot_type": "中近景",
+      "camera": "固定",
+      "action": "安安坐起照镜子，手机还在包里",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "回家要怎么护理",
+          "curious"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "护理床",
+    "镜前或护理结束区"
+  ],
+  "adapt_notes": "禁止疗效承诺。项目名称和时长只用该店已确认信息。",
+  "dialogue_preview": "我先说，不办卡 / 先放松肩，我们慢慢来",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

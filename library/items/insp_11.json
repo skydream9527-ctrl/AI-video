@@ -1,0 +1,109 @@
+{
+  "id": "insp_11",
+  "title": "面还没拌开",
+  "industry": "餐饮咖啡",
+  "template": "hook_first",
+  "hook": "同事说吃完就走，筷子却先把面拌开了",
+  "plot_summary": "午休只剩二十分钟的两个人进店，原本只想打包。第一口之后，打包盒被推到一边。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "适合堂食的热食与出餐过程",
+  "audience": "午休很短的上班族",
+  "structure": "打包改堂食",
+  "relationship": "同事",
+  "emotion": "赶时间到愿意坐下",
+  "ending": "两人把打包盒合上又打开，决定就在店里吃完",
+  "difficulty": "中",
+  "duration": 32,
+  "pacing_preset": "comedy_fast",
+  "edit_style": "comedy",
+  "tags": [
+    "午休",
+    "堂食",
+    "热食",
+    "同事"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "大彭",
+      "role": "坚持要打包的人",
+      "personality": "怕迟到",
+      "speech": "催促"
+    },
+    {
+      "id": "B",
+      "name": "小米",
+      "role": "想坐下吃的同事",
+      "personality": "更在意热乎",
+      "speech": "商量"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "先要打包",
+      "scene": "点餐台侧面",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "大彭抬手示意带走，眼睛还看着时间",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "打包，我们边走边吃",
+          "hurried"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "热气上来",
+      "scene": "出餐口到桌边",
+      "shot_type": "近景",
+      "camera": "跟随",
+      "action": "热面放到桌上，小米把筷子递过去",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "先拌开，凉了可惜",
+          "warm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "改口坐下",
+      "scene": "堂食座位",
+      "shot_type": "中近景",
+      "camera": "固定",
+      "action": "大彭拉开椅子，打包盒被推到一边",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "那就坐下吃完",
+          "convinced"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "点餐或出餐位置",
+    "堂食座位",
+    "可辨认的热食"
+  ],
+  "adapt_notes": "菜品必须是该店真实在售或已确认品类。不要编造排队时长和折扣。",
+  "dialogue_preview": "打包，我们边走边吃 / 那就坐下吃完",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

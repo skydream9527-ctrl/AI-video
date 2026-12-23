@@ -1,0 +1,108 @@
+{
+  "id": "insp_42",
+  "title": "轮胎气压当场看表",
+  "industry": "汽车服务",
+  "template": "hook_first",
+  "hook": "仪表亮了，车主把车开进店，店员先把气压表递过来",
+  "plot_summary": "车主以为要做大保养。店员先测胎压，把数值指给他看。问题被说清楚后，车主才决定下一步。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "可当场完成的基础检查，如胎压",
+  "audience": "遇到提示灯、心里没底的车主",
+  "structure": "大事化成可核对的小事",
+  "relationship": "车主与店员",
+  "emotion": "慌张到明白",
+  "ending": "车主看着恢复的仪表，把车慢慢开出工位",
+  "difficulty": "中",
+  "duration": 32,
+  "pacing_preset": "vlog_standard",
+  "edit_style": "vlog",
+  "tags": [
+    "胎压",
+    "检查",
+    "提示灯",
+    "当场"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "车主小灯",
+      "role": "看见提示灯的车主",
+      "personality": "紧张",
+      "speech": "先问严重吗"
+    },
+    {
+      "id": "B",
+      "name": "店员阿表",
+      "role": "接待店员",
+      "personality": "先测量",
+      "speech": "指给对方看"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "提示灯带来慌",
+      "scene": "工位入口",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "小灯下车，指了指仪表方向",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "这个灯亮了，严重吗",
+          "anxious"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "当场测量",
+      "scene": "轮胎旁",
+      "shot_type": "近景",
+      "camera": "下摇",
+      "action": "阿表接上气压表，把读数给对方看",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "先测胎压，你看这个数",
+          "calm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "问题说清",
+      "scene": "工位旁",
+      "shot_type": "中近景",
+      "camera": "固定",
+      "action": "小灯点头，回到驾驶座",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "原来是这儿，我明白了",
+          "relieved"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "可停车检查的工位",
+    "轮胎与气压表"
+  ],
+  "adapt_notes": "不要把所有提示灯都解释成胎压。检查结论必须真实，不能远程编造故障。",
+  "dialogue_preview": "这个灯亮了，严重吗 / 先测胎压，你看这个数",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

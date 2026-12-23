@@ -24,6 +24,7 @@ pipeline/
   aiv.py               # 新批量项目统一入口，子命令支持 --json
   orchestrator.py      # 逐批调度、恢复与看板
   creative.py          # 候选评分、重复检测、重点覆盖和备用池
+  library.py           # 跨门店灵感库：校验、检索、生成浏览页
   render_ffmpeg.py     # 正式成片：按 timeline.json 逐帧渲染画面、字幕和混音，验收后等待审阅
   subtitle_font.py     # 查找字幕字体并读取族名与高度，供 ASS 字号换算
   editing.py           # 剪辑依据校验，以及可选的剪映分轮、草稿、素材包和本地粗剪
@@ -69,6 +70,7 @@ pipeline/
   docs/                # 流程文档（剧情卡设定图工作流等）
   machine_profile.py   # 双机探测：GPU / Comfy 共享目录 / 剪映 runtime / 听写默认 CPU
   comfyui_nodes/       # 自定义 ComfyUI 节点（AIVideoH3MemoryBridge，12GB 与 24GB 都要装入 custom_nodes/）
+library/               # 45 条门店宣传灵感：创意、角色、分镜、对话；index.html 可浏览
 docs/                  # 流程文档、架构设计、复盘与实机报告；日志原文按日期归入 执行日志原文_YYYYMMDD_*/
                        # V3 Windows 实机：Windows实机测试报告_V3_20261222.md、执行全过程日志_20261222_V3Windows实机.md、
                        # 执行日志原文_20261222_V3Windows实机/（51 份日志与过程脚本快照，不含生成媒体）
@@ -83,7 +85,7 @@ stores/<门店名>/       # 【v2.0 批量模式】store_profile.json + cast_bib
 从 [Agent 作业手册](skills/ai-video-production/SKILL.md) 和 [批量命令指南](skills/ai-video-production/references/批量命令.md) 开始。进度和实机验收记录见 [开发计划](开发计划与进度.md)。
 
 1. 导入 N 张实拍照，Agent 对照原图标记用途、场景、文字与安全裁切，核实宣传事实。用户确认门店档案。
-2. 设定目标、受众、重点和时长，Agent 提交 1.5～2 倍候选。程序排序并提示相似项，用户审总企划和两条试片。
+2. 设定目标、受众、重点和时长。Agent 先查 `library/` 灵感库，再按该店事实改写并提交 1.5～2 倍候选。程序排序并提示相似项，用户审总企划和两条试片。
 3. 只展开当前批次的单集目录。Agent 写剧本、人物、对白和镜头动作，程序编译和预检。查看候选首帧并逐镜选定。
 4. 在 Windows 上运行 ComfyUI，检查生成片与变速片。`run --stage edit` 用 ffmpeg 渲染正式成片并自动做技术验收，再逐片审画面、内容及宣传。需要时可在剪映里精修后替换。
 5. 用户确认试片后再分批推进。20 条默认分为 2、4、4、5、5 条。正式成片、封面、SRT、报告和交付清单位于每集的 `07_交付/`。

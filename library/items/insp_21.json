@@ -1,0 +1,108 @@
+{
+  "id": "insp_21",
+  "title": "男士理发不聊天也行",
+  "industry": "美业美发",
+  "template": "hook_first",
+  "hook": "客人坐下就说：按我平时那样，少说话",
+  "plot_summary": "不爱闲聊的客人遇到同样干脆的理发师。剪完后客人摸了摸后脑，难得主动说了一句正好。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "按客人习惯沟通的理发服务",
+  "audience": "不爱在理发时聊天的客人",
+  "structure": "需求被准确接住",
+  "relationship": "顾客与理发师",
+  "emotion": "防备到认可",
+  "ending": "客人戴上帽子前，又回头看了一眼镜子",
+  "difficulty": "低",
+  "duration": 28,
+  "pacing_preset": "comedy_fast",
+  "edit_style": "comedy",
+  "tags": [
+    "理发",
+    "男士",
+    "干脆",
+    "习惯"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "老石",
+      "role": "不爱聊天的客人",
+      "personality": "干脆",
+      "speech": "句子极短"
+    },
+    {
+      "id": "B",
+      "name": "阿凯",
+      "role": "理发师",
+      "personality": "懂分寸",
+      "speech": "少问但问准"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "先立规矩",
+      "scene": "理发椅",
+      "shot_type": "中近景",
+      "camera": "固定",
+      "action": "老石坐下，抬手比了比长度",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "按平时那样，少说话",
+          "blunt"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "手上做事",
+      "scene": "理发过程",
+      "shot_type": "近景",
+      "camera": "轻移",
+      "action": "阿凯点头，推子沿后脑走过",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "后脑留这么长",
+          "calm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "难得开口",
+      "scene": "镜前",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "老石摸了摸后脑，点头",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "正好",
+          "satisfied"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "理发椅",
+    "镜前"
+  ],
+  "adapt_notes": "按该店真实理发服务改写。不要编造会员折扣。",
+  "dialogue_preview": "按平时那样，少说话 / 正好",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

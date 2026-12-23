@@ -1,0 +1,127 @@
+{
+  "id": "insp_18",
+  "title": "染前先看旧颜色",
+  "industry": "美业美发",
+  "template": "storefront_progressive",
+  "hook": "客人进门就掏出手机色卡，发型师先看她现在的头发",
+  "plot_summary": "客人只想追网上的颜色。发型师从认店、入座到检查旧发色，最后给出能落地的调整，而不是直接答应同款。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "根据现有发质和底色做沟通的染护服务",
+  "audience": "想改发色的客人",
+  "structure": "理想色卡回到现实发质",
+  "relationship": "顾客与发型师",
+  "emotion": "执着到接受调整",
+  "ending": "客人收起色卡，同意先做能维持的颜色",
+  "difficulty": "中",
+  "duration": 38,
+  "pacing_preset": "vlog_standard",
+  "edit_style": "vlog",
+  "tags": [
+    "染发",
+    "沟通",
+    "门头",
+    "发色"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "阿彩",
+      "role": "带着色卡来的客人",
+      "personality": "目标明确",
+      "speech": "坚持同款"
+    },
+    {
+      "id": "B",
+      "name": "林师",
+      "role": "发型师",
+      "personality": "先看底色",
+      "speech": "解释清楚"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "认门入座",
+      "scene": "入口到镜前",
+      "shot_type": "中景",
+      "camera": "跟随",
+      "action": "阿彩进门，手里还亮着手机色卡",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "我想要这个颜色",
+          "eager"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "先看旧发",
+      "scene": "镜前近景",
+      "shot_type": "近景",
+      "camera": "固定",
+      "action": "林师拨开头发，看发尾和底色",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "我先看你现在的底色",
+          "calm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "给出调整",
+      "scene": "镜前中景",
+      "shot_type": "中近景",
+      "camera": "轻移",
+      "action": "林师把色卡和真发并在一起比",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "那能接近吗",
+          "asking"
+        ]
+      ]
+    },
+    {
+      "id": "shot_04",
+      "purpose": "客人接受",
+      "scene": "镜前",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "阿彩收起手机，点头",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "先做能维持的",
+          "sure"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "入口",
+    "镜前座位",
+    "能看清发色的光线"
+  ],
+  "adapt_notes": "不要承诺与图片完全一致。染护项目和禁忌以该店确认口径为准。",
+  "dialogue_preview": "我想要这个颜色 / 我先看你现在的底色",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 4
+}

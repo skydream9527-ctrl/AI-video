@@ -1,0 +1,107 @@
+{
+  "id": "insp_07",
+  "title": "券快过期才想起",
+  "industry": "洗浴SPA",
+  "template": "hook_first",
+  "hook": "抽屉里翻出一张快到期的体验券",
+  "plot_summary": "客人以为过期就作废，到店一问才知道规则比想象宽。她把原本要放弃的晚上，改成去泡一会儿。",
+  "selling_point_kind": "decision_reason",
+  "selling_point_hint": "到店前需要核实的有效期或退改规则",
+  "audience": "手里有券却一直没去的人",
+  "structure": "误会澄清",
+  "relationship": "顾客与前台",
+  "emotion": "懊恼到松一口气",
+  "ending": "客人把券收好，当晚就改了行程",
+  "difficulty": "中",
+  "duration": 34,
+  "pacing_preset": "vlog_standard",
+  "edit_style": "drama",
+  "tags": [
+    "体验券",
+    "规则",
+    "误会",
+    "前台"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "阿真",
+      "role": "翻出旧券的客人",
+      "personality": "容易先放弃",
+      "speech": "自言自语再提问"
+    },
+    {
+      "id": "B",
+      "name": "小吴",
+      "role": "前台店员",
+      "personality": "清楚规则",
+      "speech": "短句说明"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "翻出旧券",
+      "scene": "家里桌面，后接到店",
+      "shot_type": "近景",
+      "camera": "固定",
+      "action": "阿真看着券角的日期，叹了口气",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "是不是已经废了",
+          "upset"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "到店核对",
+      "scene": "前台，背景无价目文字特写",
+      "shot_type": "中景",
+      "camera": "缓推",
+      "action": "阿真把券放到台面，小吴核对后点头",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "我先帮你看规则",
+          "calm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "误会解开",
+      "scene": "前台侧面",
+      "shot_type": "中近景",
+      "camera": "固定",
+      "action": "阿真肩膀松下来，把晚上行程划掉",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "那我今晚就来",
+          "relieved"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "可拍的前台或接待处",
+    "能表现到店动作的入口或大厅"
+  ],
+  "adapt_notes": "有效期、退改、过期规则必须来自该店已确认事实。没有依据就删掉规则承诺，只保留到店体验。",
+  "dialogue_preview": "是不是已经废了 / 我先帮你看规则",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

@@ -1,0 +1,109 @@
+{
+  "id": "insp_26",
+  "title": "小朋友自己选酸奶",
+  "industry": "零售便利",
+  "template": "storefront_progressive",
+  "hook": "孩子进门先认冷柜，家长只负责跟上",
+  "plot_summary": "家长带孩子进店，孩子自己找到常喝的酸奶。店员蹲下来确认口味，家长在旁边完成结账。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "家庭顾客能快速找到的日常商品",
+  "audience": "带孩子的家长",
+  "structure": "孩子带路，家长收尾",
+  "relationship": "家长与孩子",
+  "emotion": "催促到放心",
+  "ending": "孩子抱着酸奶出门，家长把袋子换到自己手里",
+  "difficulty": "中",
+  "duration": 32,
+  "pacing_preset": "vlog_standard",
+  "edit_style": "vlog",
+  "tags": [
+    "亲子",
+    "冷柜",
+    "日常",
+    "门店"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "小豆",
+      "role": "自己选酸奶的孩子",
+      "personality": "目标明确",
+      "speech": "句子短"
+    },
+    {
+      "id": "B",
+      "name": "豆妈",
+      "role": "跟上的家长",
+      "personality": "先催后放",
+      "speech": "轻声提醒"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "进门认路",
+      "scene": "入口到冷柜",
+      "shot_type": "中景",
+      "camera": "跟随",
+      "action": "小豆径直走向冷柜，豆妈跟上",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "拿了就走，别的不买",
+          "reminding"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "自己选到",
+      "scene": "冷柜前",
+      "shot_type": "近景",
+      "camera": "固定",
+      "action": "小豆拉开柜门，拿出一瓶酸奶",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "就是这个",
+          "sure"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "结账出门",
+      "scene": "收银台到门口",
+      "shot_type": "中景",
+      "camera": "跟随",
+      "action": "豆妈结账，把袋子换到自己手里",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "好，回家喝",
+          "warm"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "入口",
+    "冷柜",
+    "收银台"
+  ],
+  "adapt_notes": "儿童出镜需符合拍摄授权。商品换成该店真实在售品。",
+  "dialogue_preview": "拿了就走，别的不买 / 就是这个",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

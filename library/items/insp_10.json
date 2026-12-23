@@ -1,0 +1,109 @@
+{
+  "id": "insp_10",
+  "title": "雨停了再走",
+  "industry": "餐饮咖啡",
+  "template": "ambient_showcase",
+  "hook": "雨点打在窗上，杯沿的热气比催促更清楚",
+  "plot_summary": "两人躲雨进店，本想站一会儿就走。热饮放下后，他们改口等雨小一点。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "可停留避雨的室内座位与热饮",
+  "audience": "路过避雨的客人",
+  "structure": "天气推动停留",
+  "relationship": "朋友",
+  "emotion": "匆忙到愿意等",
+  "ending": "雨还在下，两人把椅子又拉近一点",
+  "difficulty": "低",
+  "duration": 28,
+  "pacing_preset": "ambient_chill",
+  "edit_style": "ambient",
+  "tags": [
+    "雨天",
+    "热饮",
+    "窗边",
+    "停留"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "小雨",
+      "role": "躲雨进店的人",
+      "personality": "怕迟到",
+      "speech": "先看门外"
+    },
+    {
+      "id": "B",
+      "name": "阿茶",
+      "role": "同行朋友",
+      "personality": "更愿意停",
+      "speech": "轻声提议"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "雨声引入",
+      "scene": "临街窗边",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "小雨抖了抖伞，看向门外雨线",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "雨小一点就走",
+          "hurried"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "热饮放下",
+      "scene": "窗边桌面",
+      "shot_type": "近景",
+      "camera": "缓推",
+      "action": "两杯热饮放下，雾气贴着杯壁",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "先暖一下手",
+          "soft"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "改口等待",
+      "scene": "窗边双人座",
+      "shot_type": "中近景",
+      "camera": "轻移",
+      "action": "小雨把伞靠到墙边，不再盯着门外",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "那就等雨停",
+          "relaxed"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "临街窗",
+    "可坐的室内座位",
+    "热饮"
+  ],
+  "adapt_notes": "只拍该店真实窗景和饮品。不要写未确认的甜品或优惠。",
+  "dialogue_preview": "雨小一点就走 / 那就等雨停",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

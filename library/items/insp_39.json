@@ -1,0 +1,109 @@
+{
+  "id": "insp_39",
+  "title": "民宿厨房煮一碗面",
+  "industry": "酒店民宿",
+  "template": "hook_first",
+  "hook": "外面还在下雨，两人决定不出去，就在厨房煮面",
+  "plot_summary": "原计划出门吃饭的旅客被雨留下。民宿厨房能用，他们煮了一碗热面，行程改成在屋里待着。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "住客可使用的厨房或简易烹饪空间",
+  "audience": "住民宿的结伴旅客",
+  "structure": "计划被天气改写",
+  "relationship": "朋友",
+  "emotion": "扫兴到自在",
+  "ending": "两人端着碗坐到桌边，雨还在下也没关系",
+  "difficulty": "中",
+  "duration": 32,
+  "pacing_preset": "ambient_chill",
+  "edit_style": "ambient",
+  "tags": [
+    "厨房",
+    "雨天",
+    "民宿",
+    "热面"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "小厨",
+      "role": "会煮面的旅客",
+      "personality": "随遇而安",
+      "speech": "先提议留下"
+    },
+    {
+      "id": "B",
+      "name": "阿宅",
+      "role": "本想出门的同伴",
+      "personality": "怕麻烦",
+      "speech": "先抱怨再接受"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "雨把计划打断",
+      "scene": "民宿窗边",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "阿宅看着门外的雨，外套还没脱",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "还出不出门吃饭",
+          "hesitant"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "厨房煮面",
+      "scene": "民宿厨房",
+      "shot_type": "近景",
+      "camera": "缓推",
+      "action": "小厨下面，热气升起来",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "这儿能煮，先吃热的",
+          "warm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "改在屋里待",
+      "scene": "餐桌",
+      "shot_type": "中近景",
+      "camera": "固定",
+      "action": "两人端碗坐下，外套挂到椅背",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "那今晚不出门了",
+          "relaxed"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "可使用的厨房",
+    "餐桌",
+    "能看见天气的窗"
+  ],
+  "adapt_notes": "只有该店确认住客可用厨房时使用。不要写未确认的厨具清单。",
+  "dialogue_preview": "还出不出门吃饭 / 这儿能煮，先吃热的",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

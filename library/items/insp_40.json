@@ -1,0 +1,108 @@
+{
+  "id": "insp_40",
+  "title": "保养前先听异响",
+  "industry": "汽车服务",
+  "template": "hook_first",
+  "hook": "车主进店第一句：先别换件，你先听这声音",
+  "plot_summary": "车主担心被直接推销更换。技师先绕车听异响、看轮胎，再说明检查结果。车主这才同意做已确认的保养项目。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "先检查再说明的保养或检修流程",
+  "audience": "对维修不放心的车主",
+  "structure": "防备被检查过程打消",
+  "relationship": "车主与技师",
+  "emotion": "怀疑到愿意听完",
+  "ending": "车主把钥匙留下，说按检查结果来",
+  "difficulty": "中",
+  "duration": 36,
+  "pacing_preset": "vlog_standard",
+  "edit_style": "vlog",
+  "tags": [
+    "保养",
+    "检查",
+    "车主",
+    "技师"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "车主老金",
+      "role": "不放心的车主",
+      "personality": "先防推销",
+      "speech": "要求先检查"
+    },
+    {
+      "id": "B",
+      "name": "技师阿武",
+      "role": "维修技师",
+      "personality": "先看再讲",
+      "speech": "短句说明"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "先立边界",
+      "scene": "工位旁",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "老金把钥匙攥在手里，先把话说清",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "先别换件，你先听",
+          "wary"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "绕车检查",
+      "scene": "车辆侧面与轮胎",
+      "shot_type": "近景",
+      "camera": "跟随",
+      "action": "阿武蹲下看轮胎，侧耳听异响",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "我先检查，再告诉你",
+          "calm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "车主同意",
+      "scene": "工位旁",
+      "shot_type": "中近景",
+      "camera": "固定",
+      "action": "老金把钥匙放下，点头",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "按检查结果来",
+          "convinced"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "维修工位",
+    "可绕车检查的空间"
+  ],
+  "adapt_notes": "检查项目和更换建议必须真实。不要恐吓式描述故障，不要编造价格。",
+  "dialogue_preview": "先别换件，你先听 / 我先检查，再告诉你",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

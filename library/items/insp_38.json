@@ -1,0 +1,108 @@
+{
+  "id": "insp_38",
+  "title": "前台只问睡得如何",
+  "industry": "酒店民宿",
+  "template": "hook_first",
+  "hook": "退房时前台没有先报价，只问夜里睡得如何",
+  "plot_summary": "旅客原本准备赶路。前台的一句询问让她停下来，说房间很安静。她把钥匙放下，没有抱怨行程。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "入住后可感知的安静或休息质量",
+  "audience": "短住后离开的旅客",
+  "structure": "离开前的一句实话",
+  "relationship": "旅客与前台",
+  "emotion": "匆忙到愿意停一下",
+  "ending": "旅客把钥匙放下，说下次还订这间",
+  "difficulty": "低",
+  "duration": 26,
+  "pacing_preset": "vlog_standard",
+  "edit_style": "vlog",
+  "tags": [
+    "退房",
+    "前台",
+    "安静",
+    "休息"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "归客",
+      "role": "准备离开的旅客",
+      "personality": "赶路",
+      "speech": "先看时间"
+    },
+    {
+      "id": "B",
+      "name": "前台",
+      "role": "前台店员",
+      "personality": "温和",
+      "speech": "先问体验"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "匆忙退房",
+      "scene": "前台",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "归客把钥匙放到台面，还看着手机",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "我赶时间，先退房",
+          "hurried"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "先问休息",
+      "scene": "前台近景",
+      "shot_type": "近景",
+      "camera": "固定",
+      "action": "前台接过钥匙，先问夜里休息",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "夜里睡得还好吗",
+          "warm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "实话留下",
+      "scene": "前台",
+      "shot_type": "中近景",
+      "camera": "固定",
+      "action": "归客停顿一下，点头",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "挺安静的，下次还来",
+          "sincere"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "前台",
+    "可放下钥匙或房卡的台面"
+  ],
+  "adapt_notes": "安静程度必须能被该店事实支撑。不要写未确认的隔音等级。",
+  "dialogue_preview": "我赶时间，先退房 / 夜里睡得还好吗",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

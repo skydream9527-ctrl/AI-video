@@ -1,0 +1,108 @@
+{
+  "id": "insp_14",
+  "title": "两个人只点一份",
+  "industry": "餐饮咖啡",
+  "template": "ip_series",
+  "hook": "系列搭档又来了，这次为了一份甜品吵起来",
+  "plot_summary": "阿夏想分享，阿北想独享。店员把甜品放到中间，两人最后还是一人一勺，并约好下次换口味。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "适合分享的招牌单品",
+  "audience": "喜欢看固定搭档拌嘴的观众",
+  "structure": "争抢变成共享",
+  "relationship": "系列搭档",
+  "emotion": "较劲到和解",
+  "ending": "空碟推到中间，两人同时伸手又同时收回",
+  "difficulty": "中",
+  "duration": 34,
+  "pacing_preset": "comedy_fast",
+  "edit_style": "comedy",
+  "tags": [
+    "系列",
+    "分享",
+    "甜品",
+    "拌嘴"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "阿夏",
+      "role": "想分享的搭档",
+      "personality": "外向",
+      "speech": "爱起哄"
+    },
+    {
+      "id": "B",
+      "name": "阿北",
+      "role": "想独享的搭档",
+      "personality": "嘴硬",
+      "speech": "短句拒绝"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "先吵起来",
+      "scene": "店内双人桌",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "阿北护住菜单，阿夏伸手去抢",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "这次我自己吃",
+          "stubborn"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "甜品上桌",
+      "scene": "桌面近景",
+      "shot_type": "近景",
+      "camera": "缓推",
+      "action": "店员把甜品放到两人中间",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "就一勺，真的",
+          "pleading"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "还是分享了",
+      "scene": "双人桌",
+      "shot_type": "中近景",
+      "camera": "固定",
+      "action": "阿北把勺子转过去，自己先笑了",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "下回换你请",
+          "teasing"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "双人桌",
+    "可辨认的招牌单品"
+  ],
+  "adapt_notes": "单品必须换成该店真实产品。系列角色服装跨集保持一致。",
+  "dialogue_preview": "这次我自己吃 / 就一勺，真的",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

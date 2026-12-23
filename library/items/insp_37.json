@@ -1,0 +1,107 @@
+{
+  "id": "insp_37",
+  "title": "窗边的早晨光",
+  "industry": "酒店民宿",
+  "template": "ambient_showcase",
+  "hook": "窗帘拉开一条缝，房间先亮起来",
+  "plot_summary": "旅客醒来后没有立刻看手机。她拉开窗帘，同伴还在赖床，两人决定先把这点光用完。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "客房采光或窗边停留空间",
+  "audience": "住店过夜的旅客",
+  "structure": "醒来后的停留",
+  "relationship": "同行旅客",
+  "emotion": "惺忪到清醒",
+  "ending": "两人靠在窗边，没有马上收拾行李",
+  "difficulty": "低",
+  "duration": 28,
+  "pacing_preset": "ambient_chill",
+  "edit_style": "ambient",
+  "tags": [
+    "早晨",
+    "窗光",
+    "客房",
+    "停留"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "早早",
+      "role": "先醒的旅客",
+      "personality": "轻手轻脚",
+      "speech": "小声"
+    },
+    {
+      "id": "B",
+      "name": "懒懒",
+      "role": "还在赖床的同伴",
+      "personality": "慢热",
+      "speech": "含糊回应"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "拉开窗帘",
+      "scene": "客房窗边",
+      "shot_type": "中景",
+      "camera": "缓推",
+      "action": "早早拉开窗帘，光落到床尾",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "先别急着看手机",
+          "soft"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "同伴醒来",
+      "scene": "床边",
+      "shot_type": "近景",
+      "camera": "固定",
+      "action": "懒懒坐起，眯着眼看向窗",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "再躺一分钟",
+          "sleepy"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "窗边停留",
+      "scene": "窗边",
+      "shot_type": "中近景",
+      "camera": "轻移",
+      "action": "两人靠在窗边，行李还没收",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "这点光先用完",
+          "warm"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "有窗的客房",
+    "床铺"
+  ],
+  "adapt_notes": "窗景必须来自该店实拍，不能生成未确认的地标。",
+  "dialogue_preview": "先别急着看手机 / 这点光先用完",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

@@ -1,0 +1,107 @@
+{
+  "id": "insp_27",
+  "title": "临期标签被问清楚",
+  "industry": "零售便利",
+  "template": "hook_first",
+  "hook": "客人拿起商品先看日期，店员主动把规则讲明白",
+  "plot_summary": "客人担心买到临期却说不清。店员指出日期位置，并说明该店已确认的处理方式。客人这才放进篮子。",
+  "selling_point_kind": "decision_reason",
+  "selling_point_hint": "需要当场核实的日期或售后规则",
+  "audience": "在意日期的谨慎顾客",
+  "structure": "疑虑被当面澄清",
+  "relationship": "顾客与店员",
+  "emotion": "怀疑到放心",
+  "ending": "客人把商品放进篮子，继续往前走",
+  "difficulty": "中",
+  "duration": 30,
+  "pacing_preset": "vlog_standard",
+  "edit_style": "vlog",
+  "tags": [
+    "日期",
+    "规则",
+    "谨慎",
+    "店员"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "严姐",
+      "role": "先看日期的客人",
+      "personality": "谨慎",
+      "speech": "问得具体"
+    },
+    {
+      "id": "B",
+      "name": "小陈",
+      "role": "店员",
+      "personality": "清楚规则",
+      "speech": "指给对方看"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "先看日期",
+      "scene": "货架前",
+      "shot_type": "近景",
+      "camera": "固定",
+      "action": "严姐把商品转过来找日期",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "这个日期怎么看",
+          "cautious"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "当面指出",
+      "scene": "货架前近景",
+      "shot_type": "近景",
+      "camera": "缓推",
+      "action": "小陈指给她看日期位置",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "日期在这儿，我帮你看",
+          "calm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "放进篮子",
+      "scene": "通道",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "严姐点头，把商品放进篮子",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "那就这个",
+          "relieved"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "货架",
+    "能看清包装日期的近景"
+  ],
+  "adapt_notes": "临期处理和退换只能使用该店已确认规则。没有依据就只保留帮客人查看日期。",
+  "dialogue_preview": "这个日期怎么看 / 日期在这儿，我帮你看",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

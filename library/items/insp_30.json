@@ -1,0 +1,107 @@
+{
+  "id": "insp_30",
+  "title": "团课最后一排",
+  "industry": "健身运动",
+  "template": "hook_first",
+  "hook": "第一次上团课的人躲在最后一排，还是被节奏带上了",
+  "plot_summary": "怕跟不上的人站在最后。教练没有点名批评，只把动作拆慢。课程结束时，她已经能跟上最后一个八拍。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "可跟随的团课或集体训练",
+  "audience": "第一次上团课的人",
+  "structure": "躲藏到跟上",
+  "relationship": "学员与教练",
+  "emotion": "紧张到跟上",
+  "ending": "她擦了擦汗，问下次还是这个时间吗",
+  "difficulty": "中",
+  "duration": 36,
+  "pacing_preset": "vlog_standard",
+  "edit_style": "vlog",
+  "tags": [
+    "团课",
+    "新人",
+    "节奏",
+    "跟上"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "小跟",
+      "role": "第一次上团课的人",
+      "personality": "怕出错",
+      "speech": "小声"
+    },
+    {
+      "id": "B",
+      "name": "课教练",
+      "role": "团课教练",
+      "personality": "清楚节奏",
+      "speech": "口令短"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "躲到后排",
+      "scene": "团课教室后排",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "小跟站到最后，先看别人怎么动",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "我在后面跟着就行",
+          "nervous"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "动作拆慢",
+      "scene": "教室中景",
+      "shot_type": "中景",
+      "camera": "轻移",
+      "action": "教练放慢口令，回头看后排",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "先跟这个节奏",
+          "clear"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "跟上收尾",
+      "scene": "教室后排",
+      "shot_type": "中近景",
+      "camera": "固定",
+      "action": "小跟完成最后一个动作，笑了一下",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "下次还是这节吗",
+          "hopeful"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "团课教室或开阔训练区"
+  ],
+  "adapt_notes": "课程名称和时间以该店已确认课表为准。画面人数按实际拍摄控制，避免生成多余路人。",
+  "dialogue_preview": "我在后面跟着就行 / 先跟这个节奏",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

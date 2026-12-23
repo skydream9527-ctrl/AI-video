@@ -1,0 +1,128 @@
+{
+  "id": "insp_03",
+  "title": "外星人先认浴池",
+  "industry": "洗浴SPA",
+  "template": "ip_series",
+  "hook": "外星来客指着热气问：这是地球的云吗",
+  "plot_summary": "阿星把浴池蒸汽当成天气现象。懂行老客带他先看池、再进护理房，用短句把体验顺序讲清楚。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "先入浴、再体验护理的到店顺序",
+  "audience": "喜欢系列角色的短视频观众",
+  "structure": "外行提问，内行带路",
+  "relationship": "系列搭档",
+  "emotion": "好奇到明白",
+  "ending": "阿星学着把毛巾搭上肩，说明天还想来",
+  "difficulty": "高",
+  "duration": 38,
+  "pacing_preset": "comedy_fast",
+  "edit_style": "comedy",
+  "tags": [
+    "系列",
+    "外星人",
+    "带路",
+    "浴池"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "阿星",
+      "role": "外星来客",
+      "personality": "好奇，爱乱比",
+      "speech": "问得很直"
+    },
+    {
+      "id": "B",
+      "name": "老周",
+      "role": "懂行老客",
+      "personality": "底气足",
+      "speech": "短句作答"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "角色钩子",
+      "scene": "浴池边蒸汽中",
+      "shot_type": "中近景",
+      "camera": "轻推",
+      "action": "阿星伸手试探热气，触角轻晃",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "这是地球的云吗",
+          "curious"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "讲清顺序",
+      "scene": "浴池台阶",
+      "shot_type": "中景",
+      "camera": "跟随",
+      "action": "老周指向池水，再指向内侧通道",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "先泡开，再去做",
+          "sure"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "进入护理",
+      "scene": "暖木护理房",
+      "shot_type": "中景",
+      "camera": "缓移",
+      "action": "阿星趴上浅色床，仍忍不住提问",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "按完会不会飞",
+          "playful"
+        ]
+      ]
+    },
+    {
+      "id": "shot_04",
+      "purpose": "系列收尾",
+      "scene": "休息区座位",
+      "shot_type": "中近景",
+      "camera": "固定",
+      "action": "阿星把毛巾搭上肩，学老周靠着",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "明天你还来",
+          "teasing"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "浴池",
+    "护理房",
+    "休息座位"
+  ],
+  "adapt_notes": "奇幻特征只保留一处，并落在真实浴场空间。角色服装跨镜保持一致。店名不进生成画面。",
+  "dialogue_preview": "这是地球的云吗 / 先泡开，再去做",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 4
+}

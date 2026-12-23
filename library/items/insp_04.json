@@ -1,0 +1,128 @@
+{
+  "id": "insp_04",
+  "title": "门头之后才进热气",
+  "industry": "洗浴SPA",
+  "template": "storefront_progressive",
+  "hook": "先认门，再看见里面的热气和池水",
+  "plot_summary": "探店的人从入口推进，先交代门面和第一层空间，再走到浴池边。卖点跟着动线出现，不在开头报完。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "可被实拍证明的入口、浴池与室内动线",
+  "audience": "还没来过、需要认路的新客",
+  "structure": "由外到内递进",
+  "relationship": "探店者与同伴",
+  "emotion": "陌生到踏实",
+  "ending": "同伴说先泡一会儿，尾卡再给出到店提示",
+  "difficulty": "中",
+  "duration": 40,
+  "pacing_preset": "vlog_standard",
+  "edit_style": "vlog",
+  "tags": [
+    "门头",
+    "递进",
+    "探店",
+    "认路"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "小满",
+      "role": "第一次来的探店者",
+      "personality": "边走边确认",
+      "speech": "对同伴说话"
+    },
+    {
+      "id": "B",
+      "name": "老周",
+      "role": "来过的同伴",
+      "personality": "熟门熟路",
+      "speech": "短句指路"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "认门",
+      "scene": "入口门框，避开招牌文字",
+      "shot_type": "全景转中景",
+      "camera": "推进",
+      "action": "两人停在门框内，先看清入口",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "是从这儿进吗",
+          "asking"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "第一层空间",
+      "scene": "进门后的过渡区",
+      "shot_type": "全景",
+      "camera": "缓移",
+      "action": "镜头带过地面和灯光，人物走入画面",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "先进来再换鞋",
+          "calm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "看见浴池",
+      "scene": "浴池全景",
+      "shot_type": "全景转中景",
+      "camera": "横移",
+      "action": "小满停在池边，热气从水面起来",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "原来池在这儿",
+          "surprised"
+        ]
+      ]
+    },
+    {
+      "id": "shot_04",
+      "purpose": "落到体验",
+      "scene": "池边",
+      "shot_type": "中近景",
+      "camera": "固定",
+      "action": "老周把毛巾递给小满",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "先泡一会儿",
+          "warm"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "无字或可避开文字的入口",
+    "进门过渡区",
+    "浴池"
+  ],
+  "adapt_notes": "含店名的门头只可用于实拍片头或尾卡，不送进生成画面。动线必须跟该店真实空间一致。",
+  "dialogue_preview": "是从这儿进吗 / 原来池在这儿",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 4
+}

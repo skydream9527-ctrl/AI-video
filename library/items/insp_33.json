@@ -1,0 +1,107 @@
+{
+  "id": "insp_33",
+  "title": "家长在门外看见成品",
+  "industry": "亲子教育",
+  "template": "ambient_showcase",
+  "hook": "下课铃还没响，家长先在门外看见孩子举起作品",
+  "plot_summary": "家长原本只打算接走。看见孩子主动展示作品后，她蹲下来听孩子讲完，没有立刻赶下一场。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "课堂结束后可被看见的作品或成果",
+  "audience": "接送孩子的家长",
+  "structure": "接送变成看见成果",
+  "relationship": "家长与孩子",
+  "emotion": "赶时间到愿意听完",
+  "ending": "家长把作品小心放进袋子，孩子还在讲最后一步",
+  "difficulty": "低",
+  "duration": 30,
+  "pacing_preset": "vlog_standard",
+  "edit_style": "vlog",
+  "tags": [
+    "作品",
+    "接送",
+    "家长",
+    "展示"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "小满",
+      "role": "下课的孩子",
+      "personality": "兴奋",
+      "speech": "急着展示"
+    },
+    {
+      "id": "B",
+      "name": "满妈",
+      "role": "接送的家长",
+      "personality": "本来赶时间",
+      "speech": "先催后听"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "门外等待",
+      "scene": "教室门外",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "满妈看了看时间，准备接走",
+      "cast": [
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "出来我们就走",
+          "hurried"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "作品举起",
+      "scene": "教室门口",
+      "shot_type": "近景",
+      "camera": "缓推",
+      "action": "小满举起作品，拉住妈妈的手",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "你看我做的",
+          "proud"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "蹲下听完",
+      "scene": "门外走廊",
+      "shot_type": "中近景",
+      "camera": "固定",
+      "action": "满妈蹲下，听孩子讲完",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "你讲，我听着",
+          "warm"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "教室门口",
+    "可展示的作品"
+  ],
+  "adapt_notes": "作品类型按该机构真实课程改写。儿童出镜需授权。",
+  "dialogue_preview": "出来我们就走 / 你看我做的",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

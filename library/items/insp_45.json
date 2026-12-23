@@ -1,0 +1,109 @@
+{
+  "id": "insp_45",
+  "title": "复诊的人自己报进度",
+  "industry": "诊所口腔",
+  "template": "hook_first",
+  "hook": "复诊的人进门就说：比上次能咬一点了",
+  "plot_summary": "复诊者主动描述变化。医护人员先核对上次记录，再做检查。双方只确认这次观察到的情况，不提前宣布结束。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "可复诊核对的连续接诊安排",
+  "audience": "按约定回来复诊的人",
+  "structure": "自我感受交给复查",
+  "relationship": "就诊者与医护人员",
+  "emotion": "忐忑到被认真核对",
+  "ending": "就诊者点头，把下次复诊时间记进手机",
+  "difficulty": "中",
+  "duration": 32,
+  "pacing_preset": "vlog_standard",
+  "edit_style": "vlog",
+  "tags": [
+    "复诊",
+    "核对",
+    "记录",
+    "口腔"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "复诊阿陈",
+      "role": "回来复查的人",
+      "personality": "想确认进展",
+      "speech": "先说感受"
+    },
+    {
+      "id": "B",
+      "name": "接诊医护",
+      "role": "医护人员",
+      "personality": "先核对记录",
+      "speech": "不急着下结论"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "主动报感受",
+      "scene": "诊室座位",
+      "shot_type": "中近景",
+      "camera": "固定",
+      "action": "阿陈坐下，先说自己的感觉",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "比上次能咬一点了",
+          "hopeful"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "先核对记录",
+      "scene": "诊桌",
+      "shot_type": "近景",
+      "camera": "固定",
+      "action": "医护人员翻开记录，再请对方上检查椅",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "我先对一下上次记录",
+          "calm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "记下下次",
+      "scene": "诊室",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "阿陈把时间记进手机，点头离开座位",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "那我按这个时间再来",
+          "steady"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "诊室",
+    "可核对记录的诊桌",
+    "检查椅"
+  ],
+  "adapt_notes": "复诊安排须真实存在。成片不得虚构康复结果或保证疗程结束。",
+  "dialogue_preview": "比上次能咬一点了 / 我先对一下上次记录",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

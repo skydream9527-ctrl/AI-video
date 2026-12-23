@@ -1,0 +1,108 @@
+{
+  "id": "insp_29",
+  "title": "教练先纠正站姿",
+  "industry": "健身运动",
+  "template": "ambient_showcase",
+  "hook": "新人一上来就想加重量，教练先让他空手站好",
+  "plot_summary": "新人急着证明自己。教练不让他立刻上重量，先纠正站姿和呼吸。做对之后，新人才被允许拿起轻重量。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "有人指导动作的训练服务",
+  "audience": "刚开始训练的新人",
+  "structure": "急于求成被纠正",
+  "relationship": "学员与教练",
+  "emotion": "逞强到踏实",
+  "ending": "新人按正确站姿完成一次，自己点头",
+  "difficulty": "中",
+  "duration": 34,
+  "pacing_preset": "vlog_standard",
+  "edit_style": "vlog",
+  "tags": [
+    "教练",
+    "站姿",
+    "新人",
+    "纠正"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "小猛",
+      "role": "急着加重量的新人",
+      "personality": "好胜",
+      "speech": "先问多重"
+    },
+    {
+      "id": "B",
+      "name": "陈教练",
+      "role": "教练",
+      "personality": "严格",
+      "speech": "先看动作"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "急着上重量",
+      "scene": "器械区",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "小猛伸手去拿更重的器械",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "这个重量我能行",
+          "eager"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "先空手纠正",
+      "scene": "训练垫",
+      "shot_type": "近景",
+      "camera": "缓推",
+      "action": "陈教练按住他的肩，纠正站姿",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "先空手，站稳再拿",
+          "firm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "做对一次",
+      "scene": "训练区",
+      "shot_type": "中近景",
+      "camera": "固定",
+      "action": "小猛按纠正后的姿势完成一次",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "这样腰不紧了",
+          "surprised"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "器械区",
+    "可纠正动作的训练空间"
+  ],
+  "adapt_notes": "不要展示危险动作。教练资质如未确认，角色只称现场指导人员。",
+  "dialogue_preview": "这个重量我能行 / 先空手，站稳再拿",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

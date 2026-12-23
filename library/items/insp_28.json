@@ -1,0 +1,108 @@
+{
+  "id": "insp_28",
+  "title": "今天只练十分钟",
+  "industry": "健身运动",
+  "template": "hook_first",
+  "hook": "进门时说只练十分钟，热身后却把外套挂上了",
+  "plot_summary": "下班后不想动的人被朋友拉来。十分钟热身结束，他自己加了一组，不再提立刻回家。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "可快速开始的训练空间或课程体验",
+  "audience": "下班后提不起劲的人",
+  "structure": "短目标被身体改写",
+  "relationship": "朋友",
+  "emotion": "抗拒到进入状态",
+  "ending": "他把计时器按掉，说再来一组",
+  "difficulty": "中",
+  "duration": 32,
+  "pacing_preset": "comedy_fast",
+  "edit_style": "comedy",
+  "tags": [
+    "下班",
+    "训练",
+    "朋友",
+    "反差"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "阿懒",
+      "role": "不想动的人",
+      "personality": "嘴上拒绝",
+      "speech": "先讲条件"
+    },
+    {
+      "id": "B",
+      "name": "教练朋友",
+      "role": "把人拉来的同伴",
+      "personality": "不硬逼",
+      "speech": "带着做"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "先讲条件",
+      "scene": "训练区入口",
+      "shot_type": "中景",
+      "camera": "固定",
+      "action": "阿懒还穿着外套，抬手比了个十",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "就练十分钟",
+          "reluctant"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "热身开始",
+      "scene": "训练垫或器械旁",
+      "shot_type": "中景",
+      "camera": "跟随",
+      "action": "两人做简单热身，阿懒呼吸变稳",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "先把身体叫醒",
+          "encouraging"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "自己加一组",
+      "scene": "训练区",
+      "shot_type": "中近景",
+      "camera": "固定",
+      "action": "阿懒把外套挂上，重新站好",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "再来一组",
+          "engaged"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "训练区",
+    "可辨认的器械或垫子"
+  ],
+  "adapt_notes": "器械和课程以该店实拍与已确认项目为准。不要承诺减重数字。",
+  "dialogue_preview": "就练十分钟 / 再来一组",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}

@@ -1,0 +1,108 @@
+{
+  "id": "insp_43",
+  "title": "候诊时先把话说完",
+  "industry": "诊所口腔",
+  "template": "hook_first",
+  "hook": "病人坐下就说：我先讲完，你再看",
+  "plot_summary": "紧张的就诊者怕被打断。医护人员让她把担心说完，再开始检查。检查后只说明已确认的观察，不夸大。",
+  "selling_point_kind": "product_feature",
+  "selling_point_hint": "先倾听再检查的接诊沟通",
+  "audience": "就诊前紧张的人",
+  "structure": "紧张被倾听缓解",
+  "relationship": "就诊者与医护人员",
+  "emotion": "紧张到能配合",
+  "ending": "就诊者躺上检查椅前，自己把包放到一边",
+  "difficulty": "中",
+  "duration": 34,
+  "pacing_preset": "vlog_standard",
+  "edit_style": "drama",
+  "tags": [
+    "候诊",
+    "倾听",
+    "紧张",
+    "沟通"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "阿诊",
+      "role": "紧张的就诊者",
+      "personality": "话多，怕被打断",
+      "speech": "先声明"
+    },
+    {
+      "id": "B",
+      "name": "林医护",
+      "role": "医护人员",
+      "personality": "耐心",
+      "speech": "先听完"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "先把话说完",
+      "scene": "诊室座位",
+      "shot_type": "中近景",
+      "camera": "固定",
+      "action": "阿诊坐着，双手握紧",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "我先讲完，你再看",
+          "nervous"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "被听完",
+      "scene": "诊室座位",
+      "shot_type": "近景",
+      "camera": "固定",
+      "action": "林医护点头，没有打断",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "B",
+          "你说，我听着",
+          "calm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "开始配合",
+      "scene": "检查椅旁",
+      "shot_type": "中景",
+      "camera": "缓推",
+      "action": "阿诊把包放下，坐上检查椅",
+      "cast": [
+        "A",
+        "B"
+      ],
+      "say": [
+        [
+          "A",
+          "那我配合你看",
+          "steadier"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "诊室或口腔检查区",
+    "检查椅"
+  ],
+  "adapt_notes": "禁止疗效、治愈率和恐吓。检查结论只能由真实接诊产生，成片不得虚构诊断。",
+  "dialogue_preview": "我先讲完，你再看 / 你说，我听着",
+  "schema": "ai-video-inspiration/v1",
+  "estimated_shots": 3
+}
