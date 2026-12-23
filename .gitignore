@@ -38,3 +38,9 @@ Desktop.ini
 **/06_剪映工程/素材包/
 **/02_剧情卡/候选/**/*.jpg
 *.conflict
+
+# 本地投稿和生成中的临时文件，入库后提交正式条目与索引
+/library/inbox/*
+!/library/inbox/README.md
+/library/.writer.lock
+/library/.render-*/

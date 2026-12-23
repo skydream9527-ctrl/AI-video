@@ -56,11 +56,12 @@
 <div class="page">
   <header>
     <h1>门店宣传灵感与素材库</h1>
-    <p class="lede">45 条可改写短视频灵感。每条含创意、角色、分镜和对话。落地前须绑定具体门店已确认的卖点与实拍。</p>
+    <p class="lede">共 45 条灵感，覆盖 9 个行业。改写前请核对本店已确认的卖点和实拍。</p>
   </header>
   <div class="toolbar">
-    <input id="q" type="search" placeholder="搜索标题、钩子、对白或标签">
-    <select id="industry"><option value="">全部行业</option><option value="洗浴SPA">洗浴SPA</option><option value="餐饮咖啡">餐饮咖啡</option><option value="美业美发">美业美发</option><option value="零售便利">零售便利</option><option value="健身运动">健身运动</option><option value="亲子教育">亲子教育</option><option value="酒店民宿">酒店民宿</option><option value="汽车服务">汽车服务</option><option value="诊所口腔">诊所口腔</option></select>
+    <input id="q" type="search" placeholder="搜索标题、台词、场景或投稿批号" aria-label="搜索灵感">
+    <select id="industry" aria-label="行业"><option value="">全部行业</option><option value="洗浴SPA">洗浴SPA</option><option value="餐饮咖啡">餐饮咖啡</option><option value="美业美发">美业美发</option><option value="零售便利">零售便利</option><option value="健身运动">健身运动</option><option value="亲子教育">亲子教育</option><option value="酒店民宿">酒店民宿</option><option value="汽车服务">汽车服务</option><option value="诊所口腔">诊所口腔</option></select>
+    <output id="matches" aria-live="polite"></output>
   </div>
   <div class="layout">
     <div class="list" id="list"></div>
@@ -84,12 +85,12 @@ function matches(item) {
   const industry = industryEl.value;
   if (industry && item.industry !== industry) return false;
   if (!q) return true;
-  const hay = [item.title, item.hook, item.plot_summary, item.dialogue_preview, item.industry, item.audience, ...(item.tags || [])].join(" ");
-  return hay.includes(q);
+  return JSON.stringify(item).toLowerCase().includes(q.toLowerCase());
 }
 
 function renderList() {
   const rows = ITEMS.filter(matches);
+  document.getElementById("matches").textContent = rows.length + " 条匹配";
   if (!rows.length) {
     listEl.innerHTML = '<p class="empty">没有符合条件的灵感。</p>';
     detailEl.innerHTML = '<p class="empty">换个行业或关键词再试。</p>';
@@ -105,6 +106,7 @@ function renderList() {
 }
 
 function renderDetail(item) {
+  const source = item.origin ? esc(item.origin.source) + " · " + esc(item.origin.batch_id) : "首批灵感";
   const cast = item.cast.map(person => `<tr><td>${esc(person.name)}</td><td>${esc(person.role)}</td><td>${esc(person.personality)}</td><td>${esc(person.speech)}</td></tr>`).join("");
   const shots = item.shots.map(shot => {
     const say = (shot.say || []).map(line => `${esc(line[0])}：${esc(line[1])}`).join("<br>") || "无对白";
@@ -112,7 +114,7 @@ function renderDetail(item) {
   }).join("");
   detailEl.innerHTML = `
     <h2>${esc(item.title)}</h2>
-    <div class="meta">${esc(item.id)} · ${esc(item.industry)} · ${esc(item.template)} · ${esc(item.duration)} 秒 · ${esc(item.audience)}</div>
+    <div class="meta">${esc(item.id)} · ${source} · ${esc(item.industry)} · ${esc(item.template)} · ${esc(item.duration)} 秒 · ${item.shots.length} 镜 · ${esc(item.audience)}</div>
     <div class="chips">${(item.tags || []).map(tag => `<span class="chip">${esc(tag)}</span>`).join("")}</div>
     <h3>创意</h3>
     <p><b>钩子：</b>${esc(item.hook)}</p>

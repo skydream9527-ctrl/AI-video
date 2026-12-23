@@ -6,24 +6,17 @@ import argparse
 import html
 import json
 import re
+from collections import Counter
+from contextlib import contextmanager
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from campaign_common import NARRATIVE_TEMPLATES, PACING_PRESETS
 
 ROOT = Path(__file__).resolve().parents[1]
 LIBRARY_DIR = ROOT / "library"
 SCHEMA = "ai-video-inspiration/v1"
-INDUSTRY_COUNTS = {
-    "洗浴SPA": 8,
-    "餐饮咖啡": 8,
-    "美业美发": 6,
-    "零售便利": 5,
-    "健身运动": 4,
-    "亲子教育": 4,
-    "酒店民宿": 4,
-    "汽车服务": 3,
-    "诊所口腔": 3,
-}
+ACTIONS = ("list", "show", "search", "render", "check", "preview", "import", "adapt")
 EDIT_STYLES = {"ambient", "comedy", "vlog", "drama", "product"}
 SELLING_KINDS = {"product_feature", "decision_reason"}
 FORBIDDEN_CLAIMS = (
@@ -75,55 +68,52 @@ CATALOG_FIELDS = (
     "tags",
     "selling_point_kind",
 )
-ID_RE = re.compile(r"insp_\d{2}$")
+ID_RE = re.compile(r"insp_(?:0[1-9]|[1-9][0-9]+)")
+BATCH_RE = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}")
 
 
 def _read_json(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8-sig"))
+    try:
+        return json.loads(path.read_text(encoding="utf-8-sig"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(
+            f"{path.name} 第 {exc.lineno} 行第 {exc.colno} 列 JSON 无效"
+        ) from exc
 
 
-def _write_json(path: Path, data) -> None:
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+def serialize(data) -> str:
+    return json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
 
 
-def _text_blob(item: dict) -> str:
-    parts = [
-        item.get("title", ""),
-        item.get("hook", ""),
-        item.get("plot_summary", ""),
-        item.get("selling_point_hint", ""),
-        item.get("ending", ""),
-        item.get("adapt_notes", ""),
-        item.get("dialogue_preview", ""),
-        " ".join(item.get("tags") or []),
-        " ".join(item.get("scene_needs") or []),
-    ]
-    for shot in item.get("shots") or []:
-        parts.extend(
-            [
-                shot.get("purpose", ""),
-                shot.get("scene", ""),
-                shot.get("action", ""),
-            ]
-        )
-        for line in shot.get("say") or []:
-            if len(line) >= 2:
-                parts.append(str(line[1]))
-    return "\n".join(str(p) for p in parts)
+def _text(value):
+    return isinstance(value, str) and bool(value.strip())
 
 
 def validate_item(item: dict, filename: str) -> None:
-    missing = [key for key in ITEM_FIELDS if not item.get(key) and item.get(key) != 0]
+    if not isinstance(item, dict):
+        raise ValueError(f"{filename} 应为单条 JSON 对象")
+    missing = [key for key in ITEM_FIELDS if key not in item]
     if missing:
         raise ValueError(f"{filename} 缺少 {', '.join(missing)}")
+    fields = {"duration", "estimated_shots", "tags", "scene_needs", "cast", "shots"}
+    for key in set(ITEM_FIELDS) - fields:
+        if not _text(item[key]):
+            raise ValueError(f"{filename} {key} 应是非空文本")
+    if "origin" in item:
+        origin = item["origin"]
+        if not isinstance(origin, dict) or not all(
+            isinstance(origin.get(k), str) and BATCH_RE.fullmatch(origin[k])
+            for k in ("source", "batch_id")
+        ):
+            raise ValueError(f"{filename} 来源或批号无效")
     if item["schema"] != SCHEMA:
         raise ValueError(f"{filename} schema 无效")
     if not ID_RE.fullmatch(item["id"]):
         raise ValueError(f"{filename} 创意 ID 不合法")
     if Path(filename).stem != item["id"]:
         raise ValueError(f"{filename} 与 id {item['id']} 不一致")
-    if item["industry"] not in INDUSTRY_COUNTS:
-        raise ValueError(f"{item['id']} 行业无效")
+    if item["industry"] != item["industry"].strip():
+        raise ValueError(f"{filename} 行业名称有多余空白")
     if item["template"] not in NARRATIVE_TEMPLATES:
         raise ValueError(f"{item['id']} 模板无效")
     if item["selling_point_kind"] not in SELLING_KINDS:
@@ -135,17 +125,20 @@ def validate_item(item: dict, filename: str) -> None:
     duration = item["duration"]
     if type(duration) not in (int, float) or not 25 <= duration <= 45:
         raise ValueError(f"{item['id']} 时长超范围")
-    if not isinstance(item["tags"], list) or not item["tags"]:
-        raise ValueError(f"{item['id']} 缺少标签")
-    if not isinstance(item["scene_needs"], list) or not item["scene_needs"]:
-        raise ValueError(f"{item['id']} 缺少场景需求")
+    for key in ("tags", "scene_needs"):
+        if (
+            not isinstance(item[key], list)
+            or not item[key]
+            or not all(map(_text, item[key]))
+        ):
+            raise ValueError(f"{filename} {key} 需要非空文本列表")
     cast = item["cast"]
     if not isinstance(cast, list) or not 1 <= len(cast) <= 3:
         raise ValueError(f"{item['id']} 角色数量须为 1～3")
     cast_ids = []
     for person in cast:
         for key in ("id", "name", "role", "personality", "speech"):
-            if not person.get(key):
+            if not isinstance(person, dict) or not _text(person.get(key)):
                 raise ValueError(f"{item['id']} 角色缺少 {key}")
         if person["id"] in cast_ids:
             raise ValueError(f"{item['id']} 角色 ID 重复")
@@ -153,11 +146,15 @@ def validate_item(item: dict, filename: str) -> None:
     shots = item["shots"]
     if not isinstance(shots, list) or not 3 <= len(shots) <= 5:
         raise ValueError(f"{item['id']} 分镜数量须为 3～5")
+    if type(item["estimated_shots"]) is not int or item["estimated_shots"] != len(
+        shots
+    ):
+        raise ValueError(f"{filename} estimated_shots 与实际镜数不符")
     shot_ids = set()
     spoken = False
     for shot in shots:
         for key in ("id", "purpose", "scene", "shot_type", "camera", "action"):
-            if not shot.get(key):
+            if not isinstance(shot, dict) or not _text(shot.get(key)):
                 raise ValueError(f"{item['id']} 分镜缺少 {key}")
         if shot["id"] in shot_ids:
             raise ValueError(f"{item['id']} 分镜 ID 重复")
@@ -166,17 +163,27 @@ def validate_item(item: dict, filename: str) -> None:
         lines = shot.get("say")
         if not isinstance(present, list) or not isinstance(lines, list):
             raise ValueError(f"{item['id']} {shot['id']} 出场或对白格式无效")
-        if set(present) - set(cast_ids):
-            raise ValueError(f"{item['id']} {shot['id']} 出场角色未登记")
+        if (
+            not all(map(_text, present))
+            or len(set(present)) != len(present)
+            or set(present) - set(cast_ids)
+        ):
+            raise ValueError(f"{item['id']} {shot['id']} 出场角色重复或未登记")
+        if len(lines) > 2:
+            raise ValueError(f"{item['id']} {shot['id']} 每镜至多两句")
         for line in lines:
-            if not isinstance(line, list) or len(line) < 2 or not line[0] or not line[1]:
+            if (
+                not isinstance(line, list)
+                or len(line) not in (2, 3)
+                or not all(map(_text, line))
+            ):
                 raise ValueError(f"{item['id']} {shot['id']} 对白格式无效")
             if line[0] not in present:
                 raise ValueError(f"{item['id']} {shot['id']} 说话人不在本镜出场名单")
             spoken = True
     if not spoken:
         raise ValueError(f"{item['id']} 至少要有一句角色对话")
-    blob = _text_blob(item)
+    blob = re.sub(r"\s+", "", json.dumps(item, ensure_ascii=False))
     hit = next((word for word in FORBIDDEN_CLAIMS if word in blob), None)
     if hit:
         raise ValueError(f"{item['id']} 含禁说口径：{hit}")
@@ -189,34 +196,36 @@ def load_items(folder: Path | None = None) -> list[dict]:
         raise ValueError(f"灵感库目录不存在: {items_dir}")
     items = []
     seen = set()
-    for path in sorted(items_dir.glob("insp_*.json")):
+    for path in sorted(items_dir.glob("*.json")):
         item = _read_json(path)
         validate_item(item, path.name)
         if item["id"] in seen:
             raise ValueError(f"重复的创意 ID {item['id']}")
         seen.add(item["id"])
         items.append(item)
-    return items
+    return sorted(items, key=lambda row: (len(row["id"]), row["id"]))
 
 
-def validate_library(items: list[dict] | None = None, folder: Path | None = None) -> list[dict]:
-    items = list(items if items is not None else load_items(folder))
-    if len(items) != 45:
-        raise ValueError(f"灵感库须正好 45 条，当前 {len(items)} 条")
-    expected = {f"insp_{i:02d}" for i in range(1, 46)}
-    got = {item["id"] for item in items}
-    if got != expected:
-        raise ValueError("灵感库 ID 须为 insp_01 至 insp_45")
-    counts = {name: 0 for name in INDUSTRY_COUNTS}
-    for item in items:
-        counts[item["industry"]] += 1
-    if counts != INDUSTRY_COUNTS:
-        raise ValueError(f"行业条数不符: {counts}")
-    return items
+def validate_library(
+    items: list[dict] | None = None, folder: Path | None = None
+) -> list[dict]:
+    if items is None:
+        return load_items(folder)
+    rows = list(items)
+    for item in rows:
+        validate_item(
+            item, f"{item.get('id')}.json" if isinstance(item, dict) else "item"
+        )
+    if len({item["id"] for item in rows}) != len(rows):
+        raise ValueError("重复的创意 ID")
+    return rows
 
 
 def catalog_rows(items: list[dict]) -> list[dict]:
-    return [{key: item[key] for key in CATALOG_FIELDS} for item in items]
+    return [
+        {key: item[key] for key in (*CATALOG_FIELDS, "origin") if key in item}
+        for item in items
+    ]
 
 
 def list_items(industry=None, template=None, folder: Path | None = None) -> list[dict]:
@@ -239,34 +248,62 @@ def show_item(item_id: str, folder: Path | None = None) -> dict:
     raise ValueError(f"找不到灵感 {item_id}")
 
 
-def search_items(query: str, folder: Path | None = None) -> list[dict]:
+def search_items(
+    query: str, folder: Path | None = None, industry=None, template=None
+) -> list[dict]:
     query = (query or "").strip()
     if not query:
         raise ValueError("搜索词不能为空")
-    items = validate_library(folder=folder)
-    hits = []
-    for item in items:
-        hay = " ".join(
-            [
-                item["title"],
-                item["hook"],
-                item["plot_summary"],
-                item["dialogue_preview"],
-                " ".join(item["tags"]),
-                item["industry"],
-                item["audience"],
-            ]
-        )
-        if query in hay:
-            hits.append({key: item[key] for key in CATALOG_FIELDS})
-    return hits
+    if template and template not in NARRATIVE_TEMPLATES:
+        raise ValueError(f"模板无效: {template}")
+    return catalog_rows(
+        [
+            item
+            for item in load_items(folder)
+            if (not industry or item["industry"] == industry)
+            and (not template or item["template"] == template)
+            and query.casefold() in json.dumps(item, ensure_ascii=False).casefold()
+        ]
+    )
+
+
+def adapt(item):
+    """Planning hints only. Store evidence, cast IDs, scoring and approvals remain local."""
+    from duration import fit
+    from jy_rounds import preset
+    from storyboard import DEFAULT_H3_SPEC
+
+    raw = len(item["shots"]) * DEFAULT_H3_SPEC["seconds"]
+    speed = PACING_PRESETS[item["pacing_preset"]]["factor"]
+    tail = preset(item["edit_style"])["tail"]
+    proposal = fit(raw, tail, item["duration"])
+    return {
+        "inspiration_id": item["id"],
+        "title": item["title"],
+        "industry": item["industry"],
+        "scene_needs": item["scene_needs"],
+        "selling_point_hint": item["selling_point_hint"],
+        "adapt_notes": item["adapt_notes"],
+        "multi_cast_shots": [s["id"] for s in item["shots"] if len(s["cast"]) > 1],
+        "target_sec": item["duration"],
+        "assumptions": {
+            "shot_sec": DEFAULT_H3_SPEC["seconds"],
+            "tail_sec": tail,
+            "opening_sec": 0,
+        },
+        "preset_sec": round(raw / speed + tail, 3),
+        "same_shots": proposal,
+        "review_shot_count": abs(proposal["delta_sec"]) > 1,
+    }
 
 
 def render_html(items: list[dict]) -> str:
-    payload = json.dumps(items, ensure_ascii=False)
+    payload = json.dumps(items, ensure_ascii=False, allow_nan=False).replace(
+        "<", r"\u003c"
+    )
     industries = "".join(
         f'<option value="{html.escape(name)}">{html.escape(name)}</option>'
-        for name in INDUSTRY_COUNTS
+        for name in dict.fromkeys(row["industry"] for row in items)
     )
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -326,11 +363,12 @@ def render_html(items: list[dict]) -> str:
 <div class="page">
   <header>
     <h1>门店宣传灵感与素材库</h1>
-    <p class="lede">45 条可改写短视频灵感。每条含创意、角色、分镜和对话。落地前须绑定具体门店已确认的卖点与实拍。</p>
+    <p class="lede">共 {len(items)} 条灵感，覆盖 {len(set(i["industry"] for i in items))} 个行业。改写前请核对本店已确认的卖点和实拍。</p>
   </header>
   <div class="toolbar">
-    <input id="q" type="search" placeholder="搜索标题、钩子、对白或标签">
-    <select id="industry"><option value="">全部行业</option>{industries}</select>
+    <input id="q" type="search" placeholder="搜索标题、台词、场景或投稿批号" aria-label="搜索灵感">
+    <select id="industry" aria-label="行业"><option value="">全部行业</option>{industries}</select>
+    <output id="matches" aria-live="polite"></output>
   </div>
   <div class="layout">
     <div class="list" id="list"></div>
@@ -354,12 +392,12 @@ function matches(item) {{
   const industry = industryEl.value;
   if (industry && item.industry !== industry) return false;
   if (!q) return true;
-  const hay = [item.title, item.hook, item.plot_summary, item.dialogue_preview, item.industry, item.audience, ...(item.tags || [])].join(" ");
-  return hay.includes(q);
+  return JSON.stringify(item).toLowerCase().includes(q.toLowerCase());
 }}
 
 function renderList() {{
   const rows = ITEMS.filter(matches);
+  document.getElementById("matches").textContent = rows.length + " 条匹配";
   if (!rows.length) {{
     listEl.innerHTML = '<p class="empty">没有符合条件的灵感。</p>';
     detailEl.innerHTML = '<p class="empty">换个行业或关键词再试。</p>';
@@ -375,6 +413,7 @@ function renderList() {{
 }}
 
 function renderDetail(item) {{
+  const source = item.origin ? esc(item.origin.source) + " · " + esc(item.origin.batch_id) : "首批灵感";
   const cast = item.cast.map(person => `<tr><td>${{esc(person.name)}}</td><td>${{esc(person.role)}}</td><td>${{esc(person.personality)}}</td><td>${{esc(person.speech)}}</td></tr>`).join("");
   const shots = item.shots.map(shot => {{
     const say = (shot.say || []).map(line => `${{esc(line[0])}}：${{esc(line[1])}}`).join("<br>") || "无对白";
@@ -382,7 +421,7 @@ function renderDetail(item) {{
   }}).join("");
   detailEl.innerHTML = `
     <h2>${{esc(item.title)}}</h2>
-    <div class="meta">${{esc(item.id)}} · ${{esc(item.industry)}} · ${{esc(item.template)}} · ${{esc(item.duration)}} 秒 · ${{esc(item.audience)}}</div>
+    <div class="meta">${{esc(item.id)}} · ${{source}} · ${{esc(item.industry)}} · ${{esc(item.template)}} · ${{esc(item.duration)}} 秒 · ${{item.shots.length}} 镜 · ${{esc(item.audience)}}</div>
     <div class="chips">${{(item.tags || []).map(tag => `<span class="chip">${{esc(tag)}}</span>`).join("")}}</div>
     <h3>创意</h3>
     <p><b>钩子：</b>${{esc(item.hook)}}</p>
@@ -413,45 +452,123 @@ renderList();
 """
 
 
-def render(folder: Path | None = None) -> dict:
-    folder = Path(folder or LIBRARY_DIR)
-    items = validate_library(folder=folder)
+def _outputs(items):
     catalog = {
         "schema": "ai-video-inspiration-catalog/v1",
         "count": len(items),
         "items": catalog_rows(items),
     }
-    _write_json(folder / "catalog.json", catalog)
-    (folder / "index.html").write_text(render_html(items), encoding="utf-8")
-    return {"count": len(items), "catalog": str(folder / "catalog.json"), "page": str(folder / "index.html")}
+    return {"catalog.json": serialize(catalog), "index.html": render_html(items)}
 
 
-def run(action: str, query: str | None = None, industry: str | None = None, template: str | None = None) -> dict:
+@contextmanager
+def writer(folder):
+    lock = folder / ".writer.lock"
+    try:
+        lock.touch(exist_ok=False)
+    except FileExistsError as exc:
+        raise ValueError(
+            "灵感库正在写入，待完成后重试。如有残留锁，请先核实没有在途写入"
+        ) from exc
+    try:
+        yield
+    finally:
+        lock.unlink(missing_ok=True)
+
+
+def publish(folder, items):
+    # Generate both files before replacing either, retaining the first for rollback.
+    outputs = _outputs(items)
+    with TemporaryDirectory(dir=folder, prefix=".render-") as tmp:
+        stage = Path(tmp)
+        for name, body in outputs.items():
+            (stage / name).write_bytes(body.encode("utf-8"))
+        catalog = folder / "catalog.json"
+        previous = catalog.read_bytes() if catalog.exists() else None
+        (stage / "catalog.json").replace(catalog)
+        try:
+            (stage / "index.html").replace(folder / "index.html")
+        except OSError:
+            if previous is None:
+                catalog.unlink()
+            else:
+                catalog.write_bytes(previous)
+            raise
+
+
+def render(folder: Path | None = None) -> dict:
+    folder = Path(folder or LIBRARY_DIR)
+    with writer(folder):
+        items = load_items(folder)
+        publish(folder, items)
+    return {
+        "count": len(items),
+        "catalog": str(folder / "catalog.json"),
+        "page": str(folder / "index.html"),
+    }
+
+
+def check(folder=None):
+    folder = Path(folder or LIBRARY_DIR)
+    items = load_items(folder)
+    for name, body in _outputs(items).items():
+        path = folder / name
+        if not path.is_file() or path.read_text(encoding="utf-8") != body:
+            raise ValueError(f"{name} 未同步，请运行 library render")
+    return {
+        "count": len(items),
+        "industries": dict(Counter(i["industry"] for i in items)),
+    }
+
+
+def run(
+    action: str,
+    query: str | None = None,
+    industry: str | None = None,
+    template: str | None = None,
+) -> dict:
+    if (industry or template) and action not in ("list", "search"):
+        raise ValueError("只有 list 和 search 支持行业或模板筛选")
+    if query and action in ("list", "check", "render"):
+        raise ValueError(f"{action} 不接收额外路径或参数")
     if action == "list":
         rows = list_items(industry=industry, template=template)
         return {"count": len(rows), "items": rows}
-    if action == "show":
+    if action in ("show", "adapt"):
         if not query:
-            raise ValueError("show 需要灵感 ID，例如 insp_01")
-        return show_item(query)
+            raise ValueError(f"{action} 需要灵感 ID，例如 insp_01")
+        item = show_item(query)
+        return item if action == "show" else adapt(item)
     if action == "search":
-        rows = search_items(query or "")
+        rows = search_items(query or "", industry=industry, template=template)
         return {"count": len(rows), "query": query, "items": rows}
     if action == "render":
         return render()
+    if action == "check":
+        return check()
+    if action in ("preview", "import"):
+        from library_intake import intake
+
+        if not query:
+            raise ValueError(f"{action} 需要投稿 JSON 文件路径")
+        return intake(Path(query), apply=action == "import")
     raise ValueError(f"未知库操作 {action}")
+
+
+def arguments(parser):
+    parser.add_argument("action", choices=ACTIONS)
+    parser.add_argument("query", nargs="?")
+    parser.add_argument("--industry")
+    parser.add_argument("--template")
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="检索或生成门店宣传灵感库")
-    parser.add_argument("action", choices=["list", "show", "search", "render"])
-    parser.add_argument("query", nargs="?")
-    parser.add_argument("--industry")
-    parser.add_argument("--template")
+    arguments(parser)
     args = parser.parse_args(argv)
     try:
         result = run(args.action, args.query, args.industry, args.template)
-    except ValueError as exc:
+    except (ValueError, OSError) as exc:
         print(json.dumps({"error": str(exc)}, ensure_ascii=False))
         return 2
     print(json.dumps(result, ensure_ascii=False, indent=2))

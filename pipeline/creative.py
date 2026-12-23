@@ -83,6 +83,7 @@ def rank(ideas, cfg, profile):
     }
     seen = set()
     ranked = []
+    sources = None
     for item in ideas:
         for k in (
             "id",
@@ -105,6 +106,14 @@ def rank(ideas, cfg, profile):
         if not re.fullmatch(r"[\w-]+", key) or key in seen:
             raise ValueError(f"重复或不合法的创意 ID {key}")
         seen.add(key)
+        if "inspiration_id" in item:
+            if sources is None:
+                import library
+
+                sources = {row["id"] for row in library.load_items()}
+            ref = item["inspiration_id"]
+            if not isinstance(ref, str) or ref not in sources:
+                raise ValueError(f"{key} 引用的灵感不存在，请核对 inspiration_id")
         if item.get("edit_style"):
             from jy_rounds import preset
 
@@ -186,6 +195,9 @@ def similarities(ideas):
         series = a.get("series") and a["series"] == b.get("series")
         fields = ("hook", "plot_summary", "dialogue_preview", "structure", "ending")
         reasons = [k for k in fields if similar(a.get(k), b.get(k))]
+        shared = a.get("inspiration_id") and a["inspiration_id"] == b.get("inspiration_id")
+        if shared:
+            reasons.append(f"同源 {a['inspiration_id']}")
         if not series and similar(a.get("relationship"), b.get("relationship")):
             reasons.append("relationship")
         if (
@@ -193,7 +205,7 @@ def similarities(ideas):
             and a["photo_refs"][0] == (b.get("photo_refs") or [None])[0]
         ):
             reasons.append("首图")
-        if len(reasons) > 1 or set(reasons).intersection(
+        if shared or len(reasons) > 1 or set(reasons).intersection(
             ("hook", "plot_summary", "dialogue_preview")
         ):
             hits.append(f"{a['id']} ↔ {b['id']} 同近项 {'、'.join(reasons)}")
@@ -236,12 +248,12 @@ def plan_campaign(folder: Path, ids=None):
     review = [
         "# 候选排序",
         "",
-        "| 编号 | 标题 | 分数 | 状态 | 理由 |",
-        "|---|---|---|---|---|",
+        "| 编号 | 灵感编号 | 标题 | 分数 | 状态 | 理由 |",
+        "|---|---|---|---|---|---|",
     ]
     for r in ranked:
         review.append(
-            f"| {r['id']} | {r['title']} | {r['score']} | {'备用' if r in backup else '正式'} | {r.get('rationale', '')} |"
+            f"| {r['id']} | {r.get('inspiration_id', '—')} | {r['title']} | {r['score']} | {'备用' if r in backup else '正式'} | {r.get('rationale', '')} |"
         )
     review.extend(["", "## 需人工复核的相似项", "", *similarities(selected)])
     md = [
@@ -252,12 +264,12 @@ def plan_campaign(folder: Path, ids=None):
         "",
         "照片拟用次数 " + "、".join(f"{k} ×{v}" for k, v in photos.items()),
         "",
-        "| 集 | 受众 | 时长 | 难度 | 角色关系 | 创意 |",
-        "|---|---|---|---|---|---|",
+        "| 集 | 受众 | 时长 | 难度 | 角色关系 | 创意 | 灵感编号 |",
+        "|---|---|---|---|---|---|---|",
     ]
     for r in selected:
         md.append(
-            f"| {r['id']} | {r['audience']} | {r['duration']}s | {r['difficulty']} | {r['relationship']} | {r['idea_id']} |"
+            f"| {r['id']} | {r['audience']} | {r['duration']}s | {r['difficulty']} | {r['relationship']} | {r['idea_id']} | {r.get('inspiration_id', '—')} |"
         )
     _save_json(target, data)
     (folder / "creative_review.md").write_text(

@@ -102,11 +102,10 @@ def parser():
     p.add_argument("root", type=Path)
     p.add_argument("--include-candidates", action="store_true")
     p.add_argument("--json", action="store_true")
-    p = sub.add_parser("library", help="检索或生成门店宣传灵感库")
-    p.add_argument("action", choices=["list", "show", "search", "render"])
-    p.add_argument("query", nargs="?")
-    p.add_argument("--industry")
-    p.add_argument("--template")
+    import library
+
+    p = sub.add_parser("library", help="检索、预览投稿、增量入库或生成浏览页")
+    library.arguments(p)
     p.add_argument("--json", action="store_true")
     return cli
 

@@ -2,7 +2,7 @@
 
 - [精简单集](episode-v2.json) 和 [角色](cast-character.json) 展示字段，使用前替换角色引用、门店事实和参考图路径。
 - [单条候选创意](idea.json) 可放入 creative_pool.json 的 ideas 数组。按目标条数补足不同创意。
-- [灵感与素材库](../library/README.md) 提供 45 条跨行业短视频灵感，含创意、分镜和对话。改写后再写入战役候选池。
+- [灵感与素材库](../library/README.md) 首批含 45 条跨行业灵感。用 [Grok 批次示例](grok_batch.json) 预览新投稿，改写后再写入战役候选池。
 
 - [单集回归输入](../视频项目/T01_回归样片/episode.json) 展示三种首帧模式。
 - [五条企划](../stores/顺风顺水休闲洗浴/campaigns/202612_动物来客5条/总企划表.md) 供参考，使用前重新核实素材、价格和条款。

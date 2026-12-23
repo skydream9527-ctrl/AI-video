@@ -67,6 +67,7 @@ def scaffold(folder, item):
             "title",
             "pilot",
             "idea_id",
+            "inspiration_id",
             "hook",
             "plot_summary",
             "cast_ids",

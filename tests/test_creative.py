@@ -44,6 +44,17 @@ class CreativeTest(unittest.TestCase):
         selected, backup = creative.select(ranked, cfg)
         self.assertEqual((len(selected), len(backup)), (20, 10))
         self.assertIn("B", [s["primary_selling_point"] for s in selected])
+        rows[0]["inspiration_id"] = "insp_01"
+        self.assertEqual(
+            next(r for r in creative.rank(rows, cfg, profile) if r["id"] == "i0")[
+                "inspiration_id"
+            ],
+            "insp_01",
+        )
+        rows[0]["inspiration_id"] = "missing"
+        with self.assertRaisesRegex(ValueError, "inspiration_id"):
+            creative.rank(rows, cfg, profile)
+        del rows[0]["inspiration_id"]
         rows[1]["scores"]["cost"] = 100
         with self.assertRaises(ValueError):
             creative.rank(rows, cfg, profile)
@@ -54,6 +65,11 @@ class CreativeTest(unittest.TestCase):
         report = creative.similarities([a, b])
         self.assertIn("hook", report[0])
         self.assertNotIn("relationship", report[0])
+        source = {"inspiration_id": "insp_01"}
+        self.assertIn(
+            "同源 insp_01",
+            creative.similarities([dict(source, id="a"), dict(source, id="b")])[0],
+        )
 
     def test_batches(self):
         from orchestrator import batches

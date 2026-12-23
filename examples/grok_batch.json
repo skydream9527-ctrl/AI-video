@@ -1,0 +1,39 @@
+{
+  "schema": "ai-video-inspiration-batch/v1",
+  "source": "Grok",
+  "batch_id": "sample_bookshop_01",
+  "items": [
+    {
+      "schema": "ai-video-inspiration/v1",
+      "title": "这页划不动",
+      "industry": "独立书店",
+      "template": "hook_first",
+      "hook": "下班后还在拇指上滑，面前却是一本纸书。",
+      "plot_summary": "她下意识在纸上划了一下，笑着停住。拿书走到阅读角，翻回第一页，把手机放进了包里。",
+      "selling_point_kind": "decision_reason",
+      "selling_point_hint": "选书后有安静的试读空间",
+      "audience": "通勤上班族",
+      "structure": "习惯动作引出反差",
+      "relationship": "独处",
+      "emotion": "急切到专注",
+      "ending": "手指停在书页中央，再轻轻翻页",
+      "difficulty": "低",
+      "duration": 32,
+      "estimated_shots": 3,
+      "pacing_preset": "ambient_chill",
+      "edit_style": "ambient",
+      "tags": ["试读", "下班", "独处"],
+      "cast": [
+        {"id": "A", "name": "小余", "role": "下班的读者", "personality": "急性子", "speech": "小声自嘲"}
+      ],
+      "shots": [
+        {"id": "shot_01", "purpose": "制造反差", "scene": "书架边", "shot_type": "近景", "camera": "固定", "action": "拇指在纸页上划了两次，手突然停住", "cast": ["A"], "say": [["A", "又想往上滑了", "playful"]]},
+        {"id": "shot_02", "purpose": "展示试读位置", "scene": "阅读角", "shot_type": "中景", "camera": "缓推", "action": "坐下把手机收进包里，身体往椅背靠", "cast": ["A"], "say": []},
+        {"id": "shot_03", "purpose": "回扣翻页动作", "scene": "阅读角", "shot_type": "特写", "camera": "固定", "action": "拇指停在书页中央，轻轻翻过一页", "cast": ["A"], "say": [["A", "这页慢慢看", "calm"]]}
+      ],
+      "scene_needs": ["可取书的书架", "实际开放的阅读座位"],
+      "adapt_notes": "核对门店试读政策和座位照片。书页不出现可辨认文字。",
+      "dialogue_preview": "又想往上滑了 / 这页慢慢看"
+    }
+  ]
+}

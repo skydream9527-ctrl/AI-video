@@ -70,7 +70,7 @@ pipeline/
   docs/                # 流程文档（剧情卡设定图工作流等）
   machine_profile.py   # 双机探测：GPU / Comfy 共享目录 / 剪映 runtime / 听写默认 CPU
   comfyui_nodes/       # 自定义 ComfyUI 节点（AIVideoH3MemoryBridge，12GB 与 24GB 都要装入 custom_nodes/）
-library/               # 45 条门店宣传灵感：创意、角色、分镜、对话；index.html 可浏览
+library/               # 跨店灵感库，inbox/ 接收新批次，items/ 存原文，index.html 可离线浏览
 docs/                  # 流程文档、架构设计、复盘与实机报告；日志原文按日期归入 执行日志原文_YYYYMMDD_*/
                        # V3 Windows 实机：Windows实机测试报告_V3_20261222.md、执行全过程日志_20261222_V3Windows实机.md、
                        # 执行日志原文_20261222_V3Windows实机/（51 份日志与过程脚本快照，不含生成媒体）
@@ -83,6 +83,8 @@ stores/<门店名>/       # 【v2.0 批量模式】store_profile.json + cast_bib
 ## 批量制作 15～20 条门店宣传片
 
 从 [Agent 作业手册](skills/ai-video-production/SKILL.md) 和 [批量命令指南](skills/ai-video-production/references/批量命令.md) 开始。进度和实机验收记录见 [开发计划](开发计划与进度.md)。
+
+持续补充创意可用 [Grok 投稿提示词](library/inbox/README.md) 和 [增量入库指南](library/README.md)。三条样片的复测见 [Windows 执行提示词](Windows执行提示词_20261223_三条样片复测.md)。
 
 1. 导入 N 张实拍照，Agent 对照原图标记用途、场景、文字与安全裁切，核实宣传事实。用户确认门店档案。
 2. 设定目标、受众、重点和时长。Agent 先查 `library/` 灵感库，再按该店事实改写并提交 1.5～2 倍候选。程序排序并提示相似项，用户审总企划和两条试片。
