@@ -1,0 +1,34 @@
+== 原件指纹（复制前） ==
+  73590fc9af90ce0b  视频项目\T01_回归样片_WindowsV3_20261222\project.json
+  eab3f970686eb9ae  视频项目\T01_回归样片_WindowsV3_20261222\episode.json
+  ed1e419f852a7c16  视频项目\T01_回归样片_WindowsV3_20261222\baseline.json
+  ca85c643d83af232  pipeline\_work\v3test\stores\顺风顺水休闲洗浴\cast_bible.json
+  9113accb7f2250ed  pipeline\_work\v3test\stores\顺风顺水休闲洗浴\approved_store.json
+  48bfe09b3eed4649  pipeline\_work\v3test\stores\顺风顺水休闲洗浴\campaigns\v3test20\approved_plan.json
+== 门店/企划副本 ==
+  pipeline\_work\v3test\stores\顺风顺水休闲洗浴 -> D:\video\pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴
+  文件 153 个 / 46.6 MB / 排除 5 项
+  排除: pipeline\_work\v3test\stores\顺风顺水休闲洗浴\campaigns\v3test20\.aiv-claims
+  排除: pipeline\_work\v3test\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\06_剪映工程
+  排除: pipeline\_work\v3test\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\07_交付
+  排除: pipeline\_work\v3test\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\06_剪映工程
+  排除: pipeline\_work\v3test\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\07_交付
+== T01 副本 ==
+  视频项目\T01_回归样片_WindowsV3_20261222 -> D:\video\pipeline\_work\accept_20261223_103358\isolated\视频项目\T01_回归样片_WindowsV3_20261223_R1
+  文件 56 个 / 23.5 MB / 排除 1 项
+  排除: 视频项目\T01_回归样片_WindowsV3_20261222\06_剪映工程
+== 结构核对 ==
+  T01 store_ref = ../../stores/顺风顺水休闲洗浴
+  解析到 = D:\video\pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴
+  与本次门店副本一致: True
+  门店角色库存在: True
+  两处 cast_bible sha256: 原 T01 门店=ca85c643d83af232 隔离门店=ca85c643d83af232
+  Gate 回执 approved_store.json 复制一致: True
+  Gate 回执 campaigns/v3test20/approved_plan.json 复制一致: True
+== 原件指纹（复制后） ==
+  73590fc9af90ce0b  视频项目\T01_回归样片_WindowsV3_20261222\project.json
+  eab3f970686eb9ae  视频项目\T01_回归样片_WindowsV3_20261222\episode.json
+  ed1e419f852a7c16  视频项目\T01_回归样片_WindowsV3_20261222\baseline.json
+  ca85c643d83af232  pipeline\_work\v3test\stores\顺风顺水休闲洗浴\cast_bible.json
+  9113accb7f2250ed  pipeline\_work\v3test\stores\顺风顺水休闲洗浴\approved_store.json
+  48bfe09b3eed4649  pipeline\_work\v3test\stores\顺风顺水休闲洗浴\campaigns\v3test20\approved_plan.json

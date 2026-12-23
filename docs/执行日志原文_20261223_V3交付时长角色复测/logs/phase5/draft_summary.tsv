@@ -1,0 +1,4 @@
+no	exit	elapsed_sec	line	log
+01	0	0	T01	pipeline/_work/accept_20261223_103358/logs/phase5/draft_01.log
+02	0	0	ep_01	pipeline/_work/accept_20261223_103358/logs/phase5/draft_02.log
+03	0	1	ep_05	pipeline/_work/accept_20261223_103358/logs/phase5/draft_03.log

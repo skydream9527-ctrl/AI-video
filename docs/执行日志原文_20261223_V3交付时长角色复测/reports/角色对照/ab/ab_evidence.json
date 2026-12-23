@@ -1,0 +1,170 @@
+{
+  "A": {
+    "key": "1c0700843261e565dacced66a066447f0fd3cd64b5bd90ae27de5780816f0b9d",
+    "dir": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\lab\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\02_剧情卡\\候选\\shot_01\\1c0700843261e565dacced66a066447f0fd3cd64b5bd90ae27de5780816f0b9d",
+    "candidates": [
+      {
+        "file": "01.jpg",
+        "sha256": "b7e6b99877fbb53ac1d3201424da8ffa07cf5850088944edf8b8752eacac207a",
+        "load_image": [
+          "shot_01_ref_photo_07_photo_07_20261213-182429.jpg"
+        ],
+        "sampler": [
+          {
+            "model": [
+              "13",
+              0
+            ],
+            "positive": [
+              "4",
+              0
+            ],
+            "negative": [
+              "5",
+              0
+            ],
+            "latent_image": [
+              "6",
+              0
+            ],
+            "seed": 20262101,
+            "steps": 8,
+            "cfg": 1.0,
+            "sampler_name": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.65
+          }
+        ],
+        "unet": [
+          {
+            "unet_name": "z_image_turbo_int8_convrot.safetensors",
+            "weight_dtype": "default"
+          }
+        ]
+      },
+      {
+        "file": "02.jpg",
+        "sha256": "020846930a267445eb8b947b9041175d46975019be500a447d863acfc74233c2",
+        "load_image": [
+          "shot_01_ref_photo_07_photo_07_20261213-182429.jpg"
+        ],
+        "sampler": [
+          {
+            "model": [
+              "13",
+              0
+            ],
+            "positive": [
+              "4",
+              0
+            ],
+            "negative": [
+              "5",
+              0
+            ],
+            "latent_image": [
+              "6",
+              0
+            ],
+            "seed": 20263101,
+            "steps": 8,
+            "cfg": 1.0,
+            "sampler_name": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.65
+          }
+        ],
+        "unet": [
+          {
+            "unet_name": "z_image_turbo_int8_convrot.safetensors",
+            "weight_dtype": "default"
+          }
+        ]
+      }
+    ]
+  },
+  "B": {
+    "key": "f09e65bcca211a972e1f7732c1ca2d8d5d6a1364b372cfcce24b67a3a369b17a",
+    "dir": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\lab\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\02_剧情卡\\候选\\shot_01\\f09e65bcca211a972e1f7732c1ca2d8d5d6a1364b372cfcce24b67a3a369b17a",
+    "candidates": [
+      {
+        "file": "01.jpg",
+        "sha256": "0eb199afce74a7e4dbcacfc0db23a8a0067e8481e9f6a22d58422b50bd965604",
+        "load_image": [
+          "A-Xing_front.jpg"
+        ],
+        "sampler": [
+          {
+            "model": [
+              "13",
+              0
+            ],
+            "positive": [
+              "4",
+              0
+            ],
+            "negative": [
+              "5",
+              0
+            ],
+            "latent_image": [
+              "6",
+              0
+            ],
+            "seed": 20262101,
+            "steps": 8,
+            "cfg": 1.0,
+            "sampler_name": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.65
+          }
+        ],
+        "unet": [
+          {
+            "unet_name": "z_image_turbo_int8_convrot.safetensors",
+            "weight_dtype": "default"
+          }
+        ]
+      },
+      {
+        "file": "02.jpg",
+        "sha256": "c1b44b44bc426709916a0469cd98221ca8eedf4347538f7e16f24d2a2b3b6a86",
+        "load_image": [
+          "A-Xing_front.jpg"
+        ],
+        "sampler": [
+          {
+            "model": [
+              "13",
+              0
+            ],
+            "positive": [
+              "4",
+              0
+            ],
+            "negative": [
+              "5",
+              0
+            ],
+            "latent_image": [
+              "6",
+              0
+            ],
+            "seed": 20263101,
+            "steps": 8,
+            "cfg": 1.0,
+            "sampler_name": "res_multistep",
+            "scheduler": "simple",
+            "denoise": 0.65
+          }
+        ],
+        "unet": [
+          {
+            "unet_name": "z_image_turbo_int8_convrot.safetensors",
+            "weight_dtype": "default"
+          }
+        ]
+      }
+    ]
+  }
+}

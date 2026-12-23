@@ -1,0 +1,48 @@
+[run] 已提交 prompt_id=6cb39c83-9e56-4842-ba33-94d6163f704a
+[run] 状态: success
+[run] 产物: D:\video\pipeline\_work\accept_20261223_103358\lab\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\02_剧情卡\候选\shot_01\1c0700843261e565dacced66a066447f0fd3cd64b5bd90ae27de5780816f0b9d\tmpfb0a8_1b\cell_01_00047_.png (615704 bytes)
+[run] 已提交 prompt_id=2103d2d5-59c6-4b64-9e33-5fcfa335636f
+[run] 状态: success
+[run] 产物: D:\video\pipeline\_work\accept_20261223_103358\lab\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\02_剧情卡\候选\shot_01\1c0700843261e565dacced66a066447f0fd3cd64b5bd90ae27de5780816f0b9d\tmp0lbz_lhl\cell_01_00048_.png (611468 bytes)
+{
+  "episodes": {
+    "ep_01": {
+      "waiting": "review_frames",
+      "sheets": {
+        "shot_01": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\lab\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\02_剧情卡\\候选\\shot_01\\1c0700843261e565dacced66a066447f0fd3cd64b5bd90ae27de5780816f0b9d\\sheet.jpg"
+      },
+      "estimated_duration": {
+        "stage": "预演",
+        "target_sec": 32,
+        "actual_sec": 19.368,
+        "delta_sec": -12.632,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "note": "",
+        "message": "预演片长 19.368 秒，企划 32 秒，偏差 -12.632 秒，参考范围 25～45 秒，超出范围。请复核镜头数量、节奏档位及尾卡时长。保持片头尾卡可选 comedy_fast 5 镜约 31.28 秒、vlog_standard 4 镜约 32.65 秒、ambient_chill 3 镜约 31.88 秒",
+        "status": "warning",
+        "options": [
+          {
+            "pacing": "comedy_fast",
+            "shots": 5,
+            "seconds": 31.28
+          },
+          {
+            "pacing": "vlog_standard",
+            "shots": 4,
+            "seconds": 32.65
+          },
+          {
+            "pacing": "ambient_chill",
+            "shots": 3,
+            "seconds": 31.88
+          }
+        ]
+      }
+    }
+  },
+  "exit_code": 6
+}

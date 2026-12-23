@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一页汇报 · V3 交付 / 时长 / 角色复测（2026-12-23）</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --ink:#1c2330; --sub:#5c6675; --line:#e3e7ee;
+    --ok:#1a7f52; --okbg:#e8f6ee; --sim:#2b6cb0; --simbg:#e9f1fb;
+    --fail:#c0392b; --failbg:#fdecea; --na:#7a6a35; --nabg:#f6f0dc;
+    --accent:#2f4b7c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+       font-size:13px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .page{max-width:1180px;margin:0 auto;padding:28px 26px 40px}
+  header{border-left:5px solid var(--accent);padding:2px 0 2px 16px;margin-bottom:18px}
+  h1{font-size:24px;margin:0 0 6px;letter-spacing:.3px}
+  .meta{color:var(--sub);font-size:12px}
+  .lede{background:var(--card);border:1px solid var(--line);border-radius:10px;
+        padding:14px 18px;margin:0 0 18px;font-size:14px;line-height:1.75}
+  .lede b{color:var(--accent)}
+  h2{font-size:15px;margin:22px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+  h2 span{color:var(--sub);font-weight:400;font-size:12px;margin-left:8px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:6px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+        border-top:4px solid var(--line)}
+  .stat .n{font-size:28px;font-weight:700;line-height:1.1}
+  .stat .t{font-size:12px;color:var(--sub);margin-top:4px}
+  .stat.ok{border-top-color:var(--ok)} .stat.ok .n{color:var(--ok)}
+  .stat.sim{border-top-color:var(--sim)} .stat.sim .n{color:var(--sim)}
+  .stat.fail{border-top-color:var(--fail)} .stat.fail .n{color:var(--fail)}
+  .stat.na{border-top-color:var(--na)} .stat.na .n{color:var(--na)}
+  table{width:100%;border-collapse:collapse;background:var(--card);
+        border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:12px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#eef1f6;font-weight:600;color:var(--accent);white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;white-space:nowrap}
+  .t-ok{background:var(--okbg);color:var(--ok)} .t-sim{background:var(--simbg);color:var(--sim)}
+  .t-fail{background:var(--failbg);color:var(--fail)} .t-na{background:var(--nabg);color:var(--na)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .box h3{font-size:13px;margin:0 0 8px;color:var(--accent)}
+  .box p{margin:0 0 8px} .box ul{margin:6px 0 0;padding-left:18px}
+  .box li{margin-bottom:4px}
+  .ab{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+  .ab figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .ab img{width:100%;display:block}
+  .ab figcaption{padding:8px 12px;font-size:12px;color:var(--sub);border-top:1px solid var(--line)}
+  .ab figcaption b{color:var(--ink)}
+  .note{background:#eef2f8;border:1px solid #d8e0ee;border-radius:8px;padding:10px 14px;margin-top:12px;font-size:12px;color:var(--sub)}
+  code{background:#eef1f6;padding:1px 5px;border-radius:4px;font-family:Consolas,Monaco,monospace;font-size:11px}
+  footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);color:var(--sub);font-size:11px}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <h1>一页汇报 · V3 交付 / 时长 / 角色复测</h1>
+  <div class="meta">2026-12-23 10:33–10:52 GMT+8 · WIN-4090D · <code>v3-p0 @ e773fa2</code>（由 7580edb 快进，先建 backup/pre-sync-20261223） · 依据 <code>Windows执行提示词_20261222_V3交付时长角色复测.md</code></div>
+</header>
+
+<div class="lede">
+  <b>一句话结论</b>：安全同步到 <code>e773fa2</code> 后，<b>时长控制与角色复核的实机能力已验证通过</b>，
+  但 <b>剪映正式交付链停在用户草稿切换授权点，本轮未产出正式 MP4</b>；角色侧发现 ep_05 三镜标志物漂移，
+  已完成单人参考图 A/B 实机对照并给出取舍结论。全程 <b>零新增 H3 提交</b>，仅 4 次 Z-Image 生图。
+  环境自检无需修复：Python 3.13.14 / Node 22.23.4 / RTX 4090 D / ComfyUI 0.42.1 / ffmpeg 9.0.2 / pyJianYingDraft 0.3.1，<b>271 项单测 OK（skipped=1）</b>。
+</div>
+
+<div class="stats">
+  <div class="stat ok"><div class="n">18</div><div class="t">实机通过</div></div>
+  <div class="stat sim"><div class="n">6</div><div class="t">模拟通过</div></div>
+  <div class="stat fail"><div class="n">4</div><div class="t">失败</div></div>
+  <div class="stat na"><div class="n">10</div><div class="t">未测试 / 受阻</div></div>
+</div>
+
+<h2>1　三模块结果矩阵<span>四态严格分栏，模拟与实机不互相替代</span></h2>
+<table>
+  <tr><th style="width:130px">模块</th><th>实机通过</th><th>模拟通过</th><th>失败</th><th>未测试 / 受阻</th></tr>
+  <tr>
+    <td><b>剪映正式交付</b></td>
+    <td><span class="tag t-ok">实机</span> 三线 <code>jy status</code> → <code>submit r01</code>、防重复提交（重复 submit 1s 拦截、未新建工程）、看板唯一下一步、3 份独立草稿静态核对（24fps / 720×1280 / missing=0）</td>
+    <td>—</td><td>—</td>
+    <td>草稿切换、MCP 分轮 r01–r04 与 poll 恢复、正式/人工 MP4 导出、<code>verify</code>、<code>deliver</code>、<code>07_交付</code> 六项清单</td>
+  </tr>
+  <tr>
+    <td><b>企划时长控制</b></td>
+    <td><span class="tag t-ok">实机</span> 目标/预演/时间线/镜数建议/看板字段齐全；T01 编译签名安全恢复</td>
+    <td><span class="tag t-sim">模拟</span> 越界在首帧提交前拦截、<code>duration_note</code> 不可跳过硬性限制（5 项 Duration 专项）</td>
+    <td>—</td><td>成片实测时长与差值（无导出）</td>
+  </tr>
+  <tr>
+    <td><b>角色一致性</b></td>
+    <td><span class="tag t-ok">实机</span> cast-review + 六镜逐秒目视、<b>ep_05/shot_02 无第三人</b>、单人参考图 A/B 实机对照、仅相关镜头失效</td>
+    <td>—</td>
+    <td><span class="tag t-fail">失败</span> ep_05/shot_01 阿星绿色球头外星化、shot_02 触角转移给中年男、shot_03 触角变细长、H3 自发字幕约 78% 高度</td>
+    <td>跨镜音色 / 说话人 / 口型人耳听感、实际剪映混音</td>
+  </tr>
+</table>
+
+<h2>2　时长数据<span>未改 brief、未改镜头节奏、未填静帧、未拉长对白</span></h2>
+<table>
+  <tr><th>线</th><th class="num">企划目标</th><th class="num">生成前预演</th><th class="num">剪辑时间线</th><th class="num">差值</th><th>状态</th><th>成片实测</th></tr>
+  <tr><td>ep_01</td><td class="num">32s</td><td class="num">19.368s</td><td class="num">19.374s</td><td class="num">-12.626s</td><td><span class="tag t-na">warning</span> 超出 [25,45]</td><td>未测得</td></tr>
+  <tr><td>ep_05</td><td class="num">27s</td><td class="num">32.375s</td><td class="num">32.375s</td><td class="num">+5.375s</td><td><span class="tag t-na">warning</span> 范围内偏离目标</td><td>未测得</td></tr>
+  <tr><td>T01</td><td class="num">不套用批次目标</td><td class="num">—</td><td class="num">25.376s</td><td class="num">—</td><td>回归样片单独统计</td><td>未测得</td></tr>
+</table>
+<div class="note">镜数建议（仅记录未采纳）：ep_01 → 5 镜 31.28s / 4 镜 32.65s / 3 镜 31.88s；ep_05 → 4 镜 25.82s / 3 镜 25.37s / 3 镜 32.38s。<code>resume edit</code> 与 A/B <code>firstframe</code> 的退出码 6 均为设计内停点，非失败。</div>
+
+<h2>3　三行汇总<span>版本 / 预演 / 实测 · 导出方式 · 最后成功轮次 · 验收 · 正式交付 · 位置</span></h2>
+<table>
+  <tr><th>线</th><th>版本 / 预演 / 时长</th><th>导出方式</th><th>最后成功轮次</th><th>验收</th><th>交付</th><th>位置</th></tr>
+  <tr><td><b>T01</b></td><td>e773fa2；无批次预演；时间线 25.376s；成片未测得</td><td>无（仅本地草稿）</td><td>无</td><td><code>baseline compare</code> 回退 0 差异 0</td><td>未交付</td><td><code>…\isolated\视频项目\T01_回归样片_WindowsV3_20261223_R1</code></td></tr>
+  <tr><td><b>ep_01</b></td><td>32 / 19.368 / 19.374s</td><td>无</td><td>无</td><td>verify 未执行</td><td>未交付</td><td><code>…\v3test20\episodes\ep_01_…</code></td></tr>
+  <tr><td><b>ep_05</b></td><td>27 / 32.375 / 32.375s</td><td>无</td><td>无</td><td>verify 未执行</td><td>未交付</td><td><code>…\episodes\ep_05_…</code></td></tr>
+</table>
+<div class="note">以上 <code>…</code> 前缀均为本机 <code>D:\video\pipeline\_work\accept_20261223_103358\</code>；三份可编辑草稿在 <code>drafts_output\</code>。</div>
+
+<h2>4　单人参考图 A/B 实机对照<span>实验副本与交付两集完全隔离</span></h2>
+<div class="grid2">
+  <div class="box">
+    <h3>结论</h3>
+    <p><b>A 组</b>（<code>photo_07</code> 场景底图）完整保留门店实景，但人物为全身小景别、触角不明显；
+    <b>B 组</b>（<code>cast_reference</code>，工作流实测 <code>LoadImage.image=A-Xing_front.jpg</code>）相貌与银色触角醒目，但门店场景基本丢失。</p>
+    <p><b>参考图显著增强角色标志物与相貌一致性，代价是场景保留度下降。</b></p>
+    <ul>
+      <li>固定变量：seed 20262101 / 20263101、denoise 0.65、模型 <code>z_image_turbo_int8_convrot</code>、各 2 候选</li>
+      <li>A→B 仅 <code>ep_01/shot_01</code> 候选指纹变化，其余 5 镜 key 与 ready 不变 —— 仅相关镜头失效（实机通过）</li>
+      <li>六镜合格素材全部复用，<code>attempts=12</code> 恒定；新增 H3 提交 <b>0</b>、Z-Image 生图 <b>4</b>（均一次 success），队列前后均空</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>阻塞与下一步</h3>
+    <ul>
+      <li><b>P1 剪映切换授权</b>：仍停在用户历史草稿 <code>E4A596BD…</code>，三线 <code>submit r01</code> 均 exit 3 / <code>next=confirm_switch</code>（目标 <code>1A6BA342… / 52C9AB37… / C7A49E4A…</code>），客户端 error 由 <code>project_switch_cancelled</code> 变 <code>close_current_project_first</code>。需用户先授权，再 <code>python pipeline/aiv.py jy "&lt;副本EP&gt;" confirm-switch r01</code>，每步重查 <code>jy status --json</code>；完成 r01–r04 后 <code>verify</code> → <code>deliver</code>。</li>
+      <li><b>P2 已安全恢复</b>：T01 编译签名失效（门店来源哈希差异），探针副本验证内容哈希与逐镜提示词一致后按原参数重编译，<code>jy prepare</code> 成功。</li>
+      <li><b>P3 角色漂移</b>：在获授权的实验副本用 <code>cast_reference</code> 重试受影响镜；剪映侧裁切/遮挡 78%–92% 字幕带。</li>
+      <li><b>P4 听感未验</b>：由用户人工审听两份 <code>voice.wav</code> 与剪映导出成片后补记。</li>
+    </ul>
+  </div>
+</div>
+<div class="ab">
+  <figure>
+    <img src="执行日志原文_20261223_V3交付时长角色复测/reports/角色对照/ab/A_sheet.jpg" alt="A 组场景底图候选拼图">
+    <figcaption><b>A 组 · 场景底图</b>：门店实景保留完整，触角不明显 / 疑似缺失</figcaption>
+  </figure>
+  <figure>
+    <img src="执行日志原文_20261223_V3交付时长角色复测/reports/角色对照/ab/B_sheet.jpg" alt="B 组角色参考图候选拼图">
+    <figcaption><b>B 组 · 角色参考图</b>：相貌与一对银色球头触角醒目，场景基本丢失</figcaption>
+  </figure>
+</div>
+
+<h2>5　证据与交付状态</h2>
+<div class="grid2">
+  <div class="box">
+    <h3>已入库（同步到 GitHub）</h3>
+    <ul>
+      <li>一页汇报：<code>docs/一页汇报_20261223_V3交付时长角色复测.md</code> + 本 HTML</li>
+      <li>完整报告：<code>docs/Windows实机测试报告_V3_20261223.md</code></li>
+      <li>原始证据：<code>docs/执行日志原文_20261223_V3交付时长角色复测/</code> —— 98 文件 2.3MB（50 日志、21 角色对照图、11 JSON、8 脚本、5 TSV、3 文档），含问题清单、日志索引、README</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>本机保留（不入仓库）</h3>
+    <ul>
+      <li><code>pipeline/_work/accept_20261223_103358/</code>：<code>isolated/</code>、<code>lab/</code>、<code>drafts_output/</code>、原速片段、voice.wav</li>
+      <li><b>成片路径：本轮无剪映正式 MP4</b> —— <code>07_交付</code>、<code>verified_export.json</code>、<code>delivery.json</code> 均不存在；草稿 / 抽帧 / 拼图不能替代正式 MP4</li>
+      <li><code>*.mp4</code> / <code>*.wav</code> 与本地副本按 <code>.gitignore</code> 排除；同步时保留的 6 项既有未跟踪素材原样未动、未纳入提交</li>
+    </ul>
+  </div>
+</div>
+
+<footer>
+合规声明 —— 复测期间：未推送 GitHub、未切换其他草稿、未覆盖历史工程、未代签 Gate 3、未自动发布、未扩大批次、未上传视频或隐私数据。
+按本次事后授权，已将一页汇报 + 完整报告 + 全部原始文本/图片证据提交并推送 <code>origin/v3-p0</code>。
+</footer>
+
+</div>
+</body>
+</html>

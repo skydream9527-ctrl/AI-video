@@ -1,0 +1,19 @@
+== A 组 ==
+  01.jpg sha=b7e6b99877fbb53a
+    LoadImage.image = ['shot_01_ref_photo_07_photo_07_20261213-182429.jpg']
+    KSampler = [{'model': ['13', 0], 'positive': ['4', 0], 'negative': ['5', 0], 'latent_image': ['6', 0], 'seed': 20262101, 'steps': 8, 'cfg': 1.0, 'sampler_name': 'res_multistep', 'scheduler': 'simple', 'denoise': 0.65}]
+    UNETLoader = [{'unet_name': 'z_image_turbo_int8_convrot.safetensors', 'weight_dtype': 'default'}]
+  02.jpg sha=020846930a267445
+    LoadImage.image = ['shot_01_ref_photo_07_photo_07_20261213-182429.jpg']
+    KSampler = [{'model': ['13', 0], 'positive': ['4', 0], 'negative': ['5', 0], 'latent_image': ['6', 0], 'seed': 20263101, 'steps': 8, 'cfg': 1.0, 'sampler_name': 'res_multistep', 'scheduler': 'simple', 'denoise': 0.65}]
+    UNETLoader = [{'unet_name': 'z_image_turbo_int8_convrot.safetensors', 'weight_dtype': 'default'}]
+== B 组 ==
+  01.jpg sha=0eb199afce74a7e4
+    LoadImage.image = ['A-Xing_front.jpg']
+    KSampler = [{'model': ['13', 0], 'positive': ['4', 0], 'negative': ['5', 0], 'latent_image': ['6', 0], 'seed': 20262101, 'steps': 8, 'cfg': 1.0, 'sampler_name': 'res_multistep', 'scheduler': 'simple', 'denoise': 0.65}]
+    UNETLoader = [{'unet_name': 'z_image_turbo_int8_convrot.safetensors', 'weight_dtype': 'default'}]
+  02.jpg sha=c1b44b44bc426709
+    LoadImage.image = ['A-Xing_front.jpg']
+    KSampler = [{'model': ['13', 0], 'positive': ['4', 0], 'negative': ['5', 0], 'latent_image': ['6', 0], 'seed': 20263101, 'steps': 8, 'cfg': 1.0, 'sampler_name': 'res_multistep', 'scheduler': 'simple', 'denoise': 0.65}]
+    UNETLoader = [{'unet_name': 'z_image_turbo_int8_convrot.safetensors', 'weight_dtype': 'default'}]
+写出: D:\video\pipeline\_work\accept_20261223_103358\reports\角色对照\ab\ab_evidence.json

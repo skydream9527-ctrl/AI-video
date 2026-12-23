@@ -1,0 +1,8 @@
+no	exit	elapsed_sec	command	log
+01	0	0	python --version	pipeline/_work/accept_20261223_103358/logs/env_before/01.log
+02	0	1	nvidia-smi	pipeline/_work/accept_20261223_103358/logs/env_before/02.log
+03	0	3	python pipeline/bridge.py check	pipeline/_work/accept_20261223_103358/logs/env_before/03.log
+04	0	1	python pipeline/ffmpeg_path.py	pipeline/_work/accept_20261223_103358/logs/env_before/04.log
+05	0	1	python -c "import sys; sys.path.insert(0,'pipeline'); import editing; print(editing.draft_module().__file__)"	pipeline/_work/accept_20261223_103358/logs/env_before/05.log
+06	0	1	python pipeline/package_skill.py --check	pipeline/_work/accept_20261223_103358/logs/env_before/06.log
+07	0	54	python -m unittest discover -s tests -v	pipeline/_work/accept_20261223_103358/logs/env_before/07.log

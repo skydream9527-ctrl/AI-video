@@ -1,0 +1,46 @@
+== 可写产物中含隔离副本之外绝对路径 ==
+  无（全部指向本次隔离副本）
+== 历史账本/日志中的记录性旧路径（只读记录，不作为写入目标） ==
+  涉及文件 33 个
+  pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\03_分镜\qa\fast_01.asr.json
+  pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\03_分镜\qa\fast_02.asr.json
+  pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\03_分镜\qa\fast_03.asr.json
+  pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\03_分镜\qa\shot_01.asr.json
+  pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\03_分镜\qa\shot_02.asr.json
+  pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\03_分镜\qa\shot_03.asr.json
+  pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\05_ComfyUI工作流\runs\20261222_162739_WIN-4090D\run.json
+  pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\05_ComfyUI工作流\runs\20261222_170325_WIN-4090D\run.json
+  pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\03_分镜\qa\fast_01.asr.json
+  pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\03_分镜\qa\fast_02.asr.json
+  pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\03_分镜\qa\fast_03.asr.json
+  pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\03_分镜\qa\shot_01.asr.json
+  pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\03_分镜\qa\shot_02.asr.json
+  pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\03_分镜\qa\shot_03.asr.json
+  pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\05_ComfyUI工作流\runs\20261222_163920_WIN-4090D\run.json
+  pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\05_ComfyUI工作流\runs\20261222_170017_WIN-4090D\run.json
+  pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\05_ComfyUI工作流\runs\20261222_170327_WIN-4090D\run.json
+  pipeline\_work\accept_20261223_103358\isolated\视频项目\T01_回归样片_WindowsV3_20261223_R1\03_分镜\qa\fast_01.asr.json
+  pipeline\_work\accept_20261223_103358\isolated\视频项目\T01_回归样片_WindowsV3_20261223_R1\03_分镜\qa\fast_02.asr.json
+  pipeline\_work\accept_20261223_103358\isolated\视频项目\T01_回归样片_WindowsV3_20261223_R1\03_分镜\qa\fast_03.asr.json
+  pipeline\_work\accept_20261223_103358\isolated\视频项目\T01_回归样片_WindowsV3_20261223_R1\03_分镜\qa\shot_01.asr.json
+  pipeline\_work\accept_20261223_103358\isolated\视频项目\T01_回归样片_WindowsV3_20261223_R1\03_分镜\qa\shot_02.asr.json
+  pipeline\_work\accept_20261223_103358\isolated\视频项目\T01_回归样片_WindowsV3_20261223_R1\03_分镜\qa\shot_03.asr.json
+  pipeline\_work\accept_20261223_103358\isolated\视频项目\T01_回归样片_WindowsV3_20261223_R1\05_ComfyUI工作流\runs\20261222_134517_WIN-4090D\run.json
+  pipeline\_work\accept_20261223_103358\isolated\视频项目\T01_回归样片_WindowsV3_20261223_R1\05_ComfyUI工作流\runs\20261222_135952_WIN-4090D\run.json
+  pipeline\_work\accept_20261223_103358\isolated\视频项目\T01_回归样片_WindowsV3_20261223_probe\03_分镜\qa\fast_01.asr.json
+  pipeline\_work\accept_20261223_103358\isolated\视频项目\T01_回归样片_WindowsV3_20261223_probe\03_分镜\qa\fast_02.asr.json
+  pipeline\_work\accept_20261223_103358\isolated\视频项目\T01_回归样片_WindowsV3_20261223_probe\03_分镜\qa\fast_03.asr.json
+  pipeline\_work\accept_20261223_103358\isolated\视频项目\T01_回归样片_WindowsV3_20261223_probe\03_分镜\qa\shot_01.asr.json
+  pipeline\_work\accept_20261223_103358\isolated\视频项目\T01_回归样片_WindowsV3_20261223_probe\03_分镜\qa\shot_02.asr.json
+  pipeline\_work\accept_20261223_103358\isolated\视频项目\T01_回归样片_WindowsV3_20261223_probe\03_分镜\qa\shot_03.asr.json
+  pipeline\_work\accept_20261223_103358\isolated\视频项目\T01_回归样片_WindowsV3_20261223_probe\05_ComfyUI工作流\runs\20261222_134517_WIN-4090D\run.json
+  pipeline\_work\accept_20261223_103358\isolated\视频项目\T01_回归样片_WindowsV3_20261223_probe\05_ComfyUI工作流\runs\20261222_135952_WIN-4090D\run.json
+== 关键产物路径抽查 ==
+  ep_01_七十分钟，够不够把一天泡掉: timeline=D:\video\pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\06_剪映工程\timeline.json
+  ep_05_灯光落在床上的那一秒: timeline=D:\video\pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\06_剪映工程\timeline.json
+  T01_回归样片_WindowsV3_20261223_R1: assets=['fast_01.mp4', 'fast_02.mp4', 'fast_03.mp4', '门头尾卡_720x1280.jpg', 'BGM_剪映素材库_轻柔纯音乐.mp3']
+  ep_01_七十分钟，够不够把一天泡掉: assets=['fast_01.mp4', 'fast_02.mp4', 'fast_03.mp4', '门头尾卡_720x1280.jpg', 'BGM_剪映素材库_轻柔纯音乐.mp3']
+  ep_05_灯光落在床上的那一秒: assets=['fast_01.mp4', 'fast_02.mp4', 'fast_03.mp4', '门头尾卡_720x1280.jpg', 'BGM_剪映素材库_轻柔纯音乐.mp3']
+  06_剪映工程: requestId=None attachments=4
+  06_剪映工程: requestId=None attachments=4
+  06_剪映工程: requestId=None attachments=4

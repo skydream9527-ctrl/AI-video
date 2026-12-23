@@ -1,0 +1,9 @@
+[jy_flow] r01 新建工程「顺风顺水休闲洗浴 · T01 T01 回归样片·下班泡个澡」，附件 4 个，requestId=aiv-cf5a6d-r01-edit-1223104746-2eb0
+[jy_flow] r01 待切换草稿（E4A596BD-9418-446E-AF94-6907183641C7 → 1A6BA342-FAFE-4FE8-83F9-04010D07112C）。切换会先保存当前草稿。获得用户授权后运行本轮 confirm-switch，勿重复 submit。
+{
+  "exit_code": 3,
+  "waiting": "confirm_switch",
+  "round": "r01",
+  "target_project": "1A6BA342-FAFE-4FE8-83F9-04010D07112C",
+  "from_project": "E4A596BD-9418-446E-AF94-6907183641C7"
+}

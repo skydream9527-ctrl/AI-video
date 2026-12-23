@@ -1,0 +1,30 @@
+== ep_01_七十分钟，够不够把一天泡掉 ==
+  fps=24 canvas=720x1280 duration_us=19374000
+  tracks=[{'type': 'video', 'name': 'main', 'segments': 4}, {'type': 'audio', 'name': 'music', 'segments': 1}, {'type': 'text', 'name': 'subs', 'segments': 7}]
+  materials={'ai_translates': 0, 'audio_balances': 0, 'audio_effects': 0, 'audio_fades': 1, 'audio_track_indexes': 0, 'audios': 1, 'beats': 0, 'canvases': 0, 'chromas': 0, 'common_mask': 0, 'color_curves': 0, 'digital_humans': 0, 'drafts': 0, 'effects': 0, 'flowers': 0, 'green_screens': 0, 'handwrites': 0, 'hsl': 0, 'images': 0, 'log_color_wheels': 0, 'loudnesses': 0, 'manual_deformations': 0, 'masks': 0, 'material_animations': 0, 'material_colors': 0, 'multi_language_refs': 0, 'placeholders': 0, 'plugin_effects': 0, 'primary_color_wheels': 0, 'realtime_denoises': 0, 'shapes': 0, 'smart_crops': 0, 'smart_relights': 0, 'sound_channel_mappings': 0, 'speeds': 5, 'stickers': 0, 'tail_leaders': 0, 'text_templates': 0, 'texts': 7, 'time_marks': 0, 'transitions': 3, 'video_effects': 0, 'video_trackings': 0, 'videos': 4, 'vocal_beautifys': 0, 'vocal_separations': 0}
+  videos path_exists=True D:\video\pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\04_切片视频\fast\fast_01.mp4
+  videos path_exists=True D:\video\pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\04_切片视频\fast\fast_02.mp4
+  videos path_exists=True D:\video\pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\04_切片视频\fast\fast_03.mp4
+  videos path_exists=True D:\video\pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\shared_assets\门头尾卡_720x1280.jpg
+  audios path_exists=True D:\video\pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\shared_assets\BGM_剪映素材库_轻柔纯音乐.mp3
+  missing=0
+== ep_05_灯光落在床上的那一秒 ==
+  fps=24 canvas=720x1280 duration_us=32375000
+  tracks=[{'type': 'video', 'name': 'main', 'segments': 4}, {'type': 'audio', 'name': 'music', 'segments': 1}, {'type': 'text', 'name': 'subs', 'segments': 5}]
+  materials={'ai_translates': 0, 'audio_balances': 0, 'audio_effects': 0, 'audio_fades': 1, 'audio_track_indexes': 0, 'audios': 1, 'beats': 0, 'canvases': 0, 'chromas': 0, 'common_mask': 0, 'color_curves': 0, 'digital_humans': 0, 'drafts': 0, 'effects': 0, 'flowers': 0, 'green_screens': 0, 'handwrites': 0, 'hsl': 0, 'images': 0, 'log_color_wheels': 0, 'loudnesses': 0, 'manual_deformations': 0, 'masks': 0, 'material_animations': 0, 'material_colors': 0, 'multi_language_refs': 0, 'placeholders': 0, 'plugin_effects': 0, 'primary_color_wheels': 0, 'realtime_denoises': 0, 'shapes': 0, 'smart_crops': 0, 'smart_relights': 0, 'sound_channel_mappings': 0, 'speeds': 5, 'stickers': 0, 'tail_leaders': 0, 'text_templates': 0, 'texts': 5, 'time_marks': 0, 'transitions': 3, 'video_effects': 0, 'video_trackings': 0, 'videos': 4, 'vocal_beautifys': 0, 'vocal_separations': 0}
+  videos path_exists=True D:\video\pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\04_切片视频\fast\fast_01.mp4
+  videos path_exists=True D:\video\pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\04_切片视频\fast\fast_02.mp4
+  videos path_exists=True D:\video\pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\04_切片视频\fast\fast_03.mp4
+  videos path_exists=True D:\video\pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\shared_assets\门头尾卡_720x1280.jpg
+  audios path_exists=True D:\video\pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\shared_assets\BGM_剪映素材库_轻柔纯音乐.mp3
+  missing=0
+== T01_回归样片_WindowsV3_20261223_R1 ==
+  fps=24 canvas=720x1280 duration_us=25376000
+  tracks=[{'type': 'video', 'name': 'main', 'segments': 4}, {'type': 'audio', 'name': 'music', 'segments': 1}, {'type': 'text', 'name': 'subs', 'segments': 6}]
+  materials={'ai_translates': 0, 'audio_balances': 0, 'audio_effects': 0, 'audio_fades': 1, 'audio_track_indexes': 0, 'audios': 1, 'beats': 0, 'canvases': 0, 'chromas': 0, 'common_mask': 0, 'color_curves': 0, 'digital_humans': 0, 'drafts': 0, 'effects': 0, 'flowers': 0, 'green_screens': 0, 'handwrites': 0, 'hsl': 0, 'images': 0, 'log_color_wheels': 0, 'loudnesses': 0, 'manual_deformations': 0, 'masks': 0, 'material_animations': 0, 'material_colors': 0, 'multi_language_refs': 0, 'placeholders': 0, 'plugin_effects': 0, 'primary_color_wheels': 0, 'realtime_denoises': 0, 'shapes': 0, 'smart_crops': 0, 'smart_relights': 0, 'sound_channel_mappings': 0, 'speeds': 5, 'stickers': 0, 'tail_leaders': 0, 'text_templates': 0, 'texts': 6, 'time_marks': 0, 'transitions': 3, 'video_effects': 0, 'video_trackings': 0, 'videos': 4, 'vocal_beautifys': 0, 'vocal_separations': 0}
+  videos path_exists=True D:\video\pipeline\_work\accept_20261223_103358\isolated\视频项目\T01_回归样片_WindowsV3_20261223_R1\04_切片视频\fast\fast_01.mp4
+  videos path_exists=True D:\video\pipeline\_work\accept_20261223_103358\isolated\视频项目\T01_回归样片_WindowsV3_20261223_R1\04_切片视频\fast\fast_02.mp4
+  videos path_exists=True D:\video\pipeline\_work\accept_20261223_103358\isolated\视频项目\T01_回归样片_WindowsV3_20261223_R1\04_切片视频\fast\fast_03.mp4
+  videos path_exists=True D:\video\pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\shared_assets\门头尾卡_720x1280.jpg
+  audios path_exists=True D:\video\pipeline\_work\accept_20261223_103358\isolated\stores\顺风顺水休闲洗浴\shared_assets\BGM_剪映素材库_轻柔纯音乐.mp3
+  missing=0

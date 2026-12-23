@@ -1,0 +1,5 @@
+lab 门店: D:\video\pipeline\_work\accept_20261223_103358\lab\stores\顺风顺水休闲洗浴
+参考图: D:\video\pipeline\_work\accept_20261223_103358\lab\stores\顺风顺水休闲洗浴\cast\A-Xing_front.jpg sha256=520f95a147da3c95
+lock/voice_en 保持原值，仅新增 identity_en 与 references
+已写入 A 组配置: D:\video\pipeline\_work\accept_20261223_103358\lab\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\episode.json
+  shot_01 keys: ['action', 'ambience', 'camera', 'cast', 'composition', 'denoise', 'difficulty', 'forbidden_visuals', 'gaze', 'id', 'mode', 'photo', 'point', 'purpose', 'ref_crop', 'say', 'scene', 'shot_type', 'transition']

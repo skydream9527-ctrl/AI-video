@@ -1,0 +1,44 @@
+{
+  "ep_01/shot_01": {
+    "key": "1c0700843261e565dacced66a066447f0fd3cd64b5bd90ae27de5780816f0b9d",
+    "ready": false,
+    "mode": "comfy_i2i",
+    "ref_image": "photo_07_photo_07_20261213-182429.jpg",
+    "seed": 20262101
+  },
+  "ep_01/shot_02": {
+    "key": "92afbaf9e50cd93d98f2a9625ab676cbe5270ce7ee9d935e02053a9b0e2f45b5",
+    "ready": false,
+    "mode": "comfy_i2i",
+    "ref_image": "photo_04_photo_04_20261213-182419.jpg",
+    "seed": 20262102
+  },
+  "ep_01/shot_03": {
+    "key": "4ed7aff42f2562d26320f7a01874baa71f5ef74f18cf85131a50d1b60166b997",
+    "ready": false,
+    "mode": "comfy_i2i",
+    "ref_image": "photo_07_photo_07_20261213-182429.jpg",
+    "seed": 20262103
+  },
+  "ep_05/shot_01": {
+    "key": "e5c4cf1ecd5cc4651ec44bd9308c4a10946c3398bcec8a5a3f66c6820f28001a",
+    "ready": true,
+    "mode": "comfy_i2i",
+    "ref_image": "photo_07_photo_07_20261213-182429.jpg",
+    "seed": 20262101
+  },
+  "ep_05/shot_02": {
+    "key": "f9dc4407c213f59eb13939948fd5747465fc5fb03d19eb3daa9c25a329b242a5",
+    "ready": true,
+    "mode": "comfy_i2i",
+    "ref_image": "photo_07_photo_07_20261213-182429.jpg",
+    "seed": 20262102
+  },
+  "ep_05/shot_03": {
+    "key": "5b598a9b4b777308a0ed9d70290da3ce1e006c23a3663abffbe68b966132421a",
+    "ready": true,
+    "mode": "comfy_i2i",
+    "ref_image": "photo_09_photo_09_20261213-182434.jpg",
+    "seed": 20262103
+  }
+}

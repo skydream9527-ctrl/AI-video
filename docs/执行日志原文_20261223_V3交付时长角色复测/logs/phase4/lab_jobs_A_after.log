@@ -1,0 +1,7 @@
+ep_01/shot_01    key=1c0700843261 ready=False mode=comfy_i2i ref=photo_07_photo_07_20261213-182429.jpg
+ep_01/shot_02    key=92afbaf9e50c ready=False mode=comfy_i2i ref=photo_04_photo_04_20261213-182419.jpg
+ep_01/shot_03    key=4ed7aff42f25 ready=False mode=comfy_i2i ref=photo_07_photo_07_20261213-182429.jpg
+ep_05/shot_01    key=e5c4cf1ecd5c ready=True mode=comfy_i2i ref=photo_07_photo_07_20261213-182429.jpg
+ep_05/shot_02    key=f9dc4407c213 ready=True mode=comfy_i2i ref=photo_07_photo_07_20261213-182429.jpg
+ep_05/shot_03    key=5b598a9b4b77 ready=True mode=comfy_i2i ref=photo_09_photo_09_20261213-182434.jpg
+写出: D:\video\pipeline\_work\accept_20261223_103358\reports\角色对照\lab_jobs_A_after.json

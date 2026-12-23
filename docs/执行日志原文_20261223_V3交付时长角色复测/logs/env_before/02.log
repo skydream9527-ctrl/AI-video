@@ -1,0 +1,49 @@
+Wed Dec 23 10:34:08 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 621.24                 KMD Version: 621.24        CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4090 D    WDDM  |   00000000:01:00.0 Off |                  Off |
+|  0%   34C    P8             18W /  425W |   21097MiB /  24564MiB |      5%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            6140    C+G   ...\12.0.0.15020\JianyingPro.exe      N/A      |
+|    0   N/A  N/A            8404    C+G   D:\¶¹°ü\Doubao\app\Doubao.exe         N/A      |
+|    0   N/A  N/A           10392    C+G   C:\Windows\explorer.exe               N/A      |
+|    0   N/A  N/A           10764    C+G   ...2txyewy\CrossDeviceResume.exe      N/A      |
+|    0   N/A  N/A           11472    C+G   ...IA App\CEF\NVIDIA Overlay.exe      N/A      |
+|    0   N/A  N/A           12120    C+G   ...IA App\CEF\NVIDIA Overlay.exe      N/A      |
+|    0   N/A  N/A           13904    C+G   ..._cw5n1h2txyewy\SearchHost.exe      N/A      |
+|    0   N/A  N/A           13928    C+G   ...y\StartMenuExperienceHost.exe      N/A      |
+|    0   N/A  N/A           15096    C+G   ...xyewy\ShellExperienceHost.exe      N/A      |
+|    0   N/A  N/A           16456    C+G   ....0.4402.55\msedgewebview2.exe      N/A      |
+|    0   N/A  N/A           19268    C+G   ...a\Local\Feishu\app\Feishu.exe      N/A      |
+|    0   N/A  N/A           19544    C+G   ...m Files (x86)\Steam\steam.exe      N/A      |
+|    0   N/A  N/A           20500    C+G   ...\cef.win64\steamwebhelper.exe      N/A      |
+|    0   N/A  N/A           21276    C+G   ...5n1h2txyewy\TextInputHost.exe      N/A      |
+|    0   N/A  N/A           22168    C+G   ...ions\5.13.2\WorkBuddy-app.exe      N/A      |
+|    0   N/A  N/A           24544    C+G   ....0.4402.55\msedgewebview2.exe      N/A      |
+|    0   N/A  N/A           27452    C+G   ...ntrolPanel\SystemSettings.exe      N/A      |
+|    0   N/A  N/A           29216    C+G   ...\12.0.0.15020\JianyingPro.exe      N/A      |
+|    0   N/A  N/A           29676    C+G   ...em32\ApplicationFrameHost.exe      N/A      |
+|    0   N/A  N/A           50860    C+G   D:\MiniMax Code\MiniMax Code.exe      N/A      |
+|    0   N/A  N/A           51876    C+G   D:\MiniMax Code\MiniMax Code.exe      N/A      |
+|    0   N/A  N/A           52584    C+G   ...\Programs\Trae CN\Trae CN.exe      N/A      |
+|    0   N/A  N/A           53704      C   ...(1)\standalone-env\python.exe      N/A      |
+|    0   N/A  N/A           56076    C+G   ...indows\System32\ShellHost.exe      N/A      |
+|    0   N/A  N/A           57580    C+G   ...mfy Desktop\Comfy Desktop.exe      N/A      |
+|    0   N/A  N/A           58468    C+G   ...ions\5.13.2\WorkBuddy-app.exe      N/A      |
+|    0   N/A  N/A           60720    C+G   D:\¶¹°ü\Doubao\app\Doubao.exe         N/A      |
+|    0   N/A  N/A           61776    C+G   ...\Programs\Trae CN\Trae CN.exe      N/A      |
+|    0   N/A  N/A          811760    C+G   ...Chrome\Application\chrome.exe      N/A      |
+|    0   N/A  N/A          924840    C+G   ....2.0.15\DoubaoImeSettings.exe      N/A      |
++-----------------------------------------------------------------------------------------+

@@ -1,0 +1,9 @@
+[jy_flow] r01 新建工程「顺风顺水休闲洗浴 · ep_05 灯光落在床上的那一秒」，附件 4 个，requestId=aiv-0e4fbd-r01-edit-1223104818-c03b
+[jy_flow] r01 待切换草稿（E4A596BD-9418-446E-AF94-6907183641C7 → C7A49E4A-61FA-40F8-8D41-BB783C8717EB）。切换会先保存当前草稿。获得用户授权后运行本轮 confirm-switch，勿重复 submit。
+{
+  "exit_code": 3,
+  "waiting": "confirm_switch",
+  "round": "r01",
+  "target_project": "C7A49E4A-61FA-40F8-8D41-BB783C8717EB",
+  "from_project": "E4A596BD-9418-446E-AF94-6907183641C7"
+}

@@ -1,0 +1,26 @@
+探针副本: D:\video\pipeline\_work\accept_20261223_103358\isolated\视频项目\T01_回归样片_WindowsV3_20261223_probe
+BEFORE content_sha=3c4edecdaf70c608773d5a479f1c4e2ac894358600c975b398e6e250d7e1b0c2
+  episode_sha  eab3f970686eb9ae
+  cast_sha     ca85c643d83af232
+  store_sha    5018fcfce2588cb4
+  compiler     campaign.py/v3-p
+  rules        2026-12-21
+  content_sha  3c4edecdaf70c608
+编译命令: C:\Users\123\.workbuddy\binaries\python\versions\3.13.12\python.exe pipeline/campaign.py compile D:\video\pipeline\_work\accept_20261223_103358\isolated\视频项目\T01_回归样片_WindowsV3_20261223_probe\episode.json
+编译 stdout: [compile:T01] shots.json 校验通过（0 条提示）
+[compile] 已输出:
+  - D:\video\pipeline\_work\accept_20261223_103358\isolated\视频项目\T01_回归样片_WindowsV3_20261223_probe\05_ComfyUI工作流\shots.json
+  - D:\video\pipeline\_work\accept_20261223_103358\isolated\视频项目\T01_回归样片_WindowsV3_20261223_probe\02_剧情卡\story_cards.json
+  - D:\video\pipeline\_work\accept_20261223_103358\isolated\视频项目\T01_回归样片_WindowsV3_20261223_probe\审阅单.md
+编译 stderr: 
+编译 exit=0
+AFTER  content_sha=3c4edecdaf70c608773d5a479f1c4e2ac894358600c975b398e6e250d7e1b0c2
+  episode_sha  eab3f970686eb9ae
+  cast_sha     ca85c643d83af232
+  store_sha    2083094dff0e7dff
+  compiler     campaign.py/v3-p
+  rules        2026-12-21
+  content_sha  3c4edecdaf70c608
+提示词/台词内容一致（不含 compiled_from）: True
+逐镜差异字段: 无
+结论: 仅来源门店档案哈希变化，可安全重编译复用全部旧素材

@@ -1,0 +1,39 @@
+{
+  "activeTaskId": "",
+  "agentConversationId": "capi-session-0x2",
+  "agentFeatureEnabled": true,
+  "agentReady": true,
+  "agentSessionReady": true,
+  "controlVersion": 9,
+  "currentPage": {},
+  "draftId": "E4A596BD-9418-446E-AF94-6907183641C7",
+  "editorAgentSupport": {
+    "channel": "legacy",
+    "supported": true
+  },
+  "editorWindowId": "70829ad4-5a6a-497b-8f2f-83f441056055",
+  "error": "project_switch_cancelled",
+  "fullscreenReady": true,
+  "initialWindowLayout": {},
+  "nativeInstanceId": "eae69d5e-e757-44d5-bfd6-17edd3c9dd9c",
+  "nativePid": 29216,
+  "openingProjectId": "",
+  "preview": {
+    "durationUs": 41166666,
+    "height": 1280,
+    "projectId": "E4A596BD-9418-446E-AF94-6907183641C7",
+    "timelineId": "0E30D619-BF6E-4980-957F-01614B393ACA",
+    "timelineName": "时间线01",
+    "title": "顺风顺水休闲洗浴 · ep_01 动物园小猫·隔着栏杆闻到热水 (1)",
+    "width": 720
+  },
+  "projectId": "E4A596BD-9418-446E-AF94-6907183641C7",
+  "projectName": "顺风顺水休闲洗浴 · ep_01 动物园小猫·隔着栏杆闻到热水 (1)",
+  "ready": true,
+  "taskSwitch": {
+    "busy": false
+  },
+  "timelineId": "0E30D619-BF6E-4980-957F-01614B393ACA",
+  "timelineName": "时间线01",
+  "kind": "editor"
+}

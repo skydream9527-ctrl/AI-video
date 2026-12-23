@@ -1,0 +1,9 @@
+[jy_flow] r01 新建工程「顺风顺水休闲洗浴 · ep_01 七十分钟，够不够把一天泡掉」，附件 4 个，requestId=aiv-df8c5c-r01-edit-1223104808-3829
+[jy_flow] r01 待切换草稿（E4A596BD-9418-446E-AF94-6907183641C7 → 52C9AB37-86F2-4C4E-9E01-D6CE05B65A74）。切换会先保存当前草稿。获得用户授权后运行本轮 confirm-switch，勿重复 submit。
+{
+  "exit_code": 3,
+  "waiting": "confirm_switch",
+  "round": "r01",
+  "target_project": "52C9AB37-86F2-4C4E-9E01-D6CE05B65A74",
+  "from_project": "E4A596BD-9418-446E-AF94-6907183641C7"
+}

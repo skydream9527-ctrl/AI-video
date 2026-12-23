@@ -1,0 +1,310 @@
+{
+  "roles": {
+    "alien_guest": {
+      "shots": [
+        {
+          "project": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉",
+          "shot": "shot_01",
+          "scene": "暖木 SPA 房",
+          "cast": [
+            "alien_guest",
+            "regular_guest"
+          ],
+          "cast_reference": null,
+          "clip": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\04_切片视频\\shot_01.mp4",
+          "sha256": "fb22f19bf7b866152b76841394a0d477a6f948a515d790f96606fd46c1ad1681"
+        },
+        {
+          "project": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉",
+          "shot": "shot_02",
+          "scene": "淋浴隔间/按摩床",
+          "cast": [
+            "alien_guest",
+            "regular_guest"
+          ],
+          "cast_reference": null,
+          "clip": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\04_切片视频\\shot_02.mp4",
+          "sha256": "e49d70346a19de8a7ea1e59010a2e29dead99ea03020ec0bf8236cb6823c7fd4"
+        },
+        {
+          "project": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉",
+          "shot": "shot_03",
+          "scene": "暖木 SPA 房",
+          "cast": [
+            "alien_guest",
+            "regular_guest"
+          ],
+          "cast_reference": null,
+          "clip": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\04_切片视频\\shot_03.mp4",
+          "sha256": "afa88b35409aaf10a70265d6610e0e2b2cbd903491c18fe55d8214b2d6f9d7f4"
+        },
+        {
+          "project": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒",
+          "shot": "shot_01",
+          "scene": "暖木 SPA 房",
+          "cast": [
+            "alien_guest",
+            "regular_guest"
+          ],
+          "cast_reference": null,
+          "clip": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒\\04_切片视频\\shot_01.mp4",
+          "sha256": "8afcf7998c07dea142712fac15dbf12d51ef7d197fc9e5da2deaa4da80daf4b7"
+        },
+        {
+          "project": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒",
+          "shot": "shot_02",
+          "scene": "暖木 SPA 房",
+          "cast": [
+            "alien_guest",
+            "regular_guest"
+          ],
+          "cast_reference": null,
+          "clip": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒\\04_切片视频\\shot_02.mp4",
+          "sha256": "c06f1361b1858e8fca3f2cbc75000e1a6ce04d96c40c514e03cd4d3382c66701"
+        },
+        {
+          "project": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒",
+          "shot": "shot_03",
+          "scene": "桑拿房",
+          "cast": [
+            "alien_guest",
+            "regular_guest"
+          ],
+          "cast_reference": null,
+          "clip": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒\\04_切片视频\\shot_03.mp4",
+          "sha256": "2a7d12ee0ac024c975e9e2540c07bc107efea2a4141183bdb9137e15c85f5266"
+        }
+      ],
+      "lines": [
+        {
+          "clip": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\04_切片视频\\shot_01.mp4",
+          "shot": "shot_01",
+          "line": "七十分钟是罚站吗",
+          "start": 3.06,
+          "end": 6.06,
+          "offset": 0.0
+        },
+        {
+          "clip": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\04_切片视频\\shot_02.mp4",
+          "shot": "shot_02",
+          "line": "原来不用等",
+          "start": 1.84,
+          "end": 4.881,
+          "offset": 3.5
+        },
+        {
+          "clip": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\04_切片视频\\shot_03.mp4",
+          "shot": "shot_03",
+          "line": "两百多，泡得舒服",
+          "start": 1.42,
+          "end": 4.92,
+          "offset": 7.041
+        },
+        {
+          "clip": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒\\04_切片视频\\shot_01.mp4",
+          "shot": "shot_01",
+          "line": "这灯真暖",
+          "start": 3.7,
+          "end": 6.2,
+          "offset": 11.041
+        },
+        {
+          "clip": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒\\04_切片视频\\shot_02.mp4",
+          "shot": "shot_02",
+          "line": "这里不用说话",
+          "start": 3.6,
+          "end": 6.8,
+          "offset": 14.041
+        }
+      ],
+      "warnings": [],
+      "actor": {
+        "id": "alien_guest",
+        "name": "阿星（外星来客）",
+        "name_en": "A-Xing, the alien visitor",
+        "lock": "A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene. ",
+        "wardrobe": "plain light grey cotton bathrobe, identical to the regular guest",
+        "voice_en": "clear bright curious young male Mandarin voice with a slightly formal clipped comic cadence",
+        "references": {}
+      },
+      "folder": "role_01",
+      "images": [
+        "ep_01_七十分钟，够不够把一天泡掉/shot_01 开头",
+        "ep_01_七十分钟，够不够把一天泡掉/shot_01 中段",
+        "ep_01_七十分钟，够不够把一天泡掉/shot_02 开头",
+        "ep_01_七十分钟，够不够把一天泡掉/shot_02 中段",
+        "ep_01_七十分钟，够不够把一天泡掉/shot_03 开头",
+        "ep_01_七十分钟，够不够把一天泡掉/shot_03 中段",
+        "ep_05_灯光落在床上的那一秒/shot_01 开头",
+        "ep_05_灯光落在床上的那一秒/shot_01 中段",
+        "ep_05_灯光落在床上的那一秒/shot_02 开头",
+        "ep_05_灯光落在床上的那一秒/shot_02 中段",
+        "ep_05_灯光落在床上的那一秒/shot_03 开头",
+        "ep_05_灯光落在床上的那一秒/shot_03 中段"
+      ],
+      "sheets": [
+        "sheet_01.jpg",
+        "sheet_02.jpg"
+      ],
+      "audio": "voice.wav",
+      "files": {
+        "sheet_01.jpg": "7c43f2dd91f0f46c92651dffa38dad2dad94ec6cca397f7fbdcd5003f3d38da0",
+        "sheet_02.jpg": "9234dad64b2ac9dc13ef57268036341ad0cfb716ac876bb4d1f00a77e4e9e59c",
+        "voice.wav": "a8b081450bb11b876a6b6f3c6adbf247b88b9c03323007007edfce0177de7e31"
+      }
+    },
+    "regular_guest": {
+      "shots": [
+        {
+          "project": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉",
+          "shot": "shot_01",
+          "scene": "暖木 SPA 房",
+          "cast": [
+            "alien_guest",
+            "regular_guest"
+          ],
+          "cast_reference": null,
+          "clip": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\04_切片视频\\shot_01.mp4",
+          "sha256": "fb22f19bf7b866152b76841394a0d477a6f948a515d790f96606fd46c1ad1681"
+        },
+        {
+          "project": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉",
+          "shot": "shot_02",
+          "scene": "淋浴隔间/按摩床",
+          "cast": [
+            "alien_guest",
+            "regular_guest"
+          ],
+          "cast_reference": null,
+          "clip": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\04_切片视频\\shot_02.mp4",
+          "sha256": "e49d70346a19de8a7ea1e59010a2e29dead99ea03020ec0bf8236cb6823c7fd4"
+        },
+        {
+          "project": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉",
+          "shot": "shot_03",
+          "scene": "暖木 SPA 房",
+          "cast": [
+            "alien_guest",
+            "regular_guest"
+          ],
+          "cast_reference": null,
+          "clip": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\04_切片视频\\shot_03.mp4",
+          "sha256": "afa88b35409aaf10a70265d6610e0e2b2cbd903491c18fe55d8214b2d6f9d7f4"
+        },
+        {
+          "project": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒",
+          "shot": "shot_01",
+          "scene": "暖木 SPA 房",
+          "cast": [
+            "alien_guest",
+            "regular_guest"
+          ],
+          "cast_reference": null,
+          "clip": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒\\04_切片视频\\shot_01.mp4",
+          "sha256": "8afcf7998c07dea142712fac15dbf12d51ef7d197fc9e5da2deaa4da80daf4b7"
+        },
+        {
+          "project": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒",
+          "shot": "shot_02",
+          "scene": "暖木 SPA 房",
+          "cast": [
+            "alien_guest",
+            "regular_guest"
+          ],
+          "cast_reference": null,
+          "clip": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒\\04_切片视频\\shot_02.mp4",
+          "sha256": "c06f1361b1858e8fca3f2cbc75000e1a6ce04d96c40c514e03cd4d3382c66701"
+        },
+        {
+          "project": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒",
+          "shot": "shot_03",
+          "scene": "桑拿房",
+          "cast": [
+            "alien_guest",
+            "regular_guest"
+          ],
+          "cast_reference": null,
+          "clip": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒\\04_切片视频\\shot_03.mp4",
+          "sha256": "2a7d12ee0ac024c975e9e2540c07bc107efea2a4141183bdb9137e15c85f5266"
+        }
+      ],
+      "lines": [
+        {
+          "clip": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\04_切片视频\\shot_01.mp4",
+          "shot": "shot_01",
+          "line": "是躺着不许走",
+          "start": 6.06,
+          "end": 9.06,
+          "offset": 0.0
+        },
+        {
+          "clip": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\04_切片视频\\shot_02.mp4",
+          "shot": "shot_02",
+          "line": "七十分钟够用",
+          "start": 6.097,
+          "end": 8.53,
+          "offset": 3.5
+        },
+        {
+          "clip": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\04_切片视频\\shot_03.mp4",
+          "shot": "shot_03",
+          "line": "下班就能去",
+          "start": 4.92,
+          "end": 7.42,
+          "offset": 6.433
+        },
+        {
+          "clip": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒\\04_切片视频\\shot_01.mp4",
+          "shot": "shot_01",
+          "line": "先躺一会儿",
+          "start": 1.2,
+          "end": 3.7,
+          "offset": 9.433
+        },
+        {
+          "clip": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\isolated\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒\\04_切片视频\\shot_03.mp4",
+          "shot": "shot_03",
+          "line": "再待一会儿",
+          "start": 4.59,
+          "end": 6.59,
+          "offset": 12.433
+        }
+      ],
+      "warnings": [],
+      "actor": {
+        "id": "regular_guest",
+        "name": "老周（懂行老客）",
+        "name_en": "Lao Zhou, the seasoned regular",
+        "lock": "Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. ",
+        "wardrobe": "plain light grey cotton bathrobe, identical to the alien visitor",
+        "voice_en": "warm low steady middle-aged male Mandarin voice, dry and matter-of-fact",
+        "references": {}
+      },
+      "folder": "role_02",
+      "images": [
+        "ep_01_七十分钟，够不够把一天泡掉/shot_01 开头",
+        "ep_01_七十分钟，够不够把一天泡掉/shot_01 中段",
+        "ep_01_七十分钟，够不够把一天泡掉/shot_02 开头",
+        "ep_01_七十分钟，够不够把一天泡掉/shot_02 中段",
+        "ep_01_七十分钟，够不够把一天泡掉/shot_03 开头",
+        "ep_01_七十分钟，够不够把一天泡掉/shot_03 中段",
+        "ep_05_灯光落在床上的那一秒/shot_01 开头",
+        "ep_05_灯光落在床上的那一秒/shot_01 中段",
+        "ep_05_灯光落在床上的那一秒/shot_02 开头",
+        "ep_05_灯光落在床上的那一秒/shot_02 中段",
+        "ep_05_灯光落在床上的那一秒/shot_03 开头",
+        "ep_05_灯光落在床上的那一秒/shot_03 中段"
+      ],
+      "sheets": [
+        "sheet_01.jpg",
+        "sheet_02.jpg"
+      ],
+      "audio": "voice.wav",
+      "files": {
+        "sheet_01.jpg": "7c43f2dd91f0f46c92651dffa38dad2dad94ec6cca397f7fbdcd5003f3d38da0",
+        "sheet_02.jpg": "9234dad64b2ac9dc13ef57268036341ad0cfb716ac876bb4d1f00a77e4e9e59c",
+        "voice.wav": "be8e5618418338b2816b882e5ebd1f3a9e432c02e5f763550898b19b3f58ef75"
+      }
+    }
+  }
+}

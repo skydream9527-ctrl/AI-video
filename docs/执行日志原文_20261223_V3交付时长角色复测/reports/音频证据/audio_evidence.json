@@ -1,0 +1,119 @@
+{
+  "role_01": {
+    "wav": "D:\\video\\pipeline\\_work\\cast_reviews\\review_wx44tpm1\\role_01\\voice.wav",
+    "exists": true,
+    "sha256": "a8b081450bb11b876a6b6f3c6adbf247b88b9c03323007007edfce0177de7e31",
+    "probe": {
+      "channels": 1,
+      "sample_rate": 24000,
+      "sample_width": 2,
+      "frames": 425784,
+      "duration_sec": 17.741,
+      "bytes": 851612
+    },
+    "loudness": [
+      "[Parsed_volumedetect_0 @ 0000018a668b4ec0] mean_volume: -13.8 dB",
+      "[Parsed_volumedetect_0 @ 0000018a668b4ec0] max_volume: -0.4 dB"
+    ],
+    "silence_events": [
+      "[Parsed_silencedetect_0 @ 000001b191383080] silence_start: 1.261083",
+      "[Parsed_silencedetect_0 @ 000001b191383080] silence_end: 1.61975 | silence_duration: 0.358667",
+      "[Parsed_silencedetect_0 @ 000001b191383080] silence_start: 2.606458",
+      "[Parsed_silencedetect_0 @ 000001b191383080] silence_end: 3.821458 | silence_duration: 1.215",
+      "[Parsed_silencedetect_0 @ 000001b191383080] silence_start: 5.166625",
+      "[Parsed_silencedetect_0 @ 000001b191383080] silence_end: 7.45975 | silence_duration: 2.293125",
+      "[Parsed_silencedetect_0 @ 000001b191383080] silence_start: 8.450417",
+      "[Parsed_silencedetect_0 @ 000001b191383080] silence_end: 9.54825 | silence_duration: 1.097833",
+      "[Parsed_silencedetect_0 @ 000001b191383080] silence_start: 10.537417",
+      "[Parsed_silencedetect_0 @ 000001b191383080] silence_end: 11.041 | silence_duration: 0.503583",
+      "[Parsed_silencedetect_0 @ 000001b191383080] silence_start: 13.541",
+      "[Parsed_silencedetect_0 @ 000001b191383080] silence_end: 14.269417 | silence_duration: 0.728417",
+      "[Parsed_silencedetect_0 @ 000001b191383080] silence_start: 15.35675",
+      "[Parsed_silencedetect_0 @ 000001b191383080] silence_end: 15.956958 | silence_duration: 0.600208",
+      "[Parsed_silencedetect_0 @ 000001b191383080] silence_start: 17.133708",
+      "[Parsed_silencedetect_0 @ 000001b191383080] silence_end: 17.741 | silence_duration: 0.607292"
+    ],
+    "asr": [
+      {
+        "start": 0.0,
+        "end": 5.52,
+        "text": "中是伐栈吗?原来不用等"
+      },
+      {
+        "start": 7.52,
+        "end": 10.8,
+        "text": "两百多,泡得舒服"
+      },
+      {
+        "start": 11.2,
+        "end": 13.36,
+        "text": "这等真暖"
+      },
+      {
+        "start": 14.36,
+        "end": 17.4,
+        "text": "这里不用说话"
+      }
+    ]
+  },
+  "role_02": {
+    "wav": "D:\\video\\pipeline\\_work\\cast_reviews\\review_wx44tpm1\\role_02\\voice.wav",
+    "exists": true,
+    "sha256": "be8e5618418338b2816b882e5ebd1f3a9e432c02e5f763550898b19b3f58ef75",
+    "probe": {
+      "channels": 1,
+      "sample_rate": 24000,
+      "sample_width": 2,
+      "frames": 358392,
+      "duration_sec": 14.933,
+      "bytes": 716828
+    },
+    "loudness": [
+      "[Parsed_volumedetect_0 @ 00000247477e3640] mean_volume: -16.9 dB",
+      "[Parsed_volumedetect_0 @ 00000247477e3640] max_volume: -0.4 dB"
+    ],
+    "silence_events": [
+      "[Parsed_silencedetect_0 @ 000002553f46e9c0] silence_start: 0",
+      "[Parsed_silencedetect_0 @ 000002553f46e9c0] silence_end: 0.77225 | silence_duration: 0.77225",
+      "[Parsed_silencedetect_0 @ 000002553f46e9c0] silence_start: 2.484333",
+      "[Parsed_silencedetect_0 @ 000002553f46e9c0] silence_end: 4.098708 | silence_duration: 1.614375",
+      "[Parsed_silencedetect_0 @ 000002553f46e9c0] silence_start: 5.893875",
+      "[Parsed_silencedetect_0 @ 000002553f46e9c0] silence_end: 6.467458 | silence_duration: 0.573583",
+      "[Parsed_silencedetect_0 @ 000002553f46e9c0] silence_start: 6.482042",
+      "[Parsed_silencedetect_0 @ 000002553f46e9c0] silence_end: 8.104125 | silence_duration: 1.622083",
+      "[Parsed_silencedetect_0 @ 000002553f46e9c0] silence_start: 8.933",
+      "[Parsed_silencedetect_0 @ 000002553f46e9c0] silence_end: 9.736625 | silence_duration: 0.803625",
+      "[Parsed_silencedetect_0 @ 000002553f46e9c0] silence_start: 11.933",
+      "[Parsed_silencedetect_0 @ 000002553f46e9c0] silence_end: 12.437875 | silence_duration: 0.504875",
+      "[Parsed_silencedetect_0 @ 000002553f46e9c0] silence_start: 14.432875",
+      "[Parsed_silencedetect_0 @ 000002553f46e9c0] silence_end: 14.933 | silence_duration: 0.500125"
+    ],
+    "asr": [
+      {
+        "start": 0.0,
+        "end": 2.76,
+        "text": "是躺着不许走"
+      },
+      {
+        "start": 2.76,
+        "end": 6.24,
+        "text": "七十分钟够用"
+      },
+      {
+        "start": 6.24,
+        "end": 9.24,
+        "text": "下班就能去"
+      },
+      {
+        "start": 9.24,
+        "end": 10.84,
+        "text": "先躺一会儿"
+      },
+      {
+        "start": 10.84,
+        "end": 14.24,
+        "text": "再待一会儿"
+      }
+    ]
+  }
+}

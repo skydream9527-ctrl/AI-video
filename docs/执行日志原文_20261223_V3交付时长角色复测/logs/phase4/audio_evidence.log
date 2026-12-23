@@ -1,0 +1,13 @@
+[2026-12-23 10:42:24.199] [ctranslate2] [thread 1181004] [warning] The compute type inferred from the saved model is float16, but the target device or backend do not support efficient float16 computation. The model weights have been automatically converted to use the float32 compute type instead.
+[2026-12-23 10:42:29.072] [ctranslate2] [thread 1181004] [warning] The compute type inferred from the saved model is float16, but the target device or backend do not support efficient float16 computation. The model weights have been automatically converted to use the float32 compute type instead.
+== role_01 ==
+  probe: {'channels': 1, 'sample_rate': 24000, 'sample_width': 2, 'frames': 425784, 'duration_sec': 17.741, 'bytes': 851612}
+  loudness: ['[Parsed_volumedetect_0 @ 0000018a668b4ec0] mean_volume: -13.8 dB', '[Parsed_volumedetect_0 @ 0000018a668b4ec0] max_volume: -0.4 dB']
+  silence events: 16
+  asr: [{'start': 0.0, 'end': 5.52, 'text': '中是伐栈吗?原来不用等'}, {'start': 7.52, 'end': 10.8, 'text': '两百多,泡得舒服'}, {'start': 11.2, 'end': 13.36, 'text': '这等真暖'}, {'start': 14.36, 'end': 17.4, 'text': '这里不用说话'}]
+== role_02 ==
+  probe: {'channels': 1, 'sample_rate': 24000, 'sample_width': 2, 'frames': 358392, 'duration_sec': 14.933, 'bytes': 716828}
+  loudness: ['[Parsed_volumedetect_0 @ 00000247477e3640] mean_volume: -16.9 dB', '[Parsed_volumedetect_0 @ 00000247477e3640] max_volume: -0.4 dB']
+  silence events: 14
+  asr: [{'start': 0.0, 'end': 2.76, 'text': '是躺着不许走'}, {'start': 2.76, 'end': 6.24, 'text': '七十分钟够用'}, {'start': 6.24, 'end': 9.24, 'text': '下班就能去'}, {'start': 9.24, 'end': 10.84, 'text': '先躺一会儿'}, {'start': 10.84, 'end': 14.24, 'text': '再待一会儿'}]
+写出: D:\video\pipeline\_work\accept_20261223_103358\reports\音频证据\audio_evidence.json

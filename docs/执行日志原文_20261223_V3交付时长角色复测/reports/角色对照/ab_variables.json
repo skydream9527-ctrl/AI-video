@@ -1,0 +1,32 @@
+{
+  "lab_campaign": "D:\\video\\pipeline\\_work\\accept_20261223_103358\\lab\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20",
+  "episode_id": "ep_01",
+  "shot_id": "shot_01",
+  "role": "alien_guest",
+  "fixed": {
+    "scene": "The real warm contemporary Chinese spa room from the supplied photo, glowing fan-shaped shell wall lamp, dark brown landscape wallpaper, pale wood panels, one cream massage bed with a sage pillow, warm amber lighting, vertical 9:16 composition",
+    "action": "A-Xing stands alone beside the cream massage bed, turns his head slightly toward the glowing fan-shaped lamp and speaks one short line with natural lip movement. Exactly ONE figure in the entire frame: no other people, no staff, no attendant, no background figures, no silhouettes.",
+    "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same face, hairstyle, silver antennae and light grey bathrobe as the reference. Exactly ONE figure in the entire frame.",
+    "seed_base": 20262100,
+    "mode": "comfy_i2i",
+    "denoise": 0.65,
+    "candidates": 2,
+    "canvas": "544x960 (story_cards)"
+  },
+  "A": {
+    "photo": "photo_07",
+    "ref_crop": "photo_07.safe_crop via shot",
+    "cast_reference": null
+  },
+  "B": {
+    "photo": null,
+    "ref_crop": null,
+    "cast_reference": {
+      "id": "alien_guest",
+      "view": "front"
+    },
+    "reference_file": "cast/A-Xing_front.jpg",
+    "reference_sha256": "520f95a147da3c95e94265212f3ccc0ac3a4d529a70a5296bd655ce828798680"
+  },
+  "note": "两组除底图来源外其余变量固定；参考图取自 ep_01/shot_01 原片 7s 单人特写"
+}

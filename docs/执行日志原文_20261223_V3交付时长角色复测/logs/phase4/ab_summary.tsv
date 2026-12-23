@@ -1,0 +1,5 @@
+group	no	exit	elapsed_sec	command	log
+A	01	0	2	python pipeline/aiv.py run "D:/video/pipeline/_work/accept_20261223_103358/lab/stores/顺风顺水休闲洗浴/campaigns/v3test20" --stage compile --episodes ep_01	pipeline/_work/accept_20261223_103358/logs/phase4/A_01.log
+A	02	6	17	python pipeline/aiv.py run "D:/video/pipeline/_work/accept_20261223_103358/lab/stores/顺风顺水休闲洗浴/campaigns/v3test20" --stage firstframe --episodes ep_01 --shots shot_01 --candidates 2	pipeline/_work/accept_20261223_103358/logs/phase4/A_02.log
+B	01	0	1	python pipeline/aiv.py run "D:/video/pipeline/_work/accept_20261223_103358/lab/stores/顺风顺水休闲洗浴/campaigns/v3test20" --stage compile --episodes ep_01	pipeline/_work/accept_20261223_103358/logs/phase4/B_01.log
+B	02	6	11	python pipeline/aiv.py run "D:/video/pipeline/_work/accept_20261223_103358/lab/stores/顺风顺水休闲洗浴/campaigns/v3test20" --stage firstframe --episodes ep_01 --shots shot_01 --candidates 2	pipeline/_work/accept_20261223_103358/logs/phase4/B_02.log

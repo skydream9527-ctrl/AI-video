@@ -1,0 +1,30 @@
+==============================================================
+ComfyUI <-> 剪映 打通自检
+==============================================================
+
+[0] 本机
+    GPU NVIDIA GeForce RTX 4090 D  显存 24.0 GB
+    听写默认设备 cpu（可用 --asr-device 或 AIVIDEO_ASR_DEVICE 覆盖）
+    12GB / 24GB 都要安装 AIVideoH3MemoryBridge，出片必须串行
+
+[1] ComfyUI  (http://127.0.0.1:8188)
+    在线  v0.42.1  cuda:0 NVIDIA GeForce RTX 4090 D : cudaMallocAsync
+    显存 3.1/24.0 GB 空闲
+    数据目录 C:\Users\123\AppData\Local\Comfy-Desktop\ComfyUI-Shared
+    自定义节点 AIVideoH3MemoryBridge 已加载
+
+[2] 剪映 MCP runtime
+    已发现 C:\Users\123\AppData\Local\JianyingHubMCP\runtime-builds\dbbab1afe6fc03aa198234b7dbd7360d23f6168c28649832f1d734c1cd05e537\server.mjs
+
+[3] WorkBuddy MCP 配置（可选；流水线剪辑走 jy_runtime.mjs，不依赖此项）
+    已注册 jianying-hub: C:\Users\123\.workbuddy\mcp.json
+
+[4] 剪映 Agent 桥接（剪辑/导出阶段才需要，不计入下方结论）
+    已注册  pid=29216  port=65030  更新于 12-19 15:59:13
+
+[5] 本地预拼 / 质检依赖
+    ffmpeg: C:\Users\123\AppData\Local\AIVideoTools\ffmpeg\bin\ffmpeg.exe
+
+==============================================================
+结论：ComfyUI + 剪映 runtime + ffmpeg 均就绪，可以出片 / 剪辑
+==============================================================

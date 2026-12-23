@@ -1,0 +1,10 @@
+no	exit	elapsed_sec	command	log
+01	0	1	python pipeline/aiv.py status "D:/video/pipeline/_work/accept_20261223_103358/isolated/stores/顺风顺水休闲洗浴/campaigns/v3test20" --json	pipeline/_work/accept_20261223_103358/logs/phase3/01.log
+02	0	0	python pipeline/aiv.py stats "D:/video/pipeline/_work/accept_20261223_103358/isolated/stores/顺风顺水休闲洗浴/campaigns/v3test20" --json	pipeline/_work/accept_20261223_103358/logs/phase3/02.log
+03	0	2	python pipeline/aiv.py run "D:/video/pipeline/_work/accept_20261223_103358/isolated/stores/顺风顺水休闲洗浴/campaigns/v3test20" --batch 0 --stage compile --json	pipeline/_work/accept_20261223_103358/logs/phase3/03.log
+04	6	2	python pipeline/aiv.py resume "D:/video/pipeline/_work/accept_20261223_103358/isolated/stores/顺风顺水休闲洗浴/campaigns/v3test20" --batch 0 --stage edit --json	pipeline/_work/accept_20261223_103358/logs/phase3/04.log
+05	2	1	python pipeline/aiv.py jy "D:/video/pipeline/_work/accept_20261223_103358/isolated/视频项目/T01_回归样片_WindowsV3_20261223_R1" prepare --json	pipeline/_work/accept_20261223_103358/logs/phase3/05.log
+06	0	0	python pipeline/aiv.py status "D:/video/pipeline/_work/accept_20261223_103358/isolated/stores/顺风顺水休闲洗浴/campaigns/v3test20" --json	pipeline/_work/accept_20261223_103358/logs/phase3/06.log
+07	0	1	python pipeline/campaign.py compile "D:/video/pipeline/_work/accept_20261223_103358/isolated/视频项目/T01_回归样片_WindowsV3_20261223_R1/episode.json"	pipeline/_work/accept_20261223_103358/logs/phase3/07.log
+08	0	0	python pipeline/aiv.py jy "D:/video/pipeline/_work/accept_20261223_103358/isolated/视频项目/T01_回归样片_WindowsV3_20261223_R1" prepare --json	pipeline/_work/accept_20261223_103358/logs/phase3/08.log
+09	0	0	python pipeline/aiv.py status "D:/video/pipeline/_work/accept_20261223_103358/isolated/stores/顺风顺水休闲洗浴/campaigns/v3test20" --json	pipeline/_work/accept_20261223_103358/logs/phase3/09.log
