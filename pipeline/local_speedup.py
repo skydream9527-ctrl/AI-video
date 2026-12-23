@@ -10,14 +10,35 @@
   python local_speedup.py <src1.mp4> [src2.mp4 ...] --out DIR [--factor 1.7] [--prefix fast]
 输出 <out>/<prefix>_01.mp4 ...，按输入顺序编号。
 """
+from __future__ import annotations
+
 import argparse
+import math
 import pathlib
 import subprocess
+import tempfile
 
 from ffmpeg_path import require_ffmpeg
+from safe_crop import parse_safe_crop
 
 
-def speed_up(src: pathlib.Path, dst: pathlib.Path, factor: float, ffmpeg: str) -> None:
+def subtitle_mask_filter(value: dict) -> str:
+    """按成片坐标修补已目视确认的生成字幕，用四周像素插值填充框内区域。"""
+    rect, error = parse_safe_crop(value)
+    if error or not rect or any(isinstance(value[k], bool) for k in rect):
+        raise ValueError(f"subtitle_mask 需要有效的 x/y/w/h 比例框（{error or '参数无效'}）")
+    # 对齐到偶数像素，并为 delogo 的边界采样留出空间。
+    x = 2 * math.floor(rect["x"] * 360)
+    y = 2 * math.floor(rect["y"] * 640)
+    right = 2 * math.ceil((rect["x"] + rect["w"]) * 360)
+    bottom = 2 * math.ceil((rect["y"] + rect["h"]) * 640)
+    if x < 2 or y < 2 or right > 718 or bottom > 1278 or right <= x or bottom <= y:
+        raise ValueError("subtitle_mask 必须在 720×1280 画面四边各留至少 2 像素供采样")
+    return f"delogo=x={x}:y={y}:w={right - x}:h={bottom - y}"
+
+
+def speed_up(src: pathlib.Path, dst: pathlib.Path, factor: float, ffmpeg: str,
+             subtitle_mask: dict | None = None) -> None:
     v_filters = []
     if abs(factor - 1.0) > 1e-6:
         v_filters.append(f"setpts=PTS/{factor}")
@@ -25,6 +46,8 @@ def speed_up(src: pathlib.Path, dst: pathlib.Path, factor: float, ffmpeg: str) -
         "scale=720:1280:force_original_aspect_ratio=increase,"
         "crop=720:1280,setsar=1,fps=24,format=yuv420p"
     )
+    if subtitle_mask is not None:
+        v_filters.append(subtitle_mask_filter(subtitle_mask))
     graph = "[0:v]" + ",".join(v_filters) + "[v]"
     cmd = [
         ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
@@ -37,9 +60,12 @@ def speed_up(src: pathlib.Path, dst: pathlib.Path, factor: float, ffmpeg: str) -
         "-c:v", "libx264", "-preset", "medium", "-crf", "18",
         "-pix_fmt", "yuv420p", "-r", "24",
         "-c:a", "aac", "-b:a", "192k",
-        "-movflags", "+faststart", str(dst),
+        "-movflags", "+faststart",
     ])
-    subprocess.run(cmd, check=True)
+    with tempfile.TemporaryDirectory(dir=dst.parent) as tmp:
+        output = pathlib.Path(tmp) / dst.name
+        subprocess.run([*cmd, str(output)], check=True)
+        output.replace(dst)
     print(f"[speedup] {src.name} -> {dst.name}  factor={factor}  {dst.stat().st_size} bytes")
 
 

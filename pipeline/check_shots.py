@@ -86,6 +86,18 @@ def _shot_seconds(spec: dict) -> float:
     return 0.0
 
 
+def long_silent_tail(shot: dict, spec: dict) -> float:
+    """WIN-4090D 两条试片中，5–6 字单句后约 7.5s 空白反复触发补念。"""
+    lines = shot.get("lines") or []
+    if shot.get("no_dialogue") or len(lines) != 1 or not 1 <= speech_chars(str(lines[0])) <= 6:
+        return 0.0
+    anchors = _anchors(shot.get("audio_prompt"))
+    if len(anchors) != 1 or not 0 <= anchors[0][0] < anchors[0][1]:
+        return 0.0
+    tail = (_shot_seconds(shot) or _shot_seconds(spec)) - anchors[0][1]
+    return tail if tail >= 6 else 0.0
+
+
 def check_editability(data: dict) -> tuple[list[str], list[str]]:
     """剪映可剪辑性预检（纯数据，不碰文件系统）。
 
@@ -349,6 +361,13 @@ def check(data: dict, i2v: bool = False, need_speedup: bool = True) -> tuple[lis
         if sid in seen:
             errors.append(f"镜头 id 重复: {sid}")
         seen.add(sid)
+        if "subtitle_mask" in shot:
+            from local_speedup import subtitle_mask_filter
+
+            try:
+                subtitle_mask_filter(shot["subtitle_mask"])
+            except ValueError as exc:
+                errors.append(f"{sid}: {exc}")
         if not isinstance(shot.get("seed"), int) or isinstance(shot.get("seed"), bool):
             errors.append(f"{sid}: seed 必须是整数")
         for key in ("kf_prompt", "motion_prompt", "audio_prompt"):

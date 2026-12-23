@@ -8,11 +8,12 @@ from pathlib import Path
 from campaign_common import _load_json
 from state import load
 
+GPU_LOCK = Path(tempfile.gettempdir()) / "ai-video-comfy.lock"
+
 
 @contextmanager
 def gpu():
-    path = Path(tempfile.gettempdir()) / "ai-video-comfy.lock"
-    with path.open("a+b") as stream:
+    with GPU_LOCK.open("a+b") as stream:
         try:
             if os.name == "nt":
                 import msvcrt
@@ -54,6 +55,7 @@ def check(root, book, sid, key):
 
 def guidance(message):
     for issue, action in (
+        ("单句后静默", "调整 episode.json 中的台词锚点或补自然短句，重编译并仅重跑该镜"),
         ("多出人声", "检查重复台词和静默"),
         ("缺句", "缩短对白并调整时间"),
         ("首帧", "复核首帧和人物"),

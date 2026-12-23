@@ -2,6 +2,7 @@
 
 import shutil
 import subprocess
+import sys
 import tempfile
 import uuid
 from pathlib import Path
@@ -54,7 +55,7 @@ def sources(root):
             or h3.get("status") != "passed"
             or h3.get("clip_sha") != file_sha256(clip)
             or not state.speed_fresh(
-                book, sid, data["speedup"]["factor"], h3["clip_sha"]
+                book, sid, data["speedup"]["factor"], h3["clip_sha"], shot.get("subtitle_mask")
             )
             or speed.get("dst") != fast.name
             or speed.get("dst_sha") != file_sha256(fast)
@@ -124,16 +125,16 @@ def jy(root, action, rid):
     ids = [r["id"] for r in read(out / "edit_plan.json")["rounds"]]
     if rid not in ids:
         raise ValueError("本集无需该轮")
-    if action == "submit":
+    if action in ("submit", "confirm-switch"):
         for prev in ids[: ids.index(rid)]:
             report = read(rounds / f"{prev}_verify.json")
             if report["verdict"] != "PASS" or file_sha256(
                 Path(report["video"])
             ) != report.get("video_sha"):
                 raise ValueError(f"{prev} 尚未验收")
-        if (rounds / "session.json").exists() and any(
-            t["round"] == rid for t in read(rounds / "session.json").get("tasks", [])
-        ):
+        session_file = rounds / "session.json"
+        session = read(session_file) if session_file.exists() else {}
+        if any(t["round"] == rid for t in session.get("tasks", [])):
             raise ValueError("已有该轮任务，请先 poll 并检查回执，避免重复提交")
     if action == "check":
         if rid == "r04":
@@ -143,7 +144,20 @@ def jy(root, action, rid):
             return verify(root, pick_video(req, rid, None).resolve())
         tool("verify_export.py", req)
     else:
-        tool("jy_flow.py", action, req)
+        try:
+            tool("jy_flow.py", action, req)
+        except subprocess.CalledProcessError as exc:
+            from jy_flow import switch_details
+
+            if exc.returncode not in (3, 4):
+                raise
+            session = read(rounds / "session.json")
+            if session.get("pending_switch"):
+                return {"exit_code": 3, "waiting": "confirm_switch",
+                        **switch_details(session["pending_switch"])}
+            if exc.returncode == 4:
+                return {"exit_code": 4, "waiting": "poll", "round": rid}
+            raise
     return {"round": rid, "operation": action}
 
 
@@ -236,11 +250,22 @@ def preview(data, out):
     return path
 
 
-def draft(data, name, folder):
+def draft_module():
+    from machine_profile import LOCALAPPDATA
+
+    deps = LOCALAPPDATA / "AIVideoTools/pydeps"
+    if deps.is_dir() and str(deps) not in sys.path:
+        # 已安装包和显式 PYTHONPATH 优先。草稿依赖还会延迟导入同目录下的包。
+        sys.path.append(str(deps))
     try:
-        import pyJianYingDraft as d
+        import pyJianYingDraft
     except ImportError as exc:
-        raise ValueError("draft 需要可选依赖 pyJianYingDraft==0.3.1") from exc
+        raise ValueError(f"draft 需要 pyJianYingDraft==0.3.1 及其依赖，请检查 PYTHONPATH 或 {deps}（{exc}）") from exc
+    return pyJianYingDraft
+
+
+def draft(data, name, folder):
+    d = draft_module()
     if not folder.is_dir() or (folder / name).exists():
         raise ValueError("请选择已有的草稿根目录，且不能有同名草稿")
 

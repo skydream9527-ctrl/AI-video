@@ -200,6 +200,8 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
     seed_override = overrides.last_set(ovs, "seed_start")
     denoise_override = overrides.last_set(ovs, "denoise")
     negative_extra = overrides.negative_extra(ovs)
+    frame_extra = overrides.apply_extra("", ovs, "kf_extra_en").strip()
+    subtitle_mask = overrides.last_set(ovs, "subtitle_mask")
     spec = ctx["spec"]
     shot = {
         "id": sid,
@@ -222,6 +224,7 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
         "kf_prompt": kf_prompt,
         "motion_prompt": motion_prompt,
         "audio_prompt": audio_prompt,
+        **({"subtitle_mask": subtitle_mask} if subtitle_mask else {}),
         **({"overrides": overrides.summary(ovs)} if ovs else {}),
     }
     scene_id = f"scene_{idx:02d}"
@@ -240,6 +243,7 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
         "composition": str(sh.get("composition") or sh.get("scene_name") or "vertical 9:16 composition"),
         "action": str(sh.get("visual_action") or "natural standing pose"),
         "dialogue": " / ".join(lines),
+        **({"image_prompt_extra": frame_extra} if frame_extra else {}),
         **({"negative_extra": negative_extra} if negative_extra else {}),
     }
     scene = {"id": scene_id, "name": str(sh.get("scene_name") or f"场景{idx}"),

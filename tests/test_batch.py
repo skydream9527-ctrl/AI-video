@@ -79,6 +79,22 @@ class Campaign(unittest.TestCase):
             execute("batch", root, "--batch", 0)["waiting"], "approve_plan"
         )
 
+    def test_status_shows_blocked_jianying_round(self):
+        execute("approve", self.root, "plan", "--note", "test")
+        rows = execute("batch", self.root, "--batch", 0)["episodes"]
+        key, project = next(iter(rows.items()))
+        session = Path(project["project"]) / "06_剪映工程/rounds/session.json"
+        save(session, {"pending_switch": {"round": "r01", "receipt": {
+            "projectId": "target", "switchFromProjectId": "source"
+        }}})
+        row = next(row for row in execute("status", self.root)["episodes"] if row["id"] == key)
+        self.assertEqual(row["next_actions"], ["confirm_switch"])
+        self.assertEqual(row["pending_switch"]["target_project"], "target")
+        save(session, {"pending_export": {"round": "r02"}})
+        row = next(row for row in execute("status", self.root)["episodes"] if row["id"] == key)
+        self.assertEqual(row["next_actions"], ["poll"])
+        self.assertEqual(row["pending_export"], "r02")
+
     def test_simulated_production(self):
         import os
         import shutil
@@ -209,6 +225,7 @@ class Campaign(unittest.TestCase):
             )
 
         with (
+            patch("production_guard.GPU_LOCK", self.store / "test.lock"),
             patch.object(bridge, "comfy_status", return_value={"ok": True}),
             patch.object(bridge, "stage", return_value={"name": "sample.jpg"}),
             patch.object(bridge, "run_workflow", side_effect=submit),

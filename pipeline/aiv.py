@@ -82,7 +82,7 @@ def parser():
         if cmd == "draft":
             p.add_argument("--output", required=True, type=Path)
         if cmd == "jy":
-            p.add_argument("action", choices=["submit", "poll", "export", "check"])
+            p.add_argument("action", choices=["submit", "confirm-switch", "poll", "export", "check"])
             p.add_argument("round", choices=["r01", "r02", "r03", "r04"])
     for cmd in ("verify", "deliver"):
         p = add(

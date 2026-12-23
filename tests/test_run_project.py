@@ -62,7 +62,7 @@ def _fake_qa_run(clip, lines, out_dir, model_name="medium", make_sheet=True, dev
     return result
 
 
-def _fake_speed_up(src, dst, factor, ffmpeg):
+def _fake_speed_up(src, dst, factor, ffmpeg, subtitle_mask=None):
     dst.write_bytes(b"fast-" + src.read_bytes())
 
 
@@ -98,14 +98,80 @@ class RunProjectIsolationTest(unittest.TestCase):
             self.addCleanup(p.stop)
         self.addCleanup(self.tmp.cleanup)
 
-    def _run(self, run_id: str):
+    def _run(self, run_id: str, retry: int = 1):
         logger = SimpleNamespace(run_dir=Path(run_id), record_shot=mock.Mock(),
                                  record_skip=mock.Mock(), record_speedup=mock.Mock())
         with redirect_stdout(io.StringIO()) as out:
             with self.assertRaises(bridge.PartialFailure) as cm:
-                bridge._run_project_impl(self.shots_path, None, 60, False, None, False, 1,
+                bridge._run_project_impl(self.shots_path, None, 60, False, None, False, retry,
                                          "small", "cpu", True, logger)
         return cm.exception, out.getvalue()
+
+    def test_long_tail_repetition_stops_before_third_submission_including_resume(self):
+        import rules
+
+        data = json.loads(self.original)
+        data["spec"]["frames"] = 243
+        shot = data["shots"][0]
+        shot.update(lines=["先躺一会"], audio_prompt="Audio: beginning around 0.4s and finishing before 2.6s: 先躺一会")
+        self.shots_path.write_text(json.dumps(data))
+        warnings = rules.run("shots", data)[1]
+        self.assertTrue(any("R-H3-06" in w and "shot_01" in w for w in warnings))
+        exc, _ = self._run("first", retry=2)
+        self.assertIn("连续两次多出人声", str(exc))
+        self.assertEqual(self.seeds, [100, 101, 200])
+        book = state.load(self.state_path, "ep")
+        self.assertTrue(all(a["boost"] for a in state.h3_of(book, "shot_01")["attempts"]))
+        self.seeds.clear()
+        self._run("resume", retry=2)
+        self.assertEqual(self.seeds, [])
+        shot.update(lines=["先躺一会", "这灯真暖"])
+        shot["audio_prompt"] += " Then beginning around 4.0s and finishing before 7.6s: 这灯真暖"
+        self.assertFalse(rules.run("shots", data)[1])
+        self.shots_path.write_text(json.dumps(data))
+        self._run("repaired", retry=0)
+        self.assertEqual(self.seeds, [102])
+
+    def test_mask_only_invalidates_fast_clip_and_can_run_offline(self):
+        self._run("initial")
+        self.seeds.clear()
+        self.speed.reset_mock()
+        mask = {"x": 0.1, "y": 0.78, "w": 0.8, "h": 0.14}
+        data = json.loads(self.original)
+        shot = data["shots"][1]
+        shot["subtitle_mask"] = mask
+        logger = mock.Mock()
+        with redirect_stdout(io.StringIO()), mock.patch.object(bridge, "comfy_status") as status:
+            for expected in (1, 1, 2):
+                if expected == 2:
+                    del shot["subtitle_mask"]
+                self.shots_path.write_text(json.dumps(data))
+                bridge._run_project_impl(self.shots_path, None, 60, False, ["shot_02"], False, 1,
+                                         "small", "cpu", True, logger)
+                self.assertEqual(self.speed.call_count, expected)
+                speed = state.load(self.state_path, "ep")["shots"]["shot_02"]["speed"]
+                self.assertEqual(speed.get("subtitle_mask"), shot.get("subtitle_mask"))
+            status.assert_not_called()
+        self.assertEqual(self.seeds, [])
+        self.assertEqual(self.speed.call_args_list[0].kwargs["subtitle_mask"], mask)
+
+    def test_long_tail_does_not_change_inflight_prompt(self):
+        data = json.loads(self.original)
+        data["spec"]["frames"] = 243
+        data["shots"][0].update(
+            lines=["先躺一会"], audio_prompt="Audio: beginning around 0.4s and finishing before 2.6s: 先躺一会"
+        )
+        self.shots_path.write_text(json.dumps(data))
+        pending = self.shots_path.with_name("wf_h3_t2v_shot_01_api.pending.json")
+        pending.write_text("{}", encoding="utf-8")
+        self._run("pending", retry=0)
+        book = state.load(self.state_path, "ep")
+        self.assertFalse(state.h3_of(book, "shot_01")["attempts"][0]["boost"])
+
+    def test_bad_transcode_is_isolated_and_reported(self):
+        self.speed.side_effect = bridge.subprocess.CalledProcessError(1, "ffmpeg")
+        exc, _ = self._run("broken")
+        self.assertIn("shot_02: 变速失败", str(exc))
 
     def test_failed_shot_does_not_stop_the_rest(self):
         exc, log = self._run("run1")

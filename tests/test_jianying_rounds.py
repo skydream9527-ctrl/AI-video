@@ -140,6 +140,43 @@ class JyFlowTest(unittest.TestCase):
             saved = json.loads(jy_flow.session_path(req).read_text(encoding="utf-8"))
             self.assertEqual(saved["pending_switch"]["round"], "r02")
 
+    def test_export_timeout_poll_reuses_export_id_and_title(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            req = self._req(Path(tmp))
+            jy_flow.save_session(req, {"projectId": "P1", "tasks": []})
+            video = Path(tmp) / "export.mp4"
+            args = mock.Mock(timeout=10)
+            with (mock.patch.object(jy_flow, "call", return_value={"status": "running"}) as call,
+                  mock.patch.object(jy_flow, "follow", side_effect=[
+                      SystemExit(4), {"status": "completed", "videoPath": str(video)}])):
+                with self.assertRaises(SystemExit):
+                    jy_flow.cmd_export(req, args)
+                self.assertIn("pending_export", jy_flow.load_session(req))
+                video.write_bytes(b"export")
+                jy_flow.cmd_poll(req, args)
+                self.assertEqual(call.call_args_list[0], call.call_args_list[1])
+            session = jy_flow.load_session(req)
+            self.assertNotIn("pending_export", session)
+            self.assertEqual(session["exports"][0]["path"], str(video))
+
+    def test_partial_file_not_accepted_during_or_after_failed_export(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            req = self._req(Path(tmp))
+            jy_flow.save_session(req, {"projectId": "P1", "tasks": []})
+            video = Path(tmp) / "partial.mp4"
+            video.write_bytes(b"unfinished")
+            args = mock.Mock(timeout=10)
+            with mock.patch.object(jy_flow, "call", side_effect=[
+                {"status": "running", "videoPath": str(video)},
+                {"status": "failed", "videoPath": str(video)},
+            ]):
+                with self.assertRaises(SystemExit) as error:
+                    jy_flow.cmd_export(req, args)
+                self.assertEqual(error.exception.code, 4)
+                with self.assertRaises(jy_flow.JyError):
+                    jy_flow.cmd_poll(req, args)
+                self.assertFalse(jy_flow.load_session(req).get("exports"))
+
 
 class ConfirmSwitchTest(unittest.TestCase):
     """回归：2026-12-22 Windows 实机，切换取消后 session 丢绑定且现场被清。"""
@@ -181,7 +218,7 @@ class ConfirmSwitchTest(unittest.TestCase):
             mock.patch.object(jy_flow, "call", side_effect=fake),
             mock.patch.object(jy_flow, "follow", return_value={"status": "completed"}),
             mock.patch.object(jy_flow, "_submit_followup", return_value=("rid", {"status": "completed"})),
-            mock.patch.object(jy_flow, "_finish") as finish,
+            mock.patch.object(jy_flow, "_finish", wraps=jy_flow._finish) as finish,
         ):
             try:
                 jy_flow.cmd_confirm_switch(req, args)
@@ -205,11 +242,94 @@ class ConfirmSwitchTest(unittest.TestCase):
     def test_successful_switch_binds_target_project(self):
         with tempfile.TemporaryDirectory() as tmp:
             req = self._setup(tmp)
-            code, _, saved, finish = self._run(req, {"projectId": "NEW"})
+            code, calls, saved, finish = self._run(req, {"projectId": "NEW"})
             self.assertEqual(code, 0)
+            self.assertNotIn("open_project", calls)
             self.assertEqual(saved["projectId"], "NEW")
             self.assertNotIn("pending_switch", saved)
             finish.assert_called_once()
+
+    def test_submit_while_blocked_never_creates_another_draft(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            req = self._setup(tmp)
+            original = jy_flow.load_session(req)
+            with mock.patch.object(jy_flow, "call") as call, self.assertRaises(SystemExit) as err:
+                jy_flow.cmd_submit(req, mock.Mock(force=True))
+            self.assertEqual(err.exception.code, 3)
+            self.assertEqual(jy_flow.load_session(req), original)
+            call.assert_not_called()
+
+    def test_unknown_or_changed_editor_never_switches(self):
+        for state in ({}, {"projectId": "THIRD"}, {"projectId": "NEW", "error": "stale"},
+                      {"projectId": "NEW", "ready": False}, {"projectId": "NEW", "draftId": "OLD"}):
+            with self.subTest(state=state), tempfile.TemporaryDirectory() as tmp:
+                req = self._setup(tmp)
+                code, calls, saved, finish = self._run(req, state)
+                self.assertEqual(code, 3)
+                self.assertEqual(calls, ["get_jianying_state"])
+                self.assertIn("pending_switch", saved)
+                finish.assert_not_called()
+
+    def test_manual_switch_with_draft_id_binds_without_reopening(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            req = self._setup(tmp)
+            code, calls, saved, _ = self._run(req, {"draftId": "NEW", "ready": True})
+            self.assertEqual((code, saved["projectId"]), (0, "NEW"))
+            self.assertEqual(calls, ["get_jianying_state"])
+
+    def test_post_switch_requires_verified_target(self):
+        for after in ({}, {"projectId": "OLD"}, {"projectId": "NEW"}):
+            with self.subTest(after=after), tempfile.TemporaryDirectory() as tmp:
+                req = self._setup(tmp)
+                replies = [{"projectId": "OLD"}, {"status": "completed"}, after]
+                with (mock.patch.object(jy_flow, "call", side_effect=replies) as call,
+                      mock.patch.object(jy_flow, "_submit_followup",
+                                        return_value=("rid", {"status": "completed"})) as submit):
+                    if after.get("projectId") == "NEW":
+                        jy_flow.cmd_confirm_switch(req, mock.Mock(timeout=10))
+                        submit.assert_called_once()
+                        self.assertNotIn("pending_switch", jy_flow.load_session(req))
+                    else:
+                        with self.assertRaises(SystemExit) as err:
+                            jy_flow.cmd_confirm_switch(req, mock.Mock(timeout=10))
+                        self.assertEqual(err.exception.code, 3)
+                        submit.assert_not_called()
+                        self.assertIn("pending_switch", jy_flow.load_session(req))
+                    self.assertEqual(call.call_args_list[1].args[0], "open_project")
+
+    def test_timeout_after_switch_saves_task_for_poll(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            req = self._setup(tmp)
+            with (mock.patch.object(jy_flow, "call", return_value={"projectId": "NEW"}),
+                  mock.patch.object(jy_flow, "_submit_followup",
+                                    return_value=("rid", {"status": "accepted", "taskId": "T1"})),
+                  mock.patch.object(jy_flow, "follow", side_effect=SystemExit(4)),
+                  self.assertRaises(SystemExit)):
+                jy_flow.cmd_confirm_switch(req, mock.Mock(timeout=10))
+            saved = jy_flow.load_session(req)
+            self.assertNotIn("pending_switch", saved)
+            self.assertEqual(saved["tasks"][-1]["taskId"], "T1")
+            with mock.patch.object(jy_flow, "call") as call, self.assertRaises(SystemExit) as err:
+                jy_flow.cmd_submit(req, mock.Mock(force=True))
+            self.assertEqual(err.exception.code, 4)
+            call.assert_not_called()
+
+    def test_aiv_reports_confirmation_instead_of_generic_failure(self):
+        import aiv
+        import editing
+        import subprocess
+        from orchestrator import save
+
+        with tempfile.TemporaryDirectory() as tmp:
+            req = self._setup(tmp)
+            save(req["_dir"].parent / "edit_plan.json", {"rounds": [{"id": "r01"}]})
+            args = aiv.parser().parse_args(["jy", str(req["_project"]), "confirm-switch", "r01"])
+            with (mock.patch.object(editing, "current"),
+                  mock.patch.object(editing, "tool", side_effect=subprocess.CalledProcessError(3, "jy")),
+                  mock.patch("ownership.check")):
+                result = aiv.dispatch(args)
+            self.assertEqual(result, {"round": "r01", "exit_code": 3, "waiting": "confirm_switch",
+                                      "target_project": "NEW", "from_project": "OLD"})
 
 
 class VerifyExportTest(unittest.TestCase):

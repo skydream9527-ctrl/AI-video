@@ -190,10 +190,13 @@ class Production(unittest.TestCase):
         self.assertIn("a", candidates(self.root))
         pick(self.root, "a", 1)
         self.assertFalse(candidates(self.root))
+        self.assertFalse(candidates(self.root, n=2))
         (self.root / "raw_photos" / pic.name).write_bytes(b"new")
         self.assertFalse(ready(self.root, "a", next(jobs(self.root))[-1]))
 
     def test_budget_and_lock(self):
+        from unittest.mock import patch
+
         from creative import brief
         from orchestrator import save
         from production_guard import check, gpu
@@ -216,7 +219,7 @@ class Production(unittest.TestCase):
             book = state.bind_generation(book, "a", "key")
         self.assertTrue(check(ep, book, "a", "key"))
         self.assertIsNone(check(ep, book, "a", "new"))
-        with gpu(), self.assertRaises(ValueError), gpu():
+        with patch("production_guard.GPU_LOCK", self.root / "test.lock"), gpu(), self.assertRaises(ValueError), gpu():
             pass
 
     def test_timeline(self):

@@ -74,6 +74,17 @@ class BridgeTests(unittest.TestCase):
         ):
             self.assertEqual(bridge.check(), 1)
 
+    def test_check_rejects_incomplete_ffmpeg_even_when_both_services_ready(self):
+        comfy = dict(ok=True, version="1", device="gpu", vram_free_gb=4, vram_total_gb=24)
+        with (patch.object(bridge, "comfy_status", return_value=comfy),
+              patch.object(bridge, "http_get", return_value={"node": True}),
+              patch.object(bridge, "jianying_status", return_value={"ok": True, "server": "ready"}),
+              patch.object(bridge, "find_ffmpeg", return_value="old"),
+              patch.object(bridge, "missing_features", return_value=("xfade", "amix normalize")),
+              redirect_stdout(io.StringIO()) as stream):
+            self.assertEqual(bridge.check(), 1)
+            self.assertIn("amix normalize", stream.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

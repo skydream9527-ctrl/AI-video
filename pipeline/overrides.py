@@ -16,6 +16,7 @@
   dialogue_timing  set：[{"line": 2, "start_s": 4.5, "end_s": 6.5}]  line 从 1 起
   denoise          set：0~1                                          生图重绘强度
   seed_start       set：整数                                         本镜 H3 起始 seed
+  subtitle_mask    set：成片比例框 {x,y,w,h}                         仅在变速时修补画内字幕
 
 每条必须带 reason；未知字段、缺 reason、英文字段里混中文一律报错停下。
 应用后编译器照常跑全部规则，override 不能绕过规则。
@@ -32,6 +33,7 @@ FIELD_OPS: dict[str, tuple[str, ...]] = {
     "dialogue_timing": ("set",),
     "denoise": ("set",),
     "seed_start": ("set",),
+    "subtitle_mask": ("set",),
 }
 ENGLISH_FIELDS = {"audio_rules_en", "kf_extra_en", "motion_extra_en", "negative_extra"}
 AUDIO_PREFIX = "Audio:"
@@ -50,6 +52,13 @@ def _check_value(where: str, idx: int, field: str, value) -> None:
             _fail(where, idx, f"{field} 只能写英文（中文会让 H3 念出来，见 R-H3-01）")
         if field != "negative_extra" and isinstance(value, list):
             _fail(where, idx, f"{field} 的 value 必须是字符串")
+    elif field == "subtitle_mask":
+        from local_speedup import subtitle_mask_filter
+
+        try:
+            subtitle_mask_filter(value)
+        except ValueError as exc:
+            _fail(where, idx, str(exc))
     elif field == "denoise":
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 < value <= 1:
             _fail(where, idx, "denoise 必须是 (0, 1] 之间的数")

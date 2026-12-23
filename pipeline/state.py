@@ -137,18 +137,22 @@ def is_boosted(state: dict, sid: str) -> bool:
 
 
 def record_speed(state: dict, sid: str, *, factor: float, src_sha: str, dst: str,
-                 asr: str, dst_sha: str | None = None) -> dict:
+                 asr: str, dst_sha: str | None = None, subtitle_mask: dict | None = None) -> dict:
     speed = {"status": "done", "factor": factor, "src_sha": src_sha, "dst": dst, "asr": asr, "dst_sha": dst_sha,
              "at": _now()}
+    if subtitle_mask is not None:
+        speed["subtitle_mask"] = subtitle_mask
     return _with_section(state, sid, "speed", speed)
 
 
-def speed_fresh(state: dict, sid: str, factor: float, src_sha: str) -> bool | None:
-    """变速段是否对应当前源片和倍率；账本里没记录时返回 None（调用方按旧办法判断）。"""
+def speed_fresh(state: dict, sid: str, factor: float, src_sha: str,
+                subtitle_mask: dict | None = None) -> bool | None:
+    """变速段须对应当前源片、倍率和画内字幕修补框。"""
     speed = _section(state, sid, "speed")
     if not speed:
         return None
-    return speed.get("src_sha") == src_sha and speed.get("factor") == factor
+    return (speed.get("src_sha") == src_sha and speed.get("factor") == factor
+            and speed.get("subtitle_mask") == subtitle_mask)
 
 
 def migrate_from_shots(state: dict, data: dict,

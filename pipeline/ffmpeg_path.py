@@ -7,7 +7,7 @@
   2. PATH 中的 ffmpeg
   3. 环境变量 FFMPEG_DIRS 指定的目录（换机器时用它指向自己的安装位置）
   4. 内置候选目录（C:/ffmpeg、D:/ffmpeg、D:/JianyingPro/*、bilibili 目录，可被第 3 步覆盖）
-同一候选存在多份时，优先选 -encoders 输出里带 libx264 的完整版。
+优先选满足生产能力的版本，同等能力沿用上述顺序。只有精简版时仍可用于探测、解码。
 
 FFMPEG_DIRS 写法：多个条目用系统路径分隔符隔开（Windows 用 ;），每个条目可以是一个目录、
 一个含通配符的目录（如 D:/JianyingPro/*）或 ffmpeg 可执行文件本身；目录会递归查找。
@@ -16,13 +16,18 @@ from __future__ import annotations
 
 import glob
 import os
+import re
 import subprocess
+from functools import lru_cache
 from pathlib import Path
 from shutil import which
+
+from machine_profile import LOCALAPPDATA
 
 EXE_NAMES = ("ffmpeg.exe", "ffmpeg")
 # 内置候选目录：本机常见安装位置；换机器时优先用 FFMPEG_DIRS 覆盖，不必改代码
 DEFAULT_DIRS = (
+    str(LOCALAPPDATA / "AIVideoTools/ffmpeg/bin"),
     "~/.workbuddy/binaries",
     "C:/ffmpeg",
     "D:/ffmpeg",
@@ -63,8 +68,33 @@ def _candidates() -> list[str]:
     return candidates
 
 
+@lru_cache(maxsize=16)
+def _probe(exe: str, mtime_ns: int) -> tuple[str, ...]:
+    """相同二进制每进程仅探测一次；替换可执行文件后重新检查。"""
+    def output(*args: str) -> str:
+        return subprocess.run(
+            [exe, "-hide_banner", *args], capture_output=True, text=True,
+            encoding="utf-8", errors="replace", timeout=10, check=True,
+        ).stdout
+
+    encoders = output("-encoders")
+    filters = output("-filters")
+    missing = []
+    for name, listing in (("libx264", encoders), ("aac", encoders),
+                          ("tile", filters), ("xfade", filters)):
+        if not re.search(rf"^\s*\S+\s+{name}\s", listing, re.MULTILINE):
+            missing.append(name)
+    if not re.search(r"^\s*normalize\s", output("-h", "filter=amix"), re.MULTILINE):
+        missing.append("amix normalize")
+    return tuple(missing)
+
+
+def missing_features(exe: str) -> tuple[str, ...]:
+    return _probe(exe, Path(exe).stat().st_mtime_ns)
+
+
 def find_ffmpeg() -> str | None:
-    """返回最优 ffmpeg 路径；找不到返回 None。"""
+    """先找能拼图、转场和混音的版本；都不齐全时优先选带 libx264 的版本。"""
     seen: set[str] = set()
     usable: list[tuple[bool, str]] = []
     for exe in _candidates():
@@ -75,20 +105,15 @@ def find_ffmpeg() -> str | None:
             continue
         seen.add(key)
         try:
-            out = subprocess.run(
-                [exe, "-hide_banner", "-encoders"],
-                capture_output=True,
-                text=True,
-                timeout=10,
-            ).stdout
-        except Exception:
+            missing = missing_features(str(exe))
+        except (OSError, subprocess.SubprocessError):
             continue
-        usable.append(("libx264" in out, str(exe)))
+        if not missing:
+            return str(exe)
+        usable.append(("libx264" not in missing, str(exe)))
     if not usable:
         return None
-    # 只按「是否带 libx264」排序，且必须稳定：保留 _candidates() 的优先级顺序
-    # （FFMPEG > PATH > FFMPEG_DIRS > 内置候选）。按 (bool, 路径字符串) 元组倒序
-    # 会让字典序更大的内置候选压过用户显式指定的 FFMPEG，见 Windows 实机 2026-12-22。
+    # 保留相同能力下的显式路径优先级。
     usable.sort(key=lambda item: item[0], reverse=True)
     return usable[0][1]
 

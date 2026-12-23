@@ -87,7 +87,9 @@ def load_session(req: dict) -> dict:
 
 
 def save_session(req: dict, session: dict) -> None:
-    session_path(req).write_text(json.dumps(session, ensure_ascii=False, indent=2), encoding="utf-8")
+    from orchestrator import save
+
+    save(session_path(req), session)
 
 
 def project_tag(req: dict) -> str:
@@ -200,6 +202,8 @@ def _submit_followup(req: dict, session: dict, prompt: str, files: list[dict]) -
         if session.get("hostConversationId"):
             ctx_args["hostConversationId"] = session["hostConversationId"]
         ctx = call("get_agent_sessions", ctx_args, timeout=200)
+        if ctx.get("projectId") and ctx["projectId"] != session["projectId"]:
+            raise JyError("会话工程与目标草稿不一致，请在剪映核对当前工程")
         version = (ctx.get("context") or {}).get("contextVersion")
         if not version:
             raise JyError("取不到绑定会话的 contextVersion：" + json.dumps(ctx, ensure_ascii=False)[:1200])
@@ -221,32 +225,63 @@ def _submit_followup(req: dict, session: dict, prompt: str, files: list[dict]) -
 
 
 def _is_switch_required(res: dict) -> bool:
-    return "project_switch_required" in (code_of(res), str(res.get("status")))
+    return "project_switch_required" in (code_of(res), res.get("status"), res.get("error"))
+
+
+def switch_details(pending: dict) -> dict:
+    """兼容旧 session 和不同版本的剪映问询回执。"""
+    receipt = pending["receipt"]
+    action = receipt.get("resumeAction") or receipt.get("nextAction") or {}
+    args = action.get("arguments") or {}
+    target = (receipt.get("projectId") or (receipt.get("startup") or {}).get("projectId")
+              or args.get("projectId"))
+    return {"round": pending["round"], "target_project": target,
+            "from_project": receipt.get("switchFromProjectId") or args.get("switchFromProjectId")}
+
+
+def _stop_for_switch(session: dict) -> None:
+    pending = session.get("pending_switch")
+    if pending:
+        info = switch_details(pending)
+        print(f"[jy_flow] {info['round']} 待切换草稿（{info['from_project']} → {info['target_project']}）。"
+              "切换会先保存当前草稿。获得用户授权后运行本轮 confirm-switch，勿重复 submit。", flush=True)
+        sys.exit(3)
+
+
+def _require_idle_round(req: dict, session: dict) -> None:
+    last = next((t for t in reversed(session.get("tasks", [])) if t["round"] == req["round"]), None)
+    if last and last.get("status") in {"accepted", "queued", "pending", "running", "in_progress"}:
+        print(f"[jy_flow] {req['round']} 已有任务 {last['taskId']}，请先 poll 续查")
+        sys.exit(4)
 
 
 def _finish(req: dict, session: dict, rid: str, res: dict, timeout: int, kind: str) -> None:
     if _is_switch_required(res):
-        session["pending_switch"] = {"round": req["round"], "receipt": res}
+        session["pending_switch"] = {"round": req["round"], "receipt": res, "requestId": rid}
         save_session(req, session)
-        from_id = res.get("switchFromProjectId") or (res.get("resumeAction") or {}).get("arguments", {}).get(
-            "switchFromProjectId", "?")
-        print(f"[jy_flow] 剪映当前打开的是另一个草稿（{from_id}）。切换会先保存它再打开本工程。\n"
-              "  需先向用户说明并获确认；确认后运行：\n"
-              f"  python pipeline/jy_flow.py confirm-switch {req['_dir'] / (req['round'] + '_request.json')}")
-        sys.exit(3)
+        _stop_for_switch(session)
     if res.get("status") == "not_submitted":
         summarize(res)
         record(req, session, kind, rid, res)
-        print("[jy_flow] 未受理（原因见上），修正后重跑 submit 即可，不会重复执行")
+        print("[jy_flow] 回执为未受理，请先 poll 并检查剪映任务，避免重复执行")
         sys.exit(2)
+    # 先持久化受理回执。即使轮询超时或断线，poll 也能找到原任务。
+    session.pop("pending_switch", None)
+    record(req, session, kind, rid, res)
     final = follow(res, timeout, res.get("taskId") or rid)
     summarize(final)
-    record(req, session, kind, rid, final)
+    if final is not res:
+        session["tasks"].pop()
+        record(req, session, kind, rid, {"taskId": res.get("taskId"), **final})
     print(f"[jy_flow] 下一步：python pipeline/jy_flow.py export {req['_dir'] / (req['round'] + '_request.json')}")
 
 
 def cmd_submit(req: dict, a: argparse.Namespace) -> None:
     session = load_session(req)
+    _stop_for_switch(session)
+    _require_idle_round(req, session)
+    if session.get("pending_export"):
+        raise JyError("上一轮仍在导出，请先 poll 并验收")
     prompt, files = _prompt_and_files(req)
     if req["mode"] == "new" and session.get("projectId") and not a.force:
         raise SystemExit(f"[jy_flow] 本目录已绑定剪映工程 {session['projectId']}；r01 重新新建请加 --force")
@@ -255,6 +290,13 @@ def cmd_submit(req: dict, a: argparse.Namespace) -> None:
     else:
         rid, res = _submit_followup(req, session, prompt, files)
     _finish(req, session, rid, res, a.timeout, req["mode"])
+
+
+def _current_project(state: dict) -> str | None:
+    project, draft = state.get("projectId"), state.get("draftId")
+    if project and draft and project != draft:
+        return None
+    return project or draft
 
 
 def cmd_confirm_switch(req: dict, a: argparse.Namespace) -> None:
@@ -266,47 +308,50 @@ def cmd_confirm_switch(req: dict, a: argparse.Namespace) -> None:
     receipt = pending["receipt"]
     action = receipt.get("resumeAction") or receipt.get("nextAction") or {}
     args = dict(action.get("arguments") or {})
-    args["confirmed"] = True
-    if receipt.get("switchFromProjectId"):
-        args.setdefault("switchFromProjectId", receipt["switchFromProjectId"])
-    tool = action.get("tool") or "open_project"
-    # create_and_submit_task 在切换问询前就建好了目标工程；问询回执里的 projectId 是唯一可靠来源，
-    # open_project 的 follow 终态回执不一定带（2026-12-22 WIN-4090D 实机：回执无 projectId，
-    # 导致 session 丢失绑定、pending_switch 又被清掉，只能报「尚未绑定剪映工程」）。
-    target = (receipt.get("projectId") or (receipt.get("startup") or {}).get("projectId")
-              or args.get("projectId"))
-    print(f"[jy_flow] 用户已确认切换草稿 → {tool}（目标工程 {target or '未知'}）", flush=True)
-    opened = follow(call(tool, args, timeout=240), a.timeout)
-    # 只读复核切换是否真的落地：剪映客户端可能因保存弹窗未确认而返回 project_switch_cancelled。
-    # 切换失败时绝不能清掉 pending_switch，否则现场丢失、无法重试。
+    info = switch_details(pending)
+    target, source = info["target_project"], info["from_project"]
+    if (not target or action.get("tool", "open_project") != "open_project"
+            or args.get("projectId", target) != target
+            or (receipt.get("startup") or {}).get("projectId", target) != target
+            or args.get("switchFromProjectId", source) != source):
+        raise JyError("切换回执缺少目标或工程信息冲突，请核对 session.json")
+    prompt, files = _prompt_and_files(req)
+    # 用户可能已在客户端手动完成切换。只对已授权的原草稿执行 open_project。
     state = call("get_jianying_state", {"kind": KIND}, timeout=90)
-    current = state.get("projectId")
-    if state.get("error") or (target and current and current != target):
-        print(f"[jy_flow] 草稿切换未完成（error={state.get('error') or '-'}，当前工程={current}，目标={target}）；"
-              "保留待确认现场，请在剪映里完成保存/切换后重试 confirm-switch", flush=True)
+    current = _current_project(state)
+    opened = {}
+    if current != target and source and current == source and state.get("error") in (
+        None, "", "project_switch_cancelled"
+    ):
+        args.update(kind=KIND, projectId=target, confirmed=True, switchFromProjectId=source)
+        print(f"[jy_flow] 用户已确认切换草稿 → open_project（目标工程 {target}）", flush=True)
+        opened = follow(call("open_project", args, timeout=240), a.timeout)
+        state = call("get_jianying_state", {"kind": KIND}, timeout=90)
+        current = _current_project(state)
+    error = state.get("error") or opened.get("error")
+    if (error or current != target or opened.get("status") in {"cancelled", "error", "failed"}
+            or code_of(opened) == "project_switch_cancelled" or state.get("ready") is False):
+        print(f"[jy_flow] 草稿切换未完成（error={error or '-'}，当前工程={current}，目标={target}）；"
+              "待确认记录已保留，请在剪映里核对并打开目标工程后重试 confirm-switch", flush=True)
         sys.exit(3)
     remember(session, opened)
     remember(session, (receipt.get("blockedRequest") or {}).get("arguments") or {})
-    if target:
-        session["projectId"] = target
-    if not session.get("projectId"):
-        raise SystemExit("[jy_flow] 切换完成但回执未给出目标工程 ID，请用 bind 绑定后重跑")
-    session.pop("pending_switch", None)
-    save_session(req, session)
-    prompt, files = _prompt_and_files(req)
+    session["projectId"] = target
     rid, res = _submit_followup(req, session, prompt, files)
     _finish(req, session, rid, res, a.timeout, req["mode"])
 
 
 def cmd_poll(req: dict, a: argparse.Namespace) -> None:
     session = load_session(req)
+    if (session.get("pending_export") or {}).get("round") == req["round"]:
+        return cmd_export(req, a)
     tasks = [t for t in session.get("tasks") or [] if t.get("round") == req["round"]]
     if not tasks:
         raise SystemExit(f"[jy_flow] {req['round']} 还没有提交记录")
     last = tasks[-1]
     final = follow({"heartbeat": {"tool": "get_task", "arguments": {}}}, a.timeout, last["taskId"])
     summarize(final)
-    record(req, session, "poll", last["requestId"], final)
+    record(req, session, "poll", last["requestId"], {"taskId": last["taskId"], **final})
 
 
 # ---------- 导出 ----------
@@ -322,25 +367,41 @@ def _export_path(final: dict, out_dir: Path, title: str) -> Path | None:
 
 def cmd_export(req: dict, a: argparse.Namespace) -> None:
     session = load_session(req)
+    _stop_for_switch(session)
+    _require_idle_round(req, session)
     if not session.get("projectId"):
         raise SystemExit("[jy_flow] 尚未绑定剪映工程，先 submit r01")
     out_dir = req["_project"] / "07_交付" / "剪映轮次"
     out_dir.mkdir(parents=True, exist_ok=True)
-    title = f"{req['export_title']}_{datetime.now():%m%d_%H%M%S}"  # 新文件名，避免剪映静默加 UUID 后缀
-    rid = new_request_id(req, "export")
+    pending = session.get("pending_export")
+    if pending:
+        if pending["round"] != req["round"] or pending["projectId"] != session["projectId"]:
+            raise JyError("还有其他轮次或工程的导出任务，请先核对 session.json")
+        title, rid = pending["title"], pending["requestId"]
+    else:
+        title = f"{req['export_title']}_{datetime.now():%m%d_%H%M%S}"
+        rid = new_request_id(req, "export")
     args = {"projectId": session["projectId"], "requestId": rid, "confirmed": True, "title": title,
             "directory": str(out_dir), "resolution": "720P", "format": "MP4", "frameRate": 24}
     print(f"[jy_flow] {req['round']} 导出 {title}.mp4 -> {out_dir}")
-    final = follow(call("export_video", args, timeout=240), a.timeout)
+    # 导出靠同一 requestId 续查，不能用上一条剪辑任务的 taskId。
+    session["pending_export"] = {"round": req["round"], "projectId": session["projectId"],
+                                 "requestId": rid, "title": title}
+    save_session(req, session)
+    initial = call("export_video", args, timeout=240)
+    final = follow(initial, a.timeout)
     path = _export_path(final, out_dir, title)
     print(f"—— 导出 status={final.get('status')} phase={final.get('phase')} 文件={path or '未找到！'}")
-    record(req, session, "export", rid, final, {"videoPath": str(path) if path else None})
-    if path is None:
-        raise SystemExit("[jy_flow] 回执称完成但没找到导出文件；到剪映里确认导出队列后重跑 export")
-    session = load_session(req)
+    if not final.get("terminal") and final.get("status") not in TERMINAL | {"not_submitted"}:
+        print("[jy_flow] 导出尚未完成，请用 poll 续查同一任务")
+        sys.exit(4)
+    session.pop("pending_export", None)
+    if path is None or final.get("status") in {"failed", "error", "cancelled", "not_submitted"}:
+        record(req, session, "export", rid, final)
+        raise JyError(f"导出未完成或缺少文件（{final.get('status')}），请检查剪映导出队列")
     session.setdefault("exports", []).append({"round": req["round"], "path": str(path),
                                               "time": datetime.now().isoformat(timespec="seconds")})
-    save_session(req, session)
+    record(req, session, "export", rid, final, {"videoPath": str(path)})
     print(f"[jy_flow] 下一步：python pipeline/verify_export.py {req['_dir'] / (req['round'] + '_request.json')}")
 
 

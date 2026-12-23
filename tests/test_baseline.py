@@ -98,8 +98,9 @@ class CompareTest(unittest.TestCase):
         return baseline.compare(base, now)
 
     def test_identical_run_has_no_regression(self):
-        regressions, _ = self._compare()
+        regressions, diffs = self._compare()
         self.assertEqual(regressions, [])
+        self.assertEqual(diffs, [])
 
     def test_shot_that_passed_before_and_fails_now_is_regression(self):
         regressions, _ = self._compare(shot2_status="failed")

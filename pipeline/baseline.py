@@ -166,7 +166,8 @@ def compare(baseline: dict, current: dict) -> tuple[list[str], list[str]]:
     if run and run.get("status") != RUN_OK:
         regressions.append(f"run: 最近一次 {run.get('run_id')} 状态 {run.get('status')}")
     old_run = baseline.get("run") or {}
-    if run and old_run.get("elapsed_sec") and run.get("elapsed_sec"):
+    if (run and old_run.get("elapsed_sec") is not None and run.get("elapsed_sec") is not None
+            and old_run["elapsed_sec"] != run["elapsed_sec"]):
         diffs.append(f"run: 耗时 {old_run['elapsed_sec']}s → {run['elapsed_sec']}s")
     return regressions, diffs
 

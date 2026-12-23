@@ -68,6 +68,32 @@ class Edit(unittest.TestCase):
             self.assertTrue((kit / file["path"]).is_file())
             self.assertFalse(Path(file["path"]).is_absolute())
 
+    def test_repair_synthetic_caption_preserves_audio_and_original(self):
+        from local_speedup import speed_up
+        from state import file_sha256
+        from verify_export import grab_rgb, probe
+
+        ff = require_ffmpeg()
+        src = self.root / "generated.mp4"
+        dest = self.root / "repaired.mp4"
+        subprocess.run([
+            ff, "-loglevel", "error", "-i", str(self.root / "fast_01.mp4"),
+            "-vf", "drawbox=x=42:y=260:w=96:h=12:color=white:t=fill",
+            "-c:v", "libx264", "-c:a", "copy", str(src),
+        ], check=True)
+        digest = file_sha256(src)
+        speed_up(src, dest, 1.0, ff, subtitle_mask={"x": 0.1, "y": 0.78, "w": 0.8, "h": 0.14})
+        self.assertEqual(file_sha256(src), digest)
+        info = probe(ff, dest)
+        self.assertTrue(info["has_audio"])
+        self.assertAlmostEqual(info["duration"], 1, delta=0.05)
+        self.assertGreater(grab_rgb(ff, src, 0.5, 180, 320)[(266 * 180 + 90) * 3], 220)
+        frame = grab_rgb(ff, dest, 0.5, 720, 1280)
+        center = (1064 * 720 + 360) * 3
+        self.assertLess(frame[center], 30)
+        self.assertGreater(frame[center + 2], 220)
+
+
     @unittest.skipUnless(
         importlib.util.find_spec("pyJianYingDraft"), "optional pyJianYingDraft"
     )
@@ -78,6 +104,20 @@ class Edit(unittest.TestCase):
         self.assertEqual(content["duration"], 2000000)
         with self.assertRaises(ValueError):
             editing.draft(self.data, "demo", self.root)
+
+
+class DraftDependencyTest(unittest.TestCase):
+    def test_localappdata_fallback_without_pythonpath(self):
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as tmp:
+            deps = Path(tmp) / "AIVideoTools/pydeps"
+            deps.mkdir(parents=True)
+            (deps / "pyJianYingDraft.py").write_text("fixture = True", encoding="utf-8")
+            with (patch("machine_profile.LOCALAPPDATA", Path(tmp)),
+                  patch.object(sys, "path", []), patch.dict(sys.modules)):
+                sys.modules.pop("pyJianYingDraft", None)
+                self.assertTrue(editing.draft_module().fixture)
 
 
 class Styles(unittest.TestCase):

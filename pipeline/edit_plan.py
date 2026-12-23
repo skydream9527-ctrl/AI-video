@@ -32,7 +32,7 @@ from jy_rounds import SUB_LINE_LIMIT as LINE_LIMIT
 from jy_rounds import build_rounds, check_limits, preset, subtitle_style
 from qa_shot import accepted, match_lines
 from rules import resolve_subtitle_overlaps
-from state import file_sha256
+from state import file_sha256, load
 from store_locator import store_subdir
 
 TAIL_DISSOLVE = 0.3  # 尾卡入场叠化时长（秒）
@@ -314,11 +314,16 @@ def main() -> None:
     out_dir = project / "06_剪映工程"
 
     ffmpeg = None  # 懒加载：asr.json 已带实测时长时全程不需要 ffmpeg
+    book = load(project / "state.json", project.name)
     durations, asr = {}, {}
     for i, shot in enumerate(data["shots"], 1):
         fast = fast_dir / f"fast_{i:02d}.mp4"
         if not fast.is_file():
             raise SystemExit(f"[edit_plan] 缺少变速素材 {fast}，先运行 bridge.py run-project")
+        speed = book["shots"].get(shot["id"], {}).get("speed", {})
+        if (speed.get("subtitle_mask") != shot.get("subtitle_mask")
+                or (shot.get("subtitle_mask") and speed.get("dst_sha") != file_sha256(fast))):
+            raise SystemExit(f"[edit_plan] {shot['id']} 字幕修补与变速素材不一致，请先续跑 video")
         asr_file = qa_dir / f"fast_{i:02d}.asr.json"
         if not asr_file.is_file():
             raise SystemExit(f"[edit_plan] 缺少变速后听写结果 {asr_file}，先运行 bridge.py run-project 或 qa_shot.py")

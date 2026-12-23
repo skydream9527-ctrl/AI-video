@@ -31,6 +31,7 @@ import argparse
 import ctypes
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import time
@@ -41,10 +42,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from urllib import error, parse, request
 
-from ffmpeg_path import find_ffmpeg, require_ffmpeg  # noqa: F401  保留 bridge.find_ffmpeg 兼容旧调用
+from ffmpeg_path import find_ffmpeg, missing_features, require_ffmpeg
 
 from build_workflows import build, set_first_frame
-from check_shots import check as check_shots, report
+from check_shots import check as check_shots, long_silent_tail, report
 from local_speedup import speed_up
 from machine_profile import (
     default_asr_device,
@@ -355,8 +356,14 @@ def check() -> int:
     ff = find_ffmpeg()
     print("\n[5] 本地预拼 / 质检依赖")
     print(f"    ffmpeg: {ff or '未找到（预拼与字幕烧录需要）'}")
+    try:
+        missing = missing_features(ff) if ff else ()
+    except (OSError, subprocess.SubprocessError) as exc:
+        missing = (f"探测失败 {exc}",)
+    if missing:
+        print(f"    缺少生产能力：{', '.join(missing)}。请设置 FFMPEG 指向完整版后复查")
 
-    ready = c["ok"] and bool(j.get("ok")) and bool(ff) and bridge_node is not False
+    ready = c["ok"] and bool(j.get("ok")) and bool(ff) and not missing and bridge_node is not False
     print("\n" + "=" * 62)
     if ready:
         print("结论：ComfyUI + 剪映 runtime + ffmpeg 均就绪，可以出片 / 剪辑")
@@ -556,6 +563,8 @@ def _run_project_impl(path: Path, out_dir: str | None, timeout: int, i2v: bool,
     单镜失败（连续不合格 / 首帧缺失 / 没产出）记账后继续下一镜，最后以退出码 5 汇总。
     verdict=unchecked（无台词比对）不算通过，续跑不会跳过。
     """
+    if retry < 0:
+        raise SystemExit("[run-project] --retry 不能为负数")
     data = json.loads(path.read_text(encoding="utf-8-sig"))
 
     migrated = _migrate_lines(data)
@@ -579,9 +588,6 @@ def _run_project_impl(path: Path, out_dir: str | None, timeout: int, i2v: bool,
         asr_model=asr_model, asr_device=asr_device, vad=vad, logger=logger,
     )
     ffmpeg = require_ffmpeg()
-    if not comfy_status()["ok"]:
-        raise SystemExit("[run-project] ComfyUI 服务未启动，先跑 check 确认")
-
     shots = [s for s in data["shots"] if not only or s["id"] in only]
     if not shots:
         raise SystemExit(f"[run-project] --only 没有匹配到任何镜头: {only}")
@@ -616,6 +622,15 @@ def _save(ctx: _RunContext, book: dict) -> dict:
     return book
 
 
+def _repeated_extra_voice(book: dict, sid: str, key: str) -> bool:
+    recent = ledger.h3_of(book, sid).get("attempts", [])[-2:]
+    return len(recent) == 2 and all(
+        a.get("generation_key") == key and a.get("verdict") == "fail"
+        and any("多出人声" in reason for reason in a.get("reasons", []))
+        for a in recent
+    )
+
+
 def _generate_shot(ctx: _RunContext, shot: dict, book: dict) -> tuple[dict, str | None]:
     """出一个镜头（含重出）；返回 (新账本, 失败原因或 None)。每次生成后立即落账。"""
     sid = shot["id"]
@@ -623,11 +638,22 @@ def _generate_shot(ctx: _RunContext, shot: dict, book: dict) -> tuple[dict, str 
     if done:
         return book, None
     key = generation_key(ctx.project, shot, ctx.spec, ctx.i2v)
+    tail = long_silent_tail(shot, ctx.spec)
+    pending = _workflow_path(ctx, sid).with_suffix(".pending.json")
     for attempt in range(ctx.retry + 1):
-        denied = production_guard.check(ctx.project,book,sid,key)
+        if tail and not ctx.force and not pending.exists() and _repeated_extra_voice(book, sid, key):
+            error = (f"连续两次多出人声，单句后静默 {tail:.2f}s。请在 episode.json 调整 dialogue_timing "
+                     "或补一句自然回应，重新编译后仅重跑该镜")
+            return _save(ctx, ledger.mark_failed(book, sid, error)), error
+        denied = production_guard.check(ctx.project, book, sid, key)
         if denied:
-            return _save(ctx, ledger.mark_failed(book,sid,denied)), denied
+            return _save(ctx, ledger.mark_failed(book, sid, denied)), denied
         boosted = ledger.is_boosted(book, sid)
+        if tail and not boosted and not pending.exists():
+            # 已提交任务必须保留原 input_sha，断线续跑时才可复用 prompt_id。
+            book = _save(ctx, ledger.set_boost(book, sid))
+            boosted = True
+            print(f"[run-project] {sid} 单句后静默 {tail:.2f}s，提前加强静默约束", flush=True)
         seed = ledger.next_seed(ledger.h3_of(book, sid), shot["seed"])
         try:
             result, input_sha = _render_and_check(ctx, _effective_shot(shot, seed, boosted), attempt)
@@ -649,8 +675,8 @@ def _generate_shot(ctx: _RunContext, shot: dict, book: dict) -> tuple[dict, str 
             book = ledger.set_boost(book, sid) if boost else book
             print(f"[run-project] {sid} {action}", flush=True)
         _save(ctx, book)
-    error = (f"连续 {ctx.retry + 1} 次质检不合格；在 episode.json 的 overrides 调整后"
-             f"用 --only {sid} 重跑")
+    reasons = "，".join(result.get("reasons") or [])
+    error = (f"连续 {ctx.retry + 1} 次质检不合格，{reasons}。请调整 episode.json 后只重跑 {sid}")
     return _save(ctx, ledger.mark_failed(book, sid, error)), error
 
 
@@ -691,8 +717,14 @@ def _reuse_existing(ctx: _RunContext, shot: dict, book: dict) -> tuple[dict, boo
     return _save(ctx, book), False
 
 
+def _workflow_path(ctx: _RunContext, sid: str) -> Path:
+    return ctx.shots_path.parent / f"wf_{'h3_i2v' if ctx.i2v else 'h3_t2v'}_{sid}_api.json"
+
+
 def _render_and_check(ctx: _RunContext, shot: dict, attempt: int) -> tuple[dict, str]:
     """提交一次 H3 生成并听写质检；返回 (质检结果, 输入指纹)。镜头级问题抛 _ShotError。"""
+    if not comfy_status()["ok"]:
+        raise SystemExit("[run-project] ComfyUI 服务未启动，先跑 check 确认")
     sid = shot["id"]
     wf = build(shot, ctx.spec, ctx.i2v)
     frame_sha = None
@@ -706,7 +738,7 @@ def _render_and_check(ctx: _RunContext, shot: dict, attempt: int) -> tuple[dict,
         # 同名文件重复上传时 ComfyUI 可能改名，LoadImage 必须用上传后返回的名字
         wf = set_first_frame(wf, "/".join(p for p in (res.get("subfolder"), res.get("name")) if p))
     input_sha = _input_sha(shot, ctx.spec, frame_sha)
-    wf_path = ctx.shots_path.parent / f"wf_{'h3_i2v' if ctx.i2v else 'h3_t2v'}_{sid}_api.json"
+    wf_path = _workflow_path(ctx, sid)
     wf_path.write_text(json.dumps(wf, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[run-project] {sid} 第 {attempt + 1} 次生成，seed {shot['seed']}", flush=True)
     meta: dict = {"input_sha":ledger.text_sha(input_sha,str(shot["seed"]))}
@@ -757,22 +789,30 @@ def _speed_all(ctx: _RunContext, data: dict, only: list[str] | None, skip: set[s
             continue
         dst, fast_qa = fast_dir / f"fast_{i:02d}.mp4", ctx.qa_dir / f"fast_{i:02d}.asr.json"
         src_sha = ledger.file_sha256(clip)
-        fresh = ledger.speed_fresh(book, sid, factor, src_sha)
+        mask = shot.get("subtitle_mask")
+        fresh = ledger.speed_fresh(book, sid, factor, src_sha, mask)
         speed = book["shots"].get(sid, {}).get("speed", {})
         fresh = (fresh and speed.get("dst") == dst.name and dst.is_file()
                  and speed.get("dst_sha") == ledger.file_sha256(dst))
         if not ctx.force and fresh and qa_shot.accepted(_read_qa(fast_qa) or {}, shot, dst):
             print(f"[run-project] {dst.name} 已变速且听写通过，跳过", flush=True)
             ctx.logger.record_speedup(sid, dst.name, factor, skipped=True)
-            book = _save(ctx, ledger.record_speed(book, sid, factor=factor, src_sha=src_sha,
-                                                  dst=dst.name, dst_sha=ledger.file_sha256(dst), asr="pass"))
+            if speed.get("asr") != "pass":
+                book = _save(ctx, ledger.record_speed(book, sid, factor=factor, src_sha=src_sha,
+                                                      dst=dst.name, dst_sha=speed["dst_sha"], asr="pass",
+                                                      subtitle_mask=mask))
             continue
-        speed_up(clip, dst, factor, ffmpeg)
+        try:
+            speed_up(clip, dst, factor, ffmpeg, subtitle_mask=mask)
+        except (ValueError, subprocess.CalledProcessError) as exc:
+            missing[sid] = f"变速失败：{exc}"
+            continue
         fast_result = qa_shot.run(dst, _lines_of(shot), ctx.qa_dir, ctx.asr_model, make_sheet=False,
                                   device=ctx.asr_device, vad=ctx.vad, no_dialogue=bool(shot.get("no_dialogue")))
         ctx.logger.record_speedup(sid, dst.name, factor, fast_result)
         book = _save(ctx, ledger.record_speed(book, sid, factor=factor, src_sha=src_sha,
-                                              dst=dst.name, dst_sha=ledger.file_sha256(dst), asr=fast_result["verdict"]))
+                                              dst=dst.name, dst_sha=ledger.file_sha256(dst), asr=fast_result["verdict"],
+                                              subtitle_mask=mask))
         if fast_result["verdict"] != "pass":
             missing[sid] = "变速后质检未通过：" + "，".join(fast_result.get("reasons", []))
         print(f"[run-project] 已变速并听写 {dst}", flush=True)

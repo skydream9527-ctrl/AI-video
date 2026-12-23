@@ -59,17 +59,29 @@ class FfmpegPathTest(unittest.TestCase):
 class FindFfmpegPriorityTest(unittest.TestCase):
     """回归：2026-12-22 Windows 实机发现显式 FFMPEG 被字典序更大的内置候选覆盖。"""
 
-    def _find(self, candidates, has_x264):
+    def _find(self, candidates, has_x264, legacy=()):
+        fp._probe.cache_clear()
+        self.addCleanup(fp._probe.cache_clear)
+
         def fake_run(args, **_kw):
             from types import SimpleNamespace
-            return SimpleNamespace(stdout=" V..... libx264 " if has_x264.get(args[0], True) else " no encoder ")
+            if "-encoders" in args:
+                return SimpleNamespace(stdout=" A..... aac \n" + (" V..... libx264 " if has_x264.get(args[0], True) else ""))
+            if "-filters" in args:
+                return SimpleNamespace(stdout=" .. tile V->V\n" + ("" if args[0] in legacy else " .S xfade VV->V\n"))
+            return SimpleNamespace(stdout="" if args[0] in legacy else "   normalize <boolean>")
 
         with (
             mock.patch("pathlib.Path.is_file", return_value=True),
+            mock.patch("pathlib.Path.stat", return_value=os.stat(__file__)),
             mock.patch.object(fp, "_candidates", return_value=list(candidates)),
             mock.patch.object(fp.subprocess, "run", side_effect=fake_run),
         ):
             return find_ffmpeg()
+
+    def test_legacy_path_does_not_hide_modern_tools_install(self):
+        self.assertEqual(self._find(["old", "new"], {}, legacy=["old"]), "new")
+        self.assertIn(str(fp.LOCALAPPDATA / "AIVideoTools/ffmpeg/bin"), fp.DEFAULT_DIRS)
 
     def test_explicit_ffmpeg_wins_over_larger_path_string(self):
         # 显式 FFMPEG 路径字典序更小，旧实现按 (bool, path) 倒序会选到 Z: 那份

@@ -84,10 +84,12 @@ def candidates(root, only=None, n=1):
         raise ValueError("每镜候选上限 8")
     reviews = {}
     for sid, b, raw, dirs, wf, folder in jobs(root, only):
-        if n == 1 and ready(root, sid, folder):
+        total = n if wf else 1
+        if ready(root, sid, folder) and (
+            total == 1 or all((folder / f"{i:02d}.jpg").is_file() for i in range(1, total + 1))
+        ):
             continue
         folder.mkdir(parents=True, exist_ok=True)
-        total = n if wf else 1
         for i in range(1, total + 1):
             dest = folder / f"{i:02d}.jpg"
             if dest.exists():

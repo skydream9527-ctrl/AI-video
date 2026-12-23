@@ -85,6 +85,8 @@ class OverrideValidationTest(unittest.TestCase):
         self._bad({"field": "kf_extra_en", "value": "说中文", "reason": "r"}, "只能写英文")
         self._bad({"field": "audio_rules_en", "op": "append", "value": "x", "reason": "r"}, "prepend")
         self._bad({"field": "denoise", "value": 1.5, "reason": "r"}, "denoise")
+        self._bad({"field": "subtitle_mask", "value": {"x": 0, "y": 0.8, "w": 1, "h": 0.15},
+                   "reason": "字幕"}, "subtitle_mask")
         self._bad({"field": "dialogue_timing", "value": [{"line": 2, "start_s": 5, "end_s": 4}],
                    "reason": "r"}, "dialogue_timing")
 
@@ -161,6 +163,8 @@ class CompileTest(unittest.TestCase):
             {"field": "negative_extra", "value": ["hat", "glasses"], "reason": "r"},
             {"field": "denoise", "value": 0.8, "reason": "r"},
             {"field": "seed_start", "value": 777, "reason": "r"},
+            {"field": "subtitle_mask", "value": {"x": 0.1, "y": 0.78, "w": 0.8, "h": 0.14},
+             "reason": "实看片段有内嵌字幕"},
         ]))
         res = compile_episode(self.fx.episode)
         self.assertEqual(res["errors"], [])
@@ -169,10 +173,12 @@ class CompileTest(unittest.TestCase):
         self.assertTrue(shot["kf_prompt"].endswith("soft rim light."))
         self.assertTrue(shot["motion_prompt"].endswith("slow push in."))
         self.assertEqual(shot["seed"], 777)
+        self.assertEqual(shot["subtitle_mask"]["y"], 0.78)
         self.assertEqual(shot["overrides"][0], {"field": "audio_rules_en", "op": "prepend",
                                                 "reason": "P23", "incident": "P23"})
         beat = json.loads(Path(res["story_cards"]).read_text(encoding="utf-8"))["beats"][0]
         self.assertEqual((beat["denoise"], beat["negative_extra"]), (0.8, ["hat", "glasses"]))
+        self.assertEqual(beat["image_prompt_extra"], "soft rim light.")
 
     def test_recompile_is_allowed_until_someone_hand_edits(self):
         self.fx.write_episode(_shot())

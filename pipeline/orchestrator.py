@@ -270,6 +270,9 @@ def status(folder):
                 and sid not in r["failed_shots"]
             }
         )
+        session_file = root / "06_剪映工程/rounds/session.json"
+        session = read(session_file) if session_file.is_file() else {}
+        pending = session.get("pending_switch")
         if r["delivered"]:
             action = "done"
         elif r["delivery"] in ("media_missing", "stale", "legacy_report"):
@@ -283,6 +286,14 @@ def status(folder):
             r["error"] = receipt["error"]
         elif r["delivery"] in ("verified", "exported"):
             action = "verify_delivery"
+        elif pending:
+            from jy_flow import switch_details
+
+            r["pending_switch"] = switch_details(pending)
+            action = "confirm_switch"
+        elif session.get("pending_export"):
+            r["pending_export"] = session["pending_export"]["round"]
+            action = "poll"
         elif receipt.get("waiting"):
             action = receipt["waiting"]
         elif not r["compiled"]:

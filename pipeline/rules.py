@@ -197,6 +197,18 @@ def _shots_gap_problems(data: dict) -> list[str]:
     return problems
 
 
+def _check_silent_tail(data: dict) -> list[str]:
+    from check_shots import long_silent_tail
+
+    issues = []
+    for shot in data.get("shots") or []:
+        tail = long_silent_tail(shot, data.get("spec") or {})
+        if tail:
+            issues.append(f"[R-H3-06] {shot.get('id')}: 单句后静默 {tail:.2f}s，H3 容易复读或补念。"
+                          "可调整 dialogue_timing 或补一句自然回应，句间建议留 1.4s")
+    return issues
+
+
 def _check_count_anchor(data: dict) -> list[str]:
     problems = []
     for shot in data.get("shots") or []:
@@ -252,6 +264,8 @@ RULES: tuple[Rule, ...] = (
          "P22 长提示词稀释尾部约束", implemented_in="overrides.apply_audio"),
     Rule("R-H3-05", "shots", "error", "声明了 cast_ids 的镜头，kf+motion 至少一处人数锚，且所有人数锚与角色数一致",
          "12-19 角色数量漂移 / P11 check_av_cast 写死外星人", _check_count_anchor),
+    Rule("R-H3-06", "shots", "warn", "单句不超过 6 字且句后静默 ≥6s 时提示复读风险",
+         "12-22 WIN-4090D ep_05：单句后 7.5s 空白，3 镜首轮均多出人声", _check_silent_tail),
     Rule("R-IMG-01", "cards", "error", "Z-Image 正向提示词不含否定子句，禁词只进 negative（构建工作流时自动移走）",
          "P18 2026-12-21 正向堆禁词反而渲染出字幕", _check_positive_clean),
     Rule("R-IMG-02", "episode", "error", "含字照片无 safe_crop / ref_crop 不得用于 photo_crop / comfy_i2i",

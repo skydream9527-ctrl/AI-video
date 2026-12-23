@@ -10,11 +10,11 @@ ComfyUI（MiniMax H3 音视频联合生成）+ 剪映专业版（MCP 自动化�
 | Python | ≥ 3.10（出片与收尾脚本仅用标准库；质检听写另需 `faster-whisper`，见 `requirements.txt`） | 流水线在 Windows 台式机运行；ComfyUI 自带 venv 可直接用 |
 | Node.js | ≥ 18（剪映 MCP 脚本为 ESM，见 `package.json`） | 任意 Node 18+ 即可 |
 | Git | 任意近期版本 | 版本管理与 GitHub 同步 |
-| ffmpeg | 含 libx264/aac，且需支持 `xfade`、`libass`、`amix normalize`（旧版 3.0.1 缺这些能力，会让拼图、预览与离线测试失败） | 自动探测优先级：`FFMPEG` 环境变量 → PATH → `FFMPEG_DIRS` 指定的目录 → 内置候选（剪映目录、bilibili 目录）；显式 `FFMPEG` 优先级最高且不被内置候选覆盖。`python pipeline/ffmpeg_path.py` 可查看当前命中。2026-12-22 实机独立部署 9.0.2 在 `%LOCALAPPDATA%\AIVideoTools\ffmpeg\bin\`，不改 ComfyUI Python 环境 |
+| ffmpeg | `bridge.py check` 检查 libx264、aac、tile、xfade 和 amix normalize。画内字幕修补另需 delogo，ASS 烧录需要 libass | 优先选能力齐全的版本。同等条件下按 `FFMPEG` → PATH → `FFMPEG_DIRS` → 内置目录查找。内置目录包括 `%LOCALAPPDATA%\AIVideoTools\ffmpeg\bin`。用 `python pipeline/ffmpeg_path.py` 查看命中路径 |
 | ComfyUI | 运行在 `http://127.0.0.1:8188`，已装 MiniMax H3 节点与模型 | 共享目录自动探测：`COMFYUI_SHARED` → `%LOCALAPPDATA%\Comfy-Desktop\ComfyUI-Shared` → `C/D/E/F/G:\Comfy-Desktop\ComfyUI-Shared` 与 `X:\ComfyUI-Shared`。两台 Windows 路径可以不同 |
 | ComfyUI 自定义节点（3080 12GB / 4090D 24GB 都要装） | `AIVideoH3MemoryBridge` | 把 `pipeline/comfyui_nodes/ai_video_h3_memory_bridge.py` 放入 ComfyUI `custom_nodes/`。工作流在文本/首帧编码完成后卸载文本编码器与 VAE 再采样；未安装会报未知节点。`python pipeline/bridge.py check` 会检查该节点是否已加载 |
 | 剪映专业版 + JianyingHubMCP | 完整启动过一次客户端 | 以 `%LOCALAPPDATA%\JianyingHubMCP\runtime-builds\*\server.mjs` 为准，可用 `JIANYING_MCP_SERVER` 覆盖。旧的 `shared-backend.json` 不再作为自检通过条件 |
-| pyJianYingDraft（路径 A 草稿） | 0.3.1 及 `pymediainfo`/`imageio`/`uiautomation`/`pillow`/`comtypes` | 可 `pip install --target %LOCALAPPDATA%\AIVideoTools\pydeps` 独立安装，运行时显式设 `PYTHONPATH` 指向该目录；`aiv.py draft` 只新建草稿，不覆盖已有正式草稿 |
+| pyJianYingDraft（路径 A 草稿） | 0.3.1 及 `pymediainfo`/`imageio`/`uiautomation`/`pillow`/`comtypes` | `aiv.py draft` 在 Python 默认搜索路径和 `PYTHONPATH` 之后自动查找 `%LOCALAPPDATA%\AIVideoTools\pydeps`，仅新建草稿 |
 
 ## 仓库地图
 
@@ -89,6 +89,8 @@ python pipeline/aiv.py stats "stores/示例门店/campaigns/开业宣传" --json
 ```
 
 本地预览用于检查节奏，正式成片走剪映。早期架构设计记录保留当时的默认值。实际批量命令和审批顺序以本页及主 Skill 为准。
+
+剪映返回 `waiting=confirm_switch` 时，先核对当前工程、目标工程和用户授权。按实际轮次执行 `python pipeline/aiv.py jy EP confirm-switch r01`。客户端取消切换后可手动打开目标再用同一命令续跑。任务超时用 `python pipeline/aiv.py jy EP poll r01`。画面已有字幕时，按[画内字幕修补说明](skills/ai-video-production/references/07_视频生成.md)处理对应镜头。
 
 ## 单条项目流程（兼容旧项目）
 
