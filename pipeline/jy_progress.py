@@ -20,6 +20,12 @@ def last_task(session, rid):
     )
 
 
+def started(session):
+    """是否真正用过剪映。默认由 ffmpeg 出片，没有会话记录时不提示剪映步骤。"""
+    keys = ("tasks", "exports", "pending_switch", "pending_edit", "pending_export")
+    return any(session.get(k) for k in keys)
+
+
 def pending(session):
     from jy_flow import switch_details
 
@@ -86,6 +92,8 @@ def checked(rounds, rid, session):
 
 def progress(root, delivered=None):
     from campaign import delivery_status
+    from delivery import EVIDENCE
+    from delivery import report as final_report
 
     edit = root / "06_剪映工程"
     rounds = edit / "rounds"
@@ -99,13 +107,17 @@ def progress(root, delivered=None):
         return waiting
     if delivered is None:
         delivered = delivery_status(root)
-    if delivered == "delivered":
+    evidence = root / EVIDENCE
+    film = read(evidence).get("renderer") if evidence.is_file() else None
+    # ffmpeg 成片总是先于精修就绪，不能因此看不到剪映走到哪一步
+    refining = film == "ffmpeg" and started(session)
+    if delivered == "delivered" and not refining:
         return {"next": "done"}
-    if delivered == "verified":
+    if delivered == "verified" and not refining:
         return {
             "next": "review_delivery",
             "round": "r04",
-            "video": read(rounds / "r04_verify.json")["video"],
+            "video": final_report(root)["video"],
         }
     if waiting:
         return waiting

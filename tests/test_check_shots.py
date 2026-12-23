@@ -210,15 +210,16 @@ class EditabilityTest(unittest.TestCase):
         data = shots_data()
         base = data["shots"][0]
         data["shots"] = [dict(base, id=f"shot_{i:02d}", seed=i) for i in range(1, 11)]  # 10 段 + 尾卡 > 10
-        errors, _ = check(data)
-        self.assertTrue(any("附件预算" in e for e in errors), errors)
+        errors, warnings = check(data)
+        self.assertEqual(errors, [])  # 成片走 ffmpeg，剪映附件上限只作提示
+        self.assertTrue(any("附件预算" in w for w in warnings), warnings)
 
     def test_opening_card_takes_one_attachment_slot(self):
         data = shots_data(opening_card={"file": "门头.jpg", "duration": 0.8, "mode": "prepend"})
         base = data["shots"][0]
         data["shots"] = [dict(base, id=f"shot_{i:02d}", seed=i) for i in range(1, 10)]  # 9 段 + 片头 + 尾卡
-        errors, _ = check(data)
-        self.assertTrue(any("附件预算" in e for e in errors), errors)
+        _, warnings = check(data)
+        self.assertTrue(any("附件预算" in w for w in warnings), warnings)
 
     def test_eight_shots_with_opening_card_fits(self):
         data = shots_data(opening_card={"file": "门头.jpg", "duration": 0.8, "mode": "prepend"})

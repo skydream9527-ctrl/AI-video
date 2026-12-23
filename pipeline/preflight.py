@@ -159,9 +159,9 @@ def preflight(shots_path: Path, tail: float | None = None, target_total: float |
     rounds = build_rounds(plan, display, seg_files, opening_path, tail_path, bgm)
     for r in rounds:
         if len(r["prompt"]) > PROMPT_LIMIT:
-            errors.append(f"{r['id']} 需求 {len(r['prompt'])} 字符，超过剪映上限 {PROMPT_LIMIT}；请精简台词或拆轮")
+            warnings.append(f"{r['id']} 需求 {len(r['prompt'])} 字符，超过剪映上限 {PROMPT_LIMIT}，不影响 ffmpeg 成片")
         if len(r["attachments"]) > ATTACH_LIMIT:
-            errors.append(f"{r['id']} 附件 {len(r['attachments'])} 个，超过剪映上限 {ATTACH_LIMIT}")
+            warnings.append(f"{r['id']} 附件 {len(r['attachments'])} 个，超过剪映上限 {ATTACH_LIMIT}，不影响 ffmpeg 成片")
 
     overlaps = _overlapping_subtitles(plan)
     if overlaps:
@@ -178,13 +178,13 @@ def preflight(shots_path: Path, tail: float | None = None, target_total: float |
             warnings.append(f"尾卡 {tail}s 短于建议的 {TAIL_MIN}s，两行尾卡字幕可能读不完")
 
     if bgm is None:
-        warnings.append("找不到 BGM_*.mp3，r04 会让剪映自己从素材库选曲（易选错）；建议放到门店 shared_assets")
+        warnings.append("找不到 BGM_*.mp3，ffmpeg 成片将没有配乐；建议放到门店 shared_assets")
     else:
         bgm_seconds = _probe_seconds(bgm)
         if bgm_seconds is None:
             warnings.append(f"BGM「{bgm.name}」时长探测失败（ffmpeg 不可用或文件异常），请人工确认 ≥ {total:.2f}s")
         elif bgm_seconds < total:
-            errors.append(f"BGM「{bgm.name}」只有 {bgm_seconds:.2f}s，短于成片 {total:.2f}s，剪映铺不满")
+            errors.append(f"BGM「{bgm.name}」只有 {bgm_seconds:.2f}s，短于成片 {total:.2f}s，会出现接缝")
 
     if target_total is not None and abs(total - target_total) > 0.05:
         body = sum(durations.values())

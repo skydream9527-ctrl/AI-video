@@ -377,7 +377,7 @@ def main() -> None:
 
     bgm = _find_bgm(project)
     if bgm is None:
-        print("[edit_plan] 提示: 本项目与共享素材目录都没有 BGM_*.mp3，r04 将让剪映从素材库选曲（易选错），"
+        print("[edit_plan] 提示: 本项目与共享素材目录都没有 BGM_*.mp3，ffmpeg 成片将没有配乐，"
               "建议把系列同款曲放到门店 shared_assets/BGM_*.mp3 后重跑", flush=True)
     if opening_cfg and opening_path is None:
         raise SystemExit(f"[edit_plan] 片头静帧文件找不到: {opening_cfg['file']}（02_素材 / 门店 shared_assets）")
@@ -395,15 +395,16 @@ def main() -> None:
     problems = write_rounds(rounds_dir, rounds, display, name)
     overview = render_markdown(plan, display, f"final_{name}_720P.mp4", bgm.name if bgm else None)
     (rounds_dir / "总览_整片需求.md").write_text(overview, encoding="utf-8")
-    if not problems:
-        timeline.write(out_dir,plan,[*segment_files,opening_path,tail,bgm])
-    plan_out = dict(plan, name=name, display_name=display, rounds=[
+    timeline.write(out_dir, plan, [*segment_files, opening_path, tail, bgm])
+    plan_out = dict(plan, name=name, display_name=display, jianying_problems=problems, rounds=[
         {"id": r["id"], "title": r["title"], "mode": r["mode"], "expect": r["expect"]} for r in rounds])
     (out_dir / "edit_plan.json").write_text(json.dumps(plan_out, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[edit_plan] 成片约 {plan['total']:.2f}s，{len(plan['subtitles'])} 条字幕，"
           f"{len(rounds)} 轮（{' → '.join(r['id'] + r['title'] for r in rounds)}）-> {rounds_dir}")
     if problems:
-        raise SystemExit("[edit_plan] 以下轮次超出剪映提交限制，需先精简：\n  " + "\n  ".join(problems))
+        # 正式成片由 ffmpeg 渲染，剪映限制只影响可选的分轮精修（jy_flow 提交前会再次拦截）
+        print("[edit_plan] 提示：以下轮次超出剪映提交限制，不影响 ffmpeg 成片，精修前需先精简：\n  "
+              + "\n  ".join(problems), flush=True)
 
 
 def _asr_matches(qa: dict, asr_file: Path, clip: Path) -> bool:

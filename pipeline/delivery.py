@@ -16,6 +16,7 @@ from state import file_sha256
 
 OUT = Path("07_交付")
 CHECK = EDIT / "rounds/r04_verify.json"
+EVIDENCE = EDIT / "verified_export.json"
 
 
 def session_state(root):
@@ -34,53 +35,94 @@ def export_receipt(root):
     return receipt
 
 
-def verified(root):
-    out = root / EDIT
-    evidence = out / "verified_export.json"
-    inputs = out / "inputs.json"
-    if not all(p.is_file() for p in (root / CHECK, evidence, inputs)):
-        return False
-    report = read(root / CHECK)
-    record = read(evidence)
-    video = Path(report.get("video", ""))
+def check_path(root, record):
+    """ffmpeg 成片与剪映导出各有验收报告，旧记录没有 report 字段时按剪映 r04 读取。"""
+    return root / record.get("report", CHECK.as_posix())
+
+
+def report(root):
+    return read(check_path(root, read(root / EVIDENCE)))
+
+
+def export_matches(root, record):
+    """ffmpeg 成片与剪映会话无关，未结束或失败的剪映任务不影响它。"""
+    if record.get("renderer") == "ffmpeg":
+        return True
     receipt, busy = session_state(root)
-    return (not busy and report.get("verdict") == "PASS" and video.is_file()
-            and record.get("export") == receipt
-            and record.get("check") == file_sha256(root / CHECK)
+    return not busy and record.get("export") == receipt
+
+
+def rendered(root, sha, inputs):
+    """这个文件是否为本集 ffmpeg 渲染的成片。时间线或无字幕基线已变时拒绝继续使用。"""
+    path = root / EDIT / "render/render.json"
+    receipt = read(path) if path.is_file() else {}
+    if receipt.get("video_sha") != sha:
+        return False
+    if receipt.get("inputs") != inputs:
+        raise ValueError("剪辑依据已变更，成片由旧时间线渲染，请重新执行 render")
+    clean = path.with_name("clean.mp4")
+    if not clean.is_file() or receipt.get("clean_sha") != file_sha256(clean):
+        raise ValueError("无字幕基线 clean.mp4 已变化，字幕无法核对，请重新执行 render")
+    return True
+
+
+def verified(root):
+    evidence = root / EVIDENCE
+    inputs = root / EDIT / "inputs.json"
+    if not all(p.is_file() for p in (evidence, inputs)):
+        return False
+    record = read(evidence)
+    check = check_path(root, record)
+    if not check.is_file():
+        return False
+    report = read(check)
+    video = Path(report.get("video", ""))
+    return (report.get("verdict") == "PASS" and video.is_file()
+            and export_matches(root, record)
+            and record.get("check") == file_sha256(check)
             and record.get("inputs") == file_sha256(inputs)
             and record.get("video_sha") == report.get("video_sha") == file_sha256(video))
 
 
 def verify(root, video):
     data = current(root)
-    receipt = export_receipt(root)
     preview = root / EDIT / "preview.mp4"
     sha = file_sha256(video)
+    inputs = file_sha256(root / EDIT / "inputs.json")
+    local = rendered(root, sha, inputs)
+    receipt = None if local else export_receipt(root)
     if (
         video.suffix.lower() != ".mp4"
         or any(a["sha256"] == sha for a in data["assets"].values())
         or (preview.is_file() and file_sha256(preview) == sha)
     ):
-        raise ValueError("请提交剪映导出的 MP4，粗剪预览仅供审阅")
-    inputs = file_sha256(root / EDIT / "inputs.json")
-    evidence = root / EDIT / "verified_export.json"
-    evidence.unlink(missing_ok=True)
-    tool("verify_export.py", root / EDIT / "rounds/r04_request.json", "--video", video)
-    report = read(root / CHECK)
+        raise ValueError("请提交 render 成片或剪映导出的 MP4，粗剪预览仅供审阅")
+    # 旧证据与自己的文件、报告和依据按哈希绑定，新文件通过前先保留，精修版没通过时原成片仍可交付
+    if local:
+        folder = EDIT / "render"
+        path = folder / "final_verify.json"
+        tool("verify_export.py", root / folder / "final_request.json", "--video", video,
+             "--against", root / folder / "clean.mp4")
+    else:
+        path = CHECK
+        tool("verify_export.py", root / EDIT / "rounds/r04_request.json", "--video", video)
+    report = read(root / path)
     if (report["verdict"] != "PASS" or report.get("video_sha") != sha
-            or receipt != export_receipt(root)):
+            or (not local and receipt != export_receipt(root))):
         raise ValueError("导出验收未通过或视频已被替换")
     actual = duration.assess(root, report["info"]["duration"], "导出")
     duration.enforce(actual)
     record = {
+        "renderer": "ffmpeg" if local else "jianying",
+        "report": path.as_posix(),
         "export": receipt,
         **({"duration": actual} if actual else {}),
         "video_sha": sha,
         "inputs": inputs,
-        "check": file_sha256(root / CHECK),
+        "check": file_sha256(root / path),
         "warnings": [r for r in report["results"] if r["verdict"] == "WARN"],
     }
-    save(evidence, record)
+    save(root / EVIDENCE, record)
     return record
 
 
@@ -89,16 +131,19 @@ def deliver(root, video, visual, content, promotion):
     if any(not v.strip() for v in notes.values()):
         raise ValueError("请记录画面、剧情对白和宣传事实分别通过审查的依据")
     current(root)
-    record = read(root / EDIT / "verified_export.json")
-    check = read(root / CHECK)
+    record = read(root / EVIDENCE)
+    source = check_path(root, record)
+    check = read(source)
     actual = duration.assess(root, check["info"]["duration"], "导出")
     duration.enforce(actual)
     inputs = root / EDIT / "inputs.json"
+    if record.get("renderer") != "ffmpeg":
+        export_receipt(root)  # 剪映任务未结束时给出 poll 提示
     if (
         file_sha256(video) != record["video_sha"]
-        or export_receipt(root) != record.get("export")
+        or not export_matches(root, record)
         or file_sha256(inputs) != record["inputs"]
-        or file_sha256(root / CHECK) != record["check"]
+        or file_sha256(source) != record["check"]
         or check["verdict"] != "PASS"
     ):
         raise ValueError("导出文件或剪辑依据变化，须重新执行 verify")
@@ -129,7 +174,7 @@ def deliver(root, video, visual, content, promotion):
             check=True,
         )
         shutil.copy2(root / EDIT / "subtitles.srt", stage / "字幕.srt")
-        shutil.copy2(root / CHECK, stage / "技术验收.json")
+        shutil.copy2(source, stage / "技术验收.json")
         lines = [
             "# 成片质检报告",
             "",
@@ -157,6 +202,7 @@ def deliver(root, video, visual, content, promotion):
             "verdict": "PASS",
             "time": _now(),
             "file": final.name,
+            "renderer": record.get("renderer", "jianying"),
             "sha256": record["video_sha"],
             "report_sha": file_sha256(report),
             "reviews": notes,

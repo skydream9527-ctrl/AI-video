@@ -1,7 +1,7 @@
 # AI-video 短视频生成流水线
 
-ComfyUI（MiniMax H3 音视频联合生成）+ 剪映专业版（MCP 自动化）的竖版短视频生产流水线，
-配合本地 ffmpeg 兜底字幕、片尾与电平校准。每条视频一个目录。创意源写在 episode.json，运行账本写在 state.json。
+ComfyUI（MiniMax H3 音视频联合生成）出片段，本地 ffmpeg 按时间线渲染正式成片（叠化、字幕、配乐、尾卡、电平），
+剪映专业版用于可选的人工精修。每条视频一个目录。创意源写在 episode.json，运行账本写在 state.json。
 
 ## 环境准备
 
@@ -10,10 +10,11 @@ ComfyUI（MiniMax H3 音视频联合生成）+ 剪映专业版（MCP 自动化�
 | Python | ≥ 3.10（出片与收尾脚本仅用标准库；质检听写另需 `faster-whisper`，见 `requirements.txt`） | 流水线在 Windows 台式机运行；ComfyUI 自带 venv 可直接用 |
 | Node.js | ≥ 18（剪映 MCP 脚本为 ESM，见 `package.json`） | 任意 Node 18+ 即可 |
 | Git | 任意近期版本 | 版本管理与 GitHub 同步 |
-| ffmpeg | `bridge.py check` 检查 libx264、aac、tile、xfade 和 amix normalize。画内字幕修补另需 delogo，ASS 烧录需要 libass | 优先选能力齐全的版本。同等条件下按 `FFMPEG` → PATH → `FFMPEG_DIRS` → 内置目录查找。内置目录包括 `%LOCALAPPDATA%\AIVideoTools\ffmpeg\bin`。用 `python pipeline/ffmpeg_path.py` 查看命中路径 |
+| ffmpeg | 渲染正式成片必需。`bridge.py check` 检查 libx264、aac、tile、xfade、amix normalize 和 ass（libass 烧字幕）。画内字幕修补另需 delogo。Homebrew 默认版不含 libass，只能渲染无字幕的片子 | 优先选能力齐全的版本。同等条件下按 `FFMPEG` → PATH → `FFMPEG_DIRS` → 内置目录查找。内置目录包括 `%LOCALAPPDATA%\AIVideoTools\ffmpeg\bin`。用 `python pipeline/ffmpeg_path.py` 查看命中路径 |
 | ComfyUI | 运行在 `http://127.0.0.1:8188`，已装 MiniMax H3 节点与模型 | 共享目录自动探测：`COMFYUI_SHARED` → `%LOCALAPPDATA%\Comfy-Desktop\ComfyUI-Shared` → `C/D/E/F/G:\Comfy-Desktop\ComfyUI-Shared` 与 `X:\ComfyUI-Shared`。两台 Windows 路径可以不同 |
 | ComfyUI 自定义节点（3080 12GB / 4090D 24GB 都要装） | `AIVideoH3MemoryBridge` | 把 `pipeline/comfyui_nodes/ai_video_h3_memory_bridge.py` 放入 ComfyUI `custom_nodes/`。工作流在文本/首帧编码完成后卸载文本编码器与 VAE 再采样；未安装会报未知节点。`python pipeline/bridge.py check` 会检查该节点是否已加载 |
-| 剪映专业版 + JianyingHubMCP | 完整启动过一次客户端 | 以 `%LOCALAPPDATA%\JianyingHubMCP\runtime-builds\*\server.mjs` 为准，可用 `JIANYING_MCP_SERVER` 覆盖。旧的 `shared-backend.json` 不再作为自检通过条件 |
+| 字幕字体 | 任一中文 ttf/ttc | 按 `FONT` → 微软雅黑 → 黑体 → 宋体 → `pipeline/fonts/` 查找。字号按字体度量换算，换字体后单字高不变 |
+| 剪映专业版 + JianyingHubMCP（可选，人工精修用） | 完整启动过一次客户端 | 以 `%LOCALAPPDATA%\JianyingHubMCP\runtime-builds\*\server.mjs` 为准，可用 `JIANYING_MCP_SERVER` 覆盖。旧的 `shared-backend.json` 不再作为自检通过条件 |
 | pyJianYingDraft（路径 A 草稿） | 0.3.1 及 `pymediainfo`/`imageio`/`uiautomation`/`pillow`/`comtypes` | `aiv.py draft` 在 Python 默认搜索路径和 `PYTHONPATH` 之后自动查找 `%LOCALAPPDATA%\AIVideoTools\pydeps`，仅新建草稿 |
 
 ## 仓库地图
@@ -23,7 +24,9 @@ pipeline/
   aiv.py               # 新批量项目统一入口，子命令支持 --json
   orchestrator.py      # 逐批调度、恢复与看板
   creative.py          # 候选评分、重复检测、重点覆盖和备用池
-  editing.py           # 剪映分轮、草稿、素材包和本地粗剪
+  render_ffmpeg.py     # 正式成片：按 timeline.json 逐帧渲染画面、字幕和混音，验收后等待审阅
+  subtitle_font.py     # 查找字幕字体并读取族名与高度，供 ASS 字号换算
+  editing.py           # 剪辑依据校验，以及可选的剪映分轮、草稿、素材包和本地粗剪
   jy_progress.py       # jy EP status 从本地回执恢复轮次、任务号及下一步
   duration.py          # 企划片长与预演、实测时间线、导出 MP4 的对照和硬范围检查
   cast_review.py       # cast-review EP1 --compare EP2 按角色汇集跨镜画面与原速对白
@@ -50,7 +53,7 @@ pipeline/
   edit_plan.py         # 按实测时长与听写结果自动算剪辑计划（含片头 opening_card、尾卡与尾卡字幕），生成剪映分轮需求 rounds/
   jy_rounds.py         # 剪映 4 轮需求：r01 画面骨架 → r02 字号校准 → r03 字幕补齐 → r04 BGM（本地预检字符/附件上限）
   jy_flow.py           # 剪映分轮提交/导出：唯一 requestId、续轮 resumeBoundSession、切换草稿需用户确认、导出不撞名
-  verify_export.py     # 每轮导出验收：规格/时长、叠化无黑场无硬切、尾卡稳定、字幕像素与行高、BGM 在位、峰值
+  verify_export.py     # 成片验收（ffmpeg 成片与剪映导出共用）：规格/时长、叠化无黑场无硬切、尾卡稳定、字幕像素与行高、BGM 在位、峰值
   safe_crop.py         # 含字照片安全裁切框（photo_crop 首帧 / comfy_i2i 底图 / 拼图共用）
   storyboard.py        # 剧情卡 -> 本地 ComfyUI 首帧（支持 photo_crop / comfy_i2i 实拍融合 / comfy_t2i 与 1~16 网格）-> H3 首帧
   local_finish.py      # 烧字幕 + 片尾淡出 + 720x1280 + 电平校准（v1/v2 已合并）
@@ -82,7 +85,7 @@ stores/<门店名>/       # 【v2.0 批量模式】store_profile.json + cast_bib
 1. 导入 N 张实拍照，Agent 对照原图标记用途、场景、文字与安全裁切，核实宣传事实。用户确认门店档案。
 2. 设定目标、受众、重点和时长，Agent 提交 1.5～2 倍候选。程序排序并提示相似项，用户审总企划和两条试片。
 3. 只展开当前批次的单集目录。Agent 写剧本、人物、对白和镜头动作，程序编译和预检。查看候选首帧并逐镜选定。
-4. 在 Windows 上运行 ComfyUI，检查生成片与变速片。用剪映按时间线编辑和导出。逐片完成技术、视觉、内容及宣传验收。
+4. 在 Windows 上运行 ComfyUI，检查生成片与变速片。`run --stage edit` 用 ffmpeg 渲染正式成片并自动做技术验收，再逐片审画面、内容及宣传。需要时可在剪映里精修后替换。
 5. 用户确认试片后再分批推进。20 条默认分为 2、4、4、5、5 条。正式成片、封面、SRT、报告和交付清单位于每集的 `07_交付/`。
 
 ```sh
@@ -91,9 +94,11 @@ python pipeline/aiv.py status "stores/示例门店/campaigns/开业宣传"
 python pipeline/aiv.py stats "stores/示例门店/campaigns/开业宣传" --json
 ```
 
-本地预览用于检查节奏，正式成片走剪映。早期架构设计记录保留当时的默认值。实际批量命令和审批顺序以本页及主 Skill 为准。
+单集渲染用 `python pipeline/aiv.py render EP`，成片在 `06_剪映工程/render/final.mp4`，验收报告为同目录的 `final_verify.md`，
+字幕条带图在 `final_verify/`。`clean.mp4` 是同一条片子的无字幕画面，可导入剪映精修。preview 只用于检查节奏，不能交付。
+早期架构设计记录保留当时的默认值。实际批量命令和审批顺序以本页及主 Skill 为准。
 
-剪映返回 `waiting=confirm_switch` 时，先核对当前工程、目标工程和用户授权。按实际轮次执行 `python pipeline/aiv.py jy EP confirm-switch r01`。客户端取消切换后可手动打开目标再用同一命令续跑。任务超时用 `python pipeline/aiv.py jy EP poll r01`。画面已有字幕时，按[画内字幕修补说明](skills/ai-video-production/references/07_视频生成.md)处理对应镜头。
+选择剪映精修且返回 `waiting=confirm_switch` 时，先核对当前工程、目标工程和用户授权。按实际轮次执行 `python pipeline/aiv.py jy EP confirm-switch r01`。客户端取消切换后可手动打开目标再用同一命令续跑。任务超时用 `python pipeline/aiv.py jy EP poll r01`。画面已有字幕时，按[画内字幕修补说明](skills/ai-video-production/references/07_视频生成.md)处理对应镜头。
 
 ## 单条项目流程（兼容旧项目）
 

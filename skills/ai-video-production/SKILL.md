@@ -1,6 +1,6 @@
 ---
 name: ai-video-production
-description: 将真实门店照片和宣传重点转为单条或批量短视频，涵盖企划、角色、分镜、本地 ComfyUI、剪映剪辑与成片验收。用于门店宣传制作与已有项目续跑。
+description: 将真实门店照片和宣传重点转为单条或批量短视频，涵盖企划、角色、分镜、本地 ComfyUI、ffmpeg 成片渲染、可选的剪映精修与成片验收。用于门店宣传制作与已有项目续跑。
 ---
 
 # 门店短视频制作
@@ -18,7 +18,7 @@ description: 将真实门店照片和宣传重点转为单条或批量短视频�
 5. [分镜设计](references/05_分镜设计.md)　按顺序写目的、画面、景别、机位、动作、视线和转场。
 6. [首帧生成](references/06_首帧生成.md)　firstframe 出候选，Agent 逐镜看图后 pick。
 7. [视频生成](references/07_视频生成.md)　Windows 运行 bridge.py check 后，用 run --stage video 按批次或指定集执行。
-8. [剪映剪辑](references/08_剪映剪辑.md)　edit_plan.py 按变速后实测音频定位字幕。
+8. [剪辑与成片](references/08_剪映剪辑.md)　run --stage edit 按变速后实测音频排时间线，用 ffmpeg 渲染并验收正式成片。剪映只做可选精修。
 9. [质量验收](references/09_质量验收.md)　技术检查覆盖规格、声轨、峰值、字幕时序、转场。
 10. [异常处理](references/10_异常处理.md)　退出码 5 查 state.json 失败镜头。
 

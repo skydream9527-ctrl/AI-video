@@ -59,7 +59,7 @@ class FfmpegPathTest(unittest.TestCase):
 class FindFfmpegPriorityTest(unittest.TestCase):
     """回归：2026-12-22 Windows 实机发现显式 FFMPEG 被字典序更大的内置候选覆盖。"""
 
-    def _find(self, candidates, has_x264, legacy=()):
+    def _find(self, candidates, has_x264, legacy=(), no_ass=()):
         fp._probe.cache_clear()
         self.addCleanup(fp._probe.cache_clear)
 
@@ -68,7 +68,8 @@ class FindFfmpegPriorityTest(unittest.TestCase):
             if "-encoders" in args:
                 return SimpleNamespace(stdout=" A..... aac \n" + (" V..... libx264 " if has_x264.get(args[0], True) else ""))
             if "-filters" in args:
-                return SimpleNamespace(stdout=" .. tile V->V\n" + ("" if args[0] in legacy else " .S xfade VV->V\n"))
+                return SimpleNamespace(stdout=" .. tile V->V\n" + ("" if args[0] in legacy else " .S xfade VV->V\n")
+                                       + ("" if args[0] in no_ass else " .. ass V->V\n"))
             return SimpleNamespace(stdout="" if args[0] in legacy else "   normalize <boolean>")
 
         with (
@@ -88,6 +89,11 @@ class FindFfmpegPriorityTest(unittest.TestCase):
         explicit = "A:/AIVideoTools/ffmpeg/bin/ffmpeg.exe"
         builtin = "Z:/bilibili/ffmpeg/ffmpeg.exe"
         self.assertEqual(self._find([explicit, builtin], {}), explicit)
+
+    def test_build_that_can_burn_subtitles_is_preferred(self):
+        # 正式成片由 ffmpeg 烧字幕，缺 libass 的精简版只作退路
+        self.assertEqual(self._find(["slim", "full"], {}, no_ass=["slim"]), "full")
+        self.assertEqual(self._find(["slim"], {}, no_ass=["slim"]), "slim")
 
     def test_x264_capable_candidate_still_wins(self):
         plain = "A:/tools/ffmpeg.exe"

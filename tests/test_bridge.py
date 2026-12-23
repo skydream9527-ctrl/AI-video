@@ -85,6 +85,27 @@ class BridgeTests(unittest.TestCase):
             self.assertEqual(bridge.check(), 1)
             self.assertIn("amix normalize", stream.getvalue())
 
+    def _ready(self, jianying, font):
+        comfy = dict(ok=True, version="1", device="gpu", vram_free_gb=4, vram_total_gb=24)
+        with (patch.object(bridge, "comfy_status", return_value=comfy),
+              patch.object(bridge, "http_get", return_value={"node": True}),
+              patch.object(bridge, "jianying_status", return_value=jianying),
+              patch.object(bridge, "find_ffmpeg", return_value="full"),
+              patch.object(bridge, "missing_features", return_value=()),
+              patch.object(bridge, "subtitle_font", return_value=font),
+              redirect_stdout(io.StringIO()) as stream):
+            return bridge.check(), stream.getvalue()
+
+    def test_check_passes_without_jianying(self):
+        code, text = self._ready({"ok": False, "error": "offline"}, Path("msyh.ttc"))
+        self.assertEqual(code, 0, text)
+        self.assertIn("精修", text)
+
+    def test_check_requires_a_subtitle_font(self):
+        code, text = self._ready({"ok": True, "server": "ready"}, None)
+        self.assertEqual(code, 1)
+        self.assertIn("FONT", text)
+
 
 if __name__ == "__main__":
     unittest.main()

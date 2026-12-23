@@ -2,9 +2,11 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
 import aiv
+import orchestrator
 from creative import WEIGHTS
 from orchestrator import read, save
 
@@ -95,6 +97,41 @@ class Campaign(unittest.TestCase):
         self.assertEqual(row["next_actions"], ["poll"])
         self.assertEqual(row["pending_export"], "r02")
 
+    def test_status_sends_new_edits_to_the_renderer(self):
+        import delivery
+
+        execute("approve", self.root, "plan", "--note", "test")
+        rows = execute("batch", self.root, "--batch", 0)["episodes"]
+        key, project = next(iter(rows.items()))
+        root = Path(project["project"])
+        save(root / "05_ComfyUI工作流/shots.json", {"shots": []})
+        save(root / delivery.EDIT / "edit_plan.json", {"rounds": [{"id": "r01"}]})
+
+        def step(delivered="pending", **receipt):
+            save(root / "production.json", receipt)
+            with (patch("campaign.delivery_status", return_value=delivered),
+                  patch.object(delivery, "report", return_value={"video": "final.mp4"})):
+                items = execute("status", self.root)["episodes"]
+            return next(r for r in items if r["id"] == key)["next_actions"]
+
+        # 没有剪映会话时不提示 submit；旧收据里的等待状态也不再指向剪映
+        self.assertEqual(step(), ["edit"])
+        self.assertEqual(step(waiting="edit_in_jianying"), ["edit"])
+        self.assertEqual(step(waiting="review_delivery"), ["edit"])
+        self.assertEqual(step("verified"), ["review_delivery"])
+        # 成片已通过验收时，卡住的剪映任务和旧错误都不挡交付
+        save(root / delivery.EDIT / "rounds/session.json", {"pending_edit": {"requestId": "E", "round": "r01"}})
+        self.assertEqual(step("verified", error="旧错误"), ["review_delivery"])
+        self.assertEqual(step(), ["poll"])
+        # 成片可交付时仍要看得到剪映精修走到哪一步
+        save(root / delivery.EVIDENCE, {"renderer": "ffmpeg"})
+        save(root / delivery.EDIT / "rounds/session.json", {"tasks": [{"round": "r01", "status": "completed"}]})
+        self.assertEqual(step("verified"), ["review_delivery"])
+        with patch("campaign.delivery_status", return_value="verified"):
+            report = execute("status", self.root)
+        self.assertEqual(next(r for r in report["episodes"] if r["id"] == key)["jianying"]["next"], "export")
+        self.assertIn("剪映精修　r01　export", orchestrator.status_text(report))
+
     def test_simulated_production(self):
         import os
         import shutil
@@ -181,8 +218,13 @@ class Campaign(unittest.TestCase):
                     execute("pick", r["project"], "shot_01", 1)
                 plans = run("resume", "--stage", "all", "--batch", batch, expected=6)
                 for key, r in projects.items():
-                    self.assertEqual(plans[key].get("waiting"), "edit_in_jianying")
+                    self.assertEqual(plans[key].get("waiting"), "review_delivery", plans[key])
                     path = Path(r["project"])
+                    if batch or key != next(iter(projects)):
+                        execute("deliver", path, "--video", plans[key]["video"], "--visual", "test",
+                                "--content", "test", "--promotion", "test")
+                        continue
+                    # 首集改交剪映人工导出，确认精修版仍可替换 ffmpeg 成片
                     export = path / "mock_export.mp4"
                     subprocess.run(
                         [

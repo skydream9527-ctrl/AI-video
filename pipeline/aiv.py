@@ -75,10 +75,11 @@ def parser():
     p.add_argument("gate", choices=gates.ORDER)
     p.add_argument("--note", required=True)
     for cmd, help_text in (
+        ("render", "用 ffmpeg 渲染并验收正式成片"),
         ("package", "打包剪映素材与 SRT"),
         ("preview", "制作离线粗剪预览"),
         ("draft", "创建新剪映草稿"),
-        ("jy", "剪映分轮操作"),
+        ("jy", "剪映分轮精修（可选）"),
     ):
         p = add(cmd, help_text + "，root 为单集")
         if cmd == "draft":
@@ -132,7 +133,7 @@ def dispatch(a):
         return ownership.claim(root)
     if a.cmd == "release":
         return ownership.release(root)
-    if a.cmd in ("verify", "deliver", "draft", "preview", "package", "jy", "pick"):
+    if a.cmd in ("render", "verify", "deliver", "draft", "preview", "package", "jy", "pick"):
         ownership.check(root, required=bool(ownership.mount()))
         campaign_dir = root.parent.parent
         if (campaign_dir / "brief.json").is_file():
@@ -164,6 +165,10 @@ def dispatch(a):
         return delivery.deliver(
             root, a.video.resolve(), a.visual, a.content, a.promotion
         )
+    if a.cmd == "render":
+        from render_ffmpeg import produce
+
+        return produce(root)
     if a.cmd in ("draft", "preview", "package", "jy"):
         import editing
 

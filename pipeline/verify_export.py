@@ -35,6 +35,7 @@ from ffmpeg_path import probe_duration, require_ffmpeg
 DUR_OK, DUR_WARN = 0.5, 1.5
 PEAK_MAX = -1.5
 BGM_MIN_DB = -50.0
+MUSIC_MIN_S = 0.3
 SUB_COLOR = (248, 249, 250)
 SUB_TOL = 15
 SUB_MIN_PX = 2000
@@ -63,9 +64,9 @@ def probe(ff: str, video: Path) -> dict:
     return info
 
 
-def volume(ff: str, video: Path, start: float | None = None, dur: float | None = None) -> tuple:
+def volume(ff: str, video: Path, start: float | None = None, dur: float | None = None, before: str = "") -> tuple:
     args = (["-ss", f"{start:.3f}", "-t", f"{dur:.3f}"] if start is not None else []) + [
-        "-i", str(video), "-vn", "-af", "volumedetect", "-f", "null", "-"]
+        "-i", str(video), "-vn", "-af", f"{before}volumedetect", "-f", "null", "-"]
     text = _ff(ff, args).stderr
     mean = re.search(r"mean_volume: ([-\d.]+) dB", text)
     peak = re.search(r"max_volume: ([-\d.]+) dB", text)
@@ -240,21 +241,32 @@ def check_subtitles(ff: str, video: Path, base: Path | None, exp: dict, info: di
     return out
 
 
+def music_window(tail: dict | None) -> tuple[float, float] | None:
+    """尾卡里既无对白、又避开入场叠化的一段，返回起点和时长。太短时音量多半落在淡出里，量不准，返回 None。"""
+    seconds = round(tail["end"] - tail["start"] - 0.6, 3) if tail else 0
+    return (tail["start"] + 0.4, seconds) if seconds >= MUSIC_MIN_S else None
+
+
 def check_audio(ff: str, video: Path, exp: dict) -> list[dict]:
     out = []
     _, peak = volume(ff, video)
     if peak is None:
         return [{"item": "peak", "verdict": "FAIL", "detail": "没有音轨（原声丢失）"}]
     over = peak > PEAK_MAX
-    out.append({"item": "peak", "verdict": ("FAIL" if exp["bgm"] else "WARN") if over else "OK",
+    final = exp["bgm"] or exp.get("final")
+    out.append({"item": "peak", "verdict": ("FAIL" if final else "WARN") if over else "OK",
                 "detail": f"峰值 {peak}dB（上限 {PEAK_MAX}dB）" + (
                     "；可本地校准：ffmpeg -i 成片 -c:v copy -af volume=-2dB 新文件（画面不重编码）" if over else "")})
     tail = exp.get("tail")
+    if exp.get("final") and not exp["bgm"]:
+        out.append({"item": "bgm", "verdict": "WARN",
+                    "detail": "未配背景音乐。需要时把 BGM_*.mp3 放入门店 shared_assets 后重新渲染"})
     if exp["bgm"]:
-        if not tail:
-            out.append({"item": "bgm", "verdict": "WARN", "detail": "无尾卡无对白区间，BGM 是否在位需人工听"})
+        window = music_window(tail)
+        if not window:
+            out.append({"item": "bgm", "verdict": "WARN", "detail": "无尾卡或尾卡太短，没有可测的无对白区间，BGM 是否在位需人工听"})
         else:
-            mean, _ = volume(ff, video, tail["start"] + 0.4, tail["end"] - tail["start"] - 0.6)
+            mean, _ = volume(ff, video, *window)
             target = exp.get("bgm_target_mean_db")
             if target is None:
                 ok = mean is not None and mean > BGM_MIN_DB
@@ -263,7 +275,10 @@ def check_audio(ff: str, video: Path, exp: dict) -> list[dict]:
                 tolerance = exp.get("bgm_tolerance_db", 2.0)
                 ok = mean is not None and abs(mean - target) <= tolerance
                 detail = f"尾卡区间平均音量 {mean}dB，源音乐目标 {target}±{tolerance}dB；是否好听需人工听"
-            out.append({"item": "bgm", "verdict": "OK" if ok else "FAIL", "detail": detail})
+            faint = ok and target is not None and mean <= BGM_MIN_DB
+            if faint:
+                detail += "。配乐在位但偏轻，手机外放可能听不见"
+            out.append({"item": "bgm", "verdict": "WARN" if faint else "OK" if ok else "FAIL", "detail": detail})
     return out
 
 
@@ -305,7 +320,7 @@ def render_md(round_id: str, video: Path, base: Path | None, results: list[dict]
 def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    ap = argparse.ArgumentParser(description="剪映导出成片逐轮验收")
+    ap = argparse.ArgumentParser(description="成片验收，ffmpeg 渲染与剪映导出共用")
     ap.add_argument("request", help="rounds/rNN_request.json")
     ap.add_argument("--video", default=None, help="导出成片；默认取 session.json 中该轮最新导出")
     ap.add_argument("--against", default=None, help="字幕基线视频；默认取 r01 最新导出")
@@ -323,7 +338,7 @@ def main() -> None:
 
     info = probe(ff, video)
     results = check_spec(info, exp) + check_cuts(ff, video, exp) + check_tail(ff, video, exp, info["duration"])
-    if rid == "r04" and req_path.parent.name == "rounds" and info["duration"] > 0:
+    if (rid, req_path.parent.name) in (("r04", "rounds"), ("final", "render")) and info["duration"] > 0:
         import duration
 
         assessment = duration.assess(req_path.parents[2], info["duration"], "导出")

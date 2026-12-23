@@ -81,7 +81,7 @@ def _probe(exe: str, mtime_ns: int) -> tuple[str, ...]:
     filters = output("-filters")
     missing = []
     for name, listing in (("libx264", encoders), ("aac", encoders),
-                          ("tile", filters), ("xfade", filters)):
+                          ("tile", filters), ("xfade", filters), ("ass", filters)):
         if not re.search(rf"^\s*\S+\s+{name}\s", listing, re.MULTILINE):
             missing.append(name)
     if not re.search(r"^\s*normalize\s", output("-h", "filter=amix"), re.MULTILINE):
@@ -94,7 +94,7 @@ def missing_features(exe: str) -> tuple[str, ...]:
 
 
 def find_ffmpeg() -> str | None:
-    """先找能拼图、转场和混音的版本；都不齐全时优先选带 libx264 的版本。"""
+    """先找能拼图、转场、混音和烧字幕的版本；都不齐全时优先选带 libx264 的版本。"""
     seen: set[str] = set()
     usable: list[tuple[bool, str]] = []
     for exe in _candidates():

@@ -85,10 +85,12 @@ class PreflightTest(unittest.TestCase):
             self.assertTrue(any("目标" in e for e in result["errors"]), result["errors"])
             self.assertTrue(any("尾卡需" in e for e in result["errors"]), result["errors"])
 
-    def test_too_many_shots_blocks(self):
+    def test_jianying_limits_warn_without_blocking_the_film(self):
         with tempfile.TemporaryDirectory() as tmp:
             result = preflight(self._project(tmp, _shots(10)))
-            self.assertTrue(any("附件预算" in e for e in result["errors"]), result["errors"])
+            self.assertEqual(result["errors"], [])
+            self.assertTrue(any("附件预算" in w for w in result["warnings"]), result["warnings"])
+            self.assertTrue(any("剪映上限" in w for w in result["warnings"]), result["warnings"])
 
 
 if __name__ == "__main__":

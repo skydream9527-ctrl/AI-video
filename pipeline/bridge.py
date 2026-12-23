@@ -43,6 +43,7 @@ from pathlib import Path
 from urllib import error, parse, request
 
 from ffmpeg_path import find_ffmpeg, missing_features, require_ffmpeg
+from subtitle_font import locate as subtitle_font
 
 from build_workflows import build, set_first_frame
 from check_shots import check as check_shots, long_silent_tail, report
@@ -327,7 +328,7 @@ def check() -> int:
         print("    → 启动 ComfyUI 后端服务（不是只开 Desktop 外壳），端口默认 8188")
 
     j = jianying_status()
-    print("\n[2] 剪映 MCP runtime")
+    print("\n[2] 剪映 MCP runtime（可选，仅人工精修时需要，不计入下方结论）")
     if j.get("ok"):
         print(f"    已发现 {j['server']}")
         legacy = j.get("legacy") or {}
@@ -354,8 +355,10 @@ def check() -> int:
         print("    → 剪辑前请完全退出剪映后重开，让桥接重新注册")
 
     ff = find_ffmpeg()
-    print("\n[5] 本地预拼 / 质检依赖")
-    print(f"    ffmpeg: {ff or '未找到（预拼与字幕烧录需要）'}")
+    print("\n[5] 正式成片渲染 / 质检依赖")
+    print(f"    ffmpeg: {ff or '未找到（渲染成片与质检需要）'}")
+    font = subtitle_font()
+    print(f"    字幕字体: {font or '未找到，请用 FONT 指定中文 ttf/ttc'}")
     try:
         missing = missing_features(ff) if ff else ()
     except (OSError, subprocess.SubprocessError) as exc:
@@ -363,10 +366,10 @@ def check() -> int:
     if missing:
         print(f"    缺少生产能力：{', '.join(missing)}。请设置 FFMPEG 指向完整版后复查")
 
-    ready = c["ok"] and bool(j.get("ok")) and bool(ff) and not missing and bridge_node is not False
+    ready = c["ok"] and bool(ff) and not missing and bool(font) and bridge_node is not False
     print("\n" + "=" * 62)
     if ready:
-        print("结论：ComfyUI + 剪映 runtime + ffmpeg 均就绪，可以出片 / 剪辑")
+        print("结论：ComfyUI + ffmpeg + 字幕字体均就绪，可以出片并渲染成片")
     else:
         print("结论：通道尚未打通，按上面 → 提示逐项补齐后再跑 check")
     print("=" * 62)

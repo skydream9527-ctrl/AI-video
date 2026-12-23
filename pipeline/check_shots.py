@@ -114,9 +114,9 @@ def check_editability(data: dict) -> tuple[list[str], list[str]]:
     opening = 1 if isinstance(data.get("opening_card"), dict) and data["opening_card"].get("file") else 0
     budget = ATTACH_LIMIT - opening - 1  # 尾卡按 edit_plan 默认 --tail 2.0 计
     if len(shots) > budget:
-        errors.append(
+        warnings.append(
             f"镜头数 {len(shots)} 超出剪映单轮附件预算：r01 附件 = 片头 {opening} + 段 {len(shots)} + 尾卡 1 "
-            f"> {ATTACH_LIMIT}（最多 {budget} 段）；请减少镜头、去掉片头静帧，或拆成两集"
+            f"> {ATTACH_LIMIT}（最多 {budget} 段）；不影响 ffmpeg 成片，若要用剪映分轮精修需减少镜头或拆成两集"
         )
 
     seconds = _shot_seconds(data.get("spec") or {})

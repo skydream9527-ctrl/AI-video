@@ -162,9 +162,9 @@ def execute_stage(root, folder, a):
         )
         if a.stage == "video" or a.shots:
             return {"ready": "video"}
-    from editing import prepare
+    from render_ffmpeg import produce
 
-    return prepare(root)
+    return produce(root, reuse=True)
 
 
 def run(folder, a):
@@ -282,7 +282,7 @@ def status(folder):
         session_file = root / "06_剪映工程/rounds/session.json"
         session = read(session_file) if session_file.is_file() else {}
         pending = session.get("pending_switch")
-        jy = jy_progress.progress(root, r["delivery"])
+        jy = jy_progress.progress(root, r["delivery"]) if jy_progress.started(session) else None
         if jy:
             r["jianying"] = jy
         for field in ("duration", "estimated_duration"):
@@ -296,6 +296,8 @@ def status(folder):
             action = "approve_" + gate
         elif not r["episode_json"]:
             action = "batch"
+        elif r["delivery"] == "verified":
+            action = "review_delivery"
         elif receipt.get("error") and not (jy and jy["next"] == "poll"):
             action = "repair"
             r["error"] = receipt["error"]
@@ -309,9 +311,9 @@ def status(folder):
                 r["pending_export"] = session["pending_export"]["round"]
             if action.startswith("repair_"):
                 r["error"] = jy.get("error") or action
-        elif r["delivery"] in ("verified", "exported"):
+        elif r["delivery"] == "exported":
             action = "verify_delivery"
-        elif receipt.get("waiting"):
+        elif receipt.get("waiting") not in (None, "edit_in_jianying", "review_delivery"):
             action = receipt["waiting"]
         elif not r["compiled"]:
             action = "write_script"
@@ -357,6 +359,9 @@ def status_text(report):
                 ]
             )
         )
+        step = r.get("jianying", {})
+        if r["next_actions"] == ["review_delivery"] and step.get("next") not in (None, "review_delivery"):
+            head.append(f"  剪映精修　{step.get('round', '')}　{step['next']}")
         for field in ("estimated_duration", "duration"):
             result = r.get(field)
             if isinstance(result, dict) and result.get("message"):

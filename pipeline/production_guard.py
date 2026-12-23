@@ -61,6 +61,8 @@ def guidance(message):
         ("首帧", "复核首帧和人物"),
         ("超时", "按已提交 ID 查队列，避免重复提交"),
         ("变速", "重做变速和听写"),
+        ("libass", "用 FFMPEG 指向带 libass 的完整版后重跑 edit"),
+        ("成片验收", "看 06_剪映工程/render/final_verify.md，修正对应项后重跑 edit"),
         ("预算", "检查失败原因和已用成本"),
     ):
         if issue in message:

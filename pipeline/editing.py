@@ -118,7 +118,9 @@ def prepare(root):
         from jy_progress import pending
 
         session_file = out / "rounds/session.json"
-        if session_file.is_file() and pending(read(session_file)):
+        waiting = pending(read(session_file)) if session_file.is_file() else None
+        # 待确认切换时剪映里没有任务在跑，旧会话会随轮次归档，不挡重排
+        if waiting and waiting["next"] == "poll":
             raise ValueError("剪映仍有待处理任务，先查 jy status，保留原轮次和回执")
         tool("edit_plan.py", root / SHOTS)
         save(out / "inputs.json", dependencies(root))
