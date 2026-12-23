@@ -1,0 +1,390 @@
+test_refuses_to_overwrite_without_force_and_backs_up_with_force (test_baseline.CaptureTest.test_refuses_to_overwrite_without_force_and_backs_up_with_force) ... ok
+test_missing_shots_json_stops (test_baseline.CollectTest.test_missing_shots_json_stops) ... ok
+test_snapshot_summarises_ledger_asr_timeline_and_run (test_baseline.CollectTest.test_snapshot_summarises_ledger_asr_timeline_and_run) ... ok
+test_cli_exit_code_follows_regressions (test_baseline.CompareTest.test_cli_exit_code_follows_regressions) ... ok
+test_identical_run_has_no_regression (test_baseline.CompareTest.test_identical_run_has_no_regression) ... ok
+test_partial_run_is_regression (test_baseline.CompareTest.test_partial_run_is_regression) ... ok
+test_shot_that_passed_before_and_fails_now_is_regression (test_baseline.CompareTest.test_shot_that_passed_before_and_fails_now_is_regression) ... ok
+test_subtitle_overlap_is_regression (test_baseline.CompareTest.test_subtitle_overlap_is_regression) ... ok
+test_gates (test_batch.Campaign.test_gates) ... ok
+test_simulated_production (test_batch.Campaign.test_simulated_production) ... [runlog] 机器 WIN-4090D，运行记录目录: C:\Users\123\AppData\Local\Temp\tmp32vayl_z\campaigns\test\episodes\ep_01_sample_0\05_ComfyUI工作流\runs\20261223_111126_WIN-4090D
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 第 1 次生成，seed 20262101
+[speedup] shot_01.mp4 -> fast_01.mp4  factor=1.7  24251 bytes
+[run-project] 已变速并听写 C:\Users\123\AppData\Local\Temp\tmp32vayl_z\campaigns\test\episodes\ep_01_sample_0\04_切片视频\fast\fast_01.mp4
+[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py C:\Users\123\AppData\Local\Temp\tmp32vayl_z\campaigns\test\episodes\ep_01_sample_0\05_ComfyUI工作流\shots.json
+[runlog] 运行记录: C:\Users\123\AppData\Local\Temp\tmp32vayl_z\campaigns\test\episodes\ep_01_sample_0\05_ComfyUI工作流\runs\20261223_111126_WIN-4090D\run.json
+[edit_plan] 提示: 本项目与共享素材目录都没有 BGM_*.mp3，r04 将让剪映从素材库选曲（易选错），建议把系列同款曲放到门店 shared_assets/BGM_*.mp3 后重跑
+[edit_plan] 成片约 1.17s，0 条字幕，2 轮（r01画面骨架 → r04BGM）-> C:\Users\123\AppData\Local\Temp\tmp32vayl_z\campaigns\test\episodes\ep_01_sample_0\06_剪映工程\rounds
+[runlog] 机器 WIN-4090D，运行记录目录: C:\Users\123\AppData\Local\Temp\tmp32vayl_z\campaigns\test\episodes\ep_02_sample_1\05_ComfyUI工作流\runs\20261223_111130_WIN-4090D
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 第 1 次生成，seed 20262201
+[speedup] shot_01.mp4 -> fast_01.mp4  factor=1.7  24251 bytes
+[run-project] 已变速并听写 C:\Users\123\AppData\Local\Temp\tmp32vayl_z\campaigns\test\episodes\ep_02_sample_1\04_切片视频\fast\fast_01.mp4
+[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py C:\Users\123\AppData\Local\Temp\tmp32vayl_z\campaigns\test\episodes\ep_02_sample_1\05_ComfyUI工作流\shots.json
+[runlog] 运行记录: C:\Users\123\AppData\Local\Temp\tmp32vayl_z\campaigns\test\episodes\ep_02_sample_1\05_ComfyUI工作流\runs\20261223_111130_WIN-4090D\run.json
+[edit_plan] 提示: 本项目与共享素材目录都没有 BGM_*.mp3，r04 将让剪映从素材库选曲（易选错），建议把系列同款曲放到门店 shared_assets/BGM_*.mp3 后重跑
+[edit_plan] 成片约 1.17s，0 条字幕，2 轮（r01画面骨架 → r04BGM）-> C:\Users\123\AppData\Local\Temp\tmp32vayl_z\campaigns\test\episodes\ep_02_sample_1\06_剪映工程\rounds
+[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 1.17s，计划 1.17s（差 +0.00s）
+[verify] WARN 企划时长             导出片长 1.167 秒，企划 30 秒，偏差 -28.833 秒，参考范围 25～45 秒，超出范围。请复核镜头数量、节奏档位及尾卡时长
+[verify] OK   peak             峰值 -17.5dB（上限 -1.5dB）
+[verify] WARN bgm              无尾卡无对白区间，BGM 是否在位需人工听
+[verify] r04 结论 PASS -> C:\Users\123\AppData\Local\Temp\tmp32vayl_z\campaigns\test\episodes\ep_01_sample_0\06_剪映工程\rounds\r04_verify.md
+[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 1.17s，计划 1.17s（差 +0.00s）
+[verify] WARN 企划时长             导出片长 1.167 秒，企划 30 秒，偏差 -28.833 秒，参考范围 25～45 秒，超出范围。请复核镜头数量、节奏档位及尾卡时长
+[verify] OK   peak             峰值 -17.5dB（上限 -1.5dB）
+[verify] WARN bgm              无尾卡无对白区间，BGM 是否在位需人工听
+[verify] r04 结论 PASS -> C:\Users\123\AppData\Local\Temp\tmp32vayl_z\campaigns\test\episodes\ep_02_sample_1\06_剪映工程\rounds\r04_verify.md
+ok
+test_status_shows_blocked_jianying_round (test_batch.Campaign.test_status_shows_blocked_jianying_round) ... ok
+test_history (test_batch.Replay.test_history) ... ok
+test_check_handles_jianying_offline_without_alive_key (test_bridge.BridgeTests.test_check_handles_jianying_offline_without_alive_key) ... ok
+test_check_rejects_incomplete_ffmpeg_even_when_both_services_ready (test_bridge.BridgeTests.test_check_rejects_incomplete_ffmpeg_even_when_both_services_ready) ... ok
+test_run_project_records_unexpected_exception (test_bridge.BridgeTests.test_run_project_records_unexpected_exception) ... ok
+test_stage_sends_content_disposition_header (test_bridge.BridgeTests.test_stage_sends_content_disposition_header) ... ok
+test_campaign_validation_catches_fatigue_and_uncovered_sp (test_campaign_workflow.CampaignWorkflowTest.test_campaign_validation_catches_fatigue_and_uncovered_sp) ... ok
+test_end_to_end_scaffold_compile_and_local_comfy_i2i (test_campaign_workflow.CampaignWorkflowTest.test_end_to_end_scaffold_compile_and_local_comfy_i2i) ... ok
+test_init_ingest_and_validate_store (test_campaign_workflow.StoreIntakeTest.test_init_ingest_and_validate_store) ... ok
+test_select_first_frame_does_not_overwrite_with_later_cell (test_campaign_workflow.StoryboardLinkSelectionTest.test_select_first_frame_does_not_overwrite_with_later_cell) ... ok
+test_cast_count_mismatch (test_check_shots.CheckAVCastTest.test_cast_count_mismatch) ... ok
+test_faint_horn_warning (test_check_shots.CheckAVCastTest.test_faint_horn_warning) ... ok
+test_front_desk_character_forbidden (test_check_shots.CheckAVCastTest.test_front_desk_character_forbidden) ... ok
+test_joint_generator_required (test_check_shots.CheckAVCastTest.test_joint_generator_required) ... ok
+test_legacy_data_without_policy_unchanged (test_check_shots.CheckAVCastTest.test_legacy_data_without_policy_unchanged) ... ok
+test_missing_frame_anchor (test_check_shots.CheckAVCastTest.test_missing_frame_anchor) ... ok
+test_subtitle_timeline_must_be_asr_measured (test_check_shots.CheckAVCastTest.test_subtitle_timeline_must_be_asr_measured) ... ok
+test_therapist_description_forbidden_outside_whitelist (test_check_shots.CheckAVCastTest.test_therapist_description_forbidden_outside_whitelist) ... ok
+test_todo_subtitle_time_forbidden (test_check_shots.CheckAVCastTest.test_todo_subtitle_time_forbidden) ... ok
+test_tts_or_dub_forbidden_in_prompt (test_check_shots.CheckAVCastTest.test_tts_or_dub_forbidden_in_prompt) ... ok
+test_valid_policy_passes (test_check_shots.CheckAVCastTest.test_valid_policy_passes) ... ok
+test_wrong_frame_anchor (test_check_shots.CheckAVCastTest.test_wrong_frame_anchor) ... ok
+test_character_copy_must_be_verbatim (test_check_shots.CheckShotsTest.test_character_copy_must_be_verbatim) ... ok
+test_chinese_speed_words_warn (test_check_shots.CheckShotsTest.test_chinese_speed_words_warn) ... ok
+test_empty_shots (test_check_shots.CheckShotsTest.test_empty_shots) ... ok
+test_fact_guardrails_blocks_forbidden_claim (test_check_shots.CheckShotsTest.test_fact_guardrails_blocks_forbidden_claim) ... ok
+test_factor_one_is_allowed_for_ambient (test_check_shots.CheckShotsTest.test_factor_one_is_allowed_for_ambient) ... ok
+test_frames_off_grid (test_check_shots.CheckShotsTest.test_frames_off_grid) ... ok
+test_hook_first_template_skips_storefront_warning (test_check_shots.CheckShotsTest.test_hook_first_template_skips_storefront_warning) ... ok
+test_i2v_needs_first_frame (test_check_shots.CheckShotsTest.test_i2v_needs_first_frame) ... ok
+test_kf_prompt_must_start_with_style (test_check_shots.CheckShotsTest.test_kf_prompt_must_start_with_style) ... ok
+test_method_must_mention_factor (test_check_shots.CheckShotsTest.test_method_must_mention_factor) ... ok
+test_missing_lines_warns (test_check_shots.CheckShotsTest.test_missing_lines_warns) ... ok
+test_opening_storefront_warning (test_check_shots.CheckShotsTest.test_opening_storefront_warning) ... ok
+test_some_character_must_appear (test_check_shots.CheckShotsTest.test_some_character_must_appear) ... ok
+test_speedup_factor_range (test_check_shots.CheckShotsTest.test_speedup_factor_range) ... ok
+test_valid_data_passes (test_check_shots.CheckShotsTest.test_valid_data_passes) ... ok
+test_warnings (test_check_shots.CheckShotsTest.test_warnings) ... ok
+test_anchor_count_mismatch_warns (test_check_shots.EditabilityTest.test_anchor_count_mismatch_warns) ... ok
+test_anchor_overlap_is_error (test_check_shots.EditabilityTest.test_anchor_overlap_is_error) ... ok
+test_eight_shots_with_opening_card_fits (test_check_shots.EditabilityTest.test_eight_shots_with_opening_card_fits) ... ok
+test_line_must_appear_in_audio_prompt (test_check_shots.EditabilityTest.test_line_must_appear_in_audio_prompt) ... ok
+test_missing_anchor_warns (test_check_shots.EditabilityTest.test_missing_anchor_warns) ... ok
+test_no_dialogue_conflicts_with_lines (test_check_shots.EditabilityTest.test_no_dialogue_conflicts_with_lines) ... ok
+test_no_dialogue_shot_should_be_marked (test_check_shots.EditabilityTest.test_no_dialogue_shot_should_be_marked) ... ok
+test_opening_card_takes_one_attachment_slot (test_check_shots.EditabilityTest.test_opening_card_takes_one_attachment_slot) ... ok
+test_short_gap_warns_about_subtitle_collision (test_check_shots.EditabilityTest.test_short_gap_warns_about_subtitle_collision) ... ok
+test_subtitle_must_fit_two_lines (test_check_shots.EditabilityTest.test_subtitle_must_fit_two_lines) ... ok
+test_tail_anchor_must_respect_tail_reserve (test_check_shots.EditabilityTest.test_tail_anchor_must_respect_tail_reserve) ... ok
+test_too_many_shots_exceed_attach_budget (test_check_shots.EditabilityTest.test_too_many_shots_exceed_attach_budget) ... ok
+test_owner (test_collaboration.Handoff.test_owner) ... ok
+test_stats (test_collaboration.Handoff.test_stats) ... ok
+test_sync (test_collaboration.Handoff.test_sync) ... ok
+test_recompile_reproduces_production_prompts (test_compile_overrides.AnimalCampaignReproductionTest.test_recompile_reproduces_production_prompts) ... ok
+test_all_override_fields_land_where_expected (test_compile_overrides.CompileTest.test_all_override_fields_land_where_expected) ... ok
+test_compiles_with_anchor_provenance_and_name_en (test_compile_overrides.CompileTest.test_compiles_with_anchor_provenance_and_name_en) ... ok
+test_existing_anchor_is_not_duplicated (test_compile_overrides.CompileTest.test_existing_anchor_is_not_duplicated) ... ok
+test_legacy_manual_prompt_edit_is_refused (test_compile_overrides.CompileTest.test_legacy_manual_prompt_edit_is_refused) ... ok
+test_legacy_runtime_fields_move_to_state (test_compile_overrides.CompileTest.test_legacy_runtime_fields_move_to_state) ... ok
+test_recompile_is_allowed_until_someone_hand_edits (test_compile_overrides.CompileTest.test_recompile_is_allowed_until_someone_hand_edits) ... ok
+test_short_gap_blocks_and_timing_override_fixes (test_compile_overrides.CompileTest.test_short_gap_blocks_and_timing_override_fixes) ... ok
+test_op_is_inferred_when_unambiguous (test_compile_overrides.OverrideValidationTest.test_op_is_inferred_when_unambiguous) ... ok
+test_prepends_go_right_after_audio_prefix_in_order (test_compile_overrides.OverrideValidationTest.test_prepends_go_right_after_audio_prefix_in_order) ... ok
+test_rejects_bad_entries (test_compile_overrides.OverrideValidationTest.test_rejects_bad_entries) ... ok
+test_timing_points_at_existing_line (test_compile_overrides.OverrideValidationTest.test_timing_points_at_existing_line) ... ok
+test_batches (test_creative.CreativeTest.test_batches) ... ok
+test_brief (test_creative.CreativeTest.test_brief) ... ok
+test_rank_and_select (test_creative.CreativeTest.test_rank_and_select) ... ok
+test_similar (test_creative.CreativeTest.test_similar) ... ok
+test_binding_survives_archive (test_edit_plan.ArchiveRoundsTest.test_binding_survives_archive) ... ok
+test_no_binding_no_session (test_edit_plan.ArchiveRoundsTest.test_no_binding_no_session) ... ok
+test_hash_beats_mtime (test_edit_plan.AsrMatchesTest.test_hash_beats_mtime) ... ok
+test_subtitle_is_clipped_to_its_clip (test_edit_plan.BuildPlanTest.test_subtitle_is_clipped_to_its_clip) ... ok
+test_subtitles_are_shifted_onto_timeline_with_padding (test_edit_plan.BuildPlanTest.test_subtitles_are_shifted_onto_timeline_with_padding) ... ok
+test_timeline_and_tail (test_edit_plan.BuildPlanTest.test_timeline_and_tail) ... ok
+test_unmatched_line_aborts (test_edit_plan.BuildPlanTest.test_unmatched_line_aborts) ... ok
+test_without_tail (test_edit_plan.BuildPlanTest.test_without_tail) ... ok
+test_i2v_adds_first_frame_node (test_edit_plan.BuildWorkflowTest.test_i2v_adds_first_frame_node) ... ok
+test_missing_first_frame (test_edit_plan.BuildWorkflowTest.test_missing_first_frame) ... ok
+test_releases_text_encoder_between_conditioning_and_sampling (test_edit_plan.BuildWorkflowTest.test_releases_text_encoder_between_conditioning_and_sampling) ... ok
+test_effective_shot_leaves_source_untouched (test_edit_plan.FailActionTest.test_effective_shot_leaves_source_untouched) ... ok
+test_extra_voice_asks_for_boost_once (test_edit_plan.FailActionTest.test_extra_voice_asks_for_boost_once) ... ok
+test_missing_line_only_changes_seed (test_edit_plan.FailActionTest.test_missing_line_only_changes_seed) ... ok
+test_backfills_from_subtitle (test_edit_plan.MigrateLinesTest.test_backfills_from_subtitle) ... ok
+test_no_subtitle_no_migration (test_edit_plan.MigrateLinesTest.test_no_subtitle_no_migration) ... ok
+test_renders_plan_numbers (test_edit_plan.RenderMarkdownTest.test_renders_plan_numbers) ... ok
+test_renders_without_tail_or_bgm (test_edit_plan.RenderMarkdownTest.test_renders_without_tail_or_bgm) ... ok
+test_validate_rejects_unknown_reference (test_edit_plan.StoryboardTest.test_validate_rejects_unknown_reference) ... ok
+test_factor_one_renders_original_speed_note (test_edit_plan.TailSubtitleTest.test_factor_one_renders_original_speed_note) ... ok
+test_no_tail_subtitle_no_block (test_edit_plan.TailSubtitleTest.test_no_tail_subtitle_no_block) ... ok
+test_opening_card_overlay_and_prepend (test_edit_plan.TailSubtitleTest.test_opening_card_overlay_and_prepend) ... ok
+test_tail_subtitle_wrapped_into_plan_and_md (test_edit_plan.TailSubtitleTest.test_tail_subtitle_wrapped_into_plan_and_md) ... ok
+test_breaks_at_punctuation (test_edit_plan.WrapLineTest.test_breaks_at_punctuation) ... ok
+test_long_chunk_is_split_evenly (test_edit_plan.WrapLineTest.test_long_chunk_is_split_evenly) ... ok
+test_never_exceeds_limit (test_edit_plan.WrapLineTest.test_never_exceeds_limit) ... ok
+test_short_line_stays_whole (test_edit_plan.WrapLineTest.test_short_line_stays_whole) ... ok
+test_verify_and_deliver (test_editing.Delivery.test_verify_and_deliver) ... [verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 1.00s，计划 1.00s（差 +0.00s）
+[verify] WARN 企划时长             导出片长 1 秒，企划 30 秒，偏差 -29 秒。请复核镜头数量、节奏档位及尾卡时长
+[verify] OK   peak             峰值 -17.6dB（上限 -1.5dB）
+[verify] WARN bgm              无尾卡无对白区间，BGM 是否在位需人工听
+[verify] r04 结论 PASS -> C:\Users\123\AppData\Local\Temp\tmpr1v7q867\06_剪映工程\rounds\r04_verify.md
+[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 1.00s，计划 1.00s（差 +0.00s）
+[verify] WARN 企划时长             导出片长 1 秒，企划 30 秒，偏差 -29 秒。请复核镜头数量、节奏档位及尾卡时长
+[verify] OK   peak             峰值 -17.6dB（上限 -1.5dB）
+[verify] WARN bgm              无尾卡无对白区间，BGM 是否在位需人工听
+[verify] r04 结论 PASS -> C:\Users\123\AppData\Local\Temp\tmpr1v7q867\06_剪映工程\rounds\r04_verify.md
+ok
+test_localappdata_fallback_without_pythonpath (test_editing.DraftDependencyTest.test_localappdata_fallback_without_pythonpath) ... ok
+test_draft (test_editing.Edit.test_draft) ... skipped 'optional pyJianYingDraft'
+test_preview_and_kit (test_editing.Edit.test_preview_and_kit) ... ok
+test_repair_synthetic_caption_preserves_audio_and_original (test_editing.Edit.test_repair_synthetic_caption_preserves_audio_and_original) ... ok
+test_styles_follow_rounds (test_editing.Styles.test_styles_follow_rounds) ... ok
+test_env_dirs_are_searched_before_builtin_dirs (test_ffmpeg_path.FfmpegPathTest.test_env_dirs_are_searched_before_builtin_dirs) ... ok
+test_env_dirs_split_on_pathsep (test_ffmpeg_path.FfmpegPathTest.test_env_dirs_split_on_pathsep) ... ok
+test_env_globs_are_expanded (test_ffmpeg_path.FfmpegPathTest.test_env_globs_are_expanded) ... ok
+test_search_accepts_file_entry_and_ignores_missing (test_ffmpeg_path.FfmpegPathTest.test_search_accepts_file_entry_and_ignores_missing) ... ok
+test_search_finds_executable_in_nested_dir (test_ffmpeg_path.FfmpegPathTest.test_search_finds_executable_in_nested_dir) ... ok
+test_explicit_ffmpeg_wins_over_larger_path_string (test_ffmpeg_path.FindFfmpegPriorityTest.test_explicit_ffmpeg_wins_over_larger_path_string) ... ok
+test_first_usable_when_none_has_x264 (test_ffmpeg_path.FindFfmpegPriorityTest.test_first_usable_when_none_has_x264) ... ok
+test_legacy_path_does_not_hide_modern_tools_install (test_ffmpeg_path.FindFfmpegPriorityTest.test_legacy_path_does_not_hide_modern_tools_install) ... ok
+test_x264_capable_candidate_still_wins (test_ffmpeg_path.FindFfmpegPriorityTest.test_x264_capable_candidate_still_wins) ... ok
+test_blank_templates_are_reported_missing (test_flow.FlowTest.test_blank_templates_are_reported_missing) ... ok
+test_ingest_copies_media_and_writes_manifest (test_flow.FlowTest.test_ingest_copies_media_and_writes_manifest) ... ok
+test_init_creates_dirs_templates_and_manifest (test_flow.FlowTest.test_init_creates_dirs_templates_and_manifest) ... ok
+test_status_detects_dialogue_and_generated_fast_clips (test_flow.FlowTest.test_status_detects_dialogue_and_generated_fast_clips) ... ok
+test_calibration_picks_longest_in_time_order (test_jianying_rounds.BuildRoundsTest.test_calibration_picks_longest_in_time_order) ... ok
+test_four_rounds_with_cumulative_expectations (test_jianying_rounds.BuildRoundsTest.test_four_rounds_with_cumulative_expectations) ... ok
+test_limits (test_jianying_rounds.BuildRoundsTest.test_limits) ... ok
+test_no_subtitles_skips_subtitle_rounds (test_jianying_rounds.BuildRoundsTest.test_no_subtitles_skips_subtitle_rounds) ... ok
+test_write_rounds_uses_attachment_objects (test_jianying_rounds.BuildRoundsTest.test_write_rounds_uses_attachment_objects) ... ok
+test_aiv_reports_confirmation_instead_of_generic_failure (test_jianying_rounds.ConfirmSwitchTest.test_aiv_reports_confirmation_instead_of_generic_failure) ... ok
+test_cancelled_switch_keeps_pending_and_does_not_submit (test_jianying_rounds.ConfirmSwitchTest.test_cancelled_switch_keeps_pending_and_does_not_submit) ... [speedup] generated.mp4 -> repaired.mp4  factor=1.0  18683 bytes
+[jy_flow] 用户已确认切换草稿 → open_project（目标工程 NEW；客户端残留 error=project_switch_cancelled，按 resumeAction 重试）
+[jy_flow] 草稿切换未完成（error=project_switch_cancelled，当前工程=OLD，目标=NEW）；待确认记录已保留，请在剪映里核对并打开目标工程后重试 confirm-switch
+ok
+test_close_current_project_first_residual_retries_open_project (test_jianying_rounds.ConfirmSwitchTest.test_close_current_project_first_residual_retries_open_project)
+2026-12-23 实机：客户端残留 close_current_project_first，confirm-switch 仍须按 resumeAction 切换。 ... [jy_flow] 用户已确认切换草稿 → open_project（目标工程 NEW；客户端残留 error=close_current_project_first，按 resumeAction 重试）
+ok
+test_manual_switch_with_draft_id_binds_without_reopening (test_jianying_rounds.ConfirmSwitchTest.test_manual_switch_with_draft_id_binds_without_reopening) ... ok
+test_post_switch_requires_verified_target (test_jianying_rounds.ConfirmSwitchTest.test_post_switch_requires_verified_target) ... —— 回执 status=completed outcome=None code=-
+  注意：回执只作参考（常为 outcome=unverified），本轮是否落地以导出成片 + verify_export.py 为准。
+[jy_flow] 下一步：python pipeline/jy_flow.py export C:\Users\123\AppData\Local\Temp\tmpeft8jb_m\proj\06_剪映工程\rounds\r01_request.json
+—— 回执 status=completed outcome=None code=-
+  注意：回执只作参考（常为 outcome=unverified），本轮是否落地以导出成片 + verify_export.py 为准。
+[jy_flow] 下一步：python pipeline/jy_flow.py export C:\Users\123\AppData\Local\Temp\tmp56aurr4z\proj\06_剪映工程\rounds\r01_request.json
+[jy_flow] 用户已确认切换草稿 → open_project（目标工程 NEW；客户端残留 error=-，按 resumeAction 重试）
+[jy_flow] 草稿切换未完成（error=-，当前工程=None，目标=NEW）；待确认记录已保留，请在剪映里核对并打开目标工程后重试 confirm-switch
+[jy_flow] 用户已确认切换草稿 → open_project（目标工程 NEW；客户端残留 error=-，按 resumeAction 重试）
+[jy_flow] 草稿切换未完成（error=-，当前工程=OLD，目标=NEW）；待确认记录已保留，请在剪映里核对并打开目标工程后重试 confirm-switch
+[jy_flow] 用户已确认切换草稿 → open_project（目标工程 NEW；客户端残留 error=-，按 resumeAction 重试）
+ok
+test_residual_error_after_manual_switch_does_not_block (test_jianying_rounds.ConfirmSwitchTest.test_residual_error_after_manual_switch_does_not_block)
+用户已在剪映手动切到目标工程，残留 error 不该让 confirm-switch 永远失败。 ... ok
+test_submit_while_blocked_never_creates_another_draft (test_jianying_rounds.ConfirmSwitchTest.test_submit_while_blocked_never_creates_another_draft) ... —— 回执 status=completed outcome=None code=-
+  注意：回执只作参考（常为 outcome=unverified），本轮是否落地以导出成片 + verify_export.py 为准。
+[jy_flow] 下一步：python pipeline/jy_flow.py export C:\Users\123\AppData\Local\Temp\tmppmobz0u1\proj\06_剪映工程\rounds\r01_request.json
+—— 回执 status=completed outcome=None code=-
+  注意：回执只作参考（常为 outcome=unverified），本轮是否落地以导出成片 + verify_export.py 为准。
+[jy_flow] 下一步：python pipeline/jy_flow.py export C:\Users\123\AppData\Local\Temp\tmp0fl0uuv5\proj\06_剪映工程\rounds\r01_request.json
+—— 回执 status=completed outcome=None code=-
+  注意：回执只作参考（常为 outcome=unverified），本轮是否落地以导出成片 + verify_export.py 为准。
+[jy_flow] 下一步：python pipeline/jy_flow.py export C:\Users\123\AppData\Local\Temp\tmphzk37z0l\proj\06_剪映工程\rounds\r01_request.json
+[jy_flow] r01 待切换草稿（OLD → NEW）。切换会先保存当前草稿。获得用户授权后运行本轮 confirm-switch，勿重复 submit。
+ok
+test_successful_switch_binds_target_project (test_jianying_rounds.ConfirmSwitchTest.test_successful_switch_binds_target_project) ... ok
+test_timeout_after_switch_saves_task_for_poll (test_jianying_rounds.ConfirmSwitchTest.test_timeout_after_switch_saves_task_for_poll) ... ok
+test_unknown_or_changed_editor_never_switches (test_jianying_rounds.ConfirmSwitchTest.test_unknown_or_changed_editor_never_switches) ... —— 回执 status=completed outcome=None code=-
+  注意：回执只作参考（常为 outcome=unverified），本轮是否落地以导出成片 + verify_export.py 为准。
+[jy_flow] 下一步：python pipeline/jy_flow.py export C:\Users\123\AppData\Local\Temp\tmp0i8016qp\proj\06_剪映工程\rounds\r01_request.json
+[jy_flow] r01 已有任务 T1，请先 poll 续查
+[jy_flow] 草稿切换未完成（error=-，当前工程=None，目标=NEW）；待确认记录已保留，请在剪映里核对并打开目标工程后重试 confirm-switch
+[jy_flow] 草稿切换未完成（error=-，当前工程=THIRD，目标=NEW）；待确认记录已保留，请在剪映里核对并打开目标工程后重试 confirm-switch
+[jy_flow] 草稿切换未完成（error=stale，当前工程=NEW，目标=NEW）；待确认记录已保留，请在剪映里核对并打开目标工程后重试 confirm-switch
+[jy_flow] 草稿切换未完成（error=-，当前工程=NEW，目标=NEW）；待确认记录已保留，请在剪映里核对并打开目标工程后重试 confirm-switch
+[jy_flow] 草稿切换未完成（error=-，当前工程=None，目标=NEW）；待确认记录已保留，请在剪映里核对并打开目标工程后重试 confirm-switch
+ok
+test_export_timeout_poll_reuses_export_id_and_title (test_jianying_rounds.JyFlowTest.test_export_timeout_poll_reuses_export_id_and_title) ... ok
+test_followup_resumes_session_and_retries_context_change (test_jianying_rounds.JyFlowTest.test_followup_resumes_session_and_retries_context_change) ... [jy_flow] r02 导出 ep_r02_1223_111158.mp4 -> C:\Users\123\AppData\Local\Temp\tmpvv83zddu\proj\07_交付\剪映轮次
+[jy_flow] r02 导出 ep_r02_1223_111158.mp4 -> C:\Users\123\AppData\Local\Temp\tmpvv83zddu\proj\07_交付\剪映轮次
+—— 导出 status=completed phase=None 文件=C:\Users\123\AppData\Local\Temp\tmpvv83zddu\export.mp4
+[jy_flow] 下一步：python pipeline/verify_export.py C:\Users\123\AppData\Local\Temp\tmpvv83zddu\proj\06_剪映工程\rounds\r02_request.json
+[jy_flow] r02 续轮提交 requestId=aiv-2fa175-r02-edit-1223111158-6041（contextVersion …ctx-1）
+[jy_flow] agent_context_changed：重新取会话上下文后重提 1 次
+[jy_flow] r02 续轮提交 requestId=aiv-2fa175-r02-edit-1223111158-67e1（contextVersion …ctx-1）
+ok
+test_partial_file_not_accepted_during_or_after_failed_export (test_jianying_rounds.JyFlowTest.test_partial_file_not_accepted_during_or_after_failed_export) ... ok
+test_request_ids_are_unique (test_jianying_rounds.JyFlowTest.test_request_ids_are_unique) ... ok
+test_switch_required_stops_for_user (test_jianying_rounds.JyFlowTest.test_switch_required_stops_for_user) ... [jy_flow] r02 导出 ep_r02_1223_111158.mp4 -> C:\Users\123\AppData\Local\Temp\tmp8w700pad\proj\07_交付\剪映轮次
+—— 导出 status=running phase=None 文件=C:\Users\123\AppData\Local\Temp\tmp8w700pad\partial.mp4
+[jy_flow] 导出尚未完成，请用 poll 续查同一任务
+[jy_flow] r02 导出 ep_r02_1223_111158.mp4 -> C:\Users\123\AppData\Local\Temp\tmp8w700pad\proj\07_交付\剪映轮次
+—— 导出 status=failed phase=None 文件=C:\Users\123\AppData\Local\Temp\tmp8w700pad\partial.mp4
+[jy_flow] r02 待切换草稿（OLD → None）。切换会先保存当前草稿。获得用户授权后运行本轮 confirm-switch，勿重复 submit。
+ok
+test_judge_cut (test_jianying_rounds.VerifyExportTest.test_judge_cut) ... ok
+test_judge_tail (test_jianying_rounds.VerifyExportTest.test_judge_tail) ... ok
+test_subtitle_pixels_with_and_without_baseline (test_jianying_rounds.VerifyExportTest.test_subtitle_pixels_with_and_without_baseline) ... ok
+test_default_asr_device_is_cpu_unless_overridden (test_machine_and_compat.DualMachineCompatTest.test_default_asr_device_is_cpu_unless_overridden) ... ok
+test_grid_layout_supports_seven_shots (test_machine_and_compat.DualMachineCompatTest.test_grid_layout_supports_seven_shots) ... ok
+test_jianying_runtime_discovers_latest_server (test_machine_and_compat.DualMachineCompatTest.test_jianying_runtime_discovers_latest_server) ... ok
+test_slug_does_not_leave_unclosed_bracket (test_machine_and_compat.DualMachineCompatTest.test_slug_does_not_leave_unclosed_bracket) ... ok
+test_status_keeps_legacy_truncated_episode_dir (test_machine_and_compat.DualMachineCompatTest.test_status_keeps_legacy_truncated_episode_dir) ... ok
+test_exact_name_then_newest_comfy_output (test_pilot_fixes.FindCellImageTest.test_exact_name_then_newest_comfy_output) ... ok
+test_alive_and_token_not_exposed (test_pilot_fixes.NativeBridgeStatusTest.test_alive_and_token_not_exposed) ... ok
+test_missing_file (test_pilot_fixes.NativeBridgeStatusTest.test_missing_file) ... ok
+test_hash_decides_when_cache_has_clip_sha (test_pilot_fixes.RejudgeCachedTest.test_hash_decides_when_cache_has_clip_sha) ... ok
+test_ignores_pass_and_missing (test_pilot_fixes.RejudgeCachedTest.test_ignores_pass_and_missing) ... ok
+test_old_false_negative_becomes_pass (test_pilot_fixes.RejudgeCachedTest.test_old_false_negative_becomes_pass) ... ok
+test_skips_when_cache_is_older_than_clip (test_pilot_fixes.RejudgeCachedTest.test_skips_when_cache_is_older_than_clip) ... ok
+test_crop_vf_prefixes_safe_area (test_pilot_fixes.SafeCropTest.test_crop_vf_prefixes_safe_area) ... ok
+test_parse (test_pilot_fixes.SafeCropTest.test_parse) ... ok
+test_clean_episode_passes (test_preflight.PreflightTest.test_clean_episode_passes) ... ok
+test_missing_tail_card_warns (test_preflight.PreflightTest.test_missing_tail_card_warns) ... ok
+test_overlapping_subtitles_are_reported (test_preflight.PreflightTest.test_overlapping_subtitles_are_reported) ... ok
+test_target_total_mismatch_reports_needed_tail (test_preflight.PreflightTest.test_target_total_mismatch_reports_needed_tail) ... ok
+test_too_many_shots_blocks (test_preflight.PreflightTest.test_too_many_shots_blocks) ... ok
+test_budget_and_lock (test_production.Production.test_budget_and_lock) ... ok
+test_cast_and_frame_boundaries (test_production.Production.test_cast_and_frame_boundaries) ... ok
+test_delivery_requires_evidence (test_production.Production.test_delivery_requires_evidence) ... ok
+test_frame_selection_is_bound_to_source (test_production.Production.test_frame_selection_is_bound_to_source) ... ok
+test_queue_timeout_recovery (test_production.Production.test_queue_timeout_recovery) ... [run] 已提交 prompt_id=sample
+[run] 已提交 prompt_id=sample
+[run] 状态: success
+ok
+test_real_photos (test_production.Production.test_real_photos) ... ok
+test_scene_views (test_production.Production.test_scene_views) ... ok
+test_screen_needs_crop (test_production.Production.test_screen_needs_crop) ... ok
+test_short_script (test_production.Production.test_short_script) ... ok
+test_t01_shadow_compile (test_production.Production.test_t01_shadow_compile) ... ok
+test_timeline (test_production.Production.test_timeline) ... ok
+test_unverified_facts (test_production.Production.test_unverified_facts) ... ok
+test_extra_voice_between_lines (test_qa_shot.MatchLinesTest.test_extra_voice_between_lines) ... ok
+test_extra_voice_merged_into_segment (test_qa_shot.MatchLinesTest.test_extra_voice_merged_into_segment) ... ok
+test_homophones_leading_filler_and_merged_segments_not_extra (test_qa_shot.MatchLinesTest.test_homophones_leading_filler_and_merged_segments_not_extra) ... ok
+test_merged_segment_splits_time_by_length (test_qa_shot.MatchLinesTest.test_merged_segment_splits_time_by_length) ... ok
+test_misheard_characters_are_not_extra_voice (test_qa_shot.MatchLinesTest.test_misheard_characters_are_not_extra_voice) ... ok
+test_missing_line (test_qa_shot.MatchLinesTest.test_missing_line) ... ok
+test_normalize (test_qa_shot.MatchLinesTest.test_normalize) ... ok
+test_segment_claimed_by_at_most_two_lines (test_qa_shot.MatchLinesTest.test_segment_claimed_by_at_most_two_lines) ... ok
+test_separate_segments (test_qa_shot.MatchLinesTest.test_separate_segments) ... ok
+test_similar_short_lines_do_not_steal_one_segment (test_qa_shot.MatchLinesTest.test_similar_short_lines_do_not_steal_one_segment) ... ok
+test_split_asr_chunks_of_one_line_are_not_unowned_extra (test_qa_shot.MatchLinesTest.test_split_asr_chunks_of_one_line_are_not_unowned_extra) ... ok
+test_traditional_output_still_matches (test_qa_shot.MatchLinesTest.test_traditional_output_still_matches) ... ok
+test_clock_format (test_qa_shot.ParseOutTimeTest.test_clock_format) ... ok
+test_microseconds_format (test_qa_shot.ParseOutTimeTest.test_microseconds_format) ... ok
+test_missing_value (test_qa_shot.ParseOutTimeTest.test_missing_value) ... ok
+test_uses_last_value (test_qa_shot.ParseOutTimeTest.test_uses_last_value) ... ok
+test_failed_replay_does_not_export_pass_sheet_jpg (test_qa_shot.ReplayTest.test_failed_replay_does_not_export_pass_sheet_jpg) ... ok
+test_pass_replay_exports_existing_sheet_jpg (test_qa_shot.ReplayTest.test_pass_replay_exports_existing_sheet_jpg) ... ok
+test_markdown_lists_every_rule (test_rules.CatalogTest.test_markdown_lists_every_rule) ... ok
+test_chinese_speaker_name_is_flagged (test_rules.CnOnceTest.test_chinese_speaker_name_is_flagged) ... ok
+test_p23_duplicate_line_in_rule_text_is_error (test_rules.CnOnceTest.test_p23_duplicate_line_in_rule_text_is_error) ... ok
+test_p23_fixed_english_rule_passes (test_rules.CnOnceTest.test_p23_fixed_english_rule_passes) ... ok
+test_substring_lines_counted_once_each (test_rules.CnOnceTest.test_substring_lines_counted_once_each) ... ok
+test_anchor_in_motion_only_is_enough (test_rules.CountAnchorTest.test_anchor_in_motion_only_is_enough) ... ok
+test_generated_anchor_matches_rule (test_rules.CountAnchorTest.test_generated_anchor_matches_rule) ... ok
+test_legacy_shot_without_cast_ids_is_skipped (test_rules.CountAnchorTest.test_legacy_shot_without_cast_ids_is_skipped) ... ok
+test_lock_tail_phrase_is_not_an_anchor (test_rules.CountAnchorTest.test_lock_tail_phrase_is_not_an_anchor) ... ok
+test_missing_anchor_everywhere_is_error (test_rules.CountAnchorTest.test_missing_anchor_everywhere_is_error) ... ok
+test_wrong_number_is_error (test_rules.CountAnchorTest.test_wrong_number_is_error) ... ok
+test_episode_gap_at_recommended_is_clean (test_rules.GapTest.test_episode_gap_at_recommended_is_clean) ... ok
+test_episode_gap_below_hard_floor_is_error (test_rules.GapTest.test_episode_gap_below_hard_floor_is_error) ... ok
+test_episode_gap_between_floor_and_recommended_warns (test_rules.GapTest.test_episode_gap_between_floor_and_recommended_warns) ... ok
+test_shots_gap_only_warns (test_rules.GapTest.test_shots_gap_only_warns) ... ok
+test_check_flags_leftover_negation (test_rules.SplitNegationsTest.test_check_flags_leftover_negation) ... ok
+test_negations_move_to_negative (test_rules.SplitNegationsTest.test_negations_move_to_negative) ... ok
+test_positive_is_clean_and_negative_collects_terms (test_rules.StoryboardPromptTest.test_positive_is_clean_and_negative_collects_terms) ... ok
+test_enough_gap_untouched (test_rules.SubtitleOverlapTest.test_enough_gap_untouched) ... ok
+test_midpoint_split_with_gap (test_rules.SubtitleOverlapTest.test_midpoint_split_with_gap) ... ok
+test_run_json_records_partial (test_run_project.PartialStatusTest.test_run_json_records_partial) ... ok
+test_bad_transcode_is_isolated_and_reported (test_run_project.RunProjectIsolationTest.test_bad_transcode_is_isolated_and_reported) ... ok
+test_changed_motion_requires_rerender (test_run_project.RunProjectIsolationTest.test_changed_motion_requires_rerender) ... ok
+test_explicit_silence (test_run_project.RunProjectIsolationTest.test_explicit_silence) ... ok
+test_failed_shot_does_not_stop_the_rest (test_run_project.RunProjectIsolationTest.test_failed_shot_does_not_stop_the_rest) ... ok
+test_fast_failure_reaches_exit_status (test_run_project.RunProjectIsolationTest.test_fast_failure_reaches_exit_status) ... ok
+test_legacy_seed_can_be_unknown (test_run_project.RunProjectIsolationTest.test_legacy_seed_can_be_unknown) ... ok
+test_long_tail_does_not_change_inflight_prompt (test_run_project.RunProjectIsolationTest.test_long_tail_does_not_change_inflight_prompt) ... ok
+test_long_tail_repetition_stops_before_third_submission_including_resume (test_run_project.RunProjectIsolationTest.test_long_tail_repetition_stops_before_third_submission_including_resume) ... ok
+test_mask_only_invalidates_fast_clip_and_can_run_offline (test_run_project.RunProjectIsolationTest.test_mask_only_invalidates_fast_clip_and_can_run_offline) ... ok
+test_resume_skips_passed_and_moves_past_tried_seeds (test_run_project.RunProjectIsolationTest.test_resume_skips_passed_and_moves_past_tried_seeds) ... ok
+test_finds_load_image_by_class_type (test_run_project.SetFirstFrameTest.test_finds_load_image_by_class_type) ... ok
+test_check_tolerates_missing_jianying_alive (test_runlog.BridgeRegressionTest.test_check_tolerates_missing_jianying_alive) ... ok
+test_http_error_finishes_failed_runlog (test_runlog.BridgeRegressionTest.test_http_error_finishes_failed_runlog) ... [runlog] 机器 WIN-3080，运行记录目录: C:\Users\123\AppData\Local\Temp\tmptxpngji8\05_ComfyUI工作流\runs\20261223_111203_WIN-3080
+[runlog] 运行记录（失败）: C:\Users\123\AppData\Local\Temp\tmptxpngji8\05_ComfyUI工作流\runs\20261223_111203_WIN-3080\run.json
+ok
+test_stage_writes_content_disposition_header (test_runlog.BridgeRegressionTest.test_stage_writes_content_disposition_header) ... ok
+test_first_attempt_small_enough (test_runlog.ExportSheetJpgTest.test_first_attempt_small_enough) ... ok
+test_retries_until_under_limit (test_runlog.ExportSheetJpgTest.test_retries_until_under_limit) ... ok
+test_env_var_wins (test_runlog.MachineIdTest.test_env_var_wins) ... ok
+test_hostname_fallback (test_runlog.MachineIdTest.test_hostname_fallback) ... ok
+test_unsafe_chars_replaced (test_runlog.MachineIdTest.test_unsafe_chars_replaced) ... ok
+test_capture_tees_stdout (test_runlog.RunLoggerTest.test_capture_tees_stdout) ... ok
+test_failed_status_records_error (test_runlog.RunLoggerTest.test_failed_status_records_error) ... ok
+test_run_dir_naming_and_finish_fields (test_runlog.RunLoggerTest.test_run_dir_naming_and_finish_fields) ... ok
+test_second_run_gets_distinct_dir (test_runlog.RunLoggerTest.test_second_run_gets_distinct_dir) ... ok
+test_writes_both (test_runlog.TeeTest.test_writes_both) ... ok
+test_file_and_text_hash (test_state.HashTest.test_file_and_text_hash) ... ok
+test_moves_legacy_runtime_fields_once (test_state.MigrateTest.test_moves_legacy_runtime_fields_once) ... ok
+test_rejects_corrupt_or_foreign_file (test_state.PersistTest.test_rejects_corrupt_or_foreign_file) ... ok
+test_round_trip_and_location (test_state.PersistTest.test_round_trip_and_location) ... ok
+test_h3_of_is_a_copy (test_state.RecordTest.test_h3_of_is_a_copy) ... ok
+test_pass_fail_and_boost (test_state.RecordTest.test_pass_fail_and_boost) ... ok
+test_record_attempt_returns_new_state (test_state.RecordTest.test_record_attempt_returns_new_state) ... ok
+test_first_attempt_uses_compiled_seed (test_state.SeedTest.test_first_attempt_uses_compiled_seed) ... ok
+test_never_reuses_a_tried_seed (test_state.SeedTest.test_never_reuses_a_tried_seed) ... ok
+test_untried_compiled_seed_wins (test_state.SeedTest.test_untried_compiled_seed_wins) ... ok
+test_fresh_only_when_source_and_factor_match (test_state.SpeedTest.test_fresh_only_when_source_and_factor_match) ... ok
+test_bad_ref_and_missing_store_fail_loudly (test_store_locator.FindStoreTest.test_bad_ref_and_missing_store_fail_loudly) ... ok
+test_three_sources_in_order (test_store_locator.FindStoreTest.test_three_sources_in_order) ... ok
+test_assets_found_through_store_ref (test_store_locator.SingleModeTest.test_assets_found_through_store_ref) ... ok
+test_init_with_store_then_compile (test_store_locator.SingleModeTest.test_init_with_store_then_compile) ... ok
+test_actual_picture_and_voice_reel (test_workflow_readiness.Cast.test_actual_picture_and_voice_reel) ... ok
+test_cast_input_is_staged_and_content_keyed (test_workflow_readiness.Cast.test_cast_input_is_staged_and_content_keyed) ... ok
+test_duplicate_role_id_cannot_change_reference (test_workflow_readiness.Cast.test_duplicate_role_id_cannot_change_reference) ... ok
+test_invalid_role_or_scene_mix (test_workflow_readiness.Cast.test_invalid_role_or_scene_mix) ... ok
+test_campaign_points_to_running_edit (test_workflow_readiness.Duration.test_campaign_points_to_running_edit) ... ok
+test_default_warns_and_old_episodes_use_plan (test_workflow_readiness.Duration.test_default_warns_and_old_episodes_use_plan) ... ok
+test_hard_range_blocks_before_gpu_even_with_note (test_workflow_readiness.Duration.test_hard_range_blocks_before_gpu_even_with_note) ... ok
+test_invalid_policies (test_workflow_readiness.Duration.test_invalid_policies) ... ok
+test_strict_edit_checks_timeline (test_workflow_readiness.Duration.test_strict_edit_checks_timeline) ... ok
+test_disconnect_returns_recovery_step (test_workflow_readiness.Jianying.test_disconnect_returns_recovery_step) ... ok
+test_failed_and_partial_edits_cannot_export (test_workflow_readiness.Jianying.test_failed_and_partial_edits_cannot_export) ... ok
+test_failed_reexport_and_live_export_are_not_checks (test_workflow_readiness.Jianying.test_failed_reexport_and_live_export_are_not_checks) ... ok
+test_lifecycle_uses_latest_task_and_export (test_workflow_readiness.Jianying.test_lifecycle_uses_latest_task_and_export) ... ok
+test_lost_receipt_switch_and_mismatch (test_workflow_readiness.Jianying.test_lost_receipt_switch_and_mismatch) ... —— 回执 status=running outcome=None code=-
+  注意：回执只作参考（常为 outcome=unverified），本轮是否落地以导出成片 + verify_export.py 为准。
+[jy_flow] 编辑尚未确认完成，请用 poll 续查原任务
+—— 回执 status=failed outcome=None code=-
+  注意：回执只作参考（常为 outcome=unverified），本轮是否落地以导出成片 + verify_export.py 为准。
+—— 回执 status=completed outcome=None code=-
+  注意：回执只作参考（常为 outcome=unverified），本轮是否落地以导出成片 + verify_export.py 为准。
+—— 回执 status=blocked outcome=None code=project_switch_required
+  projectId: new
+  注意：回执只作参考（常为 outcome=unverified），本轮是否落地以导出成片 + verify_export.py 为准。
+[jy_flow] r01 待切换草稿（old → new）。切换会先保存当前草稿。获得用户授权后运行本轮 confirm-switch，勿重复 submit。
+ok
+test_standalone_prepare_and_legacy_plan (test_workflow_readiness.Jianying.test_standalone_prepare_and_legacy_plan) ... ok
+test_transport_failure_before_receipt_does_not_resubmit (test_workflow_readiness.Jianying.test_transport_failure_before_receipt_does_not_resubmit) ... [jy_flow] r01 新建工程「sample」，附件 0 个，requestId=aiv-82c19c-r01-edit-1223111212-cc97
+ok
+
+----------------------------------------------------------------------
+Ran 273 tests in 51.365s
+
+OK (skipped=1)
+[jy_flow] 提交回执未返回，先按原请求 poll，勿重复创建工程
+—— 回执 status=completed outcome=None code=-
+  projectId: P
+  注意：回执只作参考（常为 outcome=unverified），本轮是否落地以导出成片 + verify_export.py 为准。

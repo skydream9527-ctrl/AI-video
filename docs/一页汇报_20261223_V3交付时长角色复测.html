@@ -72,6 +72,15 @@
   环境自检无需修复：Python 3.13.14 / Node 22.23.4 / RTX 4090 D / ComfyUI 0.42.1 / ffmpeg 9.0.2 / pyJianYingDraft 0.3.1，<b>271 项单测 OK（skipped=1）</b>。
 </div>
 
+<div class="note">
+  <b>事后更新（11:12–11:17）</b>：剪映卡点复盘发现是 <code>cmd_confirm_switch</code> 的代码死锁 —— 把客户端残留 error 当致命错误，
+  导致 <code>open_project</code> 永不发起。已修复并有 T01 试片实机证据（<span class="tag t-ok">实机通过</span>），
+  274 项单测 OK、3 项新增回归（<span class="tag t-sim">模拟通过</span>），无代码级失败；
+  <b>剪映「保存并关闭当前草稿」的 GUI 确认仍需用户处理，本轮仍无正式 MP4</b>。
+  详见 <a href="执行全过程日志_20261223_剪映confirm-switch修复.md">执行全过程日志</a> 与
+  <a href="剪映confirm-switch死锁修复_20261223.md">修复说明</a>；本页 1–5 节为复测当时快照，未改写。
+</div>
+
 <div class="stats">
   <div class="stat ok"><div class="n">18</div><div class="t">实机通过</div></div>
   <div class="stat sim"><div class="n">6</div><div class="t">模拟通过</div></div>
@@ -162,7 +171,8 @@
     <ul>
       <li>一页汇报：<code>docs/一页汇报_20261223_V3交付时长角色复测.md</code> + 本 HTML</li>
       <li>完整报告：<code>docs/Windows实机测试报告_V3_20261223.md</code></li>
-      <li>原始证据：<code>docs/执行日志原文_20261223_V3交付时长角色复测/</code> —— 98 文件 2.3MB（50 日志、21 角色对照图、11 JSON、8 脚本、5 TSV、3 文档），含问题清单、日志索引、README</li>
+      <li>原始证据：<code>docs/执行日志原文_20261223_V3交付时长角色复测/</code> —— 复测当时 99 文件 2.3MB（含问题清单、日志索引、README）；含事后修复补齐后共 <b>107 文件 2.4MB</b>（55 日志、21 对照图、12 JSON、8 脚本、6 TSV、4 文档、1 补丁）</li>
+      <li>事后修复：<code>docs/执行全过程日志_20261223_剪映confirm-switch修复.md</code>、<code>docs/剪映confirm-switch死锁修复_20261223.md</code>、<code>logs/phase6_fix/</code> 8 份证据</li>
     </ul>
   </div>
   <div class="box">
@@ -175,9 +185,30 @@
   </div>
 </div>
 
+<h2>6　事后修复 · 四态与下一步<span>不改变 1–5 节的复测事实</span></h2>
+<div class="grid2">
+  <div class="box">
+    <h3>修复结论</h3>
+    <ul>
+      <li><b>实机通过</b>：修复后 <code>confirm-switch</code> 确实发起 <code>open_project</code>（旧版不发起）；274 项全量单测 OK；防重复提交与现场保留</li>
+      <li><b>模拟通过</b>：3 项新增回归以假 MCP 状态驱动（残留码重试 / 残留 error 不阻断 / 手动关闭草稿普通打开）</li>
+      <li><b>失败</b>：无代码级失败、无单测失败、无生成任务失败；T01 的 exit 3 属外部 GUI 阻塞</li>
+      <li><b>未测试 / 受阻</b>：GUI 保存确认、r01–r04 分轮、正式 MP4 导出、verify / deliver、成片实测时长</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>下一条安全命令</h3>
+    <p>剪映里点「确认」或手动保存并关闭草稿 <code>E4A596BD…</code> 后，重跑：</p>
+    <p><code>python pipeline/aiv.py jy "&lt;T01副本&gt;" confirm-switch r01</code></p>
+    <p>随后按 <code>jy status --json</code> 的 next 逐轮 submit / poll / export / check，r04 后 verify → deliver。</p>
+    <p>代码 + 首轮证据随 <code>76dcb88</code> 推送；完整日志、说明补章与补齐证据随后同步 <code>origin/v3-p0</code>。</p>
+  </div>
+</div>
+
 <footer>
 合规声明 —— 复测期间：未推送 GitHub、未切换其他草稿、未覆盖历史工程、未代签 Gate 3、未自动发布、未扩大批次、未上传视频或隐私数据。
 按本次事后授权，已将一页汇报 + 完整报告 + 全部原始文本/图片证据提交并推送 <code>origin/v3-p0</code>。
+事后修复未强制关闭草稿、未签发剪辑任务、未导出 MP4、未自动发布。
 </footer>
 
 </div>

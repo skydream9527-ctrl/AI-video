@@ -1,7 +1,8 @@
 # 剪映 confirm-switch 死锁修复（2026-12-23）
 
-> 对应 [一页汇报](一页汇报_20261223_V3交付时长角色复测.md) 的 P1/P2 与
-> [问题清单](执行日志原文_20261223_V3交付时长角色复测/问题清单.md) 的 P1、P2。
+> 对应 [一页汇报](一页汇报_20261223_V3交付时长角色复测.md) 的 P1 与
+> [问题清单](执行日志原文_20261223_V3交付时长角色复测/问题清单.md) 的 P1、P2、P12；
+> 完整时间线、命令与四态结论见 [执行全过程日志](执行全过程日志_20261223_剪映confirm-switch修复.md)。
 > 结论：**代码层死锁已修复并有实机证据；剪映客户端的「保存并关闭当前草稿」确认仍是用户侧 GUI 安全门，代码不绕过。**
 
 ## 1　现象
@@ -79,4 +80,37 @@ python pipeline/aiv.py jy "<T01 回归副本路径>" status --json
 成功时命令会自动绑定目标工程、把本轮需求作为续轮提交；随后按 `jy status --json` 的 `next` 逐轮
 `submit` / `poll` / `export` / `check`，r04 后 `verify` 并 `deliver`。每步重查状态，勿重复 submit。
 
-本轮未强制关闭草稿、未删除会话、未新建工程、未签发剪辑任务、未导出 MP4、未自动发布、未扩大批次。
+## 6　四态结论
+
+| 状态 | 内容 |
+|---|---|
+| **实机通过** | 修复后 `confirm-switch` 确实发起 `open_project`（旧版不发起，死锁点 A 解除）；本机全量 274 项单测 `OK (skipped=1)`；失败后防重复提交与现场保留（`pending_switch` 完整、`tasks=[]`、`exports=[]`）；修复前后状态字段只读对比可复现；`git diff --check` 与提交/推送一致性核对 |
+| **模拟通过** | 3 项新增回归以假 MCP 状态序列驱动：残留 `close_current_project_first` 仍发起切换并绑定目标、手动切换后残留 error 不阻断、手动关闭草稿走普通 `open_project` 且不带切换参数 |
+| **失败** | 无代码级失败、无单测失败、无生成任务失败。T01 `confirm-switch` 的 exit 3 是外部 GUI 阻塞，不计为程序缺陷 |
+| **未测试 / 受阻** | 剪映「保存并关闭当前草稿」用户确认；`r01`–`r04` 分轮、`poll` 恢复、正式/人工 MP4 导出、`verify`、`deliver`、`07_交付` 清单与成片实测时长；「手动关闭草稿后普通 `open_project`」仅单测覆盖；ep_01 / ep_05 两线 `confirm-switch` 未执行（授权范围仅 T01 试片） |
+
+单测演进：271（复测基线 `logs/env_before/07.log`）→ 273（第一轮 +2 回归，`unittest_mid_273.log`，51.365s）→ 274（第二轮 +1 回归，`unittest_final.log`，50.451s），`skipped=1` 恒为可选 pyJianYingDraft 用例。
+
+## 7　日志与证据索引
+
+`docs/执行日志原文_20261223_V3交付时长角色复测/logs/phase6_fix/`（8 份）：
+
+| 文件 | 内容 |
+|---|---|
+| `T01_confirm_switch_r01.log` | 修复后首次实机 `confirm-switch r01` 完整回执（exit 3 / `open_project` 发起 / 客户端取消） |
+| `jy_state_now.log` / `jy_state_after_switch.log` | 修复前后 `get_jianying_state` 完整 JSON |
+| `state_compare.json` | 11 个关键字段前后对比，唯一变化 `error` |
+| `unittest_mid_273.log` / `unittest_final.log` | 273 / 274 项全量单测完整输出 |
+| `jy_flow_fix.patch` | `a9f7d8b..76dcb88` 代码与测试 diff（145 行） |
+| `cmd_summary.tsv` | 8 条命令的退出码、耗时与日志路径 |
+
+复测期现场证据仍在 `logs/phase5/`，目录说明见 [归档 README](执行日志原文_20261223_V3交付时长角色复测/README.md) 与 [日志索引](执行日志原文_20261223_V3交付时长角色复测/日志索引.md)。
+
+## 8　合规与同步
+
+本轮未强制关闭草稿、未删除会话、未新建工程、未签发剪辑任务、未导出 MP4、未自动发布、未扩大批次、未代签审批门。
+复测当时的 [完整报告](Windows实机测试报告_V3_20261223.md) 与 [一页汇报](一页汇报_20261223_V3交付时长角色复测.md)
+**不改写事实**，只追加「事后修复」注记指向本文与执行全过程日志。
+
+代码与首轮证据随提交 `76dcb88` 推送 `origin/v3-p0`；完整执行日志、说明补章、问题清单/索引/汇报的修复注记与 4 份补齐证据随后同步。
+`*.mp4` / `*.wav`、`isolated/` / `lab/` / `drafts_output/` 本地副本仍按 `.gitignore` 排除。

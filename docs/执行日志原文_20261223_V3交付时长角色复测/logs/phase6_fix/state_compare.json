@@ -1,0 +1,71 @@
+{
+  "source": {
+    "before": "jy_state_now.log",
+    "after": "jy_state_after_switch.log"
+  },
+  "note": "get_jianying_state(kind=editor) 只读查询；before 为发起切换前，after 为 T01 confirm-switch r01 实机后",
+  "fields": {
+    "projectId": {
+      "before": "E4A596BD-9418-446E-AF94-6907183641C7",
+      "after": "E4A596BD-9418-446E-AF94-6907183641C7",
+      "changed": false
+    },
+    "draftId": {
+      "before": "E4A596BD-9418-446E-AF94-6907183641C7",
+      "after": "E4A596BD-9418-446E-AF94-6907183641C7",
+      "changed": false
+    },
+    "projectName": {
+      "before": "顺风顺水休闲洗浴 · ep_01 动物园小猫·隔着栏杆闻到热水 (1)",
+      "after": "顺风顺水休闲洗浴 · ep_01 动物园小猫·隔着栏杆闻到热水 (1)",
+      "changed": false
+    },
+    "ready": {
+      "before": true,
+      "after": true,
+      "changed": false
+    },
+    "agentReady": {
+      "before": true,
+      "after": true,
+      "changed": false
+    },
+    "agentSessionReady": {
+      "before": true,
+      "after": true,
+      "changed": false
+    },
+    "error": {
+      "before": "close_current_project_first",
+      "after": "project_switch_cancelled",
+      "changed": true
+    },
+    "activeTaskId": {
+      "before": "",
+      "after": "",
+      "changed": false
+    },
+    "openingProjectId": {
+      "before": "",
+      "after": "",
+      "changed": false
+    },
+    "nativePid": {
+      "before": 29216,
+      "after": 29216,
+      "changed": false
+    },
+    "taskSwitch": {
+      "before": {
+        "busy": false
+      },
+      "after": {
+        "busy": false
+      },
+      "changed": false
+    }
+  },
+  "changed_fields": [
+    "error"
+  ]
+}

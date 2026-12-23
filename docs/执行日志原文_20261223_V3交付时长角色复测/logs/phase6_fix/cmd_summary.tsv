@@ -1,0 +1,9 @@
+﻿group	no	exit	elapsed_sec	command	log
+fix	01	0	-	python -m unittest discover -s tests -p test_jianying_rounds.py -v	logs/phase6_fix/unittest_mid_273.log（同一轮全量输出）
+fix	02	0	51.365	python -m unittest discover -s tests -v	logs/phase6_fix/unittest_mid_273.log（Ran 273 tests / OK skipped=1）
+fix	03	0	-	node pipeline/jy_mcp.mjs get_jianying_state kind=editor 90	logs/phase6_fix/jy_state_now.log
+fix	04	0	-	python pipeline/aiv.py jy <三线副本> status --json	logs/phase5/status_*.log（现场只读核对）
+fix	05	3	37	python pipeline/aiv.py jy <T01副本> confirm-switch r01	logs/phase6_fix/T01_confirm_switch_r01.log
+fix	06	0	-	node pipeline/jy_mcp.mjs get_jianying_state kind=editor 90	logs/phase6_fix/jy_state_after_switch.log
+fix	07	0	-	python -m unittest discover -s tests -p test_jianying_rounds.py	终端定向输出（3 项新增回归全过）
+fix	08	0	50.451	python -m unittest discover -s tests -v	logs/phase6_fix/unittest_final.log（Ran 274 tests / OK skipped=1）

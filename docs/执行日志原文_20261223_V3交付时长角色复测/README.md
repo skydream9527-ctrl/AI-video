@@ -8,7 +8,9 @@
 
 - 执行机器：`WIN-4090D`；分支 `v3-p0`；代码版本 `e773fa2`；日期 2026-12-23 10:33–10:52（GMT+8）。
 - 执行依据：仓库根目录 `Windows执行提示词_20261222_V3交付时长角色复测.md`。
-- 归档规模：98 个文件约 2.3MB（50 `.log` / 21 `.jpg` / 11 `.json` / 8 `.py` / 5 `.tsv` / 3 `.md`）。
+- 归档规模（含事后修复补齐）：**107 个文件约 2.4MB**（55 `.log` / 21 `.jpg` / 12 `.json` / 8 `.py` / 6 `.tsv` / 4 `.md` / 1 `.patch`）。
+  复测当时的 99 个文件中曾按 98 计数（漏计 `reports/角色对照/cast_review_wx44tpm1/角色复核.md`），此处按实际清点修正；
+  `76dcb88` 补 4 份实机日志，本次再补 4 份（273 项单测、状态对比、代码补丁、命令账本）。
 - **未纳入**：`*.mp4` / `*.wav`（按 `.gitignore` 不进仓库）、`isolated/` 与 `lab/` 测试副本、
   `drafts_output/` 剪映草稿、模型权重、本地凭据。原速片段、voice.wav、三份可编辑草稿仍在本机
   `$ACC` 对应目录，**不能替代剪映正式 MP4**，本轮也无正式成片。
@@ -23,7 +25,7 @@
 | `logs/phase3/` | 企划时长控制 | `status`/`stats`/`compile`/`resume edit`/`jy prepare` 输出、T01 编译签名探针与安全恢复、`path_check.log`、`summary.tsv` |
 | `logs/phase4/` | 角色一致性 | `cast_review.log`、`audio_evidence.log`、A/B 两组 compile + firstframe 日志、`lab_init`/`lab_switch_b`/`lab_jobs_*`/`ab_evidence`、`ab_summary.tsv` |
 | `logs/phase5/` | 剪映正式交付 | 三线 `jy status` / `submit r01` / 防重复提交 / `draft_*` 静态核对 / 看板与统计 / `get_jianying_state` 前后 / `summary.tsv` |
-| `logs/phase6_fix/` | 事后 confirm-switch 死锁修复 | T01 试片 `confirm-switch r01` 实机日志、修复前后 `get_jianying_state`、修复后 274 项全量单测输出（详见 [修复说明](../剪映confirm-switch死锁修复_20261223.md)） |
+| `logs/phase6_fix/` | 事后 confirm-switch 死锁修复（8 份） | T01 试片 `confirm-switch r01` 实机日志、修复前后 `get_jianying_state`、`state_compare.json`、273/274 项全量单测、`jy_flow_fix.patch`、`cmd_summary.tsv`（详见 [修复说明](../剪映confirm-switch死锁修复_20261223.md) 与 [执行全过程日志](../执行全过程日志_20261223_剪映confirm-switch修复.md)） |
 | `logs/git_status_final.log` | 收尾 | 复测结束时的 `git status -sb` 原文 |
 | `scripts/` | 过程脚本快照 | 8 个脚本：隔离副本、编译探针、路径核对、音频证据、A/B 实验、逐镜快照、A/B 证据提取、草稿核对 |
 | `reports/角色对照/` | 角色逐镜目视 | 6 张逐秒时间线拼图、2 张头部放大、3 张参考帧候选、`cast_review_wx44tpm1/`（角色复核.md、review.json、4 张 sheet）、`ab/`（A/B 各 2 张候选 + 工作流 JSON + 拼图 + `ab_evidence.json`）、`ab_variables.json`、`lab_jobs_*_after.json` |
@@ -38,6 +40,10 @@
 - `logs/phase5/jy_state_before.log` / `jy_state_after.log` → 剪映客户端始终停在用户历史草稿 `E4A596BD…`，`error` 由 `project_switch_cancelled` 变为 `close_current_project_first`。
 - `logs/phase5/draft_check.log` → 三份独立草稿的 fps / 画幅 / 时长 / 轨道 / 素材静态核对（missing=0）。
 - `logs/phase6_fix/T01_confirm_switch_r01.log` → 事后修复 `cmd_confirm_switch` 后，首次实机发起 `open_project` 的原始回执（剪映返回「已取消关闭当前草稿」）。
+- `logs/phase6_fix/jy_flow_fix.patch` + `state_compare.json` + `cmd_summary.tsv` → 代码改动原文、修复前后字段对比（唯一变化 `error`）、8 条命令账本。
+- `logs/phase6_fix/unittest_mid_273.log` / `unittest_final.log` → 单测 271（复测基线）→ 273 → 274 的演进证据。
 
 本轮**无剪映正式 MP4**，`07_交付`、`verified_export.json`、`delivery.json` 均不存在；
 未切换用户草稿、未代签 Gate 3、未自动发布、未扩大批次。
+事后修复只解除 `cmd_confirm_switch` 的代码死锁，剪映「保存并关闭当前草稿」的 GUI 确认仍需用户处理，
+故上述「无正式 MP4」结论不变；四态判定与完整时间线见 [执行全过程日志](../执行全过程日志_20261223_剪映confirm-switch修复.md)。
