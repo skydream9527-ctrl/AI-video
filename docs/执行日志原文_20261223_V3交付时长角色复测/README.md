@@ -23,6 +23,7 @@
 | `logs/phase3/` | 企划时长控制 | `status`/`stats`/`compile`/`resume edit`/`jy prepare` 输出、T01 编译签名探针与安全恢复、`path_check.log`、`summary.tsv` |
 | `logs/phase4/` | 角色一致性 | `cast_review.log`、`audio_evidence.log`、A/B 两组 compile + firstframe 日志、`lab_init`/`lab_switch_b`/`lab_jobs_*`/`ab_evidence`、`ab_summary.tsv` |
 | `logs/phase5/` | 剪映正式交付 | 三线 `jy status` / `submit r01` / 防重复提交 / `draft_*` 静态核对 / 看板与统计 / `get_jianying_state` 前后 / `summary.tsv` |
+| `logs/phase6_fix/` | 事后 confirm-switch 死锁修复 | T01 试片 `confirm-switch r01` 实机日志、修复前后 `get_jianying_state`、修复后 274 项全量单测输出（详见 [修复说明](../剪映confirm-switch死锁修复_20261223.md)） |
 | `logs/git_status_final.log` | 收尾 | 复测结束时的 `git status -sb` 原文 |
 | `scripts/` | 过程脚本快照 | 8 个脚本：隔离副本、编译探针、路径核对、音频证据、A/B 实验、逐镜快照、A/B 证据提取、草稿核对 |
 | `reports/角色对照/` | 角色逐镜目视 | 6 张逐秒时间线拼图、2 张头部放大、3 张参考帧候选、`cast_review_wx44tpm1/`（角色复核.md、review.json、4 张 sheet）、`ab/`（A/B 各 2 张候选 + 工作流 JSON + 拼图 + `ab_evidence.json`）、`ab_variables.json`、`lab_jobs_*_after.json` |
@@ -36,6 +37,7 @@
 - `logs/phase5/T01_submit_r01.log`、`02.log`、`03.log` → 三条线 `next=confirm_switch` 与防重复提交（重复 submit 1s 返回同一 `confirm_switch`）。
 - `logs/phase5/jy_state_before.log` / `jy_state_after.log` → 剪映客户端始终停在用户历史草稿 `E4A596BD…`，`error` 由 `project_switch_cancelled` 变为 `close_current_project_first`。
 - `logs/phase5/draft_check.log` → 三份独立草稿的 fps / 画幅 / 时长 / 轨道 / 素材静态核对（missing=0）。
+- `logs/phase6_fix/T01_confirm_switch_r01.log` → 事后修复 `cmd_confirm_switch` 后，首次实机发起 `open_project` 的原始回执（剪映返回「已取消关闭当前草稿」）。
 
 本轮**无剪映正式 MP4**，`07_交付`、`verified_export.json`、`delivery.json` 均不存在；
 未切换用户草稿、未代签 Gate 3、未自动发布、未扩大批次。

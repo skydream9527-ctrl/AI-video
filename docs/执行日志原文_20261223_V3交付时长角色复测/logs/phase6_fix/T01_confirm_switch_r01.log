@@ -1,0 +1,9 @@
+[jy_flow] 用户已确认切换草稿 → open_project（目标工程 1A6BA342-FAFE-4FE8-83F9-04010D07112C；客户端残留 error=close_current_project_first，按 resumeAction 重试）
+[jy_flow] 草稿切换未完成（error=已取消关闭当前草稿，未切换草稿或开始预览。，当前工程=E4A596BD-9418-446E-AF94-6907183641C7，目标=1A6BA342-FAFE-4FE8-83F9-04010D07112C）；待确认记录已保留，请在剪映里核对并打开目标工程后重试 confirm-switch
+{
+  "exit_code": 3,
+  "waiting": "confirm_switch",
+  "round": "r01",
+  "target_project": "1A6BA342-FAFE-4FE8-83F9-04010D07112C",
+  "from_project": "E4A596BD-9418-446E-AF94-6907183641C7"
+}

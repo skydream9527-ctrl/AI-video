@@ -322,6 +322,19 @@ def _current_project(state: dict) -> str | None:
     return project or draft
 
 
+# 客户端 /editor/state 的 error 是「上一次」打开/切换尝试的残留码，不代表本次结果。
+# 服务端 server.mjs 的 openFailure()：close_current_project_first 会转成 project_switch_required
+# 并给出 resumeAction=open_project(confirmed=true, switchFromProjectId=...)；
+# 用户在剪映保存确认框点取消则残留 project_switch_cancelled。
+# 把这两类残留码当成不可恢复错误，会让 confirm-switch 永远不发起 open_project，
+# 于是 confirm_switch 死锁（2026-12-23 实机复现）。
+SWITCH_RESIDUAL_ERRORS = frozenset({"", "project_switch_cancelled", "close_current_project_first"})
+
+
+def _residual(error) -> bool:
+    return error is None or (isinstance(error, str) and error in SWITCH_RESIDUAL_ERRORS)
+
+
 def cmd_confirm_switch(req: dict, a: argparse.Namespace) -> None:
     """仅在用户已明确确认切换草稿后运行：按回执 resumeAction 打开本工程，再把本轮作为续轮提交。"""
     session = load_session(req)
@@ -344,18 +357,35 @@ def cmd_confirm_switch(req: dict, a: argparse.Namespace) -> None:
     state = call("get_jianying_state", {"kind": KIND}, timeout=90)
     current = _current_project(state)
     opened = {}
-    if current != target and source and current == source and state.get("error") in (
-        None, "", "project_switch_cancelled"
-    ):
-        args.update(kind=KIND, projectId=target, confirmed=True, switchFromProjectId=source)
-        print(f"[jy_flow] 用户已确认切换草稿 → open_project（目标工程 {target}）", flush=True)
-        opened = follow(call("open_project", args, timeout=240), a.timeout)
-        state = call("get_jianying_state", {"kind": KIND}, timeout=90)
-        current = _current_project(state)
-    error = state.get("error") or opened.get("error")
-    if (error or current != target or opened.get("status") in {"cancelled", "error", "failed"}
+    did_open = False
+    if current != target and _residual(state.get("error")):
+        if source and current == source:
+            # 仍停在已授权的原草稿：按 resumeAction 让剪映走自己的保存/关闭流程。
+            args.update(kind=KIND, projectId=target, confirmed=True, switchFromProjectId=source)
+            print(f"[jy_flow] 用户已确认切换草稿 → open_project（目标工程 {target}；"
+                  f"客户端残留 error={state.get('error') or '-'}，按 resumeAction 重试）", flush=True)
+            opened = follow(call("open_project", args, timeout=240), a.timeout)
+            did_open = True
+        elif current is None and state.get("ready") is False:
+            # 用户已按提示手动关闭当前草稿：无需 confirmed/switchFromProjectId，
+            # 普通 open_project 即可，不会关闭任何其他工程。
+            plain = {"kind": KIND, "projectId": target}
+            if session.get("hostConversationId"):
+                plain["hostConversationId"] = session["hostConversationId"]
+            print(f"[jy_flow] 当前无打开的草稿 → open_project（目标工程 {target}）", flush=True)
+            opened = follow(call("open_project", plain, timeout=240), a.timeout)
+            did_open = True
+        if did_open:
+            state = call("get_jianying_state", {"kind": KIND}, timeout=90)
+            current = _current_project(state)
+    # 切换是否成功以「当前工程 == 目标 + ready」为准；state.error 只是客户端残留字段。
+    # 只有非残留（未知/致命）错误才阻断，避免切换已成功却被旧 error 误判为失败。
+    err_open, err_state = opened.get("error"), state.get("error")
+    fatal = (None if _residual(err_open) else err_open) or (None if _residual(err_state) else err_state)
+    if (fatal or current != target or opened.get("status") in {"cancelled", "error", "failed"}
             or code_of(opened) == "project_switch_cancelled" or state.get("ready") is False):
-        print(f"[jy_flow] 草稿切换未完成（error={error or '-'}，当前工程={current}，目标={target}）；"
+        print(f"[jy_flow] 草稿切换未完成（error={fatal or err_state or err_open or '-'}，"
+              f"当前工程={current}，目标={target}）；"
               "待确认记录已保留，请在剪映里核对并打开目标工程后重试 confirm-switch", flush=True)
         sys.exit(3)
     remember(session, opened)

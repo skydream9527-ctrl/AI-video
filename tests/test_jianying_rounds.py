@@ -206,12 +206,16 @@ class ConfirmSwitchTest(unittest.TestCase):
         jy_flow.save_session(req, session)
         return req
 
-    def _run(self, req, state):
+    def _run(self, req, state, arglog=None):
         calls = []
+        states = list(state) if isinstance(state, (list, tuple)) else [state]
+        replies = iter(states)
 
         def fake(tool, args, timeout=180):
             calls.append(tool)
-            return {"status": "completed"} if tool == "open_project" else state
+            if arglog is not None:
+                arglog.append((tool, dict(args)))
+            return {"status": "completed"} if tool == "open_project" else next(replies, states[-1])
 
         args = type("A", (), {"timeout": 10})()
         with (
@@ -238,6 +242,50 @@ class ConfirmSwitchTest(unittest.TestCase):
             self.assertNotIn("projectId", saved)
             self.assertEqual(saved["tasks"], [])
             finish.assert_not_called()
+
+    def test_close_current_project_first_residual_retries_open_project(self):
+        """2026-12-23 实机：客户端残留 close_current_project_first，confirm-switch 仍须按 resumeAction 切换。"""
+        with tempfile.TemporaryDirectory() as tmp:
+            req = self._setup(tmp)
+            arglog = []
+            before = {"projectId": "OLD", "error": "close_current_project_first"}
+            after = {"projectId": "NEW", "ready": True}
+            code, calls, saved, finish = self._run(req, [before, after], arglog)
+            self.assertEqual(code, 0)
+            self.assertEqual(calls, ["get_jianying_state", "open_project", "get_jianying_state"])
+            opened = dict(arglog[1][1])
+            self.assertEqual(opened["kind"], "editor")
+            self.assertEqual(opened["projectId"], "NEW")
+            self.assertEqual(opened["switchFromProjectId"], "OLD")
+            self.assertTrue(opened["confirmed"])
+            self.assertEqual(saved["projectId"], "NEW")
+            self.assertNotIn("pending_switch", saved)
+            finish.assert_called_once()
+
+    def test_residual_error_after_manual_switch_does_not_block(self):
+        """用户已在剪映手动切到目标工程，残留 error 不该让 confirm-switch 永远失败。"""
+        for residual in ("close_current_project_first", "project_switch_cancelled"):
+            with self.subTest(residual=residual), tempfile.TemporaryDirectory() as tmp:
+                req = self._setup(tmp)
+                code, calls, saved, _ = self._run(
+                    req, {"projectId": "NEW", "ready": True, "error": residual})
+                self.assertEqual(code, 0)
+                self.assertEqual(calls, ["get_jianying_state"])
+                self.assertEqual(saved["projectId"], "NEW")
+
+    def test_manually_closed_draft_reopens_target_without_switch_args(self):
+        """用户按提示手动关闭当前草稿后，普通 open_project 即可，不会误关其他工程。"""
+        with tempfile.TemporaryDirectory() as tmp:
+            req = self._setup(tmp)
+            arglog = []
+            code, calls, saved, finish = self._run(
+                req, [{"ready": False, "error": ""}, {"projectId": "NEW", "ready": True}], arglog)
+            self.assertEqual(code, 0)
+            self.assertEqual(calls, ["get_jianying_state", "open_project", "get_jianying_state"])
+            opened = dict(arglog[1][1])
+            self.assertEqual(opened, {"kind": "editor", "projectId": "NEW", "hostConversationId": "H1"})
+            self.assertEqual(saved["projectId"], "NEW")
+            finish.assert_called_once()
 
     def test_successful_switch_binds_target_project(self):
         with tempfile.TemporaryDirectory() as tmp:
