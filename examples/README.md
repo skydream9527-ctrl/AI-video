@@ -1,6 +1,7 @@
 # 只读示例
 
 - [精简单集](episode-v2.json) 和 [角色](cast-character.json) 展示字段，使用前替换角色引用、门店事实和参考图路径。
+- [顺风顺水首批 4 条分镜](v3test20_batch1/README.md)与[预检导入脚本](prepare_v3test20_batch1.py)仅适用 `v3test20`。默认在临时目录预演，`--apply` 要求试片已放行且目标为空剧本。见 [Windows 操作步骤](../Windows执行提示词_20261224_首批四条.md)。
 - [单条候选创意](idea.json) 可放入 creative_pool.json 的 ideas 数组。按目标条数补足不同创意。
 - [灵感与素材库](../library/README.md) 首批含 45 条跨行业灵感。用 [Grok 批次示例](grok_batch.json) 预览新投稿，改写后再写入战役候选池。
 
