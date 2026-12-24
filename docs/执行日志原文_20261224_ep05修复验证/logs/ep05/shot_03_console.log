@@ -1,0 +1,11 @@
+[run-project] 提示: [R-H3-06] shot_02: 只有一句短台词，H3 可能复读或补念。请复核 h3_action 的台词前后动作，出片后核对实际听写
+[run-project] 提示: [R-H3-06] shot_03: 只有一句短台词，H3 可能复读或补念。请复核 h3_action 的台词前后动作，出片后核对实际听写
+[run-project] shots.json 校验通过（2 条提示）
+[run-project] shot_03 第 1 次生成，seed 20262506
+[run] 已提交 prompt_id=6190a673-d7e2-4c10-849a-faecb83a3efc
+[run] 状态: success
+[run] 产物: <ROOT>\pipeline\_work\ep05fix_os217xnj\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\04_切片视频\shot_03_00047_.mp4 (1865924 bytes)
+[run-project]   1.84–5.44  再待一会儿。
+[speedup] shot_03.mp4 -> fast_03.mp4  factor=1.215  2352271 bytes
+[run-project] 已变速并听写 <ROOT>\pipeline\_work\ep05fix_os217xnj\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\04_切片视频\fast\fast_03.mp4
+[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py <ROOT>\pipeline\_work\ep05fix_os217xnj\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\05_ComfyUI工作流\shots.json

@@ -1,0 +1,33 @@
+{
+  "clip": "<ROOT>\\pipeline\\_work\\ep05fix_os217xnj\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒\\04_切片视频\\fast\\fast_02.mp4",
+  "clip_sha": "5f00fb0c5a20cff168ca3ae40bd1e588e8a6587615a6131e2e115c3ee34a9114",
+  "model": "small",
+  "segments": [
+    {
+      "start": 2.93,
+      "end": 4.93,
+      "text": "这里不用说话。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "这里不用说话"
+  ],
+  "matches": [
+    {
+      "line": "这里不用说话",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 2.93,
+      "end": 4.93
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 8.333
+}

@@ -1,0 +1,25 @@
+{
+ "id": "ep_05",
+ "title": "灯光落在床上的那一秒",
+ "pilot": true,
+ "template": "ambient_showcase",
+ "dir": "<ROOT>\\pipeline\\_work\\recheck_3egu1x5k\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒",
+ "episode_json": true,
+ "compiled": true,
+ "shots": 3,
+ "first_frames": "3/3",
+ "h3_pass": "2/3",
+ "fast_pass": "2/3",
+ "jianying_ready": false,
+ "delivered": false,
+ "delivery": "pending",
+ "attempts": 12,
+ "batch": 0,
+ "failed_shots": {
+  "shot_03": "连续两次多出人声，单句后静默 7.53s。请在 episode.json 调整 dialogue_timing 或补一句自然回应，重新编译后仅重跑该镜"
+ },
+ "error": "[run-project] 1 个镜头未完成，其余已完成：\n  - shot_03: 连续两次多出人声，单句后静默 7.53s。请在 episode.json 调整 dialogue_timing 或补一句自然回应，重新编译后仅重跑该镜\n处理后用 --only shot_03 重跑",
+ "next_actions": [
+  "repair"
+ ]
+}

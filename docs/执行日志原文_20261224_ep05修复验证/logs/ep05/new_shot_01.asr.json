@@ -1,0 +1,42 @@
+{
+  "clip": "<ROOT>\\pipeline\\_work\\ep05fix_os217xnj\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒\\04_切片视频\\shot_01.mp4",
+  "clip_sha": "d856d458f6297da595616c3c2ff70e9e747b1a04a0cfbaefa4cf4098b64ce626",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.34,
+      "end": 5.64,
+      "text": "先躺一会儿 这灯真暖"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "先躺一会儿",
+    "这灯真暖"
+  ],
+  "matches": [
+    {
+      "line": "先躺一会儿",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.34,
+      "end": 3.284
+    },
+    {
+      "line": "这灯真暖",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 3.284,
+      "end": 5.64
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125
+}

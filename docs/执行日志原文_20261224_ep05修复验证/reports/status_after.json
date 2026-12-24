@@ -1,0 +1,22 @@
+{
+ "id": "ep_05",
+ "title": "灯光落在床上的那一秒",
+ "pilot": true,
+ "template": "ambient_showcase",
+ "dir": "<ROOT>\\pipeline\\_work\\ep05fix_os217xnj\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒",
+ "episode_json": true,
+ "compiled": true,
+ "shots": 3,
+ "first_frames": "3/3",
+ "h3_pass": "3/3",
+ "fast_pass": "3/3",
+ "jianying_ready": false,
+ "delivered": false,
+ "delivery": "pending",
+ "attempts": 3,
+ "batch": 0,
+ "failed_shots": {},
+ "next_actions": [
+  "edit"
+ ]
+}
