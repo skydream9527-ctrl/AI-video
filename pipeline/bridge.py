@@ -423,8 +423,15 @@ class _RunContext:
     logger: runlog.RunLogger
 
 
-def _fail_action(result: dict, boosted: bool) -> tuple[str, bool]:
+def _uses_boost(book: dict, shot: dict) -> bool:
+    """静默强约束是一串禁令，只用于旧格式；官方格式不拼接，账本里旧的标记也不算数。"""
+    return not shot.get("h3_prompt") and ledger.is_boosted(book, shot["id"])
+
+
+def _fail_action(result: dict, boosted: bool, official: bool = False) -> tuple[str, bool]:
     """按质检失败原因决定重出策略，返回 (说明, 是否要追加静默强约束)；不改任何入参。"""
+    if result.get("extra") and official:
+        return "多出人声 → 换 seed；若再失败请调整 h3_action 中台词前后的动作", False
     if result.get("extra"):
         if not boosted:
             return "多出人声 → 追加静默强约束（记在 state.json）并换 seed", True
@@ -435,15 +442,15 @@ def _fail_action(result: dict, boosted: bool) -> tuple[str, bool]:
 def _effective_shot(shot: dict, seed: int, boosted: bool) -> dict:
     """本次实际送进工作流的镜头 = 编译产物 + 账本里的 seed / 静默加强；shots.json 原样不动。"""
     audio = shot["audio_prompt"]
-    if boosted and qa_shot.SILENCE_BOOST not in audio:
+    if boosted and not shot.get("h3_prompt") and qa_shot.SILENCE_BOOST not in audio:
         audio = audio.rstrip() + "\n" + qa_shot.SILENCE_BOOST
     return {**shot, "seed": int(seed), "audio_prompt": audio}
 
 
 def _input_sha(shot: dict, spec: dict, frame_sha: str | None) -> str:
     """同 seed 同输入必然出同一条片；输入指纹 = 提示词 + 时长 + 规格 + 首帧内容。"""
-    fields = {k: shot.get(k) for k in ("kf_prompt", "motion_prompt", "audio_prompt",
-                                       "seconds", "frames")}
+    prompts = ("h3_prompt",) if shot.get("h3_prompt") else ("kf_prompt", "motion_prompt", "audio_prompt")
+    fields = {k: shot.get(k) for k in (*prompts, "seconds", "frames")}
     return ledger.text_sha(json.dumps(fields, ensure_ascii=False, sort_keys=True),
                            json.dumps(spec, ensure_ascii=False, sort_keys=True),
                            frame_sha or "")
@@ -575,7 +582,7 @@ def _run_project_impl(path: Path, out_dir: str | None, timeout: int, i2v: bool,
         print(f"[run-project] 老项目兼容：已从 subtitle[].text 回填 lines: {migrated}", flush=True)
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    errors, warnings = check_shots(data, i2v)
+    errors, warnings = check_shots(data, i2v, only=only)
     report(errors, warnings, "[run-project]")
     if errors:
         raise SystemExit("[run-project] shots.json 校验未通过，已停止；"
@@ -642,16 +649,24 @@ def _generate_shot(ctx: _RunContext, shot: dict, book: dict) -> tuple[dict, str 
         return book, None
     key = generation_key(ctx.project, shot, ctx.spec, ctx.i2v)
     tail = long_silent_tail(shot, ctx.spec)
+    official = bool(shot.get("h3_prompt"))
     pending = _workflow_path(ctx, sid).with_suffix(".pending.json")
+
+    def pause_reason() -> str | None:
+        # 新格式按实际生成输入与两次听写判停，剪辑预演的时间调整不能解除暂停。
+        if not (official or tail) or ctx.force or pending.exists() or not _repeated_extra_voice(book, sid, key):
+            return None
+        detail = "同一 H3 输入连续两次多出人声" if official else f"连续两次多出人声，单句后静默 {tail:.2f}s"
+        field = "h3_action 中台词前后的动作" if official else "dialogue_timing"
+        return f"{detail}。请在 episode.json 调整 {field}，重新编译后仅重跑该镜"
+
+    if error := pause_reason():
+        return _save(ctx, ledger.mark_failed(book, sid, error)), error
     for attempt in range(ctx.retry + 1):
-        if tail and not ctx.force and not pending.exists() and _repeated_extra_voice(book, sid, key):
-            error = (f"连续两次多出人声，单句后静默 {tail:.2f}s。请在 episode.json 调整 dialogue_timing "
-                     "或补一句自然回应，重新编译后仅重跑该镜")
-            return _save(ctx, ledger.mark_failed(book, sid, error)), error
         denied = production_guard.check(ctx.project, book, sid, key)
         if denied:
             return _save(ctx, ledger.mark_failed(book, sid, denied)), denied
-        boosted = ledger.is_boosted(book, sid)
+        boosted = _uses_boost(book, shot)
         if tail and not boosted and not pending.exists():
             # 已提交任务必须保留原 input_sha，断线续跑时才可复用 prompt_id。
             book = _save(ctx, ledger.set_boost(book, sid))
@@ -673,8 +688,11 @@ def _generate_shot(ctx: _RunContext, shot: dict, book: dict) -> tuple[dict, str 
             return _save(ctx, ledger.mark_failed(book, sid, "未质检")), "未质检"
         for r in result["reasons"]:
             print(f"[run-project] {sid} 不通过：{r}", flush=True)
+        # 即使分两次用 --retry 0 运行，也在第二次失败时明确提示暂停。
+        if error := pause_reason():
+            return _save(ctx, ledger.mark_failed(book, sid, error)), error
         if attempt < ctx.retry:
-            action, boost = _fail_action(result, boosted)
+            action, boost = _fail_action(result, boosted, official)
             book = ledger.set_boost(book, sid) if boost else book
             print(f"[run-project] {sid} {action}", flush=True)
         _save(ctx, book)
@@ -712,8 +730,8 @@ def _reuse_existing(ctx: _RunContext, shot: dict, book: dict) -> tuple[dict, boo
     if int(shot["seed"]) not in ledger.tried_seeds(h3):
         book = ledger.record_attempt(book, sid, seed=shot["seed"], input_sha="",
                                      verdict="fail", reasons=rejudged.get("reasons") or [],
-                                     run=ctx.logger.run_dir.name, boost=ledger.is_boosted(book, sid))
-    action, boost = _fail_action(rejudged, ledger.is_boosted(book, sid))
+                                     run=ctx.logger.run_dir.name, boost=_uses_boost(book, shot))
+    action, boost = _fail_action(rejudged, _uses_boost(book, shot), bool(shot.get("h3_prompt")))
     book = ledger.set_boost(book, sid) if boost else book
     print(f"[run-project] {sid} 旧片重判仍不通过（{'；'.join(rejudged['reasons'])}）；{action}",
           flush=True)

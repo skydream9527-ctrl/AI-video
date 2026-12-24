@@ -47,6 +47,7 @@ pipeline/
   flow.py              # 单条视频九阶段框架：init [--store 门店]/ingest/status（--store 写 project.json + episode.json 骨架）
   runlog.py            # 结构化运行记录：run-project 自动落 run.json + console.log（机器ID/GPU/commit/逐段verdict）
   ffmpeg_path.py       # ffmpeg 统一探测与时长读取（所有本地脚本共用，消除硬编码）
+  h3_prompt.py         # 镜头写了 h3_action 时，编译成 MiniMax 官方首帧生视频格式（R-H3-07）
   build_workflows.py   # shots.json -> H3 ComfyUI API 工作流（T2V / I2V，全项目唯一入口，生成前自动校验）
   check_shots.py       # shots.json 校验：帧数网格、变速倍率 [1.0, 2.0]、模板化门头校验、事实边界禁词、人物描述逐字一致、字幕文本与语音锚点
   preflight.py         # 脚本/分镜阶段剪映可剪辑性预检（只读、不出片）：字幕两行/锚点/镜头数 + 预演 4 轮需求、尾卡与 BGM 时长、目标总长

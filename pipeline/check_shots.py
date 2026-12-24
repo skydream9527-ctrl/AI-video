@@ -86,10 +86,14 @@ def _shot_seconds(spec: dict) -> float:
     return 0.0
 
 
-def long_silent_tail(shot: dict, spec: dict) -> float:
-    """WIN-4090D 两条试片中，5–6 字单句后约 7.5s 空白反复触发补念。"""
+def short_single_line(shot: dict) -> bool:
     lines = shot.get("lines") or []
-    if shot.get("no_dialogue") or len(lines) != 1 or not 1 <= speech_chars(str(lines[0])) <= 6:
+    return not shot.get("no_dialogue") and len(lines) == 1 and 1 <= speech_chars(str(lines[0])) <= 6
+
+
+def long_silent_tail(shot: dict, spec: dict) -> float:
+    """仅旧格式把时间锚点送进 H3。新格式的 audio_prompt 只用于剪辑预演。"""
+    if shot.get("h3_prompt") or not short_single_line(shot):
         return 0.0
     anchors = _anchors(shot.get("audio_prompt"))
     if len(anchors) != 1 or not 0 <= anchors[0][0] < anchors[0][1]:
@@ -299,7 +303,8 @@ def check_av_cast(data: dict) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
-def check(data: dict, i2v: bool = False, need_speedup: bool = True) -> tuple[list[str], list[str]]:
+def check(data: dict, i2v: bool = False, need_speedup: bool = True,
+          *, only: list[str] | None = None) -> tuple[list[str], list[str]]:
     """need_speedup=False 时用于只生成工作流、不做变速的场合（如老项目）。"""
     errors: list[str] = []
     warnings: list[str] = []
@@ -389,8 +394,11 @@ def check(data: dict, i2v: bool = False, need_speedup: bool = True) -> tuple[lis
         if characters and kf and present == 0 and shot.get("cast_ids") != []:
             errors.append(f"{sid}: kf_prompt 没有包含任何 characters 描述（人物会变样）")
 
-        if i2v and not str(shot.get("first_frame") or "").strip():
-            errors.append(f"{sid}: 缺少 first_frame，无法生成 I2V 工作流")
+        if not only or sid in only:
+            if shot.get("h3_prompt") and not i2v:
+                errors.append(f"{sid}: h3_prompt 引用了首帧，请使用 --i2v")
+            if i2v and not str(shot.get("first_frame") or "").strip():
+                errors.append(f"{sid}: 缺少 first_frame，无法生成 I2V 工作流")
 
         for line in shot.get("lines") or []:
             line_str = str(line)

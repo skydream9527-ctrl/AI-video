@@ -17,14 +17,13 @@ import json
 from pathlib import Path
 
 from check_shots import check, report
+from rules import total_prompt
 
 
 def build(shot: dict, spec: dict, i2v: bool) -> dict:
-    prompt = "\n\n".join([
-        shot["kf_prompt"].strip(),
-        shot["motion_prompt"].strip(),
-        shot["audio_prompt"].strip(),
-    ])
+    if shot.get("h3_prompt") and not i2v:
+        raise SystemExit(f"[build] {shot['id']} 的 h3_prompt 需要首帧，请使用 --i2v")
+    prompt = total_prompt(shot)
     unet, clip = spec["diffusion_model"], spec["text_encoder"]
     vvae, avae, lora = spec["video_vae"], spec["audio_vae"], spec["turbo_lora"]
     w, h, length = spec["width"], spec["height"], spec["frames"]
@@ -60,7 +59,7 @@ def build(shot: dict, spec: dict, i2v: bool) -> dict:
             "format": "auto", "codec": "auto"}},
     }
     if i2v:
-        if not shot.get("first_frame"):
+        if not str(shot.get("first_frame") or "").strip():
             raise SystemExit(f"[build] {shot['id']} 缺少 first_frame 字段，无法生成 I2V 工作流")
         wf["16"] = {"class_type": "LoadImage", "inputs": {"image": shot["first_frame"]}}
         h3_inputs["first_frame"] = ["16", 0]
@@ -104,7 +103,7 @@ def main() -> None:
     if spec["frames"] % 17 != 5:
         raise SystemExit(f"frames 必须落在 17k+5 网格，当前 {spec['frames']}")
 
-    errors, warnings = check(data, i2v=a.i2v, need_speedup=False)
+    errors, warnings = check(data, i2v=a.i2v, need_speedup=False, only=a.only)
     report(errors, warnings, "[build]")
     if errors:
         raise SystemExit("[build] shots.json 校验未通过，已停止；修正后重跑")

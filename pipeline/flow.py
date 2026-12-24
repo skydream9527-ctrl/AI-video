@@ -35,6 +35,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+import qa_shot
+import state as ledger
 from campaign_common import episode_skeleton
 from store_locator import write_project_file
 
@@ -382,6 +384,49 @@ def _generic_stage(stage_id: str, root: Path) -> tuple[str, str, list[str]]:
     return "done", f"检测到 {len(all_files)} 个相关文件", shown
 
 
+def generation_book(root: Path, data: dict) -> dict | None:
+    """没有编译指纹和运行账本的老项目才允许回退到历史证据。"""
+    path = root / ledger.STATE_NAME
+    if not path.is_file() and "compiled_from" not in data:
+        return None
+    return ledger.load(path, data.get("episode_id") or root.name)
+
+
+def shot_progress(root: Path, data: dict, book: dict, idx: int, *, reports_only: bool = False) -> tuple[bool, bool]:
+    """变速通过必须以当前源片通过为前提，不能拿上轮的 fast 听写补足本轮失败镜。"""
+    import bridge
+
+    shot = data["shots"][idx - 1]
+    sid = shot.get("id") or f"shot_{idx:02d}"
+    qa_dir = root / "03_分镜/qa"
+    fast_name = f"fast_{idx:02d}"
+
+    def matches(clip: Path, digest: str | None) -> bool:
+        receipt = _load_json(qa_dir / f"{clip.stem}.asr.json")
+        if not digest or not isinstance(receipt, dict) or receipt.get("clip_sha") != digest:
+            return False
+        # Git 不含 MP4，整集仅有报告时交叉核对账本与听写。本机有片时必须核对文件。
+        if reports_only:
+            return qa_shot.matches_shot(receipt, shot)
+        return qa_shot.accepted(receipt, shot, clip)
+
+    clips = root / "04_切片视频"
+    row = book["shots"].get(sid, {})
+    h3, speed = row.get("h3", {}), row.get("speed", {})
+    digest = h3.get("clip_sha")
+    if (h3.get("status") != "passed" or not h3.get("generation_key")
+            or "seed" not in shot or "spec" not in data):
+        return False, False
+    key = bridge.generation_key(root, shot, data["spec"], bool(shot.get("first_frame")))
+    if key != h3["generation_key"] or not matches(clips / f"{sid}.mp4", digest):
+        return False, False
+    fast = clips / "fast" / f"{fast_name}.mp4"
+    factor = data.get("speedup", {}).get("factor")
+    return True, (speed.get("asr") == "pass" and speed.get("dst") == fast.name
+                  and factor is not None and ledger.speed_fresh(book, sid, factor, digest, shot.get("subtitle_mask"))
+                  and matches(fast, speed.get("dst_sha")))
+
+
 def _generate_status(root: Path) -> tuple[str, str, list[str]]:
     shots_path = root / "05_ComfyUI工作流" / "shots.json"
     data = _load_json(shots_path)
@@ -389,6 +434,7 @@ def _generate_status(root: Path) -> tuple[str, str, list[str]]:
         return "missing", "缺少 shots.json 或 shots 为空", []
 
     shots = data["shots"]
+    book = generation_book(root, data)
     qa_dir = root / "03_分镜" / "qa"
     clip_dir = root / "04_切片视频"
     fast_dir = clip_dir / "fast"
@@ -399,15 +445,16 @@ def _generate_status(root: Path) -> tuple[str, str, list[str]]:
     for index, shot in enumerate(shots, 1):
         sid = str(shot.get("id") or f"shot_{index:02d}")
         clip = clip_dir / f"{sid}.mp4"
-        qa_file = qa_dir / f"{sid}.asr.json"
-        if clip.is_file() and _qa_pass(qa_file):
+        if book is None:
+            source_ok = clip.is_file() and _qa_pass(qa_dir / f"{sid}.asr.json")
+            fast = fast_dir / f"fast_{index:02d}.mp4"
+            fast_ok = source_ok and fast.is_file() and _qa_pass(qa_dir / f"{fast.stem}.asr.json")
+        else:
+            source_ok, fast_ok = shot_progress(root, data, book, index)
+        if source_ok:
             source_pass += 1
             outputs.append(_rel(clip, root))
-
-        fast = fast_dir / f"fast_{index:02d}.mp4"
-        fast_qa = qa_dir / f"fast_{index:02d}.asr.json"
-        if fast.is_file() and _qa_pass(fast_qa):
-            fast_pass += 1
+        fast_pass += fast_ok
 
     total = len(shots)
     summary = f"源片质检通过 {source_pass}/{total}；变速片质检通过 {fast_pass}/{total}"

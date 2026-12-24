@@ -55,6 +55,7 @@ def check(root, book, sid, key):
 
 def guidance(message):
     for issue, action in (
+        ("h3_action", "检查实际听写，调整 episode.json 中 h3_action 的台词前后动作，重编译后仅重跑该镜"),
         ("单句后静默", "调整 episode.json 中的台词锚点或补自然短句，重编译并仅重跑该镜"),
         ("多出人声", "检查重复台词和静默"),
         ("缺句", "缩短对白并调整时间"),

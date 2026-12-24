@@ -13,6 +13,7 @@ import json
 from pathlib import Path
 
 import duration
+import h3_prompt
 import script_v2
 import overrides
 import provenance
@@ -216,6 +217,8 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
     if str(sh.get("audio_prompt") or "").strip():
         audio_prompt = str(sh["audio_prompt"]).strip()
     audio_prompt = overrides.apply_audio(audio_prompt, ovs)
+    official = (h3_prompt.compose(timed, shot_cids, char_map, [ov["field"] for ov in ovs], where)
+                if "h3_action" in sh else "")
 
     mode = str(sh.get("first_frame_mode") or "comfy_i2i").strip().lower()
     if mode not in FIRST_FRAME_MODES:
@@ -278,6 +281,7 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
         "kf_prompt": kf_prompt,
         "motion_prompt": motion_prompt,
         "audio_prompt": audio_prompt,
+        **({"h3_prompt": official} if official else {}),
         **({"subtitle_mask": subtitle_mask} if subtitle_mask else {}),
         **({"overrides": overrides.summary(ovs)} if ovs else {}),
     }

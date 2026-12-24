@@ -61,7 +61,9 @@ class Rule:
 # ---------- 公共小工具 ----------
 
 def total_prompt(shot: dict) -> str:
-    """与 build_workflows.build 拼装 H3 prompt 的方式一致：kf + motion + audio。"""
+    """实际送进 H3 的提示词，build_workflows.build 也用它：有官方格式用官方格式，否则 kf + motion + audio。"""
+    if shot.get("h3_prompt"):
+        return shot["h3_prompt"]
     return "\n\n".join(str(shot.get(k) or "").strip() for k in ("kf_prompt", "motion_prompt", "audio_prompt"))
 
 
@@ -198,10 +200,14 @@ def _shots_gap_problems(data: dict) -> list[str]:
 
 
 def _check_silent_tail(data: dict) -> list[str]:
-    from check_shots import long_silent_tail
+    from check_shots import long_silent_tail, short_single_line
 
     issues = []
     for shot in data.get("shots") or []:
+        if shot.get("h3_prompt") and short_single_line(shot):
+            issues.append(f"[R-H3-06] {shot.get('id')}: 只有一句短台词，H3 可能复读或补念。"
+                          "请复核 h3_action 的台词前后动作，出片后核对实际听写")
+            continue
         tail = long_silent_tail(shot, data.get("spec") or {})
         if tail:
             issues.append(f"[R-H3-06] {shot.get('id')}: 单句后静默 {tail:.2f}s，H3 容易复读或补念。"
@@ -209,17 +215,32 @@ def _check_silent_tail(data: dict) -> list[str]:
     return issues
 
 
+def _check_official_prompt(data: dict) -> list[str]:
+    from h3_prompt import check  # 延迟导入，h3_prompt 复用本模块的小工具
+
+    return check(data)
+
+
 def _check_count_anchor(data: dict) -> list[str]:
     problems = []
     for shot in data.get("shots") or []:
         cast_ids = shot.get("cast_ids")
-        if not isinstance(cast_ids, list) or not cast_ids:
+        if not isinstance(cast_ids, list) or (not cast_ids and not shot.get("h3_prompt")):
             continue  # 未声明逐镜角色的老数据不检查（如外星人战役仍由 check_av_cast 管）
         sid = str(shot.get("id") or "<无 id>")
         want = len(cast_ids)
-        found = {key: count_anchor_numbers(shot.get(key)) for key in ("kf_prompt", "motion_prompt")}
-        if not any(found.values()):
-            problems.append(f"[R-H3-05] {sid}: kf_prompt / motion_prompt 都没有人数锚"
+        if shot.get("h3_prompt"):
+            from h3_prompt import SPEECH_RE
+
+            # 台词里提到的人数不代表画面中的人数。旧格式的锚点也不会送进 H3。
+            visual = SPEECH_RE.sub(" ", shot["h3_prompt"])
+            found = {"h3_prompt": count_anchor_numbers(visual)}
+            missing = "h3_prompt 没有人数锚"
+        else:
+            found = {key: count_anchor_numbers(shot.get(key)) for key in ("kf_prompt", "motion_prompt")}
+            missing = "kf_prompt / motion_prompt 都没有人数锚"
+        if want and not any(found.values()):
+            problems.append(f"[R-H3-05] {sid}: {missing}"
                             f"（本镜 {want} 个角色，如 Exactly {want} figures ...）")
         for key, nums in found.items():
             wrong = sorted({n for n in nums if n != want})
@@ -262,10 +283,13 @@ RULES: tuple[Rule, ...] = (
          "004 吞字教训", implemented_in="check_shots.check"),
     Rule("R-H3-04", "shots", "error", "严格音频规则置于 audio_prompt 开头（override 的 audio_rules_en 只能 prepend）",
          "P22 长提示词稀释尾部约束", implemented_in="overrides.apply_audio"),
-    Rule("R-H3-05", "shots", "error", "声明了 cast_ids 的镜头，kf+motion 至少一处人数锚，且所有人数锚与角色数一致",
+    Rule("R-H3-05", "shots", "error", "有出镜角色时，h3_prompt 台词外（旧格式为 kf+motion）至少一处人数锚，所有人数锚与 cast_ids 一致",
          "12-19 角色数量漂移 / P11 check_av_cast 写死外星人", _check_count_anchor),
-    Rule("R-H3-06", "shots", "warn", "单句不超过 6 字且句后静默 ≥6s 时提示复读风险",
+    Rule("R-H3-06", "shots", "warn", "单句不超过 6 字时提示复读风险，旧格式仅在句后静默 ≥6s 时提示",
          "12-22 WIN-4090D ep_05：单句后 7.5s 空白，3 镜首轮均多出人声", _check_silent_tail),
+    Rule("R-H3-07", "shots", "error", "写了 h3_action 的镜头每句台词用一对 <d> 和 </d>，禁止嵌套，标签外只写正向英文",
+         "12-23 WIN-4090D ep_05：shot_03 两次多出人声；官方说明 H3 无负面分支", _check_official_prompt,
+         implemented_in="h3_prompt.check"),
     Rule("R-IMG-01", "cards", "error", "Z-Image 正向提示词不含否定子句，禁词只进 negative（构建工作流时自动移走）",
          "P18 2026-12-21 正向堆禁词反而渲染出字幕", _check_positive_clean),
     Rule("R-IMG-02", "episode", "error", "含字照片无 safe_crop / ref_crop 不得用于 photo_crop / comfy_i2i",

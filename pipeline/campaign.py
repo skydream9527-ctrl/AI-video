@@ -43,7 +43,7 @@ from campaign_common import (  # noqa: F401  CAMPAIGN_SCHEMA 等保留 campaign.
     episode_skeleton,
 )
 from episode_compiler import _print_compile_result, compile_episode, render_episode_review  # noqa: F401
-from flow import init_project as init_episode_dirs
+from flow import generation_book, init_project as init_episode_dirs, shot_progress
 from safe_crop import parse_safe_crop
 
 def _slug(text: str, limit: int = 40) -> str:
@@ -341,13 +341,16 @@ def scaffold_episodes(plan_path: Path) -> list[dict]:
 
 # ---------- 6. 战役全局进度看板 ----------
 
-def _qa_verdict(path: Path) -> str | None:
+def _legacy_verdict(path: Path, shot: dict) -> str | None:
     if not path.is_file():
         return None
     try:
-        return str(_load_json(path).get("verdict") or "")
-    except Exception:
-        return None
+        result = _load_json(path)
+        if "expected" in result and "lines" in shot and result["expected"] != shot["lines"]:
+            return "fail"
+        return str(result.get("verdict") or "")
+    except (AttributeError, OSError, TypeError, ValueError):
+        return "fail"
 
 
 def _latest_run_verdict(ep_dir: Path, shot_id: str) -> str | None:
@@ -366,20 +369,12 @@ def _latest_run_verdict(ep_dir: Path, shot_id: str) -> str | None:
     return latest
 
 
-def _shot_qa_passed(ep_dir: Path, shot_id: str, idx: int, fast: bool) -> bool:
-    """Windows 看 mp4+asr；媒体不进 git 时回退 run.json / 通过版 sheet.jpg。"""
-    if fast:
-        qa = ep_dir / "03_分镜" / "qa" / f"fast_{idx:02d}.asr.json"
-        sheet = ep_dir / "03_分镜" / "qa" / f"fast_{idx:02d}_sheet.jpg"
-    else:
-        qa = ep_dir / "03_分镜" / "qa" / f"{shot_id}.asr.json"
-        sheet = ep_dir / "03_分镜" / "qa" / f"{shot_id}_sheet.jpg"
-    verdict = _qa_verdict(qa)
-    if verdict:
-        return verdict == "pass"
-    if sheet.is_file() and not fast:
-        return True
-    return (not fast) and _latest_run_verdict(ep_dir, shot_id) == "pass"
+def _legacy_progress(ep_dir: Path, shot: dict, sid: str, idx: int) -> tuple[bool, bool]:
+    """无编译指纹和账本的旧工程仍可跨机查阅历史记录。"""
+    qa_dir = ep_dir / "03_分镜/qa"
+    verdict = _legacy_verdict(qa_dir / f"{sid}.asr.json", shot) or _latest_run_verdict(ep_dir, sid)
+    source = verdict == "pass" if verdict else (qa_dir / f"{sid}_sheet.jpg").is_file()
+    return source, source and _legacy_verdict(qa_dir / f"fast_{idx:02d}.asr.json", shot) == "pass"
 
 
 def delivery_status(ep_dir: Path) -> str:
@@ -434,6 +429,9 @@ def campaign_status(plan_path: Path) -> list[dict]:
             sdata = _load_json(shots_path)
             shots = sdata.get("shots") or []
             shot_total = len(shots)
+            book = generation_book(ep_dir, sdata)
+            clips = ep_dir / "04_切片视频"
+            reports_only = not any(clips.glob("*.mp4")) and not any((clips / "fast").glob("*.mp4"))
             for idx, s in enumerate(shots, 1):
                 sid = s.get("id") or f"shot_{idx:02d}"
                 ff = s.get("first_frame") or ""
@@ -444,10 +442,12 @@ def campaign_status(plan_path: Path) -> list[dict]:
                 ]
                 if any(p.is_file() for p in ff_candidates if p.name):
                     ff_ready += 1
-                if _shot_qa_passed(ep_dir, sid, idx, fast=False):
-                    src_pass += 1
-                if _shot_qa_passed(ep_dir, sid, idx, fast=True):
-                    fast_pass += 1
+                if book is None:
+                    source_ok, fast_ok = _legacy_progress(ep_dir, s, sid, idx)
+                else:
+                    source_ok, fast_ok = shot_progress(ep_dir, sdata, book, idx, reports_only=reports_only)
+                src_pass += source_ok
+                fast_pass += fast_ok
 
         rounds = ep_dir / "06_剪映工程" / "rounds"
         jy_req = (

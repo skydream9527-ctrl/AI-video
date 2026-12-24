@@ -271,11 +271,16 @@ def export_sheet_jpg(ffmpeg: str, png_path: Path, max_bytes: int = SHEET_JPG_MAX
 QA_VERSION = 2
 
 
-def accepted(result: dict, shot: dict, clip: Path) -> bool:
+def matches_shot(result: dict, shot: dict) -> bool:
+    """仅核对听写判定与当前台词。使用片段前还须核对媒体哈希。"""
     return (result.get("verdict") == "pass" and result.get("qa_version") == QA_VERSION
             and result.get("expected") == (shot.get("lines") or [])
-            and bool(result.get("no_dialogue")) == bool(shot.get("no_dialogue"))
-            and clip.is_file() and result.get("clip_sha") == file_sha256(clip))
+            and bool(result.get("no_dialogue")) == bool(shot.get("no_dialogue")))
+
+
+def accepted(result: dict, shot: dict, clip: Path) -> bool:
+    return (matches_shot(result, shot) and clip.is_file()
+            and result.get("clip_sha") == file_sha256(clip))
 
 
 def apply_match_result(result: dict, lines: list[str], segments: list[dict]) -> dict:
