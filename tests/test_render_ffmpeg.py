@@ -434,6 +434,16 @@ class Produce(unittest.TestCase):
             render.assert_not_called()
         self.assertEqual(again["waiting"], "review_delivery")
 
+    def test_script_change_retires_verified_export_without_visual_receipts(self):
+        import delivery
+
+        script = self.root / "episode.json"
+        save(self.edit / "inputs.json", {"episode.json": file_sha256(script)})
+        rf.produce(self.root)
+        self.assertTrue(delivery.verified(self.root))
+        save(script, {"planned_duration": 2, "tail_subtitle": "新尾卡"})
+        self.assertFalse(delivery.verified(self.root))
+
     def test_visual_rejection_retires_a_previously_verified_export(self):
         import delivery
 

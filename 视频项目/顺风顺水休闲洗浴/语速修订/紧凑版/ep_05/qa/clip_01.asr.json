@@ -1,0 +1,42 @@
+{
+  "clip": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\语速修订\\紧凑版\\ep_05\\04_切片视频\\clip_01.mp4",
+  "clip_sha": "94099b5b8a9f31845eeae88cae167cc36cf83589eb4008d658da6296c376524f",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.11,
+      "end": 3.86,
+      "text": "先躺一会儿﹐这灯真暖﹐"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "先躺一会儿",
+    "这灯真暖"
+  ],
+  "matches": [
+    {
+      "line": "先躺一会儿",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.11,
+      "end": 2.193
+    },
+    {
+      "line": "这灯真暖",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 2.193,
+      "end": 3.86
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 5.417
+}

@@ -1,0 +1,5 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_02 原速听写已通过，复用源片
+[speedup] shot_02.mp4 -> fast_02.mp4  factor=1.0  3951452 bytes
+[run-project] 已变速并听写 D:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\04_切片视频\fast\fast_02.mp4
+[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py D:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\05_ComfyUI工作流\shots.json

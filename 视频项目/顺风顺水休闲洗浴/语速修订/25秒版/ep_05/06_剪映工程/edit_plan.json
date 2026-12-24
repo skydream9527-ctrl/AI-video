@@ -1,0 +1,101 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_05 灯光落在床上的那一秒",
+  "segments": [
+    {
+      "id": "shot_01",
+      "file": "clip_01.mp4",
+      "start": 0.0,
+      "end": 7.208,
+      "duration": 7.208,
+      "relative_speed": 1.156069
+    },
+    {
+      "id": "shot_02",
+      "file": "clip_02.mp4",
+      "start": 7.208,
+      "end": 14.917,
+      "duration": 7.708,
+      "relative_speed": 1.081081
+    },
+    {
+      "id": "shot_03",
+      "file": "clip_03.mp4",
+      "start": 14.917,
+      "end": 22.5,
+      "duration": 7.583,
+      "relative_speed": 1.098901
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 0.398,
+      "end": 1.375,
+      "lines": [
+        "先躺一会儿"
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "start": 3.027,
+      "end": 4.083,
+      "lines": [
+        "这灯真暖"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 8.346,
+      "end": 9.724,
+      "lines": [
+        "这里不用说话"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 18.265,
+      "end": 19.394,
+      "lines": [
+        "再待一会儿"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "time": 7.208,
+      "duration": 0.15
+    },
+    {
+      "time": 14.917,
+      "duration": 0.15
+    }
+  ],
+  "tail_card": {
+    "file": "门头尾卡_720x1280.jpg",
+    "start": 22.5,
+    "end": 25.0,
+    "dissolve": 0.3,
+    "subtitle": [
+      "暖木SPA房",
+      "与扇形灯"
+    ]
+  },
+  "total": 25.0,
+  "bgm": {
+    "start": 0,
+    "end": 25.0,
+    "volume_db": -26,
+    "fade_out": 0.4,
+    "file": "BGM_剪映素材库_轻柔纯音乐.mp3"
+  },
+  "style": {
+    "name": "ambient",
+    "font": 20,
+    "gain": -26,
+    "transition": 0.15,
+    "tail": 2.0,
+    "music": "舒缓治愈轻音乐，钢琴或木吉他，60–75 BPM",
+    "rhythm": "舒缓"
+  },
+  "opening_card": null
+}

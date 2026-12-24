@@ -1,0 +1,111 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "z_image_turbo_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_4b_fp8_mixed.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "warm contemporary Chinese bathhouse interior, vertical 9:16 composition, cinematic, warm amber ceiling lights, pale wood and beige marble, pale blue massage beds, blue mosaic pool, soft steam, shallow depth of field, gentle film grain. Scene: A calm bathhouse rest lounge with pale reclining chairs, warm amber ceiling lights and a large plain misty landscape mural wall with no characters or writing, vertical 9:16 composition. Character regular_guest (Lao Zhou, the seasoned regular): Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor. Character regular_guest wardrobe: plain light grey cotton bathrobe, identical to the alien visitor. Character front_desk (the front desk attendant): Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes. Character front_desk wardrobe: dark charcoal short-sleeve staff uniform with small stand collar. Shot: medium two-shot, Composition: vertical 9:16 medium two-shot: Lao Zhou reclining in a lounge chair on the left, the front desk attendant standing on the right holding a small towel tray, Action: Lao Zhou stretches in the reclining chair and says one contented short line, the front desk attendant smiles and answers one short line, then both stay quiet, Exactly two figures in the entire frame: Lao Zhou, the seasoned regular and the only front desk attendant, Emotion: natural"
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers, antennae, fantasy features, props, lettering on clothing, lettering or logo on uniform, other people, guests, second staff member, third person, background humans, silhouettes"
+    }
+  },
+  "13": {
+    "class_type": "ModelSamplingAuraFlow",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "shift": 3.0
+    }
+  },
+  "6": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 544,
+      "height": 960,
+      "batch_size": 1
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "13",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 20269003,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 1.0
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "storyboard/cell_03"
+    }
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "title": "七十分钟，够不够把一天泡掉",
+  "pilot": true,
+  "idea_id": "idea_01",
+  "hook": "加班到崩溃的人，最怕听见「还有七十分钟才结束」",
+  "plot_summary": "阿星把「70分钟」听成要排队七十分钟，老周带他躺在扇形灯下，才发现这是一整套 SPA 的时长；全程靠两人对时间感的反差抖包袱。",
+  "cast_ids": [
+    "alien_guest",
+    "regular_guest"
+  ],
+  "primary_selling_point": "sp_01",
+  "secondary_selling_points": [
+    "sp_09",
+    "sp_14"
+  ],
+  "emotion": "焦躁→松弛→赖着不走",
+  "motivation": "想找一处能彻底停下来的地方",
+  "conflict": "把服务时长误听成等待时长",
+  "cta": "下班就能去，两百多",
+  "tail_subtitle": "七十分钟云舒意境SPA",
+  "edit_style": "comedy",
+  "schema": "ai-video-episode/v2",
+  "episode_id": "ep_01",
+  "narrative_template": "hook_first",
+  "seed_base": 20262100,
+  "pacing_preset": "comedy_fast",
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "前2秒反差钩子：把服务时长误听成排队时长",
+      "scene": "The real warm contemporary Chinese spa room from the supplied photo, glowing fan-shaped shell wall lamp, dark brown landscape wallpaper, pale wood panels, one cream massage bed with a sage pillow, warm amber lighting, vertical 9:16 composition",
+      "photo": "photo_07",
+      "mode": "comfy_i2i",
+      "composition": "vertical 9:16 medium two-shot beside the cream massage bed, A-Xing on the left with a tense office-weary posture and Lao Zhou on the right in a plain light grey bathrobe",
+      "shot_type": "medium two-shot",
+      "action": "A-Xing stands stiffly beside the cream massage bed and glances at the fan-shaped lamp, then turns to Lao Zhou with a worried look and asks one short line; Lao Zhou answers with a relaxed knowing smile, both lips moving naturally in sync. Exactly two figures in the entire frame: A-Xing and Lao Zhou; no other people, no staff, no attendant, no background figures, no silhouettes.",
+      "gaze": "A-Xing looks at Lao Zhou; Lao Zhou looks back calmly",
+      "camera": "Steady eye-level medium two-shot with a very slow push-in",
+      "ambience": "quiet warm spa room tone with faint distant water sound",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep both faces, hairstyle and the silver antennae identical to the first frame. Exactly two figures in the entire frame: A-Xing and Lao Zhou; no other people, no staff, no attendant, no background figures, no silhouettes.",
+      "point": "sp_01",
+      "difficulty": "medium",
+      "transition": "soft dissolve",
+      "say": [
+        [
+          "alien_guest",
+          "七十分钟是罚站吗",
+          "worried and clipped"
+        ],
+        [
+          "regular_guest",
+          "是躺着不许走",
+          "dry and amused"
+        ]
+      ],
+      "overrides": [
+        {
+          "field": "subtitle_timing",
+          "op": "set",
+          "value": {
+            "fast_sha": "5249da0421e19cd3d628d688ab66eeebba922cd1000e8afa2d176be7f34d7624",
+            "spans": [
+              [
+                2.1,
+                5.88
+              ],
+              [
+                6.66,
+                8.78
+              ]
+            ]
+          },
+          "reason": "复听原声与核对每100毫秒响度，避免字幕错过首字或覆盖句间停顿。"
+        }
+      ],
+      "retime": {
+        "in_frame": 0,
+        "end_frame_exclusive": 243,
+        "out_frames": 170
+      }
+    },
+    {
+      "id": "shot_02",
+      "purpose": "误会解除：暖木房体验与七十分钟的服务真相",
+      "scene": "The real pale blue massage bed and glass shower partition from the supplied photo, light grey stone wall and floor, soft steam and warm ambient light, vertical 9:16 composition",
+      "photo": "photo_04",
+      "mode": "comfy_i2i",
+      "composition": "vertical 9:16 medium two-shot at the pale blue massage bed, A-Xing seated on the near edge and Lao Zhou standing beside the glass partition",
+      "shot_type": "medium two-shot",
+      "action": "A-Xing slowly sits on the edge of the pale blue massage bed and lets his shoulders drop as the warm light settles, then speaks one short line; Lao Zhou leans lightly on the glass frame and replies one short line. Exactly two figures in the entire frame: A-Xing and Lao Zhou; no other people, no staff, no attendant, no background figures, no silhouettes.",
+      "gaze": "A-Xing looks down at the bed then up at Lao Zhou",
+      "camera": "Slow lateral drift from the bed edge toward the two faces",
+      "ambience": "soft room tone with quiet water droplets",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. No extra limbs, no duplicated characters, no alien face on the human character. Exactly two figures in the entire frame: A-Xing and Lao Zhou; no other people, no staff, no attendant, no background figures, no silhouettes.",
+      "point": "sp_01",
+      "difficulty": "medium",
+      "transition": "soft dissolve",
+      "say": [
+        [
+          "alien_guest",
+          "原来不用等",
+          "surprised and clear"
+        ],
+        [
+          "regular_guest",
+          "七十分钟够用",
+          "warm and matter-of-fact"
+        ]
+      ],
+      "overrides": [
+        {
+          "field": "subtitle_mask",
+          "op": "set",
+          "value": {
+            "x": 0.283,
+            "y": 0.677,
+            "w": 0.434,
+            "h": 0.072,
+            "spans": [
+              [
+                2.11,
+                3.72
+              ],
+              [
+                6.58,
+                9.18
+              ]
+            ],
+            "clip_sha": "e49d70346a19de8a7ea1e59010a2e29dead99ea03020ec0bf8236cb6823c7fd4",
+            "travel_px": [
+              [
+                [
+                  -6,
+                  167
+                ],
+                [
+                  -7,
+                  163
+                ],
+                [
+                  -4,
+                  157
+                ],
+                [
+                  0,
+                  144
+                ],
+                [
+                  -2,
+                  128
+                ],
+                [
+                  0,
+                  102
+                ],
+                [
+                  -1,
+                  61
+                ],
+                [
+                  -3,
+                  31
+                ],
+                [
+                  -1,
+                  6
+                ]
+              ],
+              [
+                [
+                  -13,
+                  10
+                ],
+                [
+                  -7,
+                  9
+                ],
+                [
+                  3,
+                  6
+                ],
+                [
+                  7,
+                  4
+                ],
+                [
+                  10,
+                  1
+                ],
+                [
+                  13,
+                  -3
+                ],
+                [
+                  10,
+                  -3
+                ],
+                [
+                  2,
+                  -4
+                ],
+                [
+                  0,
+                  -1
+                ]
+              ]
+            ]
+          },
+          "reason": "逐帧检查发现旧版窗口外第87和207–218帧有白字。按推近镜头的手部和衣襟位置采样修补。"
+        },
+        {
+          "field": "subtitle_timing",
+          "op": "set",
+          "value": {
+            "fast_sha": "4c32672203d8bd766eea20a6d507caeab0df5a1b1e254165a4e3e0cab8f73a57",
+            "spans": [
+              [
+                2.05,
+                3.76
+              ],
+              [
+                6.52,
+                8.73
+              ]
+            ]
+          },
+          "reason": "复听原声与核对每100毫秒响度，避免字幕错过首字或覆盖句间停顿。"
+        }
+      ],
+      "retime": {
+        "in_frame": 0,
+        "end_frame_exclusive": 243,
+        "out_frames": 193
+      }
+    },
+    {
+      "id": "shot_03",
+      "purpose": "决策理由收尾：价格与下班就能去",
+      "scene": "The same real warm contemporary Chinese spa room, glowing fan-shaped shell wall lamp, cream massage bed and pale wood wall panels, warm amber light, vertical 9:16 composition",
+      "photo": "photo_07",
+      "mode": "comfy_i2i",
+      "composition": "vertical 9:16 medium two-shot with A-Xing reclining on the cream massage bed and Lao Zhou seated calmly at its far edge, fan lamp glowing above",
+      "shot_type": "medium two-shot",
+      "action": "A-Xing reclines with a relieved expression and quietly closes his eyes for a beat, then opens them to speak one short line; Lao Zhou nods once and answers one short line, both staying still until the take ends. Exactly two figures in the entire frame: A-Xing and Lao Zhou; no other people, no staff, no attendant, no background figures, no silhouettes.",
+      "gaze": "A-Xing looks up at the fan lamp; Lao Zhou looks at A-Xing",
+      "camera": "Very slow pull-back revealing the fan-shaped lamp above the bed",
+      "ambience": "quiet warm spa room tone, no music",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep the same facial features, hairstyle, silver antennae and light grey bathrobe as the first frame. Exactly two figures in the entire frame: A-Xing and Lao Zhou; no other people, no staff, no attendant, no background figures, no silhouettes.",
+      "point": "sp_09",
+      "difficulty": "medium",
+      "transition": "fade to tail card",
+      "say": [
+        [
+          "alien_guest",
+          "两百多，泡得舒服",
+          "pleased and relaxed"
+        ],
+        [
+          "regular_guest",
+          "下班就能去",
+          "warm and steady"
+        ]
+      ],
+      "overrides": [
+        {
+          "field": "subtitle_timing",
+          "op": "set",
+          "value": {
+            "fast_sha": "a639c61bde2119854278e9ee6847d2b751bad73fa6314079a8b2e9309eece990",
+            "spans": [
+              [
+                1.65,
+                5.16
+              ],
+              [
+                6.36,
+                7.81
+              ]
+            ]
+          },
+          "reason": "复听原声与核对每100毫秒响度，避免字幕错过首字或覆盖句间停顿。"
+        }
+      ],
+      "retime": {
+        "in_frame": 0,
+        "end_frame_exclusive": 243,
+        "out_frames": 189
+      }
+    }
+  ],
+  "fit_duration": false,
+  "planned_duration": 32,
+  "duration_note": "用户反馈语速偏慢，保留原声和原配乐，优先对白节奏。25秒版",
+  "retime": {
+    "source": "ep_01_七十分钟，够不够把一天泡掉",
+    "source_sha": "518e6f0113a264f9befc80af28edc32950463c8aec3e03e790c2c5d76c3bf1c6",
+    "fps": 24,
+    "tail_frames": 48,
+    "tail_lines": [
+      "七十分钟",
+      "云舒意境SPA"
+    ]
+  }
+}

@@ -2,7 +2,8 @@
 # 运行环境要求：Python >= 3.10（使用了 X | None 联合类型注解）
 #
 # 出片与本地收尾（bridge.py / build_workflows.py / check_shots.py / storyboard.py /
-# local_*.py / ffmpeg_path.py）仅使用标准库，无第三方依赖。
+# local_*.py / ffmpeg_path.py）默认使用标准库。启用 subtitle_mask.travel_px 邻帧修补时需要：
+numpy>=1.23
 #
 # 质检听写（pipeline/qa_shot.py，bridge.py run-project 会调用）需要 faster-whisper，
 # 模型（默认 medium，约 1.5GB）首次使用时自动下载：

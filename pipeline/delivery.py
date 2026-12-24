@@ -80,13 +80,11 @@ def verified(root):
     record = read(evidence)
     if record.get("inputs") != file_sha256(inputs):
         return False
-    # 审核过的片子换版、回执改为驳回或被撤下时，旧成片不能继续建议交付。
-    pinned = read(inputs)
-    if any(name.endswith(".visual.json") for name in pinned):
-        for name, digest in pinned.items():
-            path = root / name
-            if not path.resolve().is_relative_to(root.resolve()) or not path.is_file() or file_sha256(path) != digest:
-                return False
+    # 旧格式没有 visual 回执，改剧本、字幕、变速片后同样要撤回旧成片的待交付状态。
+    for name, digest in read(inputs).items():
+        path = root / name
+        if not path.resolve().is_relative_to(root.resolve()) or not path.is_file() or file_sha256(path) != digest:
+            return False
     check = check_path(root, record)
     if not check.is_file():
         return False

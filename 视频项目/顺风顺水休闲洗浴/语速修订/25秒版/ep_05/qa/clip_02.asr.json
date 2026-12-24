@@ -1,0 +1,33 @@
+{
+  "clip": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\语速修订\\25秒版\\ep_05\\04_切片视频\\clip_02.mp4",
+  "clip_sha": "4a67861eb3d293a10c6e3235c191f89eb292ee1e678d48f87c3e8adca065a59d",
+  "model": "small",
+  "segments": [
+    {
+      "start": 1.17,
+      "end": 2.17,
+      "text": "这也不用说话。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "这里不用说话"
+  ],
+  "matches": [
+    {
+      "line": "这里不用说话",
+      "matched": true,
+      "similarity": 0.833,
+      "segment": 0,
+      "start": 1.17,
+      "end": 2.17
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 7.708
+}

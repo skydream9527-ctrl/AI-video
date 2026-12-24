@@ -1,0 +1,34 @@
+{
+  "schema": "ai-video-brief/v1",
+  "target_count": 20,
+  "duration_range": [
+    25,
+    45
+  ],
+  "primary_selling_points": [
+    "sp_01",
+    "sp_02",
+    "sp_03",
+    "sp_04",
+    "sp_05",
+    "sp_06",
+    "sp_07",
+    "sp_08",
+    "sp_09",
+    "sp_10",
+    "sp_11",
+    "sp_12",
+    "sp_13",
+    "sp_14",
+    "sp_15"
+  ],
+  "audience": [],
+  "preferred_styles": [],
+  "platform": "",
+  "pilot_count": 2,
+  "batch_size": 4,
+  "attempt_limit": 3,
+  "episode_budget": 18,
+  "campaign_budget": 360,
+  "minutes_per_attempt": null
+}

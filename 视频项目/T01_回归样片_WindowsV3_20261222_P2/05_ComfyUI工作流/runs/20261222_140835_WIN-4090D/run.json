@@ -1,0 +1,66 @@
+{
+  "run_id": "20261222_140835_WIN-4090D",
+  "machine": "WIN-4090D",
+  "hostname": "DESKTOP-5SV9MKH",
+  "platform": "Windows 11",
+  "gpu": "NVIDIA GeForce RTX 4090 D",
+  "commit": "1ab11ef",
+  "started_at": "2026-12-22T14:08:35",
+  "shots_path": "D:\\video\\视频项目\\T01_回归样片_WindowsV3_20261222_P2\\05_ComfyUI工作流\\shots.json",
+  "args": {
+    "i2v": true,
+    "only": null,
+    "force": false,
+    "retry": 1,
+    "timeout": 5400,
+    "asr_model": "pipeline/_work/asr_models/small",
+    "asr_device": "cpu",
+    "vad": true
+  },
+  "shots": [
+    {
+      "id": "shot_01",
+      "attempt": 1,
+      "seed": 20269003,
+      "generation_sec": 159.534,
+      "prompt_id": "231e1df4-48e2-4db0-aa48-0469310082d3",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.125
+    },
+    {
+      "id": "shot_02",
+      "skipped": true,
+      "note": "已通过质检，跳过"
+    },
+    {
+      "id": "shot_03",
+      "skipped": true,
+      "note": "已通过质检，跳过"
+    }
+  ],
+  "speedup": [
+    {
+      "id": "shot_01",
+      "fast": "fast_01.mp4",
+      "factor": 1.3,
+      "verdict": "pass",
+      "duration": 7.792
+    },
+    {
+      "id": "shot_02",
+      "fast": "fast_02.mp4",
+      "factor": 1.3,
+      "skipped": true
+    },
+    {
+      "id": "shot_03",
+      "fast": "fast_03.mp4",
+      "factor": 1.3,
+      "skipped": true
+    }
+  ],
+  "status": "success",
+  "finished_at": "2026-12-22T14:11:25",
+  "elapsed_sec": 170.5
+}

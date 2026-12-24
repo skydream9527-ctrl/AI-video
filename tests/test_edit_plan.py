@@ -55,6 +55,19 @@ class WrapLineTest(unittest.TestCase):
 
 
 class BuildPlanTest(unittest.TestCase):
+    def test_reviewed_times_survive_merged_asr_and_keep_silence(self):
+        d = data()
+        timing = {"fast_sha": "a" * 64, "spans": [[0.5, 1.5], [3.5, 4.7]]}
+        d["shots"][1]["subtitle_timing"] = timing
+        merged = dict(ASR, shot_02=[{"start": 0, "end": 5, "text": "谁按俺老孙怕痒七十分钟云舒意境专业手法"}])
+        subs = build_plan(d, DUR, merged, None)["subtitles"][2:4]
+        self.assertEqual([(s["start"], s["end"]) for s in subs], [(6.38, 7.38), (9.38, 10.58)])
+        with self.assertRaises(SystemExit):
+            build_plan(d, DUR, dict(ASR, shot_02=[]), None)
+        timing["spans"][1][1] = 6.5
+        with self.assertRaises(SystemExit):
+            build_plan(d, DUR, merged, None)
+
     def test_timeline_and_tail(self):
         plan = build_plan(data(), DUR, ASR, "门头尾卡_720x1280.jpg")
         self.assertEqual([s["start"] for s in plan["segments"]], [0, 5.88, 11.76])

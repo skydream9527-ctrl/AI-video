@@ -24,7 +24,7 @@ def check(source: Path) -> dict:
     pixels = subprocess.check_output([
         require_ffmpeg(), "-nostdin", "-v", "error", "-i", str(source), "-map", "0:v:0",
         "-vf", sample + ",scale=270:476,format=gray,crop=80:44:46:128",
-        "-vsync", "0", "-frames:v", str(COUNT), "-f", "rawvideo", "pipe:1",
+        "-fps_mode", "passthrough", "-frames:v", str(COUNT), "-f", "rawvideo", "pipe:1",
     ], timeout=60)
     if len(pixels) != COUNT * SIZE:
         raise ValueError("未取到完整的 11 个样本，请核对是否为本轮原速片")

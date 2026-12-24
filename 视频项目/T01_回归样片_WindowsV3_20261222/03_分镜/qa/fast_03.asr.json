@@ -1,0 +1,42 @@
+{
+  "clip": "D:\\video\\视频项目\\T01_回归样片_WindowsV3_20261222\\04_切片视频\\fast\\fast_03.mp4",
+  "clip_sha": "5b7d4156bf0f398ccedfac9553bfcae6bd110c1bd2670e43177aa7494e8b9838",
+  "model": "pipeline/_work/asr_models/small",
+  "segments": [
+    {
+      "start": 0.56,
+      "end": 7.56,
+      "text": "两百多,泡得舒服﹐随时退,放心来。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "两百多，泡得舒服",
+    "随时退，放心来"
+  ],
+  "matches": [
+    {
+      "line": "两百多，泡得舒服",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.56,
+      "end": 4.329
+    },
+    {
+      "line": "随时退，放心来",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 4.329,
+      "end": 7.56
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 7.792
+}

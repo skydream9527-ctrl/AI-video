@@ -267,6 +267,9 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
     if role_ref is not None and (type(denoise) not in (int, float) or not 0 < denoise < 1):
         raise ValueError(f"{where} 角色参考图要求 0 < denoise < 1")
     subtitle_mask = overrides.last_set(ovs, "subtitle_mask")
+    subtitle_timing = overrides.last_set(ovs, "subtitle_timing")
+    if subtitle_timing and len(subtitle_timing["spans"]) != len(lines):
+        raise SystemExit(f"[compile] {where} 的 subtitle_timing 必须逐句对应台词")
     spec = ctx["spec"]
     shot = {
         "id": sid,
@@ -293,6 +296,7 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
         "audio_prompt": audio_prompt,
         **({"h3_prompt": official} if official else {}),
         **({"subtitle_mask": subtitle_mask} if subtitle_mask else {}),
+        **({"subtitle_timing": subtitle_timing} if subtitle_timing else {}),
         **({"overrides": overrides.summary(ovs)} if ovs else {}),
     }
     scene_id = f"scene_{idx:02d}"

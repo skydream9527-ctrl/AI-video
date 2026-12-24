@@ -1,0 +1,44 @@
+{
+  "gate": "pilot",
+  "at": "2026-12-24T21:40:20",
+  "note": "用户在本次会话明确选择「接受当前两版，生成本地交付包并确认试片」。对应 ep_01 518e6f0113a2（含已说明的接话口型偏差）及 ep_05 875b372c8d2e，均已本地交付并验证。未授权对外发布。",
+  "digest": "10e906d46dc257d771346379847a51fb066e4197b5f07e4784b3f831c5b2436a",
+  "settings": {
+    "schema": "ai-video-brief/v1",
+    "target_count": 20,
+    "duration_range": [
+      25,
+      45
+    ],
+    "primary_selling_points": [
+      "sp_01",
+      "sp_02",
+      "sp_03",
+      "sp_04",
+      "sp_05",
+      "sp_06",
+      "sp_07",
+      "sp_08",
+      "sp_09",
+      "sp_10",
+      "sp_11",
+      "sp_12",
+      "sp_13",
+      "sp_14",
+      "sp_15"
+    ],
+    "audience": [],
+    "preferred_styles": [],
+    "platform": "",
+    "pilot_count": 2,
+    "batch_size": 4,
+    "attempt_limit": 3,
+    "episode_budget": 18,
+    "campaign_budget": 360,
+    "minutes_per_attempt": null
+  },
+  "pilots": [
+    "ep_01",
+    "ep_05"
+  ]
+}

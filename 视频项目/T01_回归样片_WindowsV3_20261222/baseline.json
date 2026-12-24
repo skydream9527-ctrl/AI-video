@@ -1,0 +1,65 @@
+{
+  "schema": "ai-video-baseline/v1",
+  "project": "T01_回归样片_WindowsV3_20261222",
+  "captured_at": "2026-12-22T14:03:01",
+  "machine": "WIN-4090D",
+  "commit": "1ab11ef",
+  "compiled_from": {
+    "episode_sha": "eab3f970686eb9aefd09949d6ccc2fee6dbb1bb6f445d3a766846af298affbca",
+    "cast_sha": "ca85c643d83af2323bf41a8540be2d8e7bdbbda7b89545145787aabd774b393a",
+    "store_sha": "5018fcfce2588cb4f29eaf0f05b6d67a69104d696c834ba3fd3cf27041abaa3e",
+    "compiler": "campaign.py/v3-p0",
+    "rules": "2026-12-21",
+    "content_sha": "3c4edecdaf70c608773d5a479f1c4e2ac894358600c975b398e6e250d7e1b0c2"
+  },
+  "shots": {
+    "shot_01": {
+      "status": "passed",
+      "attempts": 2,
+      "seeds": [
+        20269001,
+        20269002
+      ],
+      "selected_seed": 20269002,
+      "boost": true,
+      "fast_duration": 7.792,
+      "fast_verdict": "pass"
+    },
+    "shot_02": {
+      "status": "passed",
+      "attempts": 1,
+      "seeds": [
+        20269002
+      ],
+      "selected_seed": 20269002,
+      "boost": false,
+      "fast_duration": 7.792,
+      "fast_verdict": "pass"
+    },
+    "shot_03": {
+      "status": "passed",
+      "attempts": 3,
+      "seeds": [
+        20269003,
+        20269004,
+        20269005
+      ],
+      "selected_seed": 20269005,
+      "boost": false,
+      "fast_duration": 7.792,
+      "fast_verdict": "pass"
+    }
+  },
+  "timeline": {
+    "subtitles": 5,
+    "overlaps": 0,
+    "overlap_messages": [],
+    "adjustments": 4,
+    "total": 25.376
+  },
+  "run": {
+    "run_id": "20261222_135952_WIN-4090D",
+    "status": "success",
+    "elapsed_sec": 170.4
+  }
+}

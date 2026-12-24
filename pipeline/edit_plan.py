@@ -140,9 +140,17 @@ def build_plan(data: dict, durations: dict, asr: dict, tail_file: str | None,
             missing = [x["line"] for x in m["matches"] if not x["matched"]]
             if missing:
                 raise SystemExit(f"[edit_plan] {shot['id']} 的台词没有对上听写结果：{missing}")
-            for x in m["matches"]:
-                start = t + max(x["start"] - SUB_PAD, 0)
-                end = t + min(x["end"] + SUB_PAD, d)
+            # 听写合并两句时字数插值可能跨过静默。复听后的区间已包含显示余量。
+            timing = shot.get("subtitle_timing")
+            if timing and (len(timing["spans"]) != len(lines) or timing["spans"][-1][1] > d):
+                raise SystemExit(f"[edit_plan] {shot['id']} 字幕校时与台词数或片长不符")
+            for n, x in enumerate(m["matches"]):
+                if timing:
+                    a, b = timing["spans"][n]
+                    start, end = t + a, t + b
+                else:
+                    start = t + max(x["start"] - SUB_PAD, 0)
+                    end = t + min(x["end"] + SUB_PAD, d)
                 subtitles.append({"shot": shot["id"], "start": round(start, 3), "end": round(end, 3),
                                   "lines": wrap_line(x["line"])})
         t += d
@@ -335,6 +343,8 @@ def main() -> None:
         qa = json.loads(asr_file.read_text(encoding="utf-8-sig"))
         if not accepted(qa, shot, fast):
             raise SystemExit(f"[edit_plan] {fast.name} 听写未通过或已过期，重新质检后再剪辑")
+        if "subtitle_timing" in shot and shot["subtitle_timing"]["fast_sha"] != qa["clip_sha"]:
+            raise SystemExit(f"[edit_plan] {fast.name} 已更换，请重新核对 subtitle_timing")
         asr[shot["id"]] = qa["segments"]
         # 复用 qa_shot 已实测的时长（听写确实是这条素材的才可信），避免重复全量解码
         d = qa.get("duration")

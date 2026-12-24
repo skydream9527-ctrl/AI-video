@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_02",
+  "generation_key": "2dde3f70a00701cd9006880365b9d350ffb7c04d4547e189d3241a955c122c86",
+  "clip_sha": "ca9f23cc4c8c1c531104ddbba8115ec5a59665561cd73944ad5c5b5bcfeaadff",
+  "fast_sha": "0814b1a734ab3aa2b920966c92ec09cc14d87fad0b46770bfae5378a2a4d4729",
+  "factor": 1.215,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "逐帧拼图对比首帧并完整试听原速10.125秒和变速8.33秒。原片约1.5–2.9秒左边阿星俯身扶枕说「这里不用说话」，变速约1.3–2.4秒，口型可见，右边老周静立。到片尾只有双人，银触角在阿星头上，灯面完整，未见悬空脸、碎片或文字，后段有铃音无复读。壁灯11点最大平均差2.5。",
+  "at": "2026-12-24T21:22:14"
+}

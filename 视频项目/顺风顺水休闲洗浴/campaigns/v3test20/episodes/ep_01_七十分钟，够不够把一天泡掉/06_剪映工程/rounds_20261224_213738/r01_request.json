@@ -1,0 +1,43 @@
+{
+  "round": "r01",
+  "title": "画面骨架",
+  "mode": "new",
+  "name": "顺风顺水休闲洗浴 · ep_01 七十分钟，够不够把一天泡掉",
+  "prompt_file": "r01_画面骨架.md",
+  "attachments": [
+    {
+      "path": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\04_切片视频\\fast\\fast_01.mp4",
+      "name": "fast_01.mp4"
+    },
+    {
+      "path": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\04_切片视频\\fast\\fast_02.mp4",
+      "name": "fast_02.mp4"
+    },
+    {
+      "path": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\04_切片视频\\fast\\fast_03.mp4",
+      "name": "fast_03.mp4"
+    },
+    {
+      "path": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\门头尾卡_720x1280.jpg",
+      "name": "门头尾卡_720x1280.jpg"
+    }
+  ],
+  "export_title": "ep_01_七十分钟，够不够把一天泡掉_r01",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 31.875,
+    "transitions": [
+      10.125,
+      20.25
+    ],
+    "tail": {
+      "start": 30.375,
+      "end": 31.875
+    },
+    "subtitles": [],
+    "tail_subtitle": null,
+    "bgm": false
+  }
+}

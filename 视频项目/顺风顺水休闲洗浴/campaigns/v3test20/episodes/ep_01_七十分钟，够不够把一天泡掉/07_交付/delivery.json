@@ -1,0 +1,62 @@
+{
+  "schema": "ai-video-delivery/v1",
+  "verdict": "PASS",
+  "time": "2026-12-24T21:39:53",
+  "file": "成片.mp4",
+  "renderer": "ffmpeg",
+  "sha256": "518e6f0113a264f9befc80af28edc32950463c8aec3e03e790c2c5d76c3bf1c6",
+  "report_sha": "cff15713b367e5a7b373466efa1562ec0836c48dc06ce8bacf1d59dd7e9f61a4",
+  "reviews": {
+    "视觉": "逐秒看双人、扇形灯和门头，放大复看第二镜手和衣襟。13.75秒和18.75–19.21秒无旧字，浅蓝床面略有局部平滑。灰浴袍和银触角可辨，跨镜脸型和触角长度有差异。",
+    "内容": "完整复听六句与配乐，先误解时长、后体验。第一和第三镜老周的接话时阿星仍有口型，角色音色跨镜有差异。用户已接受这一版。实测31.875秒，比32秒少3帧，尾卡1.5秒，保留原节奏。",
+    "宣传": "按已确认门店资料 sp_01、sp_09、sp_14 核对70分钟云舒意境SPA、两百多和下班就能去。原来不用等是剧情中对时长的误解解除，不能当作免排队承诺。门头沿用实拍。"
+  },
+  "duration": {
+    "stage": "导出",
+    "target_sec": 32,
+    "actual_sec": 31.875,
+    "delta_sec": -0.125,
+    "range_sec": [
+      25,
+      45
+    ],
+    "strict": false,
+    "tolerance_sec": null,
+    "note": "",
+    "message": "导出片长 31.875 秒，企划 32 秒，偏差 -0.125 秒，参考范围 25～45 秒。请复核镜头数量、节奏档位及尾卡时长",
+    "status": "warning"
+  },
+  "dependencies": {
+    "episode.json": "4f46a078aad5869f4fa2a466a33c17691a02521df2b36591697166ac58deea56",
+    "05_ComfyUI工作流/shots.json": "915a9fe270f421bf381c26780c5ee960189393026464df24a97b3197d642d730",
+    "04_切片视频/shot_01.mp4": "fb22f19bf7b866152b76841394a0d477a6f948a515d790f96606fd46c1ad1681",
+    "03_分镜/qa/shot_01.asr.json": "6f893a0a49dcc4fa584185989bc48092c57a427cb3a3ac759682f0b8a990a1d7",
+    "04_切片视频/fast/fast_01.mp4": "5249da0421e19cd3d628d688ab66eeebba922cd1000e8afa2d176be7f34d7624",
+    "03_分镜/qa/fast_01.asr.json": "77e8a3788aed6277a13b1b1d3f0cef1109d94dcf4fd22f1539ee9f3d2afaf52f",
+    "02_素材/first_frames/shot_01_firstframe.jpg": "3ccca6aeb99d8fbd33d77ef2d61adae2c5a49a01752b97b014e827d15dc1ded5",
+    "04_切片视频/shot_02.mp4": "e49d70346a19de8a7ea1e59010a2e29dead99ea03020ec0bf8236cb6823c7fd4",
+    "03_分镜/qa/shot_02.asr.json": "d307fef70d2d8c1b6c621b80a9bf1a2d643aa01c2650cf30a56ae36c0721869d",
+    "04_切片视频/fast/fast_02.mp4": "4c32672203d8bd766eea20a6d507caeab0df5a1b1e254165a4e3e0cab8f73a57",
+    "03_分镜/qa/fast_02.asr.json": "0959a1cc5e61fb9cb80694a8c5ff87f2ad31d2122906b3ef70da45be5a746b7a",
+    "02_素材/first_frames/shot_02_firstframe.jpg": "86348d5f44485717e81e165e5f3904cc239612e8e14431c0142a5326c304a170",
+    "04_切片视频/shot_03.mp4": "afa88b35409aaf10a70265d6610e0e2b2cbd903491c18fe55d8214b2d6f9d7f4",
+    "03_分镜/qa/shot_03.asr.json": "e43c584828ed2bb4487bb6dc4b7fcce6ed031976cc6bf43dfae59882a4681b4b",
+    "04_切片视频/fast/fast_03.mp4": "a639c61bde2119854278e9ee6847d2b751bad73fa6314079a8b2e9309eece990",
+    "03_分镜/qa/fast_03.asr.json": "866d910b6bf84d3beb57b31830bbed5eb96f32b5bd62f351f52f155cc95bbf3f",
+    "02_素材/first_frames/shot_03_firstframe.jpg": "9e19bb99aa921108a296bbcc6e2d8374ce26ef353a8ceae6a560facbe27ec6a2",
+    "06_剪映工程/timeline.json": "51476767a22453086656cb103734fbaa0c706380a38ed741e5047e6ced5805f1",
+    "06_剪映工程/edit_plan.json": "4ea6f8132cbdc8db911735e2d26cc7b174eed45165309f89316a9e1ef3831014",
+    "06_剪映工程/subtitles.srt": "7da4af0c8cd59835c5c5fcc369762ec39549dcb97181f085fa2f9dc438139396",
+    "06_剪映工程/rounds/r01_request.json": "284b8d4b421e3f0e95a66f0fa9d5ec4447143d7ac6d450e18525a40d666bbc7c",
+    "06_剪映工程/rounds/r01_画面骨架.md": "a0d8391bcca550e161d896959f9fbc4c5d55ea43546fbf19809d9c4b6223814f",
+    "06_剪映工程/rounds/r02_request.json": "36d9f28aed0454d6767a7d21c6b18895804861301d577d7b97f94ab9e00372e6",
+    "06_剪映工程/rounds/r02_字号校准.md": "ea8f20c0593b9754182bd296c0d17b6b78d986e431043ef63193f20b55955544",
+    "06_剪映工程/rounds/r03_request.json": "e0cff3449e3192360a281703bf867f6a2f8ee7f0c079301a02e2a2514a2eacad",
+    "06_剪映工程/rounds/r03_字幕补齐.md": "0b96698a3f7487fb39aa66464abc9803045e0a2aff1c18d27b2238381e0536ac",
+    "06_剪映工程/rounds/r04_request.json": "b16ae840f484e8f21e7d3af977aef24bc419b6431d9b40911c3fc5e9cd090bfb",
+    "06_剪映工程/rounds/r04_BGM.md": "84bd23a431a78612e80009b2f2b312a7799b59136a1c481d98ff40ed3f7d8728",
+    "07_交付/封面.jpg": "fb9874a1e638cc3e5fcf00da61fdacda7705cc2cb00b91f8a9f3220741df9bcb",
+    "07_交付/字幕.srt": "7da4af0c8cd59835c5c5fcc369762ec39549dcb97181f085fa2f9dc438139396",
+    "07_交付/技术验收.json": "40257faea3ddd17d11a2736668c00cf736f78367ea0dc6e5a42d27a46a29ec8d"
+  }
+}

@@ -2,6 +2,8 @@
 
 import subprocess
 import sys
+import tempfile
+import importlib.util
 import unittest
 from pathlib import Path
 
@@ -10,11 +12,36 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 sys.path.insert(0, str(ROOT / "examples"))
 
 from ffmpeg_path import require_ffmpeg
-from local_speedup import subtitle_mask_filter
+from local_speedup import speed_up, subtitle_mask_filter
+from state import file_sha256
 from repair_ep05_20261224 import MASK
 
 
 class Ep05SubtitleMask(unittest.TestCase):
+    def test_reference_patch_requires_binding_and_paired_motion(self):
+        mask = dict(MASK, travel_px=[[0, 0], [-2, 3]])
+        for bad in ({"clip_sha": ""}, {"travel_px": [[0, 0]]}, {"travel_px": [[0, 0], [0, 400]]},
+                    {"travel_px": [[[0, 0], [1]], [0, 0]]}):
+            with self.assertRaises(ValueError):
+                subtitle_mask_filter({**mask, **bad})
+
+    @unittest.skipUnless(importlib.util.find_spec("numpy"), "邻帧修补需 numpy")
+    def test_patch_preserves_background_and_frames_between_two_windows(self):
+        ff = require_ffmpeg()
+        with tempfile.TemporaryDirectory() as tmp:
+            src, dst = Path(tmp) / "src.mp4", Path(tmp) / "out.mp4"
+            subprocess.run([ff, "-v", "error", "-f", "lavfi", "-i",
+                            "color=gray:s=720x1280:r=24:d=1", "-f", "lavfi", "-i", "anullsrc=d=1",
+                            "-vf", "drawbox=x=320:y=600:w=80:h=64:color=white:t=fill:"
+                            "enable='between(n,3,7)+between(n,14,18)'", "-c:v", "libx264", str(src)], check=True)
+            mask = dict(x=.4, y=.43, w=.2, h=.15, spans=[[3/24, 7/24], [14/24, 18/24]],
+                        travel_px=[[0, 0], [[-3, 2], [1, 0], [0, 0]]], clip_sha=file_sha256(src))
+            speed_up(src, dst, 1, ff, mask)
+            pixels = subprocess.check_output([ff, "-v", "error", "-i", str(dst), "-vf",
+                                              "crop=16:16:350:620,format=gray", "-f", "rawvideo", "-"])
+            self.assertEqual(len(pixels), 24 * 256)
+            self.assertLess(max(pixels) - min(pixels), 8)
+
     def test_only_caption_times_are_repaired(self):
         sheet = ROOT / "docs/执行日志原文_20261224_ep05修复验证/frames/ep05/new_shot_01_sheet.jpg"
         ffmpeg = require_ffmpeg()

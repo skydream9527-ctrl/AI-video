@@ -1,0 +1,151 @@
+{
+  "schema": "ai-video-state/v1",
+  "episode_id": "T01_回归样片_WindowsV3_20261222",
+  "shots": {
+    "shot_01": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20269001,
+            "input_sha": "c70512b34d4f1a04e4dec22bd3f58486dc37b8730d26a817fbbce3fbe286edd4",
+            "verdict": "fail",
+            "reasons": [
+              "多出人声：6.38–9.90s「新闻让人尝尝干我怕喝狗」"
+            ],
+            "run": "20261222_134517_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-22T13:48:06",
+            "generation_key": "f38ac213aea63fea5efcd5e81400f160321fa70b68b7de3c0f2b935220373bc3"
+          },
+          {
+            "seed": 20269002,
+            "input_sha": "1819a7c5cf9add4201182e14e00661c1b0ed3a71c2f0a8b6758a55e94be78279",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261222_134517_WIN-4090D",
+            "boost": true,
+            "at": "2026-12-22T13:50:50",
+            "generation_key": "f38ac213aea63fea5efcd5e81400f160321fa70b68b7de3c0f2b935220373bc3"
+          },
+          {
+            "seed": 20269003,
+            "input_sha": "ccabb077379835e56a61921e6bf67bfb0320aa04abac4f84bb4b07d34ec0b4af",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261222_140835_WIN-4090D",
+            "boost": true,
+            "at": "2026-12-22T14:11:21",
+            "generation_key": "84d7b8f7a1ed5c7048724d511977b7978ce6ab18be93ded73d07490d66fa681b"
+          }
+        ],
+        "generation_key": "84d7b8f7a1ed5c7048724d511977b7978ce6ab18be93ded73d07490d66fa681b",
+        "boost": true,
+        "selected_seed": 20269003,
+        "clip_sha": "f1095cf6ab9894ac6ce5421a4d45e8aa789d5a6c257499c99ac4d06957f711d3"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.7,
+        "src_sha": "f1095cf6ab9894ac6ce5421a4d45e8aa789d5a6c257499c99ac4d06957f711d3",
+        "dst": "fast_01.mp4",
+        "asr": "pass",
+        "dst_sha": "51e6a434042b828f28d8a889825bc3c76364af5cf6ebbdf8ccdc4bdf6208b1b2",
+        "at": "2026-12-22T14:12:24"
+      }
+    },
+    "shot_02": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20269002,
+            "input_sha": "94af0fd3182817e0648fae09a7c154efa96795bb9539ed15d2e8d32187f6e3b2",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261222_134517_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-22T13:53:33",
+            "generation_key": "2aa740c7c06e59dabc354c0ef71430cdb6fe8bde3a03649a14f046c932bf8b12"
+          },
+          {
+            "seed": 20269003,
+            "input_sha": "45e20de99e4064a070e6e1970d3e8dd081d6a3a2a1dd94be4bc713c96c2bd8a5",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261222_140457_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-22T14:07:43",
+            "generation_key": "253198306ffccfc8fdb1bc0da4a4ec6fcfaec2f88110aa9fa96737b3fd7c9ea7"
+          }
+        ],
+        "generation_key": "253198306ffccfc8fdb1bc0da4a4ec6fcfaec2f88110aa9fa96737b3fd7c9ea7",
+        "selected_seed": 20269003,
+        "clip_sha": "8479f3f060cabd86fe15265527e76eb380b449f28836f15898082e4ee9aae3d5"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.7,
+        "src_sha": "8479f3f060cabd86fe15265527e76eb380b449f28836f15898082e4ee9aae3d5",
+        "dst": "fast_02.mp4",
+        "asr": "pass",
+        "dst_sha": "26ce8e1ef1690cbec68c962dcdcfbc4aae9b3a2d28df3959a2b5f06694da66ed",
+        "at": "2026-12-22T14:12:24"
+      }
+    },
+    "shot_03": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20269003,
+            "input_sha": "69cee56dfd120a338ea31cf0a331a3adcd9697d8fcb38473e217022703151d92",
+            "verdict": "fail",
+            "reasons": [
+              "缺句或含混：「两百多，泡得真值」没有对上听写结果"
+            ],
+            "run": "20261222_134517_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-22T13:56:17",
+            "generation_key": "9ecd331ed1eed3629313e136a77996f01d3ce77097238109c366b77dae3f5a89"
+          },
+          {
+            "seed": 20269004,
+            "input_sha": "69cee56dfd120a338ea31cf0a331a3adcd9697d8fcb38473e217022703151d92",
+            "verdict": "fail",
+            "reasons": [
+              "多出人声：2.46–5.67s「炮的针指良后错」"
+            ],
+            "run": "20261222_134517_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-22T13:58:46",
+            "generation_key": "9ecd331ed1eed3629313e136a77996f01d3ce77097238109c366b77dae3f5a89"
+          },
+          {
+            "seed": 20269005,
+            "input_sha": "f24430d8a1ffc9436b01355d9bca6f76dc66548af46c3e1d0171c043e5409a23",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261222_135952_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-22T14:02:38",
+            "generation_key": "b8b11017bf2999ded305b8096c1fb5386a8b9b3a6c7b7214565273c28e2606e5"
+          }
+        ],
+        "generation_key": "b8b11017bf2999ded305b8096c1fb5386a8b9b3a6c7b7214565273c28e2606e5",
+        "selected_seed": 20269005,
+        "clip_sha": "9ef6baad68d5828e9dd376d8e431e7a418ba7c9b0ffeeed23c6567546c6f94cf"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.7,
+        "src_sha": "9ef6baad68d5828e9dd376d8e431e7a418ba7c9b0ffeeed23c6567546c6f94cf",
+        "dst": "fast_03.mp4",
+        "asr": "pass",
+        "dst_sha": "c124b7bb6235cbd7d0151268da80be8e223606c1514d723c709bcb48be765a03",
+        "at": "2026-12-22T14:12:24"
+      }
+    }
+  },
+  "updated_at": "2026-12-22T14:12:24"
+}

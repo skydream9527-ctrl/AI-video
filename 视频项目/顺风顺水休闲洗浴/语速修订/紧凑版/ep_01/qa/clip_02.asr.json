@@ -1,0 +1,42 @@
+{
+  "clip": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\语速修订\\紧凑版\\ep_01\\04_切片视频\\clip_02.mp4",
+  "clip_sha": "46b76d7d4c20abc5fc42a15de41a8095f058b7bd1775f74cb484cef71713b125",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.18,
+      "end": 4.87,
+      "text": "原来不用等,70分钟够用。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "原来不用等",
+    "七十分钟够用"
+  ],
+  "matches": [
+    {
+      "line": "原来不用等",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.18,
+      "end": 2.312
+    },
+    {
+      "line": "七十分钟够用",
+      "matched": true,
+      "similarity": 0.667,
+      "segment": 0,
+      "start": 3.165,
+      "end": 4.87
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 5.917
+}

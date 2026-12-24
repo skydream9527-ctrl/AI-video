@@ -5,9 +5,11 @@ ComfyUI（MiniMax H3 音视频联合生成）出片段，本地 ffmpeg 按时间
 
 ## 环境准备
 
+Windows 下如果 `python` 指向 Microsoft Store 占位程序，可在仓库根目录用 `.\aiv-python.cmd pipeline/bridge.py check`。后续命令也可把开头的 `python` 换成 `.\aiv-python.cmd`。它依次查找仓库的 .venv、当前 WorkBuddy Python 和系统 Python，只在本次运行启用 UTF-8。
+
 | 依赖 | 要求 | 本机说明 |
 |---|---|---|
-| Python | ≥ 3.10（出片与收尾脚本仅用标准库；质检听写另需 `faster-whisper`，见 `requirements.txt`） | 流水线在 Windows 台式机运行；ComfyUI 自带 venv 可直接用 |
+| Python | ≥ 3.10。听写需 `faster-whisper`，邻帧修补需 `numpy`，见 `requirements.txt` | 流水线在 Windows 台式机运行，ComfyUI 自带 venv 可直接用 |
 | Node.js | ≥ 18（剪映 MCP 脚本为 ESM，见 `package.json`） | 任意 Node 18+ 即可 |
 | Git | 任意近期版本 | 版本管理与 GitHub 同步 |
 | ffmpeg | 渲染正式成片必需。`bridge.py check` 检查 libx264、aac、tile、xfade、amix normalize 和 ass（libass 烧字幕）。画内字幕修补另需 delogo。Homebrew 默认版不含 libass，只能渲染无字幕的片子 | 优先选能力齐全的版本。同等条件下按 `FFMPEG` → PATH → `FFMPEG_DIRS` → 内置目录查找。内置目录包括 `%LOCALAPPDATA%\AIVideoTools\ffmpeg\bin`。用 `python pipeline/ffmpeg_path.py` 查看命中路径 |

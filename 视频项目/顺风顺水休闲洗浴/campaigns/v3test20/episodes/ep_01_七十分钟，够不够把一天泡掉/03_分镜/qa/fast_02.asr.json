@@ -1,0 +1,42 @@
+{
+  "clip": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\04_切片视频\\fast\\fast_02.mp4",
+  "clip_sha": "4c32672203d8bd766eea20a6d507caeab0df5a1b1e254165a4e3e0cab8f73a57",
+  "model": "small",
+  "segments": [
+    {
+      "start": 1.84,
+      "end": 8.53,
+      "text": "原来不用等,70分钟够用。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "原来不用等",
+    "七十分钟够用"
+  ],
+  "matches": [
+    {
+      "line": "原来不用等",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 1.84,
+      "end": 4.881
+    },
+    {
+      "line": "七十分钟够用",
+      "matched": true,
+      "similarity": 0.667,
+      "segment": 0,
+      "start": 6.097,
+      "end": 8.53
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125
+}

@@ -1,0 +1,998 @@
+{
+  "schema": "ai-video-campaign/v1",
+  "campaign_id": "v3test20",
+  "title": "顺风顺水休闲洗浴 · 20条宣传视频战役",
+  "store_name": "顺风顺水休闲洗浴",
+  "target_count": 20,
+  "created_at": "2026-12-22T15:17:26",
+  "recommended_template_mix": {
+    "storefront_progressive": "约 35-45%（经典门头递进种草）",
+    "hook_first": "约 25-35%（痛点/反差前置钩子）",
+    "ip_series": "约 15-25%（常驻角色连续剧）",
+    "ambient_showcase": "约 10%（质感/单品沉浸氛围）"
+  },
+  "episodes": [
+    {
+      "id": "ep_01",
+      "title": "七十分钟，够不够把一天泡掉",
+      "template": "hook_first",
+      "pacing_preset": "comedy_fast",
+      "primary_selling_point": "sp_01",
+      "secondary_selling_points": [
+        "sp_09",
+        "sp_14"
+      ],
+      "photo_refs": [
+        "photo_07",
+        "photo_04"
+      ],
+      "audience": "加班到九点的写字楼男生",
+      "relationship": "外星来客第一次听说地球人按分钟买放松",
+      "hook": "加班到崩溃的人，最怕听见「还有七十分钟才结束」",
+      "plot_summary": "阿星把「70分钟」听成要排队七十分钟，老周带他躺在扇形灯下，才发现这是一整套 SPA 的时长；全程靠两人对时间感的反差抖包袱。",
+      "dialogue_preview": "阿星：七十分钟是罚站吗／老周：是躺着不许走",
+      "structure": "痛点前置2秒 → 误会升级 → 暖木房体验 → 时长真相 → 价格收尾",
+      "ending": "阿星闭眼装睡拖延时间，老周笑说下次再来",
+      "difficulty": "中",
+      "duration": 32,
+      "scores": {
+        "hook": 19,
+        "selling": 18,
+        "originality": 13,
+        "assets": 14,
+        "feasibility": 13,
+        "conversion": 9,
+        "cost": 4
+      },
+      "rationale": "时长卖点+反差喜剧，转化钩子强",
+      "pilot": true,
+      "edit_style": "comedy",
+      "emotion": "焦躁→松弛→赖着不走",
+      "motivation": "想找一处能彻底停下来的地方",
+      "conflict": "把服务时长误听成等待时长",
+      "cta": "下班就能去，两百多",
+      "tail_subtitle": "七十分钟云舒意境SPA",
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "estimated_shots": 3,
+      "score": 90,
+      "idea_id": "idea_01"
+    },
+    {
+      "id": "ep_02",
+      "title": "浴资里还带一池子水",
+      "template": "hook_first",
+      "pacing_preset": "comedy_fast",
+      "primary_selling_point": "sp_02",
+      "secondary_selling_points": [
+        "sp_04",
+        "sp_09"
+      ],
+      "photo_refs": [
+        "photo_02",
+        "photo_04"
+      ],
+      "audience": "第一次来洗浴的年轻男生",
+      "relationship": "来客算账、老客报菜名式科普",
+      "hook": "「买一张票，还送一整个池子？」",
+      "plot_summary": "阿星以为泡澡要另外加钱，站在蓝马赛克池沿认真算账，老周把「男士浴资含泡澡」拆成一句大白话，两人边走边把淋浴隔间也逛完。",
+      "dialogue_preview": "阿星：池子另算吗／老周：票里就有",
+      "structure": "算账钩子 → 池沿全景 → 逐项解释 → 玻璃隔断动线 → 两百多收尾",
+      "ending": "阿星把算盘收起来直接下水",
+      "difficulty": "中",
+      "duration": 33,
+      "scores": {
+        "hook": 19,
+        "selling": 19,
+        "originality": 12,
+        "assets": 15,
+        "feasibility": 13,
+        "conversion": 10,
+        "cost": 4
+      },
+      "rationale": "价格与包含项一次讲清，转化最强",
+      "pilot": false,
+      "edit_style": "comedy",
+      "emotion": "警惕→意外→放心",
+      "motivation": "怕被加价",
+      "conflict": "误以为服务要逐项收费",
+      "cta": "两百多，男士浴资含泡澡",
+      "tail_subtitle": "男士浴资含泡澡",
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "estimated_shots": 3,
+      "score": 92,
+      "idea_id": "idea_04"
+    },
+    {
+      "id": "ep_03",
+      "title": "这手法，是不是练过",
+      "template": "hook_first",
+      "pacing_preset": "vlog_standard",
+      "primary_selling_point": "sp_03",
+      "secondary_selling_points": [
+        "sp_01",
+        "sp_05"
+      ],
+      "photo_refs": [
+        "photo_07",
+        "photo_04"
+      ],
+      "audience": "肩颈长期紧绷的上班族",
+      "relationship": "来客提问、老客讲手法细节，技师不出声",
+      "hook": "一上手就知道，这不是随便按两下",
+      "plot_summary": "阿星盯着技师的手势连问三个为什么，老周用「一人一床一技师」解释专业度，镜头只给手与床面，不给多余角色。",
+      "dialogue_preview": "阿星：这手法练过吧／老周：一人一床一技师",
+      "structure": "手法特写钩子 → 三连问 → 床面细节 → 扇形灯环境 → 服务名收尾",
+      "ending": "阿星肩膀一松，画面切暖光",
+      "difficulty": "中",
+      "duration": 31,
+      "scores": {
+        "hook": 18,
+        "selling": 18,
+        "originality": 12,
+        "assets": 13,
+        "feasibility": 12,
+        "conversion": 8,
+        "cost": 4
+      },
+      "rationale": "专业度是信任型卖点，适合中速口播",
+      "pilot": false,
+      "edit_style": "product",
+      "emotion": "怀疑→服气",
+      "motivation": "想找真会不会按的地方",
+      "conflict": "外行看不懂手法",
+      "cta": "七十分钟云舒意境SPA",
+      "tail_subtitle": "专业技师手法",
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "estimated_shots": 3,
+      "score": 85,
+      "idea_id": "idea_07"
+    },
+    {
+      "id": "ep_04",
+      "title": "这池子蓝得不像话",
+      "template": "hook_first",
+      "pacing_preset": "comedy_fast",
+      "primary_selling_point": "sp_04",
+      "secondary_selling_points": [
+        "sp_02",
+        "sp_15"
+      ],
+      "photo_refs": [
+        "photo_02",
+        "photo_09"
+      ],
+      "audience": "刷到颜值画面会停留的用户",
+      "relationship": "来客被颜色震住、老客淡定补刀",
+      "hook": "阿星看见池子，第一句是「你们把天空搬进来了？」",
+      "plot_summary": "以蓝马赛克池面做开场反差，阿星坚持要数清瓷砖，老周把他拖去桑拿房，形成「看颜值→被体验留住」的两段落差。",
+      "dialogue_preview": "阿星：这是天空吗／老周：是池子，别数了",
+      "structure": "颜色钩子 → 池面全景 → 数瓷砖包袱 → 桑拿体验 → 舍不得走收尾",
+      "ending": "阿星还在数，老周已经躺下",
+      "difficulty": "中",
+      "duration": 30,
+      "scores": {
+        "hook": 19,
+        "selling": 16,
+        "originality": 14,
+        "assets": 15,
+        "feasibility": 13,
+        "conversion": 8,
+        "cost": 4
+      },
+      "rationale": "画面识别度最高，前2秒留存好",
+      "pilot": false,
+      "edit_style": "comedy",
+      "emotion": "震惊→较真→放松",
+      "motivation": "被视觉吸引",
+      "conflict": "数瓷砖的执念与老客催促",
+      "cta": "去了舍不得走",
+      "tail_subtitle": "蓝色马赛克大浴池",
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "estimated_shots": 3,
+      "score": 89,
+      "idea_id": "idea_09"
+    },
+    {
+      "id": "ep_05",
+      "title": "灯光落在床上的那一秒",
+      "template": "ambient_showcase",
+      "pacing_preset": "ambient_chill",
+      "primary_selling_point": "sp_05",
+      "secondary_selling_points": [
+        "sp_03",
+        "sp_15"
+      ],
+      "photo_refs": [
+        "photo_07",
+        "photo_09"
+      ],
+      "audience": "睡前刷视频的轻内容受众",
+      "relationship": "安静共处，几乎没有对话",
+      "hook": "扇形灯一亮，房间就换了颜色",
+      "plot_summary": "以光线变化为唯一叙事：暖光从扇形灯扩散到深棕山水壁纸、米白床面、灰绿靠枕，再切到桑拿房的自然斜光，用同一种暖调收尾。",
+      "dialogue_preview": "阿星：这里不用说话吧",
+      "structure": "灯亮 → 壁纸 → 床面 → 靠枕 → 斜光 → 尾卡",
+      "ending": "光渐暗，字幕「去了舍不得走」",
+      "difficulty": "低",
+      "duration": 27,
+      "scores": {
+        "hook": 14,
+        "selling": 15,
+        "originality": 14,
+        "assets": 15,
+        "feasibility": 15,
+        "conversion": 7,
+        "cost": 5
+      },
+      "rationale": "光线叙事差异化明显，与喜剧款互补",
+      "pilot": true,
+      "edit_style": "ambient",
+      "emotion": "被吸引→沉下来→不想走",
+      "motivation": "找一处能安静待着的空间",
+      "conflict": "无强冲突",
+      "cta": "随时退，去了舍不得走",
+      "tail_subtitle": "暖木SPA房与扇形灯",
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "estimated_shots": 3,
+      "score": 85,
+      "idea_id": "idea_13"
+    },
+    {
+      "id": "ep_06",
+      "title": "木屋里坐十分钟",
+      "template": "ambient_showcase",
+      "pacing_preset": "ambient_chill",
+      "primary_selling_point": "sp_06",
+      "secondary_selling_points": [
+        "sp_04",
+        "sp_15"
+      ],
+      "photo_refs": [
+        "photo_09",
+        "photo_02"
+      ],
+      "audience": "想找汗蒸放松的用户",
+      "relationship": "一问一答极简，靠环境承担信息",
+      "hook": "全木头的小屋，光从上面斜着进来",
+      "plot_summary": "桑拿房双层座台的木质纹理、顶面筒灯与斜射光依次出现，老周只解释一句「坐一会儿就行」，随后回到蓝马赛克池面做冷热对照。",
+      "dialogue_preview": "老周：坐一会儿，别硬撑",
+      "structure": "木屋全景 → 座台纹理 → 顶面筒灯 → 斜光 → 冷水池对照",
+      "ending": "光束移开，尾卡写桑拿汗蒸",
+      "difficulty": "低",
+      "duration": 26,
+      "scores": {
+        "hook": 14,
+        "selling": 16,
+        "originality": 13,
+        "assets": 15,
+        "feasibility": 15,
+        "conversion": 7,
+        "cost": 5
+      },
+      "rationale": "竖版无字原图，首帧最稳",
+      "pilot": false,
+      "edit_style": "ambient",
+      "emotion": "微热→通透",
+      "motivation": "想蒸一蒸",
+      "conflict": "怕闷，被一句劝住",
+      "cta": "随时退",
+      "tail_subtitle": "桑拿汗蒸",
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "estimated_shots": 3,
+      "score": 85,
+      "idea_id": "idea_14"
+    },
+    {
+      "id": "ep_07",
+      "title": "躺床上还能看山水",
+      "template": "storefront_progressive",
+      "pacing_preset": "vlog_standard",
+      "primary_selling_point": "sp_07",
+      "secondary_selling_points": [
+        "sp_08",
+        "sp_15"
+      ],
+      "photo_refs": [
+        "photo_05",
+        "photo_03"
+      ],
+      "audience": "想找能待一整晚的地方的人",
+      "relationship": "老客带路，环境先于情节",
+      "hook": "先认门脸，再找那面山水墙",
+      "plot_summary": "门头静帧后依次交代前台木格栅与山水装饰画，再进休息大厅看成排躺床与深绿靠枕，最后才由两人坐下聊「不想走」。",
+      "dialogue_preview": "老周：躺下就不想数时间了",
+      "structure": "门头 → 前台山水墙 → 躺椅区 → 坐下体验 → 收尾",
+      "ending": "两人各自靠好，尾卡上门头图",
+      "difficulty": "中",
+      "duration": 34,
+      "scores": {
+        "hook": 16,
+        "selling": 16,
+        "originality": 12,
+        "assets": 15,
+        "feasibility": 12,
+        "conversion": 8,
+        "cost": 4
+      },
+      "rationale": "把休息区做成递进终点，动线完整",
+      "pilot": false,
+      "edit_style": "vlog",
+      "emotion": "走动→停下→留恋",
+      "motivation": "找个能歇脚的地方",
+      "conflict": "新客想直奔核心区",
+      "cta": "去了舍不得走",
+      "tail_subtitle": "休息大厅山水墙",
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "estimated_shots": 3,
+      "score": 83,
+      "idea_id": "idea_16"
+    },
+    {
+      "id": "ep_08",
+      "title": "蓝色天花板下面",
+      "template": "ip_series",
+      "pacing_preset": "comedy_fast",
+      "primary_selling_point": "sp_08",
+      "secondary_selling_points": [
+        "sp_04",
+        "sp_11"
+      ],
+      "photo_refs": [
+        "photo_08",
+        "photo_02"
+      ],
+      "audience": "常驻双人系列粉丝",
+      "relationship": "固定 IP 搭档，阿星研究地球收纳规则",
+      "hook": "阿星认定更衣柜是外星人的传送舱",
+      "plot_summary": "常驻双人第三集：阿星对木质更衣柜与双盆洗漱台产生离谱解读，老周用「过期不怕」把团购券话题顺出来，最后在蓝马赛克池边收包袱。",
+      "dialogue_preview": "阿星：这柜子通哪儿／老周：通你的衣服",
+      "structure": "系列梗 → 柜门研究 → 洗漱台 → 券话题 → 池边收尾",
+      "ending": "阿星认真记下「地球收纳学」",
+      "difficulty": "中",
+      "duration": 30,
+      "scores": {
+        "hook": 18,
+        "selling": 14,
+        "originality": 14,
+        "assets": 13,
+        "feasibility": 13,
+        "conversion": 8,
+        "cost": 4
+      },
+      "rationale": "冷门功能区也能出喜剧点",
+      "pilot": false,
+      "edit_style": "comedy",
+      "emotion": "一本正经→被纠正→自得",
+      "motivation": "研究地球设施",
+      "conflict": "离谱误读",
+      "cta": "过期不怕",
+      "tail_subtitle": "更衣柜与洗漱区",
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "estimated_shots": 3,
+      "score": 84,
+      "idea_id": "idea_19"
+    },
+    {
+      "id": "ep_09",
+      "title": "两百多，泡得舒服",
+      "template": "hook_first",
+      "pacing_preset": "comedy_fast",
+      "primary_selling_point": "sp_09",
+      "secondary_selling_points": [
+        "sp_01",
+        "sp_10"
+      ],
+      "photo_refs": [
+        "photo_07",
+        "photo_02"
+      ],
+      "audience": "对价格敏感又怕踩坑的人",
+      "relationship": "来客猜价、老客报价后补一句承诺",
+      "hook": "猜一次：七十分钟 SPA 要多少",
+      "plot_summary": "阿星从四位数一路猜下来，老周报出「两百多」，随后把随时退补上；镜头始终在暖木房与蓝马赛克池之间来回，画面不出现任何价目表。",
+      "dialogue_preview": "阿星：得四位数吧／老周：两百多，泡得舒服",
+      "structure": "猜价钩子 → 三次离谱报价 → 真实数字 → 随时退 → 尾卡",
+      "ending": "阿星把计算器收起来",
+      "difficulty": "中",
+      "duration": 30,
+      "scores": {
+        "hook": 19,
+        "selling": 19,
+        "originality": 13,
+        "assets": 14,
+        "feasibility": 14,
+        "conversion": 10,
+        "cost": 4
+      },
+      "rationale": "价格钩子经过 T01 实机验证可念性好",
+      "pilot": false,
+      "edit_style": "comedy",
+      "emotion": "紧张→意外→踏实",
+      "motivation": "怕贵",
+      "conflict": "预算预期与实际差太大",
+      "cta": "两百多，随时退",
+      "tail_subtitle": "两百多，泡得舒服",
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "estimated_shots": 3,
+      "score": 93,
+      "idea_id": "idea_20"
+    },
+    {
+      "id": "ep_10",
+      "title": "随时退，这三个字最管用",
+      "template": "hook_first",
+      "pacing_preset": "comedy_fast",
+      "primary_selling_point": "sp_10",
+      "secondary_selling_points": [
+        "sp_11",
+        "sp_13"
+      ],
+      "photo_refs": [
+        "photo_05",
+        "photo_07"
+      ],
+      "audience": "怕买了不能用的犹豫型用户",
+      "relationship": "来客反复确认退改、老客一次讲透",
+      "hook": "买之前最怕的，不是贵，是不能用",
+      "plot_summary": "阿星把「随时退」当成某种地球仪式反复确认，老周顺手把过期不怕与团购一并说清，两人在暖木房门口完成决策。",
+      "dialogue_preview": "阿星：真能随时退／老周：随时退，过期也不怕",
+      "structure": "犹豫钩子 → 三连确认 → 承诺解释 → 团购入口 → 决策收尾",
+      "ending": "阿星点头，画面切扇形灯",
+      "difficulty": "中",
+      "duration": 30,
+      "scores": {
+        "hook": 19,
+        "selling": 18,
+        "originality": 12,
+        "assets": 13,
+        "feasibility": 14,
+        "conversion": 10,
+        "cost": 4
+      },
+      "rationale": "直击决策阻力，转化权重高",
+      "pilot": false,
+      "edit_style": "product",
+      "emotion": "犹豫→确认→下单",
+      "motivation": "怕被套住",
+      "conflict": "对退改不信任",
+      "cta": "随时退，过期不怕",
+      "tail_subtitle": "随时退",
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "estimated_shots": 3,
+      "score": 90,
+      "idea_id": "idea_23"
+    },
+    {
+      "id": "ep_11",
+      "title": "券过期那天，他慌了",
+      "template": "hook_first",
+      "pacing_preset": "comedy_fast",
+      "primary_selling_point": "sp_11",
+      "secondary_selling_points": [
+        "sp_10",
+        "sp_13"
+      ],
+      "photo_refs": [
+        "photo_05",
+        "photo_04"
+      ],
+      "audience": "囤券常忘用的用户",
+      "relationship": "来客焦虑、老客轻描淡写化解",
+      "hook": "「过期了怎么办」是囤券人的集体噩梦",
+      "plot_summary": "阿星发现券过了日子当场僵住，老周用「过期不怕」一句化解，顺带把随时退与团购入口讲清，两人在按摩床旁完成一次安心对话。",
+      "dialogue_preview": "阿星：过期了／老周：过期不怕",
+      "structure": "焦虑钩子 → 僵住反应 → 承诺解释 → 团购入口 → 安心收尾",
+      "ending": "阿星把券重新收好",
+      "difficulty": "中",
+      "duration": 29,
+      "scores": {
+        "hook": 18,
+        "selling": 17,
+        "originality": 13,
+        "assets": 13,
+        "feasibility": 14,
+        "conversion": 9,
+        "cost": 4
+      },
+      "rationale": "囤券痛点具体，容易被评论区接住",
+      "pilot": false,
+      "edit_style": "product",
+      "emotion": "慌→愣→放心",
+      "motivation": "怕浪费",
+      "conflict": "时间过期",
+      "cta": "过期不怕，随时退",
+      "tail_subtitle": "过期不怕",
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "estimated_shots": 3,
+      "score": 88,
+      "idea_id": "idea_26"
+    },
+    {
+      "id": "ep_12",
+      "title": "买两张，一张给兄弟",
+      "template": "hook_first",
+      "pacing_preset": "comedy_fast",
+      "primary_selling_point": "sp_12",
+      "secondary_selling_points": [
+        "sp_13",
+        "sp_09"
+      ],
+      "photo_refs": [
+        "photo_02",
+        "photo_09"
+      ],
+      "audience": "想约朋友一起去的男生",
+      "relationship": "来客研究「送」的地球含义、老客示范",
+      "hook": "「能送兄弟」四个字，他研究了半分钟",
+      "plot_summary": "阿星把能送兄弟理解成要把兄弟装箱，老周用团购把两张券讲明白，两人在蓝马赛克池沿与桑拿房之间把误会拆完。",
+      "dialogue_preview": "阿星：兄弟要打包吗／老周：团购两张就行",
+      "structure": "语义误会钩子 → 装箱包袱 → 团购解释 → 双人体验 → 尾卡",
+      "ending": "阿星给兄弟发消息",
+      "difficulty": "中",
+      "duration": 31,
+      "scores": {
+        "hook": 19,
+        "selling": 17,
+        "originality": 14,
+        "assets": 14,
+        "feasibility": 13,
+        "conversion": 10,
+        "cost": 4
+      },
+      "rationale": "社交裂变点明确，分享动机强",
+      "pilot": false,
+      "edit_style": "comedy",
+      "emotion": "困惑→恍然→想约人",
+      "motivation": "想找个伴",
+      "conflict": "字面误读",
+      "cta": "团购，能送兄弟",
+      "tail_subtitle": "能送兄弟",
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "estimated_shots": 3,
+      "score": 91,
+      "idea_id": "idea_28"
+    },
+    {
+      "id": "ep_13",
+      "title": "团购入口在哪一页",
+      "template": "hook_first",
+      "pacing_preset": "comedy_fast",
+      "primary_selling_point": "sp_13",
+      "secondary_selling_points": [
+        "sp_09",
+        "sp_10"
+      ],
+      "photo_refs": [
+        "photo_05",
+        "photo_07"
+      ],
+      "audience": "习惯先搜团购再下单的人",
+      "relationship": "来客找入口、老客报关键词",
+      "hook": "别在店里找收银台，先在手机上找团购",
+      "plot_summary": "阿星在前台认真找实体团购窗口，老周把团购、两百多、随时退三件事一次讲清，镜头在暖木格栅与扇形灯之间切换，不出现任何屏幕与文字。",
+      "dialogue_preview": "阿星：窗口在哪／老周：手机上，搜团购",
+      "structure": "找入口钩子 → 前台误会 → 三件事讲清 → 暖木房收尾 → CTA",
+      "ending": "阿星把手机收起来直接躺下",
+      "difficulty": "中",
+      "duration": 30,
+      "scores": {
+        "hook": 18,
+        "selling": 18,
+        "originality": 13,
+        "assets": 13,
+        "feasibility": 14,
+        "conversion": 10,
+        "cost": 4
+      },
+      "rationale": "转化路径最直接的商业款",
+      "pilot": false,
+      "edit_style": "product",
+      "emotion": "摸索→明白→行动",
+      "motivation": "想省钱省事",
+      "conflict": "找错入口",
+      "cta": "团购，两百多，随时退",
+      "tail_subtitle": "团购",
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "estimated_shots": 3,
+      "score": 90,
+      "idea_id": "idea_31"
+    },
+    {
+      "id": "ep_14",
+      "title": "下班拐个弯就到",
+      "template": "hook_first",
+      "pacing_preset": "comedy_fast",
+      "primary_selling_point": "sp_14",
+      "secondary_selling_points": [
+        "sp_09",
+        "sp_10"
+      ],
+      "photo_refs": [
+        "photo_05",
+        "photo_04"
+      ],
+      "audience": "通勤疲惫的职场人",
+      "relationship": "来客还穿着上班的状态、老客接住情绪",
+      "hook": "不用请假，不用挑周末，下班拐个弯",
+      "plot_summary": "阿星带着一身班味儿进门，老周把「下班就能去」说成一句解压口令，随后在按摩床边补上两百多与随时退，画面全程不出现地址与营业时间。",
+      "dialogue_preview": "阿星：还来得及吗／老周：下班就能去",
+      "structure": "班味儿钩子 → 进门 → 换装暗示 → 价格承诺 → 放松收尾",
+      "ending": "阿星肩膀一松",
+      "difficulty": "中",
+      "duration": 29,
+      "scores": {
+        "hook": 19,
+        "selling": 17,
+        "originality": 12,
+        "assets": 13,
+        "feasibility": 14,
+        "conversion": 10,
+        "cost": 4
+      },
+      "rationale": "场景化 CTA，避免编造营业信息",
+      "pilot": false,
+      "edit_style": "product",
+      "emotion": "疲惫→被接住→松弛",
+      "motivation": "想立刻缓一下",
+      "conflict": "以为要专门安排时间",
+      "cta": "两百多，随时退",
+      "tail_subtitle": "下班就能去",
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "estimated_shots": 3,
+      "score": 89,
+      "idea_id": "idea_34"
+    },
+    {
+      "id": "ep_15",
+      "title": "说好十分钟，坐了一晚上",
+      "template": "hook_first",
+      "pacing_preset": "comedy_fast",
+      "primary_selling_point": "sp_15",
+      "secondary_selling_points": [
+        "sp_09",
+        "sp_10"
+      ],
+      "photo_refs": [
+        "photo_03",
+        "photo_07"
+      ],
+      "audience": "容易被真实体验打动的观众",
+      "relationship": "来客嘴硬、老客看穿",
+      "hook": "「我就坐十分钟」是店里最大的谎言",
+      "plot_summary": "阿星进门先声明只待十分钟，随后在躺椅区与暖木房之间不断延长时间，老周用两百多和随时退拆穿他的嘴硬，最后他自己承认不想走。",
+      "dialogue_preview": "阿星：再坐五分钟／老周：你说了六次了",
+      "structure": "嘴硬钩子 → 三次延时 → 环境递进 → 拆穿 → 自认收尾",
+      "ending": "阿星把外套往椅背一搭",
+      "difficulty": "中",
+      "duration": 32,
+      "scores": {
+        "hook": 19,
+        "selling": 16,
+        "originality": 14,
+        "assets": 14,
+        "feasibility": 13,
+        "conversion": 9,
+        "cost": 4
+      },
+      "rationale": "体验型口碑句，适合做账号记忆点",
+      "pilot": false,
+      "edit_style": "comedy",
+      "emotion": "克制→沉迷→自嘲",
+      "motivation": "只想短暂停留",
+      "conflict": "自我承诺被打破",
+      "cta": "两百多，随时退",
+      "tail_subtitle": "去了舍不得走",
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "estimated_shots": 3,
+      "score": 89,
+      "idea_id": "idea_37"
+    },
+    {
+      "id": "ep_16",
+      "title": "两百多能买什么",
+      "template": "ip_series",
+      "pacing_preset": "comedy_fast",
+      "primary_selling_point": "sp_09",
+      "secondary_selling_points": [
+        "sp_12",
+        "sp_13"
+      ],
+      "photo_refs": [
+        "photo_04",
+        "photo_09"
+      ],
+      "audience": "常驻双人系列粉丝",
+      "relationship": "固定搭档的换算型包袱",
+      "hook": "他开始用外星货币换算两百多",
+      "plot_summary": "常驻双人第五集：阿星把两百多换算成星际单位，越算越离谱，老周拿「能送兄弟」「团购」把话题拉回团购页面，最后在桑拿房收尾。",
+      "dialogue_preview": "阿星：折合三颗小行星／老周：折合两张团购券",
+      "structure": "系列梗 → 换算失败 → 团购解释 → 桑拿收尾 → 追更钩子",
+      "ending": "阿星宣布放弃外星汇率",
+      "difficulty": "中",
+      "duration": 31,
+      "scores": {
+        "hook": 18,
+        "selling": 17,
+        "originality": 14,
+        "assets": 13,
+        "feasibility": 13,
+        "conversion": 9,
+        "cost": 4
+      },
+      "rationale": "价格与团购组合，IP 款差异化",
+      "pilot": false,
+      "edit_style": "comedy",
+      "emotion": "较真→放弃→跟风",
+      "motivation": "想弄懂地球价格",
+      "conflict": "换算体系不通",
+      "cta": "团购，能送兄弟",
+      "tail_subtitle": "两百多",
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "estimated_shots": 3,
+      "score": 88,
+      "idea_id": "idea_22"
+    },
+    {
+      "id": "ep_17",
+      "title": "两个人的团购学",
+      "template": "ip_series",
+      "pacing_preset": "comedy_fast",
+      "primary_selling_point": "sp_13",
+      "secondary_selling_points": [
+        "sp_12",
+        "sp_15"
+      ],
+      "photo_refs": [
+        "photo_08",
+        "photo_09"
+      ],
+      "audience": "固定双人组合粉丝",
+      "relationship": "固定 IP 搭档，老客教来客用团购",
+      "hook": "阿星把团购理解成集体采购物资",
+      "plot_summary": "常驻双人第九集：阿星在更衣柜前给团购写了一份「物资清单」，老周改成两张券，最后两人在桑拿房斜光里确认能送兄弟、去了舍不得走。",
+      "dialogue_preview": "阿星：需要几车／老周：两张券",
+      "structure": "系列梗 → 清单误会 → 改成券 → 桑拿收尾 → 追更钩子",
+      "ending": "清单被折成纸飞机",
+      "difficulty": "中",
+      "duration": 31,
+      "scores": {
+        "hook": 18,
+        "selling": 16,
+        "originality": 15,
+        "assets": 13,
+        "feasibility": 13,
+        "conversion": 9,
+        "cost": 4
+      },
+      "rationale": "商业信息做成 IP 包袱，差异化明显",
+      "pilot": false,
+      "edit_style": "comedy",
+      "emotion": "郑重→被简化→轻快",
+      "motivation": "想搞懂规则",
+      "conflict": "术语误读",
+      "cta": "团购，能送兄弟",
+      "tail_subtitle": "团购",
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "estimated_shots": 3,
+      "score": 88,
+      "idea_id": "idea_33"
+    },
+    {
+      "id": "ep_18",
+      "title": "老周的第九次告别失败",
+      "template": "ip_series",
+      "pacing_preset": "comedy_fast",
+      "primary_selling_point": "sp_15",
+      "secondary_selling_points": [
+        "sp_12",
+        "sp_13"
+      ],
+      "photo_refs": [
+        "photo_04",
+        "photo_02"
+      ],
+      "audience": "常驻双人系列粉丝",
+      "relationship": "固定 IP 搭档，告别成为固定梗",
+      "hook": "每一集结尾他都说要走，每一集都没走成",
+      "plot_summary": "常驻双人第十集：老周第九次宣布回家，阿星在按摩床与蓝马赛克池沿之间各找出一个「再等等」的理由，最后两人用团购约定下集。",
+      "dialogue_preview": "老周：真走了／阿星：那池子还没看够",
+      "structure": "系列告别梗 → 三次挽留 → 池沿 → 团购约定 → 追更钩子",
+      "ending": "两人同时坐下",
+      "difficulty": "中",
+      "duration": 31,
+      "scores": {
+        "hook": 18,
+        "selling": 15,
+        "originality": 15,
+        "assets": 14,
+        "feasibility": 13,
+        "conversion": 9,
+        "cost": 4
+      },
+      "rationale": "把口碑句做成系列固定结尾",
+      "pilot": false,
+      "edit_style": "comedy",
+      "emotion": "要走的决心→瓦解→默契",
+      "motivation": "想结束这一集",
+      "conflict": "告别被打断",
+      "cta": "团购，能送兄弟",
+      "tail_subtitle": "去了舍不得走",
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "estimated_shots": 3,
+      "score": 88,
+      "idea_id": "idea_39"
+    },
+    {
+      "id": "ep_19",
+      "title": "阿星第七次问还剩几分钟",
+      "template": "ip_series",
+      "pacing_preset": "comedy_fast",
+      "primary_selling_point": "sp_01",
+      "secondary_selling_points": [
+        "sp_15",
+        "sp_10"
+      ],
+      "photo_refs": [
+        "photo_04",
+        "photo_07"
+      ],
+      "audience": "追更短剧的账号粉丝",
+      "relationship": "固定双人 IP 搭档，阿星负责误会、老周负责拆台",
+      "hook": "「还剩几分钟」这句话，他一集能问八遍",
+      "plot_summary": "常驻双人第六集：阿星每体验一个新环节都要确认时间，老周用「随时退」「去了舍不得走」逐句拆台，最后阿星自己把七十分钟用完了。",
+      "dialogue_preview": "阿星：还剩几分钟／老周：你刚问过",
+      "structure": "系列开场梗 → 三连追问 → 体验递进 → 自我打脸 → 追更钩子",
+      "ending": "阿星小声说「下集还来」",
+      "difficulty": "中",
+      "duration": 30,
+      "scores": {
+        "hook": 18,
+        "selling": 16,
+        "originality": 14,
+        "assets": 13,
+        "feasibility": 13,
+        "conversion": 9,
+        "cost": 4
+      },
+      "rationale": "IP 连续剧辨识度高，适合批量复用角色",
+      "pilot": false,
+      "edit_style": "comedy",
+      "emotion": "好奇→纠结→舍不得",
+      "motivation": "想把七十分钟用满",
+      "conflict": "反复追问与老客的耐心拉扯",
+      "cta": "团购，能送兄弟",
+      "tail_subtitle": "随时退 · 去了舍不得走",
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "estimated_shots": 3,
+      "score": 87,
+      "idea_id": "idea_03"
+    },
+    {
+      "id": "ep_20",
+      "title": "价格放在最后说",
+      "template": "storefront_progressive",
+      "pacing_preset": "vlog_standard",
+      "primary_selling_point": "sp_09",
+      "secondary_selling_points": [
+        "sp_03",
+        "sp_05"
+      ],
+      "photo_refs": [
+        "photo_05",
+        "photo_07"
+      ],
+      "audience": "先看内容再决定的人",
+      "relationship": "老客压住节奏，最后才报价格",
+      "hook": "门头、大堂、暖木房，价格最后讲",
+      "plot_summary": "完整门头递进：静帧、推门、前台山水墙、暖木 SPA 房、手法细节依次交代完，最后一段才由老周报出两百多并带出随时退。",
+      "dialogue_preview": "老周：看完再说多少钱",
+      "structure": "门头 → 大堂 → 暖木房 → 手法 → 价格 → CTA",
+      "ending": "尾卡上门头图与价格短句",
+      "difficulty": "中",
+      "duration": 36,
+      "scores": {
+        "hook": 16,
+        "selling": 19,
+        "originality": 11,
+        "assets": 15,
+        "feasibility": 12,
+        "conversion": 10,
+        "cost": 4
+      },
+      "rationale": "验证卖点由浅入深、价格不前置",
+      "pilot": false,
+      "edit_style": "vlog",
+      "emotion": "观望→认可→行动",
+      "motivation": "不想被硬推销",
+      "conflict": "新客反复问价",
+      "cta": "两百多，随时退",
+      "tail_subtitle": "顺风顺水休闲洗浴",
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "estimated_shots": 3,
+      "score": 87,
+      "idea_id": "idea_21"
+    }
+  ],
+  "reserve": [
+    "idea_25",
+    "idea_29",
+    "idea_30",
+    "idea_06",
+    "idea_24",
+    "idea_32",
+    "idea_38",
+    "idea_02",
+    "idea_05",
+    "idea_08",
+    "idea_11",
+    "idea_15",
+    "idea_35",
+    "idea_12",
+    "idea_27",
+    "idea_40",
+    "idea_17",
+    "idea_18",
+    "idea_36",
+    "idea_10"
+  ]
+}

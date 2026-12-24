@@ -1,0 +1,42 @@
+{
+  "clip": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\语速修订\\紧凑版\\ep_01\\04_切片视频\\clip_01.mp4",
+  "clip_sha": "adc02f8936e8c5bdc59e5c9d7ffe9645f7afab5e2e44ccd7b45bc4639d6939c9",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.43,
+      "end": 5.43,
+      "text": "70分钟，是罚站吗，是躺着不许走。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "七十分钟是罚站吗",
+    "是躺着不许走"
+  ],
+  "matches": [
+    {
+      "line": "七十分钟是罚站吗",
+      "matched": true,
+      "similarity": 0.75,
+      "segment": 0,
+      "start": 1.144,
+      "end": 3.287
+    },
+    {
+      "line": "是躺着不许走",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 3.287,
+      "end": 5.43
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 5.583
+}

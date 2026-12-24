@@ -1,0 +1,33 @@
+{
+  "clip": "D:\\video\\视频项目\\T01_回归样片_WindowsV3_20261222_P2\\04_切片视频\\shot_01.mp4",
+  "clip_sha": "f1095cf6ab9894ac6ce5421a4d45e8aa789d5a6c257499c99ac4d06957f711d3",
+  "model": "pipeline/_work/asr_models/small",
+  "segments": [
+    {
+      "start": 6.35,
+      "end": 9.35,
+      "text": "下班啦，上楼泡一个。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "下班了，上楼泡一个"
+  ],
+  "matches": [
+    {
+      "line": "下班了，上楼泡一个",
+      "matched": true,
+      "similarity": 0.875,
+      "segment": 0,
+      "start": 6.35,
+      "end": 9.35
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125
+}

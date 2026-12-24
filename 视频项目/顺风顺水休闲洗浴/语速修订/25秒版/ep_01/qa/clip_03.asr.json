@@ -1,0 +1,42 @@
+{
+  "clip": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\语速修订\\25秒版\\ep_01\\04_切片视频\\clip_03.mp4",
+  "clip_sha": "9e0bdb8aa689cfeba42c6c659f589f124d7bb12e5d50b2f6c9a64d2a335f42f7",
+  "model": "small",
+  "segments": [
+    {
+      "start": 1.01,
+      "end": 6.01,
+      "text": "两百多泡的舒服,下班就能去。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "两百多，泡得舒服",
+    "下班就能去"
+  ],
+  "matches": [
+    {
+      "line": "两百多，泡得舒服",
+      "matched": true,
+      "similarity": 0.857,
+      "segment": 0,
+      "start": 1.01,
+      "end": 3.927
+    },
+    {
+      "line": "下班就能去",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 3.927,
+      "end": 6.01
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 7.875
+}

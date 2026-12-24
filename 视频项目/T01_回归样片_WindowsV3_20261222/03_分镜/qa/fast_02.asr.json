@@ -1,0 +1,47 @@
+{
+  "clip": "D:\\video\\视频项目\\T01_回归样片_WindowsV3_20261222\\04_切片视频\\fast\\fast_02.mp4",
+  "clip_sha": "7fe62f8efa3f46abbe9d94fd5c3ce9183c724e35f93d7d2b2552374ea3bdf267",
+  "model": "pipeline/_work/asr_models/small",
+  "segments": [
+    {
+      "start": 0.24,
+      "end": 2.24,
+      "text": "老规矩,70分钟。"
+    },
+    {
+      "start": 2.24,
+      "end": 4.24,
+      "text": "好嘞,这边请。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "老规矩，七十分钟",
+    "好嘞，这边请"
+  ],
+  "matches": [
+    {
+      "line": "老规矩，七十分钟",
+      "matched": true,
+      "similarity": 0.714,
+      "segment": 0,
+      "start": 0.24,
+      "end": 2.24
+    },
+    {
+      "line": "好嘞，这边请",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 1,
+      "start": 2.24,
+      "end": 4.24
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 7.792
+}

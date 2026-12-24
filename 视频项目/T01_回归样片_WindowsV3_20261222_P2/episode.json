@@ -1,0 +1,126 @@
+{
+  "schema": "ai-video-episode/v1",
+  "episode_id": "T01",
+  "title": "T01 回归样片·下班泡个澡",
+  "pilot": false,
+  "narrative_template": "hook_first",
+  "pacing_preset": "comedy_fast",
+  "primary_selling_point": "sp_13",
+  "secondary_selling_points": [
+    "sp_01",
+    "sp_09",
+    "sp_10"
+  ],
+  "hook": "老周下班直接上楼：今天泡一个",
+  "plot_summary": "回归样片（设计稿 §4.7）：3 镜、1.3x，覆盖三种首帧方式。镜1 photo_crop（含字照片 photo_06 + 镜头级 ref_crop）老周走进画面说 1 句；镜2 comfy_i2i（photo_05 前台）老周与店员一问一答；镜3 comfy_t2i（休息大厅）两人各 1 句收尾 + 尾卡字幕。只用已确认卖点：七十分钟、两百多、随时退、下班就能去。",
+  "cast_ids": [
+    "regular_guest",
+    "front_desk"
+  ],
+  "opening_card": null,
+  "tail_subtitle": "两百多随时退，下班就能去",
+  "seed_base": 20269000,
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "上楼：下班泡一个",
+      "scene_name": "楼梯大堂入口 / 实拍安全框",
+      "scene_lock": "The same real bathhouse entrance with grey stone stairs, potted green plants and a pale marble floor, warm ceiling lights, vertical 9:16 composition",
+      "first_frame_mode": "photo_crop",
+      "ref_photo_id": "photo_06",
+      "ref_crop": {
+        "x": 0.0,
+        "y": 0.5,
+        "w": 0.52,
+        "h": 0.5
+      },
+      "cast_ids": [
+        "regular_guest"
+      ],
+      "composition": "vertical 9:16 medium shot of the stone stairs and potted plants, the guest enters from the left edge",
+      "shot_type": "medium shot",
+      "visual_action": "Lao Zhou, the seasoned regular, walks into frame from the left edge at the foot of the stone stairs, stops, turns toward the camera and says one relaxed short line, then closes his mouth and smiles. Exactly one figure in the entire frame: Lao Zhou, the seasoned regular; no other people, no staff, no background humans, no silhouettes.",
+      "camera_move": "Steady handheld follow with a gentle slow push in",
+      "ambience": "quiet lobby room tone and soft distant footsteps, no other voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Exactly one figure in the entire frame: Lao Zhou, the seasoned regular; no other people, no staff, no background humans, no silhouettes.",
+      "dialogues": [
+        {
+          "speaker_id": "regular_guest",
+          "text": "下班了，上楼泡一个",
+          "start_s": 0.8,
+          "end_s": 3.4,
+          "tone": "relaxed and satisfied"
+        }
+      ]
+    },
+    {
+      "id": "shot_02",
+      "title": "前台：老规矩七十分钟",
+      "scene_name": "暖木前台大堂 / 近景",
+      "scene_lock": "The same real warm contemporary bathhouse lobby front desk, pale wood lattice ceiling, beige stone counter, warm amber wall lamp and completely blank wall, no readable screens, vertical 9:16 composition",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_05",
+      "denoise": 0.65,
+      "cast_ids": [
+        "regular_guest",
+        "front_desk"
+      ],
+      "composition": "vertical 9:16 tight two-shot at the front desk: Lao Zhou large on the left, exactly one front desk attendant in a dark charcoal uniform large on the right, plain warm wall behind",
+      "shot_type": "tight two-shot",
+      "visual_action": "Lao Zhou leans on the counter and says one short line; the single front desk attendant nods politely and replies one short line with a closed-mouth smile afterwards, only these two figures in frame. Exactly two figures in the entire frame: Lao Zhou, the seasoned regular and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes. He lifts one hand slightly before leaning on the counter.",
+      "camera_move": "Tight two-shot with a slow lateral drift keeping both faces large",
+      "ambience": "quiet lobby room tone and soft paper rustle, no other voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Exactly two figures in the entire frame: Lao Zhou, the seasoned regular and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes.",
+      "dialogues": [
+        {
+          "speaker_id": "regular_guest",
+          "text": "老规矩，七十分钟",
+          "start_s": 0.6,
+          "end_s": 2.8,
+          "tone": "casual and familiar"
+        },
+        {
+          "speaker_id": "front_desk",
+          "text": "好嘞，这边请",
+          "start_s": 4.2,
+          "end_s": 6.4,
+          "tone": "polite clear and neutral"
+        }
+      ]
+    },
+    {
+      "id": "shot_03",
+      "title": "休息大厅：两百多随时退",
+      "scene_name": "休息大厅 / 文生图",
+      "scene_lock": "A calm bathhouse rest lounge with pale reclining chairs, warm amber ceiling lights and a large plain misty landscape mural wall with no characters or writing, vertical 9:16 composition",
+      "first_frame_mode": "comfy_t2i",
+      "ref_photo_id": "",
+      "cast_ids": [
+        "regular_guest",
+        "front_desk"
+      ],
+      "composition": "vertical 9:16 medium two-shot: Lao Zhou reclining in a lounge chair on the left, the front desk attendant standing on the right holding a small towel tray",
+      "shot_type": "medium two-shot",
+      "visual_action": "Lao Zhou stretches in the reclining chair and says one contented short line; the front desk attendant smiles and answers one short line, then both stay quiet. Exactly two figures in the entire frame: Lao Zhou, the seasoned regular and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes.",
+      "camera_move": "Slow gentle push in, steady",
+      "ambience": "very quiet lounge room tone, no other voices",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Exactly two figures in the entire frame: Lao Zhou, the seasoned regular and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes.",
+      "dialogues": [
+        {
+          "speaker_id": "regular_guest",
+          "text": "两百多，泡得舒服",
+          "start_s": 0.6,
+          "end_s": 2.8,
+          "tone": "contented and warm"
+        },
+        {
+          "speaker_id": "front_desk",
+          "text": "随时退，放心来",
+          "start_s": 4.2,
+          "end_s": 6.6,
+          "tone": "polite clear and neutral"
+        }
+      ]
+    }
+  ]
+}

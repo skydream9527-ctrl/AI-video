@@ -1,0 +1,694 @@
+{
+  "schema": "ai-video-store-profile/v1",
+  "store_name": "顺风顺水休闲洗浴",
+  "industry": "洗浴SPA",
+  "created_at": "2026-12-22T14:47:03",
+  "updated_at": "2026-12-22T14:47:10",
+  "style_lock": "warm contemporary Chinese bathhouse interior, vertical 9:16 composition, cinematic, warm amber ceiling lights, pale wood and beige marble, pale blue massage beds, blue mosaic pool, soft steam, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark",
+  "style_notes_zh": "暖琥珀顶灯 + 浅木/米色大理石 + 淡蓝按摩床 + 蓝马赛克大浴池 + 轻蒸汽；9:16 竖版电影感；生成画面零文字（店名只在实拍片头/尾卡与剪映文字轨）。",
+  "selling_points": [
+    {
+      "id": "sp_01",
+      "type": "product_feature",
+      "label": "70分钟云舒意境SPA",
+      "detail": "",
+      "evidence_photos": [
+        "photo_07"
+      ],
+      "status": "confirmed",
+      "source": "photo",
+      "source_note": "沿用生产门店已确认宣传事实与实拍依据（stores/顺风顺水休闲洗浴），隔离测试目录复用"
+    },
+    {
+      "id": "sp_02",
+      "type": "product_feature",
+      "label": "男士浴资含泡澡",
+      "detail": "",
+      "evidence_photos": [
+        "photo_02",
+        "photo_04"
+      ],
+      "status": "confirmed",
+      "source": "photo",
+      "source_note": "沿用生产门店已确认宣传事实与实拍依据（stores/顺风顺水休闲洗浴），隔离测试目录复用"
+    },
+    {
+      "id": "sp_03",
+      "type": "product_feature",
+      "label": "专业技师手法",
+      "detail": "",
+      "evidence_photos": [
+        "photo_04",
+        "photo_07"
+      ],
+      "status": "confirmed",
+      "source": "photo",
+      "source_note": "沿用生产门店已确认宣传事实与实拍依据（stores/顺风顺水休闲洗浴），隔离测试目录复用"
+    },
+    {
+      "id": "sp_04",
+      "type": "product_feature",
+      "label": "蓝色马赛克大浴池",
+      "detail": "",
+      "evidence_photos": [
+        "photo_02"
+      ],
+      "status": "confirmed",
+      "source": "photo",
+      "source_note": "沿用生产门店已确认宣传事实与实拍依据（stores/顺风顺水休闲洗浴），隔离测试目录复用"
+    },
+    {
+      "id": "sp_05",
+      "type": "product_feature",
+      "label": "暖木SPA房与扇形灯",
+      "detail": "",
+      "evidence_photos": [
+        "photo_07"
+      ],
+      "status": "confirmed",
+      "source": "photo",
+      "source_note": "沿用生产门店已确认宣传事实与实拍依据（stores/顺风顺水休闲洗浴），隔离测试目录复用"
+    },
+    {
+      "id": "sp_06",
+      "type": "product_feature",
+      "label": "桑拿汗蒸",
+      "detail": "",
+      "evidence_photos": [
+        "photo_09"
+      ],
+      "status": "confirmed",
+      "source": "photo",
+      "source_note": "沿用生产门店已确认宣传事实与实拍依据（stores/顺风顺水休闲洗浴），隔离测试目录复用"
+    },
+    {
+      "id": "sp_07",
+      "type": "product_feature",
+      "label": "休息大厅山水墙",
+      "detail": "",
+      "evidence_photos": [
+        "photo_05",
+        "photo_03"
+      ],
+      "status": "confirmed",
+      "source": "photo",
+      "source_note": "沿用生产门店已确认宣传事实与实拍依据（stores/顺风顺水休闲洗浴），隔离测试目录复用"
+    },
+    {
+      "id": "sp_08",
+      "type": "product_feature",
+      "label": "更衣柜与洗漱区",
+      "detail": "",
+      "evidence_photos": [
+        "photo_08"
+      ],
+      "status": "confirmed",
+      "source": "photo",
+      "source_note": "沿用生产门店已确认宣传事实与实拍依据（stores/顺风顺水休闲洗浴），隔离测试目录复用"
+    },
+    {
+      "id": "sp_09",
+      "type": "decision_reason",
+      "label": "两百多",
+      "detail": "",
+      "evidence_photos": [],
+      "status": "confirmed",
+      "source": "user",
+      "source_note": "沿用生产门店 fact_guardrails.confirmed_facts 已确认商业/体验话术（用户此前确认且内容未变化），隔离测试目录复用"
+    },
+    {
+      "id": "sp_10",
+      "type": "decision_reason",
+      "label": "随时退",
+      "detail": "",
+      "evidence_photos": [],
+      "status": "confirmed",
+      "source": "user",
+      "source_note": "沿用生产门店 fact_guardrails.confirmed_facts 已确认商业/体验话术（用户此前确认且内容未变化），隔离测试目录复用"
+    },
+    {
+      "id": "sp_11",
+      "type": "decision_reason",
+      "label": "过期不怕",
+      "detail": "",
+      "evidence_photos": [],
+      "status": "confirmed",
+      "source": "user",
+      "source_note": "沿用生产门店 fact_guardrails.confirmed_facts 已确认商业/体验话术（用户此前确认且内容未变化），隔离测试目录复用"
+    },
+    {
+      "id": "sp_12",
+      "type": "decision_reason",
+      "label": "能送兄弟",
+      "detail": "",
+      "evidence_photos": [],
+      "status": "confirmed",
+      "source": "user",
+      "source_note": "沿用生产门店 fact_guardrails.confirmed_facts 已确认商业/体验话术（用户此前确认且内容未变化），隔离测试目录复用"
+    },
+    {
+      "id": "sp_13",
+      "type": "decision_reason",
+      "label": "团购",
+      "detail": "",
+      "evidence_photos": [],
+      "status": "confirmed",
+      "source": "user",
+      "source_note": "沿用生产门店 fact_guardrails.confirmed_facts 已确认商业/体验话术（用户此前确认且内容未变化），隔离测试目录复用"
+    },
+    {
+      "id": "sp_14",
+      "type": "decision_reason",
+      "label": "下班就能去",
+      "detail": "",
+      "evidence_photos": [],
+      "status": "confirmed",
+      "source": "user",
+      "source_note": "沿用生产门店 fact_guardrails.confirmed_facts 已确认商业/体验话术（用户此前确认且内容未变化），隔离测试目录复用"
+    },
+    {
+      "id": "sp_15",
+      "type": "decision_reason",
+      "label": "去了舍不得走",
+      "detail": "",
+      "evidence_photos": [],
+      "status": "confirmed",
+      "source": "user",
+      "source_note": "沿用生产门店 fact_guardrails.confirmed_facts 已确认商业/体验话术（用户此前确认且内容未变化），隔离测试目录复用"
+    }
+  ],
+  "fact_guardrails": {
+    "confirmed_facts": [
+      "店名：顺风顺水休闲洗浴",
+      "70 分钟云舒意境 SPA（主商品/服务）",
+      "男士浴资含泡澡",
+      "专业技师手法（一人一床一技师）",
+      "蓝色马赛克大浴池",
+      "暖木 SPA 房与扇形灯",
+      "搓澡/按摩床",
+      "桑拿汗蒸",
+      "更衣柜与洗漱区",
+      "休息大厅山水墙",
+      "两百多",
+      "随时退",
+      "过期不怕",
+      "能送兄弟",
+      "团购",
+      "下班就能去",
+      "去了舍不得走"
+    ],
+    "forbidden_claims": [
+      "24小时营业",
+      "免费停车",
+      "全场五折",
+      "包治百病",
+      "祖传秘方",
+      "连锁加盟",
+      "充值返现",
+      "医保可用",
+      "五星级",
+      "米其林"
+    ],
+    "note": "仅可使用门店实拍、用户提供信息及已确认卖点；严禁编造地址、电话、营业时间或未核实价格优惠。"
+  },
+  "shared_assets": {
+    "opening_card": "门头尾卡_720x1280.jpg",
+    "tail_card": "门头尾卡_720x1280.jpg",
+    "bgm_files": [
+      "BGM_剪映素材库_轻柔纯音乐.mp3"
+    ]
+  },
+  "photos": [
+    {
+      "id": "photo_01",
+      "file": "photo_01_photo_01_20261213-182352.jpg",
+      "original_name": "photo_01_20261213-182352.jpg",
+      "sha256": "69167ad47e45fc56702219c5a3e85b9950f6da4d9554b9fb6113af50017de824",
+      "image_info": {
+        "decode": "ok",
+        "width": 1179,
+        "height": 880,
+        "ratio": 1.34,
+        "orientation": "landscape",
+        "edge_strength": 33.41,
+        "review_blur": false
+      },
+      "kind": "image",
+      "size": 182935,
+      "area": "门头/招牌/玻璃门",
+      "has_text": true,
+      "has_screen": false,
+      "scene_type": "exterior_storefront",
+      "visible_objects": [
+        "玻璃门",
+        "门头招牌",
+        "招聘海报",
+        "门框",
+        "门厅灯光"
+      ],
+      "visual_anchors": [
+        "玻璃门框竖线",
+        "招牌横向灯带",
+        "暖色门厅透光"
+      ],
+      "camera_options": [
+        "正面固定机位拍门头",
+        "门外向内推门 establishing shot",
+        "低角度带门框"
+      ],
+      "selling_point_ids": [],
+      "generation_risk": "含店名招牌与招聘海报中文文字，生成画面会被重绘成乱码招牌；仅作实拍片头静帧、尾卡与实拍混剪",
+      "usable_as": [
+        "opening_card",
+        "tail_card",
+        "broll_reference"
+      ],
+      "safe_crop": null,
+      "safe_crop_note": "禁止用于生成角色，不做安全裁切；店名只走实拍片头静帧与门头尾卡",
+      "visual_notes": "实拍含字门头，片头 0.5–1s 静帧与尾卡使用；生成画面不出店名",
+      "imported_at": "2026-12-22T14:47:04"
+    },
+    {
+      "id": "photo_02",
+      "file": "photo_02_photo_02_20261213-182411.jpg",
+      "original_name": "photo_02_20261213-182411.jpg",
+      "sha256": "82f2e15c8a3183c3885029d796d4d2f459cf0a9621596a3be4760c1bcdf3589c",
+      "image_info": {
+        "decode": "ok",
+        "width": 1179,
+        "height": 878,
+        "ratio": 1.343,
+        "orientation": "landscape",
+        "edge_strength": 20.15,
+        "review_blur": false
+      },
+      "kind": "image",
+      "size": 154239,
+      "area": "大浴池区",
+      "has_text": false,
+      "has_screen": false,
+      "scene_type": "indoor_pool",
+      "visible_objects": [
+        "蓝色马赛克大浴池",
+        "灰色花岗岩池沿",
+        "玻璃淋浴隔间",
+        "淡蓝躺床",
+        "水汽"
+      ],
+      "visual_anchors": [
+        "蓝色马赛克池面",
+        "灰色石材池沿",
+        "玻璃隔断竖线",
+        "顶部暖光反射"
+      ],
+      "camera_options": [
+        "池沿平视全景",
+        "贴水面低角度",
+        "由池沿向淋浴隔断横移"
+      ],
+      "selling_point_ids": [
+        "sp_02",
+        "sp_04"
+      ],
+      "generation_risk": "马赛克重复纹理与水面高光易出现摩尔纹、水面抖动；角色入画需避免站在水面上",
+      "usable_as": [
+        "i2v_first_frame",
+        "i2i_background",
+        "broll_reference"
+      ],
+      "safe_crop": null,
+      "safe_crop_note": "",
+      "visual_notes": "环境卖点主图，蓝马赛克是最强视觉识别锚点；横版，作首帧需 cover 竖裁",
+      "imported_at": "2026-12-22T14:47:04"
+    },
+    {
+      "id": "photo_03",
+      "file": "photo_03_photo_03_20261213-182415.jpg",
+      "original_name": "photo_03_20261213-182415.jpg",
+      "sha256": "d0ae6d2ece596763ad02f6f51001c650e1463782f8a12edcb957340be2ef10ae",
+      "image_info": {
+        "decode": "ok",
+        "width": 1179,
+        "height": 865,
+        "ratio": 1.363,
+        "orientation": "landscape",
+        "edge_strength": 29.73,
+        "review_blur": false
+      },
+      "kind": "image",
+      "size": 102131,
+      "area": "休息大厅/躺椅区",
+      "has_text": true,
+      "has_screen": true,
+      "scene_type": "rest_lounge",
+      "visible_objects": [
+        "白色躺床",
+        "深绿靠枕",
+        "灰色叠放毛巾",
+        "投影亮屏",
+        "深色木格栅吊顶",
+        "金属扶手",
+        "监控摄像头"
+      ],
+      "visual_anchors": [
+        "木格栅吊顶斜向线条",
+        "成排白色躺床",
+        "深绿靠枕",
+        "投影亮屏（需避开）"
+      ],
+      "camera_options": [
+        "沿躺床排布的低机位纵深",
+        "从格栅吊顶斜切到躺床",
+        "避开投影幕的侧向平移"
+      ],
+      "selling_point_ids": [
+        "sp_07"
+      ],
+      "generation_risk": "投影幕为亮屏且含粉色文字/LOGO，居中裁会被 H3 重绘成伪 UI；须先按 safe_crop 取右侧躺床区",
+      "usable_as": [
+        "i2i_background",
+        "broll_reference"
+      ],
+      "safe_crop": {
+        "x": 0.64,
+        "y": 0.03,
+        "w": 0.34,
+        "h": 0.94
+      },
+      "safe_crop_note": "取画面右侧 64%–98% 竖向带，避开中部 40%–62% 的投影亮屏与粉色文字",
+      "visual_notes": "含亮屏，已给无字安全裁切框；右上角小监控摄像头无文字",
+      "imported_at": "2026-12-22T14:47:05"
+    },
+    {
+      "id": "photo_04",
+      "file": "photo_04_photo_04_20261213-182419.jpg",
+      "original_name": "photo_04_20261213-182419.jpg",
+      "sha256": "56c988990287db775f2e72eb84a95d3770a39eec3c95f044ddad80917e18bb54",
+      "image_info": {
+        "decode": "ok",
+        "width": 884,
+        "height": 1180,
+        "ratio": 0.749,
+        "orientation": "portrait",
+        "edge_strength": 14.54,
+        "review_blur": false
+      },
+      "kind": "image",
+      "size": 89968,
+      "area": "淋浴隔间/按摩床",
+      "has_text": false,
+      "has_screen": false,
+      "scene_type": "shower_and_massage",
+      "visible_objects": [
+        "淡蓝按摩床",
+        "玻璃淋浴隔间",
+        "浅灰墙地面",
+        "叠放毛巾",
+        "地漏"
+      ],
+      "visual_anchors": [
+        "淡蓝按摩床水平面",
+        "玻璃隔断",
+        "浅灰石材墙面"
+      ],
+      "camera_options": [
+        "床侧 45 度俯拍",
+        "沿按摩床纵向推近",
+        "玻璃隔断前景虚化"
+      ],
+      "selling_point_ids": [
+        "sp_02",
+        "sp_03"
+      ],
+      "generation_risk": "浅色墙面与床品易过曝；玻璃反射可能出现多余人影，须守住单一角色人数锚",
+      "usable_as": [
+        "i2v_first_frame",
+        "i2i_background"
+      ],
+      "safe_crop": null,
+      "safe_crop_note": "",
+      "visual_notes": "竖版原图，无字无亮屏，最适合作 i2v_first_frame",
+      "imported_at": "2026-12-22T14:47:06"
+    },
+    {
+      "id": "photo_05",
+      "file": "photo_05_photo_05_20261213-182422.jpg",
+      "original_name": "photo_05_20261213-182422.jpg",
+      "sha256": "a90c6ed208e18a180462d7bec5a654181cfe264a673a0cff2676a94ac1ef6141",
+      "image_info": {
+        "decode": "ok",
+        "width": 688,
+        "height": 389,
+        "ratio": 1.769,
+        "orientation": "landscape",
+        "edge_strength": 25.14,
+        "review_blur": false
+      },
+      "kind": "image",
+      "size": 35184,
+      "area": "前台/大堂",
+      "has_text": false,
+      "has_screen": false,
+      "scene_type": "reception_lobby",
+      "visible_objects": [
+        "暖木格栅吊顶",
+        "山水装饰画",
+        "石材前台",
+        "暖色壁灯",
+        "前台台面"
+      ],
+      "visual_anchors": [
+        "暖木格栅条",
+        "石材前台横向体块",
+        "山水装饰画",
+        "暖色壁灯"
+      ],
+      "camera_options": [
+        "正对前台固定机位",
+        "从格栅吊顶下摇到前台",
+        "侧向横移带山水墙"
+      ],
+      "selling_point_ids": [
+        "sp_07"
+      ],
+      "generation_risk": "山水装饰画细节易被模型重绘成杂乱笔触；原图仅 688x389，不宜作大比例放大首帧",
+      "usable_as": [
+        "i2i_background",
+        "broll_reference"
+      ],
+      "safe_crop": null,
+      "safe_crop_note": "",
+      "visual_notes": "低分辨率，仅作风格参考与实拍混剪",
+      "imported_at": "2026-12-22T14:47:07"
+    },
+    {
+      "id": "photo_06",
+      "file": "photo_06_photo_06_20261213-182425.jpg",
+      "original_name": "photo_06_20261213-182425.jpg",
+      "sha256": "7e287c7f9d4adc6fc1c096aa08ba197df1f46bd86188865e73a9bd56ad6bcbd3",
+      "image_info": {
+        "decode": "ok",
+        "width": 750,
+        "height": 1000,
+        "ratio": 0.75,
+        "orientation": "portrait",
+        "edge_strength": 36.94,
+        "review_blur": false
+      },
+      "kind": "image",
+      "size": 110516,
+      "area": "楼梯/大堂入口",
+      "has_text": true,
+      "has_screen": false,
+      "scene_type": "stair_entrance",
+      "visible_objects": [
+        "楼梯",
+        "黄色防滑条",
+        "促销立牌",
+        "安全出口标识",
+        "扶手"
+      ],
+      "visual_anchors": [
+        "楼梯斜向线条",
+        "黄色防滑条",
+        "立牌矩形"
+      ],
+      "camera_options": [
+        "楼梯下方仰拍",
+        "沿扶手跟拍上楼",
+        "固定机位带入立牌前景"
+      ],
+      "selling_point_ids": [],
+      "generation_risk": "含促销立牌、安全出口标识与防滑条多处中文文字，禁止进生成画面；仅作实拍混剪参考",
+      "usable_as": [
+        "broll_reference"
+      ],
+      "safe_crop": null,
+      "safe_crop_note": "生成禁用，不做安全裁切",
+      "visual_notes": "三处文字，生成禁用",
+      "imported_at": "2026-12-22T14:47:07"
+    },
+    {
+      "id": "photo_07",
+      "file": "photo_07_photo_07_20261213-182429.jpg",
+      "original_name": "photo_07_20261213-182429.jpg",
+      "sha256": "80bfad1865673951d7e31d12a54d82abc83977337c01df78d5817e3fb6a12de3",
+      "image_info": {
+        "decode": "ok",
+        "width": 864,
+        "height": 1560,
+        "ratio": 0.554,
+        "orientation": "portrait",
+        "edge_strength": 14.5,
+        "review_blur": false
+      },
+      "kind": "image",
+      "size": 82002,
+      "area": "暖木 SPA 房",
+      "has_text": true,
+      "has_screen": false,
+      "scene_type": "warm_wood_spa_room",
+      "visible_objects": [
+        "单人按摩床",
+        "扇形贝壳壁灯",
+        "深棕山水壁纸",
+        "灰绿靠枕",
+        "深灰毛巾卷",
+        "木质墙板",
+        "顶置投影仪"
+      ],
+      "visual_anchors": [
+        "发光扇形贝壳壁灯",
+        "米白按摩床",
+        "深棕山水壁纸",
+        "暖木墙板纵线"
+      ],
+      "camera_options": [
+        "床尾正向平视",
+        "从扇形壁灯下摇到床面",
+        "床侧 45 度带入壁纸"
+      ],
+      "selling_point_ids": [
+        "sp_01",
+        "sp_03",
+        "sp_05"
+      ],
+      "generation_risk": "右墙橙色标牌含中文文字，居中裁易被裁进首帧（v2 干跑已实证）；扇形灯与山水壁纸高对比易过曝；须按 safe_crop 去掉右侧标牌带",
+      "usable_as": [
+        "i2i_background",
+        "i2v_first_frame"
+      ],
+      "safe_crop": {
+        "x": 0.0,
+        "y": 0.02,
+        "w": 0.84,
+        "h": 0.94
+      },
+      "safe_crop_note": "取左侧 0–84% 竖带，避开右墙 88%–100% 的橙色中文标牌；保留扇形壁灯",
+      "visual_notes": "竖版，扇形贝壳灯是核心视觉锚点；右侧小标牌已由 safe_crop 排除",
+      "imported_at": "2026-12-22T14:47:08"
+    },
+    {
+      "id": "photo_08",
+      "file": "photo_08_photo_08_20261213-182432.jpg",
+      "original_name": "photo_08_20261213-182432.jpg",
+      "sha256": "e2ce237f12767698ae604c865ed6dfb5bb5ab9ec864499bfe571d47225942d12",
+      "image_info": {
+        "decode": "ok",
+        "width": 1080,
+        "height": 1950,
+        "ratio": 0.554,
+        "orientation": "portrait",
+        "edge_strength": 18.3,
+        "review_blur": false
+      },
+      "kind": "image",
+      "size": 125670,
+      "area": "更衣柜/洗漱区",
+      "has_text": false,
+      "has_screen": false,
+      "scene_type": "locker_and_vanity",
+      "visible_objects": [
+        "木质更衣柜",
+        "双盆洗漱台",
+        "镜面",
+        "蓝色天花",
+        "台面收纳"
+      ],
+      "visual_anchors": [
+        "木质柜门纵线",
+        "双盆台面",
+        "蓝色天花",
+        "镜面高光"
+      ],
+      "camera_options": [
+        "正对洗漱台固定",
+        "沿更衣柜走廊纵深",
+        "台面低角度带镜面"
+      ],
+      "selling_point_ids": [
+        "sp_08"
+      ],
+      "generation_risk": "镜面会反射出多余人影，与单一角色人数锚冲突；生成时应避开或减少镜面占比",
+      "usable_as": [
+        "i2i_background",
+        "broll_reference"
+      ],
+      "safe_crop": null,
+      "safe_crop_note": "",
+      "visual_notes": "镜面风险高，作背景需裁掉镜面区域",
+      "imported_at": "2026-12-22T14:47:09"
+    },
+    {
+      "id": "photo_09",
+      "file": "photo_09_photo_09_20261213-182434.jpg",
+      "original_name": "photo_09_20261213-182434.jpg",
+      "sha256": "f96ef4502ee0091abaaf5846c99cb202e62142f6625e681a5ed14f472e2ff441",
+      "image_info": {
+        "decode": "ok",
+        "width": 1080,
+        "height": 1950,
+        "ratio": 0.554,
+        "orientation": "portrait",
+        "edge_strength": 13.3,
+        "review_blur": false
+      },
+      "kind": "image",
+      "size": 133498,
+      "area": "桑拿房",
+      "has_text": false,
+      "has_screen": false,
+      "scene_type": "sauna_room",
+      "visible_objects": [
+        "全木质双层座台",
+        "木墙木板",
+        "顶面筒灯",
+        "自然光斜射",
+        "木门"
+      ],
+      "visual_anchors": [
+        "木质双层座台",
+        "木板横向纹理",
+        "顶灯暖光",
+        "斜射光束"
+      ],
+      "camera_options": [
+        "正对座台低机位",
+        "沿座台纵深推近",
+        "带斜射光的侧逆光"
+      ],
+      "selling_point_ids": [
+        "sp_06"
+      ],
+      "generation_risk": "木板重复纹理易被重绘成错位线条；强斜射光可能让人物面部过曝",
+      "usable_as": [
+        "i2v_first_frame",
+        "i2i_background"
+      ],
+      "safe_crop": null,
+      "safe_crop_note": "",
+      "visual_notes": "竖版无字无亮屏，适合作首帧",
+      "imported_at": "2026-12-22T14:47:10"
+    }
+  ]
+}

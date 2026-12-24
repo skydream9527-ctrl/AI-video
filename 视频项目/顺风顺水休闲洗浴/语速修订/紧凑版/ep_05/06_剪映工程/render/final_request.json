@@ -1,0 +1,47 @@
+{
+  "round": "final",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 16.333,
+    "transitions": [
+      5.417,
+      9.417
+    ],
+    "tail": {
+      "start": 14.333,
+      "end": 16.333
+    },
+    "subtitles": [
+      {
+        "start": 0.393,
+        "end": 1.36,
+        "text": "先躺一会儿"
+      },
+      {
+        "start": 2.993,
+        "end": 4.037,
+        "text": "这灯真暖"
+      },
+      {
+        "start": 6.091,
+        "end": 7.466,
+        "text": "这里不用说话"
+      },
+      {
+        "start": 11.725,
+        "end": 12.793,
+        "text": "再待一会儿"
+      }
+    ],
+    "tail_subtitle": {
+      "start": 14.333,
+      "end": 16.333,
+      "text": "暖木SPA房／与扇形灯"
+    },
+    "bgm": true,
+    "bgm_target_mean_db": -45.1,
+    "final": true
+  }
+}

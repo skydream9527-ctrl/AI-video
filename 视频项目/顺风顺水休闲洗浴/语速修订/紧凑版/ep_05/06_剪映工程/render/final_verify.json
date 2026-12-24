@@ -1,0 +1,81 @@
+{
+  "round": "final",
+  "video": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\语速修订\\紧凑版\\ep_05\\06_剪映工程\\render\\final.mp4",
+  "video_sha": "8f9b1ef536d4bbe0be60249e2b347987db1a83d8b4246e74593cd438dac9d9b2",
+  "baseline": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\语速修订\\紧凑版\\ep_05\\06_剪映工程\\render\\clean.mp4",
+  "verdict": "PASS",
+  "info": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24.0,
+    "has_audio": true,
+    "duration": 16.333
+  },
+  "results": [
+    {
+      "item": "spec",
+      "verdict": "OK",
+      "detail": "720x1280 24.0fps 音轨=有"
+    },
+    {
+      "item": "duration",
+      "verdict": "OK",
+      "detail": "实测 16.33s，计划 16.33s（差 +0.00s）"
+    },
+    {
+      "item": "cut@5.42s",
+      "verdict": "WARN",
+      "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 115.2, 'min_near_cut': 104.8, 'ydif_peak': 9.4, 'elevated_frames': 4}"
+    },
+    {
+      "item": "cut@9.42s",
+      "verdict": "OK",
+      "detail": "OK  {'baseline_luma': 106.6, 'min_near_cut': 104.8, 'ydif_peak': 13.3, 'elevated_frames': 4}"
+    },
+    {
+      "item": "tail",
+      "verdict": "OK",
+      "detail": "OK {'median_luma': 92.0, 'min': 92.0, 'max': 92.0}"
+    },
+    {
+      "item": "企划时长",
+      "verdict": "WARN",
+      "detail": "导出片长 16.333 秒，企划 27 秒，偏差 -10.667 秒，调整记录 用户反馈语速偏慢，保留原声和原配乐，优先对白节奏。紧凑版。请复核镜头数量、节奏档位及尾卡时长"
+    },
+    {
+      "item": "sub01@0.88s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=5391 行结构=[(942, 1012, 70)] 期望「先躺一会儿」 条带图 strip_01_t000.88.jpg"
+    },
+    {
+      "item": "sub02@3.51s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=5672 行结构=[(943, 1011, 68)] 期望「这灯真暖」 条带图 strip_02_t003.51.jpg"
+    },
+    {
+      "item": "sub03@6.78s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=8314 行结构=[(943, 1012, 69)] 期望「这里不用说话」 条带图 strip_03_t006.78.jpg"
+    },
+    {
+      "item": "sub04@12.26s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=5288 行结构=[(942, 1011, 69)] 期望「再待一会儿」 条带图 strip_04_t012.26.jpg"
+    },
+    {
+      "item": "tail_sub05@15.33s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=11462 行结构=[(945, 1012, 67), (1043, 1112, 69)] 期望「暖木SPA房／与扇形灯」 条带图 strip_05_t015.33.jpg"
+    },
+    {
+      "item": "peak",
+      "verdict": "OK",
+      "detail": "峰值 -3.0dB（上限 -1.5dB）"
+    },
+    {
+      "item": "bgm",
+      "verdict": "OK",
+      "detail": "尾卡区间平均音量 -45.3dB，源音乐目标 -45.1±2.0dB；是否好听需人工听"
+    }
+  ]
+}

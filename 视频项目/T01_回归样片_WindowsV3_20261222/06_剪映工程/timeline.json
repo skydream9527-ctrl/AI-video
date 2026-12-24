@@ -1,0 +1,158 @@
+{
+  "schema": "ai-video-timeline/v2",
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24
+  },
+  "duration": 25.376,
+  "assets": {
+    "fast_01.mp4": {
+      "path": "D:\\video\\视频项目\\T01_回归样片_WindowsV3_20261222\\04_切片视频\\fast\\fast_01.mp4",
+      "sha256": "9f57b393b34afc9216788b44f2b659add84049b1e2197212c93adddbf9559d8a"
+    },
+    "fast_02.mp4": {
+      "path": "D:\\video\\视频项目\\T01_回归样片_WindowsV3_20261222\\04_切片视频\\fast\\fast_02.mp4",
+      "sha256": "7fe62f8efa3f46abbe9d94fd5c3ce9183c724e35f93d7d2b2552374ea3bdf267"
+    },
+    "fast_03.mp4": {
+      "path": "D:\\video\\视频项目\\T01_回归样片_WindowsV3_20261222\\04_切片视频\\fast\\fast_03.mp4",
+      "sha256": "5b7d4156bf0f398ccedfac9553bfcae6bd110c1bd2670e43177aa7494e8b9838"
+    },
+    "门头尾卡_720x1280.jpg": {
+      "path": "D:\\video\\stores\\顺风顺水休闲洗浴\\shared_assets\\门头尾卡_720x1280.jpg",
+      "sha256": "45daa52dcea718c8c492b00d531630e9d5a3a957a41b4566928087fe45110d95"
+    },
+    "BGM_剪映素材库_轻柔纯音乐.mp3": {
+      "path": "D:\\video\\stores\\顺风顺水休闲洗浴\\shared_assets\\BGM_剪映素材库_轻柔纯音乐.mp3",
+      "sha256": "beab77e2ddd8bec4d771167f2bfdb2167ca976be099f81c994f699c15a1882e8"
+    }
+  },
+  "video_tracks": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 7.792,
+      "duration": 7.792,
+      "type": "video"
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 7.792,
+      "end": 15.584,
+      "duration": 7.792,
+      "type": "video"
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 15.584,
+      "end": 23.376,
+      "duration": 7.792,
+      "type": "video"
+    },
+    {
+      "file": "门头尾卡_720x1280.jpg",
+      "start": 23.376,
+      "end": 25.376,
+      "dissolve": 0.3,
+      "subtitle": [
+        "两百多随时退，",
+        "下班就能去"
+      ],
+      "type": "still"
+    }
+  ],
+  "audio_tracks": [
+    {
+      "type": "original",
+      "gain_db": 0
+    },
+    {
+      "type": "music",
+      "start": 0,
+      "end": 25.376,
+      "volume_db": -26,
+      "fade_out": 0.4,
+      "file": "BGM_剪映素材库_轻柔纯音乐.mp3"
+    }
+  ],
+  "transitions": [
+    {
+      "time": 7.792,
+      "duration": 0.15
+    },
+    {
+      "time": 15.584,
+      "duration": 0.15
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 0.0,
+      "end": 5.38,
+      "lines": [
+        "下班了，",
+        "上楼泡一个"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 7.832,
+      "end": 9.992,
+      "lines": [
+        "老规矩，七十分钟"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 10.072,
+      "end": 12.232,
+      "lines": [
+        "好嘞，这边请"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 15.944,
+      "end": 19.873,
+      "lines": [
+        "两百多，泡得舒服"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 19.953,
+      "end": 23.344,
+      "lines": [
+        "随时退，放心来"
+      ]
+    },
+    {
+      "lines": [
+        "两百多随时退，",
+        "下班就能去"
+      ],
+      "start": 23.376,
+      "end": 25.376,
+      "tail": true
+    }
+  ],
+  "style": {
+    "name": "ambient",
+    "font": 20,
+    "gain": -26,
+    "transition": 0.15,
+    "tail": 2.0,
+    "music": "舒缓治愈轻音乐，钢琴或木吉他，60–75 BPM",
+    "rhythm": "舒缓"
+  },
+  "export": {
+    "container": "mp4",
+    "video": "h264",
+    "audio": "aac"
+  }
+}

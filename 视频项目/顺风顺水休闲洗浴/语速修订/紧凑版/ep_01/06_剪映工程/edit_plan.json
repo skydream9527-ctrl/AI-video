@@ -1,0 +1,117 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_01 七十分钟，够不够把一天泡掉",
+  "segments": [
+    {
+      "id": "shot_01",
+      "file": "clip_01.mp4",
+      "start": 0.0,
+      "end": 5.583,
+      "duration": 5.583,
+      "relative_speed": 1.522388
+    },
+    {
+      "id": "shot_02",
+      "file": "clip_02.mp4",
+      "start": 5.583,
+      "end": 11.5,
+      "duration": 5.917,
+      "relative_speed": 1.387324
+    },
+    {
+      "id": "shot_03",
+      "file": "clip_03.mp4",
+      "start": 11.5,
+      "end": 17.417,
+      "duration": 5.917,
+      "relative_speed": 1.387324
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 0.613,
+      "end": 3.096,
+      "lines": [
+        "七十分钟是罚站吗"
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "start": 3.608,
+      "end": 5.001,
+      "lines": [
+        "是躺着不许走"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 6.04,
+      "end": 7.272,
+      "lines": [
+        "原来不用等"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 9.262,
+      "end": 10.855,
+      "lines": [
+        "七十分钟够用"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 12.089,
+      "end": 14.619,
+      "lines": [
+        "两百多，泡得舒服"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 15.484,
+      "end": 16.529,
+      "lines": [
+        "下班就能去"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "time": 5.583,
+      "duration": 0.1
+    },
+    {
+      "time": 11.5,
+      "duration": 0.1
+    }
+  ],
+  "tail_card": {
+    "file": "门头尾卡_720x1280.jpg",
+    "start": 17.417,
+    "end": 19.417,
+    "dissolve": 0.3,
+    "subtitle": [
+      "七十分钟",
+      "云舒意境SPA"
+    ]
+  },
+  "total": 19.417,
+  "bgm": {
+    "start": 0,
+    "end": 19.417,
+    "volume_db": -25,
+    "fade_out": 0.4,
+    "file": "BGM_剪映素材库_轻柔纯音乐.mp3"
+  },
+  "style": {
+    "name": "comedy",
+    "font": 21,
+    "gain": -25,
+    "transition": 0.1,
+    "tail": 1.5,
+    "music": "俏皮拨弦，110–125 BPM",
+    "rhythm": "快切，包袱后留白"
+  },
+  "opening_card": null
+}

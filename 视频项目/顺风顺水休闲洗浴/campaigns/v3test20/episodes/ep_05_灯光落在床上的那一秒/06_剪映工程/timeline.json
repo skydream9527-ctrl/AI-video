@@ -1,0 +1,149 @@
+{
+  "schema": "ai-video-timeline/v2",
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24
+  },
+  "duration": 26.999,
+  "assets": {
+    "fast_01.mp4": {
+      "path": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒\\04_切片视频\\fast\\fast_01.mp4",
+      "sha256": "11585aaf2e68ece7ae6c0a5a28fb7685cd5d74d7508f268ceb47a72cd5763827"
+    },
+    "fast_02.mp4": {
+      "path": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒\\04_切片视频\\fast\\fast_02.mp4",
+      "sha256": "0814b1a734ab3aa2b920966c92ec09cc14d87fad0b46770bfae5378a2a4d4729"
+    },
+    "fast_03.mp4": {
+      "path": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒\\04_切片视频\\fast\\fast_03.mp4",
+      "sha256": "77693217909340c8b2568f386dace0c2c82a4cd220560badb2da0cd80470d0ac"
+    },
+    "门头尾卡_720x1280.jpg": {
+      "path": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\门头尾卡_720x1280.jpg",
+      "sha256": "45daa52dcea718c8c492b00d531630e9d5a3a957a41b4566928087fe45110d95"
+    },
+    "BGM_剪映素材库_轻柔纯音乐.mp3": {
+      "path": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\BGM_剪映素材库_轻柔纯音乐.mp3",
+      "sha256": "beab77e2ddd8bec4d771167f2bfdb2167ca976be099f81c994f699c15a1882e8"
+    }
+  },
+  "video_tracks": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 8.333,
+      "duration": 8.333,
+      "type": "video"
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 8.333,
+      "end": 16.666,
+      "duration": 8.333,
+      "type": "video"
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 16.666,
+      "end": 24.999,
+      "duration": 8.333,
+      "type": "video"
+    },
+    {
+      "file": "门头尾卡_720x1280.jpg",
+      "start": 24.999,
+      "end": 26.999,
+      "dissolve": 0.3,
+      "subtitle": [
+        "暖木SPA",
+        "房与扇形灯"
+      ],
+      "type": "still"
+    }
+  ],
+  "audio_tracks": [
+    {
+      "type": "original",
+      "gain_db": 0
+    },
+    {
+      "type": "music",
+      "start": 0,
+      "end": 26.999,
+      "volume_db": -26,
+      "fade_out": 0.4,
+      "file": "BGM_剪映素材库_轻柔纯音乐.mp3"
+    }
+  ],
+  "transitions": [
+    {
+      "time": 8.333,
+      "duration": 0.15
+    },
+    {
+      "time": 16.666,
+      "duration": 0.15
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 0.46,
+      "end": 1.59,
+      "lines": [
+        "先躺一会儿"
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "start": 3.5,
+      "end": 4.72,
+      "lines": [
+        "这灯真暖"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 9.563,
+      "end": 11.053,
+      "lines": [
+        "这里不用说话"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 20.346,
+      "end": 21.586,
+      "lines": [
+        "再待一会儿"
+      ]
+    },
+    {
+      "lines": [
+        "暖木SPA",
+        "房与扇形灯"
+      ],
+      "start": 24.999,
+      "end": 26.999,
+      "tail": true
+    }
+  ],
+  "style": {
+    "name": "ambient",
+    "font": 20,
+    "gain": -26,
+    "transition": 0.15,
+    "tail": 2.0,
+    "music": "舒缓治愈轻音乐，钢琴或木吉他，60–75 BPM",
+    "rhythm": "舒缓"
+  },
+  "export": {
+    "container": "mp4",
+    "video": "h264",
+    "audio": "aac"
+  }
+}

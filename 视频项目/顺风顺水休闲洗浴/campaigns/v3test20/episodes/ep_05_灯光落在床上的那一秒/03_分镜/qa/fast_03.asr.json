@@ -1,0 +1,33 @@
+{
+  "clip": "D:\\video\\pipeline\\_work\\ep05fix_os217xnj\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒\\04_切片视频\\fast\\fast_03.mp4",
+  "clip_sha": "77693217909340c8b2568f386dace0c2c82a4cd220560badb2da0cd80470d0ac",
+  "model": "small",
+  "segments": [
+    {
+      "start": 1.46,
+      "end": 4.46,
+      "text": "再待一会儿。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "再待一会儿"
+  ],
+  "matches": [
+    {
+      "line": "再待一会儿",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 1.46,
+      "end": 4.46
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 8.333
+}

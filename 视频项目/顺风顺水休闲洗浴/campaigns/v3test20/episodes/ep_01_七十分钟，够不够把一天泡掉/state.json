@@ -1,0 +1,202 @@
+{
+  "schema": "ai-video-state/v1",
+  "episode_id": "ep_01_七十分钟，够不够把一天泡掉",
+  "shots": {
+    "shot_01": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262101,
+            "input_sha": "0062e894f775bbb57682b51f76bf1fd7f2fbde603e9621e20a40267cf9e4f1e3",
+            "verdict": "fail",
+            "reasons": [
+              "多出人声：8.45–10.04s「不许走」"
+            ],
+            "run": "20261222_162739_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-22T16:30:27",
+            "generation_key": "0e25697af8bbb08fd61ac98ef86cf139e4cd8d7bd37340edf93a9a46f99d109b"
+          },
+          {
+            "seed": 20262102,
+            "input_sha": "d37ee71db688c287afd1d719a22e8bd65b859321159362edd62b4f2014cfba75",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261222_162739_WIN-4090D",
+            "boost": true,
+            "at": "2026-12-22T16:33:10",
+            "generation_key": "0e25697af8bbb08fd61ac98ef86cf139e4cd8d7bd37340edf93a9a46f99d109b"
+          }
+        ],
+        "generation_key": "0e25697af8bbb08fd61ac98ef86cf139e4cd8d7bd37340edf93a9a46f99d109b",
+        "boost": true,
+        "selected_seed": 20262102,
+        "clip_sha": "fb22f19bf7b866152b76841394a0d477a6f948a515d790f96606fd46c1ad1681"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.0,
+        "src_sha": "fb22f19bf7b866152b76841394a0d477a6f948a515d790f96606fd46c1ad1681",
+        "dst": "fast_01.mp4",
+        "asr": "pass",
+        "dst_sha": "5249da0421e19cd3d628d688ab66eeebba922cd1000e8afa2d176be7f34d7624",
+        "at": "2026-12-23T20:35:46"
+      }
+    },
+    "shot_02": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262102,
+            "input_sha": "ffdea07ca7c4fc5448000cab4e1c45636ee52b502578336a5435327399620277",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261222_162739_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-22T16:36:08",
+            "generation_key": "c295bf4aa05d8c0199fac6c9920dc6c0209d2e7cc48510bdcd63d4cfb27ef87f"
+          }
+        ],
+        "generation_key": "c295bf4aa05d8c0199fac6c9920dc6c0209d2e7cc48510bdcd63d4cfb27ef87f",
+        "selected_seed": 20262102,
+        "clip_sha": "e49d70346a19de8a7ea1e59010a2e29dead99ea03020ec0bf8236cb6823c7fd4"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.0,
+        "src_sha": "e49d70346a19de8a7ea1e59010a2e29dead99ea03020ec0bf8236cb6823c7fd4",
+        "dst": "fast_02.mp4",
+        "asr": "pass",
+        "dst_sha": "4c32672203d8bd766eea20a6d507caeab0df5a1b1e254165a4e3e0cab8f73a57",
+        "at": "2026-12-24T21:36:38",
+        "subtitle_mask": {
+          "x": 0.283,
+          "y": 0.677,
+          "w": 0.434,
+          "h": 0.072,
+          "spans": [
+            [
+              2.11,
+              3.72
+            ],
+            [
+              6.58,
+              9.18
+            ]
+          ],
+          "clip_sha": "e49d70346a19de8a7ea1e59010a2e29dead99ea03020ec0bf8236cb6823c7fd4",
+          "travel_px": [
+            [
+              [
+                -6,
+                167
+              ],
+              [
+                -7,
+                163
+              ],
+              [
+                -4,
+                157
+              ],
+              [
+                0,
+                144
+              ],
+              [
+                -2,
+                128
+              ],
+              [
+                0,
+                102
+              ],
+              [
+                -1,
+                61
+              ],
+              [
+                -3,
+                31
+              ],
+              [
+                -1,
+                6
+              ]
+            ],
+            [
+              [
+                -13,
+                10
+              ],
+              [
+                -7,
+                9
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                7,
+                4
+              ],
+              [
+                10,
+                1
+              ],
+              [
+                13,
+                -3
+              ],
+              [
+                10,
+                -3
+              ],
+              [
+                2,
+                -4
+              ],
+              [
+                0,
+                -1
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    "shot_03": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262103,
+            "input_sha": "69261047f50e90586caaeed95e81ff27789cfebcfd4c3d39ef771a2cd562d443",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261222_162739_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-22T16:39:07",
+            "generation_key": "44bac9e0616175ae668ef05dd113ddc7549f400f48fe43cf1190bbdc3a44a5ec"
+          }
+        ],
+        "generation_key": "44bac9e0616175ae668ef05dd113ddc7549f400f48fe43cf1190bbdc3a44a5ec",
+        "selected_seed": 20262103,
+        "clip_sha": "afa88b35409aaf10a70265d6610e0e2b2cbd903491c18fe55d8214b2d6f9d7f4"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.0,
+        "src_sha": "afa88b35409aaf10a70265d6610e0e2b2cbd903491c18fe55d8214b2d6f9d7f4",
+        "dst": "fast_03.mp4",
+        "asr": "pass",
+        "dst_sha": "a639c61bde2119854278e9ee6847d2b751bad73fa6314079a8b2e9309eece990",
+        "at": "2026-12-23T20:35:55"
+      }
+    }
+  },
+  "updated_at": "2026-12-24T21:36:38"
+}

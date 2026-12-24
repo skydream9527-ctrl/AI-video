@@ -1,0 +1,94 @@
+{
+  "schema": "ai-video-state/v1",
+  "episode_id": "ep_05_灯光落在床上的那一秒",
+  "shots": {
+    "shot_02": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262504,
+            "input_sha": "2b1976ce40e519bc9c49f49cd304cc1ab01dac8578d5484c1d74d73f470d427c",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261224_124955_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-24T12:52:46",
+            "generation_key": "4e12290e2c96de4c3d69ed7c4985de933facad6ab6722ed872720fe1d321a05c"
+          }
+        ],
+        "generation_key": "4e12290e2c96de4c3d69ed7c4985de933facad6ab6722ed872720fe1d321a05c",
+        "selected_seed": 20262504,
+        "clip_sha": "3c5ca5040fd408b4912ec49fca6c46bb7665497fbe101483ed52576fd03d6234"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.215,
+        "src_sha": "3c5ca5040fd408b4912ec49fca6c46bb7665497fbe101483ed52576fd03d6234",
+        "dst": "fast_02.mp4",
+        "asr": "pass",
+        "dst_sha": "5f00fb0c5a20cff168ca3ae40bd1e588e8a6587615a6131e2e115c3ee34a9114",
+        "at": "2026-12-24T12:52:50"
+      }
+    },
+    "shot_03": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262506,
+            "input_sha": "d8a42f836454ae5a4008824945fea2404d872943622b500e0cb022bda4f22f4e",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261224_131024_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-24T13:13:06",
+            "generation_key": "171480e806f7c1a765d98f78f1bf8288305b01efe030387823b1f3dd26acb561"
+          }
+        ],
+        "generation_key": "171480e806f7c1a765d98f78f1bf8288305b01efe030387823b1f3dd26acb561",
+        "selected_seed": 20262506,
+        "clip_sha": "a23f491e6f1fd7333d8c856e2727b9befd0e72f89a703d094bdfd25aa1d63dc8"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.215,
+        "src_sha": "a23f491e6f1fd7333d8c856e2727b9befd0e72f89a703d094bdfd25aa1d63dc8",
+        "dst": "fast_03.mp4",
+        "asr": "pass",
+        "dst_sha": "77693217909340c8b2568f386dace0c2c82a4cd220560badb2da0cd80470d0ac",
+        "at": "2026-12-24T13:13:12"
+      }
+    },
+    "shot_01": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262505,
+            "input_sha": "872721663cd31e1325b2e8233633f9d8ca7ecac85217715133a3d36585925906",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261224_131355_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-24T13:16:31",
+            "generation_key": "34c07f814a1af5e6853c12e32a80231e9de368f9ef13a6bd02b23680fa4fa975"
+          }
+        ],
+        "generation_key": "34c07f814a1af5e6853c12e32a80231e9de368f9ef13a6bd02b23680fa4fa975",
+        "selected_seed": 20262505,
+        "clip_sha": "d856d458f6297da595616c3c2ff70e9e747b1a04a0cfbaefa4cf4098b64ce626"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.215,
+        "src_sha": "d856d458f6297da595616c3c2ff70e9e747b1a04a0cfbaefa4cf4098b64ce626",
+        "dst": "fast_01.mp4",
+        "asr": "pass",
+        "dst_sha": "cba7eabb40c8d03429d54f16e4e2b8e7a1fcaec57ecb37b0b1a83d9a6bf4b301",
+        "at": "2026-12-24T13:16:36"
+      }
+    }
+  },
+  "updated_at": "2026-12-24T13:16:36"
+}

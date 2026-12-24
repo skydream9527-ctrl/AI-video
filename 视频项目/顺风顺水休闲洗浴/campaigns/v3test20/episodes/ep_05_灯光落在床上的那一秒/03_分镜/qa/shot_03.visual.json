@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_03",
+  "generation_key": "171480e806f7c1a765d98f78f1bf8288305b01efe030387823b1f3dd26acb561",
+  "clip_sha": "a23f491e6f1fd7333d8c856e2727b9befd0e72f89a703d094bdfd25aa1d63dc8",
+  "fast_sha": "77693217909340c8b2568f386dace0c2c82a4cd220560badb2da0cd80470d0ac",
+  "factor": 1.215,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "对照首帧及两版全帧拼图、局部放大并完整试听。木凳双人，左侧阿星银触角较细，腿被下层凳沿遮挡，右侧老周随斜光转亮。原速约4.6秒、变速约3.8秒右侧开口说再待一会儿，前后有呼吸，无补念和画内字。",
+  "at": "2026-12-24T21:29:13"
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "ai-video-project/v1",
+  "title": "T01 回归样片",
+  "store_ref": "../../stores/顺风顺水休闲洗浴",
+  "regression": {
+    "purpose": "工作流回归样片（设计稿 §4.7）：每期改动后在 4090D 全量跑一遍，与 baseline.json 对比",
+    "run_project_args": {
+      "i2v": true,
+      "retry": 1,
+      "asr_model": "pipeline/_work/asr_models/small",
+      "asr_device": "cpu"
+    },
+    "baseline": "baseline.json"
+  }
+}

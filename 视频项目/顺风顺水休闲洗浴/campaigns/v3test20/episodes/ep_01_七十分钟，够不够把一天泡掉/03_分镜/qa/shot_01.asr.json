@@ -1,0 +1,42 @@
+{
+  "clip": "D:\\video\\pipeline\\_work\\v3test\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\04_切片视频\\shot_01.mp4",
+  "clip_sha": "fb22f19bf7b866152b76841394a0d477a6f948a515d790f96606fd46c1ad1681",
+  "model": "small",
+  "segments": [
+    {
+      "start": 2.06,
+      "end": 9.06,
+      "text": "70分钟是罚站吗? 是躺着不许走。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "七十分钟是罚站吗",
+    "是躺着不许走"
+  ],
+  "matches": [
+    {
+      "line": "七十分钟是罚站吗",
+      "matched": true,
+      "similarity": 0.75,
+      "segment": 0,
+      "start": 3.06,
+      "end": 6.06
+    },
+    {
+      "line": "是躺着不许走",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 6.06,
+      "end": 9.06
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125
+}

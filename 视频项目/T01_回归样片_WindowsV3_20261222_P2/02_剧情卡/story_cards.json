@@ -1,0 +1,115 @@
+{
+  "project": "顺风顺水休闲洗浴 · T01 T01 回归样片·下班泡个澡",
+  "grid": 3,
+  "seed_base": 20269000,
+  "narrative_template": "hook_first",
+  "speedup": {
+    "factor": 1.7,
+    "tool": "pipeline/local_speedup.py",
+    "method": "setpts=PTS/1.7 + atempo=1.7 (pitch-preserving) + scale to 720x1280"
+  },
+  "style": "warm contemporary Chinese bathhouse interior, vertical 9:16 composition, cinematic, warm amber ceiling lights, pale wood and beige marble, pale blue massage beds, blue mosaic pool, soft steam, shallow depth of field, gentle film grain, no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark",
+  "negative": "no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers",
+  "characters": [
+    {
+      "id": "regular_guest",
+      "name": "老周（懂行老客）",
+      "name_en": "Lao Zhou, the seasoned regular",
+      "lock": "Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the alien visitor"
+    },
+    {
+      "id": "front_desk",
+      "name": "店员",
+      "name_en": "the front desk attendant",
+      "lock": "Front desk attendant: a neat young Chinese staff member with hair tied back, polite slightly puzzled expression, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform. ",
+      "wardrobe": "dark charcoal short-sleeve staff uniform with small stand collar"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_01",
+      "name": "楼梯大堂入口 / 实拍安全框",
+      "lock": "The same real bathhouse entrance with grey stone stairs, potted green plants and a pale marble floor, warm ceiling lights, vertical 9:16 composition",
+      "ref_photo": "photo_06_20261213-182425.jpg"
+    },
+    {
+      "id": "scene_02",
+      "name": "暖木前台大堂 / 近景",
+      "lock": "The same real warm contemporary bathhouse lobby front desk, pale wood lattice ceiling, beige stone counter, warm amber wall lamp and completely blank wall, no readable screens, vertical 9:16 composition",
+      "ref_photo": "photo_05_20261213-182422.jpg"
+    },
+    {
+      "id": "scene_03",
+      "name": "休息大厅 / 文生图",
+      "lock": "A calm bathhouse rest lounge with pale reclining chairs, warm amber ceiling lights and a large plain misty landscape mural wall with no characters or writing, vertical 9:16 composition",
+      "ref_photo": ""
+    }
+  ],
+  "beats": [
+    {
+      "cell": 1,
+      "shot": "shot_01",
+      "is_first_frame": true,
+      "first_frame_mode": "photo_crop",
+      "ref_image": "photo_06_20261213-182425.jpg",
+      "ref_crop": {
+        "x": 0.0,
+        "y": 0.5,
+        "w": 0.52,
+        "h": 0.5
+      },
+      "denoise": 1.0,
+      "scene": "scene_01",
+      "characters": [
+        "regular_guest"
+      ],
+      "shot_type": "medium shot",
+      "composition": "vertical 9:16 medium shot of the stone stairs and potted plants, the guest enters from the left edge",
+      "action": "Lao Zhou, the seasoned regular, walks into frame from the left edge at the foot of the stone stairs, stops, turns toward the camera and says one relaxed short line, then closes his mouth and smiles. Exactly one figure in the entire frame: Lao Zhou, the seasoned regular; no other people, no staff, no background humans, no silhouettes.",
+      "dialogue": "下班了，上楼泡一个"
+    },
+    {
+      "cell": 2,
+      "shot": "shot_02",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_05_20261213-182422.jpg",
+      "denoise": 0.65,
+      "scene": "scene_02",
+      "characters": [
+        "regular_guest",
+        "front_desk"
+      ],
+      "shot_type": "tight two-shot",
+      "composition": "vertical 9:16 tight two-shot at the front desk: Lao Zhou large on the left, exactly one front desk attendant in a dark charcoal uniform large on the right, plain warm wall behind",
+      "action": "Lao Zhou leans on the counter and says one short line; the single front desk attendant nods politely and replies one short line with a closed-mouth smile afterwards, only these two figures in frame. Exactly two figures in the entire frame: Lao Zhou, the seasoned regular and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes. He lifts one hand slightly before leaning on the counter.",
+      "dialogue": "老规矩，七十分钟 / 好嘞，这边请"
+    },
+    {
+      "cell": 3,
+      "shot": "shot_03",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_t2i",
+      "ref_image": "",
+      "denoise": 1.0,
+      "scene": "scene_03",
+      "characters": [
+        "regular_guest",
+        "front_desk"
+      ],
+      "shot_type": "medium two-shot",
+      "composition": "vertical 9:16 medium two-shot: Lao Zhou reclining in a lounge chair on the left, the front desk attendant standing on the right holding a small towel tray",
+      "action": "Lao Zhou stretches in the reclining chair and says one contented short line; the front desk attendant smiles and answers one short line, then both stay quiet. Exactly two figures in the entire frame: Lao Zhou, the seasoned regular and the only front desk attendant; no other people, no guests, no second staff member, no third person, no background humans, no silhouettes.",
+      "dialogue": "两百多，泡得舒服 / 随时退，放心来"
+    }
+  ],
+  "compiled_from": {
+    "episode_sha": "1385ef61db82ed87b9a0c1e5d7be671ba8f8f5e77d5dce1c705c6f0da3911021",
+    "cast_sha": "ca85c643d83af2323bf41a8540be2d8e7bdbbda7b89545145787aabd774b393a",
+    "store_sha": "5018fcfce2588cb4f29eaf0f05b6d67a69104d696c834ba3fd3cf27041abaa3e",
+    "compiler": "campaign.py/v3-p0",
+    "rules": "2026-12-21",
+    "content_sha": "9b6b7a0d5da12871c0ac9dfbaf6422c5b0d5ad8528c4b1ea05762499749696f3"
+  }
+}

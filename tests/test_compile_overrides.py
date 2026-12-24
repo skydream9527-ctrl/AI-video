@@ -109,6 +109,17 @@ class OverrideValidationTest(unittest.TestCase):
 
 
 class CompileTest(unittest.TestCase):
+    def test_subtitle_times_require_clip_and_one_span_per_line(self):
+        timing = {"fast_sha": "a" * 64, "spans": [[0.5, 1.5], [3.5, 4.7]]}
+        ov = {"field": "subtitle_timing", "reason": "复听校时", "value": timing}
+        self.fx.write_episode(_shot(overrides=[ov]))
+        compile_episode(self.fx.episode)
+        self.assertEqual(self.fx.load_shots()["shots"][0]["subtitle_timing"], timing)
+        for invalid in ({"fast_sha": ""}, {"spans": [[1, 3], [2, 4]]}, {"spans": [[1, 2]]}):
+            self.fx.write_episode(_shot(overrides=[dict(ov, value={**timing, **invalid})]))
+            with self.assertRaises(SystemExit):
+                compile_episode(self.fx.episode)
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)

@@ -1,0 +1,91 @@
+{
+  "round": "final",
+  "video": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\语速修订\\紧凑版\\ep_01\\06_剪映工程\\render\\final.mp4",
+  "video_sha": "cbd83c74e30a03be6afc15324184f0ba2a791f664cc5da8c5c6c0370e0217bff",
+  "baseline": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\语速修订\\紧凑版\\ep_01\\06_剪映工程\\render\\clean.mp4",
+  "verdict": "PASS",
+  "info": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24.0,
+    "has_audio": true,
+    "duration": 19.417
+  },
+  "results": [
+    {
+      "item": "spec",
+      "verdict": "OK",
+      "detail": "720x1280 24.0fps 音轨=有"
+    },
+    {
+      "item": "duration",
+      "verdict": "OK",
+      "detail": "实测 19.42s，计划 19.42s（差 +0.00s）"
+    },
+    {
+      "item": "cut@5.58s",
+      "verdict": "OK",
+      "detail": "OK  {'baseline_luma': 108.9, 'min_near_cut': 90.5, 'ydif_peak': 23.7, 'elevated_frames': 3}"
+    },
+    {
+      "item": "cut@11.50s",
+      "verdict": "OK",
+      "detail": "OK  {'baseline_luma': 103.5, 'min_near_cut': 102.4, 'ydif_peak': 21.8, 'elevated_frames': 2}"
+    },
+    {
+      "item": "tail",
+      "verdict": "OK",
+      "detail": "OK {'median_luma': 92.2, 'min': 92.2, 'max': 92.2}"
+    },
+    {
+      "item": "企划时长",
+      "verdict": "WARN",
+      "detail": "导出片长 19.417 秒，企划 32 秒，偏差 -12.583 秒，调整记录 用户反馈语速偏慢，保留原声和原配乐，优先对白节奏。紧凑版。请复核镜头数量、节奏档位及尾卡时长"
+    },
+    {
+      "item": "sub01@1.85s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=10100 行结构=[(940, 1014, 74)] 期望「七十分钟是罚站吗」 条带图 strip_01_t001.85.jpg"
+    },
+    {
+      "item": "sub02@4.30s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=8798 行结构=[(940, 1014, 74)] 期望「是躺着不许走」 条带图 strip_02_t004.30.jpg"
+    },
+    {
+      "item": "sub03@6.66s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=7176 行结构=[(944, 1013, 69)] 期望「原来不用等」 条带图 strip_03_t006.66.jpg"
+    },
+    {
+      "item": "sub04@10.06s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=7443 行结构=[(940, 1014, 74)] 期望「七十分钟够用」 条带图 strip_04_t010.06.jpg"
+    },
+    {
+      "item": "sub05@13.35s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=11264 行结构=[(941, 1014, 73)] 期望「两百多，泡得舒服」 条带图 strip_05_t013.35.jpg"
+    },
+    {
+      "item": "sub06@16.01s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=6998 行结构=[(940, 1013, 73)] 期望「下班就能去」 条带图 strip_06_t016.01.jpg"
+    },
+    {
+      "item": "tail_sub07@18.42s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=12563 行结构=[(939, 1012, 73), (1043, 1116, 73)] 期望「七十分钟／云舒意境SPA」 条带图 strip_07_t018.42.jpg"
+    },
+    {
+      "item": "peak",
+      "verdict": "OK",
+      "detail": "峰值 -2.9dB（上限 -1.5dB）"
+    },
+    {
+      "item": "bgm",
+      "verdict": "OK",
+      "detail": "尾卡区间平均音量 -46.9dB，源音乐目标 -46.1±2.0dB；是否好听需人工听"
+    }
+  ]
+}

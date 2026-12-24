@@ -1,0 +1,168 @@
+{
+  "schema": "ai-video-timeline/v2",
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24
+  },
+  "duration": 19.417,
+  "assets": {
+    "clip_01.mp4": {
+      "path": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\语速修订\\紧凑版\\ep_01\\04_切片视频\\clip_01.mp4",
+      "sha256": "adc02f8936e8c5bdc59e5c9d7ffe9645f7afab5e2e44ccd7b45bc4639d6939c9"
+    },
+    "clip_02.mp4": {
+      "path": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\语速修订\\紧凑版\\ep_01\\04_切片视频\\clip_02.mp4",
+      "sha256": "46b76d7d4c20abc5fc42a15de41a8095f058b7bd1775f74cb484cef71713b125"
+    },
+    "clip_03.mp4": {
+      "path": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\语速修订\\紧凑版\\ep_01\\04_切片视频\\clip_03.mp4",
+      "sha256": "f6b5b397a4c836565cb37ec7f90a3e2aaca1eecd18d2cb9b5c7bb6a79c46e5ce"
+    },
+    "BGM_剪映素材库_轻柔纯音乐.mp3": {
+      "path": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\BGM_剪映素材库_轻柔纯音乐.mp3",
+      "sha256": "beab77e2ddd8bec4d771167f2bfdb2167ca976be099f81c994f699c15a1882e8"
+    },
+    "门头尾卡_720x1280.jpg": {
+      "path": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\门头尾卡_720x1280.jpg",
+      "sha256": "45daa52dcea718c8c492b00d531630e9d5a3a957a41b4566928087fe45110d95"
+    }
+  },
+  "video_tracks": [
+    {
+      "id": "shot_01",
+      "file": "clip_01.mp4",
+      "start": 0.0,
+      "end": 5.583,
+      "duration": 5.583,
+      "relative_speed": 1.522388,
+      "type": "video"
+    },
+    {
+      "id": "shot_02",
+      "file": "clip_02.mp4",
+      "start": 5.583,
+      "end": 11.5,
+      "duration": 5.917,
+      "relative_speed": 1.387324,
+      "type": "video"
+    },
+    {
+      "id": "shot_03",
+      "file": "clip_03.mp4",
+      "start": 11.5,
+      "end": 17.417,
+      "duration": 5.917,
+      "relative_speed": 1.387324,
+      "type": "video"
+    },
+    {
+      "file": "门头尾卡_720x1280.jpg",
+      "start": 17.417,
+      "end": 19.417,
+      "dissolve": 0.3,
+      "subtitle": [
+        "七十分钟",
+        "云舒意境SPA"
+      ],
+      "type": "still"
+    }
+  ],
+  "audio_tracks": [
+    {
+      "type": "original",
+      "gain_db": 0
+    },
+    {
+      "type": "music",
+      "start": 0,
+      "end": 19.417,
+      "volume_db": -25,
+      "fade_out": 0.4,
+      "file": "BGM_剪映素材库_轻柔纯音乐.mp3"
+    }
+  ],
+  "transitions": [
+    {
+      "time": 5.583,
+      "duration": 0.1
+    },
+    {
+      "time": 11.5,
+      "duration": 0.1
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 0.613,
+      "end": 3.096,
+      "lines": [
+        "七十分钟是罚站吗"
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "start": 3.608,
+      "end": 5.001,
+      "lines": [
+        "是躺着不许走"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 6.04,
+      "end": 7.272,
+      "lines": [
+        "原来不用等"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 9.262,
+      "end": 10.855,
+      "lines": [
+        "七十分钟够用"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 12.089,
+      "end": 14.619,
+      "lines": [
+        "两百多，泡得舒服"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 15.484,
+      "end": 16.529,
+      "lines": [
+        "下班就能去"
+      ]
+    },
+    {
+      "lines": [
+        "七十分钟",
+        "云舒意境SPA"
+      ],
+      "start": 17.417,
+      "end": 19.417,
+      "tail": true
+    }
+  ],
+  "style": {
+    "name": "comedy",
+    "font": 21,
+    "gain": -25,
+    "transition": 0.1,
+    "tail": 1.5,
+    "music": "俏皮拨弦，110–125 BPM",
+    "rhythm": "快切，包袱后留白"
+  },
+  "export": {
+    "container": "mp4",
+    "video": "h264",
+    "audio": "aac"
+  }
+}

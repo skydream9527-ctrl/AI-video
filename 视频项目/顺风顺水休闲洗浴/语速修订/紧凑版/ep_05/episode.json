@@ -1,0 +1,283 @@
+{
+  "title": "灯光落在床上的那一秒",
+  "pilot": true,
+  "idea_id": "idea_13",
+  "hook": "扇形灯一亮，房间就换了颜色",
+  "plot_summary": "以光线变化为唯一叙事：暖光从扇形灯扩散到深棕山水壁纸、米白床面、灰绿靠枕，再切到桑拿房的自然斜光，用同一种暖调收尾。",
+  "cast_ids": [
+    "alien_guest",
+    "regular_guest"
+  ],
+  "primary_selling_point": "sp_05",
+  "secondary_selling_points": [
+    "sp_03",
+    "sp_15"
+  ],
+  "emotion": "被吸引→沉下来→不想走",
+  "motivation": "找一处能安静待着的空间",
+  "conflict": "无强冲突",
+  "cta": "随时退，去了舍不得走",
+  "tail_subtitle": "暖木SPA房与扇形灯",
+  "edit_style": "ambient",
+  "schema": "ai-video-episode/v2",
+  "episode_id": "ep_05",
+  "narrative_template": "ambient_showcase",
+  "seed_base": 20262500,
+  "pacing_preset": "ambient_chill",
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "扇形灯亮起，暖光扩散到壁纸与床面",
+      "scene": "The real warm contemporary Chinese spa room from the supplied photo, glowing fan-shaped shell wall lamp, dark brown landscape wallpaper, pale wood wall panels, one cream massage bed with a sage pillow, warm amber light, vertical 9:16 composition",
+      "photo": "photo_07",
+      "mode": "comfy_i2i",
+      "composition": "vertical 9:16 wide two-shot of the cream massage bed under the fan-shaped lamp, A-Xing near the bed edge on the left and Lao Zhou seated quietly on the right",
+      "shot_type": "wide two-shot",
+      "action": "Warm light from the fan-shaped lamp slowly spreads across the landscape wallpaper and the cream bed; A-Xing looks up at the lamp without moving, Lao Zhou speaks one short line in a low voice; A-Xing then answers one short line while looking at the lamp, and both remain still afterwards. Exactly two figures in the entire frame: A-Xing and Lao Zhou; no other people, no staff, no attendant, no background figures, no silhouettes.",
+      "gaze": "A-Xing looks up at the lamp; Lao Zhou looks at the bed",
+      "camera": "Very slow push-in from the wall panels toward the bed",
+      "ambience": "quiet warm spa room tone with faint ventilation hum",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. Keep both faces, hairstyle, silver antennae and light grey bathrobes identical to the first frame. Exactly two figures in the entire frame: A-Xing and Lao Zhou; no other people, no staff, no attendant, no background figures, no silhouettes.",
+      "point": "sp_05",
+      "difficulty": "low",
+      "transition": "soft dissolve",
+      "say": [
+        [
+          "regular_guest",
+          "先躺一会儿",
+          "low and unhurried"
+        ],
+        [
+          "alien_guest",
+          "这灯真暖",
+          "soft and curious"
+        ]
+      ],
+      "cast_positions": {
+        "alien_guest": "left, standing by the cream bed, young human man, natural warm skin, neat short black hair, exactly two short thin silver antennae just above his hairline",
+        "regular_guest": "right, seated at the far edge, middle-aged human man, plain short dark hair with a smooth uninterrupted hairline"
+      },
+      "overrides": [
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "green skin",
+            "bald head",
+            "spherical helmet",
+            "long antennae",
+            "antennae on the older man",
+            "duplicated people",
+            "caption text"
+          ],
+          "reason": "2026-12-23 阿星变绿、触角转移或过长。保留场景实拍底图并复查两人身份。"
+        },
+        {
+          "field": "subtitle_mask",
+          "op": "set",
+          "value": {
+            "x": 0.32,
+            "y": 0.68,
+            "w": 0.36,
+            "h": 0.075,
+            "spans": [
+              [
+                0.54,
+                2.06
+              ],
+              [
+                3.98,
+                5.78
+              ]
+            ],
+            "clip_sha": "d856d458f6297da595616c3c2ff70e9e747b1a04a0cfbaefa4cf4098b64ce626",
+            "travel_px": [
+              [
+                -6,
+                26
+              ],
+              [
+                -16,
+                37
+              ]
+            ]
+          },
+          "reason": "床面原字跨越垫子边缘，周边插值破坏斜线。沿运镜位移混合前后干净帧。"
+        },
+        {
+          "field": "subtitle_timing",
+          "op": "set",
+          "value": {
+            "fast_sha": "11585aaf2e68ece7ae6c0a5a28fb7685cd5d74d7508f268ceb47a72cd5763827",
+            "spans": [
+              [
+                0.46,
+                1.59
+              ],
+              [
+                3.5,
+                4.72
+              ]
+            ]
+          },
+          "reason": "复听变速原声并核对波形、口型，排除合并听写中的空白、呼吸及铃音。"
+        }
+      ],
+      "seed": 20262505,
+      "h3_action": "The camera pushes in with small amplitude at slow speed as the fan-shaped wall lamp glows and warm light spreads across the landscape wallpaper and the cream bed. Lao Zhou slowly turns his head toward A-Xing. {1} A-Xing lifts his gaze to the glowing lamp and a small smile forms on his face. {2} Both men close their lips and breathe slowly while the light rests on the wallpaper.",
+      "retime": {
+        "in_frame": 0,
+        "end_frame_exclusive": 152,
+        "out_frames": 130
+      }
+    },
+    {
+      "id": "shot_02",
+      "purpose": "暖调延续：靠枕与木墙的细节静置",
+      "scene": "The same real warm contemporary spa room, close view of the sage pillow on the cream massage bed, dark brown landscape wallpaper and pale wood panels, steady amber light, vertical 9:16 composition",
+      "photo": "photo_07",
+      "mode": "comfy_i2i",
+      "composition": "vertical 9:16 medium two-shot with the sage pillow in the foreground, A-Xing resting on the bed behind it and Lao Zhou at the far edge",
+      "shot_type": "medium two-shot with foreground detail",
+      "action": "A-Xing slowly lowers himself onto the cream bed, the sage pillow barely moving; he speaks one short line in a soft curious voice, then closes his mouth and stays silent while Lao Zhou simply breathes and looks around. Exactly two figures in the entire frame: A-Xing and Lao Zhou; no other people, no staff, no attendant, no background figures, no silhouettes.",
+      "gaze": "A-Xing looks at the pillow; Lao Zhou looks toward the wall panels",
+      "camera": "Almost static medium shot with a barely perceptible drift",
+      "ambience": "very quiet warm room tone, no music",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. No duplicated characters, no extra limbs, no reflections of people. Exactly two figures in the entire frame: A-Xing and Lao Zhou; no other people, no staff, no attendant, no background figures, no silhouettes.",
+      "point": "sp_05",
+      "difficulty": "low",
+      "transition": "soft dissolve",
+      "say": [
+        [
+          "alien_guest",
+          "这里不用说话",
+          "soft and wondering"
+        ]
+      ],
+      "cast_positions": {
+        "alien_guest": "left foreground, lowering onto the pillow, young human man, natural warm skin, neat short black hair, exactly two short thin silver antennae just above his hairline",
+        "regular_guest": "right background, standing upright, middle-aged human man, plain short dark hair with a smooth uninterrupted hairline"
+      },
+      "overrides": [
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "green skin",
+            "bald head",
+            "spherical helmet",
+            "long antennae",
+            "antennae on the older man",
+            "duplicated people",
+            "caption text"
+          ],
+          "reason": "2026-12-23 阿星变绿、触角转移或过长。保留场景实拍底图并复查两人身份。"
+        },
+        {
+          "field": "subtitle_timing",
+          "op": "set",
+          "value": {
+            "fast_sha": "0814b1a734ab3aa2b920966c92ec09cc14d87fad0b46770bfae5378a2a4d4729",
+            "spans": [
+              [
+                1.23,
+                2.72
+              ]
+            ]
+          },
+          "reason": "复听变速原声并核对波形、口型，排除合并听写中的空白、呼吸及铃音。"
+        }
+      ],
+      "seed": 20262504,
+      "h3_action": "The camera stays fixed in one continuous take. The entire glowing cloud-shaped wall lamp and its painted landscape stay clearly visible above the bed. Both men keep their original size and position. A-Xing gently presses the pillow with his palms. Still leaning over the pillow, {1} His fingers relax on the fabric. Lao Zhou watches quietly from the right. Both men breathe gently.",
+      "h3_shot_type": "locked wide two-shot",
+      "h3_cast_positions": {
+        "alien_guest": "the young man with short black hair and two thin silver antennae, leaning over the bed on the left with both hands on the sage pillow",
+        "regular_guest": "the middle-aged man with closely cropped hair standing by the wood panels on the right"
+      },
+      "retime": {
+        "in_frame": 12,
+        "end_frame_exclusive": 116,
+        "out_frames": 96
+      }
+    },
+    {
+      "id": "shot_03",
+      "purpose": "桑拿房斜光收束同一种暖调",
+      "scene": "The real all-wood sauna room from the supplied photo, two-tier pale wooden bench, horizontal wood plank walls, warm ceiling downlights and a soft diagonal shaft of daylight, vertical 9:16 composition",
+      "photo": "photo_09",
+      "mode": "comfy_i2i",
+      "composition": "vertical 9:16 wide two-shot of the two-tier wooden bench with A-Xing and Lao Zhou seated apart in the diagonal light",
+      "shot_type": "wide two-shot",
+      "action": "The diagonal shaft of light slowly shifts across the wooden bench while both figures sit without getting up; Lao Zhou speaks one short line, then both stay silent and still until the take ends. Exactly two figures in the entire frame: A-Xing and Lao Zhou; no other people, no staff, no attendant, no background figures, no silhouettes.",
+      "gaze": "Both look toward the diagonal light on the floor",
+      "camera": "Slow pull-back along the wooden bench",
+      "ambience": "quiet wooden room tone with faint distant water sound",
+      "forbidden_visuals": "No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. No extra people, no staff, no background figures. Exactly two figures in the entire frame: A-Xing and Lao Zhou; no other people, no staff, no attendant, no background figures, no silhouettes.",
+      "point": "sp_15",
+      "difficulty": "low",
+      "transition": "fade to tail card",
+      "say": [
+        [
+          "regular_guest",
+          "再待一会儿",
+          "low and content"
+        ]
+      ],
+      "cast_positions": {
+        "alien_guest": "left, seated on the bench, young human man, natural warm skin, neat short black hair, exactly two short thin silver antennae just above his hairline",
+        "regular_guest": "right, seated on the bench, middle-aged human man, plain short dark hair with a smooth uninterrupted hairline"
+      },
+      "overrides": [
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "green skin",
+            "bald head",
+            "spherical helmet",
+            "long antennae",
+            "antennae on the older man",
+            "duplicated people",
+            "caption text"
+          ],
+          "reason": "2026-12-23 阿星变绿、触角转移或过长。保留场景实拍底图并复查两人身份。"
+        },
+        {
+          "field": "subtitle_timing",
+          "op": "set",
+          "value": {
+            "fast_sha": "77693217909340c8b2568f386dace0c2c82a4cd220560badb2da0cd80470d0ac",
+            "spans": [
+              [
+                3.68,
+                4.92
+              ]
+            ]
+          },
+          "reason": "复听变速原声并核对波形、口型，排除合并听写中的空白、呼吸及铃音。"
+        }
+      ],
+      "seed": 20262506,
+      "h3_action": "The camera pulls out with small amplitude at slow speed along the wooden bench while the diagonal shaft of daylight slides slowly across the planks. Both men watch the light on the floor, and Lao Zhou takes one slow breath. {1} His lips close into a calm smile. A-Xing gives a small nod with his lips closed, and both men sit back and breathe slowly as the light reaches the edge of the bench.",
+      "retime": {
+        "in_frame": 24,
+        "end_frame_exclusive": 161,
+        "out_frames": 118
+      }
+    }
+  ],
+  "fit_duration": false,
+  "planned_duration": 27,
+  "duration_note": "用户反馈语速偏慢，保留原声和原配乐，优先对白节奏。紧凑版",
+  "retime": {
+    "source": "ep_05_灯光落在床上的那一秒",
+    "source_sha": "875b372c8d2ec49b0e9828c6c004fb929960b4f6f55fb47c49ced3f3f5374ad1",
+    "fps": 24,
+    "tail_frames": 48,
+    "tail_lines": [
+      "暖木SPA房",
+      "与扇形灯"
+    ]
+  }
+}

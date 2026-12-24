@@ -17,11 +17,15 @@
   denoise          set：0~1                                          生图重绘强度
   seed_start       set：整数                                         本镜 H3 起始 seed
   subtitle_mask    set：成片比例框 {x,y,w,h}                         仅在变速时修补画内字幕
+  subtitle_timing  set：{fast_sha,spans} 逐句最终字幕在变速片内的起止秒数
 
 每条必须带 reason；未知字段、缺 reason、英文字段里混中文一律报错停下。
 应用后编译器照常跑全部规则，override 不能绕过规则。
 """
 from __future__ import annotations
+
+import math
+import re
 
 from rules import CJK_RUN_RE
 
@@ -34,6 +38,7 @@ FIELD_OPS: dict[str, tuple[str, ...]] = {
     "denoise": ("set",),
     "seed_start": ("set",),
     "subtitle_mask": ("set",),
+    "subtitle_timing": ("set",),
 }
 ENGLISH_FIELDS = {"audio_rules_en", "kf_extra_en", "motion_extra_en", "negative_extra"}
 AUDIO_PREFIX = "Audio:"
@@ -59,6 +64,18 @@ def _check_value(where: str, idx: int, field: str, value) -> None:
             subtitle_mask_filter(value)
         except ValueError as exc:
             _fail(where, idx, str(exc))
+    elif field == "subtitle_timing":
+        spans = value.get("spans") if isinstance(value, dict) else None
+        if (not isinstance(spans, list) or not spans
+                or not re.fullmatch("[0-9a-f]{64}", str(value.get("fast_sha", "")))):
+            _fail(where, idx, "subtitle_timing 需要变速片 fast_sha 和逐句 spans")
+        end = 0
+        for pair in spans:
+            if (not isinstance(pair, list) or len(pair) != 2
+                    or not all(type(t) in (int, float) and math.isfinite(t) for t in pair)
+                    or not end <= pair[0] < pair[1]):
+                _fail(where, idx, "字幕区间应按时间排列且不重叠")
+            end = pair[1]
     elif field == "denoise":
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 < value <= 1:
             _fail(where, idx, "denoise 必须是 (0, 1] 之间的数")

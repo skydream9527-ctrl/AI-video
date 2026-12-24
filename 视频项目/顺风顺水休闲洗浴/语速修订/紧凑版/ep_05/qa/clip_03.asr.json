@@ -1,0 +1,33 @@
+{
+  "clip": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\语速修订\\紧凑版\\ep_05\\04_切片视频\\clip_03.mp4",
+  "clip_sha": "abaae279e3d1724df94799911001cd94a919dba38785497eb8e55d0c31fd56fd",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.34,
+      "end": 3.34,
+      "text": "再待一会儿。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "再待一会儿"
+  ],
+  "matches": [
+    {
+      "line": "再待一会儿",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.34,
+      "end": 3.34
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 4.917
+}
