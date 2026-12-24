@@ -1,0 +1,57 @@
+{
+  "round": "final",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 31.875,
+    "transitions": [
+      10.125,
+      20.25
+    ],
+    "tail": {
+      "start": 30.375,
+      "end": 31.875
+    },
+    "subtitles": [
+      {
+        "start": 2.86,
+        "end": 6.02,
+        "text": "七十分钟是罚站吗"
+      },
+      {
+        "start": 6.1,
+        "end": 9.26,
+        "text": "是躺着不许走"
+      },
+      {
+        "start": 11.765,
+        "end": 15.206,
+        "text": "原来不用等"
+      },
+      {
+        "start": 16.022,
+        "end": 18.855,
+        "text": "七十分钟够用"
+      },
+      {
+        "start": 21.47,
+        "end": 25.13,
+        "text": "两百多，泡得舒服"
+      },
+      {
+        "start": 25.21,
+        "end": 27.87,
+        "text": "下班就能去"
+      }
+    ],
+    "tail_subtitle": {
+      "start": 30.375,
+      "end": 31.875,
+      "text": "七十分钟云／舒意境SPA"
+    },
+    "bgm": true,
+    "final": true,
+    "bgm_target_mean_db": -44.0
+  }
+}

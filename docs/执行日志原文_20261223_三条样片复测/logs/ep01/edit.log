@@ -1,0 +1,102 @@
+[edit_plan] 成片约 31.88s，6 条字幕，4 轮（r01画面骨架 → r02字号校准 → r03字幕补齐 → r04BGM）-> D:\video\pipeline\_work\recheck_3egu1x5k\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\06_剪映工程\rounds
+[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 31.88s，计划 31.88s（差 +0.00s）
+[verify] OK   cut@10.12s       OK  {'baseline_luma': 108.3, 'min_near_cut': 90.5, 'ydif_peak': 23.0, 'elevated_frames': 2}
+[verify] OK   cut@20.25s       OK  {'baseline_luma': 103.5, 'min_near_cut': 102.4, 'ydif_peak': 21.0, 'elevated_frames': 2}
+[verify] OK   tail             OK {'median_luma': 92.2, 'min': 92.2, 'max': 92.2}
+[verify] WARN 企划时长             导出片长 31.875 秒，企划 32 秒，偏差 -0.125 秒，参考范围 25～45 秒。请复核镜头数量、节奏档位及尾卡时长
+[verify] OK   sub01@4.44s      OK 字色像素=10140 行结构=[(940, 1014, 74)] 期望「七十分钟是罚站吗」 条带图 strip_01_t004.44.jpg
+[verify] OK   sub02@7.68s      OK 字色像素=8778 行结构=[(940, 1014, 74)] 期望「是躺着不许走」 条带图 strip_02_t007.68.jpg
+[verify] OK   sub03@13.49s     OK 字色像素=7196 行结构=[(944, 1013, 69)] 期望「原来不用等」 条带图 strip_03_t013.49.jpg
+[verify] OK   sub04@17.44s     OK 字色像素=7455 行结构=[(940, 1014, 74)] 期望「七十分钟够用」 条带图 strip_04_t017.44.jpg
+[verify] OK   sub05@23.30s     OK 字色像素=11237 行结构=[(941, 1014, 73)] 期望「两百多，泡得舒服」 条带图 strip_05_t023.30.jpg
+[verify] OK   sub06@26.54s     OK 字色像素=7009 行结构=[(940, 1013, 73)] 期望「下班就能去」 条带图 strip_06_t026.54.jpg
+[verify] OK   tail_sub07@31.12s OK 字色像素=12597 行结构=[(939, 1012, 73), (1043, 1116, 73)] 期望「七十分钟云／舒意境SPA」 条带图 strip_07_t031.12.jpg
+[verify] OK   peak             峰值 -2.9dB（上限 -1.5dB）
+[verify] OK   bgm              尾卡区间平均音量 -44.4dB，源音乐目标 -44.0±2.0dB；是否好听需人工听
+[verify] final 结论 PASS -> D:\video\pipeline\_work\recheck_3egu1x5k\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\06_剪映工程\render\final_verify.md
+{
+  "episodes": {
+    "ep_01": {
+      "waiting": "review_delivery",
+      "renderer": "ffmpeg",
+      "duration": {
+        "stage": "导出",
+        "target_sec": 32,
+        "actual_sec": 31.875,
+        "delta_sec": -0.125,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "导出片长 31.875 秒，企划 32 秒，偏差 -0.125 秒，参考范围 25～45 秒。请复核镜头数量、节奏档位及尾卡时长",
+        "status": "warning"
+      },
+      "video": "D:\\video\\pipeline\\_work\\recheck_3egu1x5k\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\06_剪映工程\\render\\final.mp4",
+      "report": "D:\\video\\pipeline\\_work\\recheck_3egu1x5k\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\06_剪映工程\\render\\final_verify.md",
+      "warnings": [
+        {
+          "item": "企划时长",
+          "verdict": "WARN",
+          "detail": "导出片长 31.875 秒，企划 32 秒，偏差 -0.125 秒，参考范围 25～45 秒。请复核镜头数量、节奏档位及尾卡时长"
+        }
+      ],
+      "timeline_duration": {
+        "stage": "时间线",
+        "target_sec": 32,
+        "actual_sec": 31.875,
+        "delta_sec": -0.125,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "时间线片长 31.875 秒，企划 32 秒，偏差 -0.125 秒，参考范围 25～45 秒。请复核镜头数量、节奏档位及尾卡时长",
+        "status": "warning"
+      },
+      "estimated_duration": {
+        "stage": "预演",
+        "target_sec": 32,
+        "actual_sec": 31.875,
+        "delta_sec": -0.125,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "预演片长 31.875 秒，企划 32 秒，偏差 -0.125 秒，参考范围 25～45 秒。请复核镜头数量、节奏档位及尾卡时长。保留现有 3 镜，fit_duration 可用 1 倍，约 31.875 秒。保持片头尾卡可选 comedy_fast 5 镜约 31.28 秒、vlog_standard 4 镜约 32.65 秒、ambient_chill 3 镜约 31.88 秒",
+        "status": "warning",
+        "same_shots": {
+          "factor": 1.0,
+          "seconds": 31.875,
+          "delta_sec": -0.125
+        },
+        "options": [
+          {
+            "pacing": "comedy_fast",
+            "shots": 5,
+            "seconds": 31.28
+          },
+          {
+            "pacing": "vlog_standard",
+            "shots": 4,
+            "seconds": 32.65
+          },
+          {
+            "pacing": "ambient_chill",
+            "shots": 3,
+            "seconds": 31.88
+          }
+        ]
+      }
+    }
+  },
+  "exit_code": 6
+}

@@ -1,0 +1,46 @@
+[run] 已提交 prompt_id=190dae76-6a49-49bb-b55b-df2564b5d23f
+[run] 状态: success
+[run] 产物: D:\video\pipeline\_work\recheck_3egu1x5k\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\02_剧情卡\候选\shot_01\7d9792912a879abbdb71133aaa5ce518a96da23e4ccd2113e47c07d07d4bafea\tmpabmx19yv\cell_01_00051_.png (619963 bytes)
+[run] 已提交 prompt_id=0ba274aa-1f60-46ff-82e9-1a646f33d2f8
+[run] 状态: success
+[run] 产物: D:\video\pipeline\_work\recheck_3egu1x5k\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\02_剧情卡\候选\shot_01\7d9792912a879abbdb71133aaa5ce518a96da23e4ccd2113e47c07d07d4bafea\tmp_66s1r_b\cell_01_00052_.png (624075 bytes)
+[run] 已提交 prompt_id=a7d27c45-3f38-4eb9-bfb0-b455f26d082c
+[run] 状态: success
+[run] 产物: D:\video\pipeline\_work\recheck_3egu1x5k\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\02_剧情卡\候选\shot_02\f0cd4b5f561ba76e3eb143160f878e73b405ed8fc1b2a350ad36ac290c0d0a09\tmp2d8s6tqf\cell_02_00066_.png (622066 bytes)
+[run] 已提交 prompt_id=e1472f8f-9f83-490f-ad57-a675a127dacc
+[run] 状态: success
+[run] 产物: D:\video\pipeline\_work\recheck_3egu1x5k\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\02_剧情卡\候选\shot_02\f0cd4b5f561ba76e3eb143160f878e73b405ed8fc1b2a350ad36ac290c0d0a09\tmpz9y__qlc\cell_02_00067_.png (622220 bytes)
+[run] 已提交 prompt_id=e89c77d7-6661-4f03-9c50-5adef7c8ce56
+[run] 状态: success
+[run] 产物: D:\video\pipeline\_work\recheck_3egu1x5k\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\02_剧情卡\候选\shot_03\418b21f9173ea7983a09f7c7858b5afb6efd03b3f566a2d205df1a0e0227f871\tmpxaw5xohi\cell_03_00030_.png (626853 bytes)
+[run] 已提交 prompt_id=cd7e899c-b277-4fe6-b5e2-736fa48a4aa8
+[run] 状态: success
+[run] 产物: D:\video\pipeline\_work\recheck_3egu1x5k\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\02_剧情卡\候选\shot_03\418b21f9173ea7983a09f7c7858b5afb6efd03b3f566a2d205df1a0e0227f871\tmpyfph67vq\cell_03_00031_.png (600801 bytes)
+{
+  "episodes": {
+    "ep_05": {
+      "waiting": "review_frames",
+      "sheets": {
+        "shot_01": "D:\\video\\pipeline\\_work\\recheck_3egu1x5k\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒\\02_剧情卡\\候选\\shot_01\\7d9792912a879abbdb71133aaa5ce518a96da23e4ccd2113e47c07d07d4bafea\\sheet.jpg",
+        "shot_02": "D:\\video\\pipeline\\_work\\recheck_3egu1x5k\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒\\02_剧情卡\\候选\\shot_02\\f0cd4b5f561ba76e3eb143160f878e73b405ed8fc1b2a350ad36ac290c0d0a09\\sheet.jpg",
+        "shot_03": "D:\\video\\pipeline\\_work\\recheck_3egu1x5k\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒\\02_剧情卡\\候选\\shot_03\\418b21f9173ea7983a09f7c7858b5afb6efd03b3f566a2d205df1a0e0227f871\\sheet.jpg"
+      },
+      "estimated_duration": {
+        "stage": "预演",
+        "target_sec": 27,
+        "actual_sec": 27.0,
+        "delta_sec": 0.0,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "预演片长 27 秒，企划 27 秒，偏差 +0 秒，参考范围 25～45 秒",
+        "status": "ok"
+      }
+    }
+  },
+  "exit_code": 6
+}

@@ -90,3 +90,11 @@
   ASS `Fontsize=100` + `ScaleX=70` + `MarginV=230` 才够验收行高 ≥60px。
 - 完整复盘见 `docs/执行全过程日志_20261221_动物来客5条.md`，日志原文与脚本快照见
   `docs/执行日志原文_20261221_动物来客5条/`。
+
+## 交付口径（2026-12-23 `e6315ff` 后，全局适用；覆盖上文「字幕与 BGM 只在剪映添加」）
+
+- **正式成片由 ffmpeg 渲染**：`aiv.py render EP` / `run --stage edit`，按 `timeline.json` 落画面、叠化、字幕、配乐、尾卡与电平；产物 `06_剪映工程/render/final.mp4` + `clean.mp4`（无字幕基线，可导入剪映精修）、`final_verify.md`、`final_verify/` 条带图、`render.json`。需 ffmpeg 含 libass 与中文字体（`subtitle_font.py` 按字体度量换算字号，单字高约 75px）。
+- **剪映降级为可选人工精修**：`jy` 分轮、`confirm-switch` 需用户授权切换草稿，且仍受剪映「保存并关闭当前草稿」GUI 安全门限制（12-23 两次授权切换均被客户端取消，非代码缺陷）；精修版可用 `verify` + `deliver --video <EXPORT>` 替换 ffmpeg 成片。
+- 成片、时间线、报告与无字幕基线按哈希绑定，渲染途中重排时间线会拒绝旧成片；剪映会话卡住不影响 ffmpeg 交付；剪映在线不再计入 `bridge.py check` 结论。
+- **仍是铁律**：H3 原生出声（禁 TTS）、字幕时间轴只能用变速后 ASR 实测逐句匹配、生成阶段正常语速、真实边界与禁字、单一数据源与串行算力。
+- 实机复测：316 项单测 OK(skipped=1)；T01/ep_01/ep_05 三条 PASS（11–12s/条），配乐偏轻与企划时长偏差为 WARN；完整日志 `docs/执行全过程日志_20261223_ffmpeg渲染与剪映精修复测.md`，证据 `docs/执行日志原文_20261223_ffmpeg渲染与剪映精修复测/`。

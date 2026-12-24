@@ -1,0 +1,6 @@
+test_burned_subtitle_passes_the_export_check (test_render_ffmpeg.Render.test_burned_subtitle_passes_the_export_check) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 7.814s
+
+OK

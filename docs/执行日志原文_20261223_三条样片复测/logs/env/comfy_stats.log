@@ -1,0 +1,2 @@
+comfyui 0.42.1
+device: cuda:0 NVIDIA GeForce RTX 4090 D : cudaMallocAsync vram_total 25756696576 vram_free 12062051920

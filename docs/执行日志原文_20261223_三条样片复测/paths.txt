@@ -1,0 +1,5 @@
+BASE=D:/video/pipeline/_work/recheck_3egu1x5k
+CAM=D:/video/pipeline/_work/recheck_3egu1x5k/stores/顺风顺水休闲洗浴/campaigns/v3test20
+T=D:/video/pipeline/_work/recheck_3egu1x5k/视频项目/T01_回归样片_WindowsV3_20261223_R1
+E1=D:/video/pipeline/_work/recheck_3egu1x5k/stores/顺风顺水休闲洗浴/campaigns/v3test20/episodes/ep_01_七十分钟，够不够把一天泡掉
+E5=D:/video/pipeline/_work/recheck_3egu1x5k/stores/顺风顺水休闲洗浴/campaigns/v3test20/episodes/ep_05_灯光落在床上的那一秒

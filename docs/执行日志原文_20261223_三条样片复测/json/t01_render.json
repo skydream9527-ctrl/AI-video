@@ -1,0 +1,17 @@
+{
+  "renderer": "ffmpeg",
+  "ffmpeg": "C:\\Users\\123\\AppData\\Local\\AIVideoTools\\ffmpeg\\bin\\ffmpeg.exe",
+  "font": "Microsoft YaHei",
+  "music": "BGM_剪映素材库_轻柔纯音乐.mp3",
+  "mix_gain_db": 0.0,
+  "video_sha": "c5240456601c733f1abccde643a2ff99f93ea56a666e1e91a3c42cf051627ee9",
+  "clean_sha": "0444c5e2d9608b5496ebbd3d4c676baed497a85b3f167c99fb7b104dc7c24ed4",
+  "inputs": "41efbc9ec83c1d5f96f12db6ac21b96108f3c7bb8984c39729a4c992759594e1",
+  "bgm_mix": {
+    "source_target_db": -50.9,
+    "adjust_db": 6.9,
+    "volume_db": -19.1,
+    "mode": "auto"
+  },
+  "request_sha": "bc209b7a3f5e96e9abfd5fb52bc96a443dd90ff6e496bdc8217f92056ecfa25a"
+}

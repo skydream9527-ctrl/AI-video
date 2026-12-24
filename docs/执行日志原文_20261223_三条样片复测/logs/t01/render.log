@@ -1,0 +1,36 @@
+[edit_plan] 成片约 25.38s，5 条字幕，4 轮（r01画面骨架 → r02字号校准 → r03字幕补齐 → r04BGM）-> D:\video\pipeline\_work\recheck_3egu1x5k\视频项目\T01_回归样片_WindowsV3_20261223_R1\06_剪映工程\rounds
+[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 25.38s，计划 25.38s（差 -0.00s）
+[verify] OK   cut@7.79s        OK  {'baseline_luma': 115.4, 'min_near_cut': 107.7, 'ydif_peak': 12.3, 'elevated_frames': 4}
+[verify] OK   cut@15.58s       OK  {'baseline_luma': 126.7, 'min_near_cut': 106.2, 'ydif_peak': 10.9, 'elevated_frames': 4}
+[verify] OK   tail             OK {'median_luma': 92.6, 'min': 92.6, 'max': 92.6}
+[verify] OK   sub01@2.69s      OK 字色像素=8243 行结构=[(897, 961, 64), (992, 1061, 69)] 期望「下班了，／上楼泡一个」 条带图 strip_01_t002.69.jpg
+[verify] WARN source_text02@8.91s 基线在高度 81.0%–85.4% 疑似已有文字，复核 strip_02_t008.91.jpg 与原片是否重影，按需分时修补 subtitle_mask
+[verify] OK   sub02@8.91s      OK 字色像素=8401 行结构=[(941, 1012, 71)] 期望「老规矩，七十分钟」 条带图 strip_02_t008.91.jpg
+[verify] WARN source_text03@11.15s 基线在高度 81.0%–85.3% 疑似已有文字，复核 strip_03_t011.15.jpg 与原片是否重影，按需分时修补 subtitle_mask
+[verify] OK   sub03@11.15s     OK 字色像素=7166 行结构=[(941, 1011, 70)] 期望「好嘞，这边请」 条带图 strip_03_t011.15.jpg
+[verify] OK   sub04@17.91s     OK 字色像素=10622 行结构=[(942, 1012, 70)] 期望「两百多，泡得舒服」 条带图 strip_04_t017.91.jpg
+[verify] OK   sub05@21.65s     OK 字色像素=8327 行结构=[(941, 1012, 71)] 期望「随时退，放心来」 条带图 strip_05_t021.65.jpg
+[verify] OK   tail_sub06@24.38s OK 字色像素=15761 行结构=[(944, 1013, 69), (1042, 1112, 70)] 期望「两百多随时退，／下班就能去」 条带图 strip_06_t024.38.jpg
+[verify] OK   peak             峰值 -2.9dB（上限 -1.5dB）
+[verify] OK   bgm              尾卡区间平均音量 -44.1dB，源音乐目标 -44.0±2.0dB；是否好听需人工听
+[verify] final 结论 PASS -> D:\video\pipeline\_work\recheck_3egu1x5k\视频项目\T01_回归样片_WindowsV3_20261223_R1\06_剪映工程\render\final_verify.md
+{
+  "waiting": "review_delivery",
+  "renderer": "ffmpeg",
+  "video": "D:\\video\\pipeline\\_work\\recheck_3egu1x5k\\视频项目\\T01_回归样片_WindowsV3_20261223_R1\\06_剪映工程\\render\\final.mp4",
+  "report": "D:\\video\\pipeline\\_work\\recheck_3egu1x5k\\视频项目\\T01_回归样片_WindowsV3_20261223_R1\\06_剪映工程\\render\\final_verify.md",
+  "warnings": [
+    {
+      "item": "source_text02@8.91s",
+      "verdict": "WARN",
+      "detail": "基线在高度 81.0%–85.4% 疑似已有文字，复核 strip_02_t008.91.jpg 与原片是否重影，按需分时修补 subtitle_mask"
+    },
+    {
+      "item": "source_text03@11.15s",
+      "verdict": "WARN",
+      "detail": "基线在高度 81.0%–85.3% 疑似已有文字，复核 strip_03_t011.15.jpg 与原片是否重影，按需分时修补 subtitle_mask"
+    }
+  ],
+  "timeline_duration": null
+}

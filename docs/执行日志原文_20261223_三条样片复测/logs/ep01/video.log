@@ -1,0 +1,59 @@
+[runlog] 机器 WIN-4090D，运行记录目录: D:\video\pipeline\_work\recheck_3egu1x5k\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\05_ComfyUI工作流\runs\20261223_203531_WIN-4090D
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 已通过质检，跳过（--force 可重出）
+[run-project] shot_02 已通过质检，跳过（--force 可重出）
+[run-project] shot_03 已通过质检，跳过（--force 可重出）
+[speedup] shot_01.mp4 -> fast_01.mp4  factor=1.0  3914510 bytes
+[2026-12-23 20:35:42.938] [ctranslate2] [thread 1321888] [warning] The compute type inferred from the saved model is float16, but the target device or backend do not support efficient float16 computation. The model weights have been automatically converted to use the float32 compute type instead.
+[run-project] 已变速并听写 D:\video\pipeline\_work\recheck_3egu1x5k\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\04_切片视频\fast\fast_01.mp4
+[speedup] shot_02.mp4 -> fast_02.mp4  factor=1.0  3979253 bytes
+[run-project] 已变速并听写 D:\video\pipeline\_work\recheck_3egu1x5k\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\04_切片视频\fast\fast_02.mp4
+[speedup] shot_03.mp4 -> fast_03.mp4  factor=1.0  3135938 bytes
+[run-project] 已变速并听写 D:\video\pipeline\_work\recheck_3egu1x5k\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\04_切片视频\fast\fast_03.mp4
+[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py D:\video\pipeline\_work\recheck_3egu1x5k\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\05_ComfyUI工作流\shots.json
+[runlog] 运行记录: D:\video\pipeline\_work\recheck_3egu1x5k\stores\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\05_ComfyUI工作流\runs\20261223_203531_WIN-4090D\run.json
+{
+  "episodes": {
+    "ep_01": {
+      "ready": "video",
+      "estimated_duration": {
+        "stage": "预演",
+        "target_sec": 32,
+        "actual_sec": 31.875,
+        "delta_sec": -0.125,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "预演片长 31.875 秒，企划 32 秒，偏差 -0.125 秒，参考范围 25～45 秒。请复核镜头数量、节奏档位及尾卡时长。保留现有 3 镜，fit_duration 可用 1 倍，约 31.875 秒。保持片头尾卡可选 comedy_fast 5 镜约 31.28 秒、vlog_standard 4 镜约 32.65 秒、ambient_chill 3 镜约 31.88 秒",
+        "status": "warning",
+        "same_shots": {
+          "factor": 1.0,
+          "seconds": 31.875,
+          "delta_sec": -0.125
+        },
+        "options": [
+          {
+            "pacing": "comedy_fast",
+            "shots": 5,
+            "seconds": 31.28
+          },
+          {
+            "pacing": "vlog_standard",
+            "shots": 4,
+            "seconds": 32.65
+          },
+          {
+            "pacing": "ambient_chill",
+            "shots": 3,
+            "seconds": 31.88
+          }
+        ]
+      }
+    }
+  },
+  "exit_code": 0
+}

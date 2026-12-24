@@ -1,0 +1,19 @@
+ TS allpass           A->A       Apply a two-pole all-pass filter.
+ .. amix              N->A       Audio mixing.
+ .. anull             A->A       Pass the source unchanged to the output.
+ .. aselect           A->N       Select audio frames to pass in output.
+ .. asplit            A->N       Pass on the audio input to N audio outputs.
+ TS asuperpass        A->A       Apply high order Butterworth band-pass filter.
+ TS bandpass          A->A       Apply a two-pole Butterworth band-pass filter.
+ TS bass              A->A       Boost or cut lower frequencies.
+ TS highpass          A->A       Apply a high-pass filter with 3dB point frequency.
+ TS lowpass           A->A       Apply a low-pass filter with 3dB point frequency.
+ T. virtualbass       A->A       Audio Virtual Bass.
+ .. ass               V->V       Render ASS subtitles onto input video using the libass library.
+ .. null              V->V       Pass the source unchanged to the output.
+ .. select            V->N       Select video frames to pass in output.
+ .. split             V->N       Pass on the input to N video outputs.
+ .. subtitles         V->V       Render text subtitles onto input video using the libass library.
+ .. vidstabdetect     V->V       Extract relative transformations, pass 1 of 2 for stabilization (see vidstabtransform for pass 2).
+ .. vidstabtransform  V->V       Transform the frames, pass 2 of 2 for stabilization (see vidstabdetect for pass 1).
+ .S xfade             VV->V      Cross fade one video with another video.
