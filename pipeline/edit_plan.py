@@ -27,6 +27,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+import visual_review
 from ffmpeg_path import probe_duration, require_ffmpeg
 from jy_rounds import SUB_LINE_LIMIT as LINE_LIMIT
 from jy_rounds import build_rounds, check_limits, preset, subtitle_style
@@ -315,6 +316,10 @@ def main() -> None:
 
     ffmpeg = None  # 懒加载：asr.json 已带实测时长时全程不需要 ffmpeg
     book = load(project / "state.json", project.name)
+    try:
+        visual_review.require(project, data, book)
+    except ValueError as exc:
+        raise SystemExit(f"[edit_plan] {exc}") from exc
     durations, asr = {}, {}
     for i, shot in enumerate(data["shots"], 1):
         fast = fast_dir / f"fast_{i:02d}.mp4"

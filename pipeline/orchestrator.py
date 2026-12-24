@@ -280,6 +280,8 @@ def status(folder):
                 and sid not in r["failed_shots"]
             }
         )
+        for sid, reason in r.get("visual_failed", {}).items():
+            r["failed_shots"][sid] = "画面复核未通过：" + reason
         session_file = root / "06_剪映工程/rounds/session.json"
         session = read(session_file) if session_file.is_file() else {}
         pending = session.get("pending_switch")
@@ -299,12 +301,18 @@ def status(folder):
                 r["duration"] = evidence["duration"]
         if r["delivered"]:
             action = "done"
-        elif r["delivery"] in ("media_missing", "stale", "legacy_report"):
+        elif (r.get("reports_only") or r["delivery"] in ("media_missing", "legacy_report")
+              or (r["delivery"] == "stale" and not (r.get("visual_failed") or r.get("visual_pending")))):
             action = "verify_media"
         elif gate and (gate != "pilot" or not r["pilot"]):
             action = "approve_" + gate
         elif not r["episode_json"]:
             action = "batch"
+        elif r.get("visual_failed") and not (jy and jy["next"] == "poll"):
+            action = "repair_visual"
+        elif (r.get("visual_pending") and r["fast_pass"] == f"{r['shots']}/{r['shots']}"
+              and not (jy and jy["next"] == "poll")):
+            action = "review_visual"
         elif r["delivery"] == "verified":
             action = "review_delivery"
         elif receipt.get("error") and not (jy and jy["next"] == "poll"):
@@ -322,7 +330,7 @@ def status(folder):
                 r["error"] = jy.get("error") or action
         elif r["delivery"] == "exported":
             action = "verify_delivery"
-        elif receipt.get("waiting") not in (None, "edit_in_jianying", "review_delivery"):
+        elif receipt.get("waiting") not in (None, "edit_in_jianying", "review_delivery", "review_visual", "repair_visual"):
             action = receipt["waiting"]
         elif not r["compiled"]:
             action = "write_script"
@@ -340,7 +348,7 @@ def status(folder):
         "delivered": sum(r["delivered"] for r in rows),
         "shots": sum(r["shots"] for r in rows),
         "attempts": sum(r["attempts"] for r in rows),
-        "errors": sum("error" in r for r in rows),
+        "errors": sum("error" in r or bool(r.get("visual_failed")) for r in rows),
         "episodes": rows,
     }
 
@@ -348,7 +356,7 @@ def status(folder):
 def status_text(report):
     head = [
         f"交付 {report['delivered']}/{report['total']}　镜头 {report['shots']}　尝试 {report['attempts']}/{report['budget'] or '未设'}　异常 {report['errors']}　待审批 {report['approval_due'] or '无'}",
-        "批次　集号　首帧　源片　变速　交付状态　下一步　轮号　任务　失败镜头",
+        "批次　集号　首帧　原速听写　变速听写　画面　交付状态　下一步　轮号　任务　失败镜头",
     ]
     for r in report["episodes"]:
         head.append(
@@ -359,6 +367,7 @@ def status_text(report):
                     r["first_frames"],
                     r["h3_pass"],
                     r["fast_pass"],
+                    r.get("visual_pass", "-"),
                     r["delivery"],
                     *r["next_actions"],
                     r.get("jianying", {}).get("round", ""),
@@ -368,6 +377,10 @@ def status_text(report):
                 ]
             )
         )
+        if r.get("visual_pending"):
+            head.append("  待看画面　" + "、".join(r["visual_pending"]))
+        for sid, reason in r.get("visual_failed", {}).items():
+            head.append(f"  {sid} 画面未通过　{reason}")
         step = r.get("jianying", {})
         if r["next_actions"] == ["review_delivery"] and step.get("next") not in (None, "review_delivery"):
             head.append(f"  剪映精修　{step.get('round', '')}　{step['next']}")

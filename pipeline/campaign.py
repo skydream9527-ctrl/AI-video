@@ -45,6 +45,7 @@ from campaign_common import (  # noqa: F401  CAMPAIGN_SCHEMA 等保留 campaign.
 from episode_compiler import _print_compile_result, compile_episode, render_episode_review  # noqa: F401
 from flow import generation_book, init_project as init_episode_dirs, shot_progress
 from safe_crop import parse_safe_crop
+import visual_review
 
 def _slug(text: str, limit: int = 40) -> str:
     cleaned = re.sub(r'[\\/:*?"<>|\s]+', "_", str(text or "").strip()).strip("_")
@@ -425,11 +426,13 @@ def campaign_status(plan_path: Path) -> list[dict]:
         ff_ready = 0
         src_pass = 0
         fast_pass = 0
+        visual = {}
         if compiled:
             sdata = _load_json(shots_path)
             shots = sdata.get("shots") or []
             shot_total = len(shots)
             book = generation_book(ep_dir, sdata)
+            ready = set()
             clips = ep_dir / "04_切片视频"
             reports_only = not any(clips.glob("*.mp4")) and not any((clips / "fast").glob("*.mp4"))
             for idx, s in enumerate(shots, 1):
@@ -448,6 +451,11 @@ def campaign_status(plan_path: Path) -> list[dict]:
                     source_ok, fast_ok = shot_progress(ep_dir, sdata, book, idx, reports_only=reports_only)
                 src_pass += source_ok
                 fast_pass += fast_ok
+                if book is not None and fast_ok:
+                    ready.add(sid)
+            visual = visual_review.summary(ep_dir, sdata, book, ready)
+            if visual and reports_only and ready:
+                visual["reports_only"] = True
 
         rounds = ep_dir / "06_剪映工程" / "rounds"
         jy_req = (
@@ -469,6 +477,7 @@ def campaign_status(plan_path: Path) -> list[dict]:
             "first_frames": f"{ff_ready}/{shot_total}" if shot_total else "0/0",
             "h3_pass": f"{src_pass}/{shot_total}" if shot_total else "0/0",
             "fast_pass": f"{fast_pass}/{shot_total}" if shot_total else "0/0",
+            **visual,
             "jianying_ready": jy_req,
             "delivered": delivered, "delivery": delivery,
         })
@@ -571,7 +580,8 @@ def main() -> None:
                 done = "✅" if r["delivered"] else ("🟡" if r["compiled"] else "⬜")
                 print(
                     f"{done} {star} {r['id']} {r['title']} [{r['template']}] | "
-                    f"首帧 {r['first_frames']} | H3 {r['h3_pass']} | 变速 {r['fast_pass']} | "
+                    f"首帧 {r['first_frames']} | 原速听写 {r['h3_pass']} | 变速听写 {r['fast_pass']} | "
+                    f"画面 {r.get('visual_pass', '-')} | "
                     f"剪映请求 {'✅' if r['jianying_ready'] else '⬜'} | 成片 {'✅' if r['delivered'] else '⬜'}"
                 )
             print("=" * 100)

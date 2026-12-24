@@ -58,6 +58,7 @@ from machine_profile import (
 import qa_shot
 import runlog
 import state as ledger
+import visual_review
 from store_locator import store_subdir
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -624,7 +625,14 @@ def _run_project_impl(path: Path, out_dir: str | None, timeout: int, i2v: bool,
                    f"处理后用 --only {' '.join(failures)} 重跑")
         print(message, flush=True)
         raise PartialFailure(message)
-    print(f"[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py {path}")
+    if visual_review.required(data):
+        print("[run-project] 本次所选镜头原速和变速听写通过。剪辑前请逐镜复核画面并试听。")
+        campaign = project.parent.parent
+        if (campaign / "campaign_plan.json").is_file():
+            print(f'先查看进度  python pipeline/aiv.py status "{campaign}"')
+        print(f'记录复核结果（填 pass 或 fail）  python pipeline/aiv.py review-shot "{project}" 镜号 结果 --note "复核依据"')
+    else:
+        print(f"[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py {path}")
 
 
 def _save(ctx: _RunContext, book: dict) -> dict:
@@ -647,6 +655,10 @@ def _generate_shot(ctx: _RunContext, shot: dict, book: dict) -> tuple[dict, str 
     book, done = _reuse_existing(ctx, shot, book)
     if done:
         return book, None
+    # 旧片专用的修补框无法用于新片。提交前停止，保留合格记录和在途任务的 prompt_id。
+    if "clip_sha" in (shot.get("subtitle_mask") or {}):
+        return book, ("subtitle_mask 已绑定原片，无法重出。请勿使用 --force，核对原片、听写和生成输入。"
+                      "确需重出或恢复在途任务时，先在 episode.json 移除该镜的旧 subtitle_mask 并重新编译")
     key = generation_key(ctx.project, shot, ctx.spec, ctx.i2v)
     tail = long_silent_tail(shot, ctx.spec)
     official = bool(shot.get("h3_prompt"))
@@ -714,8 +726,9 @@ def _reuse_existing(ctx: _RunContext, shot: dict, book: dict) -> tuple[dict, boo
     if not key or h3.get("generation_key") != key:
         return book, False
     if qa_shot.accepted(_read_qa(qa_file) or {}, shot, clip):
-        print(f"[run-project] {sid} 已通过质检，跳过（--force 可重出）", flush=True)
-        ctx.logger.record_skip(sid, "已通过质检，跳过")
+        reason = "原速听写已通过，复用源片"
+        print(f"[run-project] {sid} {reason}", flush=True)
+        ctx.logger.record_skip(sid, reason)
         if h3.get("status") != "passed":
             book = _save(ctx, ledger.mark_passed(book, sid, None, ledger.file_sha256(clip)))
         return book, True

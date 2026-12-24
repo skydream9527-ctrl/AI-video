@@ -76,8 +76,8 @@ def compose(shot: dict, cast_ids: list[str], char_map: dict, override_fields: li
     clash = [f for f in override_fields if f in LEGACY_OVERRIDES] + [f for f in LEGACY_FIELDS if shot.get(f)]
     if clash:
         raise ValueError(f"{where} 使用 h3_action 时 {'、'.join(clash)} 不会生效，请删除并改写 h3_action")
-    positions = shot.get("cast_positions") or {}
-    if cast_ids and not positions:
+    positions = shot.get("h3_cast_positions", shot.get("cast_positions")) or {}
+    if cast_ids and not shot.get("cast_positions"):
         raise ValueError(f"{where} 使用 h3_action 时须填 cast_positions，让人物与首帧对应")
     action = str(shot["h3_action"] or "").strip()
     dialogues = [d for d in shot.get("dialogues") or [] if str(d.get("text") or "").strip()]
@@ -87,7 +87,7 @@ def compose(shot: dict, cast_ids: list[str], char_map: dict, override_fields: li
         raise ValueError(f"{where} h3_action 须按顺序各写一次台词标记 {marks}")
     speeches = _speeches(dialogues, char_map)
     body = MARK_RE.sub(lambda m: speeches[int(m.group(1)) - 1], action)
-    shot_type = str(shot.get("shot_type") or "medium shot").strip()
+    shot_type = str(shot.get("h3_shot_type") or shot.get("shot_type") or "medium shot").strip()
     opening = (f"[Shot 1] Live-action, cinematic, {_article(shot_type)} continues from <Picture 1>, keeping every "
                "face, hairstyle and outfit, the room layout and the lighting as shown.")
     ambience = (_positive(shot.get("ambience")) or "quiet natural indoor room tone").rstrip(".")

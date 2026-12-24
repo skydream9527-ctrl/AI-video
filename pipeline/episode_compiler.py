@@ -177,12 +177,22 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
     scene_lock = str(sh.get("scene_lock") or "").strip()
     locks = [str(char_map[cid].get("lock") or "").strip() for cid in shot_cids]
     positions = sh.get("cast_positions", {})
-    if "cast_positions" in sh:
-        if (not isinstance(positions, dict) or not explicit_cast or set(positions) != set(shot_cids)
+    # 首帧已选定后，可单独按实图修正 H3 景别和站位，不能改动首帧候选的输入。
+    if ("h3_shot_type" in sh or "h3_cast_positions" in sh) and "h3_action" not in sh:
+        raise ValueError(f"{where} 独立 H3 景别、站位须配合 h3_action 使用")
+    if "h3_shot_type" in sh:
+        view = sh["h3_shot_type"]
+        if not isinstance(view, str) or not view.isascii() or not any(c.isalpha() for c in view):
+            raise ValueError(f"{where} h3_shot_type 须为英文景别")
+    for field in ("cast_positions", "h3_cast_positions"):
+        if field not in sh:
+            continue
+        layout = sh[field]
+        if (not isinstance(layout, dict) or not explicit_cast or set(layout) != set(shot_cids)
                 or any(not isinstance(v, str) or not v.strip() or not v.isascii()
-                       or not any(c.isalpha() for c in v) for v in positions.values())
-                or len({v.strip().casefold() for v in positions.values()}) != len(positions)):
-            raise ValueError(f"{where} cast_positions 须给每个出镜角色指定不同的英文站位")
+                       or not any(c.isalpha() for c in v) for v in layout.values())
+                or len({v.strip().casefold() for v in layout.values()}) != len(layout)):
+            raise ValueError(f"{where} {field} 须给每个出镜角色指定不同的英文站位")
     identifiers = []
     for cid in shot_cids:
         char = char_map[cid]

@@ -37,6 +37,7 @@ from pathlib import Path
 
 import qa_shot
 import state as ledger
+import visual_review
 from campaign_common import episode_skeleton
 from store_locator import write_project_file
 
@@ -387,7 +388,7 @@ def _generic_stage(stage_id: str, root: Path) -> tuple[str, str, list[str]]:
 def generation_book(root: Path, data: dict) -> dict | None:
     """没有编译指纹和运行账本的老项目才允许回退到历史证据。"""
     path = root / ledger.STATE_NAME
-    if not path.is_file() and "compiled_from" not in data:
+    if not path.is_file() and "compiled_from" not in data and not visual_review.required(data):
         return None
     return ledger.load(path, data.get("episode_id") or root.name)
 
@@ -427,7 +428,7 @@ def shot_progress(root: Path, data: dict, book: dict, idx: int, *, reports_only:
                   and matches(fast, speed.get("dst_sha")))
 
 
-def _generate_status(root: Path) -> tuple[str, str, list[str]]:
+def _generate_status(root: Path, details: dict | None = None) -> tuple[str, str, list[str]]:
     shots_path = root / "05_ComfyUI工作流" / "shots.json"
     data = _load_json(shots_path)
     if not isinstance(data, dict) or not isinstance(data.get("shots"), list) or not data["shots"]:
@@ -440,6 +441,7 @@ def _generate_status(root: Path) -> tuple[str, str, list[str]]:
     fast_dir = clip_dir / "fast"
     source_pass = 0
     fast_pass = 0
+    ready = set()
     outputs: list[str] = [_rel(shots_path, root)]
 
     for index, shot in enumerate(shots, 1):
@@ -455,10 +457,20 @@ def _generate_status(root: Path) -> tuple[str, str, list[str]]:
             source_pass += 1
             outputs.append(_rel(clip, root))
         fast_pass += fast_ok
+        if fast_ok:
+            ready.add(sid)
 
     total = len(shots)
     summary = f"源片质检通过 {source_pass}/{total}；变速片质检通过 {fast_pass}/{total}"
-    if fast_pass == total:
+    visual = visual_review.summary(root, data, book, ready)
+    if visual:
+        if details is not None:
+            details.update(visual)
+        summary = f"原速听写 {source_pass}/{total}，变速听写 {fast_pass}/{total}，画面通过 {visual['visual_pass']}"
+        for key, label in (("visual_failed", "未通过"), ("visual_pending", "待复核")):
+            if visual[key]:
+                summary += f"，{label} " + "、".join(visual[key])
+    if fast_pass == total and not (visual.get("visual_pending") or visual.get("visual_failed")):
         status = "done"
     elif source_pass or fast_pass:
         status = "partial"
@@ -498,8 +510,14 @@ def status_project(root: Path) -> list[dict]:
     results = []
     for stage in STAGES:
         sid = stage["id"]
+        details = {}
+        command = stage["command"]
         if sid == "generate":
-            state, summary, outputs = _generate_status(root)
+            state, summary, outputs = _generate_status(root, details)
+            if details.get("visual_failed"):
+                command = "核对未通过的镜头，在 episode.json 修复后仅重跑受影响的镜头"
+            elif details.get("visual_pending"):
+                command = '检查原片和变速片后执行 python pipeline/aiv.py review-shot <项目> <镜号> <pass或fail> --note "依据"'
         elif sid == "dialogue":
             state, summary, outputs = _dialogue_status(root)
         elif sid == "character":
@@ -512,7 +530,8 @@ def status_project(root: Path) -> list[dict]:
             "status": state,
             "summary": summary,
             "outputs": outputs,
-            "next": stage["command"],
+            "next": command,
+            **details,
         })
     return results
 

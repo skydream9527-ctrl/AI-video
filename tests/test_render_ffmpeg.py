@@ -434,6 +434,19 @@ class Produce(unittest.TestCase):
             render.assert_not_called()
         self.assertEqual(again["waiting"], "review_delivery")
 
+    def test_visual_rejection_retires_a_previously_verified_export(self):
+        import delivery
+
+        name = "03_分镜/qa/shot_02.visual.json"
+        save(self.root / name, {"verdict": "pass"})
+        save(self.edit / "inputs.json", {name: file_sha256(self.root / name)})
+        rf.produce(self.root)
+        self.assertTrue(delivery.verified(self.root))
+        save(self.root / name, {"verdict": "fail"})
+        self.assertFalse(delivery.verified(self.root))
+        (self.root / name).unlink()
+        self.assertFalse(delivery.verified(self.root))
+
     def test_jianying_export_still_uses_the_round_report(self):
         import campaign
         import delivery

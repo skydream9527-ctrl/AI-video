@@ -48,6 +48,7 @@ pipeline/
   runlog.py            # 结构化运行记录：run-project 自动落 run.json + console.log（机器ID/GPU/commit/逐段verdict）
   ffmpeg_path.py       # ffmpeg 统一探测与时长读取（所有本地脚本共用，消除硬编码）
   h3_prompt.py         # 镜头写了 h3_action 时，编译成 MiniMax 官方首帧生视频格式（R-H3-07）
+  visual_review.py     # 逐镜记录原片、变速片的画面复核，换片后旧结论失效
   build_workflows.py   # shots.json -> H3 ComfyUI API 工作流（T2V / I2V，全项目唯一入口，生成前自动校验）
   check_shots.py       # shots.json 校验：帧数网格、变速倍率 [1.0, 2.0]、模板化门头校验、事实边界禁词、人物描述逐字一致、字幕文本与语音锚点
   preflight.py         # 脚本/分镜阶段剪映可剪辑性预检（只读、不出片）：字幕两行/锚点/镜头数 + 预演 4 轮需求、尾卡与 BGM 时长、目标总长
@@ -87,6 +88,8 @@ stores/<门店名>/       # 【v2.0 批量模式】store_profile.json + cast_bib
 
 持续补充创意可用 [Grok 投稿提示词](library/inbox/README.md) 和 [增量入库指南](library/README.md)。三条样片的复测见 [Windows 执行提示词](Windows执行提示词_20261223_三条样片复测.md)。
 
+ep_05 最新进展见 [12 月 24 日实机报告](docs/执行全过程日志_20261224_ep05修复验证.md) 和 [悬空人脸与画内字幕复测步骤](Windows执行提示词_20261224_ep05画面复测.md)。隔离副本只重出第二镜，第一镜复用原片做局部去字，第三镜沿用上轮片段。
+
 1. 导入 N 张实拍照，Agent 对照原图标记用途、场景、文字与安全裁切，核实宣传事实。用户确认门店档案。
 2. 设定目标、受众、重点和时长。Agent 先查 `library/` 灵感库，再按该店事实改写并提交 1.5～2 倍候选。程序排序并提示相似项，用户审总企划和两条试片。
 3. 只展开当前批次的单集目录。Agent 写剧本、人物、对白和镜头动作，程序编译和预检。查看候选首帧并逐镜选定。
@@ -98,6 +101,8 @@ python pipeline/aiv.py --help
 python pipeline/aiv.py status "stores/示例门店/campaigns/开业宣传"
 python pipeline/aiv.py stats "stores/示例门店/campaigns/开业宣传" --json
 ```
+
+看板的 `h3_pass`、`fast_pass` 分别统计原速和变速听写。只要一镜启用 `h3_action`，整集剪辑前就要[逐镜复核画面](skills/ai-video-production/references/07_视频生成.md)。用 `python pipeline/aiv.py review-shot EP shot_02 fail --note "2 至 10 秒壁灯上出现第三张脸"` 记录实际发现。看过原片及变速片并确认合格时填写 `pass` 和相应依据。查看 `visual_pass`、`visual_pending` 和 `visual_failed`，全部通过后继续剪辑。全旧格式项目沿用原流程。
 
 单集渲染用 `python pipeline/aiv.py render EP`，成片在 `06_剪映工程/render/final.mp4`，验收报告为同目录的 `final_verify.md`，
 字幕条带图在 `final_verify/`。`clean.mp4` 是同一条片子的无字幕画面，可导入剪映精修。preview 只用于检查节奏，不能交付。

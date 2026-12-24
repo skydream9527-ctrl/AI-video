@@ -69,7 +69,7 @@ def _fake_speed_up(src, dst, factor, ffmpeg, subtitle_mask=None):
 class RunProjectIsolationTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        root = Path(self.tmp.name) / "ep_01"
+        root = Path(self.tmp.name) / "episodes/ep_01"
         self.shots_path = root / "05_ComfyUI工作流" / "shots.json"
         self.shots_path.parent.mkdir(parents=True)
         self.shots_path.write_text(json.dumps(SHOTS, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -136,14 +136,18 @@ class RunProjectIsolationTest(unittest.TestCase):
         self._run("initial")
         self.seeds.clear()
         self.speed.reset_mock()
-        mask = {"x": 0.1, "y": 0.78, "w": 0.8, "h": 0.14}
+        clip = self.state_path.parent / "04_切片视频/shot_02.mp4"
+        rectangle = {"x": 0.1, "y": 0.78, "w": 0.8, "h": 0.14}
+        mask = {**rectangle, "clip_sha": state.file_sha256(clip), "spans": [[0.4, 1.9]]}
+        retimed = {**mask, "spans": [[0.4, 1.9], [4.1, 5.2]]}
         data = json.loads(self.original)
         shot = data["shots"][1]
-        shot["subtitle_mask"] = mask
         logger = mock.Mock()
         with redirect_stdout(io.StringIO()), mock.patch.object(bridge, "comfy_status") as status:
-            for expected in (1, 1, 2):
-                if expected == 2:
+            for value, expected in ((mask, 1), (mask, 1), (retimed, 2), (rectangle, 3), (None, 4)):
+                if value:
+                    shot["subtitle_mask"] = value
+                else:
                     del shot["subtitle_mask"]
                 self.shots_path.write_text(json.dumps(data))
                 bridge._run_project_impl(self.shots_path, None, 60, False, ["shot_02"], False, 1,
@@ -154,6 +158,59 @@ class RunProjectIsolationTest(unittest.TestCase):
             status.assert_not_called()
         self.assertEqual(self.seeds, [])
         self.assertEqual(self.speed.call_args_list[0].kwargs["subtitle_mask"], mask)
+
+    def test_bound_mask_never_submits_a_replacement_or_changes_accepted_media(self):
+        self._run("initial")
+        self.workflows.reset_mock()
+        self.speed.reset_mock()
+        clip = self.state_path.parent / "04_切片视频/shot_02.mp4"
+        book = self.state_path.read_bytes()
+        data = json.loads(self.original)
+        shot = data["shots"][1]
+        digest = state.file_sha256(clip)
+        shot["subtitle_mask"] = {"x": 0.32, "y": 0.68, "w": 0.36, "h": 0.075, "clip_sha": digest}
+
+        def blocked(force=False):
+            self.shots_path.write_text(json.dumps(data))
+            with redirect_stdout(io.StringIO()), self.assertRaisesRegex(bridge.PartialFailure, "移除.*subtitle_mask"):
+                bridge._run_project_impl(self.shots_path, None, 60, False, ["shot_02"], force, 1,
+                                         "small", "cpu", True, mock.Mock())
+            self.workflows.assert_not_called()
+            self.speed.assert_not_called()
+            self.assertEqual(self.state_path.read_bytes(), book)
+
+        blocked(force=True)
+        shot["motion_prompt"] = "walk"
+        pending = self.shots_path.with_name("wf_h3_t2v_shot_02_api.pending.json")
+        pending.write_text('{"prompt_id":"previous"}')
+        blocked()
+        self.assertEqual(pending.read_text(), '{"prompt_id":"previous"}')
+        self.assertEqual(state.file_sha256(clip), digest)
+        clip.unlink()
+        shot["motion_prompt"] = "m"
+        blocked()
+
+    def test_review_hint_applies_to_the_whole_episode_even_on_a_single_shot_rerun(self):
+        self._run("initial")
+        campaign = Path(self.tmp.name)
+        (campaign / "campaign_plan.json").write_text("{}")
+        ep = self.state_path.parent
+
+        def resume():
+            with redirect_stdout(io.StringIO()) as out:
+                bridge._run_project_impl(self.shots_path, None, 60, False, ["shot_02"], False, 0,
+                                         "small", "cpu", True, mock.Mock())
+            return out.getvalue()
+
+        self.assertIn("edit_plan.py", resume())
+        data = json.loads(self.original)
+        data["shots"][0]["h3_prompt"] = "official"
+        self.shots_path.write_text(json.dumps(data))
+        message = resume()
+        self.assertIn("原速听写已通过，复用源片", message)
+        self.assertIn(f'aiv.py status "{campaign}"', message)
+        self.assertIn(f'aiv.py review-shot "{ep}"', message)
+        self.assertNotIn("edit_plan.py", message)
 
     def test_long_tail_does_not_change_inflight_prompt(self):
         data = json.loads(self.original)

@@ -59,6 +59,28 @@ class OfficialPromptTest(unittest.TestCase):
         self.assertIsNone(h3_prompt.NEGATION_RE.search(text))
         self.assertEqual(build(shot, DEFAULT_H3_SPEC, True)["6"]["inputs"]["prompt"], text)
 
+    def test_h3_framing_tracks_selected_image_without_changing_the_frame_job(self):
+        opts = {"h3_action": ACTION, "shot_type": "medium shot", "cast_positions": POSITIONS}
+        result, old = self._compile(**opts)
+        cards = Path(result["story_cards"])
+        before = json.loads(cards.read_text(encoding="utf-8"))["beats"]
+        layout = {"A": "lower left, seated", "B": "right, standing still"}
+        result, new = self._compile(**opts, h3_shot_type="locked wide two-shot", h3_cast_positions=layout)
+        self.assertEqual(result["errors"], [])
+        self.assertEqual(json.loads(cards.read_text(encoding="utf-8"))["beats"], before)
+        self.assertEqual({**old, "h3_prompt": new["h3_prompt"]}, new)
+        prompt = build(new, DEFAULT_H3_SPEC, True)["6"]["inputs"]["prompt"]
+        self.assertIn("locked wide two-shot", prompt)
+        self.assertIn(layout["A"], prompt)
+        self.assertNotIn(POSITIONS["A"], prompt)
+        self.assertNotIn("medium shot", prompt)
+        for bad in ({"h3_cast_positions": {"A": "left"}}, {"h3_cast_positions": {"A": "left", "B": "Left"}},
+                    {"h3_shot_type": "全景"}, {"h3_shot_type": None}):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "h3_"):
+                self._compile(**opts, **bad)
+        with self.assertRaisesRegex(ValueError, "h3_action"):
+            self._compile(h3_shot_type="wide")
+
     def test_count_anchor_uses_submitted_visual_description(self) -> None:
         result, shot = self._compile(h3_action=ACTION, cast_positions=POSITIONS)
         self.assertEqual(result["errors"], [])

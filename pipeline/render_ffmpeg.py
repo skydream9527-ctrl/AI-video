@@ -295,6 +295,8 @@ def produce(root: Path, reuse: bool = False) -> dict:
     import editing
 
     prepared = editing.prepare(root)
+    if prepared.get("exit_code") == 6:
+        return prepared
     if prepared.get("error"):
         return {**prepared, "exit_code": 5}
     if prepared.get("ready"):

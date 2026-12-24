@@ -67,6 +67,10 @@ def parser():
     p = add("pick", "锁定已审查的候选图，root 为单集")
     p.add_argument("shot")
     p.add_argument("number", type=int)
+    p = add("review-shot", "记录当前原片与变速片的画面复核，root 为单集")
+    p.add_argument("shot")
+    p.add_argument("verdict", choices=("pass", "fail"))
+    p.add_argument("--note", required=True, help="看过的内容、时间点及判断依据")
     for cmd in ("run", "resume"):
         sub.choices[cmd].add_argument("--candidates", type=int, default=1)
     p = add(
@@ -142,7 +146,7 @@ def dispatch(a):
         return ownership.claim(root)
     if a.cmd == "release":
         return ownership.release(root)
-    if a.cmd in ("render", "verify", "deliver", "draft", "preview", "package", "jy", "pick"):
+    if a.cmd in ("render", "verify", "deliver", "draft", "preview", "package", "jy", "pick", "review-shot"):
         ownership.check(root, required=bool(ownership.mount()))
         campaign_dir = root.parent.parent
         if (campaign_dir / "brief.json").is_file():
@@ -189,6 +193,10 @@ def dispatch(a):
                 return result
             return editing.jy(root, a.action, a.round)
         return editing.render(root, a.cmd, getattr(a, "output", None))
+    if a.cmd == "review-shot":
+        import visual_review
+
+        return visual_review.record(root, a.shot, a.verdict, a.note)
     if a.cmd == "pick":
         from frames import pick
 

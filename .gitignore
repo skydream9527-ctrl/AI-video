@@ -20,6 +20,7 @@ pipeline/output/
 !**/qa/*_sheet.jpg
 # 例外：听写结论 JSON 体积小，进 git 后进度看板与跨机 Review 不再依赖本机 mp4
 !**/qa/*.asr.json
+!**/qa/*.visual.json
 **/_过程稿/
 
 # ---- 字体副本（源字体在 C:\Windows\Fonts，_work 内已整体忽略，此条兜底）----

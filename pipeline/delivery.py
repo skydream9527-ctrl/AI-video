@@ -78,6 +78,15 @@ def verified(root):
     if not all(p.is_file() for p in (evidence, inputs)):
         return False
     record = read(evidence)
+    if record.get("inputs") != file_sha256(inputs):
+        return False
+    # 审核过的片子换版、回执改为驳回或被撤下时，旧成片不能继续建议交付。
+    pinned = read(inputs)
+    if any(name.endswith(".visual.json") for name in pinned):
+        for name, digest in pinned.items():
+            path = root / name
+            if not path.resolve().is_relative_to(root.resolve()) or not path.is_file() or file_sha256(path) != digest:
+                return False
     check = check_path(root, record)
     if not check.is_file():
         return False
@@ -86,7 +95,6 @@ def verified(root):
     return (report.get("verdict") == "PASS" and video.is_file()
             and export_matches(root, record)
             and record.get("check") == file_sha256(check)
-            and record.get("inputs") == file_sha256(inputs)
             and record.get("video_sha") == report.get("video_sha") == file_sha256(video))
 
 

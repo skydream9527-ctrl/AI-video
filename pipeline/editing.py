@@ -10,6 +10,7 @@ from pathlib import Path
 import duration
 import state
 import timeline
+import visual_review
 from ffmpeg_path import require_ffmpeg
 from orchestrator import SHOTS, read, save, tool
 from state import file_sha256
@@ -19,11 +20,7 @@ CLIPS = Path("04_切片视频")
 QA = Path("03_分镜/qa")
 
 
-def sources(root):
-    import bridge
-    from qa_shot import accepted
-
-    data = read(root / SHOTS)
+def check_compilation(root, data):
     from campaign_common import _locate_store_dir
     from provenance import stamp
 
@@ -38,6 +35,14 @@ def sources(root):
         )["compiled_from"]
     ):
         raise ValueError("剧本、角色、门店或编译产物变化，请先运行 compile")
+
+
+def sources(root):
+    import bridge
+    from flow import shot_progress
+
+    data = read(root / SHOTS)
+    check_compilation(root, data)
     book = state.load(root / "state.json", root.name)
     files = [root / "episode.json", root / SHOTS]
     for n, shot in enumerate(data["shots"], 1):
@@ -52,27 +57,12 @@ def sources(root):
         qa = root / QA / (sid + ".asr.json")
         fast = root / CLIPS / "fast" / f"fast_{n:02d}.mp4"
         asr = root / QA / f"fast_{n:02d}.asr.json"
-        row = book["shots"].get(sid, {})
-        h3 = row.get("h3", {})
-        speed = row.get("speed", {})
-        key = bridge.generation_key(root, shot, data["spec"], True)
-        if (
-            not key
-            or h3.get("generation_key") != key
-            or h3.get("status") != "passed"
-            or h3.get("clip_sha") != file_sha256(clip)
-            or not state.speed_fresh(
-                book, sid, data["speedup"]["factor"], h3["clip_sha"], shot.get("subtitle_mask")
-            )
-            or speed.get("dst") != fast.name
-            or speed.get("dst_sha") != file_sha256(fast)
-            or not accepted(read(qa), shot, clip)
-            or not accepted(read(asr), shot, fast)
-        ):
+        if not shot.get("first_frame") or not shot_progress(root, data, book, n)[1]:
             raise ValueError(f"{sid} 源片、变速或听写未通过当前输入校验，先续跑 video")
         files.extend(
             [clip, qa, fast, asr, bridge._find_first_frame(root, shot["first_frame"])]
         )
+    files.extend(visual_review.require(root, data, book, checked=True))
     return {p.relative_to(root).as_posix(): file_sha256(p) for p in files}
 
 
@@ -105,7 +95,10 @@ def prepare(root):
     from edit_plan import _find_bgm, _find_in_assets
 
     out = root / EDIT
-    sources(root)
+    try:
+        sources(root)
+    except visual_review.ReviewRequired as exc:
+        return exc.result
     try:
         data = current(root, check_duration=False)
         files = [_find_bgm(root), _find_in_assets(root, "门头尾卡*.jpg")]
