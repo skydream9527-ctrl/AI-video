@@ -22,6 +22,7 @@ from pathlib import Path
 
 import rules
 from jy_rounds import ATTACH_LIMIT, SUB_LINE_LIMIT
+from overrides import validate_subtitle_timing
 
 # 语速铁律：生成阶段不得写加速表述，快节奏只靠 local_speedup.py
 SPEED_WORDS = ("faster", "fast pace", "brisk pace", "quick pace", "speed up",
@@ -366,6 +367,11 @@ def check(data: dict, i2v: bool = False, need_speedup: bool = True,
         if sid in seen:
             errors.append(f"镜头 id 重复: {sid}")
         seen.add(sid)
+        if "subtitle_timing" in shot:
+            try:
+                validate_subtitle_timing(shot["subtitle_timing"], len(shot.get("lines") or []))
+            except ValueError as exc:
+                errors.append(f"{sid}: {exc}")
         if "subtitle_mask" in shot:
             from local_speedup import subtitle_mask_filter
 

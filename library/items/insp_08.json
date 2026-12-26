@@ -3,10 +3,15 @@
   "title": "带兄弟来认门",
   "industry": "洗浴SPA",
   "template": "ip_series",
+  "core_idea": "新来的兄弟一路追问贵不贵，老客不报数字，只带他看池、看房、看休息区。核心卖点是适合结伴到店、由体验决定去留。",
   "hook": "老客把兄弟堵在门口：先别问价，先进来看",
   "plot_summary": "新来的兄弟一路追问贵不贵。老客不报数字，只带他看池、看房、看休息区，最后让他自己决定还来不来。",
   "selling_point_kind": "decision_reason",
+  "selling_point": "适合结伴到店。新客可以先看空间和体验，再自己决定还来不来，不必在门口先被价格问答拦住。",
   "selling_point_hint": "适合结伴到店、由体验决定去留",
+  "scene_desc": "从入口内侧追问，走到浴池边，再落到休息区。老客带路，新客从追问转到坐下。",
+  "dialogue_desc": "阿强还没换鞋就问到底贵不贵，老周不报数字，只让他先看完。看完后阿强自己改口下次叫人，对话从追问转到体验后的决定。",
+  "lines_desc": "到底贵不贵啊：新客把顾虑放在门口。你先看完再问：老客拒绝在体验前报数字。那下次我叫人：体验后由新客自己做决定。",
   "audience": "被朋友带来的新客",
   "structure": "追问被体验替换",
   "relationship": "兄弟或老友",
@@ -28,14 +33,16 @@
       "name": "阿强",
       "role": "第一次来的兄弟",
       "personality": "先问值不值",
-      "speech": "追问"
+      "speech": "追问",
+      "description": "第一次来的兄弟阿强，先问值不值，说话急。看完空间后才会改口。"
     },
     {
       "id": "B",
       "name": "老周",
       "role": "带路的老客",
       "personality": "不爱报数字",
-      "speech": "让对方自己看"
+      "speech": "让对方自己看",
+      "description": "带路的老客老周不爱报数字，让对方自己看池、看房、看休息区。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "门口追问",
       "scene": "入口内侧",
+      "scene_desc": "入口内侧，阿强拉住老周，还没换鞋就发问。",
       "shot_type": "中景",
       "camera": "跟随",
       "action": "阿强拉住老周，还没换鞋就发问",
@@ -56,12 +64,14 @@
           "到底贵不贵啊",
           "impatient"
         ]
-      ]
+      ],
+      "line_desc": "阿强追问到底贵不贵啊，把价格顾虑放在开场。"
     },
     {
       "id": "shot_02",
       "purpose": "先看空间",
       "scene": "浴池边",
+      "scene_desc": "浴池边，老周不回答价格，只让他看池水。",
       "shot_type": "中景",
       "camera": "横移",
       "action": "老周不回答价格，只让他看池水",
@@ -75,12 +85,14 @@
           "你先看完再问",
           "sure"
         ]
-      ]
+      ],
+      "line_desc": "老周说你先看完再问，把对话从数字转到空间。"
     },
     {
       "id": "shot_03",
       "purpose": "自己改口",
       "scene": "休息区",
+      "scene_desc": "休息区，阿强坐下，不再追问数字。",
       "shot_type": "中近景",
       "camera": "固定",
       "action": "阿强坐下，不再追问数字",
@@ -94,7 +106,8 @@
           "那下次我叫人",
           "convinced"
         ]
-      ]
+      ],
+      "line_desc": "阿强说那下次我叫人，由体验决定去留。"
     }
   ],
   "scene_needs": [
@@ -104,6 +117,6 @@
   ],
   "adapt_notes": "价格、赠送和团购只能使用该店已确认口径。没有确认就不要让角色报数字。",
   "dialogue_preview": "到底贵不贵啊 / 你先看完再问",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

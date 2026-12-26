@@ -3,10 +3,15 @@
   "title": "雨停了再走",
   "industry": "餐饮咖啡",
   "template": "ambient_showcase",
+  "core_idea": "雨点打在窗上，两人躲雨进店本想站一会儿就走，热饮放下后改口等雨停。核心卖点是可停留避雨的室内座位与热饮。",
   "hook": "雨点打在窗上，杯沿的热气比催促更清楚",
   "plot_summary": "两人躲雨进店，本想站一会儿就走。热饮放下后，他们改口等雨小一点。",
   "selling_point_kind": "product_feature",
+  "selling_point": "店里有可停留避雨的室内座位，并能提供热饮。路过的人可以先暖手，再决定什么时候离开。",
   "selling_point_hint": "可停留避雨的室内座位与热饮",
+  "scene_desc": "临街窗边能看见雨线，窗边桌面放下两杯热饮，伞靠到墙边。室内座位把天气挡在外面。",
+  "dialogue_desc": "小雨先说雨小一点就走，阿茶不催，只让她先暖手。热饮放下后小雨自己改口等雨停。",
+  "lines_desc": "雨小一点就走：先给离开条件。先暖一下手：同伴把注意力从门外拉回桌上。那就等雨停：主角自己改口停留。",
   "audience": "路过避雨的客人",
   "structure": "天气推动停留",
   "relationship": "朋友",
@@ -28,14 +33,16 @@
       "name": "小雨",
       "role": "躲雨进店的人",
       "personality": "怕迟到",
-      "speech": "先看门外"
+      "speech": "先看门外",
+      "description": "躲雨进店的小雨怕迟到，进门先看门外雨线，手里还拿着伞。"
     },
     {
       "id": "B",
       "name": "阿茶",
       "role": "同行朋友",
       "personality": "更愿意停",
-      "speech": "轻声提议"
+      "speech": "轻声提议",
+      "description": "同行朋友阿茶更愿意停，轻声提议，把热饮和座位变成停留的理由。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "雨声引入",
       "scene": "临街窗边",
+      "scene_desc": "临街窗边，小雨抖了抖伞，看向门外雨线。",
       "shot_type": "中景",
       "camera": "固定",
       "action": "小雨抖了抖伞，看向门外雨线",
@@ -56,12 +64,14 @@
           "雨小一点就走",
           "hurried"
         ]
-      ]
+      ],
+      "line_desc": "小雨说雨小一点就走，先把离开条件说出来。"
     },
     {
       "id": "shot_02",
       "purpose": "热饮放下",
       "scene": "窗边桌面",
+      "scene_desc": "窗边桌面近景，两杯热饮放下，雾气贴着杯壁。",
       "shot_type": "近景",
       "camera": "缓推",
       "action": "两杯热饮放下，雾气贴着杯壁",
@@ -75,12 +85,14 @@
           "先暖一下手",
           "soft"
         ]
-      ]
+      ],
+      "line_desc": "阿茶说先暖一下手，用热饮把人留在座位上。"
     },
     {
       "id": "shot_03",
       "purpose": "改口等待",
       "scene": "窗边双人座",
+      "scene_desc": "窗边双人座，小雨把伞靠到墙边，不再盯着门外。",
       "shot_type": "中近景",
       "camera": "轻移",
       "action": "小雨把伞靠到墙边，不再盯着门外",
@@ -94,7 +106,8 @@
           "那就等雨停",
           "relaxed"
         ]
-      ]
+      ],
+      "line_desc": "小雨说那就等雨停，自己改口等待。"
     }
   ],
   "scene_needs": [
@@ -104,6 +117,6 @@
   ],
   "adapt_notes": "只拍该店真实窗景和饮品。不要写未确认的甜品或优惠。",
   "dialogue_preview": "雨小一点就走 / 那就等雨停",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

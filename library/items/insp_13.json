@@ -3,10 +3,15 @@
   "title": "烘焙出炉那一声",
   "industry": "餐饮咖啡",
   "template": "ambient_showcase",
+  "core_idea": "烤箱门一开，路过的人脚步慢了半拍，现烤过程把路过变成进店停留。核心卖点是可见的现烤或现做出品过程。",
   "hook": "烤箱门一开，路过的人脚步慢了半拍",
   "plot_summary": "原本只是路过的人被出炉的热气吸引进店。店员把刚出炉的面包放到木盘上，客人决定买一份带走，又改口留下吃。",
   "selling_point_kind": "product_feature",
+  "selling_point": "客人能看见现烤或现做出品过程。热气和刚出炉的食物把路过的人吸引进店，并可能改成留下吃。",
   "selling_point_hint": "可见的现烤或现做出品过程",
+  "scene_desc": "从店门口内侧看向出炉方向，再到操作台或出炉区，最后落到店内小桌。出品过程可见。",
+  "dialogue_desc": "小禾先问是不是刚出炉，阿麦短句确认还烫。小禾原本想带走，撕开后改口在这儿吃。",
+  "lines_desc": "这是刚出炉吗：路过的人被热气拦住。刚出来，还烫：店员确认出品状态。那我在这儿吃：客人从带走改成停留。",
   "audience": "路过被香气吸引的人",
   "structure": "路过变停留",
   "relationship": "顾客与店员",
@@ -28,14 +33,16 @@
       "name": "小禾",
       "role": "路过的客人",
       "personality": "本来赶路",
-      "speech": "先闻后问"
+      "speech": "先闻后问",
+      "description": "路过的客人小禾本来赶路，先闻后问，被出炉热气吸引后才会进店。"
     },
     {
       "id": "B",
       "name": "阿麦",
       "role": "烘焙店员",
       "personality": "手上有活",
-      "speech": "短句招呼"
+      "speech": "短句招呼",
+      "description": "烘焙店员阿麦手上有活，短句招呼，把刚出炉的面包放到木盘上。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "脚步放慢",
       "scene": "店门口内侧",
+      "scene_desc": "店门口内侧，小禾停步，看向出炉方向。",
       "shot_type": "中景",
       "camera": "固定",
       "action": "小禾停步，看向出炉方向",
@@ -55,12 +63,14 @@
           "这是刚出炉吗",
           "curious"
         ]
-      ]
+      ],
+      "line_desc": "小禾问这是刚出炉吗，脚步已经慢下来。"
     },
     {
       "id": "shot_02",
       "purpose": "出品可见",
       "scene": "操作台或出炉区",
+      "scene_desc": "操作台或出炉区近景，阿麦把热面包放到木盘上。",
       "shot_type": "近景",
       "camera": "缓推",
       "action": "阿麦把热面包放到木盘上",
@@ -73,12 +83,14 @@
           "刚出来，还烫",
           "warm"
         ]
-      ]
+      ],
+      "line_desc": "阿麦说刚出来，还烫，出品过程被看见。"
     },
     {
       "id": "shot_03",
       "purpose": "改口留下",
       "scene": "店内小桌",
+      "scene_desc": "店内小桌，小禾撕开面包，热气冒出来，没有立刻离开。",
       "shot_type": "中近景",
       "camera": "固定",
       "action": "小禾撕开面包，没有立刻离开",
@@ -92,7 +104,8 @@
           "那我在这儿吃",
           "pleased"
         ]
-      ]
+      ],
+      "line_desc": "小禾说那我在这儿吃，路过变成停留。"
     }
   ],
   "scene_needs": [
@@ -102,6 +115,6 @@
   ],
   "adapt_notes": "只有该店确有现烤或现做过程才能用。不要写未确认的配方和排队神话。",
   "dialogue_preview": "这是刚出炉吗 / 刚出来，还烫",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

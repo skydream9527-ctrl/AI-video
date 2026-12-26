@@ -391,8 +391,11 @@ def delivery_status(ep_dir: Path) -> str:
             return "stale"
         for name, digest in data.get("dependencies", {}).items():
             path = ep_dir / name
-            if (not path.resolve().is_relative_to(ep_dir.resolve()) or not path.is_file()
-                    or file_sha256(path) != digest):
+            if not path.resolve().is_relative_to(ep_dir.resolve()):
+                return "stale"
+            if not path.is_file():
+                return "media_missing" if path.suffix.lower() == ".mp4" else "stale"
+            if file_sha256(path) != digest:
                 return "stale"
         if data.get("verdict") == "PASS" and data.get("report_sha"):
             report = deliver / "质检报告.md"

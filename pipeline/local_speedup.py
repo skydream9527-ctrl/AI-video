@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import math
 import pathlib
+import re
 import subprocess
 import tempfile
 
@@ -36,9 +37,17 @@ def _box(value):
     return x, y, right - x, bottom - y
 
 
-def _windows(spans, factor):
-    return [(math.ceil(a * 24 / factor - 1e-5), math.floor(b * 24 / factor + 1e-5))
-            for a, b in spans]
+def _windows(src, ffmpeg, spans, timing):
+    """给原片每帧标记是否带字，再按成片的时间滤镜选帧。直接换算秒数可能错一帧。"""
+    terms = "+".join(f"between(T,{a - 1e-8},{b + 1e-8})" for a, b in spans)
+    vf = f"crop=2:2:0:0,format=gray,geq=lum='255*({terms})',{timing}"
+    raw = subprocess.check_output([ffmpeg, "-v", "error", "-i", str(src), "-vf", vf,
+                                   "-an", "-f", "rawvideo", "pipe:1"])
+    # 每帧只需一个标记像素。相邻时段在变速后也必须留有无字参考帧。
+    windows = [(m.start(), m.end() - 1) for m in re.finditer(rb"\xff+", raw[::4])]
+    if len(windows) != len(spans) or windows[0][0] == 0 or windows[-1][1] == len(raw) // 4 - 1:
+        raise ValueError("每个修补时段变速后须有画面，且两侧须留有无字帧")
+    return windows
 
 
 def _offsets(travel):
@@ -54,8 +63,8 @@ def _offsets(travel):
             yield entry
 
 
-def subtitle_mask_filter(value: dict, factor: float = 1.0) -> str:
-    """默认采用周边插值。指定 travel_px 时返回叠加邻帧补片的时间表达式。"""
+def subtitle_mask_filter(value: dict, factor: float = 1.0) -> str | None:
+    """默认采用周边插值。邻帧修补只做参数校验，具体帧号需读取原片。"""
     x, y, w, h = _box(value)
     graph = f"delogo=x={x}:y={y}:w={w}:h={h}"
     if "travel_px" in value:
@@ -74,20 +83,20 @@ def subtitle_mask_filter(value: dict, factor: float = 1.0) -> str:
     if not isinstance(spans, list) or not spans:
         raise ValueError("subtitle_mask.spans 须为非空的原片时间段数组")
     terms = []
-    for pair in spans:
+    for i, pair in enumerate(spans):
         if (not isinstance(pair, list) or len(pair) != 2
                 or any(type(t) not in (int, float) or not math.isfinite(t) for t in pair)
                 or not 0 <= pair[0] < pair[1]):
             raise ValueError("subtitle_mask.spans 需要 [开始秒, 结束秒]，以原速片计时")
+        if "travel_px" in value and i and pair[0] <= spans[i - 1][1]:
+            raise ValueError("修补时段须按时间排序且不重叠")
         terms.append(f"between(t,{pair[0] / factor:.6f},{pair[1] / factor:.6f})")
     if "travel_px" in value:
-        # 叠加条件与补片文件使用相同的整数帧边界，避免时间舍入导致单帧黑块。
-        terms = [f"between(n,{a},{b})" for a, b in _windows(spans, factor)]
-        return "enable='" + "+".join(terms) + "'"
+        return None
     return graph + ":enable='" + "+".join(terms) + "'"
 
 
-def _patches(src, ffmpeg, filters, mask, factor, path):
+def _patches(src, ffmpeg, filters, mask, windows, path):
     """从变速后每个窗口紧邻的两张无字帧取样，沿实测位移插值，羽化边缘。"""
     try:
         import numpy as np
@@ -95,16 +104,11 @@ def _patches(src, ffmpeg, filters, mask, factor, path):
         raise ValueError("邻帧修补需要 numpy") from exc
 
     x, y, w, h = _box(mask)
-    windows = _windows(mask["spans"], factor)
     yy, xx = np.mgrid[:h, :w]
     edge = np.minimum.reduce([xx, yy, w - 1 - xx, h - 1 - yy])
     alpha = np.clip(edge / 10, 0, 1).astype(np.float32)
-    last = -1
     with path.open("wb") as out:
         for (start, end), entry in zip(windows, mask["travel_px"]):
-            if start < last + 2 or end < start:
-                raise ValueError("修补时段两侧必须留有无字帧，时段须按时间排序")
-            last = end
             px, py = [max(abs(p[i]) for p in _offsets([entry])) for i in (0, 1)]
             cw, ch = w + 2 * px, h + 2 * py
             vf = (f"{filters},trim=start_frame={start-1}:end_frame={end+2},"
@@ -144,9 +148,12 @@ def speed_up(src: pathlib.Path, dst: pathlib.Path, factor: float, ffmpeg: str,
     v_filters = []
     if abs(factor - 1.0) > 1e-6:
         v_filters.append(f"setpts=PTS/{factor}")
+    # rawvideo 补片从 0 起算。原片视频流比音频晚开始时，也要对齐到同一时间原点。
+    fps = "fps=24:start_time=0" if subtitle_mask and "travel_px" in subtitle_mask else "fps=24"
+    timing = ",".join([*v_filters, fps])
     v_filters.append(
         "scale=720:1280:force_original_aspect_ratio=increase,"
-        "crop=720:1280,setsar=1,fps=24,format=yuv420p"
+        f"crop=720:1280,setsar=1,{fps},format=yuv420p"
     )
     if subtitle_mask is not None:
         if "clip_sha" in subtitle_mask:
@@ -155,7 +162,7 @@ def speed_up(src: pathlib.Path, dst: pathlib.Path, factor: float, ffmpeg: str,
             if file_sha256(src) != subtitle_mask["clip_sha"]:
                 raise ValueError("原片已更换，须重新核对 subtitle_mask 位置与时段")
         mask_filter = subtitle_mask_filter(subtitle_mask, factor)
-        if "travel_px" not in subtitle_mask:
+        if mask_filter is not None:
             v_filters.append(mask_filter)
     graph = "[0:v]" + ",".join(v_filters) + "[v]"
     cmd = [
@@ -175,11 +182,13 @@ def speed_up(src: pathlib.Path, dst: pathlib.Path, factor: float, ffmpeg: str,
         output = pathlib.Path(tmp) / dst.name
         if subtitle_mask and "travel_px" in subtitle_mask:
             patch = pathlib.Path(tmp) / "patch.yuv"
-            _patches(src, ffmpeg, ",".join(v_filters), subtitle_mask, factor, patch)
+            windows = _windows(src, ffmpeg, subtitle_mask["spans"], timing)
+            _patches(src, ffmpeg, ",".join(v_filters), subtitle_mask, windows, patch)
+            enable = "+".join(f"between(n,{a},{b})" for a, b in windows)
             x, y, w, h = _box(subtitle_mask)
             idx = cmd.index("-filter_complex")
             cmd[idx + 1] = (f"[0:v]{','.join(v_filters)}[base];[base][1:v]"
-                            f"overlay=x={x}:y={y}:eof_action=pass:{mask_filter}[v]")
+                            f"overlay=x={x}:y={y}:eof_action=pass:enable='{enable}'[v]")
             cmd[idx:idx] = ["-f", "rawvideo", "-pixel_format", "yuv444p", "-video_size",
                             f"{w}x{h}", "-framerate", "24", "-i", str(patch)]
         subprocess.run([*cmd, str(output)], check=True)

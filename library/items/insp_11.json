@@ -3,10 +3,15 @@
   "title": "面还没拌开",
   "industry": "餐饮咖啡",
   "template": "hook_first",
+  "core_idea": "午休很短的两个人原本只想打包，第一口热面之后改成坐下吃完。核心卖点是适合堂食的热食与出餐过程。",
   "hook": "同事说吃完就走，筷子却先把面拌开了",
   "plot_summary": "午休只剩二十分钟的两个人进店，原本只想打包。第一口之后，打包盒被推到一边。",
   "selling_point_kind": "product_feature",
+  "selling_point": "店里有适合堂食的热食，出餐过程可见。赶时间的人也能先坐下，把热乎的一餐吃完再走。",
   "selling_point_hint": "适合堂食的热食与出餐过程",
+  "scene_desc": "从点餐台侧面到出餐口和堂食座位。热面放到桌上，打包盒被推到一边，空间从带走转到堂食。",
+  "dialogue_desc": "大彭坚持打包边走边吃，小米让他先把面拌开。第一口之后大彭自己改口坐下吃完。",
+  "lines_desc": "打包，我们边走边吃：先立下带走计划。先拌开，凉了可惜：同伴把注意力放到热食本身。那就坐下吃完：主角推翻打包决定。",
   "audience": "午休很短的上班族",
   "structure": "打包改堂食",
   "relationship": "同事",
@@ -28,14 +33,16 @@
       "name": "大彭",
       "role": "坚持要打包的人",
       "personality": "怕迟到",
-      "speech": "催促"
+      "speech": "催促",
+      "description": "坚持要打包的大彭怕迟到，眼睛还看着时间，坐下前一直催。"
     },
     {
       "id": "B",
       "name": "小米",
       "role": "想坐下吃的同事",
       "personality": "更在意热乎",
-      "speech": "商量"
+      "speech": "商量",
+      "description": "想坐下吃的同事小米更在意热乎，商量着把筷子递过去。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "先要打包",
       "scene": "点餐台侧面",
+      "scene_desc": "点餐台侧面，大彭抬手示意带走，眼睛还看着时间。",
       "shot_type": "中景",
       "camera": "固定",
       "action": "大彭抬手示意带走，眼睛还看着时间",
@@ -56,12 +64,14 @@
           "打包，我们边走边吃",
           "hurried"
         ]
-      ]
+      ],
+      "line_desc": "大彭说打包，我们边走边吃，先把赶路计划立住。"
     },
     {
       "id": "shot_02",
       "purpose": "热气上来",
       "scene": "出餐口到桌边",
+      "scene_desc": "出餐口到桌边，热面放到桌上，小米把筷子递过去。",
       "shot_type": "近景",
       "camera": "跟随",
       "action": "热面放到桌上，小米把筷子递过去",
@@ -75,12 +85,14 @@
           "先拌开，凉了可惜",
           "warm"
         ]
-      ]
+      ],
+      "line_desc": "小米说先拌开，凉了可惜，把对话落到堂食体验。"
     },
     {
       "id": "shot_03",
       "purpose": "改口坐下",
       "scene": "堂食座位",
+      "scene_desc": "堂食座位，大彭拉开椅子，打包盒被推到一边。",
       "shot_type": "中近景",
       "camera": "固定",
       "action": "大彭拉开椅子，打包盒被推到一边",
@@ -94,7 +106,8 @@
           "那就坐下吃完",
           "convinced"
         ]
-      ]
+      ],
+      "line_desc": "大彭说那就坐下吃完，完成从打包到堂食的反转。"
     }
   ],
   "scene_needs": [
@@ -104,6 +117,6 @@
   ],
   "adapt_notes": "菜品必须是该店真实在售或已确认品类。不要编造排队时长和折扣。",
   "dialogue_preview": "打包，我们边走边吃 / 那就坐下吃完",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

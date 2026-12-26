@@ -1,0 +1,206 @@
+{
+  "title": "两百多，泡得舒服",
+  "primary_selling_point": "sp_09",
+  "pacing_preset": "comedy_fast",
+  "edit_style": "comedy",
+  "cast_ids": [
+    "alien_guest",
+    "regular_guest"
+  ],
+  "motivation": "怕贵",
+  "conflict": "预算预期与实际差太大",
+  "emotion": "紧张→意外→踏实",
+  "schema": "ai-video-episode/v2",
+  "episode_id": "ep_09",
+  "planned_duration": 30,
+  "narrative_template": "hook_first",
+  "fit_duration": true,
+  "hook": "阿星拿七十分钟做了一道离谱的估价题。",
+  "plot_summary": "阿星从四位数猜到三位数，老周只给一个提示。阿星连猜三次，老周才报两百多。最后讲清退券要看团购页，阿星笑自己算得比泡澡还累。",
+  "cta": "核对云舒意境 SPA 对应的团购价、包含项目和退券条件。",
+  "style_override": "Live-action vertical 9:16 footage, realistic proportions, natural skin and fabric textures, restrained contrast and practical indoor lighting. Keep the original room geometry and materials.",
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "开价",
+      "purpose": "先把时长和品项讲全，再猜位数。",
+      "photo": "photo_07",
+      "point": "sp_01",
+      "mode": "comfy_i2i",
+      "cast": [
+        "alien_guest"
+      ],
+      "scene": "A warm wood treatment room with one cream massage bed, a grey towel, a green pillow and one glowing fan-shaped wall lamp above dark landscape wallpaper.",
+      "shot_type": "medium close-up",
+      "composition": "A-Xing cocks his head beside the cream bed with the fan lamp offset above his shoulder",
+      "action": "A-Xing cocks his head beside the cream bed with the fan lamp offset above his shoulder",
+      "gaze": "He looks to the right past the bed",
+      "camera": "Quick gentle push in",
+      "say": [
+        [
+          "alien_guest",
+          "七十分钟的云舒意境。",
+          "thoughtful"
+        ],
+        [
+          "alien_guest",
+          "得四位数吧？",
+          "nervous"
+        ]
+      ],
+      "h3_action": "A-Xing glances at the bed. {1} He swallows and looks up. {2} His eyebrows lift as he waits.",
+      "ambience": "Quiet room ambience with a soft rustle of cotton",
+      "transition": "Reverse angle on the answer",
+      "difficulty": "low",
+      "cast_positions": {
+        "alien_guest": "left of center, standing beside the foot of the bed, a young Chinese man with short black hair, warm natural skin, two short silver antennae and a closed light grey cotton bathrobe"
+      }
+    },
+    {
+      "id": "shot_02",
+      "title": "只给位数",
+      "purpose": "先给线索，让观众也有一次猜价机会。",
+      "photo": "photo_07",
+      "point": "sp_09",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "scene": "A warm wood treatment room with one cream massage bed, a grey towel, a green pillow and one glowing fan-shaped wall lamp above dark landscape wallpaper.",
+      "shot_type": "medium shot",
+      "composition": "Lao Zhou stands relaxed at the foot of the bed, away from the glowing lamp",
+      "action": "Lao Zhou stands relaxed at the foot of the bed, away from the glowing lamp",
+      "gaze": "He looks left toward his friend",
+      "camera": "Static eye level",
+      "say": [
+        [
+          "regular_guest",
+          "少猜一位。",
+          "teasing"
+        ],
+        [
+          "regular_guest",
+          "再给你两次机会。",
+          "playful"
+        ]
+      ],
+      "h3_action": "Lao Zhou shakes his head gently. {1} A grin spreads across his face. {2} His gaze stays level.",
+      "ambience": "Quiet room ambience with a soft rustle of cotton",
+      "transition": "Cut on the grin to a cool blue background",
+      "difficulty": "low",
+      "cast_positions": {
+        "regular_guest": "right of center, standing beside the foot of the bed, a middle-aged Chinese man with a neat dark hairline and a closed light grey cotton bathrobe"
+      }
+    },
+    {
+      "id": "shot_03",
+      "title": "越猜越低",
+      "purpose": "连续两次猜价均使用问句，避免误作价目展示。",
+      "photo": "photo_02",
+      "point": "sp_09",
+      "mode": "comfy_i2i",
+      "cast": [
+        "alien_guest"
+      ],
+      "scene": "A blue mosaic indoor pool with a broad grey granite rim, a dry stone walkway and round lights reflected on the water.",
+      "shot_type": "tight close-up",
+      "composition": "A-Xing purses his lips above the grey pool rim",
+      "action": "A-Xing purses his lips above the grey pool rim",
+      "gaze": "He studies the water and then looks right",
+      "camera": "Locked close-up",
+      "say": [
+        [
+          "alien_guest",
+          "八开头的？",
+          "guessing"
+        ],
+        [
+          "alien_guest",
+          "五开头的？",
+          "uncertain"
+        ]
+      ],
+      "h3_action": "A-Xing raises his chin. {1} He checks his friend's expression and lowers his voice. {2} His face goes still.",
+      "ambience": "Soft water lapping with a faint room echo",
+      "transition": "Cut directly to Lao Zhou",
+      "difficulty": "low",
+      "cast_positions": {
+        "alien_guest": "left of center, on the dry walkway beside the granite rim, a young Chinese man with short black hair, warm natural skin, two short silver antennae and a closed light grey cotton bathrobe"
+      }
+    },
+    {
+      "id": "shot_04",
+      "title": "报数",
+      "purpose": "明确报价对应团购项目，水池仅作背景。",
+      "photo": "photo_02",
+      "point": "sp_09",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "scene": "A blue mosaic indoor pool with a broad grey granite rim, a dry stone walkway and round lights reflected on the water.",
+      "shot_type": "medium close-up",
+      "composition": "Lao Zhou faces left on the dry side of the stone rim",
+      "action": "Lao Zhou faces left on the dry side of the stone rim",
+      "gaze": "His gaze stays to the left",
+      "camera": "Level and steady",
+      "say": [
+        [
+          "regular_guest",
+          "这款团购，两百多。",
+          "matter of fact"
+        ],
+        [
+          "regular_guest",
+          "具体价看团购页。",
+          "clear"
+        ]
+      ],
+      "h3_action": "Lao Zhou leans forward slightly. {1} He pauses with a small smile. {2} His shoulders relax.",
+      "ambience": "Soft water lapping with a faint room echo",
+      "transition": "Cut back to the warm room",
+      "difficulty": "low",
+      "cast_positions": {
+        "regular_guest": "right of center, on the dry walkway beside the granite rim, a middle-aged Chinese man with a neat dark hairline and a closed light grey cotton bathrobe"
+      }
+    },
+    {
+      "id": "shot_05",
+      "title": "算累了",
+      "purpose": "明确查退券条件，结尾让人物自己拆台。",
+      "photo": "photo_07",
+      "point": "sp_10",
+      "mode": "comfy_i2i",
+      "cast": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "scene": "A warm wood treatment room with one cream massage bed, a grey towel, a green pillow and one glowing fan-shaped wall lamp above dark landscape wallpaper.",
+      "shot_type": "medium two-shot",
+      "composition": "Guests stand on opposite sides of the bed foot with the warm lamp centered between them",
+      "action": "Guests stand on opposite sides of the bed foot with the warm lamp centered between them",
+      "gaze": "Lao Zhou looks left and A-Xing meets his eyes",
+      "camera": "Locked waist height",
+      "say": [
+        [
+          "regular_guest",
+          "随时退的条件也看清。",
+          "calm"
+        ],
+        [
+          "alien_guest",
+          "光算账我就累了。",
+          "wry"
+        ]
+      ],
+      "h3_action": "Lao Zhou glances left. {1} He closes his lips. A-Xing drops his shoulders. {2} A-Xing lets out a light breath and smiles.",
+      "ambience": "Quiet room ambience with a soft rustle of cotton",
+      "transition": "Fade to the real shop card",
+      "difficulty": "medium",
+      "cast_positions": {
+        "alien_guest": "left of center, standing beside the foot of the bed, a young Chinese man with short black hair, warm natural skin, two short silver antennae and a closed light grey cotton bathrobe",
+        "regular_guest": "right of center, standing beside the foot of the bed, a middle-aged Chinese man with a neat dark hairline and a closed light grey cotton bathrobe"
+      }
+    }
+  ]
+}

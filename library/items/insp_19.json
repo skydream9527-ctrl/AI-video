@@ -3,10 +3,15 @@
   "title": "美甲做到一半改主意",
   "industry": "美业美发",
   "template": "hook_first",
+  "core_idea": "美甲做到一半客人忽然改主意，美甲师先停下来确认改哪一只、改到什么程度。核心卖点是可沟通修改的美甲或手部护理过程。",
   "hook": "颜色都涂上了，客人忽然说想换一只手的花样",
   "plot_summary": "客人临时改主意，美甲师没有不耐烦，先停下来确认哪一只、改到什么程度。改完后客人把手伸到灯下自己看。",
   "selling_point_kind": "product_feature",
+  "selling_point": "美甲或手部护理过程可以沟通修改。客人临时改主意时，服务会先停下来问清楚，再继续做。",
   "selling_point_hint": "可沟通修改的美甲或手部护理过程",
+  "scene_desc": "美甲桌、美甲桌近景和灯下双手。甲面、灯光和左右对比要清楚。",
+  "dialogue_desc": "果果小声问能不能换一只手，小满放下笔问改哪一只、改到哪。改完后果果自己说这次对了。",
+  "lines_desc": "能不能换一只手：临时改需求。改哪一只，改到哪：先确认再动手。这次对了：客人自己验收结果。",
   "audience": "选择困难的美甲客人",
   "structure": "临时改需求仍被接住",
   "relationship": "顾客与美甲师",
@@ -28,14 +33,16 @@
       "name": "果果",
       "role": "临时改主意的客人",
       "personality": "选择困难",
-      "speech": "小声改口"
+      "speech": "小声改口",
+      "description": "临时改主意的客人果果选择困难，看着刚涂好的指甲欲言又止。"
     },
     {
       "id": "B",
       "name": "小满",
       "role": "美甲师",
       "personality": "稳",
-      "speech": "先停再问"
+      "speech": "先停再问",
+      "description": "美甲师小满稳，客人改口时先停再问，不表现出不耐烦。她把做到一半的步骤停住，确认新想法后再继续。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "忽然改口",
       "scene": "美甲桌",
+      "scene_desc": "美甲桌近景，果果看着刚涂好的指甲，欲言又止。",
       "shot_type": "近景",
       "camera": "固定",
       "action": "果果看着刚涂好的指甲，欲言又止",
@@ -56,12 +64,14 @@
           "能不能换一只手",
           "hesitant"
         ]
-      ]
+      ],
+      "line_desc": "果果问能不能换一只手，改主意发生在过程中。"
     },
     {
       "id": "shot_02",
       "purpose": "先停再确认",
       "scene": "美甲桌近景",
+      "scene_desc": "美甲桌近景，小满放下笔，问清要改的位置。",
       "shot_type": "近景",
       "camera": "缓推",
       "action": "小满放下笔，问清要改的位置",
@@ -75,12 +85,14 @@
           "改哪一只，改到哪",
           "calm"
         ]
-      ]
+      ],
+      "line_desc": "小满问改哪一只，改到哪，先确认再继续。"
     },
     {
       "id": "shot_03",
       "purpose": "改完自看",
       "scene": "灯下双手",
+      "scene_desc": "灯下双手，果果把手伸到灯下左右对比。",
       "shot_type": "特写转近景",
       "camera": "固定",
       "action": "果果把手伸到灯下，左右对比",
@@ -94,7 +106,8 @@
           "这次对了",
           "pleased"
         ]
-      ]
+      ],
+      "line_desc": "果果说这次对了，结果由客人自己确认。"
     }
   ],
   "scene_needs": [
@@ -103,6 +116,6 @@
   ],
   "adapt_notes": "只有该店确认提供美甲或手部护理时使用。不要写未确认的甲油品牌。",
   "dialogue_preview": "能不能换一只手 / 改哪一只，改到哪",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

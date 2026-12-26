@@ -3,10 +3,15 @@
   "title": "货架最底层找到了",
   "industry": "零售便利",
   "template": "hook_first",
+  "core_idea": "客人蹲在货架前找了半天，店员没有走开，从底层把商品拿出来。核心卖点是店员协助找货的现场服务。",
   "hook": "客人蹲在货架前找了半天，店员没有走开",
   "plot_summary": "客人要找的东西不在视线高度。店员蹲下去从底层拿出来，客人松了口气，说差点就去下一家。",
   "selling_point_kind": "product_feature",
+  "selling_point": "店员会协助找货。客人找不到时能得到现场帮助，不必空手离开。",
   "selling_point_hint": "店员协助找货的现场服务",
+  "scene_desc": "货架前、货架底层和货架通道。蹲下取货的动作要清楚。",
+  "dialogue_desc": "小找着急问是不是卖完了，阿架先找到再告诉她在最下面。客人接过商品后说还好你在。",
+  "lines_desc": "这个是不是卖完了：找不到时的着急。在最下面，我帮你拿：店员协助落地。还好你在：着急变成松口气。",
   "audience": "临时进店找特定商品的人",
   "structure": "找不到到被帮上",
   "relationship": "顾客与店员",
@@ -28,14 +33,16 @@
       "name": "小找",
       "role": "找不到货的客人",
       "personality": "着急",
-      "speech": "反复确认名称"
+      "speech": "反复确认名称",
+      "description": "找不到货的客人小找着急，会反复确认名称，蹲下又站起。"
     },
     {
       "id": "B",
       "name": "阿架",
       "role": "理货店员",
       "personality": "熟悉货位",
-      "speech": "先问再找"
+      "speech": "先问再找",
+      "description": "理货店员阿架熟悉货位，先问再找，主动蹲下帮忙。她带客人找到最底层的商品，不让对方空手离开。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "找不到",
       "scene": "货架前",
+      "scene_desc": "货架前，小找蹲下又站起，来回看标签，标签文字不可辨认。",
       "shot_type": "中景",
       "camera": "固定",
       "action": "小找蹲下又站起，来回看标签",
@@ -55,12 +63,14 @@
           "这个是不是卖完了",
           "anxious"
         ]
-      ]
+      ],
+      "line_desc": "小找问这个是不是卖完了，着急被看见。"
     },
     {
       "id": "shot_02",
       "purpose": "店员来帮",
       "scene": "货架底层",
+      "scene_desc": "货架底层近景，阿架蹲下，从底层取出商品。",
       "shot_type": "近景",
       "camera": "下摇",
       "action": "阿架蹲下，从底层取出商品",
@@ -74,12 +84,14 @@
           "在最下面，我帮你拿",
           "calm"
         ]
-      ]
+      ],
+      "line_desc": "阿架说在最下面，我帮你拿，服务发生在现场。"
     },
     {
       "id": "shot_03",
       "purpose": "松一口气",
       "scene": "货架通道",
+      "scene_desc": "货架通道，小找接过商品，肩膀放下。",
       "shot_type": "中近景",
       "camera": "固定",
       "action": "小找接过商品，肩膀放下",
@@ -93,7 +105,8 @@
           "还好你在",
           "relieved"
         ]
-      ]
+      ],
+      "line_desc": "小找说还好你在，找到后松口气。"
     }
   ],
   "scene_needs": [
@@ -102,6 +115,6 @@
   ],
   "adapt_notes": "商品名称换成该店真实在售品。不要贬低其他商店。",
   "dialogue_preview": "这个是不是卖完了 / 在最下面，我帮你拿",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

@@ -3,10 +3,15 @@
   "title": "休息大厅不想走",
   "industry": "洗浴SPA",
   "template": "ambient_showcase",
+  "core_idea": "护理结束后，人在休息大厅坐下就不想起身。核心卖点是体验后可停留的休息空间。",
   "hook": "护理结束后，人在大厅坐下就不想起身",
   "plot_summary": "原本赶场的客人做完护理，在休息大厅坐下。同伴问还走不走，她把包放到一边，说再坐一会儿。",
   "selling_point_kind": "product_feature",
+  "selling_point": "体验结束后有可停留的休息空间。客人能坐下、放下包，把原本要赶的下一场往后推一会儿。",
   "selling_point_hint": "体验后可停留的休息空间",
+  "scene_desc": "休息大厅座位光线偏暖，有可并排坐的位置。人物从挎着包坐下，到把包放到一边、靠上椅背。",
+  "dialogue_desc": "米米先问还赶不赶得上下一场，苏苏没有立刻起身，只说再坐一会儿。同伴也不催，对话从行程转到停留。",
+  "lines_desc": "还赶得上下一场吗：同伴点出原本的行程。再坐一会儿：身体先承认不想走。那就再待会儿：同伴接住停留，不再催促。",
   "audience": "做完护理还要赶下一场的客人",
   "structure": "行程被舒适打断",
   "relationship": "朋友",
@@ -28,14 +33,16 @@
       "name": "苏苏",
       "role": "赶场的客人",
       "personality": "时间感强",
-      "speech": "先问还走不走"
+      "speech": "先问还走不走",
+      "description": "赶场的客人苏苏时间感强，坐下时包还挎在肩上。身体放松后才会把行程往后放。"
     },
     {
       "id": "B",
       "name": "米米",
       "role": "同行朋友",
       "personality": "更容易放松",
-      "speech": "轻声挽留"
+      "speech": "轻声挽留",
+      "description": "同行朋友米米更容易放松，轻声询问，不催促，只把水杯推过去。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "坐下就不想动",
       "scene": "休息大厅座位",
+      "scene_desc": "休息大厅座位，苏苏坐下，包还挎在肩上，大厅空间清楚。",
       "shot_type": "中景",
       "camera": "缓推",
       "action": "苏苏坐下，包还挎在肩上",
@@ -56,12 +64,14 @@
           "还赶得上下一场吗",
           "soft"
         ]
-      ]
+      ],
+      "line_desc": "米米问还赶得上下一场吗，点出她原本要走。"
     },
     {
       "id": "shot_02",
       "purpose": "身体先诚实",
       "scene": "大厅座位近景",
+      "scene_desc": "大厅座位近景，苏苏把包放到一边，靠上椅背。",
       "shot_type": "近景",
       "camera": "固定",
       "action": "苏苏把包放到一边，靠上椅背",
@@ -74,12 +84,14 @@
           "再坐一会儿",
           "relaxed"
         ]
-      ]
+      ],
+      "line_desc": "苏苏说再坐一会儿，身体先于行程做决定。"
     },
     {
       "id": "shot_03",
       "purpose": "同伴也不催",
       "scene": "大厅双人座位",
+      "scene_desc": "大厅双人座位，米米把水杯推过去，两人不再看手机。",
       "shot_type": "中景",
       "camera": "轻移",
       "action": "米米把水杯推过去，两人不再看手机",
@@ -93,7 +105,8 @@
           "那就再待会儿",
           "warm"
         ]
-      ]
+      ],
+      "line_desc": "米米说那就再待会儿，同伴也不再催。"
     }
   ],
   "scene_needs": [
@@ -102,6 +115,6 @@
   ],
   "adapt_notes": "大厅陈设以该店实拍为准。不要编造餐饮供应或未确认的停留政策。",
   "dialogue_preview": "还赶得上下一场吗 / 再坐一会儿",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

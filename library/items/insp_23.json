@@ -3,10 +3,15 @@
   "title": "只进来买一瓶水",
   "industry": "零售便利",
   "template": "hook_first",
+  "core_idea": "加班的人冲进店只想买水，看见热柜和便当后停住，顺手解决晚饭。核心卖点是即取即走的饮品与简餐。",
   "hook": "进门只想买水，结账时手里却多了晚饭",
   "plot_summary": "加班的人冲进店只拿水，看见热柜和便当后停住。他给自己找了个理由：反正也要吃饭。",
   "selling_point_kind": "product_feature",
+  "selling_point": "店里有即取即走的饮品与简餐。路过的人可以快速拿到水和晚饭，不必专门再找一餐。",
   "selling_point_hint": "即取即走的饮品与简餐",
+  "scene_desc": "货架通道、冷柜、热柜或便当架、收银台。人物从直奔冷柜到停在热柜前，再去结账。",
+  "dialogue_desc": "阿奔先说我就买瓶水，看见热柜后自言自语反正也要吃饭。结账时店员只问需要加热吗。",
+  "lines_desc": "我就买瓶水：目标单一。反正也要吃饭：现场改写目的。需要加热吗：店员用一句服务把简餐落地。",
   "audience": "下班路过的人",
   "structure": "单一目的被现场改写",
   "relationship": "顾客与店员",
@@ -28,14 +33,16 @@
       "name": "阿奔",
       "role": "只想买水的客人",
       "personality": "赶时间",
-      "speech": "短句"
+      "speech": "短句",
+      "description": "只想买水的客人阿奔赶时间，进门直奔冷柜，看见晚饭后才会停住。"
     },
     {
       "id": "B",
       "name": "小店",
       "role": "收银店员",
       "personality": "利落",
-      "speech": "不多问"
+      "speech": "不多问",
+      "description": "收银店员小店利落，不多问，只确认是否加热。她让赶时间的客人快速拿到水和晚饭，不额外推销。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "目标单一",
       "scene": "货架通道",
+      "scene_desc": "货架通道，阿奔直奔冷柜，只拿了一瓶水。",
       "shot_type": "中景",
       "camera": "跟随",
       "action": "阿奔直奔冷柜，只拿了一瓶水",
@@ -55,12 +63,14 @@
           "我就买瓶水",
           "hurried"
         ]
-      ]
+      ],
+      "line_desc": "阿奔说我就买瓶水，目标单一。"
     },
     {
       "id": "shot_02",
       "purpose": "看见晚饭",
       "scene": "热柜或便当架",
+      "scene_desc": "热柜或便当架近景，阿奔停住看向热柜。",
       "shot_type": "近景",
       "camera": "缓推",
       "action": "阿奔停住，看向热柜",
@@ -73,12 +83,14 @@
           "反正也要吃饭",
           "hesitant"
         ]
-      ]
+      ],
+      "line_desc": "阿奔说反正也要吃饭，单一目的被现场改写。"
     },
     {
       "id": "shot_03",
       "purpose": "结账出门",
       "scene": "收银台",
+      "scene_desc": "收银台，阿奔把水和便当放下，店员扫码。",
       "shot_type": "中景",
       "camera": "固定",
       "action": "阿奔把水和便当放下，店员扫码",
@@ -92,7 +104,8 @@
           "需要加热吗",
           "friendly"
         ]
-      ]
+      ],
+      "line_desc": "小店问需要加热吗，简餐服务落地。"
     }
   ],
   "scene_needs": [
@@ -103,6 +116,6 @@
   ],
   "adapt_notes": "商品以该店真实在售为准。不要写未确认的促销。",
   "dialogue_preview": "我就买瓶水 / 需要加热吗",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

@@ -70,6 +70,7 @@ def _plan(path, folder):
         "before": len(current),
         "after": len(current) + len(new),
         "proposed": [library.adapt(i) for i in new],
+        "audit": library.audit(new),
         "skipped": skipped,
         "similar": warnings,
     }

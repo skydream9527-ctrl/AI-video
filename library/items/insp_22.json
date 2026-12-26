@@ -3,10 +3,15 @@
   "title": "闺蜜陪着才敢烫",
   "industry": "美业美发",
   "template": "ip_series",
+  "core_idea": "怕卷度夸张的客人被闺蜜拉来，发型师给出可接受的自然弧度。核心卖点是可沟通卷度的烫发或造型服务。",
   "hook": "自己不敢烫，闺蜜一路催：你先坐下听方案",
   "plot_summary": "怕卷度夸张的客人被闺蜜拉来。发型师给出可接受的弧度，烫完后客人自己甩了甩头发。",
   "selling_point_kind": "product_feature",
+  "selling_point": "烫发或造型可以沟通卷度。客人能先听方案、看弧度，再决定是否尝试，而不是被做成夸张造型。",
   "selling_point_hint": "可沟通卷度的烫发或造型服务",
+  "scene_desc": "店内镜前、镜前沟通和完成后的镜前近景。三人站位要分开，发型师比划弧度要看得见。",
+  "dialogue_desc": "圆圆催桃桃先坐下听方案，南南给出只做自然弧度。烫完后桃桃说这样我敢出门。",
+  "lines_desc": "你先坐下听方案：闺蜜推动但不替她决定。只做自然的弧度：专业收口。这样我敢出门：客人自己确认可接受。",
   "audience": "需要同伴陪同才敢改变的客人",
   "structure": "同伴推动，专业收口",
   "relationship": "闺蜜",
@@ -28,21 +33,24 @@
       "name": "桃桃",
       "role": "不敢烫的客人",
       "personality": "怕夸张",
-      "speech": "反复确认"
+      "speech": "反复确认",
+      "description": "不敢烫的客人桃桃怕夸张，反复确认，被按到椅子上仍盯着镜子。"
     },
     {
       "id": "B",
       "name": "圆圆",
       "role": "陪同闺蜜",
       "personality": "胆子大",
-      "speech": "催促但护着"
+      "speech": "催促但护着",
+      "description": "陪同闺蜜圆圆胆子大，催促但护着，把人带到镜前。她不替桃桃做决定，只陪着对方看清可回退的弧度。"
     },
     {
       "id": "C",
       "name": "南南",
       "role": "发型师",
       "personality": "稳",
-      "speech": "给可回退方案"
+      "speech": "给可回退方案",
+      "description": "发型师南南稳，用手比出可回退的弧度，不夸大效果。她先让客人听方案、看弧度，再决定是否尝试。"
     }
   ],
   "shots": [
@@ -50,6 +58,7 @@
       "id": "shot_01",
       "purpose": "被拉进门",
       "scene": "店内镜前",
+      "scene_desc": "店内镜前，圆圆把桃桃按到椅子上。",
       "shot_type": "中景",
       "camera": "跟随",
       "action": "圆圆把桃桃按到椅子上",
@@ -63,12 +72,14 @@
           "你先坐下听方案",
           "encouraging"
         ]
-      ]
+      ],
+      "line_desc": "圆圆说你先坐下听方案，同伴推动开始沟通。"
     },
     {
       "id": "shot_02",
       "purpose": "方案落地",
       "scene": "镜前沟通",
+      "scene_desc": "镜前沟通，南南用手比出弧度，桃桃盯着看。",
       "shot_type": "中近景",
       "camera": "固定",
       "action": "南南用手比出弧度，桃桃盯着看",
@@ -82,12 +93,14 @@
           "只做自然的弧度",
           "calm"
         ]
-      ]
+      ],
+      "line_desc": "南南说只做自然的弧度，方案可接受。"
     },
     {
       "id": "shot_03",
       "purpose": "完成后确认",
       "scene": "镜前",
+      "scene_desc": "镜前近景，桃桃甩了甩头发，圆圆在旁边看。",
       "shot_type": "近景",
       "camera": "缓推",
       "action": "桃桃甩了甩头发，圆圆在旁边看",
@@ -101,7 +114,8 @@
           "这样我敢出门",
           "relieved"
         ]
-      ]
+      ],
+      "line_desc": "桃桃说这样我敢出门，害怕变成愿意尝试。"
     }
   ],
   "scene_needs": [
@@ -110,6 +124,6 @@
   ],
   "adapt_notes": "只有该店确认有烫发或对应造型服务时使用。不要承诺维持时间。",
   "dialogue_preview": "你先坐下听方案 / 只做自然的弧度",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

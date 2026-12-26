@@ -3,10 +3,15 @@
   "title": "前台只问睡得如何",
   "industry": "酒店民宿",
   "template": "hook_first",
+  "core_idea": "退房时前台没有先报价，只问夜里睡得如何，旅客停下来给出实话。核心卖点是入住后可感知的安静或休息质量。",
   "hook": "退房时前台没有先报价，只问夜里睡得如何",
   "plot_summary": "旅客原本准备赶路。前台的一句询问让她停下来，说房间很安静。她把钥匙放下，没有抱怨行程。",
   "selling_point_kind": "product_feature",
+  "selling_point": "住客离开前能说出对安静或休息质量的感受。前台先问体验，而不是先推进下一笔交易。",
   "selling_point_hint": "入住后可感知的安静或休息质量",
+  "scene_desc": "前台、前台近景。钥匙或房卡放到台面，旅客从看手机到停顿点头。",
+  "dialogue_desc": "归客说赶时间先退房，前台先问夜里睡得还好吗。归客停一下，说挺安静的，下次还来。",
+  "lines_desc": "我赶时间，先退房：离开前的匆忙。夜里睡得还好吗：前台先问体验。挺安静的，下次还来：休息质量被旅客自己说出来。",
   "audience": "短住后离开的旅客",
   "structure": "离开前的一句实话",
   "relationship": "旅客与前台",
@@ -28,14 +33,16 @@
       "name": "归客",
       "role": "准备离开的旅客",
       "personality": "赶路",
-      "speech": "先看时间"
+      "speech": "先看时间",
+      "description": "准备离开的旅客归客赶路，先看时间，被一句询问后才会停下来。他本来只想交钥匙，被问到休息感受后才开口。"
     },
     {
       "id": "B",
       "name": "前台",
       "role": "前台店员",
       "personality": "温和",
-      "speech": "先问体验"
+      "speech": "先问体验",
+      "description": "前台店员温和，先问睡得如何，再接过钥匙。她不急着推销下一笔，只把离开前的停留做完。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "匆忙退房",
       "scene": "前台",
+      "scene_desc": "前台，归客把钥匙放到台面，还看着手机。",
       "shot_type": "中景",
       "camera": "固定",
       "action": "归客把钥匙放到台面，还看着手机",
@@ -56,12 +64,14 @@
           "我赶时间，先退房",
           "hurried"
         ]
-      ]
+      ],
+      "line_desc": "归客说我赶时间，先退房，匆忙先出现。"
     },
     {
       "id": "shot_02",
       "purpose": "先问休息",
       "scene": "前台近景",
+      "scene_desc": "前台近景，前台接过钥匙，先问夜里休息。",
       "shot_type": "近景",
       "camera": "固定",
       "action": "前台接过钥匙，先问夜里休息",
@@ -75,12 +85,14 @@
           "夜里睡得还好吗",
           "warm"
         ]
-      ]
+      ],
+      "line_desc": "前台问夜里睡得还好吗，接待先问感受。"
     },
     {
       "id": "shot_03",
       "purpose": "实话留下",
       "scene": "前台",
+      "scene_desc": "前台中近景，归客停顿一下，点头。",
       "shot_type": "中近景",
       "camera": "固定",
       "action": "归客停顿一下，点头",
@@ -94,7 +106,8 @@
           "挺安静的，下次还来",
           "sincere"
         ]
-      ]
+      ],
+      "line_desc": "归客说挺安静的，下次还来，实话留下。"
     }
   ],
   "scene_needs": [
@@ -103,6 +116,6 @@
   ],
   "adapt_notes": "安静程度必须能被该店事实支撑。不要写未确认的隔音等级。",
   "dialogue_preview": "我赶时间，先退房 / 夜里睡得还好吗",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

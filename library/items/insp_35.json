@@ -3,10 +3,15 @@
   "title": "手足一起来才肯进门",
   "industry": "亲子教育",
   "template": "ip_series",
+  "core_idea": "弟弟躲在姐姐身后不肯进门，姐姐先进去坐下后他才跟上，最后自己举手。核心卖点是可同时接待手足或同伴的课堂。",
   "hook": "弟弟躲在姐姐身后：她不进，我也不进",
   "plot_summary": "系列里的姐弟第一次来体验。姐姐先进去坐下，弟弟才跟上。老师让两人做同一个小任务，弟弟最后自己举手。",
   "selling_point_kind": "product_feature",
+  "selling_point": "课堂可以同时接待手足或同伴。依赖同伴的孩子可以先跟着熟悉的人进门，再慢慢自己参与。",
   "selling_point_hint": "可同时接待手足或同伴的课堂",
+  "scene_desc": "教室门口、教室座位和小桌。姐弟站位清楚，老师不把两人拆开。儿童出镜需授权。",
+  "dialogue_desc": "豆豆说她不进我也不进，果果让他坐旁边。老师邀请谁愿意试一下，豆豆自己说我来。",
+  "lines_desc": "她不进，我也不进：弟弟依赖姐姐。你坐我旁边：姐姐带路。谁愿意来试一下 / 我来：弟弟从退缩到举手。",
   "audience": "带两个孩子的家庭",
   "structure": "依赖同伴到各自参与",
   "relationship": "姐弟",
@@ -28,21 +33,24 @@
       "name": "姐姐果果",
       "role": "先进门的姐姐",
       "personality": "更大胆",
-      "speech": "回头招呼"
+      "speech": "回头招呼",
+      "description": "先进门的姐姐果果更大胆，会回头招呼弟弟。她先熟悉环境，再把弟弟带到共同任务前。"
     },
     {
       "id": "B",
       "name": "弟弟豆豆",
       "role": "躲着的弟弟",
       "personality": "依赖姐姐",
-      "speech": "句子短"
+      "speech": "句子短",
+      "description": "躲着的弟弟豆豆依赖姐姐，句子短，后期才自己举手。他先进门时抓着姐姐，熟悉任务后才会往前站一步。"
     },
     {
       "id": "C",
       "name": "林老师",
       "role": "老师",
       "personality": "不拆散两人",
-      "speech": "给共同任务"
+      "speech": "给共同任务",
+      "description": "老师林老师不拆散两人，给共同任务，再邀请举手。她语速慢，先让弟弟跟着姐姐，再等他自己参与。"
     }
   ],
   "shots": [
@@ -50,6 +58,7 @@
       "id": "shot_01",
       "purpose": "门口停住",
       "scene": "教室门口",
+      "scene_desc": "教室门口，豆豆抓住姐姐衣角，不肯进。",
       "shot_type": "中景",
       "camera": "固定",
       "action": "豆豆抓住姐姐衣角，不肯进",
@@ -63,12 +72,14 @@
           "她不进，我也不进",
           "timid"
         ]
-      ]
+      ],
+      "line_desc": "豆豆说她不进，我也不进，退缩先出现。"
     },
     {
       "id": "shot_02",
       "purpose": "姐姐带路",
       "scene": "教室座位",
+      "scene_desc": "教室座位，果果坐下，拍了拍旁边的位子。",
       "shot_type": "中景",
       "camera": "跟随",
       "action": "果果坐下，拍了拍旁边的位子",
@@ -83,12 +94,14 @@
           "你坐我旁边",
           "encouraging"
         ]
-      ]
+      ],
+      "line_desc": "果果说你坐我旁边，姐姐带路。"
     },
     {
       "id": "shot_03",
       "purpose": "弟弟举手",
       "scene": "小桌",
+      "scene_desc": "小桌，豆豆完成任务，自己举起手。",
       "shot_type": "中近景",
       "camera": "缓推",
       "action": "豆豆完成任务，自己举起手",
@@ -108,7 +121,8 @@
           "我来",
           "brave"
         ]
-      ]
+      ],
+      "line_desc": "老师问谁愿意来试一下，豆豆说我来，完成从依赖到参与。"
     }
   ],
   "scene_needs": [
@@ -117,6 +131,6 @@
   ],
   "adapt_notes": "儿童出镜需授权。不要承诺社交能力立刻改变。",
   "dialogue_preview": "她不进，我也不进 / 你坐我旁边",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

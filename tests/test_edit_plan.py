@@ -55,6 +55,32 @@ class WrapLineTest(unittest.TestCase):
 
 
 class BuildPlanTest(unittest.TestCase):
+    def test_reviewed_times_keep_exact_handoffs_and_short_gaps(self):
+        d = data()
+        for second in (1.5, 1.55):
+            with self.subTest(second=second):
+                d["shots"][1]["subtitle_timing"] = {"fast_sha": "a" * 64, "spans": [[0.5, 1.5], [second, 4.7]]}
+                plan = build_plan(d, DUR, ASR, None)
+                first, following = plan["subtitles"][2:4]
+                self.assertEqual((first["end"], following["start"]), (7.38, round(5.88 + second, 3)))
+                self.assertNotIn("shot_02", [a["shot"] for a in plan["subtitle_adjustments"]])
+
+    def test_reviewed_times_touch_automatic_subtitles_across_cuts(self):
+        d = data()
+        d["shots"][1]["subtitle_timing"] = {"fast_sha": "a" * 64, "spans": [[0, 2.3], [4, 5.88]]}
+        asr = dict(ASR, shot_01=[ASR["shot_01"][0], dict(ASR["shot_01"][1], end=5.8)])
+        plan = build_plan(d, DUR, asr, None)
+        prev, first, last, following = plan["subtitles"][1:5]
+        self.assertEqual((prev["end"], first["start"]), (5.88, 5.88))
+        self.assertEqual((last["end"], following["start"]), (11.76, 11.76))
+        self.assertEqual([a["shot"] for a in plan["subtitle_adjustments"]], ["shot_01", "shot_01"])
+
+    def test_overlapping_reviewed_times_abort_instead_of_being_adjusted(self):
+        d = data()
+        d["shots"][1]["subtitle_timing"] = {"fast_sha": "a" * 64, "spans": [[0.5, 1.5], [1.4, 4.7]]}
+        with self.assertRaisesRegex(SystemExit, "重叠"):
+            build_plan(d, DUR, ASR, None)
+
     def test_reviewed_times_survive_merged_asr_and_keep_silence(self):
         d = data()
         timing = {"fast_sha": "a" * 64, "spans": [[0.5, 1.5], [3.5, 4.7]]}

@@ -8,7 +8,7 @@
 
 | 阶段 | 文件 | 谁来处理 | 结果 |
 |---|---|---|---|
-| 投稿 | `library/inbox/批号.json` | Grok 按样例提供可改写的故事、人物和对白 | 待审原稿，错误不会影响已入库内容 |
+| 投稿 | `library/inbox/批号.json` | Grok 按样例提供核心思路、卖点、场景、人物、对话、台词和分镜 | 待审原稿，错误不会影响已入库内容 |
 | 入库 | `library/items/insp_编号.json` | Agent 先预览和复核，再按批次追加 | 稳定编号、来源和批号，自动更新 catalog.json 与 index.html |
 | 门店改写 | 门店的 store_profile.json、cast_bible.json 与本次 brief.json | Agent 按卖点、实拍、角色和预算选择灵感 | 写入本战役 creative_pool.json，独立 idea 编号，保留 inspiration_id |
 | 筛选 | campaign_plan.json、creative_review.md、总企划表.md | 程序评分、检查卖点和相似项，用户确认企划 | 确定正式集、备选和试片 |
@@ -37,6 +37,10 @@ python -m unittest discover -s tests -p test_library.py
 - 同一条完整内容重复提交会跳过。同标题或同钩子且同剧情的改稿会报告原编号并拒绝整批，防止改写覆盖原稿。同批号不能继续追加新条目。确需修订已入库内容时单独审阅变更。
 - import 在写入锁内重新验证并独占新文件名。常规写入失败会回滚本批新文件。异常断电后先检查工作区、残留锁和实际编号。仅当条目确认无误且索引过期时执行 `python pipeline/aiv.py library render` 重建索引和浏览页。
 - 原始投稿不纳入 Git。入库后检查差异，提交新增条目与两个生成文件。多台机器应先同步最新版本，避免各自从同一编号开始写。
+
+## 收稿统计
+
+`python pipeline/aiv.py library audit --industry 洗浴SPA` 查看选定行业，省略筛选可看全库。preview 和 import 的 audit 只统计拟新增项，跳过项单列。solo_ids 按所有镜头实际出现的角色去重，no_multi_cast_ids 也包含多人分镜反打。timing_review 给出偏差超过 1 秒的条目和就近可行镜数，负数表示短于目标。预检不替代实拍、宣传承诺和剧情复核。见[八条洗浴灵感审阅](../docs/批量生产与创意复核_20261226.md)。
 
 ## 改写与生产风险
 

@@ -3,10 +3,15 @@
   "title": "家长在门外看见成品",
   "industry": "亲子教育",
   "template": "ambient_showcase",
+  "core_idea": "家长原本只打算接走，看见孩子举起作品后蹲下来听完。核心卖点是课堂结束后可被看见的作品或成果。",
   "hook": "下课铃还没响，家长先在门外看见孩子举起作品",
   "plot_summary": "家长原本只打算接走。看见孩子主动展示作品后，她蹲下来听孩子讲完，没有立刻赶下一场。",
   "selling_point_kind": "product_feature",
+  "selling_point": "课堂结束后有可被看见的作品或成果。家长能停下来听孩子讲完，而不只是把人接走。",
   "selling_point_hint": "课堂结束后可被看见的作品或成果",
+  "scene_desc": "教室门外、教室门口和门外走廊。作品被举起，家长从看时间到蹲下听。儿童出镜需授权。",
+  "dialogue_desc": "满妈先说出来我们就走，小满拉住她说你看我做的。满妈改口说你讲，我听着。",
+  "lines_desc": "出来我们就走：家长本来赶时间。你看我做的：孩子主动展示成果。你讲，我听着：接送变成看见成果。",
   "audience": "接送孩子的家长",
   "structure": "接送变成看见成果",
   "relationship": "家长与孩子",
@@ -28,14 +33,16 @@
       "name": "小满",
       "role": "下课的孩子",
       "personality": "兴奋",
-      "speech": "急着展示"
+      "speech": "急着展示",
+      "description": "下课的孩子小满兴奋，手里还拿着刚做完的作品。她急着展示，句子短，会拉着家长停在门口讲完。"
     },
     {
       "id": "B",
       "name": "满妈",
       "role": "接送的家长",
       "personality": "本来赶时间",
-      "speech": "先催后听"
+      "speech": "先催后听",
+      "description": "接送的家长满妈本来赶时间，看见作品后愿意蹲下来听。她先看表，听完孩子讲完才把人带走。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "门外等待",
       "scene": "教室门外",
+      "scene_desc": "教室门外，满妈看了看时间，准备接走。",
       "shot_type": "中景",
       "camera": "固定",
       "action": "满妈看了看时间，准备接走",
@@ -55,12 +63,14 @@
           "出来我们就走",
           "hurried"
         ]
-      ]
+      ],
+      "line_desc": "满妈说出来我们就走，赶时间先出现。"
     },
     {
       "id": "shot_02",
       "purpose": "作品举起",
       "scene": "教室门口",
+      "scene_desc": "教室门口近景，小满举起作品，拉住妈妈的手。",
       "shot_type": "近景",
       "camera": "缓推",
       "action": "小满举起作品，拉住妈妈的手",
@@ -74,12 +84,14 @@
           "你看我做的",
           "proud"
         ]
-      ]
+      ],
+      "line_desc": "小满说你看我做的，成果被看见。"
     },
     {
       "id": "shot_03",
       "purpose": "蹲下听完",
       "scene": "门外走廊",
+      "scene_desc": "门外走廊，满妈蹲下，听孩子讲完。",
       "shot_type": "中近景",
       "camera": "固定",
       "action": "满妈蹲下，听孩子讲完",
@@ -93,7 +105,8 @@
           "你讲，我听着",
           "warm"
         ]
-      ]
+      ],
+      "line_desc": "满妈说你讲，我听着，行程让位于倾听。"
     }
   ],
   "scene_needs": [
@@ -102,6 +115,6 @@
   ],
   "adapt_notes": "作品类型按该机构真实课程改写。儿童出镜需授权。",
   "dialogue_preview": "出来我们就走 / 你看我做的",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

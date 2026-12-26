@@ -3,10 +3,15 @@
   "title": "洗车时人在休息区等",
   "industry": "汽车服务",
   "template": "ambient_showcase",
+  "core_idea": "车主原本想站在旁边盯着洗车，店员请他到能看见进度的休息位。核心卖点是洗车过程可见、客人可等候的现场安排。",
   "hook": "车开进工位后，车主被请到能看见进度的休息位",
   "plot_summary": "车主原本想站在旁边盯着。店员请他到休息位，他仍能看见冲洗过程。洗完后车主绕车看了一圈，没有挑出遗漏。",
   "selling_point_kind": "product_feature",
+  "selling_point": "洗车过程可见，客人可以在能看见工位的位置等候。不放心的车主不必一直站在车旁。",
   "selling_point_hint": "洗车过程可见、客人可等候的现场安排",
+  "scene_desc": "洗车工位边、能看见工位的休息位、完工车辆旁。视线关系要清楚。",
+  "dialogue_desc": "阿路说在这儿看着就行，小洗请他到能看见进度的位置。洗完后阿路绕车看完说可以，挺干净。",
+  "lines_desc": "我在这儿看着就行：车主不放心。这边能看见进度：等候安排可见。可以，挺干净：交车后自己确认。",
   "audience": "把车交给店里清洗的车主",
   "structure": "盯梢变成可等待",
   "relationship": "车主与店员",
@@ -28,14 +33,16 @@
       "name": "车主阿路",
       "role": "想盯着洗的车主",
       "personality": "不放心",
-      "speech": "反复确认"
+      "speech": "反复确认",
+      "description": "想盯着洗的车主阿路不放心，反复确认，不肯离开车旁。他站在工位边，确认能看见洗车过程后才肯坐下。"
     },
     {
       "id": "B",
       "name": "店员小洗",
       "role": "接待店员",
       "personality": "安排清楚",
-      "speech": "请对方坐下"
+      "speech": "请对方坐下",
+      "description": "接待店员小洗安排清楚，请对方坐下，并保证视线能看到工位。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "想站着盯",
       "scene": "洗车工位边",
+      "scene_desc": "洗车工位边，阿路不肯离开车旁。",
       "shot_type": "中景",
       "camera": "固定",
       "action": "阿路不肯离开车旁",
@@ -56,12 +64,14 @@
           "我在这儿看着就行",
           "wary"
         ]
-      ]
+      ],
+      "line_desc": "阿路说我在这儿看着就行，盯梢先出现。"
     },
     {
       "id": "shot_02",
       "purpose": "请到可见位置",
       "scene": "休息位",
+      "scene_desc": "休息位，小洗示意座位，窗外能看见工位。",
       "shot_type": "中景",
       "camera": "横移",
       "action": "小洗示意座位，窗外能看见工位",
@@ -75,12 +85,14 @@
           "这边能看见进度",
           "calm"
         ]
-      ]
+      ],
+      "line_desc": "小洗说这边能看见进度，等候变得可接受。"
     },
     {
       "id": "shot_03",
       "purpose": "交车确认",
       "scene": "完工车辆旁",
+      "scene_desc": "完工车辆旁，阿路绕车看一圈，接过钥匙。",
       "shot_type": "中近景",
       "camera": "跟随",
       "action": "阿路绕车看一圈，接过钥匙",
@@ -94,7 +106,8 @@
           "可以，挺干净",
           "satisfied"
         ]
-      ]
+      ],
+      "line_desc": "阿路说可以，挺干净，自己完成验收。"
     }
   ],
   "scene_needs": [
@@ -103,6 +116,6 @@
   ],
   "adapt_notes": "只有该店确认提供洗车时使用。不要写未确认的镀晶或时长。",
   "dialogue_preview": "我在这儿看着就行 / 这边能看见进度",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

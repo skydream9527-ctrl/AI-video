@@ -3,10 +3,15 @@
   "title": "教练先纠正站姿",
   "industry": "健身运动",
   "template": "ambient_showcase",
+  "core_idea": "新人一上来就想加重量，教练先让他空手站好，纠正站姿后再给轻重量。核心卖点是有人指导动作的训练服务。",
   "hook": "新人一上来就想加重量，教练先让他空手站好",
   "plot_summary": "新人急着证明自己。教练不让他立刻上重量，先纠正站姿和呼吸。做对之后，新人才被允许拿起轻重量。",
   "selling_point_kind": "product_feature",
+  "selling_point": "训练有人指导动作。新人不会被立刻推上大重量，而是先把站姿和呼吸做对。",
   "selling_point_hint": "有人指导动作的训练服务",
+  "scene_desc": "器械区、训练垫和训练区。空手纠正、按肩调整站姿和完成一次动作要清楚。",
+  "dialogue_desc": "小猛先说这个重量我能行，陈教练让他先空手站稳。做对之后小猛自己说这样腰不紧了。",
+  "lines_desc": "这个重量我能行：新人急着证明。先空手，站稳再拿：教练拦住冒进。这样腰不紧了：纠正后的体感反馈。",
   "audience": "刚开始训练的新人",
   "structure": "急于求成被纠正",
   "relationship": "学员与教练",
@@ -28,14 +33,16 @@
       "name": "小猛",
       "role": "急着加重量的新人",
       "personality": "好胜",
-      "speech": "先问多重"
+      "speech": "先问多重",
+      "description": "急着加重量的新人小猛好胜，先问多重，伸手去拿更重的器械。被按住肩纠正站姿后，他才会先把动作做对。"
     },
     {
       "id": "B",
       "name": "陈教练",
       "role": "教练",
       "personality": "严格",
-      "speech": "先看动作"
+      "speech": "先看动作",
+      "description": "教练陈教练严格，先看动作，按住肩纠正站姿，不让他立刻上重量。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "急着上重量",
       "scene": "器械区",
+      "scene_desc": "器械区，小猛伸手去拿更重的器械。",
       "shot_type": "中景",
       "camera": "固定",
       "action": "小猛伸手去拿更重的器械",
@@ -56,12 +64,14 @@
           "这个重量我能行",
           "eager"
         ]
-      ]
+      ],
+      "line_desc": "小猛说这个重量我能行，急于求成。"
     },
     {
       "id": "shot_02",
       "purpose": "先空手纠正",
       "scene": "训练垫",
+      "scene_desc": "训练垫近景，陈教练按住他的肩，纠正站姿。",
       "shot_type": "近景",
       "camera": "缓推",
       "action": "陈教练按住他的肩，纠正站姿",
@@ -75,12 +85,14 @@
           "先空手，站稳再拿",
           "firm"
         ]
-      ]
+      ],
+      "line_desc": "陈教练说先空手，站稳再拿，指导先于重量。"
     },
     {
       "id": "shot_03",
       "purpose": "做对一次",
       "scene": "训练区",
+      "scene_desc": "训练区，小猛按纠正后的姿势完成一次。",
       "shot_type": "中近景",
       "camera": "固定",
       "action": "小猛按纠正后的姿势完成一次",
@@ -94,7 +106,8 @@
           "这样腰不紧了",
           "surprised"
         ]
-      ]
+      ],
+      "line_desc": "小猛说这样腰不紧了，动作做对后的反馈。"
     }
   ],
   "scene_needs": [
@@ -103,6 +116,6 @@
   ],
   "adapt_notes": "不要展示危险动作。教练资质如未确认，角色只称现场指导人员。",
   "dialogue_preview": "这个重量我能行 / 先空手，站稳再拿",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

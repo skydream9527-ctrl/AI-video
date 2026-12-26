@@ -15,8 +15,9 @@ from campaign_common import NARRATIVE_TEMPLATES, PACING_PRESETS
 
 ROOT = Path(__file__).resolve().parents[1]
 LIBRARY_DIR = ROOT / "library"
-SCHEMA = "ai-video-inspiration/v1"
-ACTIONS = ("list", "show", "search", "render", "check", "preview", "import", "adapt")
+SCHEMA = "ai-video-inspiration/v2"
+SENTENCE_END = re.compile(r"[。！？]")
+ACTIONS = ("list", "show", "search", "render", "check", "preview", "import", "adapt", "audit")
 EDIT_STYLES = {"ambient", "comedy", "vlog", "drama", "product", "promo"}
 SELLING_KINDS = {"product_feature", "decision_reason"}
 FORBIDDEN_CLAIMS = (
@@ -37,10 +38,15 @@ ITEM_FIELDS = (
     "title",
     "industry",
     "template",
+    "core_idea",
     "hook",
     "plot_summary",
     "selling_point_kind",
+    "selling_point",
     "selling_point_hint",
+    "scene_desc",
+    "dialogue_desc",
+    "lines_desc",
     "audience",
     "structure",
     "relationship",
@@ -67,6 +73,8 @@ CATALOG_FIELDS = (
     "audience",
     "tags",
     "selling_point_kind",
+    "core_idea",
+    "selling_point",
 )
 ID_RE = re.compile(r"insp_(?:0[1-9]|[1-9][0-9]+)")
 BATCH_RE = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}")
@@ -108,6 +116,14 @@ def validate_item(item: dict, filename: str) -> None:
             raise ValueError(f"{filename} 来源或批号无效")
     if item["schema"] != SCHEMA:
         raise ValueError(f"{filename} schema 无效")
+    idea = item["core_idea"].strip()
+    sentences = [part for part in SENTENCE_END.split(idea) if part.strip()]
+    if (
+        not 1 <= len(sentences) <= 2
+        or not SENTENCE_END.search(idea)
+        or idea[-1] not in "。！？"
+    ):
+        raise ValueError(f"{item['id']} 核心思路须为一到两句完整的话")
     if not ID_RE.fullmatch(item["id"]):
         raise ValueError(f"{filename} 创意 ID 不合法")
     if Path(filename).stem != item["id"]:
@@ -137,7 +153,7 @@ def validate_item(item: dict, filename: str) -> None:
         raise ValueError(f"{item['id']} 角色数量须为 1～3")
     cast_ids = []
     for person in cast:
-        for key in ("id", "name", "role", "personality", "speech"):
+        for key in ("id", "name", "role", "personality", "speech", "description"):
             if not isinstance(person, dict) or not _text(person.get(key)):
                 raise ValueError(f"{item['id']} 角色缺少 {key}")
         if person["id"] in cast_ids:
@@ -153,7 +169,16 @@ def validate_item(item: dict, filename: str) -> None:
     shot_ids = set()
     spoken = False
     for shot in shots:
-        for key in ("id", "purpose", "scene", "shot_type", "camera", "action"):
+        for key in (
+            "id",
+            "purpose",
+            "scene",
+            "scene_desc",
+            "shot_type",
+            "camera",
+            "action",
+            "line_desc",
+        ):
             if not isinstance(shot, dict) or not _text(shot.get(key)):
                 raise ValueError(f"{item['id']} 分镜缺少 {key}")
         if shot["id"] in shot_ids:
@@ -282,7 +307,9 @@ def adapt(item):
         "title": item["title"],
         "industry": item["industry"],
         "scene_needs": item["scene_needs"],
+        "selling_point": item["selling_point"],
         "selling_point_hint": item["selling_point_hint"],
+        "core_idea": item["core_idea"],
         "adapt_notes": item["adapt_notes"],
         "multi_cast_shots": [s["id"] for s in item["shots"] if len(s["cast"]) > 1],
         "target_sec": item["duration"],
@@ -294,6 +321,43 @@ def adapt(item):
         "preset_sec": round(raw / speed + tail, 3),
         "same_shots": proposal,
         "review_shot_count": abs(proposal["delta_sec"]) > 1,
+    }
+
+
+def audit(items):
+    """只读统计，供收稿人判断是否需要改写，不代表已审查事实或画面。"""
+    from duration import fit
+
+    shots = [shot for item in items for shot in item["shots"]]
+    timing = []
+    for item in items:
+        plan = adapt(item)
+        if not plan["review_shot_count"]:
+            continue
+        spec = plan["assumptions"]
+        count = len(item["shots"])
+        choices = []
+        for n in range(3, 6):
+            fitted = fit(n * spec["shot_sec"], spec["tail_sec"], item["duration"])
+            if abs(fitted["delta_sec"]) <= 1:
+                choices.append(n)
+        timing.append({
+            "id": item["id"], "shots": count, "target_sec": item["duration"],
+            "delta_sec": plan["same_shots"]["delta_sec"],
+            "suggested_shots": min(choices, key=lambda n: abs(n - count), default=None),
+        })
+    return {
+        "count": len(items),
+        "sources": dict(Counter(i.get("origin", {}).get("source", "未标注") for i in items)),
+        "templates": dict(Counter(i["template"] for i in items)),
+        "shots": len(shots),
+        "multi_cast_shots": sum(len(s["cast"]) > 1 for s in shots),
+        "empty_cast_shots": sum(not s["cast"] for s in shots),
+        "no_dialogue_shots": sum(not s["say"] for s in shots),
+        "solo_ids": [i["id"] for i in items
+                     if len({c for s in i["shots"] for c in s["cast"]}) == 1],
+        "no_multi_cast_ids": [i["id"] for i in items if all(len(s["cast"]) <= 1 for s in i["shots"])],
+        "timing_review": timing,
     }
 
 
@@ -414,24 +478,33 @@ function renderList() {{
 
 function renderDetail(item) {{
   const source = item.origin ? esc(item.origin.source) + " · " + esc(item.origin.batch_id) : "首批灵感";
-  const cast = item.cast.map(person => `<tr><td>${{esc(person.name)}}</td><td>${{esc(person.role)}}</td><td>${{esc(person.personality)}}</td><td>${{esc(person.speech)}}</td></tr>`).join("");
+  const cast = item.cast.map(person => `<tr><td>${{esc(person.name)}}</td><td>${{esc(person.role)}}</td><td>${{esc(person.description)}}</td><td>${{esc(person.personality)}} · ${{esc(person.speech)}}</td></tr>`).join("");
   const shots = item.shots.map(shot => {{
     const say = (shot.say || []).map(line => `${{esc(line[0])}}：${{esc(line[1])}}`).join("<br>") || "无对白";
-    return `<tr><td>${{esc(shot.id)}}</td><td>${{esc(shot.purpose)}}</td><td>${{esc(shot.scene)}}<br>${{esc(shot.shot_type)}} · ${{esc(shot.camera)}}</td><td>${{esc(shot.action)}}</td><td>${{say}}</td></tr>`;
+    return `<tr><td>${{esc(shot.id)}}</td><td>${{esc(shot.purpose)}}</td><td>${{esc(shot.scene_desc)}}<br>${{esc(shot.shot_type)}} · ${{esc(shot.camera)}}</td><td>${{esc(shot.action)}}</td><td>${{say}}<br><span class="meta">${{esc(shot.line_desc)}}</span></td></tr>`;
   }}).join("");
   detailEl.innerHTML = `
     <h2>${{esc(item.title)}}</h2>
     <div class="meta">${{esc(item.id)}} · ${{source}} · ${{esc(item.industry)}} · ${{esc(item.template)}} · ${{esc(item.duration)}} 秒 · ${{item.shots.length}} 镜 · ${{esc(item.audience)}}</div>
     <div class="chips">${{(item.tags || []).map(tag => `<span class="chip">${{esc(tag)}}</span>`).join("")}}</div>
-    <h3>创意</h3>
+    <h3>核心思路</h3>
+    <p>${{esc(item.core_idea)}}</p>
+    <h3>核心卖点</h3>
+    <p>${{esc(item.selling_point)}}</p>
+    <p class="meta">卖点提示：${{esc(item.selling_point_hint)}}</p>
+    <h3>场景描述</h3>
+    <p>${{esc(item.scene_desc)}}</p>
+    <h3>对话描述</h3>
+    <p>${{esc(item.dialogue_desc)}}</p>
+    <h3>台词描述</h3>
+    <p>${{esc(item.lines_desc)}}</p>
     <p><b>钩子：</b>${{esc(item.hook)}}</p>
     <p><b>情节：</b>${{esc(item.plot_summary)}}</p>
-    <p><b>卖点提示：</b>${{esc(item.selling_point_hint)}}</p>
     <p><b>关系 / 情绪 / 收尾：</b>${{esc(item.relationship)}} · ${{esc(item.emotion)}} · ${{esc(item.ending)}}</p>
-    <h3>角色</h3>
-    <table><thead><tr><th>角色</th><th>身份</th><th>性格</th><th>说话方式</th></tr></thead><tbody>${{cast}}</tbody></table>
-    <h3>分镜与对话</h3>
-    <table><thead><tr><th>镜头</th><th>目的</th><th>画面</th><th>动作</th><th>对话</th></tr></thead><tbody>${{shots}}</tbody></table>
+    <h3>人物描述</h3>
+    <table><thead><tr><th>角色</th><th>身份</th><th>人物描述</th><th>性格 / 说话</th></tr></thead><tbody>${{cast}}</tbody></table>
+    <h3>分镜、场景与台词</h3>
+    <table><thead><tr><th>镜头</th><th>目的</th><th>场景描述</th><th>动作</th><th>对白 / 台词描述</th></tr></thead><tbody>${{shots}}</tbody></table>
     <h3>改写说明</h3>
     <p><b>场景需求：</b>${{(item.scene_needs || []).map(esc).join("、")}}</p>
     <p>${{esc(item.adapt_notes)}}</p>`;
@@ -527,10 +600,16 @@ def run(
     industry: str | None = None,
     template: str | None = None,
 ) -> dict:
-    if (industry or template) and action not in ("list", "search"):
-        raise ValueError("只有 list 和 search 支持行业或模板筛选")
-    if query and action in ("list", "check", "render"):
+    if (industry or template) and action not in ("list", "search", "audit"):
+        raise ValueError("只有 list、search 和 audit 支持行业或模板筛选")
+    if query and action in ("list", "check", "render", "audit"):
         raise ValueError(f"{action} 不接收额外路径或参数")
+    if action == "audit":
+        if template and template not in NARRATIVE_TEMPLATES:
+            raise ValueError(f"模板无效: {template}")
+        return audit([i for i in load_items()
+                      if (not industry or i["industry"] == industry)
+                      and (not template or i["template"] == template)])
     if action == "list":
         rows = list_items(industry=industry, template=template)
         return {"count": len(rows), "items": rows}

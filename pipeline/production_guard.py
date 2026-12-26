@@ -1,5 +1,6 @@
 """Local interprocess lock and cumulative generation budgets."""
 
+import hashlib
 import os
 import tempfile
 from contextlib import contextmanager
@@ -11,9 +12,19 @@ from state import load
 GPU_LOCK = Path(tempfile.gettempdir()) / "ai-video-comfy.lock"
 
 
-@contextmanager
 def gpu():
-    with GPU_LOCK.open("a+b") as stream:
+    return _exclusive(GPU_LOCK, "本机 GPU 已由另一批次占用")
+
+
+def episode(root):
+    # 同机另一个终端也可能同时 resume 这一集。锁文件留在本机临时目录。
+    key = hashlib.sha256(os.fsencode(os.path.normcase(root.resolve()))).hexdigest()
+    return _exclusive(GPU_LOCK.with_name(f"ai-video-{key}.lock"), "本机已有任务在写入该集")
+
+
+@contextmanager
+def _exclusive(path, message):
+    with path.open("a+b") as stream:
         try:
             if os.name == "nt":
                 import msvcrt
@@ -25,7 +36,7 @@ def gpu():
 
                 fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError as exc:
-            raise ValueError("本机 GPU 已由另一批次占用") from exc
+            raise ValueError(message) from exc
         yield
 
 

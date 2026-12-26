@@ -3,10 +3,15 @@
   "title": "拉伸比跑步更难停",
   "industry": "健身运动",
   "template": "ambient_showcase",
+  "core_idea": "练完想走的人被留下拉伸，躺下后承认腿更需要这几分钟。核心卖点是训练后可完成的拉伸或放松环节。",
   "hook": "跑完的人想立刻走，拉伸一开始就坐住了",
   "plot_summary": "训练结束的人急着赶地铁。拉伸垫上躺下后，他承认腿比刚才更需要这几分钟。",
   "selling_point_kind": "product_feature",
+  "selling_point": "训练后可以完成拉伸或放松。赶时间的人也能先把腿松开，再离开。",
   "selling_point_hint": "训练后可完成的拉伸或放松环节",
+  "scene_desc": "训练区出口、拉伸垫。人物从拎包要走，到坐下前屈，再把包放到一边。",
+  "dialogue_desc": "阿跑说赶下一班，放松教练让他腿先松开再走。拉伸后阿跑自己说下次把这段留够。",
+  "lines_desc": "我赶下一班：先立离开理由。腿先松开再走：把恢复插进离开之前。下次把这段留够：主角自己承认拉伸必要。",
   "audience": "练完就想走的人",
   "structure": "赶路被恢复打断",
   "relationship": "学员与教练",
@@ -28,14 +33,16 @@
       "name": "阿跑",
       "role": "练完想走的人",
       "personality": "赶时间",
-      "speech": "先看表"
+      "speech": "先看表",
+      "description": "练完想走的阿跑赶时间，先看表，已经拎起包。他嘴上说还要赶路，腿却还没松开，被提醒后才会停下来拉伸。"
     },
     {
       "id": "B",
       "name": "放松教练",
       "role": "带拉伸的人",
       "personality": "不催",
-      "speech": "口令轻"
+      "speech": "口令轻",
+      "description": "带拉伸的人不催，口令轻，只提醒先把腿松开。她不把拉伸说成必须加练，只帮对方把离开前的动作做完。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "想立刻走",
       "scene": "训练区出口",
+      "scene_desc": "训练区出口，阿跑擦汗，已经拎起包。",
       "shot_type": "中景",
       "camera": "固定",
       "action": "阿跑擦汗，已经拎起包",
@@ -56,12 +64,14 @@
           "我赶下一班",
           "hurried"
         ]
-      ]
+      ],
+      "line_desc": "阿跑说我赶下一班，匆忙先出现。"
     },
     {
       "id": "shot_02",
       "purpose": "被留下拉伸",
       "scene": "拉伸垫",
+      "scene_desc": "拉伸垫近景，阿跑坐下，按口令慢慢前屈。",
       "shot_type": "近景",
       "camera": "缓推",
       "action": "阿跑坐下，按口令慢慢前屈",
@@ -75,12 +85,14 @@
           "腿先松开再走",
           "calm"
         ]
-      ]
+      ],
+      "line_desc": "教练说腿先松开再走，恢复环节开始。"
     },
     {
       "id": "shot_03",
       "purpose": "自己改口",
       "scene": "拉伸垫",
+      "scene_desc": "拉伸垫，阿跑坐直，把包放到一边。",
       "shot_type": "中近景",
       "camera": "固定",
       "action": "阿跑坐直，把包放到一边",
@@ -94,7 +106,8 @@
           "下次把这段留够",
           "convinced"
         ]
-      ]
+      ],
+      "line_desc": "阿跑说下次把这段留够，赶路被恢复打断。"
     }
   ],
   "scene_needs": [
@@ -102,6 +115,6 @@
   ],
   "adapt_notes": "不要承诺治疗酸痛。交通信息不要写具体线路。",
   "dialogue_preview": "我赶下一班 / 腿先松开再走",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

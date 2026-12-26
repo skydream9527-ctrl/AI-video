@@ -72,6 +72,10 @@ def parser():
     p.add_argument("verdict", choices=("pass", "fail"))
     p.add_argument("--note", required=True, help="看过的内容、时间点及判断依据")
     for cmd in ("run", "resume"):
+        sub.choices[cmd].add_argument(
+            "--jobs", type=int, choices=range(1, 5), default=1,
+            help="跨集并发数，仅 compile/edit 可大于 1；建议先试 2",
+        )
         sub.choices[cmd].add_argument("--candidates", type=int, default=1)
     p = add(
         "approve", "仅在用户确认对应版本后记录审批。store 用门店目录，其余用战役目录"
@@ -115,6 +119,18 @@ def parser():
 
 
 def dispatch(a):
+    from production_guard import episode
+
+    if a.cmd in ("render", "verify", "deliver", "draft", "preview", "package",
+                 "pick", "review-shot", "claim", "release", "media") or (
+        a.cmd == "jy" and a.action != "status"
+    ):
+        with episode(a.root):
+            return _dispatch(a)
+    return _dispatch(a)
+
+
+def _dispatch(a):
     if a.cmd == "library":
         import library
 
@@ -161,9 +177,9 @@ def dispatch(a):
             )
             if item is None:
                 raise ValueError("本集不在已选企划内")
-            due = gates.needed(campaign_dir, "plan" if item.get("pilot") else "pilot")
-            if due:
-                return {"exit_code": 6, "waiting": "approve_" + due}
+            waiting = gates.waiting(campaign_dir, "plan" if item.get("pilot") else "pilot")
+            if waiting:
+                return {"exit_code": 6, "waiting": waiting}
     if a.cmd == "store":
         if not a.name and not (root / "store_profile.json").exists():
             raise ValueError("新门店须指定 --name")

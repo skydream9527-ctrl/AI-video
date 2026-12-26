@@ -3,10 +3,15 @@
   "title": "今天只练十分钟",
   "industry": "健身运动",
   "template": "hook_first",
+  "core_idea": "下班后不想动的人说只练十分钟，热身后却自己加了一组。核心卖点是可快速开始的训练空间或课程体验。",
   "hook": "进门时说只练十分钟，热身后却把外套挂上了",
   "plot_summary": "下班后不想动的人被朋友拉来。十分钟热身结束，他自己加了一组，不再提立刻回家。",
   "selling_point_kind": "product_feature",
+  "selling_point": "训练空间或课程体验可以快速开始。不想动的人能先完成短热身，再自己决定要不要继续。",
   "selling_point_hint": "可快速开始的训练空间或课程体验",
+  "scene_desc": "训练区入口、训练垫或器械旁、训练区。外套从穿着到挂上，身体状态可见变化。",
+  "dialogue_desc": "阿懒先讲条件就练十分钟，同伴让他先把身体叫醒。热身后阿懒自己说再来一组。",
+  "lines_desc": "就练十分钟：先立短目标。先把身体叫醒：同伴带着做，不硬逼。再来一组：短目标被身体改写。",
   "audience": "下班后提不起劲的人",
   "structure": "短目标被身体改写",
   "relationship": "朋友",
@@ -28,14 +33,16 @@
       "name": "阿懒",
       "role": "不想动的人",
       "personality": "嘴上拒绝",
-      "speech": "先讲条件"
+      "speech": "先讲条件",
+      "description": "不想动的人阿懒嘴上拒绝，进门还穿着外套，先讲条件。他完成短热身后，才会自己决定要不要继续。"
     },
     {
       "id": "B",
       "name": "教练朋友",
       "role": "把人拉来的同伴",
       "personality": "不硬逼",
-      "speech": "带着做"
+      "speech": "带着做",
+      "description": "把人拉来的同伴不硬逼，带着做热身，等对方自己进入状态。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "先讲条件",
       "scene": "训练区入口",
+      "scene_desc": "训练区入口，阿懒还穿着外套，抬手比了个十。",
       "shot_type": "中景",
       "camera": "固定",
       "action": "阿懒还穿着外套，抬手比了个十",
@@ -56,12 +64,14 @@
           "就练十分钟",
           "reluctant"
         ]
-      ]
+      ],
+      "line_desc": "阿懒说就练十分钟，先把抗拒说成条件。"
     },
     {
       "id": "shot_02",
       "purpose": "热身开始",
       "scene": "训练垫或器械旁",
+      "scene_desc": "训练垫或器械旁，两人做简单热身，阿懒呼吸变稳。",
       "shot_type": "中景",
       "camera": "跟随",
       "action": "两人做简单热身，阿懒呼吸变稳",
@@ -75,12 +85,14 @@
           "先把身体叫醒",
           "encouraging"
         ]
-      ]
+      ],
+      "line_desc": "同伴说先把身体叫醒，训练开始但不加压。"
     },
     {
       "id": "shot_03",
       "purpose": "自己加一组",
       "scene": "训练区",
+      "scene_desc": "训练区，阿懒把外套挂上，重新站好。",
       "shot_type": "中近景",
       "camera": "固定",
       "action": "阿懒把外套挂上，重新站好",
@@ -94,7 +106,8 @@
           "再来一组",
           "engaged"
         ]
-      ]
+      ],
+      "line_desc": "阿懒说再来一组，自己推翻开场条件。"
     }
   ],
   "scene_needs": [
@@ -103,6 +116,6 @@
   ],
   "adapt_notes": "器械和课程以该店实拍与已确认项目为准。不要承诺减重数字。",
   "dialogue_preview": "就练十分钟 / 再来一组",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

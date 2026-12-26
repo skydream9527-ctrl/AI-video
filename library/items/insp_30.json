@@ -3,10 +3,15 @@
   "title": "团课最后一排",
   "industry": "健身运动",
   "template": "hook_first",
+  "core_idea": "第一次上团课的人躲在最后一排，教练把动作拆慢，她最终跟上最后一个八拍。核心卖点是可跟随的团课或集体训练。",
   "hook": "第一次上团课的人躲在最后一排，还是被节奏带上了",
   "plot_summary": "怕跟不上的人站在最后。教练没有点名批评，只把动作拆慢。课程结束时，她已经能跟上最后一个八拍。",
   "selling_point_kind": "product_feature",
+  "selling_point": "团课或集体训练可以跟随。新人可以站在后排，按拆慢的节奏跟上，而不被点名批评。",
   "selling_point_hint": "可跟随的团课或集体训练",
+  "scene_desc": "团课教室后排、教室中景和后排近景。人数按实际拍摄控制，避免多余路人。",
+  "dialogue_desc": "小跟小声说在后面跟着就行，教练放慢口令让她先跟这个节奏。结束时她问下次还是这节吗。",
+  "lines_desc": "我在后面跟着就行：新人先躲。先跟这个节奏：教练拆慢动作。下次还是这节吗：跟上后产生再来的意愿。",
   "audience": "第一次上团课的人",
   "structure": "躲藏到跟上",
   "relationship": "学员与教练",
@@ -28,14 +33,16 @@
       "name": "小跟",
       "role": "第一次上团课的人",
       "personality": "怕出错",
-      "speech": "小声"
+      "speech": "小声",
+      "description": "第一次上团课的小跟怕出错，说话小声，先站到最后看别人怎么动。"
     },
     {
       "id": "B",
       "name": "课教练",
       "role": "团课教练",
       "personality": "清楚节奏",
-      "speech": "口令短"
+      "speech": "口令短",
+      "description": "团课教练清楚节奏，口令短，不点名批评，会回头看后排。她把动作拆慢，让第一次来的人能从后排跟上。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "躲到后排",
       "scene": "团课教室后排",
+      "scene_desc": "团课教室后排，小跟站到最后，先看别人怎么动。",
       "shot_type": "中景",
       "camera": "固定",
       "action": "小跟站到最后，先看别人怎么动",
@@ -56,12 +64,14 @@
           "我在后面跟着就行",
           "nervous"
         ]
-      ]
+      ],
+      "line_desc": "小跟说我在后面跟着就行，紧张被看见。"
     },
     {
       "id": "shot_02",
       "purpose": "动作拆慢",
       "scene": "教室中景",
+      "scene_desc": "教室中景，教练放慢口令，回头看后排。",
       "shot_type": "中景",
       "camera": "轻移",
       "action": "教练放慢口令，回头看后排",
@@ -75,12 +85,14 @@
           "先跟这个节奏",
           "clear"
         ]
-      ]
+      ],
+      "line_desc": "教练说先跟这个节奏，把难度拆开。"
     },
     {
       "id": "shot_03",
       "purpose": "跟上收尾",
       "scene": "教室后排",
+      "scene_desc": "教室后排近景，小跟完成最后一个动作，笑了一下。",
       "shot_type": "中近景",
       "camera": "固定",
       "action": "小跟完成最后一个动作，笑了一下",
@@ -94,7 +106,8 @@
           "下次还是这节吗",
           "hopeful"
         ]
-      ]
+      ],
+      "line_desc": "小跟问下次还是这节吗，从跟上走到愿意再来。"
     }
   ],
   "scene_needs": [
@@ -102,6 +115,6 @@
   ],
   "adapt_notes": "课程名称和时间以该店已确认课表为准。画面人数按实际拍摄控制，避免生成多余路人。",
   "dialogue_preview": "我在后面跟着就行 / 先跟这个节奏",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

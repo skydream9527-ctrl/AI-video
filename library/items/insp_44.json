@@ -3,10 +3,15 @@
   "title": "洗牙前先看牙椅",
   "industry": "诊所口腔",
   "template": "storefront_progressive",
+  "core_idea": "第一次来的人先认清诊室和牙椅，听完步骤后再决定躺下。核心卖点是可参观动线清楚的口腔检查或洁牙环境。",
   "hook": "第一次来的人先认清诊室，再决定躺不躺下",
   "plot_summary": "怕器械声音的人从入口走到诊室，先看清牙椅和灯。医护人员说明步骤后，她才躺下。",
   "selling_point_kind": "product_feature",
+  "selling_point": "口腔检查或洁牙环境动线清楚。怕器械声音的人可以先看清牙椅和灯，听完步骤再决定是否躺下。",
   "selling_point_hint": "可参观动线清楚的口腔检查或洁牙环境",
+  "scene_desc": "诊室入口、牙椅旁和牙椅。灯、器械托盘和举手示意要清楚，不承诺无痛。",
+  "dialogue_desc": "小怕说先看看再决定，医护人员说明先清洁、有感觉就举手。小怕躺下前说准备好了。",
+  "lines_desc": "我先看看再决定：先认环境。先清洁，有感觉就举手：步骤讲清。好，我准备好了：看清之后才接受操作。",
   "audience": "第一次做口腔护理的人",
   "structure": "认环境后再接受操作",
   "relationship": "就诊者与医护人员",
@@ -28,14 +33,16 @@
       "name": "小怕",
       "role": "第一次来的就诊者",
       "personality": "怕声音",
-      "speech": "问步骤"
+      "speech": "问步骤",
+      "description": "第一次来的就诊者小怕怕声音，会先停在门口看牙椅。她听完步骤、知道有感觉可以举手后，才决定是否躺下。"
     },
     {
       "id": "B",
       "name": "口腔医护",
       "role": "医护人员",
       "personality": "步骤讲清",
-      "speech": "先说明再开始"
+      "speech": "先说明再开始",
+      "description": "医护人员把步骤讲清，先说明再开始，并告诉对方有感觉就举手。她不催促躺下，先让对方看清牙椅和灯。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "先认诊室",
       "scene": "诊室入口",
+      "scene_desc": "诊室入口，小怕停在门口，看向牙椅。",
       "shot_type": "中景",
       "camera": "推进",
       "action": "小怕停在门口，看向牙椅",
@@ -56,12 +64,14 @@
           "我先看看再决定",
           "hesitant"
         ]
-      ]
+      ],
+      "line_desc": "小怕说我先看看再决定，先认环境。"
     },
     {
       "id": "shot_02",
       "purpose": "说明步骤",
       "scene": "牙椅旁",
+      "scene_desc": "牙椅旁，医护人员指了指灯和器械托盘，先讲顺序。",
       "shot_type": "中近景",
       "camera": "固定",
       "action": "医护人员指了指灯和器械托盘，先讲顺序",
@@ -75,12 +85,14 @@
           "先清洁，有感觉就举手",
           "calm"
         ]
-      ]
+      ],
+      "line_desc": "医护人员说先清洁，有感觉就举手，步骤清楚。"
     },
     {
       "id": "shot_03",
       "purpose": "躺下配合",
       "scene": "牙椅",
+      "scene_desc": "牙椅近景，小怕躺下，手还放在身侧准备举手。",
       "shot_type": "近景",
       "camera": "缓推",
       "action": "小怕躺下，手还放在身侧准备举手",
@@ -94,7 +106,8 @@
           "好，我准备好了",
           "brave"
         ]
-      ]
+      ],
+      "line_desc": "小怕说好，我准备好了，害怕变成愿意尝试。"
     }
   ],
   "scene_needs": [
@@ -104,6 +117,6 @@
   ],
   "adapt_notes": "洁牙或其他项目须为该机构已确认服务。禁止承诺无痛或一次见效。",
   "dialogue_preview": "我先看看再决定 / 先清洁，有感觉就举手",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

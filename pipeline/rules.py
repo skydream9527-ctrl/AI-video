@@ -317,10 +317,13 @@ def run(stage: str, data: dict) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
-def resolve_subtitle_overlaps(subtitles: list[dict], gap: float = SUB_SPLIT_GAP) -> list[dict]:
-    """R-SUB-01 自动修正：相邻字幕交叠（或空隙不足 gap）时按中点切分，返回新列表，不改入参。"""
+def resolve_subtitle_overlaps(subtitles: list[dict], gap: float = SUB_SPLIT_GAP, *,
+                              reviewed_shots: set[str] | frozenset[str] = frozenset()) -> list[dict]:
+    """R-SUB-01 只切分相邻的自动字幕。涉及复听校时的重叠留给时间线校验报错。"""
     subs = [dict(s) for s in sorted(subtitles, key=lambda s: s["start"])]
     for prev, cur in zip(subs, subs[1:]):
+        if prev.get("shot") in reviewed_shots or cur.get("shot") in reviewed_shots:
+            continue
         if cur["start"] - prev["end"] >= gap - 1e-9:
             continue
         mid = (prev["end"] + cur["start"]) / 2

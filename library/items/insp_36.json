@@ -3,10 +3,15 @@
   "title": "进门先把行李放下",
   "industry": "酒店民宿",
   "template": "storefront_progressive",
+  "core_idea": "旅客拖着箱子进门，第一件事是放下行李、确认床铺，再坐下歇一会儿。核心卖点是可放下行李并短暂休息的客房。",
   "hook": "拖着箱子进门，第一件事不是拍照，是找地方放下",
   "plot_summary": "旅客从入口走到房间，先确认行李能放下、床铺整齐。同伴还想立刻出门，她说先坐五分钟。",
   "selling_point_kind": "product_feature",
+  "selling_point": "客房能放下行李并短暂休息。刚抵达的人可以先安顿，再决定是否立刻出门。",
   "selling_point_hint": "可放下行李并短暂休息的客房",
+  "scene_desc": "从入口或走廊拖箱进入客房，箱子靠墙，床铺整齐，两人在床沿坐下。",
+  "dialogue_desc": "小游催着放下就出门，阿旅说先让我坐五分钟。坐下后小游也不再催，改口先歇一会儿。",
+  "lines_desc": "放下就出门吧：同伴兴奋催促。先让我坐五分钟：抵达后先安顿。那先歇一会儿：催促被房间接住。",
   "audience": "刚抵达的旅客",
   "structure": "抵达后先安顿",
   "relationship": "同行旅客",
@@ -28,14 +33,16 @@
       "name": "阿旅",
       "role": "刚到的旅客",
       "personality": "先安顿",
-      "speech": "先看房间"
+      "speech": "先看房间",
+      "description": "刚到的旅客阿旅先安顿，拖着箱子先看房间。他进门先放下行李，确认能坐下后才会考虑出门。"
     },
     {
       "id": "B",
       "name": "小游",
       "role": "想立刻出门的同伴",
       "personality": "兴奋",
-      "speech": "催着走"
+      "speech": "催着走",
+      "description": "想立刻出门的同伴小游兴奋，催着走，看见房间后也会坐下。她进门还拖着箱子，安顿下来后才把出门计划往后放。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "拖箱进门",
       "scene": "入口到走廊",
+      "scene_desc": "入口到走廊，阿旅拖着箱子，先找房间方向。",
       "shot_type": "中景",
       "camera": "跟随",
       "action": "阿旅拖着箱子，先找房间方向",
@@ -56,12 +64,14 @@
           "放下就出门吧",
           "eager"
         ]
-      ]
+      ],
+      "line_desc": "小游说放下就出门吧，行程还停在兴奋里。"
     },
     {
       "id": "shot_02",
       "purpose": "看见房间",
       "scene": "客房",
+      "scene_desc": "客房全景转中景，箱子靠墙，床铺整齐入画。",
       "shot_type": "全景转中景",
       "camera": "缓移",
       "action": "箱子靠墙，床铺整齐入画",
@@ -75,12 +85,14 @@
           "先让我坐五分钟",
           "tired"
         ]
-      ]
+      ],
+      "line_desc": "阿旅说先让我坐五分钟，抵达后先落地。"
     },
     {
       "id": "shot_03",
       "purpose": "落地",
       "scene": "床沿",
+      "scene_desc": "床沿，两人坐下，小游也不再催。",
       "shot_type": "中近景",
       "camera": "固定",
       "action": "两人坐下，小游也不再催",
@@ -94,7 +106,8 @@
           "那先歇一会儿",
           "soft"
         ]
-      ]
+      ],
+      "line_desc": "小游说那先歇一会儿，安顿完成。"
     }
   ],
   "scene_needs": [
@@ -104,6 +117,6 @@
   ],
   "adapt_notes": "房间陈设以该店实拍为准。不要写未确认的景观、早餐或接送。",
   "dialogue_preview": "放下就出门吧 / 先让我坐五分钟",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

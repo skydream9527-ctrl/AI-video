@@ -132,6 +132,54 @@ class Campaign(unittest.TestCase):
         self.assertEqual(next(r for r in report["episodes"] if r["id"] == key)["jianying"]["next"], "export")
         self.assertIn("剪映精修　r01　export", orchestrator.status_text(report))
 
+    def test_cpu_workers_isolate_failure_and_preserve_order(self):
+        from threading import Barrier
+        from production_guard import episode
+
+        execute("approve", self.root, "plan", "--note", "test")
+        projects = execute("batch", self.root, "--batch", 0)["episodes"]
+        first, second = projects
+        sync = Barrier(2, timeout=5)
+
+        def advance(folder, item, args):
+            sync.wait()
+            if item["id"] == first:
+                raise ValueError("bad script")
+            return {"ready": "ok"}
+
+        args = [self.root, "--stage", "compile", "--batch", 0, "--jobs", 2]
+        with patch("orchestrator.advance", side_effect=advance), patch("production_guard.gpu") as gpu:
+            result = execute("run", *args)
+            gpu.assert_not_called()
+        self.assertEqual(list(result["episodes"]), [first, second])
+        self.assertEqual(result["exit_code"], 5)
+        self.assertEqual(result["episodes"][second], {"ready": "ok"})
+        root = Path(projects[first]["project"])
+        receipt = root / "production.json"
+        with episode(root):
+            blocked = execute("resume", *args, "--failed")
+            with self.assertRaisesRegex(ValueError, "已有任务"):
+                execute("render", root)
+        self.assertEqual(list(blocked["episodes"]), [first])
+        self.assertIn("已有任务", blocked["episodes"][first]["error"])
+        self.assertEqual(read(receipt)["error"], "bad script")
+        for stage in ("firstframe", "video", "all"):
+            with self.assertRaisesRegex(ValueError, "串行"):
+                execute("run", self.root, "--stage", stage, "--batch", 0, "--jobs", 2)
+
+    def test_missing_pilots_do_not_hide_firstframe_failure(self):
+        execute("approve", self.root, "plan", "--note", "test")
+        rows = read(self.root / "campaign_plan.json")["episodes"]
+        item = next(row for row in rows if not row["pilot"])
+        project = orchestrator.scaffold(self.root, item)
+        save(project / "production.json", {"stage": "firstframe", "error": "interrupted"})
+        with patch("gates.waiting", return_value="verify_media"):
+            report = execute("status", self.root)
+        self.assertEqual(report["errors"], 1)
+        row = next(r for r in report["episodes"] if r["id"] == item["id"])
+        self.assertEqual(row["next_actions"], ["verify_media"])
+        self.assertIn("firstframe 异常　interrupted", orchestrator.status_text(report))
+
     def test_simulated_production(self):
         import os
         import shutil
@@ -210,13 +258,18 @@ class Campaign(unittest.TestCase):
                 if batch and not full:
                     run("run", "--stage", "compile", "--batch", batch)
                     continue
+                run("run", "--stage", "compile", "--batch", batch, "--jobs", 4)
                 frames = run(
                     "run", "--stage", "firstframe", "--batch", batch, expected=6
                 )
                 for key, r in projects.items():
                     self.assertTrue(frames[key].get("sheets"))
                     execute("pick", r["project"], "shot_01", 1)
-                plans = run("resume", "--stage", "all", "--batch", batch, expected=6)
+                if full:
+                    run("resume", "--stage", "video", "--batch", batch)
+                    plans = run("resume", "--stage", "edit", "--batch", batch, "--jobs", 2, expected=6)
+                else:
+                    plans = run("resume", "--stage", "all", "--batch", batch, expected=6)
                 for key, r in projects.items():
                     self.assertEqual(plans[key].get("waiting"), "review_delivery", plans[key])
                     path = Path(r["project"])

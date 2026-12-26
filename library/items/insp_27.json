@@ -3,10 +3,15 @@
   "title": "临期标签被问清楚",
   "industry": "零售便利",
   "template": "hook_first",
+  "core_idea": "客人拿起商品先看日期，店员当面指出日期位置并按已确认规则说明。核心卖点是需要当场核实的日期或售后规则。",
   "hook": "客人拿起商品先看日期，店员主动把规则讲明白",
   "plot_summary": "客人担心买到临期却说不清。店员指出日期位置，并说明该店已确认的处理方式。客人这才放进篮子。",
   "selling_point_kind": "decision_reason",
+  "selling_point": "谨慎顾客可以当场核实日期或售后规则。店员指出位置、讲清该店已确认的处理方式后，客人才决定购买。",
   "selling_point_hint": "需要当场核实的日期或售后规则",
+  "scene_desc": "货架前近景能看清包装日期位置，但不出现可辨认的夸张宣传文字。随后回到通道。",
+  "dialogue_desc": "严姐先问日期怎么看，小陈指出位置并说帮你看。严姐确认后说那就这个。",
+  "lines_desc": "这个日期怎么看：客人提出具体疑虑。日期在这儿，我帮你看：店员当面核对。那就这个：疑虑被澄清后放入篮子。",
   "audience": "在意日期的谨慎顾客",
   "structure": "疑虑被当面澄清",
   "relationship": "顾客与店员",
@@ -28,14 +33,16 @@
       "name": "严姐",
       "role": "先看日期的客人",
       "personality": "谨慎",
-      "speech": "问得具体"
+      "speech": "问得具体",
+      "description": "先看日期的客人严姐谨慎，问得具体，确认前不会放进篮子。"
     },
     {
       "id": "B",
       "name": "小陈",
       "role": "店员",
       "personality": "清楚规则",
-      "speech": "指给对方看"
+      "speech": "指给对方看",
+      "description": "店员小陈清楚规则，指给对方看，不回避问题。他等客人确认日期或处理方式后，才把商品放进对方手里。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "先看日期",
       "scene": "货架前",
+      "scene_desc": "货架前近景，严姐把商品转过来找日期。",
       "shot_type": "近景",
       "camera": "固定",
       "action": "严姐把商品转过来找日期",
@@ -55,12 +63,14 @@
           "这个日期怎么看",
           "cautious"
         ]
-      ]
+      ],
+      "line_desc": "严姐问这个日期怎么看，疑虑具体。"
     },
     {
       "id": "shot_02",
       "purpose": "当面指出",
       "scene": "货架前近景",
+      "scene_desc": "货架前近景，小陈指给她看日期位置。",
       "shot_type": "近景",
       "camera": "缓推",
       "action": "小陈指给她看日期位置",
@@ -74,12 +84,14 @@
           "日期在这儿，我帮你看",
           "calm"
         ]
-      ]
+      ],
+      "line_desc": "小陈说日期在这儿，我帮你看，当面澄清。"
     },
     {
       "id": "shot_03",
       "purpose": "放进篮子",
       "scene": "通道",
+      "scene_desc": "通道中景，严姐点头，把商品放进篮子。",
       "shot_type": "中景",
       "camera": "固定",
       "action": "严姐点头，把商品放进篮子",
@@ -93,7 +105,8 @@
           "那就这个",
           "relieved"
         ]
-      ]
+      ],
+      "line_desc": "严姐说那就这个，放心后继续购买。"
     }
   ],
   "scene_needs": [
@@ -102,6 +115,6 @@
   ],
   "adapt_notes": "临期处理和退换只能使用该店已确认规则。没有依据就只保留帮客人查看日期。",
   "dialogue_preview": "这个日期怎么看 / 日期在这儿，我帮你看",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

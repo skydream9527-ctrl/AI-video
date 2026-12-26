@@ -3,10 +3,15 @@
   "title": "店员只问热不热",
   "industry": "餐饮咖啡",
   "template": "storefront_progressive",
+  "core_idea": "新客从门口走到吧台，店员先问要不要热的，不连珠介绍。核心卖点是清楚的到店动线与吧台服务。",
   "hook": "从门口走到吧台，店员先问要不要热的",
   "plot_summary": "新客认完门面和座位，才在吧台完成第一次点单。店员没有连珠介绍，只确认温度和是否堂食。",
   "selling_point_kind": "product_feature",
+  "selling_point": "第一次来的人能看清入口、吧台和座位。店员用简单确认完成点单，客人能顺利找到位置坐下。",
   "selling_point_hint": "清楚的到店动线与吧台服务",
+  "scene_desc": "从避开招牌文字的入口内侧走到吧台，再落到靠墙座位。动线清楚，点单发生在认完空间之后。",
+  "dialogue_desc": "阿迟先问里面能坐吗，小周只问要热的还是冰的。阿迟完成点单后自己说这样就不慌了。",
+  "lines_desc": "里面能坐吗：新客先确认空间。要热的还是冰的：店员用一个问题完成接待。热的，我在这儿喝：客人做出选择。这样就不慌了：落到座位后的放松。",
   "audience": "第一次走进这家店的人",
   "structure": "认门后完成点单",
   "relationship": "顾客与店员",
@@ -28,14 +33,16 @@
       "name": "阿迟",
       "role": "第一次来的客人",
       "personality": "怕点错",
-      "speech": "问句短"
+      "speech": "问句短",
+      "description": "第一次来的客人阿迟怕点错，问句短，认完座位后才会放松。"
     },
     {
       "id": "B",
       "name": "小周",
       "role": "吧台店员",
       "personality": "利落",
-      "speech": "先确认需求"
+      "speech": "先确认需求",
+      "description": "吧台店员小周利落，先确认温度和是否堂食，不连珠介绍。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "认门",
       "scene": "入口内侧，避开招牌文字",
+      "scene_desc": "入口内侧，避开招牌文字，阿迟停在门口先看座位方向。",
       "shot_type": "全景转中景",
       "camera": "推进",
       "action": "阿迟停在门口，先看座位方向",
@@ -55,12 +63,14 @@
           "里面能坐吗",
           "asking"
         ]
-      ]
+      ],
+      "line_desc": "阿迟问里面能坐吗，先确认能不能停留。"
     },
     {
       "id": "shot_02",
       "purpose": "走到吧台",
       "scene": "吧台",
+      "scene_desc": "吧台中景，小周抬手示意，先问温度。",
       "shot_type": "中景",
       "camera": "跟随",
       "action": "小周抬手示意，先问温度",
@@ -74,12 +84,14 @@
           "要热的还是冰的",
           "friendly"
         ]
-      ]
+      ],
+      "line_desc": "小周问要热的还是冰的，接待清楚、不堆介绍。"
     },
     {
       "id": "shot_03",
       "purpose": "完成点单",
       "scene": "吧台近景",
+      "scene_desc": "吧台近景，阿迟点头，接过杯子。",
       "shot_type": "近景",
       "camera": "固定",
       "action": "阿迟点头，接过叫号牌或杯子",
@@ -93,12 +105,14 @@
           "热的，我在这儿喝",
           "sure"
         ]
-      ]
+      ],
+      "line_desc": "阿迟说热的，我在这儿喝，完成第一次点单。"
     },
     {
       "id": "shot_04",
       "purpose": "落到座位",
       "scene": "靠墙座位",
+      "scene_desc": "靠墙座位，阿迟坐下，杯子放稳。",
       "shot_type": "中景",
       "camera": "轻移",
       "action": "阿迟坐下，杯子放稳",
@@ -111,7 +125,8 @@
           "这样就不慌了",
           "relieved"
         ]
-      ]
+      ],
+      "line_desc": "阿迟说这样就不慌了，动线走完后人才放松。"
     }
   ],
   "scene_needs": [
@@ -121,6 +136,6 @@
   ],
   "adapt_notes": "门头文字只走实拍片头或尾卡。饮品名称以该店实际菜单为准，未确认就只说热饮。",
   "dialogue_preview": "里面能坐吗 / 要热的还是冰的",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 4
 }

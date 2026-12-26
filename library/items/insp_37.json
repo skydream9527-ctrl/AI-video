@@ -3,10 +3,15 @@
   "title": "窗边的早晨光",
   "industry": "酒店民宿",
   "template": "ambient_showcase",
+  "core_idea": "旅客醒来后没有立刻看手机，拉开窗帘让房间先亮起来。核心卖点是客房采光或窗边停留空间。",
   "hook": "窗帘拉开一条缝，房间先亮起来",
   "plot_summary": "旅客醒来后没有立刻看手机。她拉开窗帘，同伴还在赖床，两人决定先把这点光用完。",
   "selling_point_kind": "product_feature",
+  "selling_point": "客房有可感知的采光或窗边停留空间。住客醒来后可以先用这点光，再开始一天。",
   "selling_point_hint": "客房采光或窗边停留空间",
+  "scene_desc": "客房窗边、床边和窗边停留。窗帘拉开后光线落到床尾，窗景须来自该店实拍。",
+  "dialogue_desc": "早早让同伴先别急着看手机，懒懒说再躺一分钟。两人最后靠在窗边，早早说这点光先用完。",
+  "lines_desc": "先别急着看手机：把早晨从屏幕里拉开。再躺一分钟：同伴还在赖床。这点光先用完：停留发生在窗边。",
   "audience": "住店过夜的旅客",
   "structure": "醒来后的停留",
   "relationship": "同行旅客",
@@ -28,14 +33,16 @@
       "name": "早早",
       "role": "先醒的旅客",
       "personality": "轻手轻脚",
-      "speech": "小声"
+      "speech": "小声",
+      "description": "先醒的旅客早早轻手轻脚，小声说话，先去拉窗帘。她怕吵醒同伴，只把窗边的光让进来。"
     },
     {
       "id": "B",
       "name": "懒懒",
       "role": "还在赖床的同伴",
       "personality": "慢热",
-      "speech": "含糊回应"
+      "speech": "含糊回应",
+      "description": "还在赖床的同伴懒懒慢热，含糊回应，被窗光慢慢叫醒。她先把被子拉高，适应光线后才坐起来。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "拉开窗帘",
       "scene": "客房窗边",
+      "scene_desc": "客房窗边，早早拉开窗帘，光落到床尾。",
       "shot_type": "中景",
       "camera": "缓推",
       "action": "早早拉开窗帘，光落到床尾",
@@ -55,12 +63,14 @@
           "先别急着看手机",
           "soft"
         ]
-      ]
+      ],
+      "line_desc": "早早说先别急着看手机，早晨从光线开始。"
     },
     {
       "id": "shot_02",
       "purpose": "同伴醒来",
       "scene": "床边",
+      "scene_desc": "床边近景，懒懒坐起，眯着眼看向窗。",
       "shot_type": "近景",
       "camera": "固定",
       "action": "懒懒坐起，眯着眼看向窗",
@@ -74,12 +84,14 @@
           "再躺一分钟",
           "sleepy"
         ]
-      ]
+      ],
+      "line_desc": "懒懒说再躺一分钟，惺忪还在。"
     },
     {
       "id": "shot_03",
       "purpose": "窗边停留",
       "scene": "窗边",
+      "scene_desc": "窗边，两人靠着，行李还没收。",
       "shot_type": "中近景",
       "camera": "轻移",
       "action": "两人靠在窗边，行李还没收",
@@ -93,7 +105,8 @@
           "这点光先用完",
           "warm"
         ]
-      ]
+      ],
+      "line_desc": "早早说这点光先用完，停留被窗边空间接住。"
     }
   ],
   "scene_needs": [
@@ -102,6 +115,6 @@
   ],
   "adapt_notes": "窗景必须来自该店实拍，不能生成未确认的地标。",
   "dialogue_preview": "先别急着看手机 / 这点光先用完",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

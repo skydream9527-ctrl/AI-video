@@ -3,10 +3,15 @@
   "title": "桑拿门口的赌约",
   "industry": "洗浴SPA",
   "template": "hook_first",
+  "core_idea": "用朋友打赌你待不住三分钟做开场，让怕热的人自己承认比预想更能待。核心卖点是可体验的桑拿或汗蒸空间。",
   "hook": "朋友打赌：你在里面待不住三分钟",
   "plot_summary": "怕热的人嘴硬进了汗蒸房，出来后没有立刻喊停，而是自己去倒了杯水，承认比预想更能待。",
   "selling_point_kind": "product_feature",
+  "selling_point": "门店有可体验的桑拿或汗蒸空间。客人能走进去、坐下来，并用自己的体感决定还能不能再待一会儿。",
   "selling_point_hint": "可体验的桑拿或汗蒸空间",
+  "scene_desc": "从汗蒸房门外立下赌约，进入房内木凳，再回到门外休息处喝水。门口、房内座位和门外休息构成完整体验。",
+  "dialogue_desc": "阿年起哄说三分钟就跑，大刘进门后嘴硬说这点热不算啥。出来后他没有立刻喊停，对话从打赌转到自己改口。",
+  "lines_desc": "三分钟你就跑：朋友起哄立赌约。这点热不算啥：大刘嘴硬撑住。还能再坐会儿：出来后自己承认比预想更能待。",
   "audience": "朋友结伴到店的客人",
   "structure": "打赌反转",
   "relationship": "朋友",
@@ -28,14 +33,16 @@
       "name": "大刘",
       "role": "怕热却嘴硬的人",
       "personality": "好胜",
-      "speech": "爱打赌"
+      "speech": "爱打赌",
+      "description": "怕热却嘴硬的大刘，好胜，爱接赌约。进门后会擦汗，但不会立刻认输。"
     },
     {
       "id": "B",
       "name": "阿年",
       "role": "起哄的朋友",
       "personality": "爱看热闹",
-      "speech": "短句起哄"
+      "speech": "短句起哄",
+      "description": "起哄的朋友阿年爱看热闹，短句挑衅。大刘出来后他不再起哄，只递水。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "立下赌约",
       "scene": "汗蒸房门外",
+      "scene_desc": "汗蒸房门外，阿年抬手比了个三，大刘还没进门就先笑。",
       "shot_type": "中景",
       "camera": "固定",
       "action": "阿年抬手比了个三，大刘还没进门就先笑",
@@ -56,12 +64,14 @@
           "三分钟你就跑",
           "teasing"
         ]
-      ]
+      ],
+      "line_desc": "阿年说三分钟你就跑，把赌约和空间门口一起立住。"
     },
     {
       "id": "shot_02",
       "purpose": "硬着头皮进",
       "scene": "汗蒸房内木凳",
+      "scene_desc": "汗蒸房内木凳，热气可见，大刘坐下擦汗却没有起身。",
       "shot_type": "中近景",
       "camera": "缓推",
       "action": "大刘坐下，抬手擦汗却没有起身",
@@ -74,12 +84,14 @@
           "这点热不算啥",
           "strained"
         ]
-      ]
+      ],
+      "line_desc": "大刘说这点热不算啥，嘴硬但身体还坐得住。"
     },
     {
       "id": "shot_03",
       "purpose": "自己走出来",
       "scene": "门外休息处",
+      "scene_desc": "门外休息处，大刘接过水杯，没有立刻喊停。",
       "shot_type": "中景",
       "camera": "跟随",
       "action": "大刘接过水杯，没有立刻喊停",
@@ -93,7 +105,8 @@
           "还能再坐会儿",
           "surprised"
         ]
-      ]
+      ],
+      "line_desc": "大刘说还能再坐会儿，用自己的话完成反转。"
     }
   ],
   "scene_needs": [
@@ -103,6 +116,6 @@
   ],
   "adapt_notes": "只有该店确认有桑拿汗蒸时才能用。不要描写危险高温或身体不适细节。",
   "dialogue_preview": "三分钟你就跑 / 还能再坐会儿",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

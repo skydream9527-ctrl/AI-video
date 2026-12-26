@@ -3,10 +3,15 @@
   "title": "座位比想象安静",
   "industry": "餐饮咖啡",
   "template": "ambient_showcase",
+  "core_idea": "带电脑来的人原本担心店里太吵，坐下后发现角落足够安静，摘下耳机把最后一页改完。核心卖点是适合短暂办公或停留的安静座位。",
   "hook": "想找个能把事情做完的角落，却先被窗边的光留住",
   "plot_summary": "带电脑来的人原本担心店里太吵。坐下后发现角落足够安静，他把耳机摘了，继续改完最后一页。",
   "selling_point_kind": "product_feature",
+  "selling_point": "店里有适合短暂办公或停留的安静座位。需要临时办事的人能找到角落坐下，把事情做完。",
   "selling_point_hint": "适合短暂办公或停留的安静座位",
+  "scene_desc": "从店内座位区找到角落座位，桌面能放下电脑。人物从扫视空位、试听环境，到打开电脑开始做事。",
+  "dialogue_desc": "阿简先问有没有安静一点的位子，店员轻声说这边会静一些。坐下确认后阿简自己决定在这儿改完。",
+  "lines_desc": "有没有安静一点的位子：先说出怕吵。这边会静一些：店员给出可验证的座位。那就在这儿改完：担心被现场打消。",
   "audience": "需要临时找位置办事的人",
   "structure": "担心被现场打消",
   "relationship": "独处",
@@ -28,14 +33,16 @@
       "name": "阿简",
       "role": "带电脑找座位的人",
       "personality": "怕吵",
-      "speech": "自言自语很少"
+      "speech": "自言自语很少",
+      "description": "带电脑找座位的阿简怕吵，话少，会先戴上耳机再摘下来试环境。"
     },
     {
       "id": "B",
       "name": "店员小周",
       "role": "巡台店员",
       "personality": "不打扰",
-      "speech": "轻声询问"
+      "speech": "轻声询问",
+      "description": "巡台店员小周不打扰，轻声询问，只指出相对安静的位置。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "先找角落",
       "scene": "店内座位区",
+      "scene_desc": "店内座位区，阿简抱着电脑，目光扫过空位。",
       "shot_type": "中景",
       "camera": "跟随",
       "action": "阿简抱着电脑，目光扫过空位",
@@ -55,12 +63,14 @@
           "有没有安静一点的位子",
           "asking"
         ]
-      ]
+      ],
+      "line_desc": "阿简问有没有安静一点的位子，把需求说清楚。"
     },
     {
       "id": "shot_02",
       "purpose": "坐下试环境",
       "scene": "角落座位",
+      "scene_desc": "角落座位近景，阿简戴上耳机又摘下，听了一下周围。",
       "shot_type": "近景",
       "camera": "固定",
       "action": "阿简戴上耳机又摘下，听了一下周围",
@@ -74,12 +84,14 @@
           "这边会静一些",
           "calm"
         ]
-      ]
+      ],
+      "line_desc": "店员说这边会静一些，让客人自己验证。"
     },
     {
       "id": "shot_03",
       "purpose": "开始做事",
       "scene": "角落桌面",
+      "scene_desc": "角落桌面，阿简打开电脑，耳机放在一边。",
       "shot_type": "中近景",
       "camera": "缓推",
       "action": "阿简打开电脑，耳机放在一边",
@@ -92,7 +104,8 @@
           "那就在这儿改完",
           "relieved"
         ]
-      ]
+      ],
+      "line_desc": "阿简说那就在这儿改完，安静座位被坐实。"
     }
   ],
   "scene_needs": [
@@ -101,6 +114,6 @@
   ],
   "adapt_notes": "不要承诺插座、无线网络或无限时，除非该店已确认。",
   "dialogue_preview": "有没有安静一点的位子 / 这边会静一些",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

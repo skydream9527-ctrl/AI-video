@@ -3,10 +3,15 @@
   "title": "民宿厨房煮一碗面",
   "industry": "酒店民宿",
   "template": "hook_first",
+  "core_idea": "原计划出门吃饭的旅客被雨留下，民宿厨房能用，两人改成在屋里煮面。核心卖点是住客可使用的厨房或简易烹饪空间。",
   "hook": "外面还在下雨，两人决定不出去，就在厨房煮面",
   "plot_summary": "原计划出门吃饭的旅客被雨留下。民宿厨房能用，他们煮了一碗热面，行程改成在屋里待着。",
   "selling_point_kind": "product_feature",
+  "selling_point": "住客可使用厨房或简易烹饪空间。天气打断出门计划时，旅客可以在屋里完成一餐热食。",
   "selling_point_hint": "住客可使用的厨房或简易烹饪空间",
+  "scene_desc": "民宿窗边看见雨，厨房下面热气升起，餐桌边两人端碗坐下。",
+  "dialogue_desc": "阿宅问还出不出门吃饭，小厨说这儿能煮、先吃热的。阿宅改口今晚不出门了。",
+  "lines_desc": "还出不出门吃饭：计划被雨打断。这儿能煮，先吃热的：厨房成为留下的理由。那今晚不出门了：行程改在屋里。",
   "audience": "住民宿的结伴旅客",
   "structure": "计划被天气改写",
   "relationship": "朋友",
@@ -28,14 +33,16 @@
       "name": "小厨",
       "role": "会煮面的旅客",
       "personality": "随遇而安",
-      "speech": "先提议留下"
+      "speech": "先提议留下",
+      "description": "会煮面的旅客小厨随遇而安，先提议留下煮热的。她把出门计划放下，在屋里完成一餐热食。"
     },
     {
       "id": "B",
       "name": "阿宅",
       "role": "本想出门的同伴",
       "personality": "怕麻烦",
-      "speech": "先抱怨再接受"
+      "speech": "先抱怨再接受",
+      "description": "本想出门的同伴阿宅怕麻烦，先抱怨再接受。看见热面端上桌后，他才会把外套重新放下。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "雨把计划打断",
       "scene": "民宿窗边",
+      "scene_desc": "民宿窗边，阿宅看着门外的雨，外套还没脱。",
       "shot_type": "中景",
       "camera": "固定",
       "action": "阿宅看着门外的雨，外套还没脱",
@@ -56,12 +64,14 @@
           "还出不出门吃饭",
           "hesitant"
         ]
-      ]
+      ],
+      "line_desc": "阿宅问还出不出门吃饭，计划被天气拦住。"
     },
     {
       "id": "shot_02",
       "purpose": "厨房煮面",
       "scene": "民宿厨房",
+      "scene_desc": "民宿厨房近景，小厨下面，热气升起来。",
       "shot_type": "近景",
       "camera": "缓推",
       "action": "小厨下面，热气升起来",
@@ -75,12 +85,14 @@
           "这儿能煮，先吃热的",
           "warm"
         ]
-      ]
+      ],
+      "line_desc": "小厨说这儿能煮，先吃热的，厨房卖点出现。"
     },
     {
       "id": "shot_03",
       "purpose": "改在屋里待",
       "scene": "餐桌",
+      "scene_desc": "餐桌，两人端碗坐下，外套挂到椅背。",
       "shot_type": "中近景",
       "camera": "固定",
       "action": "两人端碗坐下，外套挂到椅背",
@@ -94,7 +106,8 @@
           "那今晚不出门了",
           "relaxed"
         ]
-      ]
+      ],
+      "line_desc": "阿宅说那今晚不出门了，扫兴变成自在。"
     }
   ],
   "scene_needs": [
@@ -104,6 +117,6 @@
   ],
   "adapt_notes": "只有该店确认住客可用厨房时使用。不要写未确认的厨具清单。",
   "dialogue_preview": "还出不出门吃饭 / 这儿能煮，先吃热的",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

@@ -3,6 +3,8 @@
 ComfyUI（MiniMax H3 音视频联合生成）出片段，本地 ffmpeg 按时间线渲染正式成片（叠化、字幕、配乐、尾卡、电平），
 剪映专业版用于可选的人工精修。每条视频一个目录。创意源写在 episode.json，运行账本写在 state.json。
 
+当前排产见[批量生产与创意复核](docs/批量生产与创意复核_20261226.md)和[顺风顺水第二批 17 镜](examples/v3test20_batch2/README.md)。64 GB 单卡主机可按集并行编译和渲染，分别试用 `--stage compile --jobs 2`、`--stage edit --jobs 2`。首帧和 H3 串行。收稿统计用 `python pipeline/aiv.py library audit --industry 洗浴SPA`。
+
 ## 环境准备
 
 Windows 下如果 `python` 指向 Microsoft Store 占位程序，可在仓库根目录用 `.\aiv-python.cmd pipeline/bridge.py check`。后续命令也可把开头的 `python` 换成 `.\aiv-python.cmd`。它依次查找仓库的 .venv、当前 WorkBuddy Python 和系统 Python，只在本次运行启用 UTF-8。
@@ -112,9 +114,11 @@ stores/<门店名>/       # 【v2.0 批量模式标准位置】store_profile.jso
 
 持续补充创意可用 [Grok 投稿提示词](library/inbox/README.md) 和 [增量入库指南](library/README.md)。三条样片的复测见 [Windows 执行提示词](archive/执行提示词/Windows执行提示词_20261223_三条样片复测.md)。
 
-ep_05 最新进展见 [12 月 24 日实机报告](docs/执行全过程日志_20261224_ep05修复验证.md) 和 [悬空人脸与画内字幕复测步骤](archive/执行提示词/Windows执行提示词_20261224_ep05画面复测.md)。隔离副本只重出第二镜，第一镜复用原片做局部去字，第三镜沿用上轮片段。
+顺风顺水休闲洗浴 `v3test20` 的 ep_01 和 ep_05 已在 WIN-4090D 交付并获试片确认，见[试片续跑与交付记录](docs/顺风顺水_试片续跑与交付_20261224.md)。正式企划在 `视频项目/顺风顺水休闲洗浴/campaigns/v3test20`。Git 不包含 MP4，其他机器的看板只统计本机能核验的交付。
 
-顺风顺水休闲洗浴 `v3test20` 的[首批四条剧本与分镜](examples/v3test20_batch1/README.md)共 13 镜。复测期间按 [Windows 首批提示词](archive/执行提示词/Windows执行提示词_20261224_首批四条.md) A 段只读预检。两条试片在同一企划下交付并获确认后再导入。详见[单机批量验收与排产](docs/AI-video_单机批量验收与排产.md)。2026-12-26 首批三条样片（ep_02/03/04）与本轮本机配置更新见[样片与配置更新说明](docs/顺风顺水_首批三条样片与配置更新_20261226.md)。
+ep_05 修复过程见 [12 月 24 日实机报告](docs/执行全过程日志_20261224_ep05修复验证.md) 和 [悬空人脸与画内字幕复测步骤](archive/执行提示词/Windows执行提示词_20261224_ep05画面复测.md)。隔离副本只重出第二镜，第一镜复用原片做局部去字，第三镜沿用上轮片段。
+
+顺风顺水休闲洗浴 `v3test20` 的[首批四条剧本与分镜](examples/v3test20_batch1/README.md)共 13 镜。当前用 [续跑检查](docs/批量生产与创意复核_20261226.md) 核对实际修订稿，旧版首批提示词仅作历史参考。若返回 `waiting=verify_media`，从生产机恢复两集的原片、变速片和交付成片，再核对看板和预检结果。无需重复签署同一版本的审批。详见[单机批量验收与排产](docs/AI-video_单机批量验收与排产.md)。2026-12-26 首批三条样片（ep_02/03/04）与本轮本机配置更新见[样片与配置更新说明](docs/顺风顺水_首批三条样片与配置更新_20261226.md)。
 
 1. 导入 N 张实拍照，Agent 对照原图标记用途、场景、文字与安全裁切，核实宣传事实。用户确认门店档案。
 2. 设定目标、受众、重点和时长。Agent 先查 `library/` 灵感库，再按该店事实改写并提交 1.5～2 倍候选。程序排序并提示相似项，用户审总企划和两条试片。

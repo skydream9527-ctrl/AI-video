@@ -27,12 +27,13 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+import rules
 import visual_review
 from ffmpeg_path import probe_duration, require_ffmpeg
 from jy_rounds import SUB_LINE_LIMIT as LINE_LIMIT
 from jy_rounds import build_rounds, check_limits, preset, subtitle_style
+from overrides import validate_subtitle_timing
 from qa_shot import accepted, match_lines
-from rules import resolve_subtitle_overlaps
 from state import file_sha256, load
 from store_locator import store_subdir
 
@@ -103,6 +104,17 @@ def _find_bgm(project: Path) -> Path | None:
     return _find_in_assets(project, "BGM_*.mp3")
 
 
+def _reviewed_timing(shot: dict) -> dict | None:
+    if "subtitle_timing" not in shot:
+        return None
+    timing = shot["subtitle_timing"]
+    try:
+        validate_subtitle_timing(timing, len(shot.get("lines") or []))
+    except ValueError as exc:
+        raise SystemExit(f"[edit_plan] {shot['id']} {exc}") from exc
+    return timing
+
+
 def build_plan(data: dict, durations: dict, asr: dict, tail_file: str | None,
                tail_duration: float | None = None, opening_card: dict | None = None) -> dict:
     """data 为 shots.json；durations 为 {镜头 id: 变速后时长}；asr 为 {镜头 id: 听写片段列表}。"""
@@ -135,15 +147,15 @@ def build_plan(data: dict, durations: dict, asr: dict, tail_file: str | None,
         segments.append({"id": shot["id"], "file": f"fast_{i:02d}.mp4", "start": round(t, 3),
                         "end": round(t + d, 3), "duration": d})
         lines = [str(x) for x in shot.get("lines") or []]
+        timing = _reviewed_timing(shot)
         if lines:
             m = match_lines(lines, asr[shot["id"]])
             missing = [x["line"] for x in m["matches"] if not x["matched"]]
             if missing:
                 raise SystemExit(f"[edit_plan] {shot['id']} 的台词没有对上听写结果：{missing}")
             # 听写合并两句时字数插值可能跨过静默。复听后的区间已包含显示余量。
-            timing = shot.get("subtitle_timing")
-            if timing and (len(timing["spans"]) != len(lines) or timing["spans"][-1][1] > d):
-                raise SystemExit(f"[edit_plan] {shot['id']} 字幕校时与台词数或片长不符")
+            if timing and timing["spans"][-1][1] > d:
+                raise SystemExit(f"[edit_plan] {shot['id']} 字幕校时超过片长")
             for n, x in enumerate(m["matches"]):
                 if timing:
                     a, b = timing["spans"][n]
@@ -157,8 +169,12 @@ def build_plan(data: dict, durations: dict, asr: dict, tail_file: str | None,
         if i < len(shots):
             transitions.append({"time": round(t, 3), "duration": style["transition"]})
 
-    # R-SUB-01：相邻字幕交叠（各加 SUB_PAD 后常见）按重叠中点切分并留 0.08s，剪映文字轨 / ASS 都不叠字
-    resolved = resolve_subtitle_overlaps(subtitles)
+    # 只调整自动对齐的字幕。复听校时已含显示余量，跨镜头也要保留其起止时间。
+    reviewed = {shot["id"] for shot in shots if shot.get("subtitle_timing")}
+    resolved = rules.resolve_subtitle_overlaps(subtitles, reviewed_shots=reviewed)
+    errors, _ = rules.run("timeline", {"subtitles": resolved})
+    if errors:
+        raise SystemExit("[edit_plan] " + "；".join(errors))
     adjustments = [
         {"shot": new["shot"], "lines": new["lines"], "from": [old["start"], old["end"]],
          "to": [new["start"], new["end"]]}
@@ -344,7 +360,8 @@ def main() -> None:
         qa = json.loads(asr_file.read_text(encoding="utf-8-sig"))
         if not accepted(qa, shot, fast):
             raise SystemExit(f"[edit_plan] {fast.name} 听写未通过或已过期，重新质检后再剪辑")
-        if "subtitle_timing" in shot and shot["subtitle_timing"]["fast_sha"] != qa["clip_sha"]:
+        timing = _reviewed_timing(shot)
+        if timing and timing["fast_sha"] != qa["clip_sha"]:
             raise SystemExit(f"[edit_plan] {fast.name} 已更换，请重新核对 subtitle_timing")
         asr[shot["id"]] = qa["segments"]
         # 复用 qa_shot 已实测的时长（听写确实是这条素材的才可信），避免重复全量解码

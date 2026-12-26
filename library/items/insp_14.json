@@ -3,10 +3,15 @@
   "title": "两个人只点一份",
   "industry": "餐饮咖啡",
   "template": "ip_series",
+  "core_idea": "系列搭档为了一份甜品拌嘴，最后还是一人一勺。核心卖点是适合分享的招牌单品。",
   "hook": "系列搭档又来了，这次为了一份甜品吵起来",
   "plot_summary": "阿夏想分享，阿北想独享。店员把甜品放到中间，两人最后还是一人一勺，并约好下次换口味。",
   "selling_point_kind": "product_feature",
+  "selling_point": "店里有适合分享的招牌单品。两人可以围着同一份食物完成从争抢到共享的小情节。",
   "selling_point_hint": "适合分享的招牌单品",
+  "scene_desc": "店内双人桌，甜品放到两人中间，空碟和勺子成为画面焦点。",
+  "dialogue_desc": "阿北先说这次自己吃，阿夏求只吃一勺。甜品上桌后阿北还是把勺子转过去，对话从较劲转到和解。",
+  "lines_desc": "这次我自己吃：先立下独享。就一勺，真的：另一方求分享。下回换你请：拌嘴收成下次约定。",
   "audience": "喜欢看固定搭档拌嘴的观众",
   "structure": "争抢变成共享",
   "relationship": "系列搭档",
@@ -28,14 +33,16 @@
       "name": "阿夏",
       "role": "想分享的搭档",
       "personality": "外向",
-      "speech": "爱起哄"
+      "speech": "爱起哄",
+      "description": "想分享的搭档阿夏外向，爱起哄，会伸手去抢菜单。"
     },
     {
       "id": "B",
       "name": "阿北",
       "role": "想独享的搭档",
       "personality": "嘴硬",
-      "speech": "短句拒绝"
+      "speech": "短句拒绝",
+      "description": "想独享的搭档阿北嘴硬，短句拒绝，最后还是会笑着让出一勺。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "先吵起来",
       "scene": "店内双人桌",
+      "scene_desc": "店内双人桌，阿北护住菜单，阿夏伸手去抢。",
       "shot_type": "中景",
       "camera": "固定",
       "action": "阿北护住菜单，阿夏伸手去抢",
@@ -56,12 +64,14 @@
           "这次我自己吃",
           "stubborn"
         ]
-      ]
+      ],
+      "line_desc": "阿北说这次我自己吃，先把较劲立住。"
     },
     {
       "id": "shot_02",
       "purpose": "甜品上桌",
       "scene": "桌面近景",
+      "scene_desc": "桌面近景，甜品放到两人中间。",
       "shot_type": "近景",
       "camera": "缓推",
       "action": "店员把甜品放到两人中间",
@@ -75,12 +85,14 @@
           "就一勺，真的",
           "pleading"
         ]
-      ]
+      ],
+      "line_desc": "阿夏说就一勺，真的，把冲突落到这份单品上。"
     },
     {
       "id": "shot_03",
       "purpose": "还是分享了",
       "scene": "双人桌",
+      "scene_desc": "双人桌中近景，阿北把勺子转过去，自己先笑了。",
       "shot_type": "中近景",
       "camera": "固定",
       "action": "阿北把勺子转过去，自己先笑了",
@@ -94,7 +106,8 @@
           "下回换你请",
           "teasing"
         ]
-      ]
+      ],
+      "line_desc": "阿北说下回换你请，争抢变成共享。"
     }
   ],
   "scene_needs": [
@@ -103,6 +116,6 @@
   ],
   "adapt_notes": "单品必须换成该店真实产品。系列角色服装跨集保持一致。",
   "dialogue_preview": "这次我自己吃 / 就一勺，真的",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

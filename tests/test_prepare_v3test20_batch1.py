@@ -15,10 +15,12 @@ sys.path.insert(0, str(ROOT / "examples"))
 import aiv
 import creative
 import gates
+import orchestrator
 import prepare_v3test20_batch1 as batch
 from campaign import _resolve_episode_dir
 from orchestrator import read, save
 from script_v2 import compile_ready
+from state import file_sha256
 
 
 class PrepareBatch(unittest.TestCase):
@@ -89,6 +91,57 @@ class PrepareBatch(unittest.TestCase):
         self.assertEqual(batch.prepare(self.cam, True)["waiting"], "approve_pilot")
         self.assertFalse(self.paths["ep_02"].exists())
 
+    def test_git_copy_waits_for_media_without_rewriting_the_approved_pilots(self):
+        def execute(cmd, *args):
+            return aiv.dispatch(aiv.parser().parse_args([cmd, str(self.cam), *args]))
+
+        for eid in ("ep_01", "ep_05"):
+            root = self.paths[eid].parent
+            save(self.paths[eid], {"episode_id": eid})
+            save(root / "production.json", {"stage": "edit", "duration": {"actual": 27}})
+            out = root / "07_交付"
+            out.mkdir()
+            final, report = out / "成片.mp4", out / "质检报告.md"
+            clip = root / "04_切片视频/shot_01.mp4"
+            clip.parent.mkdir()
+            for p in (clip, final, report):
+                p.write_bytes(p.name.encode())
+            save(out / "delivery.json", {
+                "file": final.name, "sha256": file_sha256(final), "verdict": "PASS",
+                "report_sha": file_sha256(report),
+                "dependencies": {clip.relative_to(root).as_posix(): file_sha256(clip)},
+            })
+        save(gates.receipt(self.cam, "pilot"), {"digest": gates.digest(self.cam, "pilot")})
+        complete = self.snapshot()
+        for missing in (final, clip):
+            with self.subTest(missing=missing.name):
+                missing.unlink()
+                before = self.snapshot()
+                status = execute("status")
+                self.assertIsNone(status["approval_due"])
+                self.assertEqual(status["waiting"], "verify_media")
+                self.assertEqual(status["delivered"], 1)
+                self.assertIn("核对媒体", orchestrator.status_text(status))
+                self.assertEqual(status["episodes"][1]["next_actions"], ["verify_media"])
+                self.assertEqual(batch.prepare(self.cam, True)["waiting"], "verify_media")
+                self.assertEqual(execute("batch", "--batch", "1"), {"exit_code": 6, "waiting": "verify_media"})
+                with self.assertRaisesRegex(ValueError, "缺少媒体"):
+                    gates.digest(self.cam, "pilot")
+                with patch("orchestrator.advance") as advance, patch("production_guard.gpu") as gpu:
+                    result = execute("resume")
+                    self.assertEqual(result["exit_code"], 6)
+                    self.assertEqual(result["episodes"], {
+                        "ep_01": {"ready": "delivered"}, "ep_05": {"waiting": "verify_media"},
+                    })
+                    direct = execute("run", "--episodes", "ep_05", "--stage", "compile")
+                    self.assertEqual(direct["episodes"]["ep_05"], {"waiting": "verify_media"})
+                    advance.assert_not_called()
+                    gpu.assert_not_called()
+                self.assertEqual(self.snapshot(), before)
+                missing.write_bytes(complete[missing])
+                self.assertEqual(batch.prepare(self.cam)["waiting"], "create_batch")
+                self.assertEqual(self.snapshot(), complete)
+
     def test_cross_volume_preview_with_absolute_store_ref(self):
         with patch("store_locator.os.path.relpath", side_effect=ValueError("different drives")):
             self.assertEqual(batch.prepare(self.cam)["waiting"], "approve_pilot")
@@ -132,6 +185,39 @@ class PrepareBatch(unittest.TestCase):
         before = self.snapshot()
         self.assertEqual(batch.prepare(self.cam, True)["written"], [])
         self.assertEqual(self.snapshot(), before)
+
+    def test_preview_compiles_production_revision_but_apply_never_replaces_it(self):
+        self.create_batch()
+        batch.prepare(self.cam, True)
+        path = self.paths["ep_02"]
+        ep = read(path)
+        ep["shots"] = ep["shots"][:3]
+        save(path, ep)
+        before = self.snapshot()
+        row = batch.prepare(self.cam)["episodes"][0]
+        self.assertEqual((row["status"], row["shots"]), ("local_revision", 3))
+        with self.assertRaisesRegex(ValueError, "已有不同剧本"):
+            batch.prepare(self.cam, True)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_second_batch_parallel_compile(self):
+        before = self.snapshot()
+        preview = batch.prepare(self.cam, True, batch=2)
+        self.assertEqual(preview["waiting"], "approve_pilot")
+        self.assertEqual([r["shots"] for r in preview["episodes"]], [4, 4, 5, 4])
+        self.assertEqual(before, self.snapshot())
+        self.allow_pilots()
+        args = aiv.parser().parse_args(["batch", str(self.cam), "--batch", "2"])
+        self.assertEqual(aiv.dispatch(args)["exit_code"], 0)
+        self.assertEqual(batch.prepare(self.cam, True, batch=2)["written"],
+                         ["ep_07", "ep_08", "ep_09", "ep_10"])
+        args = aiv.parser().parse_args(["run", str(self.cam), "--batch", "2",
+                                        "--stage", "compile", "--jobs", "4"])
+        result = aiv.dispatch(args)
+        self.assertEqual(result["exit_code"], 0, result)
+        for row in result["episodes"].values():
+            self.assertEqual(row["duration"]["status"], "ok")
+        self.assertFalse(self.paths["ep_02"].exists())
 
     def test_last_conflict_leaves_all_four_untouched(self):
         self.create_batch()

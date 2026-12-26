@@ -48,6 +48,24 @@ def _fail(where: str, idx: int, msg: str) -> None:
     raise SystemExit(f"[compile] {where} overrides[{idx}]: {msg}")
 
 
+def validate_subtitle_timing(value, line_count: int | None = None) -> None:
+    """编译和直接读取旧项目 shots.json 时使用相同的校时规则。"""
+    spans = value.get("spans") if isinstance(value, dict) else None
+    if (not isinstance(spans, list) or not spans
+            or not isinstance(value.get("fast_sha"), str)
+            or not re.fullmatch("[0-9a-f]{64}", value["fast_sha"])):
+        raise ValueError("subtitle_timing 需要变速片 fast_sha 和逐句 spans")
+    if line_count is not None and len(spans) != line_count:
+        raise ValueError("subtitle_timing 必须逐句对应台词")
+    end = 0
+    for pair in spans:
+        if (not isinstance(pair, list) or len(pair) != 2
+                or not all(type(t) in (int, float) and math.isfinite(t) for t in pair)
+                or not end <= pair[0] < pair[1]):
+            raise ValueError("subtitle_timing 字幕区间应按时间排列且不重叠")
+        end = pair[1]
+
+
 def _check_value(where: str, idx: int, field: str, value) -> None:
     if field in ENGLISH_FIELDS:
         items = value if isinstance(value, list) else [value]
@@ -65,17 +83,10 @@ def _check_value(where: str, idx: int, field: str, value) -> None:
         except ValueError as exc:
             _fail(where, idx, str(exc))
     elif field == "subtitle_timing":
-        spans = value.get("spans") if isinstance(value, dict) else None
-        if (not isinstance(spans, list) or not spans
-                or not re.fullmatch("[0-9a-f]{64}", str(value.get("fast_sha", "")))):
-            _fail(where, idx, "subtitle_timing 需要变速片 fast_sha 和逐句 spans")
-        end = 0
-        for pair in spans:
-            if (not isinstance(pair, list) or len(pair) != 2
-                    or not all(type(t) in (int, float) and math.isfinite(t) for t in pair)
-                    or not end <= pair[0] < pair[1]):
-                _fail(where, idx, "字幕区间应按时间排列且不重叠")
-            end = pair[1]
+        try:
+            validate_subtitle_timing(value)
+        except ValueError as exc:
+            _fail(where, idx, str(exc))
     elif field == "denoise":
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 < value <= 1:
             _fail(where, idx, "denoise 必须是 (0, 1] 之间的数")

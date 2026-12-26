@@ -3,10 +3,15 @@
   "title": "小朋友自己选酸奶",
   "industry": "零售便利",
   "template": "storefront_progressive",
+  "core_idea": "孩子进门先认冷柜，自己找到常喝的酸奶，家长只负责跟上和结账。核心卖点是家庭顾客能快速找到的日常商品。",
   "hook": "孩子进门先认冷柜，家长只负责跟上",
   "plot_summary": "家长带孩子进店，孩子自己找到常喝的酸奶。店员蹲下来确认口味，家长在旁边完成结账。",
   "selling_point_kind": "product_feature",
+  "selling_point": "家庭顾客能快速找到日常商品。孩子可以自己选到熟悉的东西，家长完成结账后离开。",
   "selling_point_hint": "家庭顾客能快速找到的日常商品",
+  "scene_desc": "从入口到冷柜，再到收银台和门口。冷柜、柜门和结账动作要清楚。儿童出镜需授权。",
+  "dialogue_desc": "豆妈先提醒拿了就走，小豆自己确认就是这个。结账后豆妈说好，回家喝。",
+  "lines_desc": "拿了就走，别的不买：家长先催促。就是这个：孩子自己选到。好，回家喝：家长放下催促，完成日常购买。",
   "audience": "带孩子的家长",
   "structure": "孩子带路，家长收尾",
   "relationship": "家长与孩子",
@@ -28,14 +33,16 @@
       "name": "小豆",
       "role": "自己选酸奶的孩子",
       "personality": "目标明确",
-      "speech": "句子短"
+      "speech": "句子短",
+      "description": "自己选酸奶的孩子小豆目标明确，句子短，进门就走向冷柜。"
     },
     {
       "id": "B",
       "name": "豆妈",
       "role": "跟上的家长",
       "personality": "先催后放",
-      "speech": "轻声提醒"
+      "speech": "轻声提醒",
+      "description": "跟上的家长豆妈先催后放，轻声提醒，最后把袋子换到自己手里。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "进门认路",
       "scene": "入口到冷柜",
+      "scene_desc": "入口到冷柜，小豆径直走向冷柜，豆妈跟上。",
       "shot_type": "中景",
       "camera": "跟随",
       "action": "小豆径直走向冷柜，豆妈跟上",
@@ -56,12 +64,14 @@
           "拿了就走，别的不买",
           "reminding"
         ]
-      ]
+      ],
+      "line_desc": "豆妈说拿了就走，别的不买，先立下购买边界。"
     },
     {
       "id": "shot_02",
       "purpose": "自己选到",
       "scene": "冷柜前",
+      "scene_desc": "冷柜前近景，小豆拉开柜门，拿出一瓶酸奶，包装文字不可辨认。",
       "shot_type": "近景",
       "camera": "固定",
       "action": "小豆拉开柜门，拿出一瓶酸奶",
@@ -75,12 +85,14 @@
           "就是这个",
           "sure"
         ]
-      ]
+      ],
+      "line_desc": "小豆说就是这个，孩子自己完成选择。"
     },
     {
       "id": "shot_03",
       "purpose": "结账出门",
       "scene": "收银台到门口",
+      "scene_desc": "收银台到门口，豆妈结账，把袋子换到自己手里。",
       "shot_type": "中景",
       "camera": "跟随",
       "action": "豆妈结账，把袋子换到自己手里",
@@ -94,7 +106,8 @@
           "好，回家喝",
           "warm"
         ]
-      ]
+      ],
+      "line_desc": "豆妈说好，回家喝，催促变成放心。"
     }
   ],
   "scene_needs": [
@@ -104,6 +117,6 @@
   ],
   "adapt_notes": "儿童出镜需符合拍摄授权。商品换成该店真实在售品。",
   "dialogue_preview": "拿了就走，别的不买 / 就是这个",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

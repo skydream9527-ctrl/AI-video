@@ -1,0 +1,182 @@
+{
+  "title": "蓝色天花板下面",
+  "primary_selling_point": "sp_08",
+  "pacing_preset": "comedy_fast",
+  "edit_style": "comedy",
+  "cast_ids": [
+    "alien_guest",
+    "regular_guest"
+  ],
+  "motivation": "研究地球设施",
+  "conflict": "离谱误读",
+  "emotion": "一本正经→被纠正→自得",
+  "schema": "ai-video-episode/v2",
+  "episode_id": "ep_08",
+  "planned_duration": 30,
+  "narrative_template": "ip_series",
+  "fit_duration": true,
+  "hook": "阿星凑近柜门，小声问去几号星球。",
+  "plot_summary": "阿星以为更衣柜是传送舱。老周纠正用途，又把过期的担心引回团购页。蓝色天花切到蓝色池面，阿星发现自己是走过来的。",
+  "cta": "认清更衣区，团购券使用规则以购买页面为准。",
+  "style_override": "Live-action vertical 9:16 footage, realistic proportions, natural skin and fabric textures, restrained contrast and practical indoor lighting. Keep the original room geometry and materials.",
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "报站",
+      "purpose": "阿星把耳朵偏向柜门，用动作先交代误会。",
+      "photo": "photo_08",
+      "point": "sp_08",
+      "mode": "comfy_i2i",
+      "cast": [
+        "alien_guest"
+      ],
+      "scene": "A bank of closed wooden lockers beneath a cool blue ceiling strip, with warm recessed light at floor level.",
+      "shot_type": "close profile",
+      "composition": "A-Xing leans one ear toward the closed wooden door, with the blue ceiling above",
+      "action": "A-Xing leans one ear toward the closed wooden door, with the blue ceiling above",
+      "gaze": "He studies the vertical seam at frame right",
+      "camera": "Small sideways push",
+      "say": [
+        [
+          "alien_guest",
+          "这柜子通哪儿？",
+          "curious"
+        ],
+        [
+          "alien_guest",
+          "能传送到浴池吗？",
+          "hopeful"
+        ]
+      ],
+      "h3_action": "A-Xing leans closer. {1} A faint latch clicks. He lifts his eyebrows. {2} He waits with his head tilted.",
+      "ambience": "A soft locker latch click and distant ventilation hum",
+      "transition": "Cut on the click",
+      "difficulty": "medium",
+      "cast_positions": {
+        "alien_guest": "left of center, standing in front of the locker doors, a young Chinese man with short black hair, warm natural skin, two short silver antennae and a closed light grey cotton bathrobe"
+      },
+      "ref_crop": {
+        "x": 0.01,
+        "y": 0.27,
+        "w": 0.39,
+        "h": 0.32
+      }
+    },
+    {
+      "id": "shot_02",
+      "title": "只送衣服",
+      "purpose": "用老周的短回答解释更衣柜，再让视线指向洗漱区。",
+      "photo": "photo_08",
+      "point": "sp_08",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "scene": "A bank of closed wooden lockers beneath a cool blue ceiling strip, with warm recessed light at floor level.",
+      "shot_type": "medium shot",
+      "composition": "Lao Zhou stands beside a row of wooden lockers with arms relaxed",
+      "action": "Lao Zhou stands beside a row of wooden lockers with arms relaxed",
+      "gaze": "He glances left then down at the counter",
+      "camera": "Steady eye level",
+      "say": [
+        [
+          "regular_guest",
+          "只通你的衣服。",
+          "dry"
+        ],
+        [
+          "regular_guest",
+          "洗漱台在这边。",
+          "helpful"
+        ]
+      ],
+      "h3_action": "Lao Zhou turns left. {1} His eyes drop toward the counter. {2} He nods once and holds.",
+      "ambience": "A soft locker latch click and distant ventilation hum",
+      "transition": "Cut down to the counter",
+      "difficulty": "medium",
+      "cast_positions": {
+        "regular_guest": "right of center, standing in front of the locker doors, a middle-aged Chinese man with a neat dark hairline and a closed light grey cotton bathrobe"
+      },
+      "ref_crop": {
+        "x": 0.55,
+        "y": 0.28,
+        "w": 0.44,
+        "h": 0.33
+      }
+    },
+    {
+      "id": "shot_03",
+      "title": "时间也能存吗",
+      "purpose": "从柜子储物转到券的期限，保留台面，避开镜面人影。",
+      "photo": "photo_08",
+      "point": "sp_08",
+      "mode": "comfy_i2i",
+      "cast": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "scene": "A bank of closed wooden lockers beneath a cool blue ceiling strip, with warm recessed light at floor level.",
+      "shot_type": "medium two-shot",
+      "composition": "The guests stand apart behind a long pale wash counter under the blue ceiling",
+      "action": "The guests stand apart behind a long pale wash counter under the blue ceiling",
+      "gaze": "A-Xing looks right and Lao Zhou looks toward him",
+      "camera": "Fixed waist height",
+      "say": [
+        [
+          "alien_guest",
+          "那券放过期了呢？",
+          "worried"
+        ],
+        [
+          "regular_guest",
+          "过期不怕，先看券上规则。",
+          "reassuring"
+        ]
+      ],
+      "h3_action": "A-Xing looks at Lao Zhou. {1} He closes his mouth. Lao Zhou gives a small reassuring nod. {2} The camera settles on the cool blue ceiling strip.",
+      "ambience": "A soft locker latch click and distant ventilation hum",
+      "transition": "Match the blue ceiling to blue water",
+      "difficulty": "medium",
+      "cast_positions": {
+        "alien_guest": "left of center, standing in front of the locker doors, a young Chinese man with short black hair, warm natural skin, two short silver antennae and a closed light grey cotton bathrobe",
+        "regular_guest": "right of center, standing in front of the locker doors, a middle-aged Chinese man with a neat dark hairline and a closed light grey cotton bathrobe"
+      }
+    },
+    {
+      "id": "shot_04",
+      "title": "传送成功",
+      "purpose": "回扣柜门梗，池边只保留一个人。",
+      "photo": "photo_02",
+      "point": "sp_04",
+      "mode": "comfy_i2i",
+      "cast": [
+        "alien_guest"
+      ],
+      "scene": "A blue mosaic indoor pool with a broad grey granite rim, a dry stone walkway and round lights reflected on the water.",
+      "shot_type": "medium close-up",
+      "composition": "A-Xing stands on dry stone above a band of blue water",
+      "action": "A-Xing stands on dry stone above a band of blue water",
+      "gaze": "His eyes drop to his feet then lift to the right",
+      "camera": "Gentle pull back",
+      "say": [
+        [
+          "alien_guest",
+          "还真到浴池了。",
+          "delighted"
+        ],
+        [
+          "alien_guest",
+          "原来得自己走！",
+          "amused"
+        ]
+      ],
+      "h3_action": "A-Xing looks down at the water. {1} He glances at his own feet. {2} He smiles as a small ripple crosses the pool.",
+      "ambience": "Soft water lapping with a faint room echo",
+      "transition": "Cut to the storefront",
+      "difficulty": "low",
+      "cast_positions": {
+        "alien_guest": "left of center, on the dry walkway beside the granite rim, a young Chinese man with short black hair, warm natural skin, two short silver antennae and a closed light grey cotton bathrobe"
+      }
+    }
+  ]
+}

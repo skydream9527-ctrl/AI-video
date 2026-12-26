@@ -3,10 +3,15 @@
   "title": "只坐一分钟",
   "industry": "餐饮咖啡",
   "template": "hook_first",
+  "core_idea": "用一句只坐一分钟的约定，拍出窗边座位如何把赶路的人留下来。核心卖点是适合短暂停留的座位与窗边环境。",
   "hook": "进门前说好只坐一分钟",
   "plot_summary": "原本催着走的人，坐到窗边后主动把离开时间往后推。同伴把杯子推回去，谁也没再提赶路。",
   "selling_point_kind": "product_feature",
+  "selling_point": "店里有适合短暂停留的座位与窗边环境。路过的人能坐下，把原本只停一下的计划改成再坐一会儿。",
   "selling_point_hint": "适合短暂停留的座位与窗边环境",
+  "scene_desc": "从店门口内侧走到靠窗座位。门口偏亮，窗边有自然光和可坐下的位置，两人从站着催促转到坐下停留。",
+  "dialogue_desc": "小林先限定停留时间，阿宁不争辩只让他坐下。坐下后小林自己改口，对话从催促转到愿意多留一会儿。",
+  "lines_desc": "就坐一分钟：抛出时间限制。你先坐：把催促换成邀请。那就再坐会儿：主角自己推翻开场约定。",
   "audience": "附近上班族",
   "structure": "前后反差",
   "relationship": "同事",
@@ -28,14 +33,16 @@
       "name": "小林",
       "role": "催着离开的同事",
       "personality": "急性子",
-      "speech": "短句催促"
+      "speech": "短句催促",
+      "description": "催着离开的同事小林，急性子，进门就看时间。坐下后才会承认可以再留一会儿。"
     },
     {
       "id": "B",
       "name": "阿宁",
       "role": "先坐下的同事",
       "personality": "慢热",
-      "speech": "轻声回应"
+      "speech": "轻声回应",
+      "description": "先坐下的同事阿宁慢热，轻声回应，不跟小林抢话，先把人让到座位上。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "抛出钩子",
       "scene": "店门口内侧",
+      "scene_desc": "店门口内侧偏亮，两人刚进门还站着，身后能看见通向座位的过道。",
       "shot_type": "中景",
       "camera": "轻推",
       "action": "小林抬手看时间，示意只停一下",
@@ -56,12 +64,14 @@
           "就坐一分钟",
           "playful"
         ]
-      ]
+      ],
+      "line_desc": "小林用玩笑口吻说就坐一分钟，先把停留时间说死。"
     },
     {
       "id": "shot_02",
       "purpose": "进入座位",
       "scene": "靠窗座位",
+      "scene_desc": "靠窗座位有自然光，阿宁坐下后肩线放松。",
       "shot_type": "近景",
       "camera": "固定",
       "action": "阿宁坐下，肩膀松下来",
@@ -75,12 +85,14 @@
           "你先坐",
           "calm"
         ]
-      ]
+      ],
+      "line_desc": "阿宁说你先坐，不接催促，只把人留在座位上。"
     },
     {
       "id": "shot_03",
       "purpose": "态度反转",
       "scene": "靠窗座位",
+      "scene_desc": "同一靠窗座位，小林把外套搭上椅背，不再看时间。",
       "shot_type": "中近景",
       "camera": "缓移",
       "action": "小林把外套搭上椅背，不再看时间",
@@ -94,7 +106,8 @@
           "那就再坐会儿",
           "relaxed"
         ]
-      ]
+      ],
+      "line_desc": "小林说那就再坐会儿，完成从催促到停留的反转。"
     }
   ],
   "scene_needs": [
@@ -103,6 +116,6 @@
   ],
   "adapt_notes": "窗景和座位必须来自该店实拍。不要补写价格和营业时间。",
   "dialogue_preview": "就坐一分钟 / 那就再坐会儿",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

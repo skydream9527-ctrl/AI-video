@@ -3,10 +3,15 @@
   "title": "加班后的第一口热汤",
   "industry": "餐饮咖啡",
   "template": "hook_first",
+  "core_idea": "加班结束的人进店时话很少，一碗热汤放下后才重新开口。核心卖点是下班后能吃到的热食或热汤。",
   "hook": "电脑合上之后，人只想喝一口热的",
   "plot_summary": "加班结束的人进店时话很少。一碗热汤放下，他才开始跟同伴说今天终于结束了。",
   "selling_point_kind": "product_feature",
+  "selling_point": "下班后能吃到热食或热汤。疲惫的人可以先坐下喝一口热的，再慢慢把一天收住。",
   "selling_point_hint": "下班后能吃到的热食或热汤",
+  "scene_desc": "店内靠墙座，热汤上桌时蒸汽升起，人物从沉默坐着到捧碗放松。",
+  "dialogue_desc": "小叶先说先喝口热的，老韩喝到后才说今天终于结束了。同伴不追问工作，只让他把明天的事放下。",
+  "lines_desc": "先喝口热的：同伴先照顾身体。今天终于结束了：热汤打开沉默。明天的事明天说：把加班后的夜晚交还给休息。",
   "audience": "加班后觅食的人",
   "structure": "沉默被热食打开",
   "relationship": "同事",
@@ -28,14 +33,16 @@
       "name": "老韩",
       "role": "刚加班结束的人",
       "personality": "话少",
-      "speech": "短句"
+      "speech": "短句",
+      "description": "刚加班结束的老韩话少，坐下时还没看菜单，热汤放下后才会开口。"
     },
     {
       "id": "B",
       "name": "小叶",
       "role": "一起离开的同事",
       "personality": "体贴",
-      "speech": "先点热的"
+      "speech": "先点热的",
+      "description": "一起离开的同事小叶体贴，先点热的，不追问今天发生了什么。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "人先坐下",
       "scene": "店内靠墙座",
+      "scene_desc": "店内靠墙座，老韩坐下，还没看菜单。",
       "shot_type": "中景",
       "camera": "固定",
       "action": "老韩坐下，还没看菜单",
@@ -56,12 +64,14 @@
           "先喝口热的",
           "soft"
         ]
-      ]
+      ],
+      "line_desc": "小叶说先喝口热的，先把人安顿下来。"
     },
     {
       "id": "shot_02",
       "purpose": "热汤上桌",
       "scene": "桌面近景",
+      "scene_desc": "桌面近景，热汤放下，蒸汽升起。",
       "shot_type": "近景",
       "camera": "缓推",
       "action": "热汤放下，蒸汽升起",
@@ -75,12 +85,14 @@
           "今天终于结束了",
           "tired"
         ]
-      ]
+      ],
+      "line_desc": "老韩说今天终于结束了，沉默被热食打开。"
     },
     {
       "id": "shot_03",
       "purpose": "人回过来",
       "scene": "双人座",
+      "scene_desc": "双人座，老韩捧碗，肩膀松下来。",
       "shot_type": "中近景",
       "camera": "轻移",
       "action": "老韩捧碗，肩膀松下来",
@@ -94,7 +106,8 @@
           "明天的事明天说",
           "warm"
         ]
-      ]
+      ],
+      "line_desc": "小叶说明天的事明天说，收在休息而不是继续加班。"
     }
   ],
   "scene_needs": [
@@ -103,6 +116,6 @@
   ],
   "adapt_notes": "菜品以该店实际供应为准。不要写未确认的夜宵时段。",
   "dialogue_preview": "先喝口热的 / 今天终于结束了",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

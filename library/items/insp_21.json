@@ -3,10 +3,15 @@
   "title": "男士理发不聊天也行",
   "industry": "美业美发",
   "template": "hook_first",
+  "core_idea": "不爱聊天的客人要求按平时那样、少说话，理发师用准确动作接住需求。核心卖点是按客人习惯沟通的理发服务。",
   "hook": "客人坐下就说：按我平时那样，少说话",
   "plot_summary": "不爱闲聊的客人遇到同样干脆的理发师。剪完后客人摸了摸后脑，难得主动说了一句正好。",
   "selling_point_kind": "product_feature",
+  "selling_point": "理发服务可以按客人习惯沟通。不爱闲聊的人也能被准确理解，剪完后自己确认正好。",
   "selling_point_hint": "按客人习惯沟通的理发服务",
+  "scene_desc": "理发椅、理发过程和镜前。推子、后脑长度和客人摸后脑的动作要清楚。",
+  "dialogue_desc": "老石先立规矩少说话，阿凯只确认后脑留多长。剪完后老石难得开口说正好。",
+  "lines_desc": "按平时那样，少说话：客人立下沟通方式。后脑留这么长：理发师用动作确认。正好：客人用最短的话认可结果。",
   "audience": "不爱在理发时聊天的客人",
   "structure": "需求被准确接住",
   "relationship": "顾客与理发师",
@@ -28,14 +33,16 @@
       "name": "老石",
       "role": "不爱聊天的客人",
       "personality": "干脆",
-      "speech": "句子极短"
+      "speech": "句子极短",
+      "description": "不爱聊天的客人老石干脆，句子极短，坐下就比划长度。他不需要闲聊，剪完后会自己对着镜子确认是否正好。"
     },
     {
       "id": "B",
       "name": "阿凯",
       "role": "理发师",
       "personality": "懂分寸",
-      "speech": "少问但问准"
+      "speech": "少问但问准",
+      "description": "理发师阿凯懂分寸，少问但问准，手上做事多于说话。他按客人比划的长度确认，不把安静理解成可以随便剪。"
     }
   ],
   "shots": [
@@ -43,6 +50,7 @@
       "id": "shot_01",
       "purpose": "先立规矩",
       "scene": "理发椅",
+      "scene_desc": "理发椅中近景，老石坐下，抬手比了比长度。",
       "shot_type": "中近景",
       "camera": "固定",
       "action": "老石坐下，抬手比了比长度",
@@ -56,12 +64,14 @@
           "按平时那样，少说话",
           "blunt"
         ]
-      ]
+      ],
+      "line_desc": "老石说按平时那样，少说话，先立沟通规矩。"
     },
     {
       "id": "shot_02",
       "purpose": "手上做事",
       "scene": "理发过程",
+      "scene_desc": "理发过程近景，阿凯点头，推子沿后脑走过。",
       "shot_type": "近景",
       "camera": "轻移",
       "action": "阿凯点头，推子沿后脑走过",
@@ -75,12 +85,14 @@
           "后脑留这么长",
           "calm"
         ]
-      ]
+      ],
+      "line_desc": "阿凯说后脑留这么长，用确认代替闲聊。"
     },
     {
       "id": "shot_03",
       "purpose": "难得开口",
       "scene": "镜前",
+      "scene_desc": "镜前，老石摸了摸后脑，点头。",
       "shot_type": "中景",
       "camera": "固定",
       "action": "老石摸了摸后脑，点头",
@@ -94,7 +106,8 @@
           "正好",
           "satisfied"
         ]
-      ]
+      ],
+      "line_desc": "老石说正好，难得开口认可结果。"
     }
   ],
   "scene_needs": [
@@ -103,6 +116,6 @@
   ],
   "adapt_notes": "按该店真实理发服务改写。不要编造会员折扣。",
   "dialogue_preview": "按平时那样，少说话 / 正好",
-  "schema": "ai-video-inspiration/v1",
+  "schema": "ai-video-inspiration/v2",
   "estimated_shots": 3
 }

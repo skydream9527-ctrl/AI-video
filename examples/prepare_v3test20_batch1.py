@@ -1,8 +1,9 @@
-"""在临时目录预演 v3test20 首批四集。仅 --apply 可填入已放行批次的空剧本。"""
+"""在临时目录预演 v3test20 第一批或第二批四集。仅 --apply 可填入已放行批次的空剧本。"""
 
 import argparse
 import json
 import sys
+from contextlib import ExitStack
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -15,11 +16,18 @@ from campaign import _resolve_episode_dir
 from campaign_common import _locate_store_dir
 from flow import TEMPLATES
 from orchestrator import read, save, scaffold, select
+from production_guard import episode
 from script_v2 import compile_ready
 from store_locator import write_project_file
 
 DRAFTS = HERE / "v3test20_batch1"
 IDEAS = {"ep_02": "idea_04", "ep_03": "idea_07", "ep_04": "idea_09", "ep_06": "idea_14"}
+BATCHES = {
+    1: (DRAFTS, IDEAS),
+    2: (HERE / "v3test20_batch2", {
+        "ep_07": "idea_16", "ep_08": "idea_19", "ep_09": "idea_20", "ep_10": "idea_23",
+    }),
+}
 IDENTITY = {"schema", "episode_id", "title", "primary_selling_point", "cast_ids",
             "narrative_template", "pacing_preset", "planned_duration", "edit_style"}
 EDITABLE = {"shots", "hook", "plot_summary", "motivation", "conflict", "emotion", "cta",
@@ -44,13 +52,14 @@ def check_empty(path):
         raise ValueError(f"目录中已有工作成果，请先核对 {p}")
 
 
-def preview(cam, tmp, item, confirmed):
+def preview(cam, tmp, item, confirmed, batch, apply):
+    drafts, ideas = BATCHES[batch]
     eid = item["id"]
-    draft = read(DRAFTS / f"{eid}.json")
+    draft = read(drafts / f"{eid}.json")
     source = scaffold(tmp, item) / "episode.json"
     base = read(source)
     fixed = IDENTITY | (draft.keys() - EDITABLE)
-    if item["idea_id"] != IDEAS[eid] or any(
+    if item["idea_id"] != ideas[eid] or any(
         k not in draft or k not in base or draft[k] != base[k] for k in fixed
     ):
         raise ValueError(f"{eid} 草案与当前企划的编号、角色、时长或版本不符")
@@ -79,7 +88,11 @@ def preview(cam, tmp, item, confirmed):
     elif current == target:
         status = "unchanged"
     elif any(current.get(k) != base.get(k) for k in EDITABLE):
-        raise ValueError(f"{eid} 已有不同剧本或人工修改，保留现场")
+        if apply or not current.get("shots"):
+            raise ValueError(f"{eid} 已有不同剧本或人工修改，保留现场")
+        # 生产中可能已增加字幕修补等 overrides。只读复测应编译实际版本。
+        status = "local_revision"
+        target = current
     else:
         check_empty(path)
         status = "ready"
@@ -93,14 +106,14 @@ def preview(cam, tmp, item, confirmed):
     return row, (path, current, target)
 
 
-def prepare(cam, apply=False):
+def prepare(cam, apply=False, batch=1):
     cam = cam.resolve()
     store = _locate_store_dir(cam)
     plan = read(cam / "campaign_plan.json")
     profile = read(store / "store_profile.json")
-    items = select(cam, 1, None)
+    items = select(cam, batch, None)
     if (profile["store_name"] != "顺风顺水休闲洗浴" or plan["campaign_id"] != "v3test20"
-            or [e["id"] for e in items] != list(IDEAS)
+            or [e["id"] for e in items] != list(BATCHES[batch][1])
             or [e["id"] for e in plan["episodes"] if e.get("pilot")] != ["ep_01", "ep_05"]):
         raise ValueError("请指定顺风顺水休闲洗浴 v3test20 的原企划")
     confirmed = {s["id"] for s in profile["selling_points"] if s.get("status") == "confirmed"}
@@ -116,40 +129,43 @@ def prepare(cam, apply=False):
     local = sys.platform == "win32" and store.drive == scratch.drive and scratch.is_dir()
     with TemporaryDirectory(dir=scratch if local else None) as work:
         tmp = Path(work).resolve()
-        write_project_file(tmp, store, "首批四条预演")
+        write_project_file(tmp, store, f"第{batch}批四条预演")
         save(tmp / "campaign_plan.json", plan)
         save(tmp / "brief.json", read(cam / "brief.json"))
         for item in items:
-            row, change = preview(cam, tmp, item, confirmed)
+            row, change = preview(cam, tmp, item, confirmed, batch, apply)
             rows.append(row)
             if row["status"] == "ready":
                 changes.append(change)
 
-    gate = gates.needed(cam, "pilot")
-    waiting = "approve_" + gate if gate else None
+    waiting = gates.waiting(cam, "pilot")
     if not waiting and any(row["status"] == "create_batch" for row in rows):
         waiting = "create_batch"
     written = []
     if apply and not waiting:
         # 四集全部校验完才写入。只写 episode.json，保留所有原始模板和建批记录。
-        for path, previous, _ in changes:
-            ownership.check(path.parent, required=bool(ownership.mount()))
-            check_empty(path)
-            if read(path) != previous:
-                raise ValueError(f"预演期间剧本已变更 {path}")
-        for path, _, target in changes:
-            save(path, target)
-            written.append(target["episode_id"])
+        with ExitStack() as locks:
+            for path, _, _ in changes:
+                locks.enter_context(episode(path.parent))
+            for path, previous, _ in changes:
+                ownership.check(path.parent, required=bool(ownership.mount()))
+                check_empty(path)
+                if read(path) != previous:
+                    raise ValueError(f"预演期间剧本已变更 {path}")
+            for path, _, target in changes:
+                save(path, target)
+                written.append(target["episode_id"])
     return {"waiting": waiting, "episodes": rows, "written": written}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("campaign", type=Path)
+    parser.add_argument("--batch", type=int, choices=sorted(BATCHES), default=1)
     parser.add_argument("--apply", action="store_true", help="填入四条已建好的空剧本")
     args = parser.parse_args()
     try:
-        report = prepare(args.campaign, args.apply)
+        report = prepare(args.campaign, args.apply, args.batch)
     except (OSError, ValueError, KeyError, TypeError, SystemExit) as exc:
         parser.error(str(exc))
     print(json.dumps(report, ensure_ascii=False, indent=2))

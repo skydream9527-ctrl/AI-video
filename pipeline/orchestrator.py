@@ -111,11 +111,6 @@ def advance(folder, item, a):
         return {"project": str(scaffold(folder, item))}
     if not (root / "episode.json").exists():
         return {"waiting": "create_batch"}
-    if a.cmd == "resume" and not a.shots:
-        from campaign import delivery_status
-
-        if delivery_status(root) == "delivered":
-            return {"ready": "delivered"}
     ep = read(root / "episode.json")
     if ep.get("episode_id") != item["id"] or ep.get(
         "primary_selling_point"
@@ -169,65 +164,45 @@ def execute_stage(root, folder, a):
 
 
 def run(folder, a):
-    from contextlib import nullcontext
-
     if a.cmd == "batch" and a.shots:
         raise ValueError("batch 按集创建目录，请用 run 或 resume 选择镜头")
     if a.cmd == "batch" and a.batch is None and not a.episodes:
         raise ValueError("创建项目须选择 --batch 0 或其他指定批次或集")
     import gates
 
-    gate = gates.needed(folder, "plan")
-    if gate:
-        return {"exit_code": 6, "waiting": "approve_" + gate}
+    waiting = gates.waiting(folder, "plan")
+    if waiting:
+        return {"exit_code": 6, "waiting": waiting}
     rows = select(folder, a.batch, a.episodes)
-    if any(not row.get("pilot") for row in rows) and gates.needed(folder, "pilot"):
-        if a.cmd == "batch" or a.batch is not None or a.episodes:
-            return {"exit_code": 6, "waiting": "approve_pilot"}
+    if any(not row.get("pilot") for row in rows) and (waiting := gates.waiting(folder, "pilot")):
+        if a.cmd == "batch" or a.batch is not None or a.episodes or (waiting == "verify_media" and a.cmd == "run"):
+            return {"exit_code": 6, "waiting": waiting}
         rows = [row for row in rows if row.get("pilot")]
-    results = {}
-    for item in rows:
-        root = _resolve_episode_dir(folder, item)
-        receipt = root / "production.json"
-        if (
-            a.cmd == "resume"
-            and a.failed
-            and (not receipt.exists() or not read(receipt).get("error"))
-        ):
-            continue
+    jobs = getattr(a, "jobs", 1)
+    if jobs > 1 and (a.cmd == "batch" or a.stage not in ("compile", "edit")):
+        raise ValueError("--jobs 大于 1 仅支持 compile 和 edit，单卡生成须串行")
+    if len({row["id"] for row in rows}) != len(rows):
+        raise ValueError("企划含重复集号，无法安全执行")
+
+    def worker(item):
+        from production_guard import episode
+
         try:
-            import ownership
+            root = _resolve_episode_dir(folder, item)
+            with episode(root):
+                return _run_episode(root, folder, item, a)
+        except (ValueError, KeyError, SystemExit, OSError, TypeError) as exc:
+            # 未取得独占锁或无法写回执时，只返回错误，不覆盖在途任务。
+            return {"error": str(exc), "action": "核对单集目录、在途任务和生产回执"}
 
-            if root.exists():
-                ownership.check(
-                    root, required=a.cmd != "batch" and bool(ownership.mount())
-                )
-        except (OSError, ValueError, KeyError) as exc:
-            results[item["id"]] = {"error": str(exc), "action": "核对机器认领记录"}
-            continue
-        try:
-            from production_guard import gpu
+    if jobs > 1 and len(rows) > 1:
+        from concurrent.futures import ThreadPoolExecutor
 
-            with (
-                gpu()
-                if a.cmd != "batch" and a.stage in ("firstframe", "video", "all")
-                else nullcontext()
-            ):
-                data = advance(folder, item, a)
-        except (
-            ValueError,
-            KeyError,
-            SystemExit,
-            OSError,
-            subprocess.SubprocessError,
-            TypeError,
-        ) as exc:
-            from production_guard import guidance
-
-            data = {"error": str(exc), "action": guidance(str(exc))}
-        results[item["id"]] = data
-        if root.is_dir():
-            save(receipt, {"stage": a.stage, **data})
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            outcomes = list(pool.map(worker, rows))
+    else:
+        outcomes = list(map(worker, rows))
+    results = {item["id"]: result for item, result in zip(rows, outcomes) if result is not None}
     code = (
         5
         if any("error" in r for r in results.values())
@@ -236,6 +211,58 @@ def run(folder, a):
         else 0
     )
     return {"episodes": results, "exit_code": code}
+
+
+def _run_episode(root, folder, item, a):
+    from contextlib import nullcontext
+
+    receipt = root / "production.json"
+    if (
+        a.cmd == "resume"
+        and a.failed
+        and (not receipt.exists() or not read(receipt).get("error"))
+    ):
+        return None
+    try:
+        import ownership
+
+        if root.exists():
+            ownership.check(
+                root, required=a.cmd != "batch" and bool(ownership.mount())
+            )
+    except (OSError, ValueError, KeyError) as exc:
+        return {"error": str(exc), "action": "核对机器认领记录"}
+    try:
+        from production_guard import gpu
+        from campaign import delivery_status
+
+        # Git 副本缺片时先核对媒体。已交付的集也应保留原生产记录。
+        if a.cmd in ("resume", "run") and not a.shots and (root / "07_交付/delivery.json").is_file():
+            delivery = delivery_status(root)
+            if delivery == "media_missing":
+                return {"waiting": "verify_media"}
+            if delivery == "delivered" and a.cmd == "resume":
+                return {"ready": "delivered"}
+        with (
+            gpu()
+            if a.cmd != "batch" and a.stage in ("firstframe", "video", "all")
+            else nullcontext()
+        ):
+            data = advance(folder, item, a)
+    except (
+        ValueError,
+        KeyError,
+        SystemExit,
+        OSError,
+        subprocess.SubprocessError,
+        TypeError,
+    ) as exc:
+        from production_guard import guidance
+
+        data = {"error": str(exc), "action": guidance(str(exc))}
+    if root.is_dir():
+        save(receipt, {"stage": a.stage, **data})
+    return data
 
 
 def status(folder):
@@ -247,7 +274,7 @@ def status(folder):
 
     rows = campaign_status(folder / "campaign_plan.json")
     cfg = read(folder / "brief.json") if (folder / "brief.json").is_file() else {}
-    gate = gates.needed(folder, "pilot") if cfg else None
+    waiting = gates.waiting(folder, "pilot") if cfg else None
     legacy_attempts = {}
     if not cfg:
         from production_stats import summarize
@@ -304,8 +331,8 @@ def status(folder):
         elif (r.get("reports_only") or r["delivery"] in ("media_missing", "legacy_report")
               or (r["delivery"] == "stale" and not (r.get("visual_failed") or r.get("visual_pending")))):
             action = "verify_media"
-        elif gate and (gate != "pilot" or not r["pilot"]):
-            action = "approve_" + gate
+        elif waiting and (waiting in ("approve_store", "approve_plan") or not r["pilot"]):
+            action = waiting
         elif not r["episode_json"]:
             action = "batch"
         elif r.get("visual_failed") and not (jy and jy["next"] == "poll"):
@@ -340,9 +367,14 @@ def status(folder):
             action = "video"
         else:
             action = "edit"
+        if action == "verify_media" and receipt.get("error") and not r["delivered"]:
+            # 媒体缺失仍优先处理，不能掩盖生产机上已记录的失败。
+            r["error"] = receipt["error"]
+            r["error_stage"] = receipt.get("stage")
         r["next_actions"] = [action]
     return {
-        "approval_due": gate,
+        "approval_due": waiting.removeprefix("approve_") if waiting and waiting.startswith("approve_") else None,
+        "waiting": waiting,
         "budget": cfg.get("campaign_budget"),
         "total": len(rows),
         "delivered": sum(r["delivered"] for r in rows),
@@ -354,8 +386,9 @@ def status(folder):
 
 
 def status_text(report):
+    gate = "试片待恢复并核对媒体" if report.get("waiting") == "verify_media" else f"待审批 {report['approval_due'] or '无'}"
     head = [
-        f"交付 {report['delivered']}/{report['total']}　镜头 {report['shots']}　尝试 {report['attempts']}/{report['budget'] or '未设'}　异常 {report['errors']}　待审批 {report['approval_due'] or '无'}",
+        f"交付 {report['delivered']}/{report['total']}　镜头 {report['shots']}　尝试 {report['attempts']}/{report['budget'] or '未设'}　异常 {report['errors']}　{gate}",
         "批次　集号　首帧　原速听写　变速听写　画面　交付状态　下一步　轮号　任务　失败镜头",
     ]
     for r in report["episodes"]:
@@ -377,6 +410,8 @@ def status_text(report):
                 ]
             )
         )
+        if r.get("error"):
+            head.append(f"  {r.get('error_stage') or '生产'} 异常　{r['error']}")
         if r.get("visual_pending"):
             head.append("  待看画面　" + "、".join(r["visual_pending"]))
         for sid, reason in r.get("visual_failed", {}).items():

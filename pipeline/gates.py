@@ -10,7 +10,9 @@ from store_review import review_store
 ORDER = ("store", "plan", "pilot")
 
 
-def digest(root, gate):
+def _fingerprint(root, gate):
+    """缺少 Git 忽略的 MP4 时仍可对照原审批版本，但不能据此放行。"""
+    missing = []
     store = _locate_store_dir(root)
     parts = [store / "store_profile.json"]
     source = read(parts[0])
@@ -26,10 +28,20 @@ def digest(root, gate):
         for row in read(root / "campaign_plan.json")["episodes"]:
             if row.get("pilot"):
                 ep = _resolve_episode_dir(root, row)
-                if delivery_status(ep) != "delivered":
+                status = delivery_status(ep)
+                if status == "media_missing":
+                    missing.append(row["id"])
+                elif status != "delivered":
                     raise ValueError(f"{row['id']} 试片未验收交付")
                 parts.extend([ep / "episode.json", ep / "07_交付/delivery.json"])
-    return text_sha(*(file_sha256(p) for p in parts))
+    return text_sha(*(file_sha256(p) for p in parts)), missing
+
+
+def digest(root, gate):
+    value, missing = _fingerprint(root, gate)
+    if missing:
+        raise ValueError(f"{'、'.join(missing)} 试片缺少媒体，请先恢复并核对交付文件")
+    return value
 
 
 def receipt(root, gate):
@@ -38,15 +50,28 @@ def receipt(root, gate):
     )
 
 
-def needed(root, gate):
+def waiting(root, gate):
+    """返回下一步操作。原审批仍对应当前版本但缺片时先恢复媒体，禁止重签和建批。"""
     for name in ORDER[: ORDER.index(gate) + 1]:
         path = receipt(root, name)
         try:
-            if not path.exists() or read(path)["digest"] != digest(root, name):
-                return name
+            recorded = read(path)["digest"]
+            current, missing = _fingerprint(root, name)
+            if recorded != current:
+                return "approve_" + name
+            if missing:
+                return "verify_media"
         except (ValueError, OSError, KeyError, SystemExit):
-            return name
+            return "approve_" + name
     return None
+
+
+def needed(root, gate):
+    """兼容按审批阶段判断是否放行的调用方，媒体未核实也要阻止通过试片关。"""
+    action = waiting(root, gate)
+    if action == "verify_media":
+        return "pilot"
+    return action.removeprefix("approve_") if action else None
 
 
 def approve(root, gate, note):

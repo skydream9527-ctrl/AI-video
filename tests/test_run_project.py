@@ -190,6 +190,52 @@ class RunProjectIsolationTest(unittest.TestCase):
         shot["motion_prompt"] = "m"
         blocked()
 
+    def test_reviewed_timing_protects_clips_but_allows_rechecking_asr(self):
+        self._run("initial")
+        self.workflows.reset_mock()
+        self.speed.reset_mock()
+        root = self.state_path.parent
+        clip = root / "04_切片视频/shot_02.mp4"
+        fast = root / "04_切片视频/fast/fast_02.mp4"
+        qa = root / "03_分镜/qa/fast_02.asr.json"
+        digest = state.file_sha256(fast)
+        data = json.loads(self.original)
+        timing = {"fast_sha": digest, "spans": [[0.25, 1.75]]}
+        data["shots"][1]["subtitle_timing"] = timing
+
+        def resume(force=False):
+            self.shots_path.write_text(json.dumps(data))
+            with redirect_stdout(io.StringIO()):
+                bridge._run_project_impl(self.shots_path, None, 60, False, ["shot_02"], force, 1,
+                                         "small", "cpu", True, mock.Mock())
+
+        def blocked(force=False):
+            before = self.state_path.read_bytes()
+            with self.assertRaisesRegex(bridge.PartialFailure, "subtitle_timing"):
+                resume(force)
+            self.assertEqual(self.state_path.read_bytes(), before)
+
+        resume()
+        qa.unlink()
+        resume()
+        self.assertEqual(json.loads(qa.read_text())["clip_sha"], digest)
+        blocked(force=True)
+        timing["fast_sha"] = "a" * 64
+        blocked()
+        timing["fast_sha"] = digest
+        data["speedup"]["factor"] = 1.25
+        blocked()
+        data["speedup"]["factor"] = 1.5
+        saved = fast.rename(fast.with_suffix(".saved"))
+        blocked()
+        self.assertFalse(fast.exists())
+        saved.rename(fast)
+        clip.unlink()
+        blocked()
+        self.assertEqual(state.file_sha256(fast), digest)
+        self.workflows.assert_not_called()
+        self.speed.assert_not_called()
+
     def test_review_hint_applies_to_the_whole_episode_even_on_a_single_shot_rerun(self):
         self._run("initial")
         campaign = Path(self.tmp.name)

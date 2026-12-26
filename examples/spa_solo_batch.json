@@ -1,0 +1,296 @@
+{
+  "schema": "ai-video-inspiration-batch/v1",
+  "source": "Codex",
+  "batch_id": "spa_solo_20261226_01",
+  "items": [
+    {
+      "schema": "ai-video-inspiration/v2",
+      "title": "哪一盏灯会游泳",
+      "industry": "洗浴SPA",
+      "template": "hook_first",
+      "core_idea": "从水面上一盏晃动的灯开始猜谜，通过一次上下反打交代蓝色浴池和顶灯的空间关系。",
+      "hook": "圆形亮斑突然分成两半，又拼回一个圆。",
+      "plot_summary": "镜头只拍水光。摄影爱好者抬头找灯，低头时水纹把一盏灯变成了三盏，观众看见谜底。",
+      "selling_point_kind": "product_feature",
+      "selling_point": "蓝色马赛克浴池的水面能映出顶灯，水纹和固定灯具在同一空间形成对照。",
+      "selling_point_hint": "蓝色浴池",
+      "scene_desc": "蓝色水面占满竖画幅，光斑随水波拉长。小卢站在干燥石材走道，头顶圆灯虚化。石沿划过画面下方，整池倒影显现。",
+      "dialogue_desc": "只留一句自问，把回答留给池边全景。",
+      "lines_desc": "留白，让观众先认出游动的亮点。这灯怎么还会游泳？，把视线从顶灯带向水面。留白，让水波给出答案。",
+      "audience": "爱拍光影的下班族",
+      "structure": "局部谜面与全景揭晓",
+      "relationship": "独处",
+      "emotion": "困惑到恍然大悟",
+      "ending": "镜头从一处亮斑拉开到整池水光",
+      "difficulty": "低",
+      "duration": 27,
+      "estimated_shots": 3,
+      "pacing_preset": "vlog_standard",
+      "edit_style": "ambient",
+      "tags": [
+        "蓝色浴池",
+        "倒影",
+        "猜谜"
+      ],
+      "cast": [
+        {
+          "id": "A",
+          "name": "小卢",
+          "role": "爱拍光影的下班族",
+          "personality": "好奇，观察仔细",
+          "speech": "一句短问",
+          "description": "穿系好腰带的浅灰浴袍，短卷发，习惯先眯眼再抬眉。"
+        }
+      ],
+      "shots": [
+        {
+          "id": "shot_01",
+          "purpose": "视觉谜面",
+          "scene": "池面反光",
+          "scene_desc": "蓝色水面占满竖画幅，光斑随水波拉长。",
+          "shot_type": "特写",
+          "camera": "固定",
+          "action": "圆形亮斑被水纹分开",
+          "cast": [],
+          "say": [],
+          "line_desc": "让观众先认出游动的亮点"
+        },
+        {
+          "id": "shot_02",
+          "purpose": "引出谜底",
+          "scene": "干燥池沿",
+          "scene_desc": "小卢站在干燥石材走道，头顶圆灯虚化。",
+          "shot_type": "胸像",
+          "camera": "平视固定",
+          "action": "小卢抬眼找灯，随即低头",
+          "cast": [
+            "A"
+          ],
+          "say": [
+            [
+              "A",
+              "这灯怎么还会游泳？"
+            ]
+          ],
+          "line_desc": "把视线从顶灯带向水面"
+        },
+        {
+          "id": "shot_03",
+          "purpose": "交代实景",
+          "scene": "蓝色马赛克浴池全景",
+          "scene_desc": "石沿划过画面下方，整池倒影显现。",
+          "shot_type": "全景",
+          "camera": "缓退",
+          "action": "镜头从一处亮斑拉开到整池水光",
+          "cast": [],
+          "say": [],
+          "line_desc": "让水波给出答案"
+        }
+      ],
+      "scene_needs": [
+        "池面反光",
+        "干燥池沿",
+        "蓝色马赛克浴池全景"
+      ],
+      "adapt_notes": "核对真实灯位和水面反光。若没有可见倒影就弃用此稿。人物只在干区，不在浴区展示拍摄设备。",
+      "dialogue_preview": "这灯怎么还会游泳？"
+    },
+    {
+      "schema": "ai-video-inspiration/v2",
+      "title": "别给毛巾开会",
+      "industry": "洗浴SPA",
+      "template": "ambient_showcase",
+      "core_idea": "一个还没切换下班状态的人，差点给休息厅排排躺床开起晨会。",
+      "hook": "来客清清嗓子，郑重说了句各位。",
+      "plot_summary": "领班本来想宣布散会，反打发现听众是一排空床上的方毛巾。他压低音量，给自己放了个假。",
+      "selling_point_kind": "product_feature",
+      "selling_point": "休息厅成排的躺床、靠枕和叠放的毛巾适合用轴线反打交代布局。",
+      "selling_point_hint": "休息厅躺床",
+      "scene_desc": "阿成在床边坐得笔直，身后只有素色墙面。白床排成一列，床尾各有一叠方毛巾。同一张白床的深色靠枕在肩后露出。",
+      "dialogue_desc": "开头用会议口吻制造听众预期，反打留白，收尾改成小声自言自语。",
+      "lines_desc": "各位，今天最后一件事。，留下一个没交代的任务。留白，让整齐的毛巾充当听众。散会。我也下班了。，用音量变化收尾。",
+      "audience": "刚带完班的门店领班",
+      "structure": "正反打揭示假想听众",
+      "relationship": "独处",
+      "emotion": "严肃到自嘲",
+      "ending": "阿成压低声音，慢慢靠下去",
+      "difficulty": "低",
+      "duration": 27,
+      "estimated_shots": 3,
+      "pacing_preset": "vlog_standard",
+      "edit_style": "comedy",
+      "tags": [
+        "休息厅躺床",
+        "职场",
+        "反打"
+      ],
+      "cast": [
+        {
+          "id": "A",
+          "name": "阿成",
+          "role": "刚带完班的门店领班",
+          "personality": "有职业惯性，爱自嘲",
+          "speech": "先正式后耳语",
+          "description": "三十多岁，寸头，穿深灰色长袖家居服，说话前总习惯挺直背。"
+        }
+      ],
+      "shots": [
+        {
+          "id": "shot_01",
+          "purpose": "制造听众预期",
+          "scene": "休息厅一侧",
+          "scene_desc": "阿成在床边坐得笔直，身后只有素色墙面。",
+          "shot_type": "近景",
+          "camera": "固定",
+          "action": "阿成清清嗓子，抬头正襟危坐",
+          "cast": [
+            "A"
+          ],
+          "say": [
+            [
+              "A",
+              "各位，今天最后一件事。"
+            ]
+          ],
+          "line_desc": "留下一个没交代的任务"
+        },
+        {
+          "id": "shot_02",
+          "purpose": "无声反打",
+          "scene": "空躺床与毛巾",
+          "scene_desc": "白床排成一列，床尾各有一叠方毛巾。",
+          "shot_type": "中远景",
+          "camera": "侧移",
+          "action": "画面沿床尾的毛巾轻移",
+          "cast": [],
+          "say": [],
+          "line_desc": "让整齐的毛巾充当听众"
+        },
+        {
+          "id": "shot_03",
+          "purpose": "收回开会的架势",
+          "scene": "休息厅一侧",
+          "scene_desc": "同一张白床的深色靠枕在肩后露出。",
+          "shot_type": "中景",
+          "camera": "轻推",
+          "action": "阿成压低声音，慢慢靠下去",
+          "cast": [
+            "A"
+          ],
+          "say": [
+            [
+              "A",
+              "散会。我也下班了。"
+            ]
+          ],
+          "line_desc": "用音量变化收尾"
+        }
+      ],
+      "scene_needs": [
+        "休息厅一侧",
+        "空躺床与毛巾"
+      ],
+      "adapt_notes": "只拍空置的休息厅，确认卧具布局，裁去投影和屏幕。不得暗示包场或保证安静。",
+      "dialogue_preview": "各位，今天最后一件事。 / 散会。我也下班了。"
+    },
+    {
+      "schema": "ai-video-inspiration/v2",
+      "title": "寄存一声叮",
+      "industry": "洗浴SPA",
+      "template": "hook_first",
+      "core_idea": "让储物柜关门声接住主人公脑海里最后一声消息提醒。",
+      "hook": "主人公已经换好衣服，听见叮的一声还下意识去找口袋。",
+      "plot_summary": "习惯秒回消息的小程摸了个空。柜门轻响，下一镜同样的声音来自一滴水，他终于没再低头。",
+      "selling_point_kind": "product_feature",
+      "selling_point": "从储物柜到水池的两个环境细节，用相似的声音连接更衣与入浴准备。",
+      "selling_point_hint": "更衣柜",
+      "scene_desc": "暖色柜门作背景，小程低头看了眼衣襟。竖向木纹里有一枚暗色柜锁。蓝色池水在小程身后，石沿把人与水隔开。",
+      "dialogue_desc": "第一句把观众引向消息声，最后改成明天再回。中间靠柜锁声完成转折。",
+      "lines_desc": "又找我？，制造对提示音的误会。留白，保留清晰的关门轻响。明天再回。，把下班变成主角的决定。",
+      "audience": "消息不断的通勤族",
+      "structure": "声音匹配转场",
+      "relationship": "独处",
+      "emotion": "条件反射到主动停下",
+      "ending": "水滴轻响，小程这一次抬起头，肩膀放松",
+      "difficulty": "低",
+      "duration": 27,
+      "estimated_shots": 3,
+      "pacing_preset": "vlog_standard",
+      "edit_style": "vlog",
+      "tags": [
+        "更衣柜",
+        "水滴",
+        "声音转场"
+      ],
+      "cast": [
+        {
+          "id": "A",
+          "name": "小程",
+          "role": "消息不断的通勤族",
+          "personality": "反应快，有点分心",
+          "speech": "短促自问后轻声收尾",
+          "description": "成年男子，利落短发，浅灰长袖浴袍系好，双手自然下垂，常下意识看向口袋。"
+        }
+      ],
+      "shots": [
+        {
+          "id": "shot_01",
+          "purpose": "误以为消息到了",
+          "scene": "木质更衣柜",
+          "scene_desc": "暖色柜门作背景，小程低头看了眼衣襟。",
+          "shot_type": "半身",
+          "camera": "平视",
+          "action": "小程听见一声轻响，下意识低头找口袋",
+          "cast": [
+            "A"
+          ],
+          "say": [
+            [
+              "A",
+              "又找我？"
+            ]
+          ],
+          "line_desc": "制造对提示音的误会"
+        },
+        {
+          "id": "shot_02",
+          "purpose": "交代声源",
+          "scene": "柜锁细节",
+          "scene_desc": "竖向木纹里有一枚暗色柜锁。",
+          "shot_type": "近景",
+          "camera": "固定",
+          "action": "一扇虚掩的木柜门轻轻合上",
+          "cast": [],
+          "say": [],
+          "line_desc": "保留清晰的关门轻响"
+        },
+        {
+          "id": "shot_03",
+          "purpose": "相似声音引出相反动作",
+          "scene": "浴池干区",
+          "scene_desc": "蓝色池水在小程身后，石沿把人与水隔开。",
+          "shot_type": "中近景",
+          "camera": "缓慢后退",
+          "action": "水滴轻响，小程这一次抬起头，肩膀放松",
+          "cast": [
+            "A"
+          ],
+          "say": [
+            [
+              "A",
+              "明天再回。"
+            ]
+          ],
+          "line_desc": "把下班变成主角的决定"
+        }
+      ],
+      "scene_needs": [
+        "木质更衣柜",
+        "柜锁细节",
+        "浴池干区"
+      ],
+      "adapt_notes": "只取无字柜门，避开镜面。声音用现场柜锁与水滴拟音，实拍缺收音时单独补录。两空间分切，先核对门店实际设施。",
+      "dialogue_preview": "又找我？ / 明天再回。"
+    }
+  ]
+}

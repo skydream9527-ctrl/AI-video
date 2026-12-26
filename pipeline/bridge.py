@@ -659,6 +659,9 @@ def _generate_shot(ctx: _RunContext, shot: dict, book: dict) -> tuple[dict, str 
     if "clip_sha" in (shot.get("subtitle_mask") or {}):
         return book, ("subtitle_mask 已绑定原片，无法重出。请勿使用 --force，核对原片、听写和生成输入。"
                       "确需重出或恢复在途任务时，先在 episode.json 移除该镜的旧 subtitle_mask 并重新编译")
+    if shot.get("subtitle_timing"):
+        return book, ("subtitle_timing 已绑定变速片，请恢复原片、听写和生成输入。"
+                      "确需重出时，先在 episode.json 移除该镜的旧 subtitle_timing 并重新编译")
     key = generation_key(ctx.project, shot, ctx.spec, ctx.i2v)
     tail = long_silent_tail(shot, ctx.spec)
     official = bool(shot.get("h3_prompt"))
@@ -828,6 +831,11 @@ def _speed_all(ctx: _RunContext, data: dict, only: list[str] | None, skip: set[s
         speed = book["shots"].get(sid, {}).get("speed", {})
         fresh = (fresh and speed.get("dst") == dst.name and dst.is_file()
                  and speed.get("dst_sha") == ledger.file_sha256(dst))
+        timing = shot.get("subtitle_timing")
+        if timing and (not fresh or timing.get("fast_sha") != speed["dst_sha"]):
+            missing[sid] = (f"{dst.name} 与已校时版本或变速设置不符，请恢复原文件和设置。"
+                            "确需重新变速时，先在 episode.json 移除旧 subtitle_timing 并重新编译")
+            continue
         if not ctx.force and fresh and qa_shot.accepted(_read_qa(fast_qa) or {}, shot, dst):
             print(f"[run-project] {dst.name} 已变速且听写通过，跳过", flush=True)
             ctx.logger.record_speedup(sid, dst.name, factor, skipped=True)
@@ -836,11 +844,13 @@ def _speed_all(ctx: _RunContext, data: dict, only: list[str] | None, skip: set[s
                                                       dst=dst.name, dst_sha=speed["dst_sha"], asr="pass",
                                                       subtitle_mask=mask))
             continue
-        try:
-            speed_up(clip, dst, factor, ffmpeg, subtitle_mask=mask)
-        except (ValueError, subprocess.CalledProcessError) as exc:
-            missing[sid] = f"变速失败：{exc}"
-            continue
+        # 校时绑定到具体文件。只有听写过期时直接重验，避免重新编码改变哈希。
+        if not timing:
+            try:
+                speed_up(clip, dst, factor, ffmpeg, subtitle_mask=mask)
+            except (ValueError, subprocess.CalledProcessError) as exc:
+                missing[sid] = f"变速失败：{exc}"
+                continue
         fast_result = qa_shot.run(dst, _lines_of(shot), ctx.qa_dir, ctx.asr_model, make_sheet=False,
                                   device=ctx.asr_device, vad=ctx.vad, no_dialogue=bool(shot.get("no_dialogue")))
         ctx.logger.record_speedup(sid, dst.name, factor, fast_result)

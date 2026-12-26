@@ -1,0 +1,154 @@
+{
+  "title": "躺床上还能看山水",
+  "primary_selling_point": "sp_07",
+  "pacing_preset": "vlog_standard",
+  "edit_style": "vlog",
+  "cast_ids": [
+    "alien_guest",
+    "regular_guest"
+  ],
+  "motivation": "找个能歇脚的地方",
+  "conflict": "新客想直奔核心区",
+  "emotion": "走动→停下→留恋",
+  "schema": "ai-video-episode/v2",
+  "episode_id": "ep_07",
+  "planned_duration": 34,
+  "narrative_template": "storefront_progressive",
+  "fit_duration": true,
+  "hook": "刚认完门头，阿星就在前台找上山的路。",
+  "plot_summary": "阿星把前台的山水画当成路线图。老周请他先到休息厅坐下。白色躺床和绿靠枕接住了这趟短途旅行，阿星决定今天就走到山脚。",
+  "cta": "进门看看前台山水画，再去休息厅歇歇脚。",
+  "style_override": "Live-action vertical 9:16 footage, realistic proportions, natural skin and fabric textures, restrained contrast and practical indoor lighting. Keep the original room geometry and materials.",
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "问路",
+      "purpose": "门头叠图结束后，阿星的视线沿画里的山往上走。",
+      "photo": "photo_05",
+      "point": "sp_07",
+      "mode": "comfy_i2i",
+      "cast": [
+        "alien_guest"
+      ],
+      "scene": "An entrance lobby with a warm reception desk and a framed ink landscape centered behind the counter, amber wall lights and a square grid ceiling.",
+      "shot_type": "medium profile",
+      "composition": "A-Xing raises his chin slightly with the landscape visible beside him",
+      "action": "A-Xing raises his chin slightly with the landscape visible beside him",
+      "gaze": "He looks toward the painted peak on the right",
+      "camera": "Hold at eye level",
+      "say": [
+        [
+          "alien_guest",
+          "老周，山在哪儿？",
+          "curious"
+        ],
+        [
+          "alien_guest",
+          "我看见上山的路了。",
+          "excited"
+        ]
+      ],
+      "h3_action": "A-Xing looks up. {1} His eyes trace the brushwork uphill. {2} He turns slightly toward the right.",
+      "ambience": "Soft footsteps in the lobby and low indoor room tone",
+      "transition": "Cut to the other side of the counter",
+      "difficulty": "low",
+      "cast_positions": {
+        "alien_guest": "left of center, facing the lobby counter in three quarter profile, a young Chinese man with short black hair, warm natural skin, two short silver antennae and a closed light grey cotton bathrobe"
+      }
+    },
+    {
+      "id": "shot_02",
+      "title": "换路线",
+      "purpose": "老周点明山水画在前台，提出去休息厅。",
+      "photo": "photo_05",
+      "point": "sp_07",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "scene": "A warm reception desk with a framed ink landscape centered behind the counter, amber wall lights and a square grid ceiling.",
+      "shot_type": "medium shot",
+      "composition": "Lao Zhou pauses at the near end of the counter, shoulder angled to the left",
+      "action": "Lao Zhou pauses at the near end of the counter, shoulder angled to the left",
+      "gaze": "His eyes move from the painting to the left",
+      "camera": "Static eye level",
+      "say": [
+        [
+          "regular_guest",
+          "那是前台的山水画。",
+          "amused"
+        ],
+        [
+          "regular_guest",
+          "先带你去歇歇脚。",
+          "warm"
+        ]
+      ],
+      "h3_action": "Lao Zhou smiles. {1} He tilts his chin toward the lounge. {2} His shoulders turn in that direction.",
+      "ambience": "Soft footsteps in the lobby and low indoor room tone",
+      "transition": "Match the counter edge to a row of white beds",
+      "difficulty": "low",
+      "cast_positions": {
+        "regular_guest": "right of center, facing the lobby counter in three quarter profile, a middle-aged Chinese man with a neat dark hairline and a closed light grey cotton bathrobe"
+      }
+    },
+    {
+      "id": "shot_03",
+      "title": "山脚",
+      "purpose": "由格栅线过渡到成排躺床，投影幕留在安全框外。",
+      "photo": "photo_03",
+      "point": "sp_07",
+      "mode": "photo_crop",
+      "cast": [],
+      "scene": "Right side of a dim lounge with rows of white daybeds, dark green pillows, folded grey towels and parallel dark ceiling slats.",
+      "shot_type": "wide interior shot",
+      "composition": "Folded towels and a green pillow line the white beds below dark wooden slats",
+      "action": "Folded towels and a green pillow line the white beds below dark wooden slats",
+      "gaze": "Focus rests on the nearest pillow",
+      "camera": "Slow downward tilt",
+      "say": [],
+      "h3_action": "The lens follows the ceiling slats down to the clean white daybeds. A small forward drift reveals the weave of a dark green pillow.",
+      "ambience": "Soft cotton rustle over steady indoor room tone",
+      "transition": "Cut on the green pillow",
+      "difficulty": "medium"
+    },
+    {
+      "id": "shot_04",
+      "title": "今天到这儿",
+      "purpose": "阿星自己喊停，用靠枕回应开场的登山计划。",
+      "photo": "photo_03",
+      "point": "sp_07",
+      "mode": "comfy_i2i",
+      "cast": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "scene": "Right side of a dim lounge with rows of white daybeds, dark green pillows, folded grey towels and parallel dark ceiling slats.",
+      "shot_type": "medium two-shot",
+      "composition": "Two guests sit on separate white daybeds, their shoulders clearly separated",
+      "action": "Two guests sit on separate white daybeds, their shoulders clearly separated",
+      "gaze": "A-Xing looks right and Lao Zhou looks left",
+      "camera": "Locked eye level",
+      "say": [
+        [
+          "regular_guest",
+          "还上山吗？",
+          "teasing"
+        ],
+        [
+          "alien_guest",
+          "今天就到山脚吧。",
+          "content"
+        ]
+      ],
+      "h3_action": "Lao Zhou looks over. {1} His lips close. A-Xing eases back against his pillow. {2} They settle into their own seats.",
+      "ambience": "Soft cotton rustle over steady indoor room tone",
+      "transition": "Dissolve to the real storefront",
+      "difficulty": "medium",
+      "cast_positions": {
+        "alien_guest": "left of center, seated on a white daybed, a young Chinese man with short black hair, warm natural skin, two short silver antennae and a closed light grey cotton bathrobe",
+        "regular_guest": "right of center, seated on a white daybed, a middle-aged Chinese man with a neat dark hairline and a closed light grey cotton bathrobe"
+      }
+    }
+  ]
+}

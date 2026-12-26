@@ -51,6 +51,19 @@ class CheckShotsTest(unittest.TestCase):
     def test_valid_data_passes(self):
         self.assertEqual(check(shots_data(), i2v=True), ([], []))
 
+    def test_direct_shots_require_valid_subtitle_timing_before_generation(self):
+        data = shots_data()
+        shot = data["shots"][0]
+        timing = {"fast_sha": "a" * 64, "spans": [[0.2, 1.5]]}
+        shot["subtitle_timing"] = timing
+        self.assertEqual(check(data, i2v=True), ([], []))
+        for invalid in (None, "bad", {}, dict(timing, fast_sha=10**63), dict(timing, spans=[]),
+                        dict(timing, spans=[[0.2, 1], [1, 1.5]]), dict(timing, spans=[[1, 0.5]])):
+            with self.subTest(value=invalid):
+                shot["subtitle_timing"] = invalid
+                errors, _ = check(data, i2v=True)
+                self.assertTrue(any("shot_01: subtitle_timing" in e for e in errors), errors)
+
     def test_frames_off_grid(self):
         errors, _ = check(shots_data(spec={"frames": 240}))
         self.assertTrue(any("17k+5" in e for e in errors), errors)
