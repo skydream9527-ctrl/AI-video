@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\04_切片视频\\shot_06.mp4",
+  "clip_sha": "823b496dd557e074650493deb59acc1bc8be79a2de57b1e3c12f12ce6a0cf3cc",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.0,
+      "text": "山水墙下歇一会儿,去了就舍不得走。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "山水墙下歇一会儿。",
+    "去了就舍不得走。"
+  ],
+  "matches": [
+    {
+      "line": "山水墙下歇一会儿。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.0,
+      "end": 2.667
+    },
+    {
+      "line": "去了就舍不得走。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 2.667,
+      "end": 5.0
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 5.167
+}

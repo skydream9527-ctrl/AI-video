@@ -1,0 +1,172 @@
+{
+ "tag": "EX_145609",
+ "path": "E:\\示例视频\\20261226-145609.mp4",
+ "probe": {
+  "duration": 30.05,
+  "bitrate_kbps": 1256,
+  "vcodec": "h264",
+  "width": 540,
+  "height": 960,
+  "fps": 30.0,
+  "acodec": "aac",
+  "sample_rate": 44100,
+  "channels": "stereo"
+ },
+ "loudness": {
+  "integrated_lufs": -7.0,
+  "lra_lu": 3.6,
+  "true_peak_dbfs": 0.6
+ },
+ "silences_-40dB_0.35s": [
+  [
+   12.95,
+   13.37
+  ]
+ ],
+ "framediff": {
+  "frames": 360,
+  "cuts": [
+   5.83,
+   12.17,
+   18.58,
+   20.08,
+   21.08,
+   25.5,
+   26.5
+  ],
+  "motion_mean": 7.68,
+  "motion_median": 4.86,
+  "motion_p95": 22.41,
+  "motion_first3s": 4.11,
+  "motion_per_sec": [
+   5.63,
+   3.4,
+   3.3,
+   2.9,
+   4.45,
+   8.21,
+   11.29,
+   10.29,
+   15.19,
+   13.8,
+   13.86,
+   20.11,
+   10.33,
+   5.29,
+   5.35,
+   5.83,
+   6.44,
+   6.11,
+   11.24,
+   7.91,
+   10.25,
+   8.75,
+   2.57,
+   2.2,
+   2.13,
+   10.38,
+   7.26,
+   5.92,
+   5.31,
+   4.56
+  ]
+ },
+ "asr_segments": [
+  {
+   "start": 0.0,
+   "end": 2.28,
+   "text": "萧山想吃泰餐的姐妹先别划算",
+   "no_speech_prob": 0.063,
+   "avg_logprob": -0.173
+  },
+  {
+   "start": 2.28,
+   "end": 5.56,
+   "text": "武器公盛这家喜神团购套餐我帮你们找到了",
+   "no_speech_prob": 0.063,
+   "avg_logprob": -0.173
+  },
+  {
+   "start": 5.56,
+   "end": 9.68,
+   "text": "一进门直接被环境惊艳 满满的青麦与林氛围感",
+   "no_speech_prob": 0.063,
+   "avg_logprob": -0.173
+  },
+  {
+   "start": 9.68,
+   "end": 12.9,
+   "text": "不管约会还是朋友聚餐 拍照超出片",
+   "no_speech_prob": 0.063,
+   "avg_logprob": -0.173
+  },
+  {
+   "start": 12.9,
+   "end": 16.94,
+   "text": "重点看这一桌 套餐直接把把店里招牌硬菜全都配齐",
+   "no_speech_prob": 0.063,
+   "avg_logprob": -0.173
+  },
+  {
+   "start": 16.94,
+   "end": 18.14,
+   "text": "不用纠结点菜",
+   "no_speech_prob": 0.063,
+   "avg_logprob": -0.173
+  },
+  {
+   "start": 20.92,
+   "end": 25.12,
+   "text": "东安公酸辣够劲 咖喱奶香浓郁 每一道口味都很地道",
+   "no_speech_prob": 0.063,
+   "avg_logprob": -0.173
+  },
+  {
+   "start": 25.12,
+   "end": 27.78,
+   "text": "萧山的宝子团购链接就在左下角",
+   "no_speech_prob": 0.063,
+   "avg_logprob": -0.173
+  },
+  {
+   "start": 27.78,
+   "end": 29.86,
+   "text": "刷到仙团有空直接约朋友过来",
+   "no_speech_prob": 0.074,
+   "avg_logprob": -0.234
+  }
+ ],
+ "speech": {
+  "text": "萧山想吃泰餐的姐妹先别划算武器公盛这家喜神团购套餐我帮你们找到了一进门直接被环境惊艳 满满的青麦与林氛围感不管约会还是朋友聚餐 拍照超出片重点看这一桌 套餐直接把把店里招牌硬菜全都配齐不用纠结点菜东安公酸辣够劲 咖喱奶香浓郁 每一道口味都很地道萧山的宝子团购链接就在左下角刷到仙团有空直接约朋友过来",
+  "chars": 144,
+  "chars_per_sec_total": 4.79,
+  "chars_per_sec_speech": 5.32,
+  "speech_time": 27.08,
+  "speech_coverage": 0.901,
+  "first_speech_start": 0.0,
+  "n_segments": 9,
+  "gaps": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   2.78,
+   0.0,
+   0.0
+  ],
+  "max_gap": 2.78
+ },
+ "audio_levels": {
+  "speech_rms_db": -14.0,
+  "nonspeech_rms_db": -27.7,
+  "overall_rms_db": -15.3,
+  "first3s_rms_db": -13.3,
+  "p10_db": -32.2,
+  "p90_db": -7.2
+ },
+ "frames": {
+  "sheet": "E:\\video\\对比分析_20261226\\frames\\EX_145609_sheet.jpg",
+  "hook": "E:\\video\\对比分析_20261226\\frames\\EX_145609_hook.jpg"
+ }
+}

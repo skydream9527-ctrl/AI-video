@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\04_切片视频\\shot_02.mp4",
+  "clip_sha": "c5f36ec5c9191892de8623183e16999ad1f9f4650d3cf1b6da70026ba083bb90",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.0,
+      "text": "男士预资含泡澡, 兰马赛克随便泡。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "男士浴资含泡澡。",
+    "蓝马赛克，随便泡。"
+  ],
+  "matches": [
+    {
+      "line": "男士浴资含泡澡。",
+      "matched": true,
+      "similarity": 0.857,
+      "segment": 0,
+      "start": 0.0,
+      "end": 2.5
+    },
+    {
+      "line": "蓝马赛克，随便泡。",
+      "matched": true,
+      "similarity": 0.857,
+      "segment": 0,
+      "start": 2.857,
+      "end": 5.0
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 5.167
+}

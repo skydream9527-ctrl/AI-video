@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_08",
+  "generation_key": "3e238e91a6b20b0b6458720e9300c377c7f2039b3a22bab22b6ab93b7c03ab0c",
+  "clip_sha": "10026f4443cecfc5e87ccaf7a9dcba8e5e408d42ab4cc544443ccc704fb347bd",
+  "fast_sha": "57ae4364dbf48c6e23d511bab9ab9b6ca3aa9f095e500d485eb7c7bebd4a298d",
+  "factor": 1.391704,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "扇形灯与山水壁纸近景推近，阿星正脸指向左下角完成CTA，触角一致，无自发字幕与多余人物",
+  "at": "2026-12-26T15:43:25"
+}

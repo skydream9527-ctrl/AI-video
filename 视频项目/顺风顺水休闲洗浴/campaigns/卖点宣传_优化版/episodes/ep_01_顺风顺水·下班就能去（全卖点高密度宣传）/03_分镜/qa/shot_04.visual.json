@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_04",
+  "generation_key": "e242e621f8907386d4030f56fafed9c8859e0c321cd3eb977e7786bf832b3004",
+  "clip_sha": "6bb7e14f128df10e4ca43a63688e11dc22c85eacae2eeccd556849bafc3f3078",
+  "fast_sha": "d1c750d7361a8e29f4fcf1d00c0f1625da0dd72fcd92746594c76e22b862c50d",
+  "factor": 1.391704,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "沿淡蓝按摩床横移，床铺与叠放毛巾清晰，阿星单人出镜、触角与浴袍一致，无第三人或自发字幕",
+  "at": "2026-12-26T15:43:20"
+}

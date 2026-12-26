@@ -82,14 +82,16 @@ def _build_audio_prompt(shot: dict, char_map: dict[str, dict], pacing_meta: dict
     return " ".join(parts), lines
 
 
-def _build_motion_prompt(shot: dict, char_map: dict[str, dict]) -> str:
+def _build_motion_prompt(shot: dict, char_map: dict[str, dict], seconds: float | None = None) -> str:
     action = str(shot.get("visual_action") or "").strip()
     camera = str(shot.get("camera_move") or "steady natural handheld follow").strip()
     forbidden = str(shot.get("forbidden_visuals") or "").strip()
     shot_cids = shot.get("cast_ids") or []
     char_locks = [char_map[cid]["lock"] for cid in shot_cids if cid in char_map and char_map[cid].get("lock")]
 
-    parts = ["One single continuous 10-second take, no cuts, no dissolves."]
+    # 默认 10.125s 沿用历史措辞 "10-second"，避免既有项目编译结果漂移；短镜才写实测秒数
+    length = f"{seconds:.1f}-second" if seconds and abs(seconds - 10.125) > 0.1 else "10-second"
+    parts = [f"One single continuous {length} take, no cuts, no dissolves."]
     if shot.get("scene_lock"):
         parts.append(str(shot["scene_lock"]).strip().rstrip(".") + ".")
     if action:
@@ -215,7 +217,8 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
 
     kf_prompt = overrides.apply_extra(_kf_prompt(ctx["style"], locks, scene_lock), ovs, "kf_extra_en")
 
-    motion_prompt = str(sh.get("motion_prompt") or "").strip() or _build_motion_prompt(sh, char_map)
+    motion_prompt = str(sh.get("motion_prompt") or "").strip() or _build_motion_prompt(
+        sh, char_map, ctx["spec"]["seconds"])
     motion_anchor = _shot_anchor(f"{kf_prompt} {motion_prompt}", shot_cids, char_map, explicit_cast)
     if motion_anchor:
         motion_prompt = f"{motion_prompt.rstrip()} {motion_anchor}"

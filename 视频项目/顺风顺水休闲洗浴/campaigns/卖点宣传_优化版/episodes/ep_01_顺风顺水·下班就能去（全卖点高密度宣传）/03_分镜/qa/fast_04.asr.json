@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\04_切片视频\\fast\\fast_04.mp4",
+  "clip_sha": "d1c750d7361a8e29f4fcf1d00c0f1625da0dd72fcd92746594c76e22b862c50d",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.37,
+      "end": 3.77,
+      "text": "一人一床以计师,手法真到家。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "一人一床一技师。",
+    "手法真到家。"
+  ],
+  "matches": [
+    {
+      "line": "一人一床一技师。",
+      "matched": true,
+      "similarity": 0.714,
+      "segment": 0,
+      "start": 0.37,
+      "end": 2.353
+    },
+    {
+      "line": "手法真到家。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 2.353,
+      "end": 3.77
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 3.708
+}

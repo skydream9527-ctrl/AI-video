@@ -1,0 +1,141 @@
+{
+  "weights": {
+    "hook": 20,
+    "selling": 20,
+    "originality": 15,
+    "assets": 15,
+    "feasibility": 15,
+    "conversion": 10,
+    "cost": 5
+  },
+  "ideas": [
+    {
+      "id": "idea_promo_v1",
+      "title": "顺风顺水·下班就能去（全卖点高密度宣传）",
+      "template": "storefront_progressive",
+      "pacing_preset": "comedy_fast",
+      "edit_style": "promo",
+      "primary_selling_point": "sp_01",
+      "secondary_selling_points": [
+        "sp_02",
+        "sp_03",
+        "sp_04",
+        "sp_05",
+        "sp_06",
+        "sp_07",
+        "sp_08",
+        "sp_09",
+        "sp_10",
+        "sp_11",
+        "sp_12",
+        "sp_13",
+        "sp_14",
+        "sp_15"
+      ],
+      "photo_refs": [
+        "photo_02",
+        "photo_07",
+        "photo_04",
+        "photo_09",
+        "photo_03",
+        "photo_08",
+        "photo_02",
+        "photo_07"
+      ],
+      "audience": "下班后想放松的都市上班族",
+      "relationship": "阿星带老周按动线从门头到浴池、SPA房、汗蒸、休息大厅逐层体验",
+      "hook": "下班就想去泡汤，两百多真不贵",
+      "plot_summary": "真实门头静帧开场，阿星与老周按门头→蓝色马赛克大浴池→70分钟云舒意境SPA→一人一床一技师→桑拿汗蒸与洗漱→休息大厅山水墙→团购保障→左下角CTA逐层递进，8镜快切、每镜2句高密度口播，全覆盖已确认卖点。",
+      "dialogue_preview": "阿星：下班就想去泡汤／老周：男士浴资含泡澡",
+      "structure": "门头0.8s→钩子→环境卖点→服务证据→决策理由→团购CTA（8镜×5.17s快切）",
+      "ending": "阿星正脸指向左下角，团购点左下角、下班就能去",
+      "difficulty": "中",
+      "duration": 32,
+      "scores": {
+        "hook": 19,
+        "selling": 20,
+        "originality": 14,
+        "assets": 15,
+        "feasibility": 14,
+        "conversion": 10,
+        "cost": 4
+      },
+      "rationale": "按2026-12-26逐帧对比优化：4字/秒高密度台词、3.7s快切、门头前置、小字置底、响度与BGM抬升",
+      "pilot": true,
+      "emotion": "期待→惊喜→松弛→安心→立刻想约",
+      "motivation": "下班后想找一处性价比高、不用规划就能去的放松地",
+      "conflict": "把泡汤当成费钱费时的奢侈事，进门后发现包含项多、价格省心",
+      "cta": "团购点左下角，下班就能去",
+      "tail_subtitle": "两百多 · 随时退 · 下班就能去",
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "estimated_shots": 8
+    },
+    {
+      "id": "idea_promo_v0",
+      "title": "顺风顺水·两百多泡一天（备选）",
+      "template": "storefront_progressive",
+      "pacing_preset": "comedy_fast",
+      "edit_style": "promo",
+      "primary_selling_point": "sp_01",
+      "secondary_selling_points": [
+        "sp_02",
+        "sp_03",
+        "sp_04",
+        "sp_05",
+        "sp_06",
+        "sp_07",
+        "sp_08",
+        "sp_09",
+        "sp_10",
+        "sp_11",
+        "sp_12",
+        "sp_13",
+        "sp_14",
+        "sp_15"
+      ],
+      "photo_refs": [
+        "photo_02",
+        "photo_07",
+        "photo_04",
+        "photo_09",
+        "photo_03",
+        "photo_08",
+        "photo_02",
+        "photo_07"
+      ],
+      "audience": "下班后想放松的都市上班族",
+      "relationship": "阿星带老周按动线从门头到浴池、SPA房、汗蒸、休息大厅逐层体验",
+      "hook": "两百多，真能把一天泡掉吗",
+      "plot_summary": "真实门头静帧开场，阿星与老周按门头→蓝色马赛克大浴池→70分钟云舒意境SPA→一人一床一技师→桑拿汗蒸与洗漱→休息大厅山水墙→团购保障→左下角CTA逐层递进，8镜快切、每镜2句高密度口播，全覆盖已确认卖点。",
+      "dialogue_preview": "阿星：下班就想去泡汤／老周：男士浴资含泡澡",
+      "structure": "门头0.8s→钩子→环境卖点→服务证据→决策理由→团购CTA（8镜×5.17s快切）",
+      "ending": "阿星正脸指向左下角，团购点左下角、下班就能去",
+      "difficulty": "中",
+      "duration": 32,
+      "scores": {
+        "hook": 16,
+        "selling": 17,
+        "originality": 11,
+        "assets": 14,
+        "feasibility": 12,
+        "conversion": 8,
+        "cost": 4
+      },
+      "rationale": "按2026-12-26逐帧对比优化：4字/秒高密度台词、3.7s快切、门头前置、小字置底、响度与BGM抬升",
+      "pilot": true,
+      "emotion": "期待→惊喜→松弛→安心→立刻想约",
+      "motivation": "下班后想找一处性价比高、不用规划就能去的放松地",
+      "conflict": "把泡汤当成费钱费时的奢侈事，进门后发现包含项多、价格省心",
+      "cta": "团购点左下角，下班就能去",
+      "tail_subtitle": "两百多 · 随时退 · 下班就能去",
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "estimated_shots": 8
+    }
+  ]
+}

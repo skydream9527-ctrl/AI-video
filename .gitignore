@@ -45,3 +45,9 @@ Desktop.ini
 !/library/inbox/README.md
 /library/.writer.lock
 /library/.render-*/
+
+# ---- 交付打包 zip 与分析可再生中间产物（本机留存，不进 git 历史）----
+/视频项目/顺风顺水休闲洗浴/campaigns/v3test20/顺风顺水_两条试片_20261224.zip
+/视频项目/顺风顺水休闲洗浴/语速修订/顺风顺水_语速修订_双版本.zip
+/对比分析_20261226/_tmp/
+/对比分析_20261226/frames/

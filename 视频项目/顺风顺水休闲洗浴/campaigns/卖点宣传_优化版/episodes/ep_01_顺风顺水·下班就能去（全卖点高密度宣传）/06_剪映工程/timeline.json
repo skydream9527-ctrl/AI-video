@@ -1,0 +1,342 @@
+{
+  "schema": "ai-video-timeline/v2",
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24
+  },
+  "duration": 31.964,
+  "assets": {
+    "fast_01.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\04_切片视频\\fast\\fast_01.mp4",
+      "sha256": "2c2a54b65b8cb863a2f3ab4c40f235a46f97a0edb8f118faa7c2e2de211de129"
+    },
+    "fast_02.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\04_切片视频\\fast\\fast_02.mp4",
+      "sha256": "a3686a52f66ddd754368c542b46f772ba4bb507959aa33d7d9836f86a34739c8"
+    },
+    "fast_03.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\04_切片视频\\fast\\fast_03.mp4",
+      "sha256": "9b7cd7ed623f7432392b7b8b76307876c843564b28d80e722e4af81221d17c7d"
+    },
+    "fast_04.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\04_切片视频\\fast\\fast_04.mp4",
+      "sha256": "d1c750d7361a8e29f4fcf1d00c0f1625da0dd72fcd92746594c76e22b862c50d"
+    },
+    "fast_05.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\04_切片视频\\fast\\fast_05.mp4",
+      "sha256": "700a01543823c78ea51806de7161e212c97d681efa8c2d11d7273bf71544794a"
+    },
+    "fast_06.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\04_切片视频\\fast\\fast_06.mp4",
+      "sha256": "49caf5ba177bc8b9b99647525c930feda4cd7579c87633e4f1d7fba3d27a7df9"
+    },
+    "fast_07.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\04_切片视频\\fast\\fast_07.mp4",
+      "sha256": "e6e3fda4c33cd54b57de22e420c23ef773412ae59e69be7bf2e57128aed21a50"
+    },
+    "fast_08.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\04_切片视频\\fast\\fast_08.mp4",
+      "sha256": "57ae4364dbf48c6e23d511bab9ab9b6ca3aa9f095e500d485eb7c7bebd4a298d"
+    },
+    "门头尾卡_720x1280.jpg": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\门头尾卡_720x1280.jpg",
+      "sha256": "45daa52dcea718c8c492b00d531630e9d5a3a957a41b4566928087fe45110d95"
+    },
+    "BGM_剪映素材库_轻柔纯音乐.mp3": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\BGM_剪映素材库_轻柔纯音乐.mp3",
+      "sha256": "beab77e2ddd8bec4d771167f2bfdb2167ca976be099f81c994f699c15a1882e8"
+    }
+  },
+  "video_tracks": [
+    {
+      "file": "门头尾卡_720x1280.jpg",
+      "start": 0.0,
+      "end": 0.8,
+      "duration": 0.8,
+      "mode": "prepend",
+      "type": "still"
+    },
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.8,
+      "end": 4.508,
+      "duration": 3.708,
+      "type": "video"
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 4.508,
+      "end": 8.216,
+      "duration": 3.708,
+      "type": "video"
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 8.216,
+      "end": 11.924,
+      "duration": 3.708,
+      "type": "video"
+    },
+    {
+      "id": "shot_04",
+      "file": "fast_04.mp4",
+      "start": 11.924,
+      "end": 15.632,
+      "duration": 3.708,
+      "type": "video"
+    },
+    {
+      "id": "shot_05",
+      "file": "fast_05.mp4",
+      "start": 15.632,
+      "end": 19.34,
+      "duration": 3.708,
+      "type": "video"
+    },
+    {
+      "id": "shot_06",
+      "file": "fast_06.mp4",
+      "start": 19.34,
+      "end": 23.048,
+      "duration": 3.708,
+      "type": "video"
+    },
+    {
+      "id": "shot_07",
+      "file": "fast_07.mp4",
+      "start": 23.048,
+      "end": 26.756,
+      "duration": 3.708,
+      "type": "video"
+    },
+    {
+      "id": "shot_08",
+      "file": "fast_08.mp4",
+      "start": 26.756,
+      "end": 30.464,
+      "duration": 3.708,
+      "type": "video"
+    },
+    {
+      "file": "门头尾卡_720x1280.jpg",
+      "start": 30.464,
+      "end": 31.964,
+      "dissolve": 0.3,
+      "subtitle": [
+        "两百多 ·",
+        " 随时退 ·",
+        " 下班就能去"
+      ],
+      "type": "still"
+    }
+  ],
+  "audio_tracks": [
+    {
+      "type": "original",
+      "gain_db": 3.5
+    },
+    {
+      "type": "music",
+      "start": 0,
+      "end": 31.964,
+      "volume_db": -20,
+      "fade_out": 0.4,
+      "file": "BGM_剪映素材库_轻柔纯音乐.mp3"
+    }
+  ],
+  "transitions": [
+    {
+      "time": 4.508,
+      "duration": 0.12
+    },
+    {
+      "time": 8.216,
+      "duration": 0.12
+    },
+    {
+      "time": 11.924,
+      "duration": 0.12
+    },
+    {
+      "time": 15.632,
+      "duration": 0.12
+    },
+    {
+      "time": 19.34,
+      "duration": 0.12
+    },
+    {
+      "time": 23.048,
+      "duration": 0.12
+    },
+    {
+      "time": 26.756,
+      "duration": 0.12
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 0.8,
+      "end": 2.396,
+      "lines": [
+        "下班就能去。"
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "start": 2.476,
+      "end": 4.468,
+      "lines": [
+        "两百多，真不贵。"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 4.548,
+      "end": 6.397,
+      "lines": [
+        "男士浴资含泡澡。"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 6.477,
+      "end": 8.216,
+      "lines": [
+        "蓝马赛克，",
+        "随便泡。"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 8.496,
+      "end": 10.336,
+      "lines": [
+        "七十分钟",
+        "云舒意境。"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 10.656,
+      "end": 11.924,
+      "lines": [
+        "扇形灯下真放松。"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 12.094,
+      "end": 14.237,
+      "lines": [
+        "一人一床一技师。"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 14.317,
+      "end": 15.632,
+      "lines": [
+        "手法真到家。"
+      ]
+    },
+    {
+      "shot": "shot_05",
+      "start": 16.003,
+      "end": 17.592,
+      "lines": [
+        "蒸完冲个澡，",
+        "通透。"
+      ]
+    },
+    {
+      "shot": "shot_05",
+      "start": 17.672,
+      "end": 19.3,
+      "lines": [
+        "柜子洗漱都干净。"
+      ]
+    },
+    {
+      "shot": "shot_06",
+      "start": 19.38,
+      "end": 21.3,
+      "lines": [
+        "山水墙下",
+        "歇一会儿。"
+      ]
+    },
+    {
+      "shot": "shot_06",
+      "start": 21.38,
+      "end": 23.008,
+      "lines": [
+        "去了就舍不得走。"
+      ]
+    },
+    {
+      "shot": "shot_07",
+      "start": 23.088,
+      "end": 25.108,
+      "lines": [
+        "随时退，",
+        "过期不怕。"
+      ]
+    },
+    {
+      "shot": "shot_07",
+      "start": 25.188,
+      "end": 26.716,
+      "lines": [
+        "还能送兄弟。"
+      ]
+    },
+    {
+      "shot": "shot_08",
+      "start": 26.796,
+      "end": 28.68,
+      "lines": [
+        "团购点左下角。"
+      ]
+    },
+    {
+      "shot": "shot_08",
+      "start": 28.76,
+      "end": 30.464,
+      "lines": [
+        "下班就能去。"
+      ]
+    },
+    {
+      "lines": [
+        "两百多 ·",
+        " 随时退 ·",
+        " 下班就能去"
+      ],
+      "start": 30.464,
+      "end": 31.964,
+      "tail": true
+    }
+  ],
+  "style": {
+    "name": "promo",
+    "font": 19,
+    "gain": -20,
+    "transition": 0.12,
+    "tail": 1.5,
+    "music": "轻快明亮，95–110 BPM",
+    "rhythm": "快切，卖点层层递进，句间不空档",
+    "subtitle_center": 0.86,
+    "voice_gain_db": 3.5
+  },
+  "export": {
+    "container": "mp4",
+    "video": "h264",
+    "audio": "aac"
+  }
+}

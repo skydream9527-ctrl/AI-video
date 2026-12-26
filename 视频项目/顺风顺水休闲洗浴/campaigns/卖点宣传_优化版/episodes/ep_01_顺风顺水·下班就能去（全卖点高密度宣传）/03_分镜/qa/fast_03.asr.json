@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\04_切片视频\\fast\\fast_03.mp4",
+  "clip_sha": "9b7cd7ed623f7432392b7b8b76307876c843564b28d80e722e4af81221d17c7d",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.6,
+      "text": "70分钟 云输意境 善行登下 真放松"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "七十分钟云舒意境。",
+    "扇形灯下真放松。"
+  ],
+  "matches": [
+    {
+      "line": "七十分钟云舒意境。",
+      "matched": true,
+      "similarity": 0.625,
+      "segment": 0,
+      "start": 0.48,
+      "end": 1.92
+    },
+    {
+      "line": "扇形灯下真放松。",
+      "matched": true,
+      "similarity": 0.571,
+      "segment": 0,
+      "start": 2.64,
+      "end": 3.6
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 3.708
+}

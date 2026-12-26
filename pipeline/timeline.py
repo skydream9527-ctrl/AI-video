@@ -60,7 +60,7 @@ def build(plan, files):
         "assets": assets,
         "video_tracks": videos,
         "audio_tracks": [
-            {"type": "original", "gain_db": 0},
+            {"type": "original", "gain_db": plan.get("voice_gain", 0)},
             {"type": "music", **plan["bgm"]},
         ],
         "transitions": plan["transitions"],

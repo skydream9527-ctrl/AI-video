@@ -1,0 +1,135 @@
+{
+ "tag": "EX_145549",
+ "path": "E:\\示例视频\\20261226-145549.mp4",
+ "probe": {
+  "duration": 30.05,
+  "bitrate_kbps": 1259,
+  "vcodec": "h264",
+  "width": 540,
+  "height": 960,
+  "fps": 30.0,
+  "acodec": "aac",
+  "sample_rate": 44100,
+  "channels": "stereo"
+ },
+ "loudness": {
+  "integrated_lufs": -7.3,
+  "lra_lu": 1.5,
+  "true_peak_dbfs": 0.4
+ },
+ "silences_-40dB_0.35s": [],
+ "framediff": {
+  "frames": 360,
+  "cuts": [
+   4.83,
+   9.67,
+   12.33,
+   14.5,
+   17.42,
+   20.5,
+   25.5
+  ],
+  "motion_mean": 7.97,
+  "motion_median": 5.26,
+  "motion_p95": 22.09,
+  "motion_first3s": 7.29,
+  "motion_per_sec": [
+   6.06,
+   7.9,
+   7.91,
+   7.34,
+   9.57,
+   8.57,
+   16.02,
+   19.79,
+   17.0,
+   16.85,
+   6.4,
+   5.07,
+   11.32,
+   5.67,
+   9.45,
+   4.12,
+   3.11,
+   8.8,
+   4.99,
+   4.74,
+   9.75,
+   6.47,
+   5.5,
+   7.79,
+   4.59,
+   8.01,
+   3.73,
+   3.51,
+   4.87,
+   3.93
+  ]
+ },
+ "asr_segments": [
+  {
+   "start": 0.0,
+   "end": 5.1,
+   "text": "萧山想吃泰餐的姐妹看过来 洗身明档厨房 食材干净放心",
+   "no_speech_prob": 0.131,
+   "avg_logprob": -0.141
+  },
+  {
+   "start": 5.1,
+   "end": 12.02,
+   "text": "厨房看得见 环境更是长在审美上 满满的高级感 约会聚餐拍照剧出片",
+   "no_speech_prob": 0.131,
+   "avg_logprob": -0.141
+  },
+  {
+   "start": 12.58,
+   "end": 20.4,
+   "text": "团了他们家多人套餐 酸辣由于开胃 虾饼外酥里嫩 打扑饭越吃越香 很少采雷",
+   "no_speech_prob": 0.131,
+   "avg_logprob": -0.141
+  },
+  {
+   "start": 20.4,
+   "end": 25.46,
+   "text": "口味稳定 环境舒服 不管闺蜜小剧还是约会都很合适",
+   "no_speech_prob": 0.131,
+   "avg_logprob": -0.141
+  },
+  {
+   "start": 25.46,
+   "end": 29.76,
+   "text": "爱吃泰餐的姐妹 左下角团购安排上有空来打卡",
+   "no_speech_prob": 0.172,
+   "avg_logprob": -0.154
+  }
+ ],
+ "speech": {
+  "text": "萧山想吃泰餐的姐妹看过来 洗身明档厨房 食材干净放心厨房看得见 环境更是长在审美上 满满的高级感 约会聚餐拍照剧出片团了他们家多人套餐 酸辣由于开胃 虾饼外酥里嫩 打扑饭越吃越香 很少采雷口味稳定 环境舒服 不管闺蜜小剧还是约会都很合适爱吃泰餐的姐妹 左下角团购安排上有空来打卡",
+  "chars": 127,
+  "chars_per_sec_total": 4.23,
+  "chars_per_sec_speech": 4.35,
+  "speech_time": 29.2,
+  "speech_coverage": 0.972,
+  "first_speech_start": 0.0,
+  "n_segments": 5,
+  "gaps": [
+   0.0,
+   0.56,
+   0.0,
+   0.0
+  ],
+  "max_gap": 0.56
+ },
+ "audio_levels": {
+  "speech_rms_db": -15.0,
+  "nonspeech_rms_db": -39.6,
+  "overall_rms_db": -15.6,
+  "first3s_rms_db": -13.7,
+  "p10_db": -36.9,
+  "p90_db": -6.7
+ },
+ "frames": {
+  "sheet": "E:\\video\\对比分析_20261226\\frames\\EX_145549_sheet.jpg",
+  "hook": "E:\\video\\对比分析_20261226\\frames\\EX_145549_hook.jpg"
+ }
+}

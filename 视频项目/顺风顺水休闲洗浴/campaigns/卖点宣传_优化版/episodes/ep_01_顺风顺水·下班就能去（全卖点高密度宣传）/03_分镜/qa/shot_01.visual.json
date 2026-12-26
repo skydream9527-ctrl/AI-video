@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_01",
+  "generation_key": "a9a763ba5787f51026fa80975bfef37369d223e37f08faea2f124e05a2e55e3b",
+  "clip_sha": "4f6525be28ac2d07166e7dba5ec8e008b04a40b29467c5218aadf00e5ca8cdc6",
+  "fast_sha": "2c2a54b65b8cb863a2f3ab4c40f235a46f97a0edb8f118faa7c2e2de211de129",
+  "factor": 1.391704,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "原片与变速片逐帧复核：池沿手持推近有连续景别变化，阿星短银触角/浅灰浴袍一致，口型与两句台词同步，无多余人物与自发字幕",
+  "at": "2026-12-26T15:43:19"
+}

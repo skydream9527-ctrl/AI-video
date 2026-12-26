@@ -1,0 +1,53 @@
+{
+  "stage": "edit",
+  "waiting": "review_delivery",
+  "renderer": "ffmpeg",
+  "duration": {
+    "stage": "导出",
+    "target_sec": 32,
+    "actual_sec": 31.958,
+    "delta_sec": -0.042,
+    "range_sec": [
+      25,
+      45
+    ],
+    "strict": false,
+    "tolerance_sec": null,
+    "note": "",
+    "message": "导出片长 31.958 秒，企划 32 秒，偏差 -0.042 秒，参考范围 25～45 秒",
+    "status": "ok"
+  },
+  "video": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\06_剪映工程\\render\\final.mp4",
+  "report": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\06_剪映工程\\render\\final_verify.md",
+  "warnings": [],
+  "timeline_duration": {
+    "stage": "时间线",
+    "target_sec": 32,
+    "actual_sec": 31.964,
+    "delta_sec": -0.036,
+    "range_sec": [
+      25,
+      45
+    ],
+    "strict": false,
+    "tolerance_sec": null,
+    "note": "",
+    "message": "时间线片长 31.964 秒，企划 32 秒，偏差 -0.036 秒，参考范围 25～45 秒",
+    "status": "ok"
+  },
+  "estimated_duration": {
+    "stage": "预演",
+    "target_sec": 32,
+    "actual_sec": 32.0,
+    "delta_sec": 0.0,
+    "range_sec": [
+      25,
+      45
+    ],
+    "strict": false,
+    "tolerance_sec": null,
+    "note": "",
+    "message": "预演片长 32 秒，企划 32 秒，偏差 +0 秒，参考范围 25～45 秒",
+    "status": "ok"
+  }
+}

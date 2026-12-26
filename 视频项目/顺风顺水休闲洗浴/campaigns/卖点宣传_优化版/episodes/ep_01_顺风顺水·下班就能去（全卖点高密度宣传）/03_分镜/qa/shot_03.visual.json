@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_03",
+  "generation_key": "6f0946fcf5a3b52d47c5faf6cf4a4dec9b564dfa28598763a57dacd2d46672cb",
+  "clip_sha": "bd0bd0ee10d9e1ca56b4489840a468018eac5541d898b8eb7bfd901cb77d6f57",
+  "fast_sha": "9b7cd7ed623f7432392b7b8b76307876c843564b28d80e722e4af81221d17c7d",
+  "factor": 1.391704,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "扇形灯下摇至床面，阿星躺下舒展且触角一致，SP房暖木/山水壁纸清晰，无多余人物与自发字幕",
+  "at": "2026-12-26T15:43:20"
+}

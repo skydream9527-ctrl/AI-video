@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\04_切片视频\\fast\\fast_08.mp4",
+  "clip_sha": "57ae4364dbf48c6e23d511bab9ab9b6ca3aa9f095e500d485eb7c7bebd4a298d",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.6,
+      "text": "团购点左下角，下班就能去。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "团购点左下角。",
+    "下班就能去。"
+  ],
+  "matches": [
+    {
+      "line": "团购点左下角。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.0,
+      "end": 1.964
+    },
+    {
+      "line": "下班就能去。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 1.964,
+      "end": 3.6
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 3.708
+}

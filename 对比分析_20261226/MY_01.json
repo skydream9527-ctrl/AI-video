@@ -1,0 +1,213 @@
+{
+ "tag": "MY_01",
+ "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\06_剪映工程\\render\\final.mp4",
+ "probe": {
+  "duration": 31.88,
+  "bitrate_kbps": 2840,
+  "vcodec": "h264",
+  "width": 720,
+  "height": 1280,
+  "fps": 24.0,
+  "acodec": "aac",
+  "sample_rate": 48000,
+  "channels": "stereo"
+ },
+ "loudness": {
+  "integrated_lufs": -11.8,
+  "lra_lu": 10.3,
+  "true_peak_dbfs": -2.9
+ },
+ "silences_-40dB_0.35s": [
+  [
+   0.0,
+   1.07
+  ],
+  [
+   1.65,
+   2.09
+  ],
+  [
+   8.61,
+   8.98
+  ],
+  [
+   10.35,
+   10.73
+  ],
+  [
+   11.69,
+   12.06
+  ],
+  [
+   13.65,
+   14.7
+  ],
+  [
+   14.72,
+   15.09
+  ],
+  [
+   15.63,
+   16.41
+  ],
+  [
+   16.44,
+   16.81
+  ],
+  [
+   18.65,
+   19.08
+  ],
+  [
+   19.11,
+   19.92
+  ],
+  [
+   20.38,
+   21.66
+  ],
+  [
+   25.4,
+   26.23
+  ],
+  [
+   26.29,
+   26.83
+  ],
+  [
+   27.82,
+   28.94
+  ]
+ ],
+ "framediff": {
+  "frames": 383,
+  "cuts": [
+   10.17,
+   20.25,
+   20.33,
+   30.33,
+   30.42,
+   30.5
+  ],
+  "motion_mean": 4.67,
+  "motion_median": 3.61,
+  "motion_p95": 10.33,
+  "motion_first3s": 4.36,
+  "motion_per_sec": [
+   2.03,
+   4.48,
+   6.57,
+   8.8,
+   8.71,
+   5.55,
+   3.14,
+   2.77,
+   2.38,
+   1.9,
+   6.42,
+   5.64,
+   9.48,
+   9.94,
+   9.61,
+   6.47,
+   3.04,
+   2.36,
+   2.42,
+   1.26,
+   6.71,
+   5.26,
+   6.34,
+   7.25,
+   5.07,
+   3.26,
+   2.31,
+   1.06,
+   1.35,
+   1.2,
+   6.0,
+   0.01
+  ]
+ },
+ "asr_segments": [
+  {
+   "start": 1.84,
+   "end": 5.7,
+   "text": "七十分钟是罚站吗?",
+   "no_speech_prob": 0.097,
+   "avg_logprob": -0.233
+  },
+  {
+   "start": 6.38,
+   "end": 8.56,
+   "text": "是躺着不许走。",
+   "no_speech_prob": 0.097,
+   "avg_logprob": -0.233
+  },
+  {
+   "start": 11.3,
+   "end": 13.6,
+   "text": "原来不用等。",
+   "no_speech_prob": 0.097,
+   "avg_logprob": -0.233
+  },
+  {
+   "start": 16.4,
+   "end": 18.38,
+   "text": "七十分钟够用。",
+   "no_speech_prob": 0.097,
+   "avg_logprob": -0.233
+  },
+  {
+   "start": 21.54,
+   "end": 25.24,
+   "text": "两百多泡的舒服。",
+   "no_speech_prob": 0.097,
+   "avg_logprob": -0.233
+  },
+  {
+   "start": 26.52,
+   "end": 27.7,
+   "text": "下班就能去。",
+   "no_speech_prob": 0.097,
+   "avg_logprob": -0.233
+  },
+  {
+   "start": 27.7,
+   "end": 27.82,
+   "text": "七十分钟就能去。",
+   "no_speech_prob": 0.742,
+   "avg_logprob": -0.822
+  }
+ ],
+ "speech": {
+  "text": "七十分钟是罚站吗?是躺着不许走。原来不用等。七十分钟够用。两百多泡的舒服。下班就能去。七十分钟就能去。",
+  "chars": 44,
+  "chars_per_sec_total": 1.38,
+  "chars_per_sec_speech": 2.87,
+  "speech_time": 15.32,
+  "speech_coverage": 0.481,
+  "first_speech_start": 1.84,
+  "n_segments": 7,
+  "gaps": [
+   0.68,
+   2.74,
+   2.8,
+   3.16,
+   1.28,
+   0.0
+  ],
+  "max_gap": 3.16
+ },
+ "audio_levels": {
+  "speech_rms_db": -26.8,
+  "nonspeech_rms_db": -55.4,
+  "overall_rms_db": -41.6,
+  "first3s_rms_db": -52.2,
+  "p10_db": -61.3,
+  "p90_db": -11.6
+ },
+ "frames": {
+  "sheet": "E:\\video\\对比分析_20261226\\frames\\MY_01_sheet.jpg",
+  "hook": "E:\\video\\对比分析_20261226\\frames\\MY_01_hook.jpg"
+ }
+}

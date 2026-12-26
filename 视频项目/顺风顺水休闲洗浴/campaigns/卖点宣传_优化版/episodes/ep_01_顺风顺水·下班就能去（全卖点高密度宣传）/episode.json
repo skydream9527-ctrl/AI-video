@@ -1,0 +1,597 @@
+{
+  "title": "顺风顺水·下班就能去（全卖点高密度宣传）",
+  "pilot": true,
+  "idea_id": "idea_promo_v1",
+  "hook": "下班就想去泡汤，两百多真不贵",
+  "plot_summary": "真实门头静帧开场，阿星与老周按门头→蓝色马赛克大浴池→70分钟云舒意境SPA→一人一床一技师→桑拿汗蒸与洗漱→休息大厅山水墙→团购保障→左下角CTA逐层递进，8镜快切、每镜2句高密度口播，全覆盖已确认卖点。",
+  "cast_ids": [
+    "alien_guest",
+    "regular_guest"
+  ],
+  "primary_selling_point": "sp_01",
+  "secondary_selling_points": [
+    "sp_02",
+    "sp_03",
+    "sp_04",
+    "sp_05",
+    "sp_06",
+    "sp_07",
+    "sp_08",
+    "sp_09",
+    "sp_10",
+    "sp_11",
+    "sp_12",
+    "sp_13",
+    "sp_14",
+    "sp_15"
+  ],
+  "emotion": "期待→惊喜→松弛→安心→立刻想约",
+  "motivation": "下班后想找一处性价比高、不用规划就能去的放松地",
+  "conflict": "把泡汤当成费钱费时的奢侈事，进门后发现包含项多、价格省心",
+  "cta": "团购点左下角，下班就能去",
+  "tail_subtitle": "两百多 · 随时退 · 下班就能去",
+  "edit_style": "promo",
+  "opening_card": {
+    "file": "门头尾卡_720x1280.jpg",
+    "mode": "prepend",
+    "duration": 0.8
+  },
+  "schema": "ai-video-episode/v2",
+  "planned_duration": 32,
+  "episode_id": "ep_01",
+  "narrative_template": "storefront_progressive",
+  "seed_base": 20262600,
+  "pacing_preset": "comedy_fast",
+  "fit_duration": true,
+  "spec": {
+    "frames": 124,
+    "seconds": 5.1667,
+    "width": 544,
+    "height": 960,
+    "fps": 24,
+    "steps": 6
+  },
+  "style_override": "Live-action vertical 9:16 footage, realistic proportions, natural skin and fabric textures, restrained contrast and practical warm indoor lighting. Keep the original room geometry and materials. No signage, no lettering, no posters, no price lists, no text, no watermark.",
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "下班钩子与价格",
+      "purpose": "真实门头静帧后第一镜，用下班场景与两百多价格做3秒钩子。",
+      "photo": "photo_02",
+      "point": "sp_09",
+      "mode": "comfy_i2i",
+      "cast": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "right of center on the dry walkway beside the blue mosaic pool, facing the camera with a bright welcoming smile, a slim young Chinese man in his late twenties with neat short black hair, warm natural human skin and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe"
+      },
+      "scene": "An indoor rectangular pool with blue mosaic tiles, a broad grey granite rim and small round ceiling lights reflecting on the water. The dry walkway runs along the pool edge.",
+      "shot_type": "medium close-up",
+      "composition": "Eye level, chest up, A-Xing occupies the right half of the frame with the blue water and warm ceiling lights behind him; shallow depth of field, no empty ceiling band.",
+      "action": "A-Xing turns from the pool toward the camera, raises one hand in a friendly invitation and smiles",
+      "gaze": "Directly at the camera",
+      "camera": "Slow handheld push-in from medium to medium close-up",
+      "say": [
+        [
+          "alien_guest",
+          "下班就能去。",
+          "bright and inviting"
+        ],
+        [
+          "alien_guest",
+          "两百多，真不贵。",
+          "matter-of-fact and reassuring"
+        ]
+      ],
+      "h3_action": "The camera pushes in gently. A-Xing turns toward the lens and lifts one hand in an inviting gesture. {1} He lowers the hand and nods once with a relaxed smile. {2} His lips close and he holds a warm welcoming expression.",
+      "ambience": "Gentle lapping pool water with soft indoor room tone",
+      "transition": "Cut on the nod to a low-angle water shot",
+      "overrides": [
+        {
+          "field": "dialogue_timing",
+          "op": "set",
+          "value": [
+            {
+              "line": 1,
+              "start_s": 0.4,
+              "end_s": 1.95
+            },
+            {
+              "line": 2,
+              "start_s": 2.8,
+              "end_s": 4.25
+            }
+          ],
+          "reason": "2026-12-26 优化：124帧5.17s短镜，2句锚点0.4-1.95/2.8-4.25s，句间0.85s≥硬门槛0.8s防H3补念"
+        },
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "green skin",
+            "grey skin",
+            "bald head",
+            "long antennae",
+            "helmet",
+            "duplicate figures",
+            "extra people",
+            "caption text",
+            "signage"
+          ],
+          "reason": "2026-12-26 优化：锁死人数锚、角色外貌与零文字底线，杜绝多人与乱码招牌"
+        }
+      ]
+    },
+    {
+      "id": "shot_02",
+      "title": "浴资含泡澡与蓝马赛克",
+      "purpose": "用低角度贴水面推近展示蓝马赛克大浴池，同时讲清男士浴资含泡澡。",
+      "photo": "photo_02",
+      "point": "sp_02",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "cast_positions": {
+        "regular_guest": "near the granite pool rim on the right, leaning slightly forward with one hand reaching toward the water, a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile, smooth plain hairline, in a closed light grey cotton bathrobe"
+      },
+      "scene": "An indoor rectangular pool with blue mosaic tiles, a broad grey granite rim and small round ceiling lights reflecting on the water, faint steam above the surface.",
+      "shot_type": "low-angle medium shot",
+      "composition": "Camera close to the water surface, blue mosaic tiles filling the lower two thirds, Lao Zhou framed waist up near the rim on the right, water reflections in the foreground.",
+      "action": "Lao Zhou dips his fingertips toward the water and watches the ripples spread",
+      "gaze": "Down at the ripples, then toward the camera",
+      "camera": "Low-angle glide forward along the granite rim",
+      "say": [
+        [
+          "regular_guest",
+          "男士浴资含泡澡。",
+          "calm and matter-of-fact"
+        ],
+        [
+          "regular_guest",
+          "蓝马赛克，随便泡。",
+          "warm and inviting"
+        ]
+      ],
+      "h3_action": "The camera glides low above the water. Lao Zhou extends one hand toward the surface and gentle ripples widen across the blue mosaic. {1} He looks up toward the lens with a small knowing nod. {2} His lips close and he rests his hand on the granite rim.",
+      "ambience": "Soft water lapping and a faint indoor echo",
+      "transition": "Cut on the ripples to the warm wood SPA room",
+      "overrides": [
+        {
+          "field": "dialogue_timing",
+          "op": "set",
+          "value": [
+            {
+              "line": 1,
+              "start_s": 0.4,
+              "end_s": 1.95
+            },
+            {
+              "line": 2,
+              "start_s": 2.8,
+              "end_s": 4.25
+            }
+          ],
+          "reason": "2026-12-26 优化：124帧5.17s短镜，2句锚点0.4-1.95/2.8-4.25s，句间0.85s≥硬门槛0.8s防H3补念"
+        },
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "antennae on the older man",
+            "duplicate figures",
+            "extra people",
+            "caption text",
+            "signage"
+          ],
+          "reason": "2026-12-26 优化：锁死人数锚、角色外貌与零文字底线，杜绝多人与乱码招牌"
+        }
+      ]
+    },
+    {
+      "id": "shot_03",
+      "title": "七十分钟云舒意境SPA与扇形灯",
+      "purpose": "暖木SPA房与扇形灯下展示70分钟主商品，用躺下舒展的可见动作承接。",
+      "photo": "photo_07",
+      "point": "sp_01",
+      "mode": "comfy_i2i",
+      "cast": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "lying on his back on the single beige massage bed under the glowing fan-shaped shell wall lamp, head near the green-grey pillow, a slim young Chinese man in his late twenties with neat short black hair, warm natural human skin and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe"
+      },
+      "scene": "A warm wood SPA room with a glowing fan-shaped shell wall lamp, dark brown landscape wallpaper, pale wood wall panels, a single beige massage bed, a green-grey pillow and a rolled dark grey towel. No signage or lettering.",
+      "shot_type": "45-degree bedside overhead medium shot",
+      "composition": "The glowing fan lamp and the massage bed form a warm diagonal; A-Xing fills the center of the frame, no wall plaque or text visible.",
+      "action": "A-Xing lowers himself onto the bed, stretches his arms and exhales with visible relief",
+      "gaze": "Up toward the fan lamp, then toward the camera with a relaxed smile",
+      "camera": "Slow tilt down from the fan lamp to the bed",
+      "say": [
+        [
+          "alien_guest",
+          "七十分钟云舒意境。",
+          "soft and relaxed"
+        ],
+        [
+          "alien_guest",
+          "扇形灯下真放松。",
+          "content and unhurried"
+        ]
+      ],
+      "h3_action": "The camera tilts gently from the glowing fan lamp down to the bed. A-Xing settles onto the mattress, stretches both arms slightly and lets his shoulders drop. {1} He turns his eyes to the camera with a calm smile. {2} His lips close and he rests peacefully.",
+      "ambience": "Quiet warm room tone, very soft fabric rustle",
+      "transition": "Cut on the exhale to the massage bed detail",
+      "overrides": [
+        {
+          "field": "dialogue_timing",
+          "op": "set",
+          "value": [
+            {
+              "line": 1,
+              "start_s": 0.4,
+              "end_s": 1.95
+            },
+            {
+              "line": 2,
+              "start_s": 2.8,
+              "end_s": 4.25
+            }
+          ],
+          "reason": "2026-12-26 优化：124帧5.17s短镜，2句锚点0.4-1.95/2.8-4.25s，句间0.85s≥硬门槛0.8s防H3补念"
+        },
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "orange wall plaque",
+            "lettering",
+            "caption text",
+            "duplicate figures",
+            "extra people",
+            "green skin"
+          ],
+          "reason": "2026-12-26 优化：锁死人数锚、角色外貌与零文字底线，杜绝多人与乱码招牌"
+        }
+      ]
+    },
+    {
+      "id": "shot_04",
+      "title": "一人一床一技师",
+      "purpose": "淡蓝按摩床与叠放毛巾的整洁特写，佐证专业技师手法与一人一床一技师。",
+      "photo": "photo_04",
+      "point": "sp_03",
+      "mode": "comfy_i2i",
+      "cast": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "standing beside the nearest pale blue massage table on the left, one hand resting on the folded towel, a slim young Chinese man in his late twenties with neat short black hair, warm natural human skin and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe"
+      },
+      "scene": "Pale turquoise massage tables beside a row of dark framed frosted shower partitions, neatly folded towels, light grey tiled floor and soft overhead light. No text or signage.",
+      "shot_type": "medium close-up beside the table",
+      "composition": "The pale blue bed surface and folded towels lead diagonally into frame; A-Xing stands beside it in the upper left, shower partitions softly blurred behind.",
+      "action": "A-Xing pats the folded towel and gestures along the row of separate beds with an approving nod",
+      "gaze": "Toward the massage bed, then to the camera",
+      "camera": "Lateral dolly along the bed edge",
+      "say": [
+        [
+          "alien_guest",
+          "一人一床一技师。",
+          "clear and confident"
+        ],
+        [
+          "alien_guest",
+          "手法真到家。",
+          "impressed and warm"
+        ]
+      ],
+      "h3_action": "The camera moves laterally along the pale blue massage table. A-Xing rests a hand on the neatly folded towel and gives an approving nod. {1} He glances along the row of separate beds. {2} He turns back to the camera with a confident smile and closes his lips.",
+      "ambience": "Soft distant shower spray with quiet room tone",
+      "transition": "Cut on the nod to the sauna room",
+      "overrides": [
+        {
+          "field": "dialogue_timing",
+          "op": "set",
+          "value": [
+            {
+              "line": 1,
+              "start_s": 0.4,
+              "end_s": 1.95
+            },
+            {
+              "line": 2,
+              "start_s": 2.8,
+              "end_s": 4.25
+            }
+          ],
+          "reason": "2026-12-26 优化：124帧5.17s短镜，2句锚点0.4-1.95/2.8-4.25s，句间0.85s≥硬门槛0.8s防H3补念"
+        },
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "extra staff",
+            "extra people",
+            "duplicate figures",
+            "caption text",
+            "reflection figure",
+            "signage"
+          ],
+          "reason": "2026-12-26 优化：锁死人数锚、角色外貌与零文字底线，杜绝多人与乱码招牌"
+        }
+      ]
+    },
+    {
+      "id": "shot_05",
+      "title": "桑拿汗蒸与洗漱整洁",
+      "purpose": "木质桑拿房双人互动，展示桑拿汗蒸与更衣柜洗漱区的干净体验。",
+      "photo": "photo_09",
+      "point": "sp_06",
+      "mode": "comfy_i2i",
+      "cast": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "on the left of the wooden two-tier sauna bench, leaning forward slightly with one hand on his knee, a slim young Chinese man in his late twenties with neat short black hair, warm natural human skin and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe",
+        "regular_guest": "on the right of the same bench, turned slightly left with a relaxed smile, a middle-aged Chinese man with short neat dark hair, warm knowing smile, smooth plain hairline, in a closed light grey cotton bathrobe"
+      },
+      "scene": "A wooden sauna room with two-tier wooden benches, horizontal timber walls, a warm ceiling downlight and a slant of natural light across the planks. No text or signage.",
+      "shot_type": "side-backlit medium two-shot",
+      "composition": "Both men sit side by side on the lower bench, knees and wooden planks filling the foreground, warm diagonal light across the wall behind them.",
+      "action": "Lao Zhou pats the warm wooden bench while A-Xing wipes his brow and smiles",
+      "gaze": "They exchange a look, then Lao Zhou faces the camera",
+      "camera": "Gentle lateral parallax across the bench",
+      "say": [
+        [
+          "regular_guest",
+          "蒸完冲个澡，通透。",
+          "relaxed and satisfied"
+        ],
+        [
+          "regular_guest",
+          "柜子洗漱都干净。",
+          "matter-of-fact and reassuring"
+        ]
+      ],
+      "h3_action": "The camera slides slightly sideways with warm light on the wooden wall. Lao Zhou pats the bench and turns to the lens; A-Xing wipes his brow beside him. {1} Lao Zhou gives a satisfied nod. {2} He closes his lips while A-Xing smiles next to him.",
+      "ambience": "Warm dry sauna air and soft distant water sound",
+      "transition": "Cut on the shared smile to the rest lounge",
+      "overrides": [
+        {
+          "field": "dialogue_timing",
+          "op": "set",
+          "value": [
+            {
+              "line": 1,
+              "start_s": 0.4,
+              "end_s": 1.95
+            },
+            {
+              "line": 2,
+              "start_s": 2.8,
+              "end_s": 4.25
+            }
+          ],
+          "reason": "2026-12-26 优化：124帧5.17s短镜，2句锚点0.4-1.95/2.8-4.25s，句间0.85s≥硬门槛0.8s防H3补念"
+        },
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "antennae on the older man",
+            "duplicate figures",
+            "extra people",
+            "caption text",
+            "signage"
+          ],
+          "reason": "2026-12-26 优化：锁死人数锚、角色外貌与零文字底线，杜绝多人与乱码招牌"
+        }
+      ]
+    },
+    {
+      "id": "shot_06",
+      "title": "休息大厅山水墙与舍不得走",
+      "purpose": "沿休息大厅躺床纵深移动，传达去了舍不得走的体感与山水墙环境。",
+      "photo": "photo_03",
+      "point": "sp_07",
+      "mode": "comfy_i2i",
+      "cast": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "reclining on the right-side white lounge bed in the rest hall, propped on one elbow facing the camera, a slim young Chinese man in his late twenties with neat short black hair, warm natural human skin and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe"
+      },
+      "scene": "A quiet rest lounge with rows of white lounge beds, dark green cushions, folded grey towels and a dark wood slat ceiling, with a landscape accent wall softly visible in the background and no screens or lettering.",
+      "shot_type": "low-angle receding medium shot",
+      "composition": "Low camera along the row of white beds creates depth; A-Xing is framed in the foreground right with the wood slat ceiling receding above.",
+      "action": "A-Xing leans back on the cushion, tucks his hands behind his head and smiles lazily",
+      "gaze": "Toward the camera with a reluctant-to-leave expression",
+      "camera": "Slow push forward along the row of lounge beds",
+      "say": [
+        [
+          "alien_guest",
+          "山水墙下歇一会儿。",
+          "soft and unhurried"
+        ],
+        [
+          "alien_guest",
+          "去了就舍不得走。",
+          "playful and content"
+        ]
+      ],
+      "h3_action": "The camera pushes slowly along the row of lounge beds. A-Xing settles back onto the dark green cushion and tucks his hands behind his head. {1} He gives a small lazy smile toward the lens. {2} His lips close and he stays relaxed.",
+      "ambience": "Very quiet lounge room tone with faint distant water",
+      "transition": "Cut on the smile back to the pool walkway",
+      "overrides": [
+        {
+          "field": "dialogue_timing",
+          "op": "set",
+          "value": [
+            {
+              "line": 1,
+              "start_s": 0.4,
+              "end_s": 1.95
+            },
+            {
+              "line": 2,
+              "start_s": 2.8,
+              "end_s": 4.25
+            }
+          ],
+          "reason": "2026-12-26 优化：124帧5.17s短镜，2句锚点0.4-1.95/2.8-4.25s，句间0.85s≥硬门槛0.8s防H3补念"
+        },
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "projection screen",
+            "bright screen",
+            "pink text",
+            "caption text",
+            "duplicate figures",
+            "extra people"
+          ],
+          "reason": "2026-12-26 优化：锁死人数锚、角色外貌与零文字底线，杜绝多人与乱码招牌"
+        }
+      ]
+    },
+    {
+      "id": "shot_07",
+      "title": "团购随时退与能送兄弟",
+      "purpose": "池沿过肩双人中景老周讲清团购保障与转赠，完成决策理由层。",
+      "photo": "photo_02",
+      "point": "sp_10",
+      "mode": "comfy_i2i",
+      "cast": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "left of center standing firmly on the dry granite walkway with both feet outside the blue pool in the near foreground, seen slightly from behind in three-quarter view, a slim young Chinese man in his late twenties with neat short black hair, warm natural human skin and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe",
+        "regular_guest": "right of center standing firmly on the dry granite walkway with both feet outside the blue pool, facing A-Xing and the camera, holding up one index finger in a reassuring gesture, a middle-aged Chinese man with short neat dark hair, warm knowing smile, smooth plain hairline, in a closed light grey cotton bathrobe"
+      },
+      "scene": "An indoor rectangular pool with blue mosaic tiles, a broad grey granite rim and small round ceiling lights reflecting on the water, the dry walkway along the pool edge.",
+      "shot_type": "over-the-shoulder medium two-shot",
+      "composition": "Both men stand firmly on the dry granite walkway well outside the pool, the stone rim clearly separating their feet from the blue water; A-Xing's shoulder frames the left foreground, Lao Zhou in sharp focus on the right with the blue water behind him.",
+      "action": "Lao Zhou stays on the dry walkway, raises one finger to count off the benefits, then gestures generously toward A-Xing",
+      "gaze": "Lao Zhou looks at A-Xing then directly into the camera",
+      "camera": "Slow arc around the two men along the pool edge",
+      "say": [
+        [
+          "regular_guest",
+          "随时退，过期不怕。",
+          "steady and reassuring"
+        ],
+        [
+          "regular_guest",
+          "还能送兄弟。",
+          "warm and easygoing"
+        ]
+      ],
+      "h3_action": "The camera arcs gently along the dry walkway. Lao Zhou keeps both feet on the dry stone rim, lifts one finger, then opens his hand toward A-Xing. {1} A-Xing turns his head slightly with interest. {2} Lao Zhou smiles at the camera and closes his lips.",
+      "ambience": "Gentle lapping pool water with soft indoor echo",
+      "transition": "Cut on the gesture to the closing call to action",
+      "overrides": [
+        {
+          "field": "dialogue_timing",
+          "op": "set",
+          "value": [
+            {
+              "line": 1,
+              "start_s": 0.4,
+              "end_s": 1.95
+            },
+            {
+              "line": 2,
+              "start_s": 2.8,
+              "end_s": 4.25
+            }
+          ],
+          "reason": "2026-12-26 优化：124帧5.17s短镜，2句锚点0.4-1.95/2.8-4.25s，句间0.85s≥硬门槛0.8s防H3补念"
+        },
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "antennae on the older man",
+            "extra people",
+            "duplicate figures",
+            "caption text",
+            "signage"
+          ],
+          "reason": "2026-12-26 优化：锁死人数锚、角色外貌与零文字底线，杜绝多人与乱码招牌"
+        }
+      ]
+    },
+    {
+      "id": "shot_08",
+      "title": "团购点左下角收尾",
+      "purpose": "近景正脸直视镜头，指向左下角完成团购CTA与下班就能去的行动号召。",
+      "photo": "photo_07",
+      "point": "sp_13",
+      "mode": "comfy_i2i",
+      "cast": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "center frame in the warm wood SPA room near the glowing fan-shaped shell wall lamp, facing the camera directly, a slim young Chinese man in his late twenties with neat short black hair, warm natural human skin and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe"
+      },
+      "scene": "The warm wood SPA room with the glowing fan-shaped shell wall lamp, dark brown landscape wallpaper and pale wood wall panels, softly lit and free of any signage or lettering.",
+      "shot_type": "close-up",
+      "composition": "A-Xing fills the center of the frame from chest up, the warm fan lamp glowing softly behind his shoulder, clear space below his hand for the lower-left pointer.",
+      "action": "A-Xing smiles at the camera and points naturally toward the lower left corner",
+      "gaze": "Directly at the camera",
+      "camera": "Gentle push-in and hold",
+      "say": [
+        [
+          "alien_guest",
+          "团购点左下角。",
+          "clear and inviting"
+        ],
+        [
+          "alien_guest",
+          "下班就能去。",
+          "warm and decisive"
+        ]
+      ],
+      "h3_action": "The camera pushes in gently. A-Xing smiles at the lens and lowers his hand to point toward the lower left corner of the frame. {1} He gives a small confident nod. {2} His lips close and he holds the welcoming smile until the end.",
+      "ambience": "Quiet warm SPA room tone",
+      "transition": "Cut to the real storefront tail card",
+      "overrides": [
+        {
+          "field": "dialogue_timing",
+          "op": "set",
+          "value": [
+            {
+              "line": 1,
+              "start_s": 0.4,
+              "end_s": 1.95
+            },
+            {
+              "line": 2,
+              "start_s": 2.8,
+              "end_s": 4.25
+            }
+          ],
+          "reason": "2026-12-26 优化：124帧5.17s短镜，2句锚点0.4-1.95/2.8-4.25s，句间0.85s≥硬门槛0.8s防H3补念"
+        },
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "orange wall plaque",
+            "lettering",
+            "caption text",
+            "duplicate figures",
+            "extra people",
+            "signage"
+          ],
+          "reason": "2026-12-26 优化：锁死人数锚、角色外貌与零文字底线，杜绝多人与乱码招牌"
+        }
+      ]
+    }
+  ]
+}

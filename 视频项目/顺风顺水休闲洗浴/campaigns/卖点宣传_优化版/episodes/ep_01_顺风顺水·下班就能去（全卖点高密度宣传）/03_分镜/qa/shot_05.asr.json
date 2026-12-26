@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\04_切片视频\\shot_05.mp4",
+  "clip_sha": "ca3a7876a0cec1f9cc4bee60eeba7eca7965e12b14fd82251bf040ebe04ada4a",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.0,
+      "text": "蒸碗冲个早，通透，柜子洗漱都干净。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "蒸完冲个澡，通透。",
+    "柜子洗漱都干净。"
+  ],
+  "matches": [
+    {
+      "line": "蒸完冲个澡，通透。",
+      "matched": true,
+      "similarity": 0.714,
+      "segment": 0,
+      "start": 0.0,
+      "end": 2.5
+    },
+    {
+      "line": "柜子洗漱都干净。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 2.5,
+      "end": 5.0
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 5.167
+}

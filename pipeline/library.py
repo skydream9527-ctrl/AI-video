@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LIBRARY_DIR = ROOT / "library"
 SCHEMA = "ai-video-inspiration/v1"
 ACTIONS = ("list", "show", "search", "render", "check", "preview", "import", "adapt")
-EDIT_STYLES = {"ambient", "comedy", "vlog", "drama", "product"}
+EDIT_STYLES = {"ambient", "comedy", "vlog", "drama", "product", "promo"}
 SELLING_KINDS = {"product_feature", "decision_reason"}
 FORBIDDEN_CLAIMS = (
     "24小时营业",

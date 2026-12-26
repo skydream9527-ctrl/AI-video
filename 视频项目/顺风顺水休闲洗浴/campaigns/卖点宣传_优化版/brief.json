@@ -1,0 +1,29 @@
+{
+  "schema": "ai-video-brief/v1",
+  "target_count": 1,
+  "duration_range": [
+    25,
+    45
+  ],
+  "duration_strict": false,
+  "primary_selling_points": [
+    "sp_01"
+  ],
+  "audience": [
+    "下班后想放松的都市上班族",
+    "想找高性价比团购的洗浴用户"
+  ],
+  "preferred_styles": [
+    "promo"
+  ],
+  "platform": [
+    "抖音",
+    "视频号"
+  ],
+  "pilot_count": 1,
+  "batch_size": 1,
+  "attempt_limit": 3,
+  "episode_budget": 18,
+  "campaign_budget": 18,
+  "minutes_per_attempt": null
+}

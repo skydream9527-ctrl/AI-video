@@ -1,0 +1,135 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "z_image_turbo_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_4b_fp8_mixed.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "Live-action vertical 9:16 footage, realistic proportions, natural skin and fabric textures, restrained contrast and practical warm indoor lighting, Keep the original room geometry and materials. Scene: A quiet rest lounge with rows of white lounge beds, dark green cushions, folded grey towels and a dark wood slat ceiling, with a landscape accent wall softly visible in the background and no screens or lettering. Keep each person's features and wardrobe on the same person throughout, A-Xing: reclining on the right-side white lounge bed in the rest hall, propped on one elbow facing the camera, a slim young Chinese man in his late twenties with neat short black hair, warm natural human skin and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe. A-Xing: A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression, Face and hands stay fully human-like, Keep identical facial features, hairstyle and silver antennae in every shot, wardrobe follows the scene. A-Xing wardrobe: plain light grey cotton bathrobe, identical to the regular guest. Shot: low-angle receding medium shot, Composition: Low camera along the row of white beds creates depth, A-Xing is framed in the foreground right with the wood slat ceiling receding above, Action: A-Xing leans back on the cushion, tucks his hands behind his head and smiles lazily, Toward the camera with a reluctant-to-leave expression, Emotion: natural"
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers, green skin on A-Xing, grey skin on A-Xing, large black alien eyes on A-Xing, bald head on A-Xing, pointed ears on A-Xing, spacesuit on A-Xing, helmet on A-Xing, extra limbs on A-Xing, lettering on clothing on A-Xing, projection screen, bright screen, pink text, caption text, duplicate figures, extra people"
+    }
+  },
+  "13": {
+    "class_type": "ModelSamplingAuraFlow",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "shift": 3.0
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "shot_06_ref_photo_03_photo_03_20261213-182415.jpg"
+    }
+  },
+  "11": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "10",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 544,
+      "height": 960,
+      "crop": "center"
+    }
+  },
+  "6": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "11",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "13",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 20263606,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 0.65
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "storyboard/cell_06"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "round": "r02",
+  "title": "字号校准",
+  "mode": "followup",
+  "name": "顺风顺水休闲洗浴 · ep_01 顺风顺水·下班就能去（全卖点高密度宣传）",
+  "prompt_file": "r02_字号校准.md",
+  "attachments": [],
+  "export_title": "ep_01_顺风顺水·下班就能去（全卖点高密度宣传）_r02",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 31.964,
+    "transitions": [
+      4.508,
+      8.216,
+      11.924,
+      15.632,
+      19.34,
+      23.048,
+      26.756
+    ],
+    "tail": {
+      "start": 30.464,
+      "end": 31.964
+    },
+    "subtitles": [
+      {
+        "start": 6.477,
+        "end": 8.216,
+        "text": "蓝马赛克，／随便泡。"
+      },
+      {
+        "start": 8.496,
+        "end": 10.336,
+        "text": "七十分钟／云舒意境。"
+      }
+    ],
+    "tail_subtitle": null,
+    "bgm": false
+  }
+}

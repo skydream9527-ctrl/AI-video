@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_07",
+  "generation_key": "ad2d052c83d3c488b0dcbf63c07d7e46a3164c1b5185498b928b229540349e20",
+  "clip_sha": "c1832aafb57802c61dce85ed1867f67f8b6222555b455227e7d4d80ea7cf0a68",
+  "fast_sha": "e6e3fda4c33cd54b57de22e420c23ef773412ae59e69be7bf2e57128aed21a50",
+  "factor": 1.391704,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "池沿干区过肩弧移，两人双脚均站在干花岗岩池沿、老周抬指讲解、阿星前景肩部入画，无触角错挂与自发字幕",
+  "at": "2026-12-26T15:43:25"
+}

@@ -170,7 +170,8 @@ def ass_text(data: dict, font: Font) -> str:
     ]
     literal = str.maketrans({"{": "｛", "}": "｝", "\\": "＼"})
     for s in subs:
-        y = round(H * (TAIL_CENTER if s.get("tail") else SUB_CENTER))
+        center = data["style"].get("subtitle_center", SUB_CENTER)
+        y = round(H * (TAIL_CENTER if s.get("tail") else center))
         text = r"\N".join(line.translate(literal) for line in s["lines"])
         rows.append(f"Dialogue: 0,{_clock(s['start'])},{_clock(s['end'])},Default,,0,0,0,,"
                     rf"{{\pos({W // 2},{y})}}{text}")

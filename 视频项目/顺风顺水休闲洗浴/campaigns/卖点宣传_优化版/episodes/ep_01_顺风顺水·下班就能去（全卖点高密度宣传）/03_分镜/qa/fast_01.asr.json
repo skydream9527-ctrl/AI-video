@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\04_切片视频\\fast\\fast_01.mp4",
+  "clip_sha": "2c2a54b65b8cb863a2f3ab4c40f235a46f97a0edb8f118faa7c2e2de211de129",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.6,
+      "text": "下班就能去， 两百多真不贵。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "下班就能去。",
+    "两百多，真不贵。"
+  ],
+  "matches": [
+    {
+      "line": "下班就能去。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.0,
+      "end": 1.636
+    },
+    {
+      "line": "两百多，真不贵。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 1.636,
+      "end": 3.6
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 3.708
+}

@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\04_切片视频\\fast\\fast_07.mp4",
+  "clip_sha": "e6e3fda4c33cd54b57de22e420c23ef773412ae59e69be7bf2e57128aed21a50",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.6,
+      "text": "随时退 过期不怕 还能送兄弟"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "随时退，过期不怕。",
+    "还能送兄弟。"
+  ],
+  "matches": [
+    {
+      "line": "随时退，过期不怕。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.0,
+      "end": 2.1
+    },
+    {
+      "line": "还能送兄弟。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 2.1,
+      "end": 3.6
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 3.708
+}

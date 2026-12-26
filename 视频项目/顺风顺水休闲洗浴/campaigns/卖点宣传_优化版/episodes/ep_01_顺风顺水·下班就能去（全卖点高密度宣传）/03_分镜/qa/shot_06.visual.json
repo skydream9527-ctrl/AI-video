@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_06",
+  "generation_key": "823525af7f07d55bbd49e054995cc79eaaaae4ef32aa585c8a5df344802b819b",
+  "clip_sha": "823b496dd557e074650493deb59acc1bc8be79a2de57b1e3c12f12ce6a0cf3cc",
+  "fast_sha": "49caf5ba177bc8b9b99647525c930feda4cd7579c87633e4f1d7fba3d27a7df9",
+  "factor": 1.391704,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "休息大厅躺床纵深推进，阿星双手枕后放松、口型同步；画面以木格栅与躺床为主，山水墙入镜弱记WARN；无多余人物与自发字幕",
+  "at": "2026-12-26T15:43:25"
+}

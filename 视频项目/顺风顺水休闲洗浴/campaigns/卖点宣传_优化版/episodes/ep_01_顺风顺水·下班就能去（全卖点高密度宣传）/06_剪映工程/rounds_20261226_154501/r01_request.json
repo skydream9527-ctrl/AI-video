@@ -1,0 +1,72 @@
+{
+  "round": "r01",
+  "title": "画面骨架",
+  "mode": "new",
+  "name": "顺风顺水休闲洗浴 · ep_01 顺风顺水·下班就能去（全卖点高密度宣传）",
+  "prompt_file": "r01_画面骨架.md",
+  "attachments": [
+    {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\门头尾卡_720x1280.jpg",
+      "name": "门头尾卡_720x1280.jpg"
+    },
+    {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\04_切片视频\\fast\\fast_01.mp4",
+      "name": "fast_01.mp4"
+    },
+    {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\04_切片视频\\fast\\fast_02.mp4",
+      "name": "fast_02.mp4"
+    },
+    {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\04_切片视频\\fast\\fast_03.mp4",
+      "name": "fast_03.mp4"
+    },
+    {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\04_切片视频\\fast\\fast_04.mp4",
+      "name": "fast_04.mp4"
+    },
+    {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\04_切片视频\\fast\\fast_05.mp4",
+      "name": "fast_05.mp4"
+    },
+    {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\04_切片视频\\fast\\fast_06.mp4",
+      "name": "fast_06.mp4"
+    },
+    {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\04_切片视频\\fast\\fast_07.mp4",
+      "name": "fast_07.mp4"
+    },
+    {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\04_切片视频\\fast\\fast_08.mp4",
+      "name": "fast_08.mp4"
+    },
+    {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\门头尾卡_720x1280.jpg",
+      "name": "门头尾卡_720x1280.jpg"
+    }
+  ],
+  "export_title": "ep_01_顺风顺水·下班就能去（全卖点高密度宣传）_r01",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 31.964,
+    "transitions": [
+      4.508,
+      8.216,
+      11.924,
+      15.632,
+      19.34,
+      23.048,
+      26.756
+    ],
+    "tail": {
+      "start": 30.464,
+      "end": 31.964
+    },
+    "subtitles": [],
+    "tail_subtitle": null,
+    "bgm": false
+  }
+}

@@ -36,6 +36,12 @@ STYLES = {
     "vlog": (19, -24, 0.18, 2.0, "轻快木吉他，90–105 BPM", "自然跟拍"),
     "drama": (20, -28, 0.25, 2.5, "轻弦乐，70–85 BPM", "对话停顿与反应镜头"),
     "product": (21, -26, 0.12, 1.8, "轻电子节拍，95–110 BPM", "细节展示与重点定格"),
+    # 卖点宣传高密度快切：小字置底不抢画面（行高仍满足 ≥60px 验收）、人声略提、配乐更清晰（2026-12-26 逐帧对比优化）
+    "promo": (19, -20, 0.12, 1.5, "轻快明亮，95–110 BPM", "快切，卖点层层递进，句间不空档"),
+}
+
+STYLE_EXTRAS = {
+    "promo": {"subtitle_center": 0.86, "voice_gain_db": 3.5},
 }
 
 
@@ -43,16 +49,21 @@ def preset(name=None):
     key = name or "ambient"
     if key not in STYLES:
         raise ValueError(f"未知剪辑风格 {key}")
-    return dict(name=key, **dict(zip(("font","gain","transition","tail","music","rhythm"),STYLES[key])))
+    data = dict(name=key, **dict(zip(("font","gain","transition","tail","music","rhythm"),STYLES[key])))
+    data.update(STYLE_EXTRAS.get(key, {}))
+    return data
 
 
 def subtitle_style(plan=None) -> str:
-    size = (plan or {}).get("style", {}).get("font", FONT_SIZE)
+    style = (plan or {}).get("style", {})
+    size = style.get("font", FONT_SIZE)
+    center = style.get("subtitle_center", SUB_CENTER)
     return (
         f"**字幕样式（写死，不按界面观感调）**：白色普通字体、不透明、无描边动效；**字号 {size}**"
-        f"（下限 {FONT_MIN}，禁止 12——12 号在导出画面里几乎看不见），导出画面上单个汉字高约 {round(CHAR_PX * size / FONT_SIZE)} 像素；"
+        f"（剪映精修下限 {FONT_MIN}，禁止 12——12 号在导出画面里几乎看不见；ffmpeg 正式渲染按字体度量可到 15），"
+        f"导出画面上单个汉字高约 {round(CHAR_PX * size / FONT_SIZE)} 像素；"
         f"每行最多 {SUB_LINE_LIMIT} 个汉字，文本框宽 ≤560 像素，左右距画面边缘各 ≥80 像素，首尾汉字不得被裁切；"
-        f"水平居中，用「底部居中」位置预设，字幕块中心在画面高度 **{SUB_CENTER:.0%}**（整体落在 70%–82%），"
+        f"水平居中，用「底部居中」位置预设，字幕块中心在画面高度 **{center:.0%}**（整体落在 70%–92%），"
         "不遮挡人脸、不放画面顶部；若只有坐标参数：量程 -1~+1 时 `x=0, y=+0.52`，量程 0~1 时 `x=0.5, y=0.76`。"
         "禁用入场/退场/循环动画、花字、贴纸、字幕转场/特效/滤镜/蒙版。"
     )

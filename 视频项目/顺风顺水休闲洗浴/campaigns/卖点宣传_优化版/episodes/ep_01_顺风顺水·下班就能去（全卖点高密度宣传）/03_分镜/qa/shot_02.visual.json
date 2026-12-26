@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_02",
+  "generation_key": "5e1019a79051b6bcacd659217a54009a6b1e950f2002b88fa84077f2be98a94c",
+  "clip_sha": "c5f36ec5c9191892de8623183e16999ad1f9f4650d3cf1b6da70026ba083bb90",
+  "fast_sha": "a3686a52f66ddd754368c542b46f772ba4bb507959aa33d7d9836f86a34739c8",
+  "factor": 1.391704,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "低角度贴水面滑移+水波扩散，老周无触角、面容稳定，手触水动作与台词一致，无自发字幕",
+  "at": "2026-12-26T15:43:19"
+}
