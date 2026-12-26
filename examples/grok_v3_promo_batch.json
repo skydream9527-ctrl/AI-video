@@ -1,0 +1,338 @@
+{
+  "schema": "ai-video-inspiration-batch/v1",
+  "source": "Grok",
+  "batch_id": "v3_promo_benchmark_01",
+  "items": [
+    {
+      "schema": "ai-video-inspiration/v3",
+      "title": "下班三小时怎么花最值",
+      "industry": "洗浴SPA",
+      "track": "promo",
+      "story_pattern": "budget_value_breakdown",
+      "status": "gold",
+      "template": "storefront_progressive",
+      "hook": "下班后两三小时，别在家刷手机耗掉了，把泡澡、汗蒸和放松一次配齐。",
+      "plot_summary": "真实门头开场后，主角沿浴池、SPA房、桑拿与休息厅四个实拍区快切推进，穿插两镜实拍细节空镜，把包含项、体感与决策保障在32秒内讲清并落到尾卡团购行动引导。",
+      "selling_point_kind": "decision_reason",
+      "selling_point": "围绕已确认的组合体验项、单人单床服务与退改保障，用快节奏实景证据打消“费钱费时”的顾虑。",
+      "cta_slot": "末镜指向左下角团购入口，尾卡列出已确认核心价格档与退改规则。",
+      "audience": "下班后想高性价比放松的都市上班族",
+      "relationship": "单人镜头直聊（探店向导感）",
+      "emotion": "疲惫犹豫到松弛果断",
+      "ending": "近景微笑指向左下角后叠化到实拍门头尾卡",
+      "difficulty": "低",
+      "duration": 32,
+      "estimated_shots": 8,
+      "pacing_preset": "comedy_fast",
+      "edit_style": "promo",
+      "tags": ["下班", "高密度", "团购决策", "单人快切", "实拍B-roll"],
+      "cast": [
+        {
+          "id": "A",
+          "name": "阿陆",
+          "role": "懂门道的常客",
+          "description": "二十七八岁青年，穿素色浅灰棉质浴袍，表情松弛利落，说话直接带节奏感。"
+        }
+      ],
+      "shots": [
+        {
+          "id": "shot_01",
+          "purpose": "前3秒结论钩子",
+          "scene": "蓝色浴池干区走道",
+          "shot_type": "中近景",
+          "camera": "缓推",
+          "length": "mid",
+          "action": "阿陆从池边转身面向镜头抬手示意，神情轻松干脆",
+          "cast": ["A"],
+          "say": [
+            ["A", "下班别在家硬熬了。", "bright"],
+            ["A", "泡澡放松一次配齐。", "confident"]
+          ]
+        },
+        {
+          "id": "shot_02",
+          "purpose": "实景水波插入建立信任",
+          "scene": "蓝色马赛克浴池水面",
+          "shot_type": "低角度特写",
+          "camera": "缓推",
+          "broll": true,
+          "action": "实拍池面水光与圆灯倒影缓慢推近，纯环境水声",
+          "cast": [],
+          "say": []
+        },
+        {
+          "id": "shot_03",
+          "purpose": "交代核心入浴权益",
+          "scene": "蓝色浴池石材池沿",
+          "shot_type": "低角度中景",
+          "camera": "横移",
+          "length": "mid",
+          "action": "阿陆蹲在干区池沿轻拂水面，再抬头看镜头点头",
+          "cast": ["A"],
+          "say": [
+            ["A", "进门先泡开肩颈。", "calm"],
+            ["A", "大池子热乎又宽敞。", "warm"]
+          ]
+        },
+        {
+          "id": "shot_04",
+          "purpose": "主商品项目与房间环境",
+          "scene": "暖木SPA房按摩床旁",
+          "shot_type": "45度中景",
+          "camera": "下摇",
+          "length": "mid",
+          "action": "阿陆轻拍整洁按摩床和折好的毛巾，抬头看暖色壁灯",
+          "cast": ["A"],
+          "say": [
+            ["A", "单独房间单独床位。", "clear"],
+            ["A", "整套舒缓项目按透彻。", "relaxed"]
+          ]
+        },
+        {
+          "id": "shot_05",
+          "purpose": "汗蒸与整洁细节空镜",
+          "scene": "木质桑拿房木条墙与长凳",
+          "shot_type": "全景",
+          "camera": "缓移",
+          "broll": true,
+          "action": "实拍木质长凳与暖色斜光缓慢横移，带轻柔空间环境音",
+          "cast": [],
+          "say": []
+        },
+        {
+          "id": "shot_06",
+          "purpose": "交代桑拿洗漱整洁度",
+          "scene": "木质桑拿房内",
+          "shot_type": "侧光中景",
+          "camera": "缓推",
+          "length": "mid",
+          "action": "阿陆靠在温热木墙边舒展肩膀，对着镜头轻轻点头",
+          "cast": ["A"],
+          "say": [
+            ["A", "蒸完冲澡浑身通透。", "satisfied"],
+            ["A", "更衣洗漱区也收拾利落。", "reassuring"]
+          ]
+        },
+        {
+          "id": "shot_07",
+          "purpose": "休息厅体感与决策保障",
+          "scene": "休息大厅白色躺床区",
+          "shot_type": "纵深中景",
+          "camera": "缓推",
+          "length": "mid",
+          "action": "阿陆半靠在深绿靠枕上，竖起手指比划安心手势",
+          "cast": ["A"],
+          "say": [
+            ["A", "歇够再走完全不催人。", "relaxed"],
+            ["A", "随时可退也不用怕浪费。", "steady"]
+          ]
+        },
+        {
+          "id": "shot_08",
+          "purpose": "明确行动引导收口",
+          "scene": "暖木SPA房近景",
+          "shot_type": "近景",
+          "camera": "缓推",
+          "length": "mid",
+          "action": "阿陆正对镜头微笑，自然抬手指向画面左下角",
+          "cast": ["A"],
+          "say": [
+            ["A", "想试直接点左下角。", "inviting"],
+            ["A", "下班顺路就能安排上。", "decisive"]
+          ]
+        }
+      ],
+      "scene_needs": ["真实门头（仅片头/尾卡）", "浴池干区与水面", "SPA单间与按摩床", "木质桑拿房", "休息大厅躺床"],
+      "adapt_notes": "全部体验项、时长、价格档位与退改保障必须逐项核对 store_profile.json 已确认卖点；两镜 broll 优先用实拍无字照片做轻运动，不耗 GPU。"
+    },
+    {
+      "schema": "ai-video-inspiration/v3",
+      "title": "为什么老客从不赶周末来",
+      "industry": "洗浴SPA",
+      "track": "drama_comedy",
+      "story_pattern": "counter_intuitive_hook",
+      "status": "gold",
+      "template": "hook_first",
+      "hook": "为什么老客偏偏挑工作日晚上来？答案其实就在这三步里。",
+      "plot_summary": "开场用反常识提问抓住下班族注意力，主角单人边走动边拆解工作日错峰体验的三处爽点，穿插一镜静谧环境空镜佐证，最后给出轻松到店建议。",
+      "selling_point_kind": "decision_reason",
+      "selling_point": "用“工作日下班错峰放松”重构消费场景，把门店日常体验转化为当下就能执行的决策理由。",
+      "cta_slot": "末镜口播轻引导先囤券、下班随时用，不编造具体折扣数字。",
+      "audience": "周中加班疲惫、周末怕排队的人群",
+      "relationship": "单人反常识经验分享",
+      "emotion": "好奇发问到恍然认同",
+      "ending": "主角靠在躺床上挥手收尾，切实拍门头尾卡",
+      "difficulty": "低",
+      "duration": 30,
+      "estimated_shots": 5,
+      "pacing_preset": "vlog_standard",
+      "edit_style": "vlog",
+      "tags": ["反常识", "下班错峰", "单人零串脸", "决策理由"],
+      "cast": [
+        {
+          "id": "A",
+          "name": "老唐",
+          "role": "精打细算的老客",
+          "description": "三十五岁上下，短发利落，穿系紧腰带的浅灰棉质浴袍，神态从容爱讲大实话。"
+        }
+      ],
+      "shots": [
+        {
+          "id": "shot_01",
+          "purpose": "前2秒反常识提问抓停",
+          "scene": "大厅暖光过道",
+          "shot_type": "近景",
+          "camera": "缓推",
+          "length": "long",
+          "action": "老唐停下脚步转头看镜头，微微挑眉抛出疑问",
+          "cast": ["A"],
+          "say": [
+            ["A", "老客为啥总挑工作日来？", "curious"],
+            ["A", "因为这三步顺得离谱。", "knowing"]
+          ]
+        },
+        {
+          "id": "shot_02",
+          "purpose": "第一步热汤卸压",
+          "scene": "浴池干区边",
+          "shot_type": "中景",
+          "camera": "横移",
+          "length": "long",
+          "action": "老唐抬手比出数字一，侧身示意身后蓝池热气",
+          "cast": ["A"],
+          "say": [
+            ["A", "第一，进门直接先泡开。", "calm"],
+            ["A", "坐一天的僵硬立刻松掉。", "relieved"]
+          ]
+        },
+        {
+          "id": "shot_03",
+          "purpose": "实拍静谧房间细节佐证",
+          "scene": "暖木SPA房壁灯与床面",
+          "shot_type": "特写",
+          "camera": "缓推",
+          "broll": true,
+          "action": "实拍暖色扇形灯与整洁床品缓缓推近，突出安静质感",
+          "cast": [],
+          "say": []
+        },
+        {
+          "id": "shot_04",
+          "purpose": "第二步专业舒缓与安静休息",
+          "scene": "休息大厅躺床边",
+          "shot_type": "中近景",
+          "camera": "缓推",
+          "length": "long",
+          "action": "老唐坐上白色躺床拍了拍靠枕，语气笃定轻松",
+          "cast": ["A"],
+          "say": [
+            ["A", "第二，做完项目躺这儿歇。", "warm"],
+            ["A", "不用赶场也不用费心规划。", "relaxed"]
+          ]
+        },
+        {
+          "id": "shot_05",
+          "purpose": "第三步无压力决策收口",
+          "scene": "休息大厅纵深位",
+          "shot_type": "中景",
+          "camera": "缓退",
+          "length": "long",
+          "action": "老唐靠回靠枕挥了挥手，轻松面向镜头收尾",
+          "cast": ["A"],
+          "say": [
+            ["A", "第三，随时退完全没压力。", "reassuring"],
+            ["A", "今晚下班不如先对自己好点。", "warm"]
+          ]
+        }
+      ],
+      "scene_needs": ["无字室内过道", "浴池干区", "SPA房灯具床品特写", "休息大厅躺床"],
+      "adapt_notes": "可无缝迁移至咖啡馆、健身房、理发店等本地生活门店：只需把三步换成该店已确认的体验动线与退改保障，不编造营业时间或排队承诺。"
+    },
+    {
+      "schema": "ai-video-inspiration/v3",
+      "title": "下班后的第一声关机感",
+      "industry": "餐饮咖啡",
+      "track": "sensory",
+      "story_pattern": "sensory_mystery",
+      "status": "gold",
+      "template": "ambient_showcase",
+      "hook": "从街角脚步声切到杯壁落冰声，三秒完成从通勤到独处的切换。",
+      "plot_summary": "用两镜高质感实拍空镜与两镜单人动作交替剪辑，以环境声和热气/光影变化呈现独处座位的松弛感，零多人同框且跨行业通用。",
+      "selling_point_kind": "product_feature",
+      "selling_point": "清晰可感的安静角落与现做饮品体验，用声画对比放大“进门就安静下来”的真实空间价值。",
+      "cta_slot": "尾卡叠加门店位置方向或到店静坐提示（仅限已确认信息）。",
+      "audience": "想找安静角落独自放空的通勤族",
+      "relationship": "独处感官体验",
+      "emotion": "喧闹紧绷到安静沉浸",
+      "ending": "特写热气在窗光中慢慢散开，切实拍门头尾卡",
+      "difficulty": "低",
+      "duration": 26,
+      "estimated_shots": 4,
+      "pacing_preset": "vlog_standard",
+      "edit_style": "ambient",
+      "tags": ["感官声画", "跨行业可迁移", "单人", "空镜B-roll"],
+      "cast": [
+        {
+          "id": "A",
+          "name": "小简",
+          "role": "下班路过的白领",
+          "description": "二十多岁上班族，穿简约米色风衣，动作克制自然，面部放松无夸张表演。"
+        }
+      ],
+      "shots": [
+        {
+          "id": "shot_01",
+          "purpose": "听觉与动作建立切换点",
+          "scene": "靠窗木桌前",
+          "shot_type": "近景",
+          "camera": "缓推",
+          "length": "full",
+          "action": "小简轻轻合上包扣坐下，肩线明显下沉，长舒一口气",
+          "cast": ["A"],
+          "say": [
+            ["A", "忙完一整天，终于静下来了。", "soft"],
+            ["A", "这个角落刚好避开人声。", "calm"]
+          ]
+        },
+        {
+          "id": "shot_02",
+          "purpose": "窗光与桌面质感特写",
+          "scene": "窗边桌面与杯具",
+          "shot_type": "特写",
+          "camera": "缓推",
+          "broll": true,
+          "action": "实拍暖色窗光洒在木桌与饮品表面，镜头极慢推进",
+          "cast": [],
+          "say": []
+        },
+        {
+          "id": "shot_03",
+          "purpose": "空间纵深与座位交代",
+          "scene": "安静室内座位区",
+          "shot_type": "全景",
+          "camera": "横移",
+          "broll": true,
+          "action": "实拍错落座位与柔和顶灯横向掠过，呈现宽敞舒适感",
+          "cast": [],
+          "say": []
+        },
+        {
+          "id": "shot_04",
+          "purpose": "收束情绪与记忆点",
+          "scene": "靠窗座位",
+          "shot_type": "中近景",
+          "camera": "缓退",
+          "length": "full",
+          "action": "小简捧起温热杯子轻抿一口，望向窗外轻轻扬起嘴角",
+          "cast": ["A"],
+          "say": [
+            ["A", "不用社交，也不用赶时间。", "relaxed"],
+            ["A", "给自己留半小时真挺值。", "warm"]
+          ]
+        }
+      ],
+      "scene_needs": ["靠窗单人座位", "饮品与桌面局部实拍", "室内座位全景"],
+      "adapt_notes": "纯单人 + 两镜零 GPU 空镜，适合洗浴休息厅、书店、茶室、咖啡馆跨行业复用；避开任何屏幕、价目牌与杯身文字。"
+    }
+  ]
+}

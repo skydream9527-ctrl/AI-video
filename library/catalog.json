@@ -1,6 +1,6 @@
 {
   "schema": "ai-video-inspiration-catalog/v1",
-  "count": 45,
+  "count": 50,
   "items": [
     {
       "id": "insp_01",
@@ -17,7 +17,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "用加班后的身体紧绷做开场，让浴池热气把人从赶路状态里留下来。核心卖点是可先入浴放松的公共浴池或热水区。",
-      "selling_point": "门店提供可先入浴放松的公共浴池或热水区，客人能先把肩颈松开，再决定要不要继续停留。"
+      "selling_point": "门店提供可先入浴放松的公共浴池或热水区，客人能先把肩颈松开，再决定要不要继续停留。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "reluctant_stay",
+      "status": "verified",
+      "edit_style": "vlog",
+      "estimated_shots": 4,
+      "multi_cast_shots": 4,
+      "chars_per_sec": 0.69,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_02",
@@ -34,7 +44,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "用第一次护理时怕被推销的顾虑开场，让技师只问酸胀位置，把专业手法拍清楚。核心卖点是一对一的护理过程。",
-      "selling_point": "护理以专业手法和一对一服务过程为主，客人能看见确认力度、按压位置和做完后的放松，而不是被催着办卡。"
+      "selling_point": "护理以专业手法和一对一服务过程为主，客人能看见确认力度、按压位置和做完后的放松，而不是被催着办卡。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "myth_busting",
+      "status": "verified",
+      "edit_style": "ambient",
+      "estimated_shots": 4,
+      "multi_cast_shots": 4,
+      "chars_per_sec": 0.64,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_03",
@@ -51,7 +71,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "用外星来客把蒸汽当成地球的云，制造系列角色的好奇开场。懂行老客带他先入浴再护理，把到店顺序讲清楚。",
-      "selling_point": "到店顺序是先入浴、再体验护理。客人能先在浴池把身体泡开，再进入护理房，动线清楚、可跟拍。"
+      "selling_point": "到店顺序是先入浴、再体验护理。客人能先在浴池把身体泡开，再进入护理房，动线清楚、可跟拍。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "rookie_vs_veteran",
+      "status": "verified",
+      "edit_style": "comedy",
+      "estimated_shots": 4,
+      "multi_cast_shots": 4,
+      "chars_per_sec": 0.63,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_04",
@@ -68,7 +98,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "探店必须先认门，再看见里面的热气和池水。卖点跟着动线出现，不在开头一次报完。",
-      "selling_point": "新客能被实拍证明的入口、浴池和室内动线带进去。先看清怎么进、第一层空间是什么，再落到可入浴的池边。"
+      "selling_point": "新客能被实拍证明的入口、浴池和室内动线带进去。先看清怎么进、第一层空间是什么，再落到可入浴的池边。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "rookie_vs_veteran",
+      "status": "verified",
+      "edit_style": "vlog",
+      "estimated_shots": 4,
+      "multi_cast_shots": 4,
+      "chars_per_sec": 0.57,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_05",
@@ -85,7 +125,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "用朋友打赌你待不住三分钟做开场，让怕热的人自己承认比预想更能待。核心卖点是可体验的桑拿或汗蒸空间。",
-      "selling_point": "门店有可体验的桑拿或汗蒸空间。客人能走进去、坐下来，并用自己的体感决定还能不能再待一会儿。"
+      "selling_point": "门店有可体验的桑拿或汗蒸空间。客人能走进去、坐下来，并用自己的体感决定还能不能再待一会儿。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "peer_bet_challenge",
+      "status": "verified",
+      "edit_style": "comedy",
+      "estimated_shots": 3,
+      "multi_cast_shots": 2,
+      "chars_per_sec": 0.6,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_06",
@@ -102,7 +152,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "护理结束后，人在休息大厅坐下就不想起身。核心卖点是体验后可停留的休息空间。",
-      "selling_point": "体验结束后有可停留的休息空间。客人能坐下、放下包，把原本要赶的下一场往后推一会儿。"
+      "selling_point": "体验结束后有可停留的休息空间。客人能坐下、放下包，把原本要赶的下一场往后推一会儿。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "reluctant_stay",
+      "status": "verified",
+      "edit_style": "ambient",
+      "estimated_shots": 3,
+      "multi_cast_shots": 2,
+      "chars_per_sec": 0.68,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_07",
@@ -119,7 +179,17 @@
       ],
       "selling_point_kind": "decision_reason",
       "core_idea": "客人以为快到期的体验券已经作废，到店后先把真实规则问清楚，再决定当晚去不去。核心卖点是需要当场核实的有效期或退改规则。",
-      "selling_point": "到店前可核实有效期或退改规则。客人不必凭猜测放弃，能在前台把规则问清楚，再决定当晚是否到店。"
+      "selling_point": "到店前可核实有效期或退改规则。客人不必凭猜测放弃，能在前台把规则问清楚，再决定当晚是否到店。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "budget_value_breakdown",
+      "status": "verified",
+      "edit_style": "drama",
+      "estimated_shots": 3,
+      "multi_cast_shots": 2,
+      "chars_per_sec": 0.59,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_08",
@@ -136,7 +206,17 @@
       ],
       "selling_point_kind": "decision_reason",
       "core_idea": "新来的兄弟一路追问贵不贵，老客不报数字，只带他看池、看房、看休息区。核心卖点是适合结伴到店、由体验决定去留。",
-      "selling_point": "适合结伴到店。新客可以先看空间和体验，再自己决定还来不来，不必在门口先被价格问答拦住。"
+      "selling_point": "适合结伴到店。新客可以先看空间和体验，再自己决定还来不来，不必在门口先被价格问答拦住。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "budget_value_breakdown",
+      "status": "verified",
+      "edit_style": "comedy",
+      "estimated_shots": 3,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.5,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_09",
@@ -153,7 +233,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "用一句只坐一分钟的约定，拍出窗边座位如何把赶路的人留下来。核心卖点是适合短暂停留的座位与窗边环境。",
-      "selling_point": "店里有适合短暂停留的座位与窗边环境。路过的人能坐下，把原本只停一下的计划改成再坐一会儿。"
+      "selling_point": "店里有适合短暂停留的座位与窗边环境。路过的人能坐下，把原本只停一下的计划改成再坐一会儿。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "reluctant_stay",
+      "status": "verified",
+      "edit_style": "vlog",
+      "estimated_shots": 3,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.47,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_10",
@@ -170,7 +260,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "雨点打在窗上，两人躲雨进店本想站一会儿就走，热饮放下后改口等雨停。核心卖点是可停留避雨的室内座位与热饮。",
-      "selling_point": "店里有可停留避雨的室内座位，并能提供热饮。路过的人可以先暖手，再决定什么时候离开。"
+      "selling_point": "店里有可停留避雨的室内座位，并能提供热饮。路过的人可以先暖手，再决定什么时候离开。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "reluctant_stay",
+      "status": "verified",
+      "edit_style": "ambient",
+      "estimated_shots": 3,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.57,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_11",
@@ -187,7 +287,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "午休很短的两个人原本只想打包，第一口热面之后改成坐下吃完。核心卖点是适合堂食的热食与出餐过程。",
-      "selling_point": "店里有适合堂食的热食，出餐过程可见。赶时间的人也能先坐下，把热乎的一餐吃完再走。"
+      "selling_point": "店里有适合堂食的热食，出餐过程可见。赶时间的人也能先坐下，把热乎的一餐吃完再走。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "reluctant_stay",
+      "status": "verified",
+      "edit_style": "comedy",
+      "estimated_shots": 3,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.66,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_12",
@@ -204,7 +314,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "新客从门口走到吧台，店员先问要不要热的，不连珠介绍。核心卖点是清楚的到店动线与吧台服务。",
-      "selling_point": "第一次来的人能看清入口、吧台和座位。店员用简单确认完成点单，客人能顺利找到位置坐下。"
+      "selling_point": "第一次来的人能看清入口、吧台和座位。店员用简单确认完成点单，客人能顺利找到位置坐下。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "rookie_vs_veteran",
+      "status": "verified",
+      "edit_style": "vlog",
+      "estimated_shots": 4,
+      "multi_cast_shots": 2,
+      "chars_per_sec": 0.69,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_13",
@@ -221,7 +341,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "烤箱门一开，路过的人脚步慢了半拍，现烤过程把路过变成进店停留。核心卖点是可见的现烤或现做出品过程。",
-      "selling_point": "客人能看见现烤或现做出品过程。热气和刚出炉的食物把路过的人吸引进店，并可能改成留下吃。"
+      "selling_point": "客人能看见现烤或现做出品过程。热气和刚出炉的食物把路过的人吸引进店，并可能改成留下吃。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "sensory_mystery",
+      "status": "verified",
+      "edit_style": "product",
+      "estimated_shots": 3,
+      "multi_cast_shots": 1,
+      "chars_per_sec": 0.57,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_14",
@@ -238,7 +368,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "系列搭档为了一份甜品拌嘴，最后还是一人一勺。核心卖点是适合分享的招牌单品。",
-      "selling_point": "店里有适合分享的招牌单品。两人可以围着同一份食物完成从争抢到共享的小情节。"
+      "selling_point": "店里有适合分享的招牌单品。两人可以围着同一份食物完成从争抢到共享的小情节。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "peer_bet_challenge",
+      "status": "verified",
+      "edit_style": "comedy",
+      "estimated_shots": 3,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.47,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_15",
@@ -255,7 +395,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "加班结束的人进店时话很少，一碗热汤放下后才重新开口。核心卖点是下班后能吃到的热食或热汤。",
-      "selling_point": "下班后能吃到热食或热汤。疲惫的人可以先坐下喝一口热的，再慢慢把一天收住。"
+      "selling_point": "下班后能吃到热食或热汤。疲惫的人可以先坐下喝一口热的，再慢慢把一天收住。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "urgent_rescue",
+      "status": "verified",
+      "edit_style": "drama",
+      "estimated_shots": 3,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.63,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_16",
@@ -272,7 +422,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "带电脑来的人原本担心店里太吵，坐下后发现角落足够安静，摘下耳机把最后一页改完。核心卖点是适合短暂办公或停留的安静座位。",
-      "selling_point": "店里有适合短暂办公或停留的安静座位。需要临时办事的人能找到角落坐下，把事情做完。"
+      "selling_point": "店里有适合短暂办公或停留的安静座位。需要临时办事的人能找到角落坐下，把事情做完。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "general",
+      "status": "verified",
+      "edit_style": "ambient",
+      "estimated_shots": 3,
+      "multi_cast_shots": 1,
+      "chars_per_sec": 0.72,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_17",
@@ -289,7 +449,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "客人坐下先说别剪太短，发型师先问日常怎么打理，再给可回退的方案。核心卖点是先沟通再动手的剪发或造型服务。",
-      "selling_point": "剪发或造型先沟通再动手。客人能说出顾虑，发型师按日常打理习惯给出可接受的长度，而不是直接开剪。"
+      "selling_point": "剪发或造型先沟通再动手。客人能说出顾虑，发型师按日常打理习惯给出可接受的长度，而不是直接开剪。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "myth_busting",
+      "status": "verified",
+      "edit_style": "vlog",
+      "estimated_shots": 4,
+      "multi_cast_shots": 4,
+      "chars_per_sec": 0.75,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_18",
@@ -306,7 +476,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "客人带着网上色卡进门，发型师先看她现在的底色，再给出能落地的调整。核心卖点是根据现有发质和底色做沟通的染护服务。",
-      "selling_point": "染护服务会根据现有发质和底色沟通，不直接答应与图片完全同款。客人能看清旧发、比较色卡，再接受可维持的颜色。"
+      "selling_point": "染护服务会根据现有发质和底色沟通，不直接答应与图片完全同款。客人能看清旧发、比较色卡，再接受可维持的颜色。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "general",
+      "status": "verified",
+      "edit_style": "vlog",
+      "estimated_shots": 4,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.71,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_19",
@@ -323,7 +503,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "美甲做到一半客人忽然改主意，美甲师先停下来确认改哪一只、改到什么程度。核心卖点是可沟通修改的美甲或手部护理过程。",
-      "selling_point": "美甲或手部护理过程可以沟通修改。客人临时改主意时，服务会先停下来问清楚，再继续做。"
+      "selling_point": "美甲或手部护理过程可以沟通修改。客人临时改主意时，服务会先停下来问清楚，再继续做。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "myth_busting",
+      "status": "verified",
+      "edit_style": "product",
+      "estimated_shots": 3,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.56,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_20",
@@ -340,7 +530,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "第一次护理的客人躺下后还抓着手机，美容师先让她把肩放松，过程只围绕清洁和放松。核心卖点是以护理过程为主的面部或皮肤护理。",
-      "selling_point": "面部或皮肤护理以过程为主。客人能看见清洁、放松和结束后的自我护理询问，而不是被催着办卡。"
+      "selling_point": "面部或皮肤护理以过程为主。客人能看见清洁、放松和结束后的自我护理询问，而不是被催着办卡。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "myth_busting",
+      "status": "verified",
+      "edit_style": "ambient",
+      "estimated_shots": 3,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.61,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_21",
@@ -357,7 +557,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "不爱聊天的客人要求按平时那样、少说话，理发师用准确动作接住需求。核心卖点是按客人习惯沟通的理发服务。",
-      "selling_point": "理发服务可以按客人习惯沟通。不爱闲聊的人也能被准确理解，剪完后自己确认正好。"
+      "selling_point": "理发服务可以按客人习惯沟通。不爱闲聊的人也能被准确理解，剪完后自己确认正好。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "general",
+      "status": "verified",
+      "edit_style": "comedy",
+      "estimated_shots": 3,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.57,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_22",
@@ -374,7 +584,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "怕卷度夸张的客人被闺蜜拉来，发型师给出可接受的自然弧度。核心卖点是可沟通卷度的烫发或造型服务。",
-      "selling_point": "烫发或造型可以沟通卷度。客人能先听方案、看弧度，再决定是否尝试，而不是被做成夸张造型。"
+      "selling_point": "烫发或造型可以沟通卷度。客人能先听方案、看弧度，再决定是否尝试，而不是被做成夸张造型。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "shared_bond",
+      "status": "verified",
+      "edit_style": "comedy",
+      "estimated_shots": 3,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.56,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_23",
@@ -391,7 +611,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "加班的人冲进店只想买水，看见热柜和便当后停住，顺手解决晚饭。核心卖点是即取即走的饮品与简餐。",
-      "selling_point": "店里有即取即走的饮品与简餐。路过的人可以快速拿到水和晚饭，不必专门再找一餐。"
+      "selling_point": "店里有即取即走的饮品与简餐。路过的人可以快速拿到水和晚饭，不必专门再找一餐。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "urgent_rescue",
+      "status": "verified",
+      "edit_style": "comedy",
+      "estimated_shots": 3,
+      "multi_cast_shots": 1,
+      "chars_per_sec": 0.57,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_24",
@@ -408,7 +638,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "客人蹲在货架前找了半天，店员没有走开，从底层把商品拿出来。核心卖点是店员协助找货的现场服务。",
-      "selling_point": "店员会协助找货。客人找不到时能得到现场帮助，不必空手离开。"
+      "selling_point": "店员会协助找货。客人找不到时能得到现场帮助，不必空手离开。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "general",
+      "status": "verified",
+      "edit_style": "vlog",
+      "estimated_shots": 3,
+      "multi_cast_shots": 2,
+      "chars_per_sec": 0.77,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_25",
@@ -425,7 +665,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "雨夜里橱窗灯把加班回家的人送进店，他买到伞和热饮后道谢离开。核心卖点是雨夜可停留的零售空间与应急商品，营业时段仍按该店已确认事实。",
-      "selling_point": "雨夜可进入并停留的零售空间，能提供应急商品和热饮。是否夜间营业必须按该店已确认事实改写。"
+      "selling_point": "雨夜可进入并停留的零售空间，能提供应急商品和热饮。是否夜间营业必须按该店已确认事实改写。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "urgent_rescue",
+      "status": "verified",
+      "edit_style": "ambient",
+      "estimated_shots": 3,
+      "multi_cast_shots": 2,
+      "chars_per_sec": 0.57,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_26",
@@ -442,7 +692,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "孩子进门先认冷柜，自己找到常喝的酸奶，家长只负责跟上和结账。核心卖点是家庭顾客能快速找到的日常商品。",
-      "selling_point": "家庭顾客能快速找到日常商品。孩子可以自己选到熟悉的东西，家长完成结账后离开。"
+      "selling_point": "家庭顾客能快速找到日常商品。孩子可以自己选到熟悉的东西，家长完成结账后离开。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "shared_bond",
+      "status": "verified",
+      "edit_style": "vlog",
+      "estimated_shots": 3,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.5,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_27",
@@ -459,7 +719,17 @@
       ],
       "selling_point_kind": "decision_reason",
       "core_idea": "客人拿起商品先看日期，店员当面指出日期位置并按已确认规则说明。核心卖点是需要当场核实的日期或售后规则。",
-      "selling_point": "谨慎顾客可以当场核实日期或售后规则。店员指出位置、讲清该店已确认的处理方式后，客人才决定购买。"
+      "selling_point": "谨慎顾客可以当场核实日期或售后规则。店员指出位置、讲清该店已确认的处理方式后，客人才决定购买。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "myth_busting",
+      "status": "verified",
+      "edit_style": "vlog",
+      "estimated_shots": 3,
+      "multi_cast_shots": 2,
+      "chars_per_sec": 0.67,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_28",
@@ -476,7 +746,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "下班后不想动的人说只练十分钟，热身后却自己加了一组。核心卖点是可快速开始的训练空间或课程体验。",
-      "selling_point": "训练空间或课程体验可以快速开始。不想动的人能先完成短热身，再自己决定要不要继续。"
+      "selling_point": "训练空间或课程体验可以快速开始。不想动的人能先完成短热身，再自己决定要不要继续。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "reluctant_stay",
+      "status": "verified",
+      "edit_style": "comedy",
+      "estimated_shots": 3,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.47,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_29",
@@ -493,7 +773,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "新人一上来就想加重量，教练先让他空手站好，纠正站姿后再给轻重量。核心卖点是有人指导动作的训练服务。",
-      "selling_point": "训练有人指导动作。新人不会被立刻推上大重量，而是先把站姿和呼吸做对。"
+      "selling_point": "训练有人指导动作。新人不会被立刻推上大重量，而是先把站姿和呼吸做对。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "urgent_rescue",
+      "status": "verified",
+      "edit_style": "vlog",
+      "estimated_shots": 3,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.59,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_30",
@@ -510,7 +800,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "第一次上团课的人躲在最后一排，教练把动作拆慢，她最终跟上最后一个八拍。核心卖点是可跟随的团课或集体训练。",
-      "selling_point": "团课或集体训练可以跟随。新人可以站在后排，按拆慢的节奏跟上，而不被点名批评。"
+      "selling_point": "团课或集体训练可以跟随。新人可以站在后排，按拆慢的节奏跟上，而不被点名批评。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "process_reveal",
+      "status": "verified",
+      "edit_style": "vlog",
+      "estimated_shots": 3,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.58,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_31",
@@ -527,7 +827,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "练完想走的人被留下拉伸，躺下后承认腿更需要这几分钟。核心卖点是训练后可完成的拉伸或放松环节。",
-      "selling_point": "训练后可以完成拉伸或放松。赶时间的人也能先把腿松开，再离开。"
+      "selling_point": "训练后可以完成拉伸或放松。赶时间的人也能先把腿松开，再离开。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "reluctant_stay",
+      "status": "verified",
+      "edit_style": "ambient",
+      "estimated_shots": 3,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.64,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_32",
@@ -544,7 +854,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "孩子进门不找座位，先伸手摸材料；老师不先讲规则，先让孩子动手。核心卖点是可动手体验的课堂或活动材料。",
-      "selling_point": "课堂或活动有可动手体验的材料。坐不住的孩子可以先摸到材料，再慢慢坐下。"
+      "selling_point": "课堂或活动有可动手体验的材料。坐不住的孩子可以先摸到材料，再慢慢坐下。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "shared_bond",
+      "status": "verified",
+      "edit_style": "vlog",
+      "estimated_shots": 3,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.5,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_33",
@@ -561,7 +881,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "家长原本只打算接走，看见孩子举起作品后蹲下来听完。核心卖点是课堂结束后可被看见的作品或成果。",
-      "selling_point": "课堂结束后有可被看见的作品或成果。家长能停下来听孩子讲完，而不只是把人接走。"
+      "selling_point": "课堂结束后有可被看见的作品或成果。家长能停下来听孩子讲完，而不只是把人接走。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "reluctant_stay",
+      "status": "verified",
+      "edit_style": "vlog",
+      "estimated_shots": 3,
+      "multi_cast_shots": 2,
+      "chars_per_sec": 0.53,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_34",
@@ -578,7 +908,17 @@
       ],
       "selling_point_kind": "decision_reason",
       "core_idea": "家长进门先说今天只试听、先不决定，老师同意先看孩子是否适应。核心卖点是可先体验再决定的试听或体验课。",
-      "selling_point": "机构提供可先体验再决定的试听或体验课。家长可以先看孩子反应，再决定是否继续了解安排。"
+      "selling_point": "机构提供可先体验再决定的试听或体验课。家长可以先看孩子反应，再决定是否继续了解安排。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "myth_busting",
+      "status": "verified",
+      "edit_style": "drama",
+      "estimated_shots": 4,
+      "multi_cast_shots": 4,
+      "chars_per_sec": 0.78,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_35",
@@ -595,7 +935,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "弟弟躲在姐姐身后不肯进门，姐姐先进去坐下后他才跟上，最后自己举手。核心卖点是可同时接待手足或同伴的课堂。",
-      "selling_point": "课堂可以同时接待手足或同伴。依赖同伴的孩子可以先跟着熟悉的人进门，再慢慢自己参与。"
+      "selling_point": "课堂可以同时接待手足或同伴。依赖同伴的孩子可以先跟着熟悉的人进门，再慢慢自己参与。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "rookie_vs_veteran",
+      "status": "verified",
+      "edit_style": "comedy",
+      "estimated_shots": 3,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.62,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_36",
@@ -612,7 +962,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "旅客拖着箱子进门，第一件事是放下行李、确认床铺，再坐下歇一会儿。核心卖点是可放下行李并短暂休息的客房。",
-      "selling_point": "客房能放下行李并短暂休息。刚抵达的人可以先安顿，再决定是否立刻出门。"
+      "selling_point": "客房能放下行李并短暂休息。刚抵达的人可以先安顿，再决定是否立刻出门。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "reluctant_stay",
+      "status": "verified",
+      "edit_style": "vlog",
+      "estimated_shots": 3,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.53,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_37",
@@ -629,7 +989,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "旅客醒来后没有立刻看手机，拉开窗帘让房间先亮起来。核心卖点是客房采光或窗边停留空间。",
-      "selling_point": "客房有可感知的采光或窗边停留空间。住客醒来后可以先用这点光，再开始一天。"
+      "selling_point": "客房有可感知的采光或窗边停留空间。住客醒来后可以先用这点光，再开始一天。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "urgent_rescue",
+      "status": "verified",
+      "edit_style": "ambient",
+      "estimated_shots": 3,
+      "multi_cast_shots": 2,
+      "chars_per_sec": 0.64,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_38",
@@ -646,7 +1016,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "退房时前台没有先报价，只问夜里睡得如何，旅客停下来给出实话。核心卖点是入住后可感知的安静或休息质量。",
-      "selling_point": "住客离开前能说出对安静或休息质量的感受。前台先问体验，而不是先推进下一笔交易。"
+      "selling_point": "住客离开前能说出对安静或休息质量的感受。前台先问体验，而不是先推进下一笔交易。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "reluctant_stay",
+      "status": "verified",
+      "edit_style": "vlog",
+      "estimated_shots": 3,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.85,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_39",
@@ -663,7 +1043,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "原计划出门吃饭的旅客被雨留下，民宿厨房能用，两人改成在屋里煮面。核心卖点是住客可使用的厨房或简易烹饪空间。",
-      "selling_point": "住客可使用厨房或简易烹饪空间。天气打断出门计划时，旅客可以在屋里完成一餐热食。"
+      "selling_point": "住客可使用厨房或简易烹饪空间。天气打断出门计划时，旅客可以在屋里完成一餐热食。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "general",
+      "status": "verified",
+      "edit_style": "ambient",
+      "estimated_shots": 3,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.69,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_40",
@@ -680,7 +1070,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "车主进店先要求别换件、先听异响，技师绕车检查后再说明。核心卖点是先检查再说明的保养或检修流程。",
-      "selling_point": "保养或检修先检查再说明。车主能看见绕车、听异响、看轮胎的过程，再决定是否做已确认项目。"
+      "selling_point": "保养或检修先检查再说明。车主能看见绕车、听异响、看轮胎的过程，再决定是否做已确认项目。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "myth_busting",
+      "status": "verified",
+      "edit_style": "vlog",
+      "estimated_shots": 3,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.58,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_41",
@@ -697,7 +1097,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "车主原本想站在旁边盯着洗车，店员请他到能看见进度的休息位。核心卖点是洗车过程可见、客人可等候的现场安排。",
-      "selling_point": "洗车过程可见，客人可以在能看见工位的位置等候。不放心的车主不必一直站在车旁。"
+      "selling_point": "洗车过程可见，客人可以在能看见工位的位置等候。不放心的车主不必一直站在车旁。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "general",
+      "status": "verified",
+      "edit_style": "product",
+      "estimated_shots": 3,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.67,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_42",
@@ -714,7 +1124,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "车主看见提示灯后以为要做大保养，店员先测胎压并把数值指给他看。核心卖点是可当场完成的基础检查。",
-      "selling_point": "店里可以当场完成基础检查，例如胎压。问题被测量说清楚后，车主再决定下一步。"
+      "selling_point": "店里可以当场完成基础检查，例如胎压。问题被测量说清楚后，车主再决定下一步。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "myth_busting",
+      "status": "verified",
+      "edit_style": "vlog",
+      "estimated_shots": 3,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.81,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_43",
@@ -731,7 +1151,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "紧张的就诊者要求先把担心说完再检查，医护人员先倾听再开始。核心卖点是先倾听再检查的接诊沟通。",
-      "selling_point": "接诊沟通先倾听再检查。紧张的人能把担心说完，再配合检查。"
+      "selling_point": "接诊沟通先倾听再检查。紧张的人能把担心说完，再配合检查。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "myth_busting",
+      "status": "verified",
+      "edit_style": "drama",
+      "estimated_shots": 3,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.53,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_44",
@@ -748,7 +1178,17 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "第一次来的人先认清诊室和牙椅，听完步骤后再决定躺下。核心卖点是可参观动线清楚的口腔检查或洁牙环境。",
-      "selling_point": "口腔检查或洁牙环境动线清楚。怕器械声音的人可以先看清牙椅和灯，听完步骤再决定是否躺下。"
+      "selling_point": "口腔检查或洁牙环境动线清楚。怕器械声音的人可以先看清牙椅和灯，听完步骤再决定是否躺下。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "myth_busting",
+      "status": "verified",
+      "edit_style": "vlog",
+      "estimated_shots": 3,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.61,
+      "solo": false,
+      "has_broll": false
     },
     {
       "id": "insp_45",
@@ -765,7 +1205,175 @@
       ],
       "selling_point_kind": "product_feature",
       "core_idea": "复诊的人进门先说自己的感受，医护人员先核对上次记录再检查。核心卖点是可复诊核对的连续接诊安排。",
-      "selling_point": "机构有可复诊核对的连续接诊安排。就诊者可以回来描述变化，医护人员先对记录再检查，不提前宣布结束。"
+      "selling_point": "机构有可复诊核对的连续接诊安排。就诊者可以回来描述变化，医护人员先对记录再检查，不提前宣布结束。",
+      "schema": "ai-video-inspiration/v2",
+      "track": "drama_comedy",
+      "story_pattern": "process_reveal",
+      "status": "verified",
+      "edit_style": "vlog",
+      "estimated_shots": 3,
+      "multi_cast_shots": 3,
+      "chars_per_sec": 0.81,
+      "solo": false,
+      "has_broll": false
+    },
+    {
+      "id": "insp_46",
+      "title": "同一晚，两种耗法",
+      "industry": "洗浴SPA",
+      "template": "hook_first",
+      "duration": 32,
+      "audience": "下班后想把晚上花得更值的都市上班族",
+      "tags": [
+        "算账拆解",
+        "下班",
+        "团购决策",
+        "单人快切",
+        "实拍B-roll"
+      ],
+      "selling_point_kind": "decision_reason",
+      "selling_point": "用可核实的组合体验项和退改规则方向，帮下班族判断这一晚时间花在哪更值，不报具体价格。",
+      "origin": {
+        "source": "Grok",
+        "batch_id": "spa_20261226_02"
+      },
+      "core_idea": "主角把工牌拍在更衣凳上，开口问同一晚瘫着耗完和把身体泡开差在哪。单人快切把入浴、汗蒸、护理和可停留休息拆成可核对包含项，再用退改规则方向收住犹豫，末镜落到团购入口。",
+      "schema": "ai-video-inspiration/v3",
+      "track": "promo",
+      "story_pattern": "budget_value_breakdown",
+      "status": "verified",
+      "edit_style": "promo",
+      "estimated_shots": 8,
+      "multi_cast_shots": 0,
+      "chars_per_sec": 3.19,
+      "solo": true,
+      "has_broll": true
+    },
+    {
+      "id": "insp_47",
+      "title": "工牌还在，外套先飞",
+      "industry": "洗浴SPA",
+      "template": "hook_first",
+      "duration": 32,
+      "audience": "下班后习惯直接回家瘫着的都市上班族",
+      "tags": [
+        "习惯反差",
+        "下班",
+        "省心体验",
+        "单人快切",
+        "实拍B-roll"
+      ],
+      "selling_point_kind": "decision_reason",
+      "selling_point": "把下班后的放松收成可跟做的省心路径，是否适合下班到店以门店核实的接待安排为准。",
+      "origin": {
+        "source": "Grok",
+        "batch_id": "spa_20261226_02"
+      },
+      "core_idea": "工牌还挂在脖子上，外套已经甩进更衣柜，主角宣布下班固定动作今晚改了。用习惯反差把回家先瘫下改成先入浴、再汗蒸护理，强调下班后可完成的省心路径，末镜落到团购入口。",
+      "schema": "ai-video-inspiration/v3",
+      "track": "promo",
+      "story_pattern": "habit_reversal",
+      "status": "verified",
+      "edit_style": "promo",
+      "estimated_shots": 8,
+      "multi_cast_shots": 0,
+      "chars_per_sec": 3.38,
+      "solo": true,
+      "has_broll": true
+    },
+    {
+      "id": "insp_48",
+      "title": "饭局黄了，人还僵着",
+      "industry": "洗浴SPA",
+      "template": "hook_first",
+      "duration": 32,
+      "audience": "下班后行程突变、身体还紧绷的都市上班族",
+      "tags": [
+        "突发救场",
+        "退改决策",
+        "下班",
+        "单人快切",
+        "实拍B-roll"
+      ],
+      "selling_point_kind": "decision_reason",
+      "selling_point": "行程突变时，可用已确认的入浴护理路径和退改规则方向，把空出来的晚上救回来。",
+      "origin": {
+        "source": "Grok",
+        "batch_id": "spa_20261226_02"
+      },
+      "core_idea": "主角在走廊里突然停步，肩线僵住，问行程取消后这身疲惫今晚还救不救。突发空档被改写成可执行的到店放松：先入浴汗蒸，再护理休息，并用可核实退改规则降低今晚作废的顾虑，末镜落到团购入口。",
+      "schema": "ai-video-inspiration/v3",
+      "track": "promo",
+      "story_pattern": "urgent_rescue",
+      "status": "verified",
+      "edit_style": "promo",
+      "estimated_shots": 8,
+      "multi_cast_shots": 0,
+      "chars_per_sec": 3.28,
+      "solo": true,
+      "has_broll": true
+    },
+    {
+      "id": "insp_49",
+      "title": "肩峰抬到一半僵住",
+      "industry": "洗浴SPA",
+      "template": "hook_first",
+      "duration": 30,
+      "audience": "下班后肩颈突然卡住的都市上班族",
+      "tags": [
+        "突发救场",
+        "手法过程",
+        "单人直聊",
+        "肩颈紧绷"
+      ],
+      "selling_point_kind": "product_feature",
+      "selling_point": "可先入浴再进入护理房，让手法对着酸胀位置做，客人能看见过程与做完后的活动变化。",
+      "origin": {
+        "source": "Grok",
+        "batch_id": "spa_20261226_02"
+      },
+      "core_idea": "主角抬手够衣架，肩峰卡在半空，咬牙问先救左边还是右边。单人直聊把突发肩颈卡住推进到先入浴泡开、再进护理房看手法过程，只拍体感与步骤，不承诺疗效。",
+      "schema": "ai-video-inspiration/v3",
+      "track": "drama_comedy",
+      "story_pattern": "urgent_rescue",
+      "status": "verified",
+      "edit_style": "drama",
+      "estimated_shots": 5,
+      "multi_cast_shots": 0,
+      "chars_per_sec": 2.43,
+      "solo": true,
+      "has_broll": true
+    },
+    {
+      "id": "insp_50",
+      "title": "先听这声闷响",
+      "industry": "洗浴SPA",
+      "template": "ambient_showcase",
+      "duration": 26,
+      "audience": "下班后想靠声音和热气把自己静下来的都市上班族",
+      "tags": [
+        "声画猜谜",
+        "浴池",
+        "单人",
+        "空镜B-roll"
+      ],
+      "selling_point_kind": "product_feature",
+      "selling_point": "浴池热水、蒸汽和可踏入的池沿构成可听见可看见的入浴空间，用声画细节证明现场体感。",
+      "origin": {
+        "source": "Grok",
+        "batch_id": "spa_20261226_02"
+      },
+      "core_idea": "画面先压暗，只留一声闷响，让人猜这是木门、入水还是蒸汽顶盖。先用闷响制造声画猜谜，再揭晓为人踏入热水；水声、蒸汽和池沿空镜接力，单人只在池边露一次肩背。",
+      "schema": "ai-video-inspiration/v3",
+      "track": "sensory",
+      "story_pattern": "sensory_mystery",
+      "status": "verified",
+      "edit_style": "ambient",
+      "estimated_shots": 4,
+      "multi_cast_shots": 0,
+      "chars_per_sec": 1.31,
+      "solo": true,
+      "has_broll": true
     }
   ]
 }

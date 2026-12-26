@@ -1,0 +1,218 @@
+{
+  "schema": "ai-video-inspiration/v3",
+  "title": "饭局黄了，人还僵着",
+  "industry": "洗浴SPA",
+  "track": "promo",
+  "story_pattern": "urgent_rescue",
+  "template": "hook_first",
+  "hook": "主角在走廊里突然停步，肩线僵住，问行程取消后这身疲惫今晚还救不救。",
+  "plot_summary": "突发空档被改写成可执行的到店放松：先入浴汗蒸，再护理休息，并用可核实退改规则降低今晚作废的顾虑，末镜落到团购入口。",
+  "selling_point_kind": "decision_reason",
+  "selling_point": "行程突变时，可用已确认的入浴护理路径和退改规则方向，把空出来的晚上救回来。",
+  "cta_slot": "末镜指向左下角团购入口，尾卡提示退改规则以门店已确认口径为准。",
+  "audience": "下班后行程突变、身体还紧绷的都市上班族",
+  "relationship": "单人救场自述",
+  "emotion": "突发僵住到重新安排妥当",
+  "ending": "主角松开肩线指向左下角，叠到浴池热气实拍尾卡",
+  "difficulty": "低",
+  "duration": 32,
+  "estimated_shots": 8,
+  "pacing_preset": "comedy_fast",
+  "edit_style": "promo",
+  "tags": [
+    "突发救场",
+    "退改决策",
+    "下班",
+    "单人快切",
+    "实拍B-roll"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "陈可",
+      "role": "行程被取消的上班族",
+      "description": "二十多岁，齐耳短发，穿深灰浴袍外搭浅色薄外套，开场肩线紧，后段动作逐渐松开。"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "前2秒突发救场钩子",
+      "scene": "室内走廊转角",
+      "shot_type": "近景",
+      "camera": "缓推",
+      "length": "mid",
+      "action": "陈可走到一半突然停步，抬手按住僵住的肩，看向镜头",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "行程突然取消了。",
+          "urgent"
+        ],
+        [
+          "A",
+          "这身僵劲今晚救不救。",
+          "tense"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "热气空镜转入救场空间",
+      "scene": "浴池上方热气与顶灯倒影",
+      "shot_type": "低角度特写",
+      "camera": "缓推",
+      "broll": true,
+      "action": "实拍热气掠过水面，镜头缓慢推近，只留水汽声",
+      "cast": [],
+      "say": []
+    },
+    {
+      "id": "shot_03",
+      "purpose": "把空档改成可执行安排",
+      "scene": "浴池干区走道",
+      "shot_type": "中景",
+      "camera": "横移",
+      "length": "mid",
+      "action": "陈可脱掉薄外套搭上臂弯，沿干区走向池沿",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "空出来的晚上别浪费。",
+          "clear"
+        ],
+        [
+          "A",
+          "先把人从僵住里捞起。",
+          "confident"
+        ]
+      ]
+    },
+    {
+      "id": "shot_04",
+      "purpose": "入浴与汗蒸救回身体状态",
+      "scene": "浴池池沿与汗蒸房门外",
+      "shot_type": "低角度中景",
+      "camera": "下摇",
+      "length": "mid",
+      "action": "陈可在池沿坐下活动肩颈，再起身指向汗蒸方向",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "浴池能先把肩颈泡开。",
+          "relieved"
+        ],
+        [
+          "A",
+          "汗蒸再把热气散开些。",
+          "warm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_05",
+      "purpose": "护理手法实拍空镜",
+      "scene": "暖木护理房按摩床与叠巾",
+      "shot_type": "全景",
+      "camera": "横移",
+      "broll": true,
+      "action": "实拍护理房纵深、床面与叠巾缓慢横移，无人物",
+      "cast": [],
+      "say": []
+    },
+    {
+      "id": "shot_06",
+      "purpose": "护理过程作为救场第二步",
+      "scene": "护理房床边",
+      "shot_type": "中近景",
+      "camera": "缓推",
+      "length": "mid",
+      "action": "陈可侧坐床沿，用手比出酸胀位置，神情认真",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "手法对着酸胀处来做。",
+          "clear"
+        ],
+        [
+          "A",
+          "做完还能坐下缓一缓。",
+          "relaxed"
+        ]
+      ]
+    },
+    {
+      "id": "shot_07",
+      "purpose": "退改规则降低作废顾虑",
+      "scene": "休息大厅座位",
+      "shot_type": "纵深中景",
+      "camera": "缓退",
+      "length": "mid",
+      "action": "陈可坐下后肩线放下，抬手强调先核对规则",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "退改规则先核对清楚。",
+          "steady"
+        ],
+        [
+          "A",
+          "今晚作废这事能避免。",
+          "reassuring"
+        ]
+      ]
+    },
+    {
+      "id": "shot_08",
+      "purpose": "团购行动引导收口",
+      "scene": "休息大厅近景",
+      "shot_type": "近景",
+      "camera": "缓推",
+      "length": "mid",
+      "action": "陈可正对镜头点头，抬手指向画面左下角",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "空档想救就点左下角。",
+          "inviting"
+        ],
+        [
+          "A",
+          "团购先看清再决定。",
+          "decisive"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "室内走廊",
+    "浴池热气与池沿",
+    "汗蒸房门外",
+    "暖木护理房",
+    "休息大厅"
+  ],
+  "adapt_notes": "退改是否可改期、护理是否可当晚安排，必须按已确认卖点改写，禁止写成随时可退或疗效承诺。走廊与空镜避开指示牌文字和屏幕。",
+  "id": "insp_48",
+  "origin": {
+    "source": "Grok",
+    "batch_id": "spa_20261226_02"
+  }
+}

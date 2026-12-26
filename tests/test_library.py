@@ -141,7 +141,7 @@ class LibraryTests(unittest.TestCase):
             },
         )
         self.assertEqual(library.check()["count"], len(items))
-        for item in items:
+        for item in seeds:
             self.assertEqual(item["schema"], "ai-video-inspiration/v2")
             self.assertGreaterEqual(len(item["shots"]), 3)
             self.assertTrue(item["cast"])
@@ -217,7 +217,7 @@ class LibraryTests(unittest.TestCase):
             self.assertEqual(result["count"], len(items))
             self.assertEqual(len(catalog["items"]), len(items))
             for row, item in zip(catalog["items"], items):
-                self.assertEqual(row["core_idea"], item["core_idea"])
+                self.assertEqual(row["core_idea"], library._derived_core_idea(item))
                 self.assertEqual(row["selling_point"], item["selling_point"])
             for item in items:
                 self.assertIn(item["title"].replace("<", r"\u003c"), page)
@@ -435,6 +435,124 @@ class IntakeTests(unittest.TestCase):
         page.write_text("changed", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "index.html"):
             library.check(self.folder)
+
+    def test_v3_promo_benchmark_filters_partial_intake_and_match(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            seeds = library.load_items(ROOT / "library")[:45]
+            write_library(folder, seeds)
+            library.render(folder)
+
+            # 1. Preview & import v3 high-density benchmark batch (includes 8-shot promo + broll)
+            pack = ROOT / "examples/grok_v3_promo_batch.json"
+            preview = library_intake.intake(pack, folder=folder)
+            self.assertEqual(preview["written"], 0)
+            self.assertEqual(preview["audit"]["multi_cast_shots"], 0)
+            self.assertEqual(preview["audit"]["timing_review"], [])
+            self.assertEqual(preview["quality_warnings"], {})
+            self.assertGreaterEqual(preview["audit"]["avg_chars_per_sec"], 2.0)
+
+            imported = library_intake.intake(pack, apply=True, folder=folder)
+            self.assertEqual(imported["written"], 3)
+            self.assertEqual(library.check(folder)["count"], 48)
+
+            # 2. Multi-dimensional filtering works across v2 + v3
+            promos = library.list_items(folder=folder, track="promo", solo=True)
+            self.assertEqual([r["id"] for r in promos], ["insp_46"])
+            golds = library.list_items(folder=folder, status="gold")
+            self.assertEqual(len(golds), 3)
+
+            # 3. Archived items are excluded by default and visible with include_archived
+            arch = library.show_item("insp_48", folder=folder)
+            arch["status"] = "archived"
+            (folder / "items" / "insp_48.json").write_text(
+                library.serialize(arch), encoding="utf-8"
+            )
+            library.render(folder)
+            self.assertEqual(len(library.list_items(folder=folder)), 47)
+            self.assertEqual(len(library.list_items(folder=folder, include_archived=True)), 48)
+
+            # 4. Store matching ranks high-density v3 gold promo above legacy items
+            store_dir = Path(tmp) / "store"
+            store_dir.mkdir()
+            (store_dir / "store_profile.json").write_text(
+                json.dumps(
+                    {
+                        "store_name": "测试洗浴馆",
+                        "industry": "洗浴SPA",
+                        "selling_points": [
+                            {"id": "sp_01", "type": "product_feature", "label": "蓝色马赛克大浴池", "status": "confirmed"},
+                            {"id": "sp_02", "type": "product_feature", "label": "暖木SPA房", "status": "confirmed"},
+                            {"id": "sp_03", "type": "decision_reason", "label": "随时退团购", "status": "confirmed"},
+                        ],
+                        "photos": [
+                            {"id": "photo_01", "area": "蓝色大浴池区", "visible_objects": ["蓝色马赛克大浴池", "水面"], "usable_as": ["i2v_first_frame"]},
+                            {"id": "photo_02", "area": "暖木SPA房", "visible_objects": ["按摩床", "暖色壁灯"], "usable_as": ["i2v_first_frame"]},
+                            {"id": "photo_03", "area": "休息大厅", "visible_objects": ["白色躺床", "靠枕"], "usable_as": ["i2v_first_frame"]},
+                        ],
+                        "fact_guardrails": {"forbidden_claims": ["24小时营业"]},
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            matched = library.match_store(store_dir, folder=folder, limit=5)
+            self.assertEqual(matched["recommendations"][0]["inspiration_id"], "insp_46")
+            self.assertIn("photo_01", matched["recommendations"][0]["suggested_photos"])
+            self.assertTrue(matched["recommendations"][0]["suggested_selling_points"])
+
+            # 5. Partial intake skips invalid item while importing valid item
+            v3_valid = json.loads(pack.read_text(encoding="utf-8"))["items"][0]
+            v3_valid = {
+                **v3_valid,
+                "title": "全新的下班泡汤攻略",
+                "hook": "周三晚上才是最舒服的泡汤窗口。",
+                "plot_summary": "避开周末人流，单人快切走完泡澡、桑拿和休息区。",
+            }
+            v3_bad = {**v3_valid, "title": "坏条目", "track": "invalid_track"}
+            partial_file = folder / "partial.json"
+            partial_file.write_text(
+                json.dumps(
+                    {
+                        "schema": library_intake.BATCH_SCHEMA,
+                        "source": "Grok",
+                        "batch_id": "partial_01",
+                        "items": [v3_valid, v3_bad],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            res = library_intake.intake(partial_file, apply=True, folder=folder, allow_partial=True)
+            self.assertEqual(res["written"], 1)
+            self.assertEqual(len(res["rejected"]), 1)
+            self.assertEqual(res["rejected"][0]["position"], 2)
+            self.assertEqual(library.check(folder)["count"], 49)
+
+            # 6. Validation catches invalid broll with cast/say and non-17k+5 frames
+            bad_broll = {**v3_valid, "id": "insp_99"}
+            bad_broll["shots"] = [dict(s) for s in v3_valid["shots"]]
+            bad_broll["shots"][1]["cast"] = ["A"]
+            with self.assertRaisesRegex(ValueError, "broll"):
+                library.validate_item(bad_broll, "insp_99.json")
+
+            bad_frames = {**v3_valid, "id": "insp_99"}
+            bad_frames["shots"] = [dict(s) for s in v3_valid["shots"]]
+            bad_frames["shots"][0]["frames"] = 100
+            with self.assertRaisesRegex(ValueError, "17k\\+5"):
+                library.validate_item(bad_frames, "insp_99.json")
+
+    def test_ai_prop_negation_and_pattern_inference(self):
+        # 显式避开屏幕/投影不应触发 AI 道具预警
+        solo_pack = json.loads((ROOT / "examples/spa_solo_batch.json").read_text(encoding="utf-8"))
+        for row in solo_pack["items"]:
+            qm = library.quality_metrics({**row, "id": "insp_90"})
+            self.assertEqual(qm["ai_prop_hits"], [])
+        # 首批洗浴 insp_01 和咖啡 insp_09 应被识别为同母题 reluctant_stay
+        i1 = library.show_item("insp_01")
+        i9 = library.show_item("insp_09")
+        self.assertEqual(library.infer_pattern(i1), "reluctant_stay")
+        self.assertEqual(library.infer_pattern(i9), "reluctant_stay")
 
 
 if __name__ == "__main__":

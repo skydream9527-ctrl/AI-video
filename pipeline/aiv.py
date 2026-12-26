@@ -134,7 +134,20 @@ def _dispatch(a):
     if a.cmd == "library":
         import library
 
-        return library.run(a.action, a.query, a.industry, a.template)
+        return library.run(
+            a.action,
+            a.query,
+            a.industry,
+            a.template,
+            track=a.track,
+            selling_kind=a.selling_kind,
+            edit_style=a.edit_style,
+            solo=a.solo,
+            status=a.status,
+            include_archived=a.include_archived,
+            allow_partial=a.allow_partial,
+            limit=a.limit,
+        )
     root = a.root.resolve()
     import ownership
 

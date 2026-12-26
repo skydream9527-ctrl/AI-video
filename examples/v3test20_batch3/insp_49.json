@@ -1,0 +1,272 @@
+{
+  "title": "肩峰抬到一半僵住",
+  "primary_selling_point": "sp_03",
+  "pacing_preset": "vlog_standard",
+  "edit_style": "drama",
+  "cast_ids": [
+    "regular_guest"
+  ],
+  "motivation": "下班后肩臂突然抬不起来",
+  "conflict": "不知道先处理哪一侧，也不确定到店后先做什么",
+  "emotion": "突发窘迫→步骤清楚→动作比开场松",
+  "schema": "ai-video-episode/v2",
+  "episode_id": "cand_49",
+  "planned_duration": 30,
+  "narrative_template": "hook_first",
+  "fit_duration": true,
+  "spec": {
+    "frames": 158,
+    "seconds": 6.5833,
+    "width": 544,
+    "height": 960,
+    "fps": 24,
+    "steps": 6
+  },
+  "inspiration_id": "insp_49",
+  "hook": "老周抬手去够护理床上方，肩峰卡在半空，咬牙问先救左边还是右边。",
+  "plot_summary": "单人直聊把突发肩臂卡住推进到先在浴池干区把身体泡开，再进护理房看手法过程。全片只留老周一人，不补技师同框，不换外套，不承诺疗效。收尾只说今晚这身紧绷和手臂能否抬过肩。",
+  "cta": "先入浴，再看专业技师手法。只看到店步骤，不承诺疗效。",
+  "style_override": "Live-action vertical 9:16 footage, realistic proportions, natural skin and fabric textures, restrained contrast and practical indoor lighting. Keep the original room geometry and materials.",
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "抬到一半",
+      "purpose": "前两秒用抬臂卡住的动作抓住手指。",
+      "photo": "photo_04",
+      "point": "sp_03",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "scene": "A pale room with light blue massage beds, frosted glass shower stalls, beige tile floor and folded white towels.",
+      "shot_type": "medium close-up",
+      "composition": "Lao Zhou stands beside a light blue massage bed, one arm frozen halfway up",
+      "action": "Lao Zhou stands beside a light blue massage bed, one arm frozen halfway up",
+      "gaze": "He looks at the stuck arm then to the lens",
+      "camera": "Slow push in",
+      "say": [
+        [
+          "regular_guest",
+          "肩膀抬到一半卡住了。",
+          "tense"
+        ],
+        [
+          "regular_guest",
+          "先救左边还是右边。",
+          "urgent"
+        ]
+      ],
+      "h3_action": "Lao Zhou lifts one arm and stops halfway. {1} His jaw tightens. {2} He looks to the lens.",
+      "ambience": "Quiet tiled room tone and a faint towel rustle",
+      "transition": "Cut to the pool deck",
+      "difficulty": "medium",
+      "cast_positions": {
+        "regular_guest": "left of center, standing beside a light blue massage bed, a middle-aged Chinese man with short neat dark hair and a closed light grey cotton bathrobe"
+      },
+      "overrides": [
+        {
+          "field": "dialogue_timing",
+          "op": "set",
+          "value": [
+            {
+              "line": 1,
+              "start_s": 0.4,
+              "end_s": 2.1
+            },
+            {
+              "line": 2,
+              "start_s": 3.6,
+              "end_s": 5.5
+            }
+          ],
+          "reason": "158帧6.58s中长镜，2句锚点0.4-2.1/3.6-5.5s，句间1.5s兼顾drama自然语速与防复读"
+        }
+      ]
+    },
+    {
+      "id": "shot_02",
+      "title": "先泡开",
+      "purpose": "第一步落到已确认的先入浴，人停在干区。",
+      "photo": "photo_02",
+      "point": "sp_02",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "scene": "A large indoor pool lined with small blue mosaic tiles, a speckled grey granite rim and a dry beige stone deck.",
+      "shot_type": "low-angle medium shot",
+      "composition": "Lao Zhou sits on the dry deck and slowly lowers the stuck arm toward his side",
+      "action": "Lao Zhou sits on the dry deck and slowly lowers the stuck arm toward his side",
+      "gaze": "He watches the arm then looks to the lens",
+      "camera": "Slow lateral move",
+      "say": [
+        [
+          "regular_guest",
+          "先去浴池把身体泡开。",
+          "calm"
+        ],
+        [
+          "regular_guest",
+          "僵住的地方会先松一点。",
+          "relieved"
+        ]
+      ],
+      "h3_action": "Lao Zhou sits on the dry deck. {1} The raised arm lowers a little. {2} His breath eases.",
+      "ambience": "Soft water lap against the pool rim and low indoor room tone",
+      "transition": "Cut to the waterline",
+      "difficulty": "low",
+      "cast_positions": {
+        "regular_guest": "center, seated on the dry deck beside the pool rim, a middle-aged Chinese man with short neat dark hair and a closed light grey cotton bathrobe"
+      },
+      "overrides": [
+        {
+          "field": "dialogue_timing",
+          "op": "set",
+          "value": [
+            {
+              "line": 1,
+              "start_s": 0.4,
+              "end_s": 2.1
+            },
+            {
+              "line": 2,
+              "start_s": 3.6,
+              "end_s": 5.5
+            }
+          ],
+          "reason": "158帧6.58s中长镜，2句锚点0.4-2.1/3.6-5.5s，句间1.5s兼顾drama自然语速与防复读"
+        }
+      ]
+    },
+    {
+      "id": "shot_03",
+      "title": "水面空镜",
+      "purpose": "用池面实拍过渡，不拍入水脚背，也不编蒸汽特写。",
+      "photo": "photo_02",
+      "point": "sp_04",
+      "mode": "photo_crop",
+      "cast": [],
+      "scene": "Close view of blue mosaic pool water meeting the speckled grey granite rim, with ceiling lights reflected on the still surface.",
+      "shot_type": "close-up",
+      "composition": "The granite rim and mosaic water fill the frame",
+      "action": "The granite rim and mosaic water fill the frame",
+      "gaze": "Focus rests on the waterline",
+      "camera": "Slow push in",
+      "say": [],
+      "h3_action": "The lens eases toward the waterline. Light shifts across the blue mosaic tiles.",
+      "ambience": "Soft water lap and quiet indoor room tone",
+      "transition": "Cut to the fan-lamp room",
+      "difficulty": "low"
+    },
+    {
+      "id": "shot_04",
+      "title": "看手法",
+      "purpose": "第二步落到护理房手法过程，保持单人，不补技师。",
+      "photo": "photo_07",
+      "point": "sp_03",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "scene": "A warm wood treatment room with one cream massage bed, a grey towel, a green pillow and one glowing fan-shaped wall lamp above dark landscape wallpaper.",
+      "shot_type": "over-shoulder medium shot",
+      "composition": "Lao Zhou sits on the edge of the cream bed and points to his own shoulder",
+      "action": "Lao Zhou sits on the edge of the cream bed and points to his own shoulder",
+      "gaze": "He looks at the shoulder then to the lens",
+      "camera": "Slow downward tilt",
+      "say": [
+        [
+          "regular_guest",
+          "再进护理房对着酸处做。",
+          "clear"
+        ],
+        [
+          "regular_guest",
+          "手法过程我能看清楚。",
+          "steady"
+        ]
+      ],
+      "h3_action": "Lao Zhou sits on the bed edge. {1} He points to his shoulder. {2} He looks back to the lens.",
+      "ambience": "Quiet room ambience with a soft rustle of cotton",
+      "transition": "Cut back to the massage-bed room",
+      "difficulty": "medium",
+      "cast_positions": {
+        "regular_guest": "right of center, seated on the edge of the cream massage bed, a middle-aged Chinese man with short neat dark hair and a closed light grey cotton bathrobe"
+      },
+      "overrides": [
+        {
+          "field": "dialogue_timing",
+          "op": "set",
+          "value": [
+            {
+              "line": 1,
+              "start_s": 0.4,
+              "end_s": 2.1
+            },
+            {
+              "line": 2,
+              "start_s": 3.6,
+              "end_s": 5.5
+            }
+          ],
+          "reason": "158帧6.58s中长镜，2句锚点0.4-2.1/3.6-5.5s，句间1.5s兼顾drama自然语速与防复读"
+        }
+      ]
+    },
+    {
+      "id": "shot_05",
+      "title": "抬过肩",
+      "purpose": "用抬臂动作收口，继续穿浴袍，不把外套穿回来。",
+      "photo": "photo_04",
+      "point": "sp_03",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "scene": "A pale room with light blue massage beds, frosted glass shower stalls, beige tile floor and folded white towels.",
+      "shot_type": "wide shot",
+      "composition": "Lao Zhou stands beside the light blue bed and lifts the same arm past shoulder height",
+      "action": "Lao Zhou stands beside the light blue bed and lifts the same arm past shoulder height",
+      "gaze": "He watches the arm then looks to the lens",
+      "camera": "Slow pull back",
+      "say": [
+        [
+          "regular_guest",
+          "救的是今晚这身紧绷。",
+          "warm"
+        ],
+        [
+          "regular_guest",
+          "做完手臂能抬过肩。",
+          "calm"
+        ]
+      ],
+      "h3_action": "Lao Zhou lifts the arm past his shoulder. {1} He exhales. {2} The arm lowers slowly.",
+      "ambience": "Quiet tiled room tone and a faint towel rustle",
+      "transition": "Dissolve to the real storefront card",
+      "difficulty": "medium",
+      "cast_positions": {
+        "regular_guest": "center, standing beside a light blue massage bed, a middle-aged Chinese man with short neat dark hair and a closed light grey cotton bathrobe"
+      },
+      "overrides": [
+        {
+          "field": "dialogue_timing",
+          "op": "set",
+          "value": [
+            {
+              "line": 1,
+              "start_s": 0.4,
+              "end_s": 2.1
+            },
+            {
+              "line": 2,
+              "start_s": 3.6,
+              "end_s": 5.5
+            }
+          ],
+          "reason": "158帧6.58s中长镜，2句锚点0.4-2.1/3.6-5.5s，句间1.5s兼顾drama自然语速与防复读"
+        }
+      ]
+    }
+  ]
+}

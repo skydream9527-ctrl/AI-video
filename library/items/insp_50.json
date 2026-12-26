@@ -1,0 +1,120 @@
+{
+  "schema": "ai-video-inspiration/v3",
+  "title": "先听这声闷响",
+  "industry": "洗浴SPA",
+  "track": "sensory",
+  "story_pattern": "sensory_mystery",
+  "template": "ambient_showcase",
+  "hook": "画面先压暗，只留一声闷响，让人猜这是木门、入水还是蒸汽顶盖。",
+  "plot_summary": "先用闷响制造声画猜谜，再揭晓为人踏入热水；水声、蒸汽和池沿空镜接力，单人只在池边露一次肩背。",
+  "selling_point_kind": "product_feature",
+  "selling_point": "浴池热水、蒸汽和可踏入的池沿构成可听见可看见的入浴空间，用声画细节证明现场体感。",
+  "cta_slot": "尾卡叠无字浴池全景，只保留已确认的到店体验提示。",
+  "audience": "下班后想靠声音和热气把自己静下来的都市上班族",
+  "relationship": "单人感官体验",
+  "emotion": "疑惑倾听到底松弛确认",
+  "ending": "全景拉开到池沿与热气，人物肩背停在蒸汽边缘",
+  "difficulty": "低",
+  "duration": 26,
+  "estimated_shots": 4,
+  "pacing_preset": "ambient_chill",
+  "edit_style": "ambient",
+  "tags": [
+    "声画猜谜",
+    "浴池",
+    "单人",
+    "空镜B-roll"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "阿南",
+      "role": "下班后来听水声的客人",
+      "description": "二十多岁，短发，穿系好腰带的浅灰浴袍，动作少，先侧耳再低头看水面。"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "闷响谜面空镜",
+      "scene": "昏暗浴区木门与蒸汽缝",
+      "shot_type": "特写",
+      "camera": "缓推",
+      "broll": true,
+      "action": "实拍木门被热气顶开一条缝，先送出一声闷响，画面偏暗",
+      "cast": [],
+      "say": []
+    },
+    {
+      "id": "shot_02",
+      "purpose": "单人把谜面问出口",
+      "scene": "浴池干区边缘",
+      "shot_type": "近景",
+      "camera": "缓推",
+      "length": "full",
+      "action": "阿南侧耳停步，抬手示意先听，再低头看向画外水面",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "这声闷响到底是啥。",
+          "curious"
+        ],
+        [
+          "A",
+          "先别急着看清画面。",
+          "soft"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "入水声揭晓谜底",
+      "scene": "池沿与入水的脚背局部",
+      "shot_type": "低角度特写",
+      "camera": "横移",
+      "broll": true,
+      "action": "实拍脚背踏入热水激起波纹，水声盖过刚才的闷响",
+      "cast": [],
+      "say": []
+    },
+    {
+      "id": "shot_04",
+      "purpose": "全景收束入浴空间",
+      "scene": "浴池全景与池沿",
+      "shot_type": "全景",
+      "camera": "缓退",
+      "length": "full",
+      "action": "阿南背对镜头站在池沿，肩背停在蒸汽边缘，热气慢慢铺开",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "原来是人踏进热水里。",
+          "calm"
+        ],
+        [
+          "A",
+          "通勤声就停在池沿外。",
+          "relaxed"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "浴区木门与蒸汽",
+    "浴池干区边缘",
+    "池沿入水局部",
+    "浴池全景"
+  ],
+  "adapt_notes": "入水局部用实拍或低风险空镜，避免面部与身体正面。木门与池沿以本店实拍为准。全片不出现屏幕、价目和门牌文字。",
+  "id": "insp_50",
+  "origin": {
+    "source": "Grok",
+    "batch_id": "spa_20261226_02"
+  }
+}

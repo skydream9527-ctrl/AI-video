@@ -1,0 +1,219 @@
+{
+  "schema": "ai-video-inspiration/v3",
+  "title": "工牌还在，外套先飞",
+  "industry": "洗浴SPA",
+  "track": "promo",
+  "story_pattern": "habit_reversal",
+  "template": "hook_first",
+  "hook": "工牌还挂在脖子上，外套已经甩进更衣柜，主角宣布下班固定动作今晚改了。",
+  "plot_summary": "用习惯反差把回家先瘫下改成先入浴、再汗蒸护理，强调下班后可完成的省心路径，末镜落到团购入口。",
+  "selling_point_kind": "decision_reason",
+  "selling_point": "把下班后的放松收成可跟做的省心路径，是否适合下班到店以门店核实的接待安排为准。",
+  "cta_slot": "末镜指向左下角团购入口，尾卡提示先看清已确认规则再决定，不写营业时间。",
+  "audience": "下班后习惯直接回家瘫着的都市上班族",
+  "relationship": "单人习惯反差自述",
+  "emotion": "惯性疲惫到主动改习惯",
+  "ending": "主角摘下工牌指向左下角，切实拍更衣到浴池的空间尾卡",
+  "difficulty": "低",
+  "duration": 32,
+  "estimated_shots": 8,
+  "pacing_preset": "comedy_fast",
+  "edit_style": "promo",
+  "tags": [
+    "习惯反差",
+    "下班",
+    "省心体验",
+    "单人快切",
+    "实拍B-roll"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "周予",
+      "role": "刚下班的上班族",
+      "description": "三十岁上下，微卷短发，先穿深色通勤外套再换成米白浴袍，动作利落，表情从紧绷转到松开。"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "前2秒习惯反差动作",
+      "scene": "更衣柜前",
+      "shot_type": "近景",
+      "camera": "缓推",
+      "length": "mid",
+      "action": "周予工牌还挂着，把外套甩进敞开的更衣柜，转头看镜头",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "工牌还挂着外套先飞。",
+          "bright"
+        ],
+        [
+          "A",
+          "下班固定动作今晚改。",
+          "confident"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "更衣到热气的实拍过渡",
+      "scene": "更衣区通向浴池的走道",
+      "shot_type": "全景",
+      "camera": "横移",
+      "broll": true,
+      "action": "实拍走道热气与地面反光缓慢横移，只留脚步与水汽声",
+      "cast": [],
+      "say": []
+    },
+    {
+      "id": "shot_03",
+      "purpose": "新习惯第一步入浴",
+      "scene": "浴池石材池沿",
+      "shot_type": "低角度中景",
+      "camera": "缓推",
+      "length": "mid",
+      "action": "周予在干区坐下，把肩线沉进热气里再抬头",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "进门先把肩颈泡开。",
+          "calm"
+        ],
+        [
+          "A",
+          "别把僵劲直接带回家。",
+          "steady"
+        ]
+      ]
+    },
+    {
+      "id": "shot_04",
+      "purpose": "汗蒸与护理接上新习惯",
+      "scene": "木质汗蒸房门外到护理房门口",
+      "shot_type": "中景",
+      "camera": "横移",
+      "length": "mid",
+      "action": "周予从汗蒸房门侧走出，抬手示意下一间护理房",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "汗蒸把一天热气换掉。",
+          "satisfied"
+        ],
+        [
+          "A",
+          "护理房再把手法做完。",
+          "clear"
+        ]
+      ]
+    },
+    {
+      "id": "shot_05",
+      "purpose": "护理床与暖光空镜",
+      "scene": "暖木护理房床面与壁灯",
+      "shot_type": "特写",
+      "camera": "缓推",
+      "broll": true,
+      "action": "实拍整洁床品与暖色壁灯缓慢推近，无人物无文字",
+      "cast": [],
+      "say": []
+    },
+    {
+      "id": "shot_06",
+      "purpose": "把改习惯收成省心决策",
+      "scene": "护理房床边",
+      "shot_type": "中近景",
+      "camera": "下摇",
+      "length": "mid",
+      "action": "周予坐在床沿把工牌摘下握在手里，语气放稳",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "把放松收成一套省心事。",
+          "warm"
+        ],
+        [
+          "A",
+          "少在回家路上继续硬扛。",
+          "steady"
+        ]
+      ]
+    },
+    {
+      "id": "shot_07",
+      "purpose": "回扣习惯改完后的体感",
+      "scene": "休息大厅座位",
+      "shot_type": "纵深中景",
+      "camera": "缓退",
+      "length": "mid",
+      "action": "周予靠上椅背活动一下肩，再看向镜头",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "习惯改完人会轻一截。",
+          "relaxed"
+        ],
+        [
+          "A",
+          "决策前先把规则看清。",
+          "serious"
+        ]
+      ]
+    },
+    {
+      "id": "shot_08",
+      "purpose": "团购行动引导收口",
+      "scene": "休息大厅近景",
+      "shot_type": "近景",
+      "camera": "缓推",
+      "length": "mid",
+      "action": "周予把工牌放进口袋，抬手指向画面左下角",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "想试就点左下角团购。",
+          "inviting"
+        ],
+        [
+          "A",
+          "先看清规则再下手。",
+          "decisive"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "更衣柜",
+    "通往浴池的走道",
+    "浴池池沿",
+    "汗蒸房门外",
+    "暖木护理房",
+    "休息大厅"
+  ],
+  "adapt_notes": "下班后能否接待、汗蒸与护理是否可衔接，须按已确认卖点改写；不要写具体营业时段。工牌只作动作道具，不拍证件文字。空镜避开门牌与屏幕。",
+  "id": "insp_47",
+  "origin": {
+    "source": "Grok",
+    "batch_id": "spa_20261226_02"
+  }
+}

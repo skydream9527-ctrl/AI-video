@@ -1,0 +1,156 @@
+{
+  "schema": "ai-video-inspiration/v3",
+  "title": "肩峰抬到一半僵住",
+  "industry": "洗浴SPA",
+  "track": "drama_comedy",
+  "story_pattern": "urgent_rescue",
+  "template": "hook_first",
+  "hook": "主角抬手够衣架，肩峰卡在半空，咬牙问先救左边还是右边。",
+  "plot_summary": "单人直聊把突发肩颈卡住推进到先入浴泡开、再进护理房看手法过程，只拍体感与步骤，不承诺疗效。",
+  "selling_point_kind": "product_feature",
+  "selling_point": "可先入浴再进入护理房，让手法对着酸胀位置做，客人能看见过程与做完后的活动变化。",
+  "cta_slot": "末镜以穿衣动作收住，尾卡只放到店体验提示，不写疗效或未核实规则。",
+  "audience": "下班后肩颈突然卡住的都市上班族",
+  "relationship": "单人直聊",
+  "emotion": "突发窘迫到步骤清楚",
+  "ending": "主角把外套重新穿上，肩线比开场松，切到护理房暖光",
+  "difficulty": "低",
+  "duration": 30,
+  "estimated_shots": 5,
+  "pacing_preset": "vlog_standard",
+  "edit_style": "drama",
+  "tags": [
+    "突发救场",
+    "手法过程",
+    "单人直聊",
+    "肩颈紧绷"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "韩川",
+      "role": "肩颈突然卡住的上班族",
+      "description": "三十出头，平头，穿浅灰浴袍，开场抬臂困难，说话短促，后段动作恢复自然。"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "前2秒动作悬念抓停",
+      "scene": "更衣区衣架前",
+      "shot_type": "近景",
+      "camera": "缓推",
+      "length": "long",
+      "action": "韩川抬手去够衣架，肩峰卡在半空，咬牙看向镜头",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "肩峰抬到一半卡住了。",
+          "tense"
+        ],
+        [
+          "A",
+          "先救左边还是右边。",
+          "urgent"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "第一步先入浴泡开",
+      "scene": "浴池干区池沿",
+      "shot_type": "低角度中景",
+      "camera": "横移",
+      "length": "long",
+      "action": "韩川坐到池沿，慢慢把卡住的手臂放进热气里",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "先去浴池把身体泡开。",
+          "calm"
+        ],
+        [
+          "A",
+          "僵住的地方会先松一点。",
+          "relieved"
+        ]
+      ]
+    },
+    {
+      "id": "shot_03",
+      "purpose": "水汽与池面空镜过渡",
+      "scene": "浴池水面与升起的热气",
+      "shot_type": "特写",
+      "camera": "缓推",
+      "broll": true,
+      "action": "实拍热气从水面升起，镜头缓慢推近，只留水声",
+      "cast": [],
+      "say": []
+    },
+    {
+      "id": "shot_04",
+      "purpose": "第二步护理房看手法",
+      "scene": "暖木护理房按摩床旁",
+      "shot_type": "过肩中景",
+      "camera": "下摇",
+      "length": "long",
+      "action": "韩川侧卧在床沿外沿，抬手指给自己看酸胀位置",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "再进护理房对着酸处做。",
+          "clear"
+        ],
+        [
+          "A",
+          "手法过程我能看清楚。",
+          "steady"
+        ]
+      ]
+    },
+    {
+      "id": "shot_05",
+      "purpose": "救场完成动作收口",
+      "scene": "护理房门口纵深",
+      "shot_type": "全景",
+      "camera": "缓退",
+      "length": "long",
+      "action": "韩川把外套重新穿上，手臂抬过肩线后轻轻呼气",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "救的是今晚这身紧绷。",
+          "warm"
+        ],
+        [
+          "A",
+          "做完我再把外套穿上。",
+          "calm"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "更衣区衣架",
+    "浴池干区与水面",
+    "暖木护理房"
+  ],
+  "adapt_notes": "手法项目名称与是否先浴后护须按已确认卖点改写。只拍过程与体感，禁止疗效承诺。护理镜保持单人，不补技师同框。",
+  "id": "insp_49",
+  "origin": {
+    "source": "Grok",
+    "batch_id": "spa_20261226_02"
+  }
+}

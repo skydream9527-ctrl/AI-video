@@ -1,0 +1,217 @@
+{
+  "schema": "ai-video-inspiration/v3",
+  "title": "同一晚，两种耗法",
+  "industry": "洗浴SPA",
+  "track": "promo",
+  "story_pattern": "budget_value_breakdown",
+  "template": "hook_first",
+  "hook": "主角把工牌拍在更衣凳上，开口问同一晚瘫着耗完和把身体泡开差在哪。",
+  "plot_summary": "单人快切把入浴、汗蒸、护理和可停留休息拆成可核对包含项，再用退改规则方向收住犹豫，末镜落到团购入口。",
+  "selling_point_kind": "decision_reason",
+  "selling_point": "用可核实的组合体验项和退改规则方向，帮下班族判断这一晚时间花在哪更值，不报具体价格。",
+  "cta_slot": "末镜指向左下角团购入口，尾卡只放已确认的包含项与退改规则，不写未核实折扣。",
+  "audience": "下班后想把晚上花得更值的都市上班族",
+  "relationship": "单人镜头直聊",
+  "emotion": "犹豫算账到果断下单",
+  "ending": "近景抬手指向左下角，叠到无字实拍空间尾卡",
+  "difficulty": "低",
+  "duration": 32,
+  "estimated_shots": 8,
+  "pacing_preset": "comedy_fast",
+  "edit_style": "promo",
+  "tags": [
+    "算账拆解",
+    "下班",
+    "团购决策",
+    "单人快切",
+    "实拍B-roll"
+  ],
+  "cast": [
+    {
+      "id": "A",
+      "name": "阿策",
+      "role": "会算时间账的上班族",
+      "description": "二十七八岁，短发利落，穿素色浅灰棉质浴袍，说话干脆，习惯先拍一下手边物件再开口。"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "purpose": "前2秒算账钩子",
+      "scene": "更衣区木凳旁",
+      "shot_type": "近景",
+      "camera": "缓推",
+      "length": "mid",
+      "action": "阿策把工牌拍在木凳上，抬眼看镜头抛出两种耗法",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "同一晚两种耗法。",
+          "bright"
+        ],
+        [
+          "A",
+          "瘫着耗完还是泡开。",
+          "confident"
+        ]
+      ]
+    },
+    {
+      "id": "shot_02",
+      "purpose": "实拍水波建立入浴证据",
+      "scene": "浴池水面与石沿",
+      "shot_type": "低角度特写",
+      "camera": "缓推",
+      "broll": true,
+      "action": "实拍池面水光缓慢推近，只留水声和热气",
+      "cast": [],
+      "say": []
+    },
+    {
+      "id": "shot_03",
+      "purpose": "拆出第一项入浴",
+      "scene": "浴池干区池沿",
+      "shot_type": "低角度中景",
+      "camera": "横移",
+      "length": "mid",
+      "action": "阿策蹲在干区池沿轻拂水面，再抬头看镜头",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "先把入浴这项算进去。",
+          "calm"
+        ],
+        [
+          "A",
+          "热水把肩颈先泡开。",
+          "warm"
+        ]
+      ]
+    },
+    {
+      "id": "shot_04",
+      "purpose": "拆出汗蒸与护理包含项",
+      "scene": "暖木护理房按摩床旁",
+      "shot_type": "中景",
+      "camera": "下摇",
+      "length": "mid",
+      "action": "阿策轻拍折好的毛巾和整洁床面，侧身让出房间纵深",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "汗蒸和护理也能配上。",
+          "clear"
+        ],
+        [
+          "A",
+          "别把整晚耗在干坐。",
+          "steady"
+        ]
+      ]
+    },
+    {
+      "id": "shot_05",
+      "purpose": "休息区实拍空镜",
+      "scene": "休息大厅座位纵深",
+      "shot_type": "全景",
+      "camera": "横移",
+      "broll": true,
+      "action": "实拍休息座位与暖光缓慢横移，带轻空间环境声",
+      "cast": [],
+      "say": []
+    },
+    {
+      "id": "shot_06",
+      "purpose": "补上停留与退改决策理由",
+      "scene": "休息大厅躺座旁",
+      "shot_type": "中近景",
+      "camera": "缓推",
+      "length": "mid",
+      "action": "阿策坐上躺座拍了拍靠枕，竖指强调先问清规则",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "歇脚位也算进体验里。",
+          "relaxed"
+        ],
+        [
+          "A",
+          "退改规则先当面问清。",
+          "steady"
+        ]
+      ]
+    },
+    {
+      "id": "shot_07",
+      "purpose": "回扣同一晚怎么花",
+      "scene": "休息大厅过道",
+      "shot_type": "纵深中景",
+      "camera": "缓退",
+      "length": "mid",
+      "action": "阿策边退边比划两项，把时间花在哪说清楚",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "今晚时间花在哪一步。",
+          "curious"
+        ],
+        [
+          "A",
+          "值不值用包含项来拆。",
+          "confident"
+        ]
+      ]
+    },
+    {
+      "id": "shot_08",
+      "purpose": "团购行动引导收口",
+      "scene": "护理房近景",
+      "shot_type": "近景",
+      "camera": "缓推",
+      "length": "mid",
+      "action": "阿策正对镜头微笑，抬手指向画面左下角",
+      "cast": [
+        "A"
+      ],
+      "say": [
+        [
+          "A",
+          "想试就点左下角团购。",
+          "inviting"
+        ],
+        [
+          "A",
+          "先囤着下班再决定。",
+          "decisive"
+        ]
+      ]
+    }
+  ],
+  "scene_needs": [
+    "更衣区木凳",
+    "浴池水面与干区池沿",
+    "暖木护理房",
+    "休息大厅座位"
+  ],
+  "adapt_notes": "包含项、是否含汗蒸护理、休息停留和退改规则必须逐项核对已确认卖点；禁止补具体价格或折扣。两镜空镜用无字实拍。避开屏幕、价目和券面文字。",
+  "id": "insp_46",
+  "origin": {
+    "source": "Grok",
+    "batch_id": "spa_20261226_02"
+  }
+}
