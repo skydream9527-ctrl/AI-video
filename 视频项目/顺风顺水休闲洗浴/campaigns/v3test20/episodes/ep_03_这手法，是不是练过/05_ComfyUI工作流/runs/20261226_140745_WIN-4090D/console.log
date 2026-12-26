@@ -1,0 +1,10 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 第 1 次生成，seed 20262301
+[run] 已提交 prompt_id=3ff38354-3d24-4d99-8594-6b98b3176bc9
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_03_这手法，是不是练过\04_切片视频\shot_01_00025_.mp4 (2430019 bytes)
+[speedup] shot_01.mp4 -> fast_01.mp4  factor=1.04024  3515001 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_03_这手法，是不是练过\04_切片视频\fast\fast_01.mp4
+[run-project] 本次所选镜头原速和变速听写通过。剪辑前请逐镜复核画面并试听。
+先查看进度  python pipeline/aiv.py status "E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20"
+记录复核结果（填 pass 或 fail）  python pipeline/aiv.py review-shot "E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_03_这手法，是不是练过" 镜号 结果 --note "复核依据"

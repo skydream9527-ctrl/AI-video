@@ -1,0 +1,11 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_03 第 1 次生成，seed 20262203
+[run] 已提交 prompt_id=dc84f0d5-7e6f-4355-a122-b2233c701cdb
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_02_浴资里还带一池子水\04_切片视频\shot_03_00049_.mp4 (3787815 bytes)
+[run-project]   0.30–9.60  多大一块，你来泡澡还是凉房啊?
+[speedup] shot_03.mp4 -> fast_03.mp4  factor=1.285714  4111966 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_02_浴资里还带一池子水\04_切片视频\fast\fast_03.mp4
+[run-project] 本次所选镜头原速和变速听写通过。剪辑前请逐镜复核画面并试听。
+先查看进度  python pipeline/aiv.py status "E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20"
+记录复核结果（填 pass 或 fail）  python pipeline/aiv.py review-shot "E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_02_浴资里还带一池子水" 镜号 结果 --note "复核依据"

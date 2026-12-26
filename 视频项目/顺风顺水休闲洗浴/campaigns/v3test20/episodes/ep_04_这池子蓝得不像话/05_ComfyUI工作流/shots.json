@@ -1,0 +1,261 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_04 这池子蓝得不像话",
+  "version": "compiled-from-episode/v1",
+  "episode_id": "ep_04",
+  "narrative_template": "hook_first",
+  "require_storefront_opening": false,
+  "fact_guardrails": {
+    "confirmed_facts": [
+      "店名：顺风顺水休闲洗浴",
+      "70 分钟云舒意境 SPA（主商品/服务）",
+      "男士浴资含泡澡",
+      "专业技师手法（一人一床一技师）",
+      "蓝色马赛克大浴池",
+      "暖木 SPA 房与扇形灯",
+      "搓澡/按摩床",
+      "桑拿汗蒸",
+      "更衣柜与洗漱区",
+      "休息大厅山水墙",
+      "两百多",
+      "随时退",
+      "过期不怕",
+      "能送兄弟",
+      "团购",
+      "下班就能去",
+      "去了舍不得走"
+    ],
+    "forbidden_claims": [
+      "24小时营业",
+      "免费停车",
+      "全场五折",
+      "包治百病",
+      "祖传秘方",
+      "连锁加盟",
+      "充值返现",
+      "医保可用",
+      "五星级",
+      "米其林"
+    ],
+    "note": "仅可使用门店实拍、用户提供信息及已确认卖点；严禁编造地址、电话、营业时间或未核实价格优惠。"
+  },
+  "spec": {
+    "width": 544,
+    "height": 960,
+    "fps": 24,
+    "frames": 243,
+    "seconds": 10.125,
+    "steps": 6,
+    "scheduler": "simple",
+    "sampler": "res_multistep",
+    "diffusion_model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "text_encoder": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "video_vae": "minimax_h3_video_vae_int8_convrot.safetensors",
+    "audio_vae": "minimax_h3_audio_vae_fp32.safetensors",
+    "turbo_lora": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors"
+  },
+  "speedup": {
+    "factor": 1.065789,
+    "tool": "pipeline/local_speedup.py",
+    "method": "setpts=PTS/1.065789 + atempo=1.065789 (pitch-preserving) + scale to 720x1280"
+  },
+  "style": "Live-action vertical 9:16 footage, realistic proportions, natural skin and fabric textures, restrained contrast and practical indoor lighting. Keep the original room geometry and materials.",
+  "characters": {
+    "alien_guest": "A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene.",
+    "regular_guest": "Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing."
+  },
+  "dialogue_style": "Natural conversational Mandarin pace with crisp articulation, clear comedic inflection, every Chinese syllable pronounced clearly, no slurring, no long pauses.",
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "天搬进来了",
+      "director": {
+        "purpose": "开场用蓝色水面和顶灯倒影制造天空错觉。",
+        "shot_type": "wide two-shot from just above the pool rim",
+        "camera": "Low static view across the water",
+        "action": "A-Xing lifts his chin in surprise, Lao Zhou keeps a small smile",
+        "gaze": "A-Xing looks toward the ceiling. Lao Zhou looks down at the blue tiles",
+        "transition": "Cut along the downward glance",
+        "difficulty": "medium"
+      },
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262401,
+      "speaker": "阿星（外星来客） + 老周（懂行老客）",
+      "cast_positions": {
+        "alien_guest": "on the left of the dry walkway, looking up, antennae clear of the ceiling lights, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe",
+        "regular_guest": "on the right of the same walkway angled toward the pool, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe"
+      },
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "first_frame": "shot_01_firstframe.jpg",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_02",
+      "scene": "大浴池区",
+      "lines": [
+        "你们把天搬进来了？",
+        "看仔细，蓝马赛克！"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "你们把天搬进来了？"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "看仔细，蓝马赛克！"
+        }
+      ],
+      "kf_prompt": "Live-action vertical 9:16 footage, realistic proportions, natural skin and fabric textures, restrained contrast and practical indoor lighting. Keep the original room geometry and materials. A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene. Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. Keep each person's features and wardrobe on the same person throughout. A-Xing: on the left of the dry walkway, looking up, antennae clear of the ceiling lights, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe. Lao Zhou: on the right of the same walkway angled toward the pool, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe. An indoor rectangular pool with blue mosaic tiles, a broad grey granite rim and small round ceiling lights reflecting on the water. The dry walkway runs along the pool edge. no signage, no lettering, no posters, no price lists, no text, no watermark.",
+      "motion_prompt": "Keep each person's features and wardrobe on the same person throughout. A-Xing: on the left of the dry walkway, looking up, antennae clear of the ceiling lights, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe. Lao Zhou: on the right of the same walkway angled toward the pool, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe. One single continuous 10-second take, no cuts, no dissolves. An indoor rectangular pool with blue mosaic tiles, a broad grey granite rim and small round ceiling lights reflecting on the water. The dry walkway runs along the pool edge. A-Xing lifts his chin in surprise, Lao Zhou keeps a small smile. A-Xing looks toward the ceiling. Lao Zhou looks down at the blue tiles. Camera: Low static view across the water. A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene.  Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing.  Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind. Exactly two figures in the entire frame: A-Xing, the alien visitor and Lao Zhou, the seasoned regular; no other people, no other animals, no background figures.",
+      "audio_prompt": "Audio: A-Xing (on the left of the dry walkway) (clear bright curious young male Mandarin voice with a slightly formal clipped comic cadence, astonished) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.4s and finishing before 2.6s: 你们把天搬进来了？ Then Lao Zhou (on the right of the same walkway angled toward the pool) (warm low steady middle-aged male Mandarin voice, dry and matter-of-fact, amused) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 4.0s and finishing before 7.6s: 看仔细，蓝马赛克！ Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: Gentle lapping water with a soft indoor echo. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing.",
+      "h3_prompt": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] Live-action, cinematic, a wide two-shot from just above the pool rim continues from <Picture 1>, keeping every face, hairstyle and outfit, the room layout and the lighting as shown. Exactly two figures are in frame: A-Xing, on the left of the dry walkway, looking up, antennae clear of the ceiling lights, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe; Lao Zhou, on the right of the same walkway angled toward the pool, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe. The low wide view stays fixed. Light dots quiver on the water. A-Xing raises his chin. A-Xing, with a clear bright curious young male Mandarin voice with a slightly formal clipped comic cadence (S1) says in an astonished tone: <d>[Chinese] 你们把天搬进来了？</d> He closes his lips. Lao Zhou looks down toward the mosaic. Lao Zhou, with a warm low steady middle-aged male Mandarin voice, dry and matter-of-fact (S2) says in an amused tone: <d>[Chinese] 看仔细，蓝马赛克！</d> A-Xing follows his gaze down to the tiles.\n\noverall_soundscape: Gentle lapping water with a soft indoor echo continues evenly from start to finish. After the spoken words, room tone and quiet breathing carry the rest of the clip.\n\nnon_diegetic_music: N/A",
+      "subtitle_mask": {
+        "x": 0.16,
+        "y": 0.7,
+        "w": 0.68,
+        "h": 0.065,
+        "spans": [
+          [
+            0.6,
+            8.8
+          ]
+        ],
+        "clip_sha": "9cf8e4783836b9f54ad8ecff1dba8477abc776464849d2905069dae2fb40d910"
+      },
+      "overrides": [
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "reason": "沿用试片阿星的短银触角和自然肤色，首帧核对人数与标志物归属。"
+        },
+        {
+          "field": "subtitle_mask",
+          "op": "set",
+          "reason": "2026-12-26 H3自发在画面71.4%-74.5%渲染中文字幕，与后期字幕形成双行叠影，分时周边插值修补"
+        }
+      ]
+    },
+    {
+      "id": "shot_02",
+      "title": "数乱了",
+      "director": {
+        "purpose": "让水波打乱数砖的节奏，视线复位就是包袱。",
+        "shot_type": "medium high-angle single shot",
+        "camera": "Fixed high angle along the rim",
+        "action": "A-Xing leans forward a little, lips pursed in concentration",
+        "gaze": "His eyes rest on the first row of tiles",
+        "transition": "Match the tile rows to the lines of the wooden bench",
+        "difficulty": "low"
+      },
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262402,
+      "speaker": "阿星（外星来客）",
+      "cast_positions": {
+        "alien_guest": "on the dry walkway at frame left, turned toward the tile grid on the right, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe"
+      },
+      "cast_ids": [
+        "alien_guest"
+      ],
+      "first_frame": "shot_02_firstframe.jpg",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_02",
+      "scene": "大浴池区",
+      "lines": [
+        "这得有多少块啊？",
+        "水一晃，又得重数！"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "这得有多少块啊？"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "水一晃，又得重数！"
+        }
+      ],
+      "kf_prompt": "Live-action vertical 9:16 footage, realistic proportions, natural skin and fabric textures, restrained contrast and practical indoor lighting. Keep the original room geometry and materials. A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene. Keep each person's features and wardrobe on the same person throughout. A-Xing: on the dry walkway at frame left, turned toward the tile grid on the right, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe. An indoor rectangular pool with blue mosaic tiles, a broad grey granite rim and small round ceiling lights reflecting on the water. The dry walkway runs along the pool edge. no signage, no lettering, no posters, no price lists, no text, no watermark.",
+      "motion_prompt": "Keep each person's features and wardrobe on the same person throughout. A-Xing: on the dry walkway at frame left, turned toward the tile grid on the right, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe. One single continuous 10-second take, no cuts, no dissolves. An indoor rectangular pool with blue mosaic tiles, a broad grey granite rim and small round ceiling lights reflecting on the water. The dry walkway runs along the pool edge. A-Xing leans forward a little, lips pursed in concentration. His eyes rest on the first row of tiles. Camera: Fixed high angle along the rim. A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene.  Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind. Exactly one figure in the entire frame: A-Xing, the alien visitor; no other people, no other animals, no background figures.",
+      "audio_prompt": "Audio: A-Xing (on the dry walkway at frame left) (clear bright curious young male Mandarin voice with a slightly formal clipped comic cadence, absorbed) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.4s and finishing before 2.6s: 这得有多少块啊？ Then A-Xing (on the dry walkway at frame left) (clear bright curious young male Mandarin voice with a slightly formal clipped comic cadence, frustrated) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 4.0s and finishing before 7.6s: 水一晃，又得重数！ Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: Gentle lapping water with a soft indoor echo. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing.",
+      "h3_prompt": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium high-angle single shot continues from <Picture 1>, keeping every face, hairstyle and outfit, the room layout and the lighting as shown. Exactly one figure is in frame: A-Xing, on the dry walkway at frame left, turned toward the tile grid on the right, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe. The camera holds. A-Xing follows a row of tiles with his eyes. A-Xing, with a clear bright curious young male Mandarin voice with a slightly formal clipped comic cadence (S1) says in an absorbed tone: <d>[Chinese] 这得有多少块啊？</d> A ripple breaks the reflections. He blinks, then looks back at the starting tile. A-Xing (S1) says in a frustrated tone: <d>[Chinese] 水一晃，又得重数！</d> He settles into a determined stare.\n\noverall_soundscape: Gentle lapping water with a soft indoor echo continues evenly from start to finish. After the spoken words, room tone and quiet breathing carry the rest of the clip.\n\nnon_diegetic_music: N/A",
+      "overrides": [
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "reason": "沿用试片阿星的短银触角和自然肤色，首帧核对人数与标志物归属。"
+        }
+      ]
+    },
+    {
+      "id": "shot_03",
+      "title": "换个地方数",
+      "director": {
+        "purpose": "蓝色方格切到暖木横线，老周以为他肯歇了。",
+        "shot_type": "medium wide two-shot",
+        "camera": "Level fixed frontal camera",
+        "action": "Lao Zhou rests against the wall. A-Xing sits perfectly upright",
+        "gaze": "Lao Zhou looks at A-Xing. A-Xing follows the horizontal wooden slats",
+        "transition": "Hold the blink and cut to the real storefront card",
+        "difficulty": "medium"
+      },
+      "seconds": 10.125,
+      "frames": 243,
+      "seed": 20262403,
+      "speaker": "阿星（外星来客） + 老周（懂行老客）",
+      "cast_positions": {
+        "alien_guest": "seated on the left end of the lower wooden bench, facing slightly right, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe",
+        "regular_guest": "seated at the right end of the same bench looking left, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe"
+      },
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "first_frame": "shot_03_firstframe.jpg",
+      "first_frame_mode": "comfy_i2i",
+      "ref_photo_id": "photo_09",
+      "scene": "桑拿房",
+      "lines": [
+        "这回不数了吧？",
+        "这回数木板。"
+      ],
+      "subtitle": [
+        {
+          "time": "TODO-按ASR实测",
+          "text": "这回不数了吧？"
+        },
+        {
+          "time": "TODO-按ASR实测",
+          "text": "这回数木板。"
+        }
+      ],
+      "kf_prompt": "Live-action vertical 9:16 footage, realistic proportions, natural skin and fabric textures, restrained contrast and practical indoor lighting. Keep the original room geometry and materials. A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene. Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. Keep each person's features and wardrobe on the same person throughout. A-Xing: seated on the left end of the lower wooden bench, facing slightly right, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe. Lao Zhou: seated at the right end of the same bench looking left, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe. A compact wood sauna with a sloped ceiling, a recessed lamp, vertical wall boards, two tiers of horizontal benches and a diagonal patch of sunlight on the floor. no signage, no lettering, no posters, no price lists, no text, no watermark.",
+      "motion_prompt": "Keep each person's features and wardrobe on the same person throughout. A-Xing: seated on the left end of the lower wooden bench, facing slightly right, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe. Lao Zhou: seated at the right end of the same bench looking left, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe. One single continuous 10-second take, no cuts, no dissolves. A compact wood sauna with a sloped ceiling, a recessed lamp, vertical wall boards, two tiers of horizontal benches and a diagonal patch of sunlight on the floor. Lao Zhou rests against the wall. A-Xing sits perfectly upright. Lao Zhou looks at A-Xing. A-Xing follows the horizontal wooden slats. Camera: Level fixed frontal camera. A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene.  Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing.  Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind. Exactly two figures in the entire frame: A-Xing, the alien visitor and Lao Zhou, the seasoned regular; no other people, no other animals, no background figures.",
+      "audio_prompt": "Audio: Lao Zhou (seated at the right end of the same bench looking left) (warm low steady middle-aged male Mandarin voice, dry and matter-of-fact, playful) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.4s and finishing before 2.6s: 这回不数了吧？ Then A-Xing (seated on the left end of the lower wooden bench) (clear bright curious young male Mandarin voice with a slightly formal clipped comic cadence, deadpan) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 4.0s and finishing before 7.6s: 这回数木板。 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: Soft indoor room tone with an occasional faint creak of wood. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing.",
+      "h3_prompt": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium wide two-shot continues from <Picture 1>, keeping every face, hairstyle and outfit, the room layout and the lighting as shown. Exactly two figures are in frame: A-Xing, seated on the left end of the lower wooden bench, facing slightly right, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe; Lao Zhou, seated at the right end of the same bench looking left, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe. Both guests stay seated in the fixed frame. Lao Zhou turns his eyes toward A-Xing. Lao Zhou, with a warm low steady middle-aged male Mandarin voice, dry and matter-of-fact (S1) says in a playful tone: <d>[Chinese] 这回不数了吧？</d> He waits with a small smile. A-Xing studies the boards below him. A-Xing, with a clear bright curious young male Mandarin voice with a slightly formal clipped comic cadence (S2) says in a deadpan tone: <d>[Chinese] 这回数木板。</d> His mouth closes and his gaze drops to the next board. Lao Zhou slowly blinks.\n\noverall_soundscape: Soft indoor room tone with an occasional faint creak of wood continues evenly from start to finish. After the spoken words, room tone and quiet breathing carry the rest of the clip.\n\nnon_diegetic_music: N/A",
+      "overrides": [
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "reason": "沿用试片阿星的短银触角和自然肤色，首帧核对人数与标志物归属。"
+        }
+      ]
+    }
+  ],
+  "edit_style": "comedy",
+  "tail_subtitle": "蓝色马赛克大浴池",
+  "planned_exposure_s": {
+    "门店": 0,
+    "主卖点": 0
+  },
+  "compiled_from": {
+    "episode_sha": "e5aa886565b763699bd8149f89b3e048828595d016265933f487ee613ec3327a",
+    "cast_sha": "ca85c643d83af2323bf41a8540be2d8e7bdbbda7b89545145787aabd774b393a",
+    "store_sha": "2083094dff0e7dffd1e2d562c07c4b176aca958a180a32a39126afcbedaae25b",
+    "compiler": "campaign.py/v3-p0",
+    "rules": "2026-12-21",
+    "content_sha": "6b324bd1eefccddbdb4ccc1e9d9b606a50dcfe058aa8eadf42691cef36ce4b9e"
+  }
+}

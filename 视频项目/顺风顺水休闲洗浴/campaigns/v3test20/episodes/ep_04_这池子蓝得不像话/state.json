@@ -1,0 +1,107 @@
+{
+  "schema": "ai-video-state/v1",
+  "episode_id": "ep_04_这池子蓝得不像话",
+  "shots": {
+    "shot_01": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262401,
+            "input_sha": "4bdf8be9d711ecb13b36d950bc29c96998bda5941217dabf1b821257e84c1e2e",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261226_142826_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-26T14:31:28",
+            "generation_key": "84bf5bce63bdb9c8d71bd3e7bb77d39f094b3b810db1aea45f89c18bfc1c004d"
+          }
+        ],
+        "generation_key": "84bf5bce63bdb9c8d71bd3e7bb77d39f094b3b810db1aea45f89c18bfc1c004d",
+        "selected_seed": 20262401,
+        "clip_sha": "9cf8e4783836b9f54ad8ecff1dba8477abc776464849d2905069dae2fb40d910"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.065789,
+        "src_sha": "9cf8e4783836b9f54ad8ecff1dba8477abc776464849d2905069dae2fb40d910",
+        "dst": "fast_01.mp4",
+        "asr": "pass",
+        "dst_sha": "39626dcec457a46ad200ef57c03a30a1da41a6c24b9f8f38739f8ba11dc32397",
+        "at": "2026-12-26T14:39:18",
+        "subtitle_mask": {
+          "x": 0.16,
+          "y": 0.7,
+          "w": 0.68,
+          "h": 0.065,
+          "spans": [
+            [
+              0.6,
+              8.8
+            ]
+          ],
+          "clip_sha": "9cf8e4783836b9f54ad8ecff1dba8477abc776464849d2905069dae2fb40d910"
+        }
+      }
+    },
+    "shot_02": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262402,
+            "input_sha": "987e33c7680f19e0e09e7b35f34f80c29fb5b467ccd9ac6d24079f9ba41fdad5",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261226_143133_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-26T14:34:19",
+            "generation_key": "fde5d987099d57d114b242a63970318ba11f18a88af2c8c378786e62168a3b54"
+          }
+        ],
+        "generation_key": "fde5d987099d57d114b242a63970318ba11f18a88af2c8c378786e62168a3b54",
+        "selected_seed": 20262402,
+        "clip_sha": "138e2025f3f8a6ec0c0c227a61ccccac163be324774634b3586fa57320ae8638"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.065789,
+        "src_sha": "138e2025f3f8a6ec0c0c227a61ccccac163be324774634b3586fa57320ae8638",
+        "dst": "fast_02.mp4",
+        "asr": "pass",
+        "dst_sha": "f90c3fd0dffa10fd45e8eb363da90bde8b34d900aa115afab1eb0f4e537eb242",
+        "at": "2026-12-26T14:34:22"
+      }
+    },
+    "shot_03": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262403,
+            "input_sha": "0f892760ce3ac4edc1dbda2ad00e289d4d9cba08a563756dc8ca69b26f11f15f",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261226_143424_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-26T14:37:10",
+            "generation_key": "696511e4ad6a1b98a839492c295188112ba42bb07d069e7f4270e4423bcbef09"
+          }
+        ],
+        "generation_key": "696511e4ad6a1b98a839492c295188112ba42bb07d069e7f4270e4423bcbef09",
+        "selected_seed": 20262403,
+        "clip_sha": "1c672dfcb4da60344ea73c2e5679c725edaaab72c59faeef165646c624e89dd9"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.065789,
+        "src_sha": "1c672dfcb4da60344ea73c2e5679c725edaaab72c59faeef165646c624e89dd9",
+        "dst": "fast_03.mp4",
+        "asr": "pass",
+        "dst_sha": "37ef0b8ce13eaded5d28b4d6abb4c9bf288d4014a5e642e8255bd4c0b6f4a984",
+        "at": "2026-12-26T14:37:13"
+      }
+    }
+  },
+  "updated_at": "2026-12-26T14:39:18"
+}

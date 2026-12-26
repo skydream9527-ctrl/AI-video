@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_04_这池子蓝得不像话\\04_切片视频\\shot_03.mp4",
+  "clip_sha": "1c672dfcb4da60344ea73c2e5679c725edaaab72c59faeef165646c624e89dd9",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.34,
+      "end": 7.34,
+      "text": "这回不数了吧﹐这回数木板。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "这回不数了吧？",
+    "这回数木板。"
+  ],
+  "matches": [
+    {
+      "line": "这回不数了吧？",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.34,
+      "end": 4.158
+    },
+    {
+      "line": "这回数木板。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 4.158,
+      "end": 7.34
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125
+}

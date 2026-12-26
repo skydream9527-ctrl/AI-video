@@ -1,0 +1,12 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\04_切片视频\\shot_01.mp4",
+  "clip_sha": "881cfe7e909383f43dfe885bd50886457d3c2ed5d0066fbeb03655c9723293c1",
+  "model": "small",
+  "segments": [],
+  "no_dialogue": true,
+  "qa_version": 2,
+  "expected": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125
+}

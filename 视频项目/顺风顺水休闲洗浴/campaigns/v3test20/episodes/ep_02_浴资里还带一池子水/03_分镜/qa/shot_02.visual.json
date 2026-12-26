@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_02",
+  "generation_key": "fda56ab71209c615d0050bb0af8a71cc326763ab68968e3eb727e7fc7b905f8d",
+  "clip_sha": "1210a5a764370e47bd7e22d1226d75edfb17a13fc4c532383135c8ba75623740",
+  "fast_sha": "62f8f86caf05880d860d2a8dfc237ec02542eae3e8a2f85b69885530541e78d9",
+  "factor": 1.285714,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "qa拼图14格：阿星左老周右并排站池对面干地、固定双人全景、池面占下三分之一、水面倒影稳定、无第三人/画内字幕；原速变速听写两句齐全",
+  "at": "2026-12-26T14:27:32"
+}

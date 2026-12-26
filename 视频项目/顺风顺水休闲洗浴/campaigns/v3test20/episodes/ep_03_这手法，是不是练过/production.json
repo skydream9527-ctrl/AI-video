@@ -1,0 +1,53 @@
+{
+  "stage": "edit",
+  "waiting": "review_delivery",
+  "renderer": "ffmpeg",
+  "duration": {
+    "stage": "导出",
+    "target_sec": 31,
+    "actual_sec": 31.042,
+    "delta_sec": 0.042,
+    "range_sec": [
+      25,
+      45
+    ],
+    "strict": false,
+    "tolerance_sec": null,
+    "note": "",
+    "message": "导出片长 31.042 秒，企划 31 秒，偏差 +0.042 秒，参考范围 25～45 秒",
+    "status": "ok"
+  },
+  "video": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\06_剪映工程\\render\\final.mp4",
+  "report": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\06_剪映工程\\render\\final_verify.md",
+  "warnings": [],
+  "timeline_duration": {
+    "stage": "时间线",
+    "target_sec": 31,
+    "actual_sec": 31.05,
+    "delta_sec": 0.05,
+    "range_sec": [
+      25,
+      45
+    ],
+    "strict": false,
+    "tolerance_sec": null,
+    "note": "",
+    "message": "时间线片长 31.05 秒，企划 31 秒，偏差 +0.05 秒，参考范围 25～45 秒",
+    "status": "ok"
+  },
+  "estimated_duration": {
+    "stage": "预演",
+    "target_sec": 31,
+    "actual_sec": 31.0,
+    "delta_sec": 0.0,
+    "range_sec": [
+      25,
+      45
+    ],
+    "strict": false,
+    "tolerance_sec": null,
+    "note": "",
+    "message": "预演片长 31 秒，企划 31 秒，偏差 +0 秒，参考范围 25～45 秒",
+    "status": "ok"
+  }
+}

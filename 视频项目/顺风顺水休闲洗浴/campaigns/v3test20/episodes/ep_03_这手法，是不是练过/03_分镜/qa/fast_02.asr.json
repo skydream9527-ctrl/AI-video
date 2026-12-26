@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\04_切片视频\\fast\\fast_02.mp4",
+  "clip_sha": "4994d7bfc1ef3a0885d8b39eec1b3dc20103e831eca4f51745cdc36f86288d3a",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.69,
+      "end": 8.0,
+      "text": "这手法 练过吧 我还有两问题。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "这手法，练过吧？",
+    "我还有俩问题。"
+  ],
+  "matches": [
+    {
+      "line": "这手法，练过吧？",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.69,
+      "end": 4.345
+    },
+    {
+      "line": "我还有俩问题。",
+      "matched": true,
+      "similarity": 0.833,
+      "segment": 0,
+      "start": 4.345,
+      "end": 8.0
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 9.75
+}

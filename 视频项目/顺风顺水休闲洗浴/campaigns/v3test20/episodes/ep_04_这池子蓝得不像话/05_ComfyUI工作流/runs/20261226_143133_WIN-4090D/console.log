@@ -1,0 +1,11 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_02 第 1 次生成，seed 20262402
+[run] 已提交 prompt_id=85603a07-219a-4ccb-b5d1-c1d54857630b
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_04_这池子蓝得不像话\04_切片视频\shot_02_00027_.mp4 (3532240 bytes)
+[run-project]   0.53–7.77  这得有多少块啊，水一晃,又得重熟。
+[speedup] shot_02.mp4 -> fast_02.mp4  factor=1.065789  4385941 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_04_这池子蓝得不像话\04_切片视频\fast\fast_02.mp4
+[run-project] 本次所选镜头原速和变速听写通过。剪辑前请逐镜复核画面并试听。
+先查看进度  python pipeline/aiv.py status "E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20"
+记录复核结果（填 pass 或 fail）  python pipeline/aiv.py review-shot "E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_04_这池子蓝得不像话" 镜号 结果 --note "复核依据"

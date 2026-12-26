@@ -1,0 +1,24 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_04",
+  "generation_key": "eb6ec50df41fae956b6638b123e0dfa61fddebc0a101ef03fc2f9412466e6de7",
+  "clip_sha": "29b00ac7525fa0faa6a4fd6445e11bc185046435c54ecc68a4246989e6a12231",
+  "fast_sha": "dcb2c84cd01ab25816252a0f04764d0657ad8af3d678ee5651e8f0fb55646b4b",
+  "factor": 1.285714,
+  "subtitle_mask": {
+    "x": 0.16,
+    "y": 0.655,
+    "w": 0.68,
+    "h": 0.08,
+    "spans": [
+      [
+        2.7,
+        9.9
+      ]
+    ],
+    "clip_sha": "29b00ac7525fa0faa6a4fd6445e11bc185046435c54ecc68a4246989e6a12231"
+  },
+  "verdict": "pass",
+  "note": "已按subtitle_mask(0.16,0.655,0.68,0.08,spans 2.7-9.9)复用原片重做变速，qa拼图核对双人、浅蓝床与玻璃隔断正常，H3自带字幕已清除；原速变速听写两句齐全",
+  "at": "2026-12-26T14:39:23"
+}

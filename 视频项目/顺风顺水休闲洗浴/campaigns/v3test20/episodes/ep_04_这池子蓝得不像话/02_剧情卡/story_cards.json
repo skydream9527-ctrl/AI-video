@@ -1,0 +1,169 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_04 这池子蓝得不像话",
+  "grid": 3,
+  "seed_base": 20262400,
+  "narrative_template": "hook_first",
+  "speedup": {
+    "factor": 1.065789,
+    "tool": "pipeline/local_speedup.py",
+    "method": "setpts=PTS/1.065789 + atempo=1.065789 (pitch-preserving) + scale to 720x1280"
+  },
+  "style": "Live-action vertical 9:16 footage, realistic proportions, natural skin and fabric textures, restrained contrast and practical indoor lighting. Keep the original room geometry and materials.",
+  "negative": "no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers",
+  "characters": [
+    {
+      "id": "alien_guest",
+      "name": "阿星（外星来客）",
+      "name_en": "A-Xing, the alien visitor",
+      "lock": "A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the regular guest"
+    },
+    {
+      "id": "regular_guest",
+      "name": "老周（懂行老客）",
+      "name_en": "Lao Zhou, the seasoned regular",
+      "lock": "Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the alien visitor"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_01",
+      "name": "大浴池区",
+      "lock": "An indoor rectangular pool with blue mosaic tiles, a broad grey granite rim and small round ceiling lights reflecting on the water. The dry walkway runs along the pool edge.",
+      "ref_photo": "photo_02_photo_02_20261213-182411.jpg"
+    },
+    {
+      "id": "scene_02",
+      "name": "大浴池区",
+      "lock": "An indoor rectangular pool with blue mosaic tiles, a broad grey granite rim and small round ceiling lights reflecting on the water. The dry walkway runs along the pool edge.",
+      "ref_photo": "photo_02_photo_02_20261213-182411.jpg"
+    },
+    {
+      "id": "scene_03",
+      "name": "桑拿房",
+      "lock": "A compact wood sauna with a sloped ceiling, a recessed lamp, vertical wall boards, two tiers of horizontal benches and a diagonal patch of sunlight on the floor.",
+      "ref_photo": "photo_09_photo_09_20261213-182434.jpg"
+    }
+  ],
+  "beats": [
+    {
+      "cell": 1,
+      "shot": "shot_01",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_02_photo_02_20261213-182411.jpg",
+      "denoise": 0.65,
+      "scene": "scene_01",
+      "characters": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "on the left of the dry walkway, looking up, antennae clear of the ceiling lights, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe",
+        "regular_guest": "on the right of the same walkway angled toward the pool, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe"
+      },
+      "shot_type": "wide two-shot from just above the pool rim",
+      "composition": "Blue mosaic tiles and round light reflections fill the lower half. Two guests stand behind the continuous dry granite edge in the upper half.",
+      "action": "A-Xing lifts his chin in surprise, Lao Zhou keeps a small smile. A-Xing looks toward the ceiling. Lao Zhou looks down at the blue tiles",
+      "dialogue": "你们把天搬进来了？ / 看仔细，蓝马赛克！",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. A-Xing: on the left of the dry walkway, looking up, antennae clear of the ceiling lights, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe. Lao Zhou: on the right of the same walkway angled toward the pool, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe.",
+      "negative_extra": [
+        "green skin",
+        "bald head",
+        "long antennae",
+        "helmet",
+        "duplicate figures",
+        "caption text",
+        "antennae on the older man"
+      ]
+    },
+    {
+      "cell": 2,
+      "shot": "shot_02",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_02_photo_02_20261213-182411.jpg",
+      "denoise": 0.65,
+      "scene": "scene_02",
+      "characters": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "on the dry walkway at frame left, turned toward the tile grid on the right, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe"
+      },
+      "shot_type": "medium high-angle single shot",
+      "composition": "High three-quarter view from the dry side. A-Xing and his two antennae are fully above the granite line, with the blue tile grid to the right.",
+      "action": "A-Xing leans forward a little, lips pursed in concentration. His eyes rest on the first row of tiles",
+      "dialogue": "这得有多少块啊？ / 水一晃，又得重数！",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. A-Xing: on the dry walkway at frame left, turned toward the tile grid on the right, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe.",
+      "negative_extra": [
+        "green skin",
+        "bald head",
+        "long antennae",
+        "helmet",
+        "duplicate figures",
+        "caption text"
+      ]
+    },
+    {
+      "cell": 3,
+      "shot": "shot_03",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_09_photo_09_20261213-182434.jpg",
+      "denoise": 0.65,
+      "scene": "scene_03",
+      "characters": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "seated on the left end of the lower wooden bench, facing slightly right, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe",
+        "regular_guest": "seated at the right end of the same bench looking left, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe"
+      },
+      "shot_type": "medium wide two-shot",
+      "composition": "Both seated guests stay apart on the bench. Evenly spaced wooden slats cross the lower half of the frame.",
+      "action": "Lao Zhou rests against the wall. A-Xing sits perfectly upright. Lao Zhou looks at A-Xing. A-Xing follows the horizontal wooden slats",
+      "dialogue": "这回不数了吧？ / 这回数木板。",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. A-Xing: seated on the left end of the lower wooden bench, facing slightly right, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe. Lao Zhou: seated at the right end of the same bench looking left, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe.",
+      "negative_extra": [
+        "green skin",
+        "bald head",
+        "long antennae",
+        "helmet",
+        "duplicate figures",
+        "caption text",
+        "antennae on the older man"
+      ]
+    }
+  ],
+  "cast_review": [
+    {
+      "id": "alien_guest",
+      "name": "阿星（外星来客）",
+      "name_en": "A-Xing, the alien visitor",
+      "lock": "A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the regular guest",
+      "voice_en": "clear bright curious young male Mandarin voice with a slightly formal clipped comic cadence",
+      "references": {}
+    },
+    {
+      "id": "regular_guest",
+      "name": "老周（懂行老客）",
+      "name_en": "Lao Zhou, the seasoned regular",
+      "lock": "Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the alien visitor",
+      "voice_en": "warm low steady middle-aged male Mandarin voice, dry and matter-of-fact",
+      "references": {}
+    }
+  ],
+  "compiled_from": {
+    "episode_sha": "e5aa886565b763699bd8149f89b3e048828595d016265933f487ee613ec3327a",
+    "cast_sha": "ca85c643d83af2323bf41a8540be2d8e7bdbbda7b89545145787aabd774b393a",
+    "store_sha": "2083094dff0e7dffd1e2d562c07c4b176aca958a180a32a39126afcbedaae25b",
+    "compiler": "campaign.py/v3-p0",
+    "rules": "2026-12-21",
+    "content_sha": "1d94e2eae3af47bc58f64ecc3dc109f3d6c287170e6f6854f8747993022cce4f"
+  }
+}

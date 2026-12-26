@@ -1,0 +1,380 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_04 这池子蓝得不像话",
+  "speedup_factor": 1.065789,
+  "style": {
+    "name": "comedy",
+    "font": 21,
+    "gain": -25,
+    "transition": 0.1,
+    "tail": 1.5,
+    "music": "俏皮拨弦，110–125 BPM",
+    "rhythm": "快切，包袱后留白"
+  },
+  "opening_card": null,
+  "segments": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 9.5,
+      "duration": 9.5
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 9.5,
+      "end": 19.0,
+      "duration": 9.5
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 19.0,
+      "end": 28.5,
+      "duration": 9.5
+    }
+  ],
+  "transitions": [
+    {
+      "time": 9.5,
+      "duration": 0.1
+    },
+    {
+      "time": 19.0,
+      "duration": 0.1
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 0.52,
+      "end": 2.555,
+      "lines": [
+        "你们把天",
+        "搬进来了？"
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "start": 2.635,
+      "end": 8.06,
+      "lines": [
+        "看仔细，",
+        "蓝马赛克！"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 9.76,
+      "end": 13.43,
+      "lines": [
+        "这得有多少块啊？"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 13.51,
+      "end": 16.679,
+      "lines": [
+        "水一晃，",
+        "又得重数！"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 19.1,
+      "end": 22.533,
+      "lines": [
+        "这回不数了吧？"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 22.613,
+      "end": 25.5,
+      "lines": [
+        "这回数木板。"
+      ]
+    }
+  ],
+  "subtitle_adjustments": [
+    {
+      "shot": "shot_01",
+      "lines": [
+        "你们把天",
+        "搬进来了？"
+      ],
+      "from": [
+        0.52,
+        2.67
+      ],
+      "to": [
+        0.52,
+        2.555
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "lines": [
+        "看仔细，",
+        "蓝马赛克！"
+      ],
+      "from": [
+        2.52,
+        8.06
+      ],
+      "to": [
+        2.635,
+        8.06
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "lines": [
+        "这得有多少块啊？"
+      ],
+      "from": [
+        9.76,
+        13.67
+      ],
+      "to": [
+        9.76,
+        13.43
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "lines": [
+        "水一晃，",
+        "又得重数！"
+      ],
+      "from": [
+        13.27,
+        16.679
+      ],
+      "to": [
+        13.51,
+        16.679
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "lines": [
+        "这回不数了吧？"
+      ],
+      "from": [
+        19.1,
+        22.773
+      ],
+      "to": [
+        19.1,
+        22.533
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "lines": [
+        "这回数木板。"
+      ],
+      "from": [
+        22.373,
+        25.5
+      ],
+      "to": [
+        22.613,
+        25.5
+      ]
+    }
+  ],
+  "bgm": {
+    "start": 0,
+    "end": 30.0,
+    "volume_db": -25,
+    "fade_out": 0.4,
+    "file": "BGM_剪映素材库_轻柔纯音乐.mp3"
+  },
+  "tail_card": {
+    "file": "门头尾卡_720x1280.jpg",
+    "start": 28.5,
+    "end": 30.0,
+    "dissolve": 0.3,
+    "subtitle": [
+      "蓝色马赛克大浴池"
+    ]
+  },
+  "total": 30.0,
+  "name": "ep_04_这池子蓝得不像话",
+  "display_name": "顺风顺水休闲洗浴 · ep_04 这池子蓝得不像话",
+  "jianying_problems": [],
+  "rounds": [
+    {
+      "id": "r01",
+      "title": "画面骨架",
+      "mode": "new",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 30.0,
+        "transitions": [
+          9.5,
+          19.0
+        ],
+        "tail": {
+          "start": 28.5,
+          "end": 30.0
+        },
+        "subtitles": [],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r02",
+      "title": "字号校准",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 30.0,
+        "transitions": [
+          9.5,
+          19.0
+        ],
+        "tail": {
+          "start": 28.5,
+          "end": 30.0
+        },
+        "subtitles": [
+          {
+            "start": 0.52,
+            "end": 2.555,
+            "text": "你们把天／搬进来了？"
+          },
+          {
+            "start": 2.635,
+            "end": 8.06,
+            "text": "看仔细，／蓝马赛克！"
+          }
+        ],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r03",
+      "title": "字幕补齐",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 30.0,
+        "transitions": [
+          9.5,
+          19.0
+        ],
+        "tail": {
+          "start": 28.5,
+          "end": 30.0
+        },
+        "subtitles": [
+          {
+            "start": 0.52,
+            "end": 2.555,
+            "text": "你们把天／搬进来了？"
+          },
+          {
+            "start": 2.635,
+            "end": 8.06,
+            "text": "看仔细，／蓝马赛克！"
+          },
+          {
+            "start": 9.76,
+            "end": 13.43,
+            "text": "这得有多少块啊？"
+          },
+          {
+            "start": 13.51,
+            "end": 16.679,
+            "text": "水一晃，／又得重数！"
+          },
+          {
+            "start": 19.1,
+            "end": 22.533,
+            "text": "这回不数了吧？"
+          },
+          {
+            "start": 22.613,
+            "end": 25.5,
+            "text": "这回数木板。"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 28.5,
+          "end": 30.0,
+          "text": "蓝色马赛克大浴池"
+        },
+        "bgm": false
+      }
+    },
+    {
+      "id": "r04",
+      "title": "BGM",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 30.0,
+        "transitions": [
+          9.5,
+          19.0
+        ],
+        "tail": {
+          "start": 28.5,
+          "end": 30.0
+        },
+        "subtitles": [
+          {
+            "start": 0.52,
+            "end": 2.555,
+            "text": "你们把天／搬进来了？"
+          },
+          {
+            "start": 2.635,
+            "end": 8.06,
+            "text": "看仔细，／蓝马赛克！"
+          },
+          {
+            "start": 9.76,
+            "end": 13.43,
+            "text": "这得有多少块啊？"
+          },
+          {
+            "start": 13.51,
+            "end": 16.679,
+            "text": "水一晃，／又得重数！"
+          },
+          {
+            "start": 19.1,
+            "end": 22.533,
+            "text": "这回不数了吧？"
+          },
+          {
+            "start": 22.613,
+            "end": 25.5,
+            "text": "这回数木板。"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 28.5,
+          "end": 30.0,
+          "text": "蓝色马赛克大浴池"
+        },
+        "bgm": true
+      }
+    }
+  ]
+}

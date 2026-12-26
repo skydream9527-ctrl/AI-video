@@ -1,0 +1,180 @@
+{
+  "title": "这手法，是不是练过",
+  "pilot": false,
+  "idea_id": "idea_07",
+  "hook": "毛巾被掌根压出一道凹痕，松手后慢慢回弹。",
+  "plot_summary": "先看技师隔着毛巾示范按压，再听阿星连着发问。老周刚解释完，阿星已经靠着枕头闭上眼睛。",
+  "cast_ids": [
+    "alien_guest",
+    "regular_guest"
+  ],
+  "primary_selling_point": "sp_03",
+  "secondary_selling_points": [
+    "sp_01",
+    "sp_05"
+  ],
+  "emotion": "好奇、追问、放松",
+  "motivation": "阿星想从一双手看出门道。",
+  "conflict": "准备了三个问题，刚问一个就懒得再开口。",
+  "cta": "关注一人一床一技师的服务细节。",
+  "tail_subtitle": "专业技师手法",
+  "edit_style": "product",
+  "schema": "ai-video-episode/v2",
+  "planned_duration": 31,
+  "episode_id": "ep_03",
+  "narrative_template": "hook_first",
+  "seed_base": 20262300,
+  "pacing_preset": "vlog_standard",
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "掌根落下",
+      "purpose": "头两秒用毛巾受力和回弹呈现手法。只拍示范动作和床面。",
+      "photo": "photo_07",
+      "point": "sp_03",
+      "mode": "comfy_i2i",
+      "ref_crop": {
+        "x": 0.0,
+        "y": 0.02,
+        "w": 0.84,
+        "h": 0.94
+      },
+      "cast": [
+        "therapist"
+      ],
+      "cast_positions": {
+        "therapist": "at the left edge beside the bed, both forearms ending in palms resting flat on the folded towel, a therapist in dark charcoal short sleeves, visible from the forearms down"
+      },
+      "scene": "A cream massage bed, a grey-green pillow and a neatly folded charcoal towel. A glowing fan-shaped lamp on a brown landscape wall casts soft amber light across the room.",
+      "shot_type": "tight overhead detail shot",
+      "composition": "Tight vertical crop on both palms resting side by side on a folded charcoal towel over the cream mattress. Charcoal sleeve edges at the upper left. The towel fills the center.",
+      "action": "Both palms rest flat on the towel, fingers together and parallel, wrists relaxed",
+      "gaze": "The frame centers on the contact between palms and cloth",
+      "camera": "Locked overhead close-up",
+      "say": [],
+      "h3_action": "The overhead camera stays fixed on the hands and towel. Both palms press down together. A shallow crease forms in the fabric, pauses, and gently springs back as pressure eases. The palms remain in place and the wrists relax.",
+      "ambience": "Soft fabric rustle and quiet room tone",
+      "transition": "Cut from the crease to the robe collar",
+      "difficulty": "medium"
+    },
+    {
+      "id": "shot_02",
+      "title": "还有俩问题",
+      "purpose": "以阿星的反应接手法特写，留两个问题给下一镜。",
+      "photo": "photo_07",
+      "point": "sp_03",
+      "mode": "comfy_i2i",
+      "ref_crop": {
+        "x": 0.0,
+        "y": 0.02,
+        "w": 0.84,
+        "h": 0.94
+      },
+      "cast": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "left of center seated on the edge of the cream bed, turned toward frame right, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe"
+      },
+      "scene": "A cream massage bed, a grey-green pillow and a neatly folded charcoal towel. A glowing fan-shaped lamp on a brown landscape wall casts soft amber light across the room.",
+      "shot_type": "medium close-up",
+      "composition": "The guest sits upright with the sage pillow behind him. Warm wood panels frame his face and antennae.",
+      "action": "A-Xing sits with his shoulders slightly raised, curious and attentive",
+      "gaze": "He looks up toward frame right",
+      "camera": "Fixed chest-level angle",
+      "say": [
+        [
+          "alien_guest",
+          "这手法，练过吧？",
+          "impressed"
+        ],
+        [
+          "alien_guest",
+          "我还有俩问题。",
+          "eager"
+        ]
+      ],
+      "h3_action": "The camera stays steady. A-Xing looks up with interest. {1} He takes a slow breath and lowers his shoulders. {2} His mouth closes as his eyelids grow heavy.",
+      "ambience": "Soft fabric rustle and quiet room tone",
+      "transition": "Cut forward in time to the wider bedside view",
+      "difficulty": "low",
+      "overrides": [
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "green skin",
+            "bald head",
+            "long antennae",
+            "helmet",
+            "duplicate figures",
+            "caption text"
+          ],
+          "reason": "沿用试片阿星的短银触角和自然肤色，首帧核对人数与标志物归属。"
+        }
+      ]
+    },
+    {
+      "id": "shot_03",
+      "title": "问题睡着了",
+      "purpose": "老周交代服务方式，停一拍才发现阿星已经合眼。",
+      "photo": "photo_07",
+      "point": "sp_03",
+      "mode": "comfy_i2i",
+      "ref_crop": {
+        "x": 0.0,
+        "y": 0.02,
+        "w": 0.84,
+        "h": 0.94
+      },
+      "cast": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "on the left reclining with his head supported by the sage pillow, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe",
+        "regular_guest": "on the right standing beside the wood panel, facing left, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe"
+      },
+      "scene": "A cream massage bed, a grey-green pillow and a neatly folded charcoal towel. A glowing fan-shaped lamp on a brown landscape wall casts soft amber light across the room.",
+      "shot_type": "wide two-shot",
+      "composition": "The reclining guest stays below the fan lamp on the left. Lao Zhou stands apart to the right. The cream bed and the full arched edge of the lamp remain visible.",
+      "action": "A-Xing rests his head on the pillow, eyes half open. Lao Zhou stands with relaxed shoulders",
+      "gaze": "Lao Zhou looks down at A-Xing, whose eyes are on the ceiling",
+      "camera": "Locked wide shot from the foot of the bed",
+      "say": [
+        [
+          "regular_guest",
+          "一人一床一技师。",
+          "assured"
+        ],
+        [
+          "regular_guest",
+          "哎，那俩问题呢？",
+          "gently amused"
+        ]
+      ],
+      "h3_action": "The wide shot holds its framing and the lamp stays fixed. Lao Zhou looks toward the pillow. {1} He pauses. A-Xing slowly closes his eyes, resting on the pillow. Lao Zhou lifts his eyebrows slightly. {2} He smiles with closed lips as A-Xing rests.",
+      "ambience": "Soft fabric rustle and quiet room tone",
+      "transition": "Dissolve from the warm lamp to the real storefront card",
+      "difficulty": "medium",
+      "overrides": [
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "green skin",
+            "bald head",
+            "long antennae",
+            "helmet",
+            "duplicate figures",
+            "caption text",
+            "antennae on the older man"
+          ],
+          "reason": "沿用试片阿星的短银触角和自然肤色，首帧核对人数与标志物归属。"
+        }
+      ]
+    }
+  ],
+  "fit_duration": true,
+  "style_override": "Live-action vertical 9:16 footage, realistic proportions, natural skin and fabric textures, restrained contrast and practical indoor lighting. Keep the original room geometry and materials."
+}

@@ -1,0 +1,195 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_02 浴资里还带一池子水",
+  "grid": 4,
+  "seed_base": 20262200,
+  "narrative_template": "hook_first",
+  "speedup": {
+    "factor": 1.285714,
+    "tool": "pipeline/local_speedup.py",
+    "method": "setpts=PTS/1.285714 + atempo=1.285714 (pitch-preserving) + scale to 720x1280"
+  },
+  "style": "Live-action vertical 9:16 footage, realistic proportions, natural skin and fabric textures, restrained contrast and practical indoor lighting. Keep the original room geometry and materials.",
+  "negative": "no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers",
+  "characters": [
+    {
+      "id": "alien_guest",
+      "name": "阿星（外星来客）",
+      "name_en": "A-Xing, the alien visitor",
+      "lock": "A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the regular guest"
+    },
+    {
+      "id": "regular_guest",
+      "name": "老周（懂行老客）",
+      "name_en": "Lao Zhou, the seasoned regular",
+      "lock": "Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the alien visitor"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_01",
+      "name": "大浴池区",
+      "lock": "An indoor rectangular pool with blue mosaic tiles, a broad grey granite rim and small round ceiling lights reflecting on the water. The dry walkway runs along the pool edge.",
+      "ref_photo": "photo_02_photo_02_20261213-182411.jpg"
+    },
+    {
+      "id": "scene_02",
+      "name": "大浴池区",
+      "lock": "An indoor rectangular pool with blue mosaic tiles, a broad grey granite rim and small round ceiling lights reflecting on the water. The dry walkway runs along the pool edge.",
+      "ref_photo": "photo_02_photo_02_20261213-182411.jpg"
+    },
+    {
+      "id": "scene_03",
+      "name": "大浴池区",
+      "lock": "An indoor rectangular pool with blue mosaic tiles, a broad grey granite rim and small round ceiling lights reflecting on the water. The dry walkway runs along the pool edge.",
+      "ref_photo": "photo_02_photo_02_20261213-182411.jpg"
+    },
+    {
+      "id": "scene_04",
+      "name": "淋浴隔间/按摩床",
+      "lock": "Pale turquoise massage tables beside a row of dark framed frosted shower partitions, grey tiled floor and soft overhead light.",
+      "ref_photo": "photo_04_photo_04_20261213-182419.jpg"
+    }
+  ],
+  "beats": [
+    {
+      "cell": 1,
+      "shot": "shot_01",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_02_photo_02_20261213-182411.jpg",
+      "denoise": 0.65,
+      "scene": "scene_01",
+      "characters": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "left of center on the dry walkway, shoulders turned slightly right, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe"
+      },
+      "shot_type": "medium close-up",
+      "composition": "Eye level. Frame A-Xing from the chest up against a diagonal strip of granite and blue water. Leave space above his short antennae.",
+      "action": "A-Xing pauses with raised eyebrows and his chin turned to the right. His eyes follow the pool rim toward frame right",
+      "dialogue": "老周，等一下！ / 泡这个池子另算钱吗？",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. A-Xing: left of center on the dry walkway, shoulders turned slightly right, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe.",
+      "negative_extra": [
+        "green skin",
+        "bald head",
+        "long antennae",
+        "helmet",
+        "duplicate figures",
+        "caption text"
+      ]
+    },
+    {
+      "cell": 2,
+      "shot": "shot_02",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_02_photo_02_20261213-182411.jpg",
+      "denoise": 0.65,
+      "scene": "scene_02",
+      "characters": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "on the left end of the dry walkway, looking down at the pool, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe",
+        "regular_guest": "on the right of the same walkway, turned slightly left, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe"
+      },
+      "shot_type": "wide two-shot",
+      "composition": "The two guests stand on the same side of the granite rim, separated by a strip of tiled wall. The pool occupies the lower third.",
+      "action": "Lao Zhou stands at ease beside A-Xing, whose elbows stay tucked against his robe. Lao Zhou looks left at A-Xing. A-Xing looks down at the tiles",
+      "dialogue": "男士浴资含泡澡。 / 那我能泡多大一块？",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. A-Xing: on the left end of the dry walkway, looking down at the pool, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe. Lao Zhou: on the right of the same walkway, turned slightly left, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe.",
+      "negative_extra": [
+        "green skin",
+        "bald head",
+        "long antennae",
+        "helmet",
+        "duplicate figures",
+        "caption text",
+        "antennae on the older man"
+      ]
+    },
+    {
+      "cell": 3,
+      "shot": "shot_03",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_02_photo_02_20261213-182411.jpg",
+      "denoise": 0.65,
+      "scene": "scene_03",
+      "characters": [
+        "regular_guest"
+      ],
+      "cast_positions": {
+        "regular_guest": "right of center on the dry tiled walkway facing frame left, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe"
+      },
+      "shot_type": "medium single shot",
+      "composition": "Lao Zhou framed waist up. The pool rim and blue tiles form a low diagonal behind him.",
+      "action": "Lao Zhou holds a straight face, chin slightly lowered. His eyes meet a point just left of the camera",
+      "dialogue": "多大一块？ / 你来泡澡还是量房啊？",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. Lao Zhou: right of center on the dry tiled walkway facing frame left, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe."
+    },
+    {
+      "cell": 4,
+      "shot": "shot_04",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_04_photo_04_20261213-182419.jpg",
+      "denoise": 0.65,
+      "scene": "scene_04",
+      "characters": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "left foreground in the dry aisle facing right, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe",
+        "regular_guest": "right foreground beside the nearest turquoise table, facing left, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe"
+      },
+      "shot_type": "medium two-shot",
+      "composition": "Two separate faces in the upper half, the nearest turquoise table low in frame and frosted partitions behind them.",
+      "action": "A-Xing angles his shoulders toward the shower aisle while Lao Zhou smiles. A-Xing looks at the nearest partition. Lao Zhou watches A-Xing",
+      "dialogue": "我先去冲个澡！ / 不量尺寸啦？",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. A-Xing: left foreground in the dry aisle facing right, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe. Lao Zhou: right foreground beside the nearest turquoise table, facing left, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe.",
+      "negative_extra": [
+        "green skin",
+        "bald head",
+        "long antennae",
+        "helmet",
+        "duplicate figures",
+        "caption text",
+        "antennae on the older man"
+      ]
+    }
+  ],
+  "cast_review": [
+    {
+      "id": "alien_guest",
+      "name": "阿星（外星来客）",
+      "name_en": "A-Xing, the alien visitor",
+      "lock": "A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the regular guest",
+      "voice_en": "clear bright curious young male Mandarin voice with a slightly formal clipped comic cadence",
+      "references": {}
+    },
+    {
+      "id": "regular_guest",
+      "name": "老周（懂行老客）",
+      "name_en": "Lao Zhou, the seasoned regular",
+      "lock": "Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the alien visitor",
+      "voice_en": "warm low steady middle-aged male Mandarin voice, dry and matter-of-fact",
+      "references": {}
+    }
+  ],
+  "compiled_from": {
+    "episode_sha": "a2ec0671766f8d6babdc5976d97b4643b6c0e6fa67c76c934806550d99f8c854",
+    "cast_sha": "ca85c643d83af2323bf41a8540be2d8e7bdbbda7b89545145787aabd774b393a",
+    "store_sha": "2083094dff0e7dffd1e2d562c07c4b176aca958a180a32a39126afcbedaae25b",
+    "compiler": "campaign.py/v3-p0",
+    "rules": "2026-12-21",
+    "content_sha": "fb64bdfcc494eeb54c406245807fec74d01efdf8f46a591fdcd2ae90f1ab399b"
+  }
+}

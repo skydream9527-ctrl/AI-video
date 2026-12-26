@@ -1,0 +1,282 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_03 这手法，是不是练过",
+  "speedup_factor": 1.04024,
+  "style": {
+    "name": "product",
+    "font": 21,
+    "gain": -26,
+    "transition": 0.12,
+    "tail": 1.8,
+    "music": "轻电子节拍，95–110 BPM",
+    "rhythm": "细节展示与重点定格"
+  },
+  "opening_card": null,
+  "segments": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 9.75,
+      "duration": 9.75
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 9.75,
+      "end": 19.5,
+      "duration": 9.75
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 19.5,
+      "end": 29.25,
+      "duration": 9.75
+    }
+  ],
+  "transitions": [
+    {
+      "time": 9.75,
+      "duration": 0.12
+    },
+    {
+      "time": 19.5,
+      "duration": 0.12
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_02",
+      "start": 10.24,
+      "end": 14.055,
+      "lines": [
+        "这手法，练过吧？"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 14.135,
+      "end": 17.95,
+      "lines": [
+        "我还有俩问题。"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 19.6,
+      "end": 23.883,
+      "lines": [
+        "一人一床一技师。"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 25.037,
+      "end": 29.25,
+      "lines": [
+        "哎，那俩问题呢？"
+      ]
+    }
+  ],
+  "subtitle_adjustments": [
+    {
+      "shot": "shot_02",
+      "lines": [
+        "这手法，练过吧？"
+      ],
+      "from": [
+        10.24,
+        14.295
+      ],
+      "to": [
+        10.24,
+        14.055
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "lines": [
+        "我还有俩问题。"
+      ],
+      "from": [
+        13.895,
+        17.95
+      ],
+      "to": [
+        14.135,
+        17.95
+      ]
+    }
+  ],
+  "bgm": {
+    "start": 0,
+    "end": 31.05,
+    "volume_db": -26,
+    "fade_out": 0.4,
+    "file": "BGM_剪映素材库_轻柔纯音乐.mp3"
+  },
+  "tail_card": {
+    "file": "门头尾卡_720x1280.jpg",
+    "start": 29.25,
+    "end": 31.05,
+    "dissolve": 0.3,
+    "subtitle": [
+      "专业技师手法"
+    ]
+  },
+  "total": 31.05,
+  "name": "ep_03_这手法，是不是练过",
+  "display_name": "顺风顺水休闲洗浴 · ep_03 这手法，是不是练过",
+  "jianying_problems": [],
+  "rounds": [
+    {
+      "id": "r01",
+      "title": "画面骨架",
+      "mode": "new",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 31.05,
+        "transitions": [
+          9.75,
+          19.5
+        ],
+        "tail": {
+          "start": 29.25,
+          "end": 31.05
+        },
+        "subtitles": [],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r02",
+      "title": "字号校准",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 31.05,
+        "transitions": [
+          9.75,
+          19.5
+        ],
+        "tail": {
+          "start": 29.25,
+          "end": 31.05
+        },
+        "subtitles": [
+          {
+            "start": 10.24,
+            "end": 14.055,
+            "text": "这手法，练过吧？"
+          },
+          {
+            "start": 19.6,
+            "end": 23.883,
+            "text": "一人一床一技师。"
+          }
+        ],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r03",
+      "title": "字幕补齐",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 31.05,
+        "transitions": [
+          9.75,
+          19.5
+        ],
+        "tail": {
+          "start": 29.25,
+          "end": 31.05
+        },
+        "subtitles": [
+          {
+            "start": 10.24,
+            "end": 14.055,
+            "text": "这手法，练过吧？"
+          },
+          {
+            "start": 14.135,
+            "end": 17.95,
+            "text": "我还有俩问题。"
+          },
+          {
+            "start": 19.6,
+            "end": 23.883,
+            "text": "一人一床一技师。"
+          },
+          {
+            "start": 25.037,
+            "end": 29.25,
+            "text": "哎，那俩问题呢？"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 29.25,
+          "end": 31.05,
+          "text": "专业技师手法"
+        },
+        "bgm": false
+      }
+    },
+    {
+      "id": "r04",
+      "title": "BGM",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 31.05,
+        "transitions": [
+          9.75,
+          19.5
+        ],
+        "tail": {
+          "start": 29.25,
+          "end": 31.05
+        },
+        "subtitles": [
+          {
+            "start": 10.24,
+            "end": 14.055,
+            "text": "这手法，练过吧？"
+          },
+          {
+            "start": 14.135,
+            "end": 17.95,
+            "text": "我还有俩问题。"
+          },
+          {
+            "start": 19.6,
+            "end": 23.883,
+            "text": "一人一床一技师。"
+          },
+          {
+            "start": 25.037,
+            "end": 29.25,
+            "text": "哎，那俩问题呢？"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 29.25,
+          "end": 31.05,
+          "text": "专业技师手法"
+        },
+        "bgm": true
+      }
+    }
+  ]
+}

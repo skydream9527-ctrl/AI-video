@@ -1,0 +1,24 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_01",
+  "generation_key": "84bf5bce63bdb9c8d71bd3e7bb77d39f094b3b810db1aea45f89c18bfc1c004d",
+  "clip_sha": "9cf8e4783836b9f54ad8ecff1dba8477abc776464849d2905069dae2fb40d910",
+  "fast_sha": "39626dcec457a46ad200ef57c03a30a1da41a6c24b9f8f38739f8ba11dc32397",
+  "factor": 1.065789,
+  "subtitle_mask": {
+    "x": 0.16,
+    "y": 0.7,
+    "w": 0.68,
+    "h": 0.065,
+    "spans": [
+      [
+        0.6,
+        8.8
+      ]
+    ],
+    "clip_sha": "9cf8e4783836b9f54ad8ecff1dba8477abc776464849d2905069dae2fb40d910"
+  },
+  "verdict": "pass",
+  "note": "已按subtitle_mask(0.16,0.70,0.68,0.065,spans 0.6-8.8)复用原片重做变速，qa拼图核对双人站位、蓝池面与顶灯倒影正常，H3自带字幕已清除；原速变速听写两句齐全",
+  "at": "2026-12-26T14:39:23"
+}

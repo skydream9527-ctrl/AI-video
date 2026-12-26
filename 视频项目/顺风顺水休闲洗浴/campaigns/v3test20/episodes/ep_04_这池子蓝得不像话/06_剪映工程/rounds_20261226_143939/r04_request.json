@@ -1,0 +1,66 @@
+{
+  "round": "r04",
+  "title": "BGM",
+  "mode": "followup",
+  "name": "顺风顺水休闲洗浴 · ep_04 这池子蓝得不像话",
+  "prompt_file": "r04_BGM.md",
+  "attachments": [
+    {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\BGM_剪映素材库_轻柔纯音乐.mp3",
+      "name": "BGM_剪映素材库_轻柔纯音乐.mp3"
+    }
+  ],
+  "export_title": "ep_04_这池子蓝得不像话_r04",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 30.0,
+    "transitions": [
+      9.5,
+      19.0
+    ],
+    "tail": {
+      "start": 28.5,
+      "end": 30.0
+    },
+    "subtitles": [
+      {
+        "start": 0.52,
+        "end": 2.555,
+        "text": "你们把天／搬进来了？"
+      },
+      {
+        "start": 2.635,
+        "end": 8.06,
+        "text": "看仔细，／蓝马赛克！"
+      },
+      {
+        "start": 9.76,
+        "end": 13.43,
+        "text": "这得有多少块啊？"
+      },
+      {
+        "start": 13.51,
+        "end": 16.679,
+        "text": "水一晃，／又得重数！"
+      },
+      {
+        "start": 19.1,
+        "end": 22.533,
+        "text": "这回不数了吧？"
+      },
+      {
+        "start": 22.613,
+        "end": 25.5,
+        "text": "这回数木板。"
+      }
+    ],
+    "tail_subtitle": {
+      "start": 28.5,
+      "end": 30.0,
+      "text": "蓝色马赛克大浴池"
+    },
+    "bgm": true
+  }
+}

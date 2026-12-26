@@ -1,0 +1,209 @@
+{
+  "title": "这池子蓝得不像话",
+  "pilot": false,
+  "idea_id": "idea_09",
+  "hook": "阿星抬眼找天，低头看见整片蓝。",
+  "plot_summary": "阿星把浴池当成一块天空，低头数马赛克，被水波搅乱。到了桑拿房，老周以为他终于歇了，谁知他又数起了木板。",
+  "cast_ids": [
+    "alien_guest",
+    "regular_guest"
+  ],
+  "primary_selling_point": "sp_04",
+  "secondary_selling_points": [
+    "sp_02",
+    "sp_15"
+  ],
+  "emotion": "惊讶、较真、得意",
+  "motivation": "阿星想弄明白这一池蓝是怎么拼出来的。",
+  "conflict": "水波不断打乱他的计数。",
+  "cta": "从蓝马赛克大浴池看到木质桑拿房。",
+  "tail_subtitle": "蓝色马赛克大浴池",
+  "edit_style": "comedy",
+  "schema": "ai-video-episode/v2",
+  "planned_duration": 30,
+  "episode_id": "ep_04",
+  "narrative_template": "hook_first",
+  "seed_base": 20262400,
+  "pacing_preset": "comedy_fast",
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "天搬进来了",
+      "purpose": "开场用蓝色水面和顶灯倒影制造天空错觉。",
+      "photo": "photo_02",
+      "point": "sp_04",
+      "mode": "comfy_i2i",
+      "cast": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "on the left of the dry walkway, looking up, antennae clear of the ceiling lights, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe",
+        "regular_guest": "on the right of the same walkway angled toward the pool, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe"
+      },
+      "scene": "An indoor rectangular pool with blue mosaic tiles, a broad grey granite rim and small round ceiling lights reflecting on the water. The dry walkway runs along the pool edge.",
+      "shot_type": "wide two-shot from just above the pool rim",
+      "composition": "Blue mosaic tiles and round light reflections fill the lower half. Two guests stand behind the continuous dry granite edge in the upper half.",
+      "action": "A-Xing lifts his chin in surprise, Lao Zhou keeps a small smile",
+      "gaze": "A-Xing looks toward the ceiling. Lao Zhou looks down at the blue tiles",
+      "camera": "Low static view across the water",
+      "say": [
+        [
+          "alien_guest",
+          "你们把天搬进来了？",
+          "astonished"
+        ],
+        [
+          "regular_guest",
+          "看仔细，蓝马赛克！",
+          "amused"
+        ]
+      ],
+      "h3_action": "The low wide view stays fixed. Light dots quiver on the water. A-Xing raises his chin. {1} He closes his lips. Lao Zhou looks down toward the mosaic. {2} A-Xing follows his gaze down to the tiles.",
+      "ambience": "Gentle lapping water with a soft indoor echo",
+      "transition": "Cut along the downward glance",
+      "difficulty": "medium",
+      "overrides": [
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "green skin",
+            "bald head",
+            "long antennae",
+            "helmet",
+            "duplicate figures",
+            "caption text",
+            "antennae on the older man"
+          ],
+          "reason": "沿用试片阿星的短银触角和自然肤色，首帧核对人数与标志物归属。"
+        },
+        {
+          "field": "subtitle_mask",
+          "op": "set",
+          "value": {
+            "x": 0.16,
+            "y": 0.7,
+            "w": 0.68,
+            "h": 0.065,
+            "spans": [
+              [
+                0.6,
+                8.8
+              ]
+            ],
+            "clip_sha": "9cf8e4783836b9f54ad8ecff1dba8477abc776464849d2905069dae2fb40d910"
+          },
+          "reason": "2026-12-26 H3自发在画面71.4%-74.5%渲染中文字幕，与后期字幕形成双行叠影，分时周边插值修补"
+        }
+      ]
+    },
+    {
+      "id": "shot_02",
+      "title": "数乱了",
+      "purpose": "让水波打乱数砖的节奏，视线复位就是包袱。",
+      "photo": "photo_02",
+      "point": "sp_04",
+      "mode": "comfy_i2i",
+      "cast": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "on the dry walkway at frame left, turned toward the tile grid on the right, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe"
+      },
+      "scene": "An indoor rectangular pool with blue mosaic tiles, a broad grey granite rim and small round ceiling lights reflecting on the water. The dry walkway runs along the pool edge.",
+      "shot_type": "medium high-angle single shot",
+      "composition": "High three-quarter view from the dry side. A-Xing and his two antennae are fully above the granite line, with the blue tile grid to the right.",
+      "action": "A-Xing leans forward a little, lips pursed in concentration",
+      "gaze": "His eyes rest on the first row of tiles",
+      "camera": "Fixed high angle along the rim",
+      "say": [
+        [
+          "alien_guest",
+          "这得有多少块啊？",
+          "absorbed"
+        ],
+        [
+          "alien_guest",
+          "水一晃，又得重数！",
+          "frustrated"
+        ]
+      ],
+      "h3_action": "The camera holds. A-Xing follows a row of tiles with his eyes. {1} A ripple breaks the reflections. He blinks, then looks back at the starting tile. {2} He settles into a determined stare.",
+      "ambience": "Gentle lapping water with a soft indoor echo",
+      "transition": "Match the tile rows to the lines of the wooden bench",
+      "difficulty": "low",
+      "overrides": [
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "green skin",
+            "bald head",
+            "long antennae",
+            "helmet",
+            "duplicate figures",
+            "caption text"
+          ],
+          "reason": "沿用试片阿星的短银触角和自然肤色，首帧核对人数与标志物归属。"
+        }
+      ]
+    },
+    {
+      "id": "shot_03",
+      "title": "换个地方数",
+      "purpose": "蓝色方格切到暖木横线，老周以为他肯歇了。",
+      "photo": "photo_09",
+      "point": "sp_06",
+      "mode": "comfy_i2i",
+      "cast": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "seated on the left end of the lower wooden bench, facing slightly right, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe",
+        "regular_guest": "seated at the right end of the same bench looking left, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe"
+      },
+      "scene": "A compact wood sauna with a sloped ceiling, a recessed lamp, vertical wall boards, two tiers of horizontal benches and a diagonal patch of sunlight on the floor.",
+      "shot_type": "medium wide two-shot",
+      "composition": "Both seated guests stay apart on the bench. Evenly spaced wooden slats cross the lower half of the frame.",
+      "action": "Lao Zhou rests against the wall. A-Xing sits perfectly upright",
+      "gaze": "Lao Zhou looks at A-Xing. A-Xing follows the horizontal wooden slats",
+      "camera": "Level fixed frontal camera",
+      "say": [
+        [
+          "regular_guest",
+          "这回不数了吧？",
+          "playful"
+        ],
+        [
+          "alien_guest",
+          "这回数木板。",
+          "deadpan"
+        ]
+      ],
+      "h3_action": "Both guests stay seated in the fixed frame. Lao Zhou turns his eyes toward A-Xing. {1} He waits with a small smile. A-Xing studies the boards below him. {2} His mouth closes and his gaze drops to the next board. Lao Zhou slowly blinks.",
+      "ambience": "Soft indoor room tone with an occasional faint creak of wood",
+      "transition": "Hold the blink and cut to the real storefront card",
+      "difficulty": "medium",
+      "overrides": [
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "green skin",
+            "bald head",
+            "long antennae",
+            "helmet",
+            "duplicate figures",
+            "caption text",
+            "antennae on the older man"
+          ],
+          "reason": "沿用试片阿星的短银触角和自然肤色，首帧核对人数与标志物归属。"
+        }
+      ]
+    }
+  ],
+  "fit_duration": true,
+  "style_override": "Live-action vertical 9:16 footage, realistic proportions, natural skin and fabric textures, restrained contrast and practical indoor lighting. Keep the original room geometry and materials."
+}

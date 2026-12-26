@@ -1,0 +1,24 @@
+{
+  "renderer": "ffmpeg",
+  "report": "06_剪映工程/render/final_verify.json",
+  "export": null,
+  "duration": {
+    "stage": "导出",
+    "target_sec": 31,
+    "actual_sec": 31.042,
+    "delta_sec": 0.042,
+    "range_sec": [
+      25,
+      45
+    ],
+    "strict": false,
+    "tolerance_sec": null,
+    "note": "",
+    "message": "导出片长 31.042 秒，企划 31 秒，偏差 +0.042 秒，参考范围 25～45 秒",
+    "status": "ok"
+  },
+  "video_sha": "ad05457d8a4bb0c644ace615f58f73ed80e548de407b05034bfef63a49667e84",
+  "inputs": "9ff43c92c701bddf4de5ac2c3728d9dd9700935ddb31c52757918042ea58c7a2",
+  "check": "8001829c93e5d03bf5e6b2fcafc25f6bfeae691e04e7badceed30df40db1e143",
+  "warnings": []
+}

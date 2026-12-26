@@ -1,0 +1,245 @@
+{
+  "title": "浴资里还带一池子水",
+  "pilot": false,
+  "idea_id": "idea_04",
+  "hook": "老周，等一下！",
+  "plot_summary": "阿星怕泡澡另收费，听说男士浴资含泡澡，竟认真问能泡多大一块。老周拿量房打趣，阿星终于放下算盘去冲澡。",
+  "cast_ids": [
+    "alien_guest",
+    "regular_guest"
+  ],
+  "primary_selling_point": "sp_02",
+  "secondary_selling_points": [
+    "sp_04",
+    "sp_09"
+  ],
+  "emotion": "警惕、惊喜、会心一笑",
+  "motivation": "第一次来，想把账算清楚。",
+  "conflict": "把浴资误解成按面积收费。",
+  "cta": "选购前看清包含项，男士浴资含泡澡。",
+  "tail_subtitle": "男士浴资含泡澡",
+  "edit_style": "comedy",
+  "schema": "ai-video-episode/v2",
+  "planned_duration": 33,
+  "episode_id": "ep_02",
+  "narrative_template": "hook_first",
+  "seed_base": 20262200,
+  "pacing_preset": "comedy_fast",
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "先问清楚",
+      "purpose": "开场叫住老周，把泡澡是否另收费的顾虑说出来。",
+      "photo": "photo_02",
+      "point": "sp_02",
+      "mode": "comfy_i2i",
+      "cast": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "left of center on the dry walkway, shoulders turned slightly right, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe"
+      },
+      "scene": "An indoor rectangular pool with blue mosaic tiles, a broad grey granite rim and small round ceiling lights reflecting on the water. The dry walkway runs along the pool edge.",
+      "shot_type": "medium close-up",
+      "composition": "Eye level. Frame A-Xing from the chest up against a diagonal strip of granite and blue water. Leave space above his short antennae.",
+      "action": "A-Xing pauses with raised eyebrows and his chin turned to the right",
+      "gaze": "His eyes follow the pool rim toward frame right",
+      "camera": "Fixed at eye level",
+      "say": [
+        [
+          "alien_guest",
+          "老周，等一下！",
+          "alert"
+        ],
+        [
+          "alien_guest",
+          "泡这个池子另算钱吗？",
+          "cautious"
+        ]
+      ],
+      "h3_action": "The camera holds steady. A-Xing lifts his eyebrows. {1} His eyes drop briefly to the blue water. He looks right again. {2} His lips close and he waits for a reply.",
+      "ambience": "Gentle lapping water with a soft indoor echo",
+      "transition": "Cut on the glance to a wider view",
+      "difficulty": "low",
+      "overrides": [
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "green skin",
+            "bald head",
+            "long antennae",
+            "helmet",
+            "duplicate figures",
+            "caption text"
+          ],
+          "reason": "沿用试片阿星的短银触角和自然肤色，首帧核对人数与标志物归属。"
+        }
+      ]
+    },
+    {
+      "id": "shot_02",
+      "title": "池子怎么算",
+      "purpose": "用一句话讲清男士浴资包含项，让阿星把计价单位理解歪。",
+      "photo": "photo_02",
+      "point": "sp_02",
+      "mode": "comfy_i2i",
+      "cast": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "on the left end of the dry walkway, looking down at the pool, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe",
+        "regular_guest": "on the right of the same walkway, turned slightly left, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe"
+      },
+      "scene": "An indoor rectangular pool with blue mosaic tiles, a broad grey granite rim and small round ceiling lights reflecting on the water. The dry walkway runs along the pool edge.",
+      "shot_type": "wide two-shot",
+      "composition": "The two guests stand on the same side of the granite rim, separated by a strip of tiled wall. The pool occupies the lower third.",
+      "action": "Lao Zhou stands at ease beside A-Xing, whose elbows stay tucked against his robe",
+      "gaze": "Lao Zhou looks left at A-Xing. A-Xing looks down at the tiles",
+      "camera": "Locked wide frame",
+      "say": [
+        [
+          "regular_guest",
+          "男士浴资含泡澡。",
+          "matter-of-fact"
+        ],
+        [
+          "alien_guest",
+          "那我能泡多大一块？",
+          "earnest"
+        ]
+      ],
+      "h3_action": "The wide frame stays fixed. Lao Zhou gives a small nod on the right. {1} His lips close. A-Xing studies the water from left to right, then looks up. {2} Both stay on the walkway as light ripples across the pool.",
+      "ambience": "Gentle lapping water with a soft indoor echo",
+      "transition": "Cut to Lao Zhou's reaction",
+      "difficulty": "medium",
+      "overrides": [
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "green skin",
+            "bald head",
+            "long antennae",
+            "helmet",
+            "duplicate figures",
+            "caption text",
+            "antennae on the older man"
+          ],
+          "reason": "沿用试片阿星的短银触角和自然肤色，首帧核对人数与标志物归属。"
+        }
+      ]
+    },
+    {
+      "id": "shot_03",
+      "title": "量房呢",
+      "purpose": "老周用量房反问接住包袱，背景沿用同一灰色池沿。",
+      "photo": "photo_02",
+      "point": "sp_04",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "cast_positions": {
+        "regular_guest": "right of center on the dry tiled walkway facing frame left, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe"
+      },
+      "scene": "An indoor rectangular pool with blue mosaic tiles, a broad grey granite rim and small round ceiling lights reflecting on the water. The dry walkway runs along the pool edge.",
+      "shot_type": "medium single shot",
+      "composition": "Lao Zhou framed waist up. The pool rim and blue tiles form a low diagonal behind him.",
+      "action": "Lao Zhou holds a straight face, chin slightly lowered",
+      "gaze": "His eyes meet a point just left of the camera",
+      "camera": "Static reverse angle",
+      "say": [
+        [
+          "regular_guest",
+          "多大一块？",
+          "puzzled"
+        ],
+        [
+          "regular_guest",
+          "你来泡澡还是量房啊？",
+          "dryly amused"
+        ]
+      ],
+      "h3_action": "The camera stays still. Lao Zhou raises one brow. {1} He glances down at the granite rim, then back to the left. {2} His lips settle into a small smile.",
+      "ambience": "Gentle lapping water with a soft indoor echo",
+      "transition": "Cut to the shower partitions",
+      "difficulty": "low"
+    },
+    {
+      "id": "shot_04",
+      "title": "不量了",
+      "purpose": "从池边切到冲淋区，用量尺寸的回扣收尾。",
+      "photo": "photo_04",
+      "point": "sp_02",
+      "mode": "comfy_i2i",
+      "cast": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "left foreground in the dry aisle facing right, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe",
+        "regular_guest": "right foreground beside the nearest turquoise table, facing left, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe"
+      },
+      "scene": "Pale turquoise massage tables beside a row of dark framed frosted shower partitions, grey tiled floor and soft overhead light.",
+      "shot_type": "medium two-shot",
+      "composition": "Two separate faces in the upper half, the nearest turquoise table low in frame and frosted partitions behind them.",
+      "action": "A-Xing angles his shoulders toward the shower aisle while Lao Zhou smiles",
+      "gaze": "A-Xing looks at the nearest partition. Lao Zhou watches A-Xing",
+      "camera": "Fixed level camera",
+      "say": [
+        [
+          "alien_guest",
+          "我先去冲个澡！",
+          "cheerful"
+        ],
+        [
+          "regular_guest",
+          "不量尺寸啦？",
+          "teasing"
+        ]
+      ],
+      "h3_action": "The frame holds. A-Xing turns his eyes to the shower aisle. {1} He closes his lips and turns his shoulders a little. Lao Zhou tilts his head. {2} A-Xing grins at him. Their positions stay fixed.",
+      "ambience": "Soft distant spray and a faint room echo",
+      "transition": "Cut on the grin to the real storefront card",
+      "difficulty": "medium",
+      "overrides": [
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "green skin",
+            "bald head",
+            "long antennae",
+            "helmet",
+            "duplicate figures",
+            "caption text",
+            "antennae on the older man"
+          ],
+          "reason": "沿用试片阿星的短银触角和自然肤色，首帧核对人数与标志物归属。"
+        },
+        {
+          "field": "subtitle_mask",
+          "op": "set",
+          "value": {
+            "x": 0.16,
+            "y": 0.655,
+            "w": 0.68,
+            "h": 0.08,
+            "spans": [
+              [
+                2.7,
+                9.9
+              ]
+            ],
+            "clip_sha": "29b00ac7525fa0faa6a4fd6445e11bc185046435c54ecc68a4246989e6a12231"
+          },
+          "reason": "2026-12-26 H3自发在画面67.5%-71.4%渲染中文字幕，与后期字幕形成双行叠影，分时周边插值修补"
+        }
+      ]
+    }
+  ],
+  "fit_duration": true,
+  "style_override": "Live-action vertical 9:16 footage, realistic proportions, natural skin and fabric textures, restrained contrast and practical indoor lighting. Keep the original room geometry and materials."
+}

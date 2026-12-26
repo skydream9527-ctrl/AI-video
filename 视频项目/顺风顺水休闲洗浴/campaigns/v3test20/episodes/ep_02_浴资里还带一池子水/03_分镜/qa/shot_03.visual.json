@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_03",
+  "generation_key": "96339f8c2761819d0241fc4c48e685e2b2308912a4f86c35442633890ca0034b",
+  "clip_sha": "4622360fd251d7b236a12af60ab383703d36d7ac5c9deb770e120f8b0647e15a",
+  "fast_sha": "6d00f590dcd43aeaa664a3ecc073c3f2bf97f159b6692566c7f01b818e2fe40f",
+  "factor": 1.285714,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "qa拼图11格：老周单人反打视线向左、先板脸后嘴角上扬与反问节奏一致、无第三人/画内字幕；原速变速听写通过",
+  "at": "2026-12-26T14:27:33"
+}

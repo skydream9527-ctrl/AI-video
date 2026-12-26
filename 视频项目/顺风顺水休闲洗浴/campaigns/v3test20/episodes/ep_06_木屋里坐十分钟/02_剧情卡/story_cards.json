@@ -1,0 +1,133 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_06 木屋里坐十分钟",
+  "grid": 3,
+  "seed_base": 20262600,
+  "narrative_template": "ambient_showcase",
+  "speedup": {
+    "factor": 1.265625,
+    "tool": "pipeline/local_speedup.py",
+    "method": "setpts=PTS/1.265625 + atempo=1.265625 (pitch-preserving) + scale to 720x1280"
+  },
+  "style": "Live-action vertical 9:16 footage, realistic proportions, natural skin and fabric textures, restrained contrast and practical indoor lighting. Keep the original room geometry and materials.",
+  "negative": "no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers",
+  "characters": [
+    {
+      "id": "alien_guest",
+      "name": "阿星（外星来客）",
+      "name_en": "A-Xing, the alien visitor",
+      "lock": "A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the regular guest"
+    },
+    {
+      "id": "regular_guest",
+      "name": "老周（懂行老客）",
+      "name_en": "Lao Zhou, the seasoned regular",
+      "lock": "Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the alien visitor"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_01",
+      "name": "桑拿房",
+      "lock": "A compact wood sauna with a sloped ceiling, a recessed lamp, vertical wall boards, two tiers of horizontal benches and a diagonal patch of sunlight on the floor.",
+      "ref_photo": "photo_09_photo_09_20261213-182434.jpg"
+    },
+    {
+      "id": "scene_02",
+      "name": "桑拿房",
+      "lock": "A compact wood sauna with a sloped ceiling, a recessed lamp, vertical wall boards, two tiers of horizontal benches and a diagonal patch of sunlight on the floor.",
+      "ref_photo": "photo_09_photo_09_20261213-182434.jpg"
+    },
+    {
+      "id": "scene_03",
+      "name": "大浴池区",
+      "lock": "An indoor rectangular pool with blue mosaic tiles, a broad grey granite rim and small round ceiling lights reflecting on the water. The dry walkway runs along the pool edge.",
+      "ref_photo": "photo_02_photo_02_20261213-182411.jpg"
+    }
+  ],
+  "beats": [
+    {
+      "cell": 1,
+      "shot": "shot_01",
+      "is_first_frame": true,
+      "first_frame_mode": "photo_crop",
+      "ref_image": "photo_09_photo_09_20261213-182434.jpg",
+      "denoise": 1.0,
+      "scene": "scene_01",
+      "characters": [],
+      "shot_type": "wide room view",
+      "composition": "Empty wood sauna with both tiers of seating, the recessed ceiling light and the diagonal sun patch on the floor.",
+      "action": "The sunlit wooden slats stretch across the room. Focus rests on the sunlit edge of the lower bench",
+      "dialogue": ""
+    },
+    {
+      "cell": 2,
+      "shot": "shot_02",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_09_photo_09_20261213-182434.jpg",
+      "denoise": 0.65,
+      "scene": "scene_02",
+      "characters": [
+        "regular_guest"
+      ],
+      "cast_positions": {
+        "regular_guest": "seated right of center on the lower wooden bench, body turned slightly left, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe"
+      },
+      "shot_type": "medium single shot",
+      "composition": "A single seated guest, hands resting on his knees. The doorway side stays open on the left and the wooden bench runs horizontally below him.",
+      "action": "Lao Zhou sits at ease with his shoulders low and his head turned toward the doorway. His eyes look toward the left edge of the frame",
+      "dialogue": "十分钟还掐表啊？ / 坐一会儿，别硬撑。",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. Lao Zhou: seated right of center on the lower wooden bench, body turned slightly left, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe."
+    },
+    {
+      "cell": 3,
+      "shot": "shot_03",
+      "is_first_frame": true,
+      "first_frame_mode": "photo_crop",
+      "ref_image": "photo_02_photo_02_20261213-182411.jpg",
+      "ref_crop": {
+        "x": 0.4,
+        "y": 0.37,
+        "w": 0.26,
+        "h": 0.62
+      },
+      "denoise": 1.0,
+      "scene": "scene_03",
+      "characters": [],
+      "shot_type": "quiet pool detail",
+      "composition": "The granite rim enters at the lower left and small round highlights sit above the blue mosaic grid. The pool is empty.",
+      "action": "The water surface rests above the lines of blue tiles. Focus stays on the nearest circle of light",
+      "dialogue": ""
+    }
+  ],
+  "cast_review": [
+    {
+      "id": "alien_guest",
+      "name": "阿星（外星来客）",
+      "name_en": "A-Xing, the alien visitor",
+      "lock": "A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the regular guest",
+      "voice_en": "clear bright curious young male Mandarin voice with a slightly formal clipped comic cadence",
+      "references": {}
+    },
+    {
+      "id": "regular_guest",
+      "name": "老周（懂行老客）",
+      "name_en": "Lao Zhou, the seasoned regular",
+      "lock": "Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the alien visitor",
+      "voice_en": "warm low steady middle-aged male Mandarin voice, dry and matter-of-fact",
+      "references": {}
+    }
+  ],
+  "compiled_from": {
+    "episode_sha": "c40104e7f44d0feb35ca119f94bac51ee81554ccdbe26eca3e1e5ba06e84235a",
+    "cast_sha": "ca85c643d83af2323bf41a8540be2d8e7bdbbda7b89545145787aabd774b393a",
+    "store_sha": "2083094dff0e7dffd1e2d562c07c4b176aca958a180a32a39126afcbedaae25b",
+    "compiler": "campaign.py/v3-p0",
+    "rules": "2026-12-21",
+    "content_sha": "b2b151c5a628cec1eb8fcc9e898accb203ac44a83d0eb3ecedd372aacd7b7818"
+  }
+}

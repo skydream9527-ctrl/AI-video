@@ -1,0 +1,46 @@
+{
+  "run_id": "20261226_142243_WIN-4090D",
+  "machine": "WIN-4090D",
+  "hostname": "DESKTOP-5SV9MKH",
+  "platform": "Windows 11",
+  "gpu": "NVIDIA GeForce RTX 4090 D",
+  "commit": "0e9078a",
+  "started_at": "2026-12-26T14:22:43",
+  "shots_path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_02_浴资里还带一池子水\\05_ComfyUI工作流\\shots.json",
+  "args": {
+    "i2v": true,
+    "only": [
+      "shot_03"
+    ],
+    "force": false,
+    "retry": 2,
+    "timeout": 5400,
+    "asr_model": "small",
+    "asr_device": "cpu",
+    "vad": true
+  },
+  "shots": [
+    {
+      "id": "shot_03",
+      "attempt": 1,
+      "seed": 20262203,
+      "generation_sec": 159.452,
+      "prompt_id": "dc84f0d5-7e6f-4355-a122-b2233c701cdb",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.125
+    }
+  ],
+  "speedup": [
+    {
+      "id": "shot_03",
+      "fast": "fast_03.mp4",
+      "factor": 1.285714,
+      "verdict": "pass",
+      "duration": 7.875
+    }
+  ],
+  "status": "success",
+  "finished_at": "2026-12-26T14:25:33",
+  "elapsed_sec": 169.5
+}

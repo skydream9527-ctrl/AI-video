@@ -1,0 +1,114 @@
+{
+  "title": "木屋里坐十分钟",
+  "pilot": false,
+  "idea_id": "idea_14",
+  "hook": "第一束光横过木座台，画面里只有木纹和光。",
+  "plot_summary": "木屋里先看一束斜光。老周抬头打趣，劝来客别为十分钟掐表。最后回到池边，只剩水面的微光。",
+  "cast_ids": [
+    "alien_guest",
+    "regular_guest"
+  ],
+  "primary_selling_point": "sp_06",
+  "secondary_selling_points": [
+    "sp_04",
+    "sp_15"
+  ],
+  "emotion": "紧绷、会意、松弛",
+  "motivation": "想坐一会儿，又惦记着时间。",
+  "conflict": "放松时还给自己定了一个计时任务。",
+  "cta": "留意木质桑拿房和池面的明暗变化。",
+  "tail_subtitle": "桑拿汗蒸",
+  "edit_style": "ambient",
+  "schema": "ai-video-episode/v2",
+  "planned_duration": 26,
+  "episode_id": "ep_06",
+  "narrative_template": "ambient_showcase",
+  "seed_base": 20262600,
+  "pacing_preset": "ambient_chill",
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "木屋留白",
+      "purpose": "前两秒沿斜光带出座台横线，木屋无人，环境声先行。",
+      "photo": "photo_09",
+      "point": "sp_06",
+      "mode": "photo_crop",
+      "cast": [],
+      "scene": "A compact wood sauna with a sloped ceiling, a recessed lamp, vertical wall boards, two tiers of horizontal benches and a diagonal patch of sunlight on the floor.",
+      "shot_type": "wide room view",
+      "composition": "Empty wood sauna with both tiers of seating, the recessed ceiling light and the diagonal sun patch on the floor.",
+      "action": "The sunlit wooden slats stretch across the room",
+      "gaze": "Focus rests on the sunlit edge of the lower bench",
+      "camera": "Very slow forward drift along the wood grain",
+      "say": [],
+      "h3_action": "The camera glides forward a few inches toward the lower bench. A diagonal band of sunlight reveals fine wood grain. The straight edges of the bench stay aligned as the camera settles.",
+      "ambience": "Soft indoor room tone with an occasional faint creak of wood",
+      "transition": "Dissolve along the bench to the seated guest",
+      "difficulty": "low"
+    },
+    {
+      "id": "shot_02",
+      "title": "表收起来",
+      "purpose": "老周像跟门口朋友说话，十分钟只是两人的约定。",
+      "photo": "photo_09",
+      "point": "sp_06",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "cast_positions": {
+        "regular_guest": "seated right of center on the lower wooden bench, body turned slightly left, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe"
+      },
+      "scene": "A compact wood sauna with a sloped ceiling, a recessed lamp, vertical wall boards, two tiers of horizontal benches and a diagonal patch of sunlight on the floor.",
+      "shot_type": "medium single shot",
+      "composition": "A single seated guest, hands resting on his knees. The doorway side stays open on the left and the wooden bench runs horizontally below him.",
+      "action": "Lao Zhou sits at ease with his shoulders low and his head turned toward the doorway",
+      "gaze": "His eyes look toward the left edge of the frame",
+      "camera": "Locked eye-level view from the doorway",
+      "say": [
+        [
+          "regular_guest",
+          "十分钟还掐表啊？",
+          "lightly teasing"
+        ],
+        [
+          "regular_guest",
+          "坐一会儿，别硬撑。",
+          "warm and unhurried"
+        ]
+      ],
+      "h3_action": "The camera holds steady. Lao Zhou raises his eyes toward the doorway and smiles. {1} His lips close and his shoulders settle. He gives a gentle nod. {2} He rests quietly with both hands on his knees.",
+      "ambience": "Soft indoor room tone with an occasional faint creak of wood",
+      "transition": "Dissolve the bright strip on the bench into reflected pool light",
+      "difficulty": "low"
+    },
+    {
+      "id": "shot_03",
+      "title": "从木纹到水纹",
+      "purpose": "让蓝色水面接住木屋暖光，留一镜只听水声。",
+      "photo": "photo_02",
+      "point": "sp_04",
+      "mode": "photo_crop",
+      "ref_crop": {
+        "x": 0.4,
+        "y": 0.37,
+        "w": 0.26,
+        "h": 0.62
+      },
+      "cast": [],
+      "scene": "An indoor rectangular pool with blue mosaic tiles, a broad grey granite rim and small round ceiling lights reflecting on the water. The dry walkway runs along the pool edge.",
+      "shot_type": "quiet pool detail",
+      "composition": "The granite rim enters at the lower left and small round highlights sit above the blue mosaic grid. The pool is empty.",
+      "action": "The water surface rests above the lines of blue tiles",
+      "gaze": "Focus stays on the nearest circle of light",
+      "camera": "Static camera across the pool edge",
+      "say": [],
+      "h3_action": "The frame stays still. A shallow ripple travels across the blue mosaic tiles. Reflected lights stretch into short lines, then return to round dots as the water settles.",
+      "ambience": "Gentle lapping water with a soft indoor echo",
+      "transition": "Soft dissolve to the real storefront card",
+      "difficulty": "low"
+    }
+  ],
+  "fit_duration": true,
+  "style_override": "Live-action vertical 9:16 footage, realistic proportions, natural skin and fabric textures, restrained contrast and practical indoor lighting. Keep the original room geometry and materials."
+}

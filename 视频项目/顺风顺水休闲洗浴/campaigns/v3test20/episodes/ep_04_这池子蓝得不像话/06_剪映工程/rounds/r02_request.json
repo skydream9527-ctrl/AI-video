@@ -1,0 +1,37 @@
+{
+  "round": "r02",
+  "title": "字号校准",
+  "mode": "followup",
+  "name": "顺风顺水休闲洗浴 · ep_04 这池子蓝得不像话",
+  "prompt_file": "r02_字号校准.md",
+  "attachments": [],
+  "export_title": "ep_04_这池子蓝得不像话_r02",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 30.0,
+    "transitions": [
+      9.5,
+      19.0
+    ],
+    "tail": {
+      "start": 28.5,
+      "end": 30.0
+    },
+    "subtitles": [
+      {
+        "start": 0.52,
+        "end": 2.555,
+        "text": "你们把天／搬进来了？"
+      },
+      {
+        "start": 2.635,
+        "end": 8.06,
+        "text": "看仔细，／蓝马赛克！"
+      }
+    ],
+    "tail_subtitle": null,
+    "bgm": false
+  }
+}

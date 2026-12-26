@@ -1,0 +1,47 @@
+{
+  "round": "final",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 31.05,
+    "transitions": [
+      9.75,
+      19.5
+    ],
+    "tail": {
+      "start": 29.25,
+      "end": 31.05
+    },
+    "subtitles": [
+      {
+        "start": 10.24,
+        "end": 14.055,
+        "text": "这手法，练过吧？"
+      },
+      {
+        "start": 14.135,
+        "end": 17.95,
+        "text": "我还有俩问题。"
+      },
+      {
+        "start": 19.6,
+        "end": 23.883,
+        "text": "一人一床一技师。"
+      },
+      {
+        "start": 25.037,
+        "end": 29.25,
+        "text": "哎，那俩问题呢？"
+      }
+    ],
+    "tail_subtitle": {
+      "start": 29.25,
+      "end": 31.05,
+      "text": "专业技师手法"
+    },
+    "bgm": true,
+    "final": true,
+    "bgm_target_mean_db": -44.0
+  }
+}

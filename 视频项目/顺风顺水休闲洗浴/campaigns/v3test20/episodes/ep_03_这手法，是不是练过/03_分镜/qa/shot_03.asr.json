@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\04_切片视频\\shot_03.mp4",
+  "clip_sha": "893b9a6afd269e472ba732124dfbdd3bdb52c5e7d519ce61c109a24100ec9740",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.3,
+      "end": 9.94,
+      "text": "一人一床一计时,那俩问题呢?"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "一人一床一技师。",
+    "哎，那俩问题呢？"
+  ],
+  "matches": [
+    {
+      "line": "一人一床一技师。",
+      "matched": true,
+      "similarity": 0.714,
+      "segment": 0,
+      "start": 0.3,
+      "end": 4.317
+    },
+    {
+      "line": "哎，那俩问题呢？",
+      "matched": true,
+      "similarity": 0.833,
+      "segment": 0,
+      "start": 5.923,
+      "end": 9.94
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_02",
+  "generation_key": "fde5d987099d57d114b242a63970318ba11f18a88af2c8c378786e62168a3b54",
+  "clip_sha": "138e2025f3f8a6ec0c0c227a61ccccac163be324774634b3586fa57320ae8638",
+  "fast_sha": "f90c3fd0dffa10fd45e8eb363da90bde8b34d900aa115afab1eb0f4e537eb242",
+  "factor": 1.065789,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "qa拼图14格：阿星单人侧上方中景、手扶池沿沿砖缝侧视、双银触角清晰、蓝马赛克格纹连续无闪烁、无画内字幕与额外人物；原速变速听写两句齐全",
+  "at": "2026-12-26T14:37:36"
+}

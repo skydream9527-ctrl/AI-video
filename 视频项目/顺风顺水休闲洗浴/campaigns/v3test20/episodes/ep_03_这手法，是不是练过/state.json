@@ -1,0 +1,94 @@
+{
+  "schema": "ai-video-state/v1",
+  "episode_id": "ep_03_这手法，是不是练过",
+  "shots": {
+    "shot_01": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262301,
+            "input_sha": "e7586b30a0264c3ca892bd38bb2813d1e0c555abee2c7ae77bac7bae563e61ce",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261226_140745_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-26T14:10:47",
+            "generation_key": "d902b516aa2c2faa11487aa9e7b1ed2a2a75f155dca724bf4c9aafaadc8c3a72"
+          }
+        ],
+        "generation_key": "d902b516aa2c2faa11487aa9e7b1ed2a2a75f155dca724bf4c9aafaadc8c3a72",
+        "selected_seed": 20262301,
+        "clip_sha": "881cfe7e909383f43dfe885bd50886457d3c2ed5d0066fbeb03655c9723293c1"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.04024,
+        "src_sha": "881cfe7e909383f43dfe885bd50886457d3c2ed5d0066fbeb03655c9723293c1",
+        "dst": "fast_01.mp4",
+        "asr": "pass",
+        "dst_sha": "10459801eb2a5a7527038a5aa5f6280f0a233e4d5b1d82ac467bdc6268b0afdf",
+        "at": "2026-12-26T14:10:48"
+      }
+    },
+    "shot_02": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262302,
+            "input_sha": "c2df7b1c098a75081d678c25cef3ffce6694b3bd602934ab127d115dbb21de35",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261226_141050_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-26T14:13:52",
+            "generation_key": "6511461b18692c08ba3c859e3280c8674e0b3acadea5188ddc70272992cee87d"
+          }
+        ],
+        "generation_key": "6511461b18692c08ba3c859e3280c8674e0b3acadea5188ddc70272992cee87d",
+        "selected_seed": 20262302,
+        "clip_sha": "83b9f23d56dee3525c2d00a3314eb69be7060db1152afc0d754684bc2cb39920"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.04024,
+        "src_sha": "83b9f23d56dee3525c2d00a3314eb69be7060db1152afc0d754684bc2cb39920",
+        "dst": "fast_02.mp4",
+        "asr": "pass",
+        "dst_sha": "4994d7bfc1ef3a0885d8b39eec1b3dc20103e831eca4f51745cdc36f86288d3a",
+        "at": "2026-12-26T14:13:56"
+      }
+    },
+    "shot_03": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262303,
+            "input_sha": "a8110cb01b925ddebf72f6d80c9f3c68b23ef3f828c51cf32919736d8b0b7f96",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261226_141358_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-26T14:16:44",
+            "generation_key": "a67ecb57f3d2d59683cead9b0cbdf2e1a749ce234c968ae53e43079ef8265034"
+          }
+        ],
+        "generation_key": "a67ecb57f3d2d59683cead9b0cbdf2e1a749ce234c968ae53e43079ef8265034",
+        "selected_seed": 20262303,
+        "clip_sha": "893b9a6afd269e472ba732124dfbdd3bdb52c5e7d519ce61c109a24100ec9740"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.04024,
+        "src_sha": "893b9a6afd269e472ba732124dfbdd3bdb52c5e7d519ce61c109a24100ec9740",
+        "dst": "fast_03.mp4",
+        "asr": "pass",
+        "dst_sha": "b1ab9b940ff352d49047bb528da84502be9d62ead23ef94242c367dcde2b75ad",
+        "at": "2026-12-26T14:16:47"
+      }
+    }
+  },
+  "updated_at": "2026-12-26T14:16:47"
+}

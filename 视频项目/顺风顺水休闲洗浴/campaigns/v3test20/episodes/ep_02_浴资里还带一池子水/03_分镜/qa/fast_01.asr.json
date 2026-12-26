@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_02_浴资里还带一池子水\\04_切片视频\\fast\\fast_01.mp4",
+  "clip_sha": "4f07dd2451fef0686d6ed753fb471e1c2a8e296b3efc0259887e575b87581ed8",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.4,
+      "end": 7.0,
+      "text": "老周,等一下,泡这个池子另算钱吗?"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "老周，等一下！",
+    "泡这个池子另算钱吗？"
+  ],
+  "matches": [
+    {
+      "line": "老周，等一下！",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.4,
+      "end": 2.757
+    },
+    {
+      "line": "泡这个池子另算钱吗？",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 2.757,
+      "end": 7.0
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 7.875
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_03",
+  "generation_key": "a67ecb57f3d2d59683cead9b0cbdf2e1a749ce234c968ae53e43079ef8265034",
+  "clip_sha": "893b9a6afd269e472ba732124dfbdd3bdb52c5e7d519ce61c109a24100ec9740",
+  "fast_sha": "b1ab9b940ff352d49047bb528da84502be9d62ead23ef94242c367dcde2b75ad",
+  "factor": 1.04024,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "qa拼图11格：床尾双人全景，阿星靠枕、老周右侧站立，扇形壁灯完整无悬空脸与碎片、无第三人/画内字幕；原速变速听写两句齐全（技师被ASR同音识别为计时，以剧本字幕为准）",
+  "at": "2026-12-26T14:17:16"
+}

@@ -1,0 +1,147 @@
+{
+  "schema": "ai-video-timeline/v2",
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24
+  },
+  "duration": 31.05,
+  "assets": {
+    "fast_01.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\04_切片视频\\fast\\fast_01.mp4",
+      "sha256": "10459801eb2a5a7527038a5aa5f6280f0a233e4d5b1d82ac467bdc6268b0afdf"
+    },
+    "fast_02.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\04_切片视频\\fast\\fast_02.mp4",
+      "sha256": "4994d7bfc1ef3a0885d8b39eec1b3dc20103e831eca4f51745cdc36f86288d3a"
+    },
+    "fast_03.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\04_切片视频\\fast\\fast_03.mp4",
+      "sha256": "b1ab9b940ff352d49047bb528da84502be9d62ead23ef94242c367dcde2b75ad"
+    },
+    "门头尾卡_720x1280.jpg": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\门头尾卡_720x1280.jpg",
+      "sha256": "45daa52dcea718c8c492b00d531630e9d5a3a957a41b4566928087fe45110d95"
+    },
+    "BGM_剪映素材库_轻柔纯音乐.mp3": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\BGM_剪映素材库_轻柔纯音乐.mp3",
+      "sha256": "beab77e2ddd8bec4d771167f2bfdb2167ca976be099f81c994f699c15a1882e8"
+    }
+  },
+  "video_tracks": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 9.75,
+      "duration": 9.75,
+      "type": "video"
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 9.75,
+      "end": 19.5,
+      "duration": 9.75,
+      "type": "video"
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 19.5,
+      "end": 29.25,
+      "duration": 9.75,
+      "type": "video"
+    },
+    {
+      "file": "门头尾卡_720x1280.jpg",
+      "start": 29.25,
+      "end": 31.05,
+      "dissolve": 0.3,
+      "subtitle": [
+        "专业技师手法"
+      ],
+      "type": "still"
+    }
+  ],
+  "audio_tracks": [
+    {
+      "type": "original",
+      "gain_db": 0
+    },
+    {
+      "type": "music",
+      "start": 0,
+      "end": 31.05,
+      "volume_db": -26,
+      "fade_out": 0.4,
+      "file": "BGM_剪映素材库_轻柔纯音乐.mp3"
+    }
+  ],
+  "transitions": [
+    {
+      "time": 9.75,
+      "duration": 0.12
+    },
+    {
+      "time": 19.5,
+      "duration": 0.12
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_02",
+      "start": 10.24,
+      "end": 14.055,
+      "lines": [
+        "这手法，练过吧？"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 14.135,
+      "end": 17.95,
+      "lines": [
+        "我还有俩问题。"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 19.6,
+      "end": 23.883,
+      "lines": [
+        "一人一床一技师。"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 25.037,
+      "end": 29.25,
+      "lines": [
+        "哎，那俩问题呢？"
+      ]
+    },
+    {
+      "lines": [
+        "专业技师手法"
+      ],
+      "start": 29.25,
+      "end": 31.05,
+      "tail": true
+    }
+  ],
+  "style": {
+    "name": "product",
+    "font": 21,
+    "gain": -26,
+    "transition": 0.12,
+    "tail": 1.8,
+    "music": "轻电子节拍，95–110 BPM",
+    "rhythm": "细节展示与重点定格"
+  },
+  "export": {
+    "container": "mp4",
+    "video": "h264",
+    "audio": "aac"
+  }
+}

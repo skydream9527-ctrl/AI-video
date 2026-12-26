@@ -1,0 +1,192 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_03 这手法，是不是练过",
+  "grid": 3,
+  "seed_base": 20262300,
+  "narrative_template": "hook_first",
+  "speedup": {
+    "factor": 1.04024,
+    "tool": "pipeline/local_speedup.py",
+    "method": "setpts=PTS/1.04024 + atempo=1.04024 (pitch-preserving) + scale to 720x1280"
+  },
+  "style": "Live-action vertical 9:16 footage, realistic proportions, natural skin and fabric textures, restrained contrast and practical indoor lighting. Keep the original room geometry and materials.",
+  "negative": "no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers",
+  "characters": [
+    {
+      "id": "alien_guest",
+      "name": "阿星（外星来客）",
+      "name_en": "A-Xing, the alien visitor",
+      "lock": "A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the regular guest"
+    },
+    {
+      "id": "regular_guest",
+      "name": "老周（懂行老客）",
+      "name_en": "Lao Zhou, the seasoned regular",
+      "lock": "Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the alien visitor"
+    },
+    {
+      "id": "therapist",
+      "name": "专业技师",
+      "name_en": "the professional therapist",
+      "lock": "Professional therapist: a calm focused Chinese therapist with hair neatly tied back, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform, silent with face angled down toward the work. ",
+      "wardrobe": "dark charcoal short-sleeve staff uniform with small stand collar"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_01",
+      "name": "暖木 SPA 房",
+      "lock": "A cream massage bed, a grey-green pillow and a neatly folded charcoal towel. A glowing fan-shaped lamp on a brown landscape wall casts soft amber light across the room.",
+      "ref_photo": "photo_07_photo_07_20261213-182429.jpg"
+    },
+    {
+      "id": "scene_02",
+      "name": "暖木 SPA 房",
+      "lock": "A cream massage bed, a grey-green pillow and a neatly folded charcoal towel. A glowing fan-shaped lamp on a brown landscape wall casts soft amber light across the room.",
+      "ref_photo": "photo_07_photo_07_20261213-182429.jpg"
+    },
+    {
+      "id": "scene_03",
+      "name": "暖木 SPA 房",
+      "lock": "A cream massage bed, a grey-green pillow and a neatly folded charcoal towel. A glowing fan-shaped lamp on a brown landscape wall casts soft amber light across the room.",
+      "ref_photo": "photo_07_photo_07_20261213-182429.jpg"
+    }
+  ],
+  "beats": [
+    {
+      "cell": 1,
+      "shot": "shot_01",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_07_photo_07_20261213-182429.jpg",
+      "ref_crop": {
+        "x": 0.0,
+        "y": 0.02,
+        "w": 0.84,
+        "h": 0.94
+      },
+      "denoise": 0.65,
+      "scene": "scene_01",
+      "characters": [
+        "therapist"
+      ],
+      "cast_positions": {
+        "therapist": "at the left edge beside the bed, both forearms ending in palms resting flat on the folded towel, a therapist in dark charcoal short sleeves, visible from the forearms down"
+      },
+      "shot_type": "tight overhead detail shot",
+      "composition": "Tight vertical crop on both palms resting side by side on a folded charcoal towel over the cream mattress. Charcoal sleeve edges at the upper left. The towel fills the center.",
+      "action": "Both palms rest flat on the towel, fingers together and parallel, wrists relaxed. The frame centers on the contact between palms and cloth",
+      "dialogue": "",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. the professional therapist: at the left edge beside the bed, both forearms ending in palms resting flat on the folded towel, a therapist in dark charcoal short sleeves, visible from the forearms down."
+    },
+    {
+      "cell": 2,
+      "shot": "shot_02",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_07_photo_07_20261213-182429.jpg",
+      "ref_crop": {
+        "x": 0.0,
+        "y": 0.02,
+        "w": 0.84,
+        "h": 0.94
+      },
+      "denoise": 0.65,
+      "scene": "scene_02",
+      "characters": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "left of center seated on the edge of the cream bed, turned toward frame right, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe"
+      },
+      "shot_type": "medium close-up",
+      "composition": "The guest sits upright with the sage pillow behind him. Warm wood panels frame his face and antennae.",
+      "action": "A-Xing sits with his shoulders slightly raised, curious and attentive. He looks up toward frame right",
+      "dialogue": "这手法，练过吧？ / 我还有俩问题。",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. A-Xing: left of center seated on the edge of the cream bed, turned toward frame right, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe.",
+      "negative_extra": [
+        "green skin",
+        "bald head",
+        "long antennae",
+        "helmet",
+        "duplicate figures",
+        "caption text"
+      ]
+    },
+    {
+      "cell": 3,
+      "shot": "shot_03",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_07_photo_07_20261213-182429.jpg",
+      "ref_crop": {
+        "x": 0.0,
+        "y": 0.02,
+        "w": 0.84,
+        "h": 0.94
+      },
+      "denoise": 0.65,
+      "scene": "scene_03",
+      "characters": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "on the left reclining with his head supported by the sage pillow, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe",
+        "regular_guest": "on the right standing beside the wood panel, facing left, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe"
+      },
+      "shot_type": "wide two-shot",
+      "composition": "The reclining guest stays below the fan lamp on the left. Lao Zhou stands apart to the right. The cream bed and the full arched edge of the lamp remain visible.",
+      "action": "A-Xing rests his head on the pillow, eyes half open. Lao Zhou stands with relaxed shoulders. Lao Zhou looks down at A-Xing, whose eyes are on the ceiling",
+      "dialogue": "一人一床一技师。 / 哎，那俩问题呢？",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. A-Xing: on the left reclining with his head supported by the sage pillow, a young Chinese man with warm natural skin, neat short black hair and two short thin silver antennae above his hairline, in a closed light grey cotton bathrobe. Lao Zhou: on the right standing beside the wood panel, facing left, a middle-aged Chinese man with neat dark hair and a smooth plain hairline, in a closed light grey cotton bathrobe.",
+      "negative_extra": [
+        "green skin",
+        "bald head",
+        "long antennae",
+        "helmet",
+        "duplicate figures",
+        "caption text",
+        "antennae on the older man"
+      ]
+    }
+  ],
+  "cast_review": [
+    {
+      "id": "alien_guest",
+      "name": "阿星（外星来客）",
+      "name_en": "A-Xing, the alien visitor",
+      "lock": "A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the regular guest",
+      "voice_en": "clear bright curious young male Mandarin voice with a slightly formal clipped comic cadence",
+      "references": {}
+    },
+    {
+      "id": "regular_guest",
+      "name": "老周（懂行老客）",
+      "name_en": "Lao Zhou, the seasoned regular",
+      "lock": "Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the alien visitor",
+      "voice_en": "warm low steady middle-aged male Mandarin voice, dry and matter-of-fact",
+      "references": {}
+    },
+    {
+      "id": "therapist",
+      "name": "专业技师",
+      "name_en": "the professional therapist",
+      "lock": "Professional therapist: a calm focused Chinese therapist with hair neatly tied back, wearing a dark charcoal short-sleeve work uniform with a small stand collar, clearly different from the guests' light grey bathrobes, no lettering or logo on uniform, silent with face angled down toward the work. ",
+      "wardrobe": "dark charcoal short-sleeve staff uniform with small stand collar",
+      "voice_en": "silent (no spoken lines)",
+      "references": {}
+    }
+  ],
+  "compiled_from": {
+    "episode_sha": "7304888f2c305a5b2a73248d51a9193241076618f24700ddab4b2919edf8e82d",
+    "cast_sha": "ca85c643d83af2323bf41a8540be2d8e7bdbbda7b89545145787aabd774b393a",
+    "store_sha": "2083094dff0e7dffd1e2d562c07c4b176aca958a180a32a39126afcbedaae25b",
+    "compiler": "campaign.py/v3-p0",
+    "rules": "2026-12-21",
+    "content_sha": "4fdd4f48a76cde6e3597da4e1722c84de987534b56051d5fad9de214f08a1c8c"
+  }
+}

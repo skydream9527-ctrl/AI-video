@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_01",
+  "generation_key": "d902b516aa2c2faa11487aa9e7b1ed2a2a75f155dca724bf4c9aafaadc8c3a72",
+  "clip_sha": "881cfe7e909383f43dfe885bd50886457d3c2ed5d0066fbeb03655c9723293c1",
+  "fast_sha": "10459801eb2a5a7527038a5aa5f6280f0a233e4d5b1d82ac467bdc6268b0afdf",
+  "factor": 1.04024,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "qa拼图14格：技师双手完整、掌根下压深灰毛巾、扇形灯完整无悬空脸、米白床与叠巾清晰、无画内字幕；原速/变速ASR均无额外人声",
+  "at": "2026-12-26T14:17:16"
+}

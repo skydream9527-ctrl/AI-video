@@ -1,0 +1,59 @@
+{
+  "stage": "edit",
+  "waiting": "review_delivery",
+  "renderer": "ffmpeg",
+  "duration": {
+    "stage": "导出",
+    "target_sec": 30,
+    "actual_sec": 30.0,
+    "delta_sec": 0.0,
+    "range_sec": [
+      25,
+      45
+    ],
+    "strict": false,
+    "tolerance_sec": null,
+    "note": "",
+    "message": "导出片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+    "status": "ok"
+  },
+  "video": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_04_这池子蓝得不像话\\06_剪映工程\\render\\final.mp4",
+  "report": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_04_这池子蓝得不像话\\06_剪映工程\\render\\final_verify.md",
+  "warnings": [
+    {
+      "item": "cut@9.50s",
+      "verdict": "WARN",
+      "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 115.0, 'min_near_cut': 113.0, 'ydif_peak': 8.0, 'elevated_frames': 2}"
+    }
+  ],
+  "timeline_duration": {
+    "stage": "时间线",
+    "target_sec": 30,
+    "actual_sec": 30.0,
+    "delta_sec": 0.0,
+    "range_sec": [
+      25,
+      45
+    ],
+    "strict": false,
+    "tolerance_sec": null,
+    "note": "",
+    "message": "时间线片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+    "status": "ok"
+  },
+  "estimated_duration": {
+    "stage": "预演",
+    "target_sec": 30,
+    "actual_sec": 30.0,
+    "delta_sec": 0.0,
+    "range_sec": [
+      25,
+      45
+    ],
+    "strict": false,
+    "tolerance_sec": null,
+    "note": "",
+    "message": "预演片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+    "status": "ok"
+  }
+}

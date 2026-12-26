@@ -1,0 +1,136 @@
+{
+  "schema": "ai-video-state/v1",
+  "episode_id": "ep_02_浴资里还带一池子水",
+  "shots": {
+    "shot_01": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262201,
+            "input_sha": "b26d6008e3844d21d9f2bdbca46f0e8ca00a13647baf52151acd61cfb0312187",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261226_141701_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-26T14:19:47",
+            "generation_key": "f2d7cbe145b243c42342202d92b15f39f24dd7805d3539746ab61e438222e002"
+          }
+        ],
+        "generation_key": "f2d7cbe145b243c42342202d92b15f39f24dd7805d3539746ab61e438222e002",
+        "selected_seed": 20262201,
+        "clip_sha": "8cbf73256a93b1ff726b29c94d07cfd92320a2f39ab7e26629bbf0f0df995569"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.285714,
+        "src_sha": "8cbf73256a93b1ff726b29c94d07cfd92320a2f39ab7e26629bbf0f0df995569",
+        "dst": "fast_01.mp4",
+        "asr": "pass",
+        "dst_sha": "4f07dd2451fef0686d6ed753fb471e1c2a8e296b3efc0259887e575b87581ed8",
+        "at": "2026-12-26T14:19:50"
+      }
+    },
+    "shot_02": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262202,
+            "input_sha": "1b5dff9b597300f09cb73eb7608f9b23a7115054928e2f1e5619c30610f08c7f",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261226_141952_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-26T14:22:38",
+            "generation_key": "fda56ab71209c615d0050bb0af8a71cc326763ab68968e3eb727e7fc7b905f8d"
+          }
+        ],
+        "generation_key": "fda56ab71209c615d0050bb0af8a71cc326763ab68968e3eb727e7fc7b905f8d",
+        "selected_seed": 20262202,
+        "clip_sha": "1210a5a764370e47bd7e22d1226d75edfb17a13fc4c532383135c8ba75623740"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.285714,
+        "src_sha": "1210a5a764370e47bd7e22d1226d75edfb17a13fc4c532383135c8ba75623740",
+        "dst": "fast_02.mp4",
+        "asr": "pass",
+        "dst_sha": "62f8f86caf05880d860d2a8dfc237ec02542eae3e8a2f85b69885530541e78d9",
+        "at": "2026-12-26T14:22:42"
+      }
+    },
+    "shot_03": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262203,
+            "input_sha": "99b691b855c39228b1921d50aa5f19c2d4e61e4be583f49bf4a1c5d6aebbfff4",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261226_142243_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-26T14:25:29",
+            "generation_key": "96339f8c2761819d0241fc4c48e685e2b2308912a4f86c35442633890ca0034b"
+          }
+        ],
+        "generation_key": "96339f8c2761819d0241fc4c48e685e2b2308912a4f86c35442633890ca0034b",
+        "selected_seed": 20262203,
+        "clip_sha": "4622360fd251d7b236a12af60ab383703d36d7ac5c9deb770e120f8b0647e15a"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.285714,
+        "src_sha": "4622360fd251d7b236a12af60ab383703d36d7ac5c9deb770e120f8b0647e15a",
+        "dst": "fast_03.mp4",
+        "asr": "pass",
+        "dst_sha": "6d00f590dcd43aeaa664a3ecc073c3f2bf97f159b6692566c7f01b818e2fe40f",
+        "at": "2026-12-26T14:25:33"
+      }
+    },
+    "shot_04": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262204,
+            "input_sha": "a263bca7fe226fecaaacd79ffb822aa7ebf938699f3cf477a08c36f63ddfc7fe",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261226_142534_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-26T14:28:20",
+            "generation_key": "eb6ec50df41fae956b6638b123e0dfa61fddebc0a101ef03fc2f9412466e6de7"
+          }
+        ],
+        "generation_key": "eb6ec50df41fae956b6638b123e0dfa61fddebc0a101ef03fc2f9412466e6de7",
+        "selected_seed": 20262204,
+        "clip_sha": "29b00ac7525fa0faa6a4fd6445e11bc185046435c54ecc68a4246989e6a12231"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.285714,
+        "src_sha": "29b00ac7525fa0faa6a4fd6445e11bc185046435c54ecc68a4246989e6a12231",
+        "dst": "fast_04.mp4",
+        "asr": "pass",
+        "dst_sha": "dcb2c84cd01ab25816252a0f04764d0657ad8af3d678ee5651e8f0fb55646b4b",
+        "at": "2026-12-26T14:39:11",
+        "subtitle_mask": {
+          "x": 0.16,
+          "y": 0.655,
+          "w": 0.68,
+          "h": 0.08,
+          "spans": [
+            [
+              2.7,
+              9.9
+            ]
+          ],
+          "clip_sha": "29b00ac7525fa0faa6a4fd6445e11bc185046435c54ecc68a4246989e6a12231"
+        }
+      }
+    }
+  },
+  "updated_at": "2026-12-26T14:39:11"
+}

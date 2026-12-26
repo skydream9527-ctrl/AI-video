@@ -1,0 +1,46 @@
+{
+  "run_id": "20261226_141358_WIN-4090D",
+  "machine": "WIN-4090D",
+  "hostname": "DESKTOP-5SV9MKH",
+  "platform": "Windows 11",
+  "gpu": "NVIDIA GeForce RTX 4090 D",
+  "commit": "0e9078a",
+  "started_at": "2026-12-26T14:13:58",
+  "shots_path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\05_ComfyUI工作流\\shots.json",
+  "args": {
+    "i2v": true,
+    "only": [
+      "shot_03"
+    ],
+    "force": false,
+    "retry": 2,
+    "timeout": 5400,
+    "asr_model": "small",
+    "asr_device": "cpu",
+    "vad": true
+  },
+  "shots": [
+    {
+      "id": "shot_03",
+      "attempt": 1,
+      "seed": 20262303,
+      "generation_sec": 159.449,
+      "prompt_id": "26ad2388-97aa-4fe9-981f-305d1e2cee82",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.125
+    }
+  ],
+  "speedup": [
+    {
+      "id": "shot_03",
+      "fast": "fast_03.mp4",
+      "factor": 1.04024,
+      "verdict": "pass",
+      "duration": 9.75
+    }
+  ],
+  "status": "success",
+  "finished_at": "2026-12-26T14:16:47",
+  "elapsed_sec": 169.4
+}

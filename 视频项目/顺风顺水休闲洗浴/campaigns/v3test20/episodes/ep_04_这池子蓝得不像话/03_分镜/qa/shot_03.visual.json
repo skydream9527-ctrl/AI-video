@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_03",
+  "generation_key": "696511e4ad6a1b98a839492c295188112ba42bb07d069e7f4270e4423bcbef09",
+  "clip_sha": "1c672dfcb4da60344ea73c2e5679c725edaaab72c59faeef165646c624e89dd9",
+  "fast_sha": "37ef0b8ce13eaded5d28b4d6abb4c9bf288d4014a5e642e8255bd4c0b6f4a984",
+  "factor": 1.065789,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "qa拼图11格：木屋双人正面中全景，阿星左有双银触角、老周右，木条笔直、光带稳定、无第三人/画内字幕；原速变速听写两句齐全",
+  "at": "2026-12-26T14:37:36"
+}

@@ -1,0 +1,459 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_02 浴资里还带一池子水",
+  "speedup_factor": 1.285714,
+  "style": {
+    "name": "comedy",
+    "font": 21,
+    "gain": -25,
+    "transition": 0.1,
+    "tail": 1.5,
+    "music": "俏皮拨弦，110–125 BPM",
+    "rhythm": "快切，包袱后留白"
+  },
+  "opening_card": null,
+  "segments": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 7.875,
+      "duration": 7.875
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 7.875,
+      "end": 15.75,
+      "duration": 7.875
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 15.75,
+      "end": 23.625,
+      "duration": 7.875
+    },
+    {
+      "id": "shot_04",
+      "file": "fast_04.mp4",
+      "start": 23.625,
+      "end": 31.5,
+      "duration": 7.875
+    }
+  ],
+  "transitions": [
+    {
+      "time": 7.875,
+      "duration": 0.1
+    },
+    {
+      "time": 15.75,
+      "duration": 0.1
+    },
+    {
+      "time": 23.625,
+      "duration": 0.1
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 0.2,
+      "end": 2.717,
+      "lines": [
+        "老周，等一下！"
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "start": 2.797,
+      "end": 7.2,
+      "lines": [
+        "泡这个池子",
+        "另算钱吗？"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 7.945,
+      "end": 10.105,
+      "lines": [
+        "男士浴资含泡澡。"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 10.185,
+      "end": 15.75,
+      "lines": [
+        "那我能泡",
+        "多大一块？"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 18.96,
+      "end": 20.505,
+      "lines": [
+        "多大一块？"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 20.585,
+      "end": 23.625,
+      "lines": [
+        "你来泡澡还",
+        "是量房啊？"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 25.105,
+      "end": 27.765,
+      "lines": [
+        "我先去冲个澡！"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 27.845,
+      "end": 30.505,
+      "lines": [
+        "不量尺寸啦？"
+      ]
+    }
+  ],
+  "subtitle_adjustments": [
+    {
+      "shot": "shot_01",
+      "lines": [
+        "老周，等一下！"
+      ],
+      "from": [
+        0.2,
+        2.957
+      ],
+      "to": [
+        0.2,
+        2.717
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "lines": [
+        "泡这个池子",
+        "另算钱吗？"
+      ],
+      "from": [
+        2.557,
+        7.2
+      ],
+      "to": [
+        2.797,
+        7.2
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "lines": [
+        "男士浴资含泡澡。"
+      ],
+      "from": [
+        7.945,
+        10.345
+      ],
+      "to": [
+        7.945,
+        10.105
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "lines": [
+        "那我能泡",
+        "多大一块？"
+      ],
+      "from": [
+        9.945,
+        15.75
+      ],
+      "to": [
+        10.185,
+        15.75
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "lines": [
+        "多大一块？"
+      ],
+      "from": [
+        18.96,
+        20.745
+      ],
+      "to": [
+        18.96,
+        20.505
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "lines": [
+        "你来泡澡还",
+        "是量房啊？"
+      ],
+      "from": [
+        20.345,
+        23.625
+      ],
+      "to": [
+        20.585,
+        23.625
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "lines": [
+        "我先去冲个澡！"
+      ],
+      "from": [
+        25.105,
+        27.778
+      ],
+      "to": [
+        25.105,
+        27.765
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "lines": [
+        "不量尺寸啦？"
+      ],
+      "from": [
+        27.832,
+        30.505
+      ],
+      "to": [
+        27.845,
+        30.505
+      ]
+    }
+  ],
+  "bgm": {
+    "start": 0,
+    "end": 33.0,
+    "volume_db": -25,
+    "fade_out": 0.4,
+    "file": "BGM_剪映素材库_轻柔纯音乐.mp3"
+  },
+  "tail_card": {
+    "file": "门头尾卡_720x1280.jpg",
+    "start": 31.5,
+    "end": 33.0,
+    "dissolve": 0.3,
+    "subtitle": [
+      "男士浴资含泡澡"
+    ]
+  },
+  "total": 33.0,
+  "name": "ep_02_浴资里还带一池子水",
+  "display_name": "顺风顺水休闲洗浴 · ep_02 浴资里还带一池子水",
+  "jianying_problems": [],
+  "rounds": [
+    {
+      "id": "r01",
+      "title": "画面骨架",
+      "mode": "new",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 33.0,
+        "transitions": [
+          7.875,
+          15.75,
+          23.625
+        ],
+        "tail": {
+          "start": 31.5,
+          "end": 33.0
+        },
+        "subtitles": [],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r02",
+      "title": "字号校准",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 33.0,
+        "transitions": [
+          7.875,
+          15.75,
+          23.625
+        ],
+        "tail": {
+          "start": 31.5,
+          "end": 33.0
+        },
+        "subtitles": [
+          {
+            "start": 2.797,
+            "end": 7.2,
+            "text": "泡这个池子／另算钱吗？"
+          },
+          {
+            "start": 20.585,
+            "end": 23.625,
+            "text": "你来泡澡还／是量房啊？"
+          }
+        ],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r03",
+      "title": "字幕补齐",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 33.0,
+        "transitions": [
+          7.875,
+          15.75,
+          23.625
+        ],
+        "tail": {
+          "start": 31.5,
+          "end": 33.0
+        },
+        "subtitles": [
+          {
+            "start": 0.2,
+            "end": 2.717,
+            "text": "老周，等一下！"
+          },
+          {
+            "start": 2.797,
+            "end": 7.2,
+            "text": "泡这个池子／另算钱吗？"
+          },
+          {
+            "start": 7.945,
+            "end": 10.105,
+            "text": "男士浴资含泡澡。"
+          },
+          {
+            "start": 10.185,
+            "end": 15.75,
+            "text": "那我能泡／多大一块？"
+          },
+          {
+            "start": 18.96,
+            "end": 20.505,
+            "text": "多大一块？"
+          },
+          {
+            "start": 20.585,
+            "end": 23.625,
+            "text": "你来泡澡还／是量房啊？"
+          },
+          {
+            "start": 25.105,
+            "end": 27.765,
+            "text": "我先去冲个澡！"
+          },
+          {
+            "start": 27.845,
+            "end": 30.505,
+            "text": "不量尺寸啦？"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 31.5,
+          "end": 33.0,
+          "text": "男士浴资含泡澡"
+        },
+        "bgm": false
+      }
+    },
+    {
+      "id": "r04",
+      "title": "BGM",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 33.0,
+        "transitions": [
+          7.875,
+          15.75,
+          23.625
+        ],
+        "tail": {
+          "start": 31.5,
+          "end": 33.0
+        },
+        "subtitles": [
+          {
+            "start": 0.2,
+            "end": 2.717,
+            "text": "老周，等一下！"
+          },
+          {
+            "start": 2.797,
+            "end": 7.2,
+            "text": "泡这个池子／另算钱吗？"
+          },
+          {
+            "start": 7.945,
+            "end": 10.105,
+            "text": "男士浴资含泡澡。"
+          },
+          {
+            "start": 10.185,
+            "end": 15.75,
+            "text": "那我能泡／多大一块？"
+          },
+          {
+            "start": 18.96,
+            "end": 20.505,
+            "text": "多大一块？"
+          },
+          {
+            "start": 20.585,
+            "end": 23.625,
+            "text": "你来泡澡还／是量房啊？"
+          },
+          {
+            "start": 25.105,
+            "end": 27.765,
+            "text": "我先去冲个澡！"
+          },
+          {
+            "start": 27.845,
+            "end": 30.505,
+            "text": "不量尺寸啦？"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 31.5,
+          "end": 33.0,
+          "text": "男士浴资含泡澡"
+        },
+        "bgm": true
+      }
+    }
+  ]
+}

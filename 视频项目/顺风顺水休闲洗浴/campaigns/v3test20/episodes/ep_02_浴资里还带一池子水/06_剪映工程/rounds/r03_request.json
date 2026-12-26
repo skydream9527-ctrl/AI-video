@@ -1,0 +1,72 @@
+{
+  "round": "r03",
+  "title": "字幕补齐",
+  "mode": "followup",
+  "name": "顺风顺水休闲洗浴 · ep_02 浴资里还带一池子水",
+  "prompt_file": "r03_字幕补齐.md",
+  "attachments": [],
+  "export_title": "ep_02_浴资里还带一池子水_r03",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 33.0,
+    "transitions": [
+      7.875,
+      15.75,
+      23.625
+    ],
+    "tail": {
+      "start": 31.5,
+      "end": 33.0
+    },
+    "subtitles": [
+      {
+        "start": 0.2,
+        "end": 2.717,
+        "text": "老周，等一下！"
+      },
+      {
+        "start": 2.797,
+        "end": 7.2,
+        "text": "泡这个池子／另算钱吗？"
+      },
+      {
+        "start": 7.945,
+        "end": 10.105,
+        "text": "男士浴资含泡澡。"
+      },
+      {
+        "start": 10.185,
+        "end": 15.75,
+        "text": "那我能泡／多大一块？"
+      },
+      {
+        "start": 18.96,
+        "end": 20.505,
+        "text": "多大一块？"
+      },
+      {
+        "start": 20.585,
+        "end": 23.625,
+        "text": "你来泡澡还／是量房啊？"
+      },
+      {
+        "start": 25.105,
+        "end": 27.765,
+        "text": "我先去冲个澡！"
+      },
+      {
+        "start": 27.845,
+        "end": 30.505,
+        "text": "不量尺寸啦？"
+      }
+    ],
+    "tail_subtitle": {
+      "start": 31.5,
+      "end": 33.0,
+      "text": "男士浴资含泡澡"
+    },
+    "bgm": false
+  }
+}

@@ -19,6 +19,22 @@ Windows 下如果 `python` 指向 Microsoft Store 占位程序，可在仓库根
 | 剪映专业版 + JianyingHubMCP（可选，人工精修用） | 完整启动过一次客户端 | 以 `%LOCALAPPDATA%\JianyingHubMCP\runtime-builds\*\server.mjs` 为准，可用 `JIANYING_MCP_SERVER` 覆盖。旧的 `shared-backend.json` 不再作为自检通过条件 |
 | pyJianYingDraft（路径 A 草稿） | 0.3.1 及 `pymediainfo`/`imageio`/`uiautomation`/`pillow`/`comtypes` | `aiv.py draft` 在 Python 默认搜索路径和 `PYTHONPATH` 之后自动查找 `%LOCALAPPDATA%\AIVideoTools\pydeps`，仅新建草稿 |
 
+### 本机配置（2026-12-26 实测，WIN-4090D）
+
+| 部件 | 实测配置 |
+|---|---|
+| 系统 | Windows 11 专业版 10.0.26300 |
+| CPU | Intel Core i9-14900KF（24 核 / 32 线程） |
+| 主板 | Gigabyte Z790 AORUS ELITE AX ICE |
+| 内存 | 64 GB（4 × 16 GB G.Skill DDR5-4800，`F5-6400J3239G16G`） |
+| 显卡 | NVIDIA GeForce RTX 4090 D 24 GB（驱动 621.24 / CUDA 13.5） |
+| 页面文件 | `D:\pagefile.sys` 84 GB |
+| ComfyUI | v0.42.1（`D:\comfyui01\ComfyUI (1)\ComfyUI`，torch 2.12.1+cu130，`AIVideoH3MemoryBridge` 已加载） |
+| ffmpeg / 字体 | `%LOCALAPPDATA%\AIVideoTools\ffmpeg\bin\ffmpeg.exe`（含 libass）/ 微软雅黑 `msyh.ttc` |
+| 仓库路径 | 当前 `E:\video`（此前登记 `D:\video`） |
+
+> 配置更新说明：相较 [项目检查报告_20261216](项目检查报告_20261216.md) 记录的「32 GB RAM + 37.5 GB 页面文件」，本机已升级为 **64 GB RAM + 84 GB 页面文件**，并补齐 CPU、主板与系统实测值。2026-12-26 实测 `python pipeline/bridge.py check`：ComfyUI + ffmpeg + 字幕字体均就绪，可以出片并渲染成片。
+
 ## 仓库地图
 
 ```
@@ -92,7 +108,7 @@ stores/<门店名>/       # 【v2.0 批量模式】store_profile.json + cast_bib
 
 ep_05 最新进展见 [12 月 24 日实机报告](docs/执行全过程日志_20261224_ep05修复验证.md) 和 [悬空人脸与画内字幕复测步骤](Windows执行提示词_20261224_ep05画面复测.md)。隔离副本只重出第二镜，第一镜复用原片做局部去字，第三镜沿用上轮片段。
 
-顺风顺水休闲洗浴 `v3test20` 的[首批四条剧本与分镜](examples/v3test20_batch1/README.md)共 13 镜。复测期间按 [Windows 首批提示词](Windows执行提示词_20261224_首批四条.md) A 段只读预检。两条试片在同一企划下交付并获确认后再导入。详见[单机批量验收与排产](docs/AI-video_单机批量验收与排产.md)。
+顺风顺水休闲洗浴 `v3test20` 的[首批四条剧本与分镜](examples/v3test20_batch1/README.md)共 13 镜。复测期间按 [Windows 首批提示词](Windows执行提示词_20261224_首批四条.md) A 段只读预检。两条试片在同一企划下交付并获确认后再导入。详见[单机批量验收与排产](docs/AI-video_单机批量验收与排产.md)。2026-12-26 首批三条样片（ep_02/03/04）与本轮本机配置更新见[样片与配置更新说明](docs/顺风顺水_首批三条样片与配置更新_20261226.md)。
 
 1. 导入 N 张实拍照，Agent 对照原图标记用途、场景、文字与安全裁切，核实宣传事实。用户确认门店档案。
 2. 设定目标、受众、重点和时长。Agent 先查 `library/` 灵感库，再按该店事实改写并提交 1.5～2 倍候选。程序排序并提示相似项，用户审总企划和两条试片。

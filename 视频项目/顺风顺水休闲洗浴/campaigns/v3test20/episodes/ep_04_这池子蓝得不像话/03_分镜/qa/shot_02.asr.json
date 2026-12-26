@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_04_这池子蓝得不像话\\04_切片视频\\shot_02.mp4",
+  "clip_sha": "138e2025f3f8a6ec0c0c227a61ccccac163be324774634b3586fa57320ae8638",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.53,
+      "end": 7.77,
+      "text": "这得有多少块啊，水一晃,又得重熟。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "这得有多少块啊？",
+    "水一晃，又得重数！"
+  ],
+  "matches": [
+    {
+      "line": "这得有多少块啊？",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.53,
+      "end": 4.15
+    },
+    {
+      "line": "水一晃，又得重数！",
+      "matched": true,
+      "similarity": 0.857,
+      "segment": 0,
+      "start": 4.15,
+      "end": 7.253
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125
+}

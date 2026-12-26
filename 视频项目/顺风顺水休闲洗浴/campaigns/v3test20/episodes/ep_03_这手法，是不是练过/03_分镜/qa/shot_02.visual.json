@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_02",
+  "generation_key": "6511461b18692c08ba3c859e3280c8674e0b3acadea5188ddc70272992cee87d",
+  "clip_sha": "83b9f23d56dee3525c2d00a3314eb69be7060db1152afc0d754684bc2cb39920",
+  "fast_sha": "4994d7bfc1ef3a0885d8b39eec1b3dc20103e831eca4f51745cdc36f86288d3a",
+  "factor": 1.04024,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "qa拼图14格：阿星单人中近景、短细银触角清晰、浅灰浴袍与灰绿枕一致、扇形灯完整、无第二人/画内字幕；原速与变速听写均为两句台词",
+  "at": "2026-12-26T14:17:16"
+}

@@ -1,0 +1,198 @@
+{
+  "schema": "ai-video-timeline/v2",
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24
+  },
+  "duration": 33.0,
+  "assets": {
+    "fast_01.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_02_浴资里还带一池子水\\04_切片视频\\fast\\fast_01.mp4",
+      "sha256": "4f07dd2451fef0686d6ed753fb471e1c2a8e296b3efc0259887e575b87581ed8"
+    },
+    "fast_02.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_02_浴资里还带一池子水\\04_切片视频\\fast\\fast_02.mp4",
+      "sha256": "62f8f86caf05880d860d2a8dfc237ec02542eae3e8a2f85b69885530541e78d9"
+    },
+    "fast_03.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_02_浴资里还带一池子水\\04_切片视频\\fast\\fast_03.mp4",
+      "sha256": "6d00f590dcd43aeaa664a3ecc073c3f2bf97f159b6692566c7f01b818e2fe40f"
+    },
+    "fast_04.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_02_浴资里还带一池子水\\04_切片视频\\fast\\fast_04.mp4",
+      "sha256": "dcb2c84cd01ab25816252a0f04764d0657ad8af3d678ee5651e8f0fb55646b4b"
+    },
+    "门头尾卡_720x1280.jpg": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\门头尾卡_720x1280.jpg",
+      "sha256": "45daa52dcea718c8c492b00d531630e9d5a3a957a41b4566928087fe45110d95"
+    },
+    "BGM_剪映素材库_轻柔纯音乐.mp3": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\BGM_剪映素材库_轻柔纯音乐.mp3",
+      "sha256": "beab77e2ddd8bec4d771167f2bfdb2167ca976be099f81c994f699c15a1882e8"
+    }
+  },
+  "video_tracks": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 7.875,
+      "duration": 7.875,
+      "type": "video"
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 7.875,
+      "end": 15.75,
+      "duration": 7.875,
+      "type": "video"
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 15.75,
+      "end": 23.625,
+      "duration": 7.875,
+      "type": "video"
+    },
+    {
+      "id": "shot_04",
+      "file": "fast_04.mp4",
+      "start": 23.625,
+      "end": 31.5,
+      "duration": 7.875,
+      "type": "video"
+    },
+    {
+      "file": "门头尾卡_720x1280.jpg",
+      "start": 31.5,
+      "end": 33.0,
+      "dissolve": 0.3,
+      "subtitle": [
+        "男士浴资含泡澡"
+      ],
+      "type": "still"
+    }
+  ],
+  "audio_tracks": [
+    {
+      "type": "original",
+      "gain_db": 0
+    },
+    {
+      "type": "music",
+      "start": 0,
+      "end": 33.0,
+      "volume_db": -25,
+      "fade_out": 0.4,
+      "file": "BGM_剪映素材库_轻柔纯音乐.mp3"
+    }
+  ],
+  "transitions": [
+    {
+      "time": 7.875,
+      "duration": 0.1
+    },
+    {
+      "time": 15.75,
+      "duration": 0.1
+    },
+    {
+      "time": 23.625,
+      "duration": 0.1
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 0.2,
+      "end": 2.717,
+      "lines": [
+        "老周，等一下！"
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "start": 2.797,
+      "end": 7.2,
+      "lines": [
+        "泡这个池子",
+        "另算钱吗？"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 7.945,
+      "end": 10.105,
+      "lines": [
+        "男士浴资含泡澡。"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 10.185,
+      "end": 15.75,
+      "lines": [
+        "那我能泡",
+        "多大一块？"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 18.96,
+      "end": 20.505,
+      "lines": [
+        "多大一块？"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 20.585,
+      "end": 23.625,
+      "lines": [
+        "你来泡澡还",
+        "是量房啊？"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 25.105,
+      "end": 27.765,
+      "lines": [
+        "我先去冲个澡！"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 27.845,
+      "end": 30.505,
+      "lines": [
+        "不量尺寸啦？"
+      ]
+    },
+    {
+      "lines": [
+        "男士浴资含泡澡"
+      ],
+      "start": 31.5,
+      "end": 33.0,
+      "tail": true
+    }
+  ],
+  "style": {
+    "name": "comedy",
+    "font": 21,
+    "gain": -25,
+    "transition": 0.1,
+    "tail": 1.5,
+    "music": "俏皮拨弦，110–125 BPM",
+    "rhythm": "快切，包袱后留白"
+  },
+  "export": {
+    "container": "mp4",
+    "video": "h264",
+    "audio": "aac"
+  }
+}

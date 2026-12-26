@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_02_浴资里还带一池子水\\04_切片视频\\shot_03.mp4",
+  "clip_sha": "4622360fd251d7b236a12af60ab383703d36d7ac5c9deb770e120f8b0647e15a",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.3,
+      "end": 9.6,
+      "text": "多大一块，你来泡澡还是凉房啊?"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "多大一块？",
+    "你来泡澡还是量房啊？"
+  ],
+  "matches": [
+    {
+      "line": "多大一块？",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.3,
+      "end": 3.162
+    },
+    {
+      "line": "你来泡澡还是量房啊？",
+      "matched": true,
+      "similarity": 0.889,
+      "segment": 0,
+      "start": 3.162,
+      "end": 9.6
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125
+}
