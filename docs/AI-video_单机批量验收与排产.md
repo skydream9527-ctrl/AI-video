@@ -43,7 +43,7 @@ foreach ($Path in @($Pilot1, $CAM)) {
 
 ## 3　首批四条剧本已备好
 
-12 月 23 日状态快照中只有两条试片有 episode.json。首批四集现已在正式企划外备好[剧本与分镜](../examples/v3test20_batch1/README.md)，其余 14 条留待后续批次。按[Windows 首批提示词](../Windows执行提示词_20261224_首批四条.md)先只读预检。只有试片确认有效、已建第 1 批空目录后，才用[导入工具](../examples/prepare_v3test20_batch1.py)填入剧本。工具不审批、不重排企划、不提交生成。
+12 月 23 日状态快照中只有两条试片有 episode.json。首批四集现已在正式企划外备好[剧本与分镜](../examples/v3test20_batch1/README.md)，其余 14 条留待后续批次。按[Windows 首批提示词](../archive/执行提示词/Windows执行提示词_20261224_首批四条.md)先只读预检。只有试片确认有效、已建第 1 批空目录后，才用[导入工具](../examples/prepare_v3test20_batch1.py)填入剧本。工具不审批、不重排企划、不提交生成。
 
 | 建议试跑顺序 | 已写分镜 | 重点检查 |
 |---|---|---|

@@ -33,7 +33,7 @@ Windows 下如果 `python` 指向 Microsoft Store 占位程序，可在仓库根
 | ffmpeg / 字体 | `%LOCALAPPDATA%\AIVideoTools\ffmpeg\bin\ffmpeg.exe`（含 libass）/ 微软雅黑 `msyh.ttc` |
 | 仓库路径 | 当前 `E:\video`（此前登记 `D:\video`） |
 
-> 配置更新说明：相较 [项目检查报告_20261216](项目检查报告_20261216.md) 记录的「32 GB RAM + 37.5 GB 页面文件」，本机已升级为 **64 GB RAM + 84 GB 页面文件**，并补齐 CPU、主板与系统实测值。2026-12-26 实测 `python pipeline/bridge.py check`：ComfyUI + ffmpeg + 字幕字体均就绪，可以出片并渲染成片。
+> 配置更新说明：相较 [项目检查报告_20261216](archive/检查报告/项目检查报告_20261216.md) 记录的「32 GB RAM + 37.5 GB 页面文件」，本机已升级为 **64 GB RAM + 84 GB 页面文件**，并补齐 CPU、主板与系统实测值。2026-12-26 实测 `python pipeline/bridge.py check`：ComfyUI + ffmpeg + 字幕字体均就绪，可以出片并渲染成片。
 
 ## 仓库地图
 
@@ -90,25 +90,31 @@ pipeline/
   docs/                # 流程文档（剧情卡设定图工作流等）
   machine_profile.py   # 双机探测：GPU / Comfy 共享目录 / 剪映 runtime / 听写默认 CPU
   comfyui_nodes/       # 自定义 ComfyUI 节点（AIVideoH3MemoryBridge，12GB 与 24GB 都要装入 custom_nodes/）
-library/               # 跨店灵感库，inbox/ 接收新批次，items/ 存原文，index.html 可离线浏览
+library/               # 跨店创意灵感库（唯一正式入口）：inbox/ 接收新批次，items/ 存原文，index.html 可离线浏览
+idea/                  # 早期未结构化的脚本草稿（历史遗留；新创意一律走 library/）
+skills/                # 主 Skill（ai-video-production）与分发 zip；archive/skill-v2 为旧版快照
+examples/              # 只读示例与一次性批次导入/修复参考脚本
 docs/                  # 流程文档、架构设计、复盘与实机报告；日志原文按日期归入 执行日志原文_YYYYMMDD_*/
                        # V3 Windows 实机：Windows实机测试报告_V3_20261222.md、执行全过程日志_20261222_V3Windows实机.md、
                        # 执行日志原文_20261222_V3Windows实机/（51 份日志与过程脚本快照，不含生成媒体）
+archive/               # 所有历史文本归档：执行提示词/、检查报告/、全流程汇总、本地归档_E-video/、skill-v2/（媒体不在此）
 tests/                 # 单元测试：python -m unittest discover -s tests（需要 ffmpeg，模拟 ComfyUI 和剪映，可选 pyJianYingDraft）
-stores/<门店名>/       # 【v2.0 批量模式】store_profile.json + cast_bible.json + raw_photos/ + shared_assets/ + campaigns/<战役>/episodes/<ep_XX>/
-视频项目/00X_…/        # 【单条/历史项目】每条视频一个目录：01 脚本 / 02 素材 / 02 剧情卡 / 03 分镜 / 04 切片 / 05 工作流 / 06 剪映工程 / 07 交付
+stores/<门店名>/       # 【v2.0 批量模式标准位置】store_profile.json + cast_bible.json + raw_photos/ + shared_assets/ + campaigns/<战役>/episodes/<ep_XX>/
+视频项目/00X_…/        # 【早期单条/历史项目】每条视频一个目录：01 脚本 / 02 素材 / 02 剧情卡 / 03 分镜 / 04 切片 / 05 工作流 / 06 剪映工程 / 07 交付
 视频项目/_系列共享/    # 旧项目系列一致性资产：BGM_*.mp3、门头尾卡*.jpg（edit_plan 自动回退查找）
+注：视频项目/顺风顺水休闲洗浴/ 是 2026-12-22 隔离测试建档形成的第二个门店副本（含 v3test20、卖点宣传_优化版 战役），
+    因剧集内 store_profile 向上查找、时间线绝对路径与成片哈希绑定，保持原位冻结使用；新战役请建在 stores/<门店名>/campaigns/ 下。
 ```
 
 ## 批量制作 15～20 条门店宣传片
 
 从 [Agent 作业手册](skills/ai-video-production/SKILL.md) 和 [批量命令指南](skills/ai-video-production/references/批量命令.md) 开始。进度和实机验收记录见 [开发计划](开发计划与进度.md)。
 
-持续补充创意可用 [Grok 投稿提示词](library/inbox/README.md) 和 [增量入库指南](library/README.md)。三条样片的复测见 [Windows 执行提示词](Windows执行提示词_20261223_三条样片复测.md)。
+持续补充创意可用 [Grok 投稿提示词](library/inbox/README.md) 和 [增量入库指南](library/README.md)。三条样片的复测见 [Windows 执行提示词](archive/执行提示词/Windows执行提示词_20261223_三条样片复测.md)。
 
-ep_05 最新进展见 [12 月 24 日实机报告](docs/执行全过程日志_20261224_ep05修复验证.md) 和 [悬空人脸与画内字幕复测步骤](Windows执行提示词_20261224_ep05画面复测.md)。隔离副本只重出第二镜，第一镜复用原片做局部去字，第三镜沿用上轮片段。
+ep_05 最新进展见 [12 月 24 日实机报告](docs/执行全过程日志_20261224_ep05修复验证.md) 和 [悬空人脸与画内字幕复测步骤](archive/执行提示词/Windows执行提示词_20261224_ep05画面复测.md)。隔离副本只重出第二镜，第一镜复用原片做局部去字，第三镜沿用上轮片段。
 
-顺风顺水休闲洗浴 `v3test20` 的[首批四条剧本与分镜](examples/v3test20_batch1/README.md)共 13 镜。复测期间按 [Windows 首批提示词](Windows执行提示词_20261224_首批四条.md) A 段只读预检。两条试片在同一企划下交付并获确认后再导入。详见[单机批量验收与排产](docs/AI-video_单机批量验收与排产.md)。2026-12-26 首批三条样片（ep_02/03/04）与本轮本机配置更新见[样片与配置更新说明](docs/顺风顺水_首批三条样片与配置更新_20261226.md)。
+顺风顺水休闲洗浴 `v3test20` 的[首批四条剧本与分镜](examples/v3test20_batch1/README.md)共 13 镜。复测期间按 [Windows 首批提示词](archive/执行提示词/Windows执行提示词_20261224_首批四条.md) A 段只读预检。两条试片在同一企划下交付并获确认后再导入。详见[单机批量验收与排产](docs/AI-video_单机批量验收与排产.md)。2026-12-26 首批三条样片（ep_02/03/04）与本轮本机配置更新见[样片与配置更新说明](docs/顺风顺水_首批三条样片与配置更新_20261226.md)。
 
 1. 导入 N 张实拍照，Agent 对照原图标记用途、场景、文字与安全裁切，核实宣传事实。用户确认门店档案。
 2. 设定目标、受众、重点和时长。Agent 先查 `library/` 灵感库，再按该店事实改写并提交 1.5～2 倍候选。程序排序并提示相似项，用户审总企划和两条试片。
