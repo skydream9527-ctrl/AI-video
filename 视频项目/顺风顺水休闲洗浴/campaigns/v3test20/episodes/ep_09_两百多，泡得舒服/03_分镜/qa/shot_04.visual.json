@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_04",
+  "generation_key": "3c43f5b561d6b7adc36c0ccdb4f0c5e2918c83d3a927d555b24f8a29aca8e979",
+  "clip_sha": "abdead1d28a974a29e255a05f3fcdb55b607355314161bf172a908e94bcc21fb",
+  "fast_sha": "54232588c9cb8a960e76f18950a738ffe59cf9b11a43481e6dcd3898d95c4541",
+  "factor": 1.3,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "1.3x重变速后复核：老周单人池边讲解画面干净无自带字；采用第2次H3（seed 20262905，第1次seed 20262904团狗/含混失败），原速与1.3x变速ASR均通过（这款团购两百多/具体价看团购页清晰完整），未做人耳试听",
+  "at": "2026-12-27T13:23:48"
+}

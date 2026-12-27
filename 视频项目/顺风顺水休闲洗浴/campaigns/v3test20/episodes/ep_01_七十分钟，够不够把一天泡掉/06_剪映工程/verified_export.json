@@ -17,9 +17,9 @@
     "message": "导出片长 31.875 秒，企划 32 秒，偏差 -0.125 秒，参考范围 25～45 秒。请复核镜头数量、节奏档位及尾卡时长",
     "status": "warning"
   },
-  "video_sha": "518e6f0113a264f9befc80af28edc32950463c8aec3e03e790c2c5d76c3bf1c6",
-  "inputs": "304281e434a3f42ef8917f0859e97c1a393e10e11b0557141feef5ded2dc070a",
-  "check": "40257faea3ddd17d11a2736668c00cf736f78367ea0dc6e5a42d27a46a29ec8d",
+  "video_sha": "b73dc0a5a01b330b7539e715b62a8bef8328b05ab409270077a0e52a8e33339f",
+  "inputs": "0e4a9602d04af348f01946fb3f2f68b9ad15a721116f4e131f76a928172c9945",
+  "check": "a81d1247a2b2ba22e47bbfffb7046b61133bd4b5a67f12eedda1b1f840bbd1b2",
   "warnings": [
     {
       "item": "企划时长",

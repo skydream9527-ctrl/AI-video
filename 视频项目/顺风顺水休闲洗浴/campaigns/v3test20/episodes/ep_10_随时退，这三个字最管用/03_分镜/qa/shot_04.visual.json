@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_04",
+  "generation_key": "c987cd41183e481d73360dd60f665a075eda2092dccb08d08a8da18fbe13eea5",
+  "clip_sha": "6c6d3c74ab16b190e202ec629ebc2b0cd1a68d5d17508c13324f3386da1e7d7b",
+  "fast_sha": "cd0ccb463b02d5605e96184131cd402d4e126096c97b9a76639e7102996b0485",
+  "factor": 1.43617,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "实看本次_sheet.png（13:01）：阿星单人床侧说话并起身转向右侧柜台方向，动作连贯无崩坏，扇形灯位置避开头顶，无自带字幕（扫描为空）；speed=1.43617，原速与变速ASR相似度1.0通过，未做人耳试听",
+  "at": "2026-12-27T13:03:51"
+}

@@ -1,0 +1,81 @@
+{
+  "stage": "edit",
+  "waiting": "review_delivery",
+  "renderer": "ffmpeg",
+  "duration": {
+    "stage": "导出",
+    "target_sec": 30,
+    "actual_sec": 40.458,
+    "delta_sec": 10.458,
+    "range_sec": [
+      25,
+      45
+    ],
+    "strict": false,
+    "tolerance_sec": null,
+    "note": "为保猜价短句『八开头的/五开头的』变速后清晰可辨（原fit_duration拟合1.776x，实测1.32x-1.45x Whisper small变速听写均产生误听，1.3x相似度1.0），改用官方vlog_standard 1.3x口播预设，片长相应由30s调整至约40.4s（在25-45s参考范围内），不改动企划原文件",
+    "message": "导出片长 40.458 秒，企划 30 秒，偏差 +10.458 秒，参考范围 25～45 秒，调整记录 为保猜价短句『八开头的/五开头的』变速后清晰可辨（原fit_duration拟合1.776x，实测1.32x-1.45x Whisper small变速听写均产生误听，1.3x相似度1.0），改用官方vlog_standard 1.3x口播预设，片长相应由30s调整至约40.4s（在25-45s参考范围内），不改动企划原文件。请复核镜头数量、节奏档位及尾卡时长",
+    "status": "warning"
+  },
+  "video": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_09_两百多，泡得舒服\\06_剪映工程\\render\\final.mp4",
+  "report": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_09_两百多，泡得舒服\\06_剪映工程\\render\\final_verify.md",
+  "warnings": [
+    {
+      "item": "企划时长",
+      "verdict": "WARN",
+      "detail": "导出片长 40.458 秒，企划 30 秒，偏差 +10.458 秒，参考范围 25～45 秒，调整记录 为保猜价短句『八开头的/五开头的』变速后清晰可辨（原fit_duration拟合1.776x，实测1.32x-1.45x Whisper small变速听写均产生误听，1.3x相似度1.0），改用官方vlog_standard 1.3x口播预设，片长相应由30s调整至约40.4s（在25-45s参考范围内），不改动企划原文件。请复核镜头数量、节奏档位及尾卡时长"
+    }
+  ],
+  "timeline_duration": {
+    "stage": "时间线",
+    "target_sec": 30,
+    "actual_sec": 40.46,
+    "delta_sec": 10.46,
+    "range_sec": [
+      25,
+      45
+    ],
+    "strict": false,
+    "tolerance_sec": null,
+    "note": "为保猜价短句『八开头的/五开头的』变速后清晰可辨（原fit_duration拟合1.776x，实测1.32x-1.45x Whisper small变速听写均产生误听，1.3x相似度1.0），改用官方vlog_standard 1.3x口播预设，片长相应由30s调整至约40.4s（在25-45s参考范围内），不改动企划原文件",
+    "message": "时间线片长 40.46 秒，企划 30 秒，偏差 +10.46 秒，参考范围 25～45 秒，调整记录 为保猜价短句『八开头的/五开头的』变速后清晰可辨（原fit_duration拟合1.776x，实测1.32x-1.45x Whisper small变速听写均产生误听，1.3x相似度1.0），改用官方vlog_standard 1.3x口播预设，片长相应由30s调整至约40.4s（在25-45s参考范围内），不改动企划原文件。请复核镜头数量、节奏档位及尾卡时长",
+    "status": "warning"
+  },
+  "estimated_duration": {
+    "stage": "预演",
+    "target_sec": 30,
+    "actual_sec": 40.443,
+    "delta_sec": 10.443,
+    "range_sec": [
+      25,
+      45
+    ],
+    "strict": false,
+    "tolerance_sec": null,
+    "note": "为保猜价短句『八开头的/五开头的』变速后清晰可辨（原fit_duration拟合1.776x，实测1.32x-1.45x Whisper small变速听写均产生误听，1.3x相似度1.0），改用官方vlog_standard 1.3x口播预设，片长相应由30s调整至约40.4s（在25-45s参考范围内），不改动企划原文件",
+    "message": "预演片长 40.443 秒，企划 30 秒，偏差 +10.443 秒，参考范围 25～45 秒，调整记录 为保猜价短句『八开头的/五开头的』变速后清晰可辨（原fit_duration拟合1.776x，实测1.32x-1.45x Whisper small变速听写均产生误听，1.3x相似度1.0），改用官方vlog_standard 1.3x口播预设，片长相应由30s调整至约40.4s（在25-45s参考范围内），不改动企划原文件。请复核镜头数量、节奏档位及尾卡时长。保留现有 5 镜，fit_duration 可用 1.77636 倍，约 30 秒。保持片头尾卡可选 comedy_fast 5 镜约 31.28 秒、vlog_standard 4 镜约 32.65 秒、ambient_chill 3 镜约 31.88 秒",
+    "status": "warning",
+    "same_shots": {
+      "factor": 1.776356,
+      "seconds": 30.0,
+      "delta_sec": 0.0
+    },
+    "options": [
+      {
+        "pacing": "comedy_fast",
+        "shots": 5,
+        "seconds": 31.28
+      },
+      {
+        "pacing": "vlog_standard",
+        "shots": 4,
+        "seconds": 32.65
+      },
+      {
+        "pacing": "ambient_chill",
+        "shots": 3,
+        "seconds": 31.88
+      }
+    ]
+  }
+}

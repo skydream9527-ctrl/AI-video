@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_01",
+  "generation_key": "20ee1d39317b755a03903b9267a8ec8a2fbad0bf0dcb9d59fd98e7238aeb8a02",
+  "clip_sha": "0c661835f5f66794c65d88951db85bd6cb91f5c21613c88e0ed64182bc46de1c",
+  "fast_sha": "972d2e5721a6e9e89bfbd7fa31f1b79206114ac7d2fb826bcf56e8f920d9e86f",
+  "factor": 1.3,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "1.3x vlog_standard后复核（fast_sha已更新）：阿星抱绿枕坐床边俯身，触角可见，无自带字（顶灯光斑误报已抽帧核实）；原速与1.3x变速ASR均通过（云舒→云输同音字），未做人耳试听",
+  "at": "2026-12-27T13:23:45"
+}

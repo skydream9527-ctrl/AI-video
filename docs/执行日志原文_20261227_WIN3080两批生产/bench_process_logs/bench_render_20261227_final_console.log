@@ -1,0 +1,8 @@
+[bench] warmup jobs=1 ...
+[bench] warmup done in 136.149s
+[bench] start jobs=1 round=1
+[bench] done jobs=1 round=1: inner=131.102s outer=131.623s rss_peak=0.63GB avail_min=21.12GB verify=['PASS', 'PASS', 'PASS', 'PASS']
+[bench] start jobs=1 round=2
+[bench] done jobs=1 round=2: inner=132.458s outer=132.98s rss_peak=0.63GB avail_min=21.08GB verify=['PASS', 'PASS', 'PASS', 'PASS']
+[bench] start jobs=1 round=3
+[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":50,"threshold":50,"scope":"turn","targets":["E:\\video\\_qa_temp\\bench_render_20261227_final\\runs_j1_r3\\campaign\\episodes\\ep_08_蓝色天花板下面\\06_剪映工程\\verified_export.json"],"targetCount":1}

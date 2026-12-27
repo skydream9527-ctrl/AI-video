@@ -1,0 +1,129 @@
+{
+ "1": {
+  "n_rounds": 3,
+  "rounds_inner_wall_sec": [
+   131.102,
+   132.458,
+   130.974
+  ],
+  "rounds_outer_wall_sec": [
+   131.623,
+   132.98,
+   131.708
+  ],
+  "median_inner_wall_sec": 131.102,
+  "median_outer_wall_sec": 131.708,
+  "speedup_inner_vs_jobs1": 1.0,
+  "savings_pct_inner_vs_jobs1": 0.0,
+  "speedup_outer_vs_jobs1": 1.0,
+  "savings_pct_outer_vs_jobs1": 0.0,
+  "sum_ep_wall_sec_median": 130.874,
+  "cpu_mean_pct_median": 24.8,
+  "cpu_peak_pct_max": 100.0,
+  "mem_used_peak_gb_max": 10.74,
+  "avail_mem_min_gb_min": 21.08,
+  "tree_rss_peak_gb_max": 0.63,
+  "gpu_util_max_pct": 25.0,
+  "gpu_mem_max_mb": 1009.0,
+  "disk_read_mb_median": 5.1,
+  "disk_write_mb_median": 368.2,
+  "verify_all_pass": true,
+  "per_ep_mean_sec": {
+   "ep_07": 32.71,
+   "ep_08": 31.46,
+   "ep_09": 36.08,
+   "ep_10": 31.03
+  },
+  "per_ep_median_sec": {
+   "ep_07": 32.36,
+   "ep_08": 31.46,
+   "ep_09": 36.07,
+   "ep_10": 30.99
+  }
+ },
+ "2": {
+  "n_rounds": 3,
+  "rounds_inner_wall_sec": [
+   85.764,
+   87.013,
+   86.685
+  ],
+  "rounds_outer_wall_sec": [
+   86.259,
+   87.59,
+   87.305
+  ],
+  "median_inner_wall_sec": 86.685,
+  "median_outer_wall_sec": 87.305,
+  "speedup_inner_vs_jobs1": 1.512,
+  "savings_pct_inner_vs_jobs1": 33.88,
+  "speedup_outer_vs_jobs1": 1.509,
+  "savings_pct_outer_vs_jobs1": 33.71,
+  "sum_ep_wall_sec_median": 169.345,
+  "cpu_mean_pct_median": 36.9,
+  "cpu_peak_pct_max": 100.0,
+  "mem_used_peak_gb_max": 11.41,
+  "avail_mem_min_gb_min": 20.4,
+  "tree_rss_peak_gb_max": 1.2,
+  "gpu_util_max_pct": 27.0,
+  "gpu_mem_max_mb": 1019.0,
+  "disk_read_mb_median": 38.1,
+  "disk_write_mb_median": 352.7,
+  "verify_all_pass": true,
+  "per_ep_mean_sec": {
+   "ep_07": 42.4,
+   "ep_08": 42.68,
+   "ep_09": 43.87,
+   "ep_10": 39.98
+  },
+  "per_ep_median_sec": {
+   "ep_07": 42.29,
+   "ep_08": 42.56,
+   "ep_09": 43.72,
+   "ep_10": 39.84
+  }
+ },
+ "4": {
+  "n_rounds": 3,
+  "rounds_inner_wall_sec": [
+   60.633,
+   59.004,
+   58.748
+  ],
+  "rounds_outer_wall_sec": [
+   61.097,
+   59.518,
+   59.44
+  ],
+  "median_inner_wall_sec": 59.004,
+  "median_outer_wall_sec": 59.518,
+  "speedup_inner_vs_jobs1": 2.222,
+  "savings_pct_inner_vs_jobs1": 54.99,
+  "speedup_outer_vs_jobs1": 2.213,
+  "savings_pct_outer_vs_jobs1": 54.81,
+  "sum_ep_wall_sec_median": 223.338,
+  "cpu_mean_pct_median": 53.1,
+  "cpu_peak_pct_max": 100.0,
+  "mem_used_peak_gb_max": 12.56,
+  "avail_mem_min_gb_min": 19.26,
+  "tree_rss_peak_gb_max": 2.29,
+  "gpu_util_max_pct": 24.0,
+  "gpu_mem_max_mb": 1016.0,
+  "disk_read_mb_median": 9.8,
+  "disk_write_mb_median": 343.5,
+  "verify_all_pass": true,
+  "per_ep_mean_sec": {
+   "ep_07": 55.73,
+   "ep_08": 55.5,
+   "ep_09": 59.26,
+   "ep_10": 54.47
+  },
+  "per_ep_median_sec": {
+   "ep_07": 55.08,
+   "ep_08": 55.64,
+   "ep_09": 58.81,
+   "ep_10": 54.44
+  }
+ }
+}
+CONSISTENCY {"ep_07": true, "ep_08": true, "ep_09": true, "ep_10": true}

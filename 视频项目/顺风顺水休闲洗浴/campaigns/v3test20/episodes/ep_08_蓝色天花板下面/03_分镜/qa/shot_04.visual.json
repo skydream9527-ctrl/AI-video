@@ -1,0 +1,38 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_04",
+  "generation_key": "11cd5c843d7741b0c810d6d8c1c7d3c486962da12892e3a41ccc359ecfde44bd",
+  "clip_sha": "ffd1fed5992f63a9b44dd4880d9eeb6ee6de958cb19827c66aad5f7e76dc789f",
+  "fast_sha": "59dec3bf7fa6e9212e1e11d4a6aeb5752044623dcc3a2d96e94c176aa3205c2c",
+  "factor": 1.421053,
+  "subtitle_mask": {
+    "x": 0.265,
+    "y": 0.662,
+    "w": 0.465,
+    "h": 0.118,
+    "spans": [
+      [
+        0.8,
+        2.8
+      ],
+      [
+        3.68,
+        5.58
+      ]
+    ],
+    "clip_sha": "ffd1fed5992f63a9b44dd4880d9eeb6ee6de958cb19827c66aad5f7e76dc789f",
+    "travel_px": [
+      [
+        0,
+        3
+      ],
+      [
+        -5,
+        -1
+      ]
+    ]
+  },
+  "verdict": "pass",
+  "note": "实看_sheet.png与fast_04 16帧条带：原片1.0-2.62s与3.88-5.38s存在H3自带白字，先用delogo虽去字但框边邻蓝池渗入蓝灰色块；改用travel_px邻帧羽化（spans 0.80-2.80/3.68-5.58，参考帧13/48与62/94实测干净，travel_px [[0,3],[-5,-1]]，绑定clip_sha）后无残字、无重影、无色块，浴袍褶皱自然，复扫4fps自带字检测无检出；speed=1.421053，变速ASR通过（同音字浴池→遇迟），未做人耳试听",
+  "at": "2026-12-27T12:16:46"
+}

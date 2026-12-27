@@ -1,0 +1,351 @@
+{
+  "ep_01": {
+    "title": "七十分钟，够不够把一天泡掉",
+    "fit_duration": true,
+    "pacing_preset": "comedy_fast",
+    "duration_note": null,
+    "masks": [
+      {
+        "shot_id": "shot_02",
+        "field": "subtitle_mask",
+        "op": "set",
+        "value": {
+          "x": 0.29,
+          "y": 0.68,
+          "w": 0.41,
+          "h": 0.055,
+          "spans": [
+            [
+              2.05,
+              3.95
+            ],
+            [
+              6.55,
+              9.45
+            ]
+          ]
+        },
+        "reason": "WIN-3080 重出片自带中/英字幕：按 0.25s 像素检测出的时段与包围盒做分时局部修补，非字幕时段保持原片，复用已通过听写的 H3 源片"
+      }
+    ]
+  },
+  "ep_02": {
+    "title": "浴资里还带一池子水",
+    "fit_duration": true,
+    "pacing_preset": "comedy_fast",
+    "duration_note": null,
+    "masks": [
+      {
+        "shot_id": "shot_02",
+        "field": "subtitle_mask",
+        "op": "set",
+        "value": {
+          "x": 0.25,
+          "y": 0.59,
+          "w": 0.55,
+          "h": 0.12,
+          "spans": [
+            [
+              0.55,
+              2.95
+            ],
+            [
+              7.55,
+              10.1
+            ]
+          ]
+        },
+        "reason": "WIN-3080 重出片自带中文字幕：按0.25s像素检测时段与包围盒做分时局部修补，复用已通过听写的H3源片，避开人物面部"
+      },
+      {
+        "shot_id": "shot_04",
+        "field": "subtitle_mask",
+        "op": "set",
+        "value": {
+          "x": 0.23,
+          "y": 0.645,
+          "w": 0.6,
+          "h": 0.085,
+          "spans": [
+            [
+              2.55,
+              4.2
+            ],
+            [
+              5.8,
+              7.95
+            ]
+          ]
+        },
+        "reason": "WIN-3080 重出片自带中文字幕：按0.25s像素检测时段与包围盒做分时局部修补，复用已通过听写的H3源片，避开人物面部"
+      }
+    ]
+  },
+  "ep_03": {
+    "title": "这手法，是不是练过",
+    "fit_duration": true,
+    "pacing_preset": "vlog_standard",
+    "duration_note": null,
+    "masks": []
+  },
+  "ep_04": {
+    "title": "这池子蓝得不像话",
+    "fit_duration": true,
+    "pacing_preset": "comedy_fast",
+    "duration_note": null,
+    "masks": [
+      {
+        "shot_id": "shot_01",
+        "field": "subtitle_mask",
+        "op": "set",
+        "value": {
+          "x": 0.17,
+          "y": 0.682,
+          "w": 0.57,
+          "h": 0.075,
+          "spans": [
+            [
+              1.1,
+              2.95
+            ],
+            [
+              5.3,
+              7.95
+            ]
+          ]
+        },
+        "reason": "WIN-3080 重出片 shot_01 蓝水面自带字幕（你们把天搬进来了/看仔细），按实测时段框修纯水面，避开池边双手，复用已通过听写的H3源片"
+      }
+    ]
+  },
+  "ep_05": {
+    "title": "灯光落在床上的那一秒",
+    "fit_duration": true,
+    "pacing_preset": "ambient_chill",
+    "duration_note": null,
+    "masks": [
+      {
+        "shot_id": "shot_01",
+        "field": "subtitle_mask",
+        "op": "set",
+        "value": {
+          "x": 0.32,
+          "y": 0.682,
+          "w": 0.35,
+          "h": 0.062,
+          "spans": [
+            [
+              0.35,
+              2.2
+            ],
+            [
+              4.05,
+              5.95
+            ]
+          ]
+        },
+        "reason": "WIN-3080 重出片自带中/英字幕：按 0.25s 像素检测出的时段与包围盒做分时局部修补，非字幕时段保持原片，复用已通过听写的 H3 源片"
+      },
+      {
+        "shot_id": "shot_02",
+        "field": "subtitle_mask",
+        "op": "set",
+        "value": {
+          "x": 0.135,
+          "y": 0.708,
+          "w": 0.73,
+          "h": 0.115,
+          "spans": [
+            [
+              3.2,
+              5.3
+            ]
+          ]
+        },
+        "reason": "WIN-3080 重出片自带中/英字幕：按 0.25s 像素检测出的时段与包围盒做分时局部修补，非字幕时段保持原片，复用已通过听写的 H3 源片"
+      }
+    ]
+  },
+  "ep_06": {
+    "title": "木屋里坐十分钟",
+    "fit_duration": true,
+    "pacing_preset": "ambient_chill",
+    "duration_note": null,
+    "masks": []
+  },
+  "ep_07": {
+    "title": "躺床上还能看山水",
+    "fit_duration": true,
+    "pacing_preset": "vlog_standard",
+    "duration_note": null,
+    "masks": [
+      {
+        "shot_id": "shot_02",
+        "field": "subtitle_mask",
+        "op": "set",
+        "value": {
+          "x": 0.245,
+          "y": 0.728,
+          "w": 0.5,
+          "h": 0.065,
+          "spans": [
+            [
+              2.1,
+              4.4
+            ],
+            [
+              6.2,
+              8.2
+            ]
+          ]
+        },
+        "reason": "3080 H3 自带字幕 4fps 像素扫描定位（时段 [[2.1, 4.4], [6.2, 8.2]]），分时 delogo 避免全片压画面，复用已合格 H3 源片仅重变速"
+      }
+    ]
+  },
+  "ep_08": {
+    "title": "蓝色天花板下面",
+    "fit_duration": true,
+    "pacing_preset": "comedy_fast",
+    "duration_note": null,
+    "masks": [
+      {
+        "shot_id": "shot_04",
+        "field": "subtitle_mask",
+        "op": "set",
+        "value": {
+          "x": 0.265,
+          "y": 0.662,
+          "w": 0.465,
+          "h": 0.118,
+          "spans": [
+            [
+              0.8,
+              2.8
+            ],
+            [
+              3.68,
+              5.58
+            ]
+          ],
+          "clip_sha": "ffd1fed5992f63a9b44dd4880d9eeb6ee6de958cb19827c66aad5f7e76dc789f",
+          "travel_px": [
+            [
+              0,
+              3
+            ],
+            [
+              -5,
+              -1
+            ]
+          ]
+        },
+        "reason": "H3自带字幕delogo框边邻蓝池渗出色块，改用travel_px邻帧羽化修补（已实测参考帧13/48与62/94干净无字，位移D=(0,3)/(-5,-1)）"
+      }
+    ]
+  },
+  "ep_09": {
+    "title": "两百多，泡得舒服",
+    "fit_duration": false,
+    "pacing_preset": "vlog_standard",
+    "duration_note": "为保猜价短句『八开头的/五开头的』变速后清晰可辨（原fit_duration拟合1.776x，实测1.32x-1.45x Whisper small变速听写均产生误听，1.3x相似度1.0），改用官方vlog_standard 1.3x口播预设，片长相应由30s调整至约40.4s（在25-45s参考范围内），不改动企划原文件",
+    "masks": [
+      {
+        "shot_id": "shot_02",
+        "field": "subtitle_mask",
+        "op": "set",
+        "value": {
+          "x": 0.19,
+          "y": 0.688,
+          "w": 0.62,
+          "h": 0.105,
+          "spans": [
+            [
+              2.5,
+              4.6
+            ],
+            [
+              7.5,
+              9.85
+            ]
+          ],
+          "clip_sha": "a057cea3d996941465ec13c7590f634a9170318a232e2f835527074c0ee9f9f2",
+          "travel_px": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -1
+            ]
+          ]
+        },
+        "reason": "shot_02 H3自带字幕/黑底白字，用travel_px邻帧羽化修补（参考帧实测干净无字、低MAD），替代delogo避免边缘异色渗色"
+      },
+      {
+        "shot_id": "shot_05",
+        "field": "subtitle_mask",
+        "op": "set",
+        "value": {
+          "x": 0.165,
+          "y": 0.69,
+          "w": 0.67,
+          "h": 0.06,
+          "spans": [
+            [
+              0.35,
+              2.65
+            ],
+            [
+              4.95,
+              6.9
+            ]
+          ],
+          "clip_sha": "5a874c666405e829e6cb9cdd7f36b2859e15567a3edcaad24a4c0a9db5e1d5b3",
+          "travel_px": [
+            [
+              1,
+              3
+            ],
+            [
+              -2,
+              0
+            ]
+          ]
+        },
+        "reason": "shot_05 H3自带字幕/黑底白字，用travel_px邻帧羽化修补（参考帧实测干净无字、低MAD），替代delogo避免边缘异色渗色"
+      }
+    ]
+  },
+  "ep_10": {
+    "title": "随时退，这三个字最管用",
+    "fit_duration": true,
+    "pacing_preset": "comedy_fast",
+    "duration_note": null,
+    "masks": [
+      {
+        "shot_id": "shot_03",
+        "field": "subtitle_mask",
+        "op": "set",
+        "value": {
+          "x": 0.285,
+          "y": 0.688,
+          "w": 0.43,
+          "h": 0.05,
+          "spans": [
+            [
+              0.95,
+              2.5
+            ],
+            [
+              6.7,
+              10.12
+            ]
+          ]
+        },
+        "reason": "3080 H3 自带字幕 4fps 像素扫描定位（时段 [[0.95, 2.5], [6.7, 10.12]]），分时 delogo 避免全片压画面，复用已合格 H3 源片仅重变速"
+      }
+    ]
+  }
+}

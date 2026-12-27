@@ -1,0 +1,78 @@
+{
+  "run_id": "20261227_093526_WIN-3080",
+  "machine": "WIN-3080",
+  "hostname": "武装直升机",
+  "platform": "Windows 11",
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "commit": "f10caa3",
+  "started_at": "2026-12-27T09:35:26",
+  "shots_path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒\\05_ComfyUI工作流\\shots.json",
+  "args": {
+    "i2v": true,
+    "only": null,
+    "force": false,
+    "retry": 2,
+    "timeout": 5400,
+    "asr_model": "small",
+    "asr_device": "cpu",
+    "vad": true
+  },
+  "shots": [
+    {
+      "id": "shot_01",
+      "attempt": 1,
+      "seed": 20262505,
+      "generation_sec": 324.587,
+      "prompt_id": "a27ffbb6-e97b-48ac-b17f-6c180bae9918",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.125
+    },
+    {
+      "id": "shot_02",
+      "attempt": 1,
+      "seed": 20262504,
+      "generation_sec": 309.645,
+      "prompt_id": "d9580937-3518-43c4-815c-5a3be68777cf",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.125
+    },
+    {
+      "id": "shot_03",
+      "attempt": 1,
+      "seed": 20262506,
+      "generation_sec": 309.62,
+      "prompt_id": "cf9843fb-b616-4549-9b5d-167ed663c23f",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.125
+    }
+  ],
+  "speedup": [
+    {
+      "id": "shot_01",
+      "fast": "fast_01.mp4",
+      "factor": 1.215,
+      "verdict": "pass",
+      "duration": 8.333
+    },
+    {
+      "id": "shot_02",
+      "fast": "fast_02.mp4",
+      "factor": 1.215,
+      "verdict": "pass",
+      "duration": 8.333
+    },
+    {
+      "id": "shot_03",
+      "fast": "fast_03.mp4",
+      "factor": 1.215,
+      "verdict": "pass",
+      "duration": 8.333
+    }
+  ],
+  "status": "success",
+  "finished_at": "2026-12-27T09:52:01",
+  "elapsed_sec": 995.0
+}

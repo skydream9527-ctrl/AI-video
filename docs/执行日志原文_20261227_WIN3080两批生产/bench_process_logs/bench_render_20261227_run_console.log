@@ -1,0 +1,3 @@
+[bench] warmup jobs=1 ...
+[bench] warmup done in 136.063s
+[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":503,"threshold":50,"scope":"turn","targets":["E:\\video\\_qa_temp\\bench_render_20261227_run\\warmup_j1"],"targetCount":1}

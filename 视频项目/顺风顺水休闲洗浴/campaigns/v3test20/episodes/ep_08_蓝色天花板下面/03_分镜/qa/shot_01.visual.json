@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_01",
+  "generation_key": "fdfa1cede3a8a916d2cc7472797e8cd0a1a524e06bde4c4fb4f6b8219ce02b2f",
+  "clip_sha": "4055e498cba1dc68969d9acedf9ce09a8a67c5b24807925e0a0b3525135b8dbd",
+  "fast_sha": "f117ffb7e049fc6863fe2e45fc55830a4a47f33e37d7d556dcd2e4b40681ce09",
+  "factor": 1.421053,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "实看本次新生成的_sheet.png（11:51后）：浴柜门缝单人特写，柜门编号牌清晰无自带字幕；镜柜面板未见多余人物倒影；speed=1.421053，原速与变速ASR通过（同音字券→劝，字幕按剧本原字），未做人耳试听",
+  "at": "2026-12-27T12:16:43"
+}

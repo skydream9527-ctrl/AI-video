@@ -1,0 +1,150 @@
+{
+  "schema": "ai-video-state/v1",
+  "episode_id": "ep_08_蓝色天花板下面",
+  "shots": {
+    "shot_01": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262801,
+            "input_sha": "98d32c673cd0c8f0e01487517ff8c20e8abca39faf2ff50795c512e1ccc1548f",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261227_114547_WIN-3080",
+            "boost": false,
+            "at": "2026-12-27T11:51:08",
+            "generation_key": "fdfa1cede3a8a916d2cc7472797e8cd0a1a524e06bde4c4fb4f6b8219ce02b2f"
+          }
+        ],
+        "generation_key": "fdfa1cede3a8a916d2cc7472797e8cd0a1a524e06bde4c4fb4f6b8219ce02b2f",
+        "selected_seed": 20262801,
+        "clip_sha": "4055e498cba1dc68969d9acedf9ce09a8a67c5b24807925e0a0b3525135b8dbd"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.421053,
+        "src_sha": "4055e498cba1dc68969d9acedf9ce09a8a67c5b24807925e0a0b3525135b8dbd",
+        "dst": "fast_01.mp4",
+        "asr": "pass",
+        "dst_sha": "f117ffb7e049fc6863fe2e45fc55830a4a47f33e37d7d556dcd2e4b40681ce09",
+        "at": "2026-12-27T12:07:08"
+      }
+    },
+    "shot_02": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262802,
+            "input_sha": "e05f31722b59b33fdd150f3ec3e0c5b3b8f1c8a6ff3a31c91158853138570b54",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261227_114547_WIN-3080",
+            "boost": false,
+            "at": "2026-12-27T11:56:26",
+            "generation_key": "b4af3941cf0aac959bf95b65e6b13ea36a81e853568a50bbe351050b8334c6ee"
+          }
+        ],
+        "generation_key": "b4af3941cf0aac959bf95b65e6b13ea36a81e853568a50bbe351050b8334c6ee",
+        "selected_seed": 20262802,
+        "clip_sha": "0e1852cfa47626fdf1628bbec6325fcab79230e8d6326a78038f9a2c6e3ad3a5"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.421053,
+        "src_sha": "0e1852cfa47626fdf1628bbec6325fcab79230e8d6326a78038f9a2c6e3ad3a5",
+        "dst": "fast_02.mp4",
+        "asr": "pass",
+        "dst_sha": "757dc4a993c98cd761871e311e0b1f01d688e58512777ad851b708f8bfef9c77",
+        "at": "2026-12-27T12:07:16"
+      }
+    },
+    "shot_03": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262803,
+            "input_sha": "8ba5b78655809a26e02ee0be55993589cdb9a474292f03617bb2b5de8dff13e5",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261227_114547_WIN-3080",
+            "boost": false,
+            "at": "2026-12-27T12:01:43",
+            "generation_key": "bd586fe6030796e32b41c11446d4de33ff0c8cdd2d0c608af46aab1e521ac55a"
+          }
+        ],
+        "generation_key": "bd586fe6030796e32b41c11446d4de33ff0c8cdd2d0c608af46aab1e521ac55a",
+        "selected_seed": 20262803,
+        "clip_sha": "f72c5a77781aa04295c2a0335c8e1bbd03f91f551d7748abb4123cdd9bb3bae1"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.421053,
+        "src_sha": "f72c5a77781aa04295c2a0335c8e1bbd03f91f551d7748abb4123cdd9bb3bae1",
+        "dst": "fast_03.mp4",
+        "asr": "pass",
+        "dst_sha": "09062fbf6fb76c988391c94eeb7bfea18755e78a23337bfc39d5d7907c4f925f",
+        "at": "2026-12-27T12:07:23"
+      }
+    },
+    "shot_04": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262804,
+            "input_sha": "36ad9b6d3816c2ee3976e9bcc077a77e1d2265869fedf9bc9cd6595a6c1a76e8",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261227_114547_WIN-3080",
+            "boost": false,
+            "at": "2026-12-27T12:07:01",
+            "generation_key": "11cd5c843d7741b0c810d6d8c1c7d3c486962da12892e3a41ccc359ecfde44bd"
+          }
+        ],
+        "generation_key": "11cd5c843d7741b0c810d6d8c1c7d3c486962da12892e3a41ccc359ecfde44bd",
+        "selected_seed": 20262804,
+        "clip_sha": "ffd1fed5992f63a9b44dd4880d9eeb6ee6de958cb19827c66aad5f7e76dc789f"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.421053,
+        "src_sha": "ffd1fed5992f63a9b44dd4880d9eeb6ee6de958cb19827c66aad5f7e76dc789f",
+        "dst": "fast_04.mp4",
+        "asr": "pass",
+        "dst_sha": "59dec3bf7fa6e9212e1e11d4a6aeb5752044623dcc3a2d96e94c176aa3205c2c",
+        "at": "2026-12-27T12:16:22",
+        "subtitle_mask": {
+          "x": 0.265,
+          "y": 0.662,
+          "w": 0.465,
+          "h": 0.118,
+          "spans": [
+            [
+              0.8,
+              2.8
+            ],
+            [
+              3.68,
+              5.58
+            ]
+          ],
+          "clip_sha": "ffd1fed5992f63a9b44dd4880d9eeb6ee6de958cb19827c66aad5f7e76dc789f",
+          "travel_px": [
+            [
+              0,
+              3
+            ],
+            [
+              -5,
+              -1
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "updated_at": "2026-12-27T12:16:22"
+}

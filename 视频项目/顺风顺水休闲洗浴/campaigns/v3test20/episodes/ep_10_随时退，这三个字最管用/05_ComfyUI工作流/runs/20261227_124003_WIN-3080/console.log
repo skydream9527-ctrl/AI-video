@@ -1,0 +1,33 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 第 1 次生成，seed 20263001
+[run] 已提交 prompt_id=35a8b098-d7e9-4e9f-885e-ee9ae4b7cd5f
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\04_切片视频\shot_01_00019_.mp4 (1469975 bytes)
+[run-project]   2.64–9.64  买之前,我先问一句,随时退,是这么退吗?
+[run-project] shot_02 第 1 次生成，seed 20263002
+[run] 已提交 prompt_id=cc95f9c4-709c-4dba-bdbe-115ceff09c21
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\04_切片视频\shot_02_00020_.mp4 (1695597 bytes)
+[run-project]   2.99–5.99  人占好,说的是退卷。
+[run-project]   5.99–10.46  先看团购页怎么写。
+[run-project] shot_03 第 1 次生成，seed 20263003
+[run] 已提交 prompt_id=0ecd73dd-7c02-41e5-b581-885559645b65
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\04_切片视频\shot_03_00013_.mp4 (1648225 bytes)
+[run-project]   0.46–9.56  那我忘了用呢，过期不怕,也得看条件。
+[run-project] shot_04 第 1 次生成，seed 20263004
+[run] 已提交 prompt_id=4e039373-dc83-4d28-8917-2299b151a590
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\04_切片视频\shot_04_00008_.mp4 (2084679 bytes)
+[run-project]   0.72–5.72  随时退 规则看明白了 这回能往前走了
+[speedup] shot_01.mp4 -> fast_01.mp4  factor=1.43617  1708112 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\04_切片视频\fast\fast_01.mp4
+[speedup] shot_02.mp4 -> fast_02.mp4  factor=1.43617  1938503 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\04_切片视频\fast\fast_02.mp4
+[speedup] shot_03.mp4 -> fast_03.mp4  factor=1.43617  1862737 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\04_切片视频\fast\fast_03.mp4
+[speedup] shot_04.mp4 -> fast_04.mp4  factor=1.43617  2289326 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\04_切片视频\fast\fast_04.mp4
+[run-project] 本次所选镜头原速和变速听写通过。剪辑前请逐镜复核画面并试听。
+先查看进度  python pipeline/aiv.py status "E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20"
+记录复核结果（填 pass 或 fail）  python pipeline/aiv.py review-shot "E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用" 镜号 结果 --note "复核依据"

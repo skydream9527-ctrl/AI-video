@@ -1,0 +1,201 @@
+{
+  "schema": "ai-video-timeline/v2",
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24
+  },
+  "duration": 29.968,
+  "assets": {
+    "fast_01.mp4": {
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_10_随时退，这三个字最管用\\04_切片视频\\fast\\fast_01.mp4",
+      "sha256": "24c10f199f27218b0fa798f4780a9437a1e465a6b618a6ede03fdf8b78a161e4"
+    },
+    "fast_02.mp4": {
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_10_随时退，这三个字最管用\\04_切片视频\\fast\\fast_02.mp4",
+      "sha256": "2de2b39fa591caaba71d0558bec8eb8c35dd5bb5aa3196fcbd1d346160e76b23"
+    },
+    "fast_03.mp4": {
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_10_随时退，这三个字最管用\\04_切片视频\\fast\\fast_03.mp4",
+      "sha256": "90aef91cf63eb6bc25b6ad11b14d2cd5928e22aa0319a55b16d6a73137259743"
+    },
+    "fast_04.mp4": {
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_10_随时退，这三个字最管用\\04_切片视频\\fast\\fast_04.mp4",
+      "sha256": "cd0ccb463b02d5605e96184131cd402d4e126096c97b9a76639e7102996b0485"
+    },
+    "门头尾卡_720x1280.jpg": {
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\门头尾卡_720x1280.jpg",
+      "sha256": "45daa52dcea718c8c492b00d531630e9d5a3a957a41b4566928087fe45110d95"
+    },
+    "BGM_剪映素材库_轻柔纯音乐.mp3": {
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\BGM_剪映素材库_轻柔纯音乐.mp3",
+      "sha256": "beab77e2ddd8bec4d771167f2bfdb2167ca976be099f81c994f699c15a1882e8"
+    }
+  },
+  "video_tracks": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 7.042,
+      "duration": 7.042,
+      "type": "video"
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 7.042,
+      "end": 14.084,
+      "duration": 7.042,
+      "type": "video"
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 14.084,
+      "end": 21.126,
+      "duration": 7.042,
+      "type": "video"
+    },
+    {
+      "id": "shot_04",
+      "file": "fast_04.mp4",
+      "start": 21.126,
+      "end": 28.168,
+      "duration": 7.042,
+      "type": "video"
+    },
+    {
+      "file": "门头尾卡_720x1280.jpg",
+      "start": 28.168,
+      "end": 29.968,
+      "dissolve": 0.3,
+      "subtitle": [
+        "随时退"
+      ],
+      "type": "still"
+    }
+  ],
+  "audio_tracks": [
+    {
+      "type": "original",
+      "gain_db": 0
+    },
+    {
+      "type": "music",
+      "start": 0,
+      "end": 29.968,
+      "volume_db": -26,
+      "fade_out": 0.4,
+      "file": "BGM_剪映素材库_轻柔纯音乐.mp3"
+    }
+  ],
+  "transitions": [
+    {
+      "time": 7.042,
+      "duration": 0.12
+    },
+    {
+      "time": 14.084,
+      "duration": 0.12
+    },
+    {
+      "time": 21.126,
+      "duration": 0.12
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 1.54,
+      "end": 4.2,
+      "lines": [
+        "买之前我",
+        "先问一句。"
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "start": 4.28,
+      "end": 6.94,
+      "lines": [
+        "随时退，",
+        "是这么退吗？"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 8.782,
+      "end": 11.286,
+      "lines": [
+        "人站好，",
+        "说的是退券。"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 11.365,
+      "end": 14.044,
+      "lines": [
+        "先看团购",
+        "页怎么写。"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 14.124,
+      "end": 16.86,
+      "lines": [
+        "那我忘了用呢？"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 16.94,
+      "end": 21.054,
+      "lines": [
+        "过期不怕，",
+        "也得看条件。"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 21.326,
+      "end": 23.511,
+      "lines": [
+        "随时退，",
+        "规则看明白了。"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 23.591,
+      "end": 25.326,
+      "lines": [
+        "这回能往前走了。"
+      ]
+    },
+    {
+      "lines": [
+        "随时退"
+      ],
+      "start": 28.168,
+      "end": 29.968,
+      "tail": true
+    }
+  ],
+  "style": {
+    "name": "product",
+    "font": 21,
+    "gain": -26,
+    "transition": 0.12,
+    "tail": 1.8,
+    "music": "轻电子节拍，95–110 BPM",
+    "rhythm": "细节展示与重点定格"
+  },
+  "export": {
+    "container": "mp4",
+    "video": "h264",
+    "audio": "aac"
+  }
+}

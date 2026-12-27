@@ -1,0 +1,95 @@
+{
+  "run_id": "20261227_112400_WIN-3080",
+  "machine": "WIN-3080",
+  "hostname": "武装直升机",
+  "platform": "Windows 11",
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "commit": "f10caa3",
+  "started_at": "2026-12-27T11:24:00",
+  "shots_path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_07_躺床上还能看山水\\05_ComfyUI工作流\\shots.json",
+  "args": {
+    "i2v": true,
+    "only": null,
+    "force": false,
+    "retry": 2,
+    "timeout": 5400,
+    "asr_model": "small",
+    "asr_device": "cpu",
+    "vad": true
+  },
+  "shots": [
+    {
+      "id": "shot_01",
+      "attempt": 1,
+      "seed": 20262701,
+      "generation_sec": 309.701,
+      "prompt_id": "0be37cfb-8e31-49f7-ba6b-8a694d2f7a5c",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.125
+    },
+    {
+      "id": "shot_02",
+      "attempt": 1,
+      "seed": 20262702,
+      "generation_sec": 309.583,
+      "prompt_id": "db39d58c-4de8-4fd2-8735-7051b739615a",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.125
+    },
+    {
+      "id": "shot_03",
+      "attempt": 1,
+      "seed": 20262703,
+      "generation_sec": 309.645,
+      "prompt_id": "dd6dda9b-dbd1-4f9b-957b-58db72ed493d",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.125
+    },
+    {
+      "id": "shot_04",
+      "attempt": 1,
+      "seed": 20262704,
+      "generation_sec": 309.711,
+      "prompt_id": "8124886f-cabf-46a7-a377-07725ed6661d",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.125
+    }
+  ],
+  "speedup": [
+    {
+      "id": "shot_01",
+      "fast": "fast_01.mp4",
+      "factor": 1.265625,
+      "verdict": "pass",
+      "duration": 8.0
+    },
+    {
+      "id": "shot_02",
+      "fast": "fast_02.mp4",
+      "factor": 1.265625,
+      "verdict": "pass",
+      "duration": 8.0
+    },
+    {
+      "id": "shot_03",
+      "fast": "fast_03.mp4",
+      "factor": 1.265625,
+      "verdict": "pass",
+      "duration": 8.0
+    },
+    {
+      "id": "shot_04",
+      "fast": "fast_04.mp4",
+      "factor": 1.265625,
+      "verdict": "pass",
+      "duration": 8.0
+    }
+  ],
+  "status": "success",
+  "finished_at": "2026-12-27T11:45:43",
+  "elapsed_sec": 1302.8
+}

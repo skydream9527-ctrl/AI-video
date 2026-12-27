@@ -1,8 +1,8 @@
 {
   "round": "final",
-  "video": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\06_剪映工程\\render\\final.mp4",
-  "video_sha": "518e6f0113a264f9befc80af28edc32950463c8aec3e03e790c2c5d76c3bf1c6",
-  "baseline": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\06_剪映工程\\render\\clean.mp4",
+  "video": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\06_剪映工程\\render\\final.mp4",
+  "video_sha": "b73dc0a5a01b330b7539e715b62a8bef8328b05ab409270077a0e52a8e33339f",
+  "baseline": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\06_剪映工程\\render\\clean.mp4",
   "verdict": "PASS",
   "info": {
     "width": 720,
@@ -25,12 +25,12 @@
     {
       "item": "cut@10.12s",
       "verdict": "OK",
-      "detail": "OK  {'baseline_luma': 108.3, 'min_near_cut': 90.5, 'ydif_peak': 22.9, 'elevated_frames': 2}"
+      "detail": "OK  {'baseline_luma': 108.9, 'min_near_cut': 91.0, 'ydif_peak': 23.2, 'elevated_frames': 2}"
     },
     {
       "item": "cut@20.25s",
       "verdict": "OK",
-      "detail": "OK  {'baseline_luma': 103.5, 'min_near_cut': 102.4, 'ydif_peak': 21.0, 'elevated_frames': 2}"
+      "detail": "OK  {'baseline_luma': 103.9, 'min_near_cut': 101.0, 'ydif_peak': 20.9, 'elevated_frames': 2}"
     },
     {
       "item": "tail",
@@ -43,39 +43,39 @@
       "detail": "导出片长 31.875 秒，企划 32 秒，偏差 -0.125 秒，参考范围 25～45 秒。请复核镜头数量、节奏档位及尾卡时长"
     },
     {
-      "item": "sub01@3.99s",
+      "item": "sub01@4.44s",
       "verdict": "OK",
-      "detail": "OK 字色像素=10140 行结构=[(940, 1014, 74)] 期望「七十分钟是罚站吗」 条带图 strip_01_t003.99.jpg"
+      "detail": "OK 字色像素=10117 行结构=[(940, 1014, 74)] 期望「七十分钟是罚站吗」 条带图 strip_01_t004.44.jpg"
     },
     {
-      "item": "sub02@7.72s",
+      "item": "sub02@7.68s",
       "verdict": "OK",
-      "detail": "OK 字色像素=8791 行结构=[(940, 1014, 74)] 期望「是躺着不许走」 条带图 strip_02_t007.72.jpg"
+      "detail": "OK 字色像素=8812 行结构=[(940, 1014, 74)] 期望「是躺着不许走」 条带图 strip_02_t007.68.jpg"
     },
     {
-      "item": "sub03@13.03s",
+      "item": "sub03@13.71s",
       "verdict": "OK",
-      "detail": "OK 字色像素=7182 行结构=[(944, 1013, 69)] 期望「原来不用等」 条带图 strip_03_t013.03.jpg"
+      "detail": "OK 字色像素=7213 行结构=[(944, 1013, 69)] 期望「原来不用等」 条带图 strip_03_t013.71.jpg"
     },
     {
-      "item": "sub04@17.75s",
+      "item": "sub04@18.32s",
       "verdict": "OK",
-      "detail": "OK 字色像素=7453 行结构=[(940, 1014, 74)] 期望「七十分钟够用」 条带图 strip_04_t017.75.jpg"
+      "detail": "OK 字色像素=7446 行结构=[(940, 1014, 74)] 期望「七十分钟够用」 条带图 strip_04_t018.32.jpg"
     },
     {
-      "item": "sub05@23.66s",
+      "item": "sub05@23.34s",
       "verdict": "OK",
-      "detail": "OK 字色像素=11248 行结构=[(940, 1014, 74)] 期望「两百多，泡得舒服」 条带图 strip_05_t023.66.jpg"
+      "detail": "OK 字色像素=11243 行结构=[(940, 1014, 74)] 期望「两百多，泡得舒服」 条带图 strip_05_t023.34.jpg"
     },
     {
-      "item": "sub06@27.34s",
+      "item": "sub06@26.58s",
       "verdict": "OK",
-      "detail": "OK 字色像素=7002 行结构=[(940, 1013, 73)] 期望「下班就能去」 条带图 strip_06_t027.34.jpg"
+      "detail": "OK 字色像素=7010 行结构=[(940, 1013, 73)] 期望「下班就能去」 条带图 strip_06_t026.58.jpg"
     },
     {
       "item": "tail_sub07@31.12s",
       "verdict": "OK",
-      "detail": "OK 字色像素=12597 行结构=[(939, 1012, 73), (1043, 1116, 73)] 期望「七十分钟云／舒意境SPA」 条带图 strip_07_t031.12.jpg"
+      "detail": "OK 字色像素=12581 行结构=[(939, 1012, 73), (1043, 1116, 73)] 期望「七十分钟云／舒意境SPA」 条带图 strip_07_t031.12.jpg"
     },
     {
       "item": "peak",

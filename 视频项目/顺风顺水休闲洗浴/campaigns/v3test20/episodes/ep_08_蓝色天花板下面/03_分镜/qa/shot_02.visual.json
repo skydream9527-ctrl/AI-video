@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_02",
+  "generation_key": "b4af3941cf0aac959bf95b65e6b13ea36a81e853568a50bbe351050b8334c6ee",
+  "clip_sha": "0e1852cfa47626fdf1628bbec6325fcab79230e8d6326a78038f9a2c6e3ad3a5",
+  "fast_sha": "757dc4a993c98cd761871e311e0b1f01d688e58512777ad851b708f8bfef9c77",
+  "factor": 1.421053,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "实看本次_sheet.png：干区双人对话构图稳定、人物朝向正确，画面无H3自带字幕（4fps扫描无检出）；speed=1.421053，原速与变速ASR通过（同音字只→指），未做人耳试听",
+  "at": "2026-12-27T12:16:44"
+}

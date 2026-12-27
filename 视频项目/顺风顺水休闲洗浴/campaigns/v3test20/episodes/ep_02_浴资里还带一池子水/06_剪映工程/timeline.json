@@ -8,27 +8,27 @@
   "duration": 33.0,
   "assets": {
     "fast_01.mp4": {
-      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_02_浴资里还带一池子水\\04_切片视频\\fast\\fast_01.mp4",
-      "sha256": "4f07dd2451fef0686d6ed753fb471e1c2a8e296b3efc0259887e575b87581ed8"
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_02_浴资里还带一池子水\\04_切片视频\\fast\\fast_01.mp4",
+      "sha256": "fbb84c47dbc0a633527cda7d8af47a752c0cf7271ac44f0505bf71f5fe655cfc"
     },
     "fast_02.mp4": {
-      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_02_浴资里还带一池子水\\04_切片视频\\fast\\fast_02.mp4",
-      "sha256": "62f8f86caf05880d860d2a8dfc237ec02542eae3e8a2f85b69885530541e78d9"
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_02_浴资里还带一池子水\\04_切片视频\\fast\\fast_02.mp4",
+      "sha256": "6c9189228f4995f51e38e858bff1cb6aa534dbe25ef4bda1650842583890ab4c"
     },
     "fast_03.mp4": {
-      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_02_浴资里还带一池子水\\04_切片视频\\fast\\fast_03.mp4",
-      "sha256": "6d00f590dcd43aeaa664a3ecc073c3f2bf97f159b6692566c7f01b818e2fe40f"
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_02_浴资里还带一池子水\\04_切片视频\\fast\\fast_03.mp4",
+      "sha256": "7c15d528740f17dc7dca7f92ffd00ce859b64067fd38d855a9c45f7d7b757596"
     },
     "fast_04.mp4": {
-      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_02_浴资里还带一池子水\\04_切片视频\\fast\\fast_04.mp4",
-      "sha256": "dcb2c84cd01ab25816252a0f04764d0657ad8af3d678ee5651e8f0fb55646b4b"
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_02_浴资里还带一池子水\\04_切片视频\\fast\\fast_04.mp4",
+      "sha256": "0fa2e876a58ed87b6f91f1b79ca3e191c4728f6be075cd685e10522ba8e01ef9"
     },
     "门头尾卡_720x1280.jpg": {
-      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\门头尾卡_720x1280.jpg",
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\门头尾卡_720x1280.jpg",
       "sha256": "45daa52dcea718c8c492b00d531630e9d5a3a957a41b4566928087fe45110d95"
     },
     "BGM_剪映素材库_轻柔纯音乐.mp3": {
-      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\BGM_剪映素材库_轻柔纯音乐.mp3",
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\BGM_剪映素材库_轻柔纯音乐.mp3",
       "sha256": "beab77e2ddd8bec4d771167f2bfdb2167ca976be099f81c994f699c15a1882e8"
     }
   },
@@ -108,15 +108,15 @@
     {
       "shot": "shot_01",
       "start": 0.2,
-      "end": 2.717,
+      "end": 2.764,
       "lines": [
         "老周，等一下！"
       ]
     },
     {
       "shot": "shot_01",
-      "start": 2.797,
-      "end": 7.2,
+      "start": 2.844,
+      "end": 7.33,
       "lines": [
         "泡这个池子",
         "另算钱吗？"
@@ -125,14 +125,14 @@
     {
       "shot": "shot_02",
       "start": 7.945,
-      "end": 10.105,
+      "end": 9.962,
       "lines": [
         "男士浴资含泡澡。"
       ]
     },
     {
       "shot": "shot_02",
-      "start": 10.185,
+      "start": 10.042,
       "end": 15.75,
       "lines": [
         "那我能泡",
@@ -142,15 +142,15 @@
     {
       "shot": "shot_03",
       "start": 18.96,
-      "end": 20.505,
+      "end": 20.351,
       "lines": [
         "多大一块？"
       ]
     },
     {
       "shot": "shot_03",
-      "start": 20.585,
-      "end": 23.625,
+      "start": 20.431,
+      "end": 23.36,
       "lines": [
         "你来泡澡还",
         "是量房啊？"
@@ -158,16 +158,16 @@
     },
     {
       "shot": "shot_04",
-      "start": 25.105,
-      "end": 27.765,
+      "start": 25.135,
+      "end": 26.785,
       "lines": [
         "我先去冲个澡！"
       ]
     },
     {
       "shot": "shot_04",
-      "start": 27.845,
-      "end": 30.505,
+      "start": 27.635,
+      "end": 30.035,
       "lines": [
         "不量尺寸啦？"
       ]

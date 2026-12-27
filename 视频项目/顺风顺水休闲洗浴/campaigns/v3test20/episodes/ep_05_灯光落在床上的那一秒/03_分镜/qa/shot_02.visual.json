@@ -2,11 +2,22 @@
   "schema": "ai-video-visual/v1",
   "shot": "shot_02",
   "generation_key": "2dde3f70a00701cd9006880365b9d350ffb7c04d4547e189d3241a955c122c86",
-  "clip_sha": "ca9f23cc4c8c1c531104ddbba8115ec5a59665561cd73944ad5c5b5bcfeaadff",
-  "fast_sha": "0814b1a734ab3aa2b920966c92ec09cc14d87fad0b46770bfae5378a2a4d4729",
+  "clip_sha": "5c8db9003c20b2aa61bfa9e0ef21ce4b6e4c8aa8cd9ff63aab8392db2369a4f0",
+  "fast_sha": "eff7e5027394ac93c526bab7a05a6f3ad8843e13fceea2a914e9cd7db3cbe0d8",
   "factor": 1.215,
-  "subtitle_mask": null,
+  "subtitle_mask": {
+    "x": 0.135,
+    "y": 0.708,
+    "w": 0.73,
+    "h": 0.115,
+    "spans": [
+      [
+        3.2,
+        5.3
+      ]
+    ]
+  },
   "verdict": "pass",
-  "note": "逐帧拼图对比首帧并完整试听原速10.125秒和变速8.33秒。原片约1.5–2.9秒左边阿星俯身扶枕说「这里不用说话」，变速约1.3–2.4秒，口型可见，右边老周静立。到片尾只有双人，银触角在阿星头上，灯面完整，未见悬空脸、碎片或文字，后段有铃音无复读。壁灯11点最大平均差2.5。",
-  "at": "2026-12-24T21:22:14"
+  "note": "实看抽帧及修补后fast_02全清帧：阿星趴床枕头动作自然、背景技师站姿正常；3.2-5.3s自带中文+英文乱码两行字已局部修补，修补后无残字、手与枕头完好；变速ASR pass（同音字这里→车里已标注）。",
+  "at": "2026-12-27T09:54:55"
 }

@@ -1,0 +1,37 @@
+{
+  "round": "r02",
+  "title": "字号校准",
+  "mode": "followup",
+  "name": "顺风顺水休闲洗浴 · ep_05 灯光落在床上的那一秒",
+  "prompt_file": "r02_字号校准.md",
+  "attachments": [],
+  "export_title": "ep_05_灯光落在床上的那一秒_r02",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 26.999,
+    "transitions": [
+      8.333,
+      16.666
+    ],
+    "tail": {
+      "start": 24.999,
+      "end": 26.999
+    },
+    "subtitles": [
+      {
+        "start": 0.46,
+        "end": 1.59,
+        "text": "先躺一会儿"
+      },
+      {
+        "start": 9.563,
+        "end": 11.053,
+        "text": "这里不用说话"
+      }
+    ],
+    "tail_subtitle": null,
+    "bgm": false
+  }
+}

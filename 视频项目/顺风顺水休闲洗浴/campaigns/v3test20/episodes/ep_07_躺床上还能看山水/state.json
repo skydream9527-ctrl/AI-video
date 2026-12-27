@@ -1,0 +1,139 @@
+{
+  "schema": "ai-video-state/v1",
+  "episode_id": "ep_07_躺床上还能看山水",
+  "shots": {
+    "shot_01": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262701,
+            "input_sha": "60cc8b8cd110c4189681105fa3ebb051200a34ab6ad20b09af17847cc7a4aa5e",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261227_112400_WIN-3080",
+            "boost": false,
+            "at": "2026-12-27T11:29:25",
+            "generation_key": "41316b54ea09eca96c2dbe7415f03220937c91ef7cc78fb0a065008351d1714f"
+          }
+        ],
+        "generation_key": "41316b54ea09eca96c2dbe7415f03220937c91ef7cc78fb0a065008351d1714f",
+        "selected_seed": 20262701,
+        "clip_sha": "7724813862aedc0546b20083e6a6a811be52fee819e49c9d0ffc10ba767ed039"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.265625,
+        "src_sha": "7724813862aedc0546b20083e6a6a811be52fee819e49c9d0ffc10ba767ed039",
+        "dst": "fast_01.mp4",
+        "asr": "pass",
+        "dst_sha": "8cf99f0cdab6063b8e9496cc84bd12419becf396ec1cfdb9a6ac4f6f7efc1f07",
+        "at": "2026-12-27T11:45:23"
+      }
+    },
+    "shot_02": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262702,
+            "input_sha": "18f6249148f0abcd1449e23faadc1379122e7871969bccdeba3c7028dda3ac05",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261227_112400_WIN-3080",
+            "boost": false,
+            "at": "2026-12-27T11:34:42",
+            "generation_key": "b8a7f168e54c54560a5c7f7ec91795ff09cde81e674d2c30a36bac78d6901582"
+          }
+        ],
+        "generation_key": "b8a7f168e54c54560a5c7f7ec91795ff09cde81e674d2c30a36bac78d6901582",
+        "selected_seed": 20262702,
+        "clip_sha": "8ae455d348940b223105bafd8d21113ec3497462165937125aafa842c94266e7"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.265625,
+        "src_sha": "8ae455d348940b223105bafd8d21113ec3497462165937125aafa842c94266e7",
+        "dst": "fast_02.mp4",
+        "asr": "pass",
+        "dst_sha": "30123af58d51161863176f44c1f1f62a38c8eefbced442ace510256e63729647",
+        "at": "2026-12-27T11:51:27",
+        "subtitle_mask": {
+          "x": 0.245,
+          "y": 0.728,
+          "w": 0.5,
+          "h": 0.065,
+          "spans": [
+            [
+              2.1,
+              4.4
+            ],
+            [
+              6.2,
+              8.2
+            ]
+          ]
+        }
+      }
+    },
+    "shot_03": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262703,
+            "input_sha": "fb888b27f9026dd2579f7a55e0d109fc36f6fdbc5ff2b93a097472f162d0faa6",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261227_112400_WIN-3080",
+            "boost": false,
+            "at": "2026-12-27T11:39:57",
+            "generation_key": "7d03765b00d4538a49bc4fa3b9aaf75c3f60d49fbae84b3226b21f052c7f9a60"
+          }
+        ],
+        "generation_key": "7d03765b00d4538a49bc4fa3b9aaf75c3f60d49fbae84b3226b21f052c7f9a60",
+        "selected_seed": 20262703,
+        "clip_sha": "8a02ebfa63cc1d39ca25d1cb1a70d36bd5d5a7fcfe6f85be08ccf5586374dd92"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.265625,
+        "src_sha": "8a02ebfa63cc1d39ca25d1cb1a70d36bd5d5a7fcfe6f85be08ccf5586374dd92",
+        "dst": "fast_03.mp4",
+        "asr": "pass",
+        "dst_sha": "0fba05f04ceb5fb11d2ab609299e168f4ea5b3f406c45e224bdfc3518b22e566",
+        "at": "2026-12-27T11:45:36"
+      }
+    },
+    "shot_04": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262704,
+            "input_sha": "bf27b926efe3d2e55f6816c3ac5899d1ed9a69144fa782aceacdf1dad872de48",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261227_112400_WIN-3080",
+            "boost": false,
+            "at": "2026-12-27T11:45:15",
+            "generation_key": "b1462599537ba32fcbd266e2870d20c020697a4ab64f69163cca4d136d1ccc01"
+          }
+        ],
+        "generation_key": "b1462599537ba32fcbd266e2870d20c020697a4ab64f69163cca4d136d1ccc01",
+        "selected_seed": 20262704,
+        "clip_sha": "2766d06f11112057d31a42dfcff4efbf37f51d8d31cbc7964362e8a5ccdad81d"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.265625,
+        "src_sha": "2766d06f11112057d31a42dfcff4efbf37f51d8d31cbc7964362e8a5ccdad81d",
+        "dst": "fast_04.mp4",
+        "asr": "pass",
+        "dst_sha": "5c8f10ebbf7627103313e6ea3b853d70002fa3aeccebba8f00172c78e348f852",
+        "at": "2026-12-27T11:45:43"
+      }
+    }
+  },
+  "updated_at": "2026-12-27T11:51:27"
+}

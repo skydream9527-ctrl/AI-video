@@ -1,0 +1,41 @@
+{
+  "run_id": "20261227_121028_WIN-3080",
+  "machine": "WIN-3080",
+  "hostname": "武装直升机",
+  "platform": "Windows 11",
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "commit": "f10caa3",
+  "started_at": "2026-12-27T12:10:28",
+  "shots_path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_08_蓝色天花板下面\\05_ComfyUI工作流\\shots.json",
+  "args": {
+    "i2v": true,
+    "only": [
+      "shot_04"
+    ],
+    "force": false,
+    "retry": 2,
+    "timeout": 5400,
+    "asr_model": "small",
+    "asr_device": "cpu",
+    "vad": true
+  },
+  "shots": [
+    {
+      "id": "shot_04",
+      "skipped": true,
+      "note": "原速听写已通过，复用源片"
+    }
+  ],
+  "speedup": [
+    {
+      "id": "shot_04",
+      "fast": "fast_04.mp4",
+      "factor": 1.421053,
+      "verdict": "pass",
+      "duration": 7.125
+    }
+  ],
+  "status": "success",
+  "finished_at": "2026-12-27T12:10:41",
+  "elapsed_sec": 13.5
+}

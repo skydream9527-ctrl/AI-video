@@ -2,11 +2,11 @@
   "schema": "ai-video-visual/v1",
   "shot": "shot_03",
   "generation_key": "96339f8c2761819d0241fc4c48e685e2b2308912a4f86c35442633890ca0034b",
-  "clip_sha": "4622360fd251d7b236a12af60ab383703d36d7ac5c9deb770e120f8b0647e15a",
-  "fast_sha": "6d00f590dcd43aeaa664a3ecc073c3f2bf97f159b6692566c7f01b818e2fe40f",
+  "clip_sha": "2f3393cb478bb36b920f81b4211cca79f36434df624ca3c77703d19e0901a6e2",
+  "fast_sha": "7c15d528740f17dc7dca7f92ffd00ce859b64067fd38d855a9c45f7d7b757596",
   "factor": 1.285714,
   "subtitle_mask": null,
   "verdict": "pass",
-  "note": "qa拼图11格：老周单人反打视线向左、先板脸后嘴角上扬与反问节奏一致、无第三人/画内字幕；原速变速听写通过",
-  "at": "2026-12-26T14:27:33"
+  "note": "实看抽帧图：老周灰色浴袍发际线一致、近景表情与口型自然，公共浴池背景有其他浴客属正常场景不构成角色复制；无自带文字，原速与变速ASR pass。",
+  "at": "2026-12-27T10:22:52"
 }

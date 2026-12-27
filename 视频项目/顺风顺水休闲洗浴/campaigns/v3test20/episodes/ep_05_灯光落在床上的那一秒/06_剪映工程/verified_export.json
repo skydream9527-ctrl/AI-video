@@ -17,8 +17,8 @@
     "message": "导出片长 27 秒，企划 27 秒，偏差 +0 秒，参考范围 25～45 秒",
     "status": "ok"
   },
-  "video_sha": "875b372c8d2ec49b0e9828c6c004fb929960b4f6f55fb47c49ced3f3f5374ad1",
-  "inputs": "adcbd139d09f86971b391c7b4634a59615e2c22fde19049a455602224e9951f8",
-  "check": "2d6a6a2735b95ebde8835167d3f6ba53b6b4ce0fa804ab9651d91299f3c300e5",
+  "video_sha": "474fc93495ce0d41825cc9948812e1c1669454bc795c8ecedceb303c36472bea",
+  "inputs": "690d61cfe01ac3747a0211b5a7047f49675ee6bcddf236b93b27dfd5d3c56d35",
+  "check": "f9f5c8d80ece6187e2b27c4c745898cac3b0a997bc2609c92e0dbc09444a7a38",
   "warnings": []
 }

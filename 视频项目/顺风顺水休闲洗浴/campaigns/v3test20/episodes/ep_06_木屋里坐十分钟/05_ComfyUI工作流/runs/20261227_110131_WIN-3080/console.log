@@ -1,0 +1,23 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 第 1 次生成，seed 20262601
+[run] 已提交 prompt_id=44585e75-c414-460e-9d72-28a1ec5564c2
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_06_木屋里坐十分钟\04_切片视频\shot_01_00015_.mp4 (3739991 bytes)
+[run-project] shot_02 第 1 次生成，seed 20262602
+[run] 已提交 prompt_id=46fbb11e-2f91-4afe-a743-32d3cbb17636
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_06_木屋里坐十分钟\04_切片视频\shot_02_00016_.mp4 (1236969 bytes)
+[run-project]   1.10–9.88  十分钟还掐表啊 坐一会儿 别硬撑
+[run-project] shot_03 第 1 次生成，seed 20262603
+[run] 已提交 prompt_id=dbc807e3-83a2-478b-ade9-26bf5762e54c
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_06_木屋里坐十分钟\04_切片视频\shot_03_00009_.mp4 (4021937 bytes)
+[speedup] shot_01.mp4 -> fast_01.mp4  factor=1.265625  4357184 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_06_木屋里坐十分钟\04_切片视频\fast\fast_01.mp4
+[speedup] shot_02.mp4 -> fast_02.mp4  factor=1.265625  1609813 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_06_木屋里坐十分钟\04_切片视频\fast\fast_02.mp4
+[speedup] shot_03.mp4 -> fast_03.mp4  factor=1.265625  4551033 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_06_木屋里坐十分钟\04_切片视频\fast\fast_03.mp4
+[run-project] 本次所选镜头原速和变速听写通过。剪辑前请逐镜复核画面并试听。
+先查看进度  python pipeline/aiv.py status "E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20"
+记录复核结果（填 pass 或 fail）  python pipeline/aiv.py review-shot "E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_06_木屋里坐十分钟" 镜号 结果 --note "复核依据"

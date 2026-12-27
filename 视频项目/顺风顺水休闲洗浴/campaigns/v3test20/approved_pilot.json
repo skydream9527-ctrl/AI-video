@@ -1,8 +1,8 @@
 {
   "gate": "pilot",
-  "at": "2026-12-24T21:40:20",
-  "note": "用户在本次会话明确选择「接受当前两版，生成本地交付包并确认试片」。对应 ep_01 518e6f0113a2（含已说明的接话口型偏差）及 ep_05 875b372c8d2e，均已本地交付并验证。未授权对外发布。",
-  "digest": "10e906d46dc257d771346379847a51fb066e4197b5f07e4784b3f831c5b2436a",
+  "at": "2026-12-27T09:58:30",
+  "note": "2026-12-27 用户在会话中明确授权：因 4090D 离线、原试片媒体缺失且要求在本机 WIN-3080 继续跑，授权在本机重做试片 ep_01/ep_05 并重新交付、重签 pilot 审批（推翻原提示词不重签限制仅此一次）。原 approved_pilot.json、原 delivery.json、原 state.json 已完整哈希校验备份至 E:/video/_sync/_local_backup_20261227/pilot_redo_win3080/。新试片为本次实际重出并经 Agent 实看抽帧与条带、核对 ASR 与卖点后 PASS 交付的版本：ep_01 31.875s / ep_05 27.000s，沿用原 brief.json 与 campaign_plan.json（未改动）。",
+  "digest": "2a40ed78f1839ab91734bcd6f411fa620026c62839be5d54b18aad2335086222",
   "settings": {
     "schema": "ai-video-brief/v1",
     "target_count": 20,

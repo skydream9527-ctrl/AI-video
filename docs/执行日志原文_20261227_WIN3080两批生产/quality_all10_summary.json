@@ -1,0 +1,1978 @@
+[
+  {
+    "tag": "ep_01",
+    "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\07_交付\\成片.mp4",
+    "probe": {
+      "duration": 31.88,
+      "bitrate_kbps": 2854,
+      "vcodec": "h264",
+      "width": 720,
+      "height": 1280,
+      "fps": 24.0,
+      "acodec": "aac",
+      "sample_rate": 48000,
+      "channels": "stereo"
+    },
+    "loudness": {
+      "integrated_lufs": -11.6,
+      "lra_lu": 9.8,
+      "true_peak_dbfs": -2.8
+    },
+    "silences_-40dB_0.35s": [
+      [
+        0.0,
+        1.13
+      ],
+      [
+        1.65,
+        2.09
+      ],
+      [
+        8.61,
+        8.98
+      ],
+      [
+        10.35,
+        10.73
+      ],
+      [
+        11.69,
+        12.06
+      ],
+      [
+        13.67,
+        14.7
+      ],
+      [
+        14.72,
+        15.09
+      ],
+      [
+        15.63,
+        16.41
+      ],
+      [
+        16.44,
+        16.82
+      ],
+      [
+        19.12,
+        19.92
+      ],
+      [
+        20.38,
+        21.66
+      ],
+      [
+        25.4,
+        26.23
+      ],
+      [
+        26.29,
+        26.83
+      ],
+      [
+        27.82,
+        28.94
+      ]
+    ],
+    "framediff": {
+      "frames": 383,
+      "cuts": [
+        10.17,
+        20.25,
+        20.33,
+        30.33,
+        30.42,
+        30.5
+      ],
+      "motion_mean": 4.7,
+      "motion_median": 3.45,
+      "motion_p95": 10.62,
+      "motion_first3s": 4.39,
+      "motion_per_sec": [
+        2.04,
+        4.26,
+        6.87,
+        8.89,
+        8.4,
+        5.91,
+        3.54,
+        2.73,
+        2.2,
+        1.81,
+        6.59,
+        5.35,
+        9.93,
+        9.77,
+        9.83,
+        7.46,
+        3.05,
+        2.33,
+        1.74,
+        1.48,
+        6.7,
+        5.28,
+        6.22,
+        7.42,
+        5.96,
+        2.66,
+        1.82,
+        1.05,
+        1.11,
+        1.09,
+        6.09,
+        0.01
+      ]
+    },
+    "asr_segments": [
+      {
+        "start": 1.76,
+        "end": 5.68,
+        "text": "七十分钟是伐战吗?",
+        "no_speech_prob": 0.149,
+        "avg_logprob": -0.228
+      },
+      {
+        "start": 6.46,
+        "end": 8.58,
+        "text": "是躺着不许走。",
+        "no_speech_prob": 0.149,
+        "avg_logprob": -0.228
+      },
+      {
+        "start": 11.2,
+        "end": 13.6,
+        "text": "原来不用等。",
+        "no_speech_prob": 0.149,
+        "avg_logprob": -0.228
+      },
+      {
+        "start": 16.48,
+        "end": 19.06,
+        "text": "七十分钟够用。",
+        "no_speech_prob": 0.149,
+        "avg_logprob": -0.228
+      },
+      {
+        "start": 21.64,
+        "end": 25.2,
+        "text": "两百多泡的舒服。",
+        "no_speech_prob": 0.149,
+        "avg_logprob": -0.228
+      },
+      {
+        "start": 26.52,
+        "end": 27.7,
+        "text": "下班就能去。",
+        "no_speech_prob": 0.149,
+        "avg_logprob": -0.228
+      },
+      {
+        "start": 27.7,
+        "end": 27.78,
+        "text": "七十分钟就能去。",
+        "no_speech_prob": 0.42,
+        "avg_logprob": -0.948
+      }
+    ],
+    "speech": {
+      "text": "七十分钟是伐战吗?是躺着不许走。原来不用等。七十分钟够用。两百多泡的舒服。下班就能去。七十分钟就能去。",
+      "chars": 44,
+      "chars_per_sec_total": 1.38,
+      "chars_per_sec_speech": 2.78,
+      "speech_time": 15.84,
+      "speech_coverage": 0.497,
+      "first_speech_start": 1.76,
+      "n_segments": 7,
+      "gaps": [
+        0.78,
+        2.62,
+        2.88,
+        2.58,
+        1.32,
+        0.0
+      ],
+      "max_gap": 2.88
+    },
+    "audio_levels": {
+      "speech_rms_db": -26.3,
+      "nonspeech_rms_db": -55.7,
+      "overall_rms_db": -41.2,
+      "first3s_rms_db": -52.1,
+      "p10_db": -60.5,
+      "p90_db": -11.3
+    },
+    "frames": {
+      "sheet": "E:\\video\\_qa_temp\\quality_batch1\\analyze_out\\frames\\ep_01_sheet.jpg",
+      "hook": "E:\\video\\_qa_temp\\quality_batch1\\analyze_out\\frames\\ep_01_hook.jpg"
+    },
+    "final_verify_verdict": "PASS",
+    "final_verify_warns": [
+      {
+        "item": "企划时长",
+        "verdict": "WARN",
+        "detail": "导出片长 31.875 秒，企划 32 秒，偏差 -0.125 秒，参考范围 25～45 秒。请复核镜头数量、节奏档位及尾卡时长"
+      }
+    ],
+    "peak_db_from_verify": "峰值 -2.9dB（上限 -1.5dB）",
+    "bgm_from_verify": "尾卡区间平均音量 -44.4dB，源音乐目标 -44.0±2.0dB；是否好听需人工听",
+    "extra": {
+      "srt_lines": 7,
+      "srt_overlap_count": 0,
+      "srt_first_start": 2.86,
+      "srt_last_end": 31.875,
+      "first_selling_point_sub_start": 2.86,
+      "mean_shot_dur_from_timeline": null,
+      "n_body_clips": null,
+      "tail_duration": null
+    },
+    "analysis_wall_sec": 6.3
+  },
+  {
+    "tag": "ep_02",
+    "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_02_浴资里还带一池子水\\07_交付\\成片.mp4",
+    "probe": {
+      "duration": 33.0,
+      "bitrate_kbps": 3254,
+      "vcodec": "h264",
+      "width": 720,
+      "height": 1280,
+      "fps": 24.0,
+      "acodec": "aac",
+      "sample_rate": 48000,
+      "channels": "stereo"
+    },
+    "loudness": {
+      "integrated_lufs": -11.3,
+      "lra_lu": 7.9,
+      "true_peak_dbfs": -2.8
+    },
+    "silences_-40dB_0.35s": [
+      [
+        2.95,
+        3.51
+      ],
+      [
+        7.85,
+        8.5
+      ],
+      [
+        10.73,
+        11.2
+      ],
+      [
+        11.2,
+        11.62
+      ],
+      [
+        11.62,
+        12.06
+      ],
+      [
+        12.12,
+        12.54
+      ],
+      [
+        12.54,
+        12.93
+      ],
+      [
+        13.35,
+        13.73
+      ],
+      [
+        17.62,
+        18.15
+      ],
+      [
+        20.38,
+        20.94
+      ],
+      [
+        24.98,
+        25.35
+      ],
+      [
+        26.72,
+        27.13
+      ],
+      [
+        27.16,
+        27.62
+      ],
+      [
+        27.64,
+        28.23
+      ]
+    ],
+    "framediff": {
+      "frames": 396,
+      "cuts": [
+        7.92,
+        23.67,
+        31.5,
+        31.58,
+        31.67
+      ],
+      "motion_mean": 2.4,
+      "motion_median": 0.85,
+      "motion_p95": 9.63,
+      "motion_first3s": 8.36,
+      "motion_per_sec": [
+        3.44,
+        18.25,
+        3.38,
+        2.73,
+        2.48,
+        1.85,
+        1.01,
+        4.96,
+        0.73,
+        0.61,
+        0.65,
+        0.65,
+        0.61,
+        0.59,
+        0.54,
+        2.14,
+        4.54,
+        5.91,
+        4.92,
+        1.48,
+        1.56,
+        2.25,
+        1.24,
+        4.19,
+        0.79,
+        0.67,
+        0.51,
+        0.35,
+        0.45,
+        0.45,
+        0.46,
+        4.43,
+        0.01
+      ]
+    },
+    "asr_segments": [
+      {
+        "start": 0.44,
+        "end": 9.7,
+        "text": "老周 等一下 泡这个池子 另算钱吗 男士预资含泡澡",
+        "no_speech_prob": 0.075,
+        "avg_logprob": -0.346
+      },
+      {
+        "start": 13.44,
+        "end": 22.96,
+        "text": "那我能泡多大一块 多大一块 你来泡澡还是凉房啊",
+        "no_speech_prob": 0.075,
+        "avg_logprob": -0.346
+      },
+      {
+        "start": 25.4,
+        "end": 29.38,
+        "text": "我先去冲个澡 不量尺寸啦",
+        "no_speech_prob": 0.075,
+        "avg_logprob": -0.346
+      }
+    ],
+    "speech": {
+      "text": "老周 等一下 泡这个池子 另算钱吗 男士预资含泡澡那我能泡多大一块 多大一块 你来泡澡还是凉房啊我先去冲个澡 不量尺寸啦",
+      "chars": 53,
+      "chars_per_sec_total": 1.61,
+      "chars_per_sec_speech": 2.33,
+      "speech_time": 22.76,
+      "speech_coverage": 0.69,
+      "first_speech_start": 0.44,
+      "n_segments": 3,
+      "gaps": [
+        3.74,
+        2.44
+      ],
+      "max_gap": 3.74
+    },
+    "audio_levels": {
+      "speech_rms_db": -33.6,
+      "nonspeech_rms_db": -49.3,
+      "overall_rms_db": -38.5,
+      "first3s_rms_db": -27.5,
+      "p10_db": -57.6,
+      "p90_db": -11.6
+    },
+    "frames": {
+      "sheet": "E:\\video\\_qa_temp\\quality_batch1\\analyze_out\\frames\\ep_02_sheet.jpg",
+      "hook": "E:\\video\\_qa_temp\\quality_batch1\\analyze_out\\frames\\ep_02_hook.jpg"
+    },
+    "final_verify_verdict": "PASS",
+    "final_verify_warns": [
+      {
+        "item": "cut@15.75s",
+        "verdict": "WARN",
+        "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 116.7, 'min_near_cut': 114.7, 'ydif_peak': 7.5, 'elevated_frames': 2}"
+      }
+    ],
+    "peak_db_from_verify": "峰值 -2.8dB（上限 -1.5dB）",
+    "bgm_from_verify": "尾卡区间平均音量 -44.6dB，源音乐目标 -44.0±2.0dB；是否好听需人工听",
+    "extra": {
+      "srt_lines": 9,
+      "srt_overlap_count": 0,
+      "srt_first_start": 0.2,
+      "srt_last_end": 33.0,
+      "first_selling_point_sub_start": 2.844,
+      "mean_shot_dur_from_timeline": null,
+      "n_body_clips": null,
+      "tail_duration": null
+    },
+    "analysis_wall_sec": 5.1
+  },
+  {
+    "tag": "ep_03",
+    "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\07_交付\\成片.mp4",
+    "probe": {
+      "duration": 31.04,
+      "bitrate_kbps": 2220,
+      "vcodec": "h264",
+      "width": 720,
+      "height": 1280,
+      "fps": 24.0,
+      "acodec": "aac",
+      "sample_rate": 48000,
+      "channels": "stereo"
+    },
+    "loudness": {
+      "integrated_lufs": -11.1,
+      "lra_lu": 7.3,
+      "true_peak_dbfs": -2.8
+    },
+    "silences_-40dB_0.35s": [
+      [
+        0.0,
+        1.62
+      ],
+      [
+        1.74,
+        2.1
+      ],
+      [
+        2.12,
+        3.51
+      ],
+      [
+        3.52,
+        3.95
+      ],
+      [
+        4.0,
+        4.41
+      ],
+      [
+        4.43,
+        4.9
+      ],
+      [
+        4.9,
+        5.38
+      ],
+      [
+        6.87,
+        8.58
+      ],
+      [
+        11.7,
+        12.06
+      ],
+      [
+        13.36,
+        14.22
+      ],
+      [
+        14.23,
+        14.69
+      ],
+      [
+        16.01,
+        16.41
+      ],
+      [
+        17.77,
+        18.16
+      ],
+      [
+        18.23,
+        18.6
+      ],
+      [
+        18.62,
+        19.05
+      ],
+      [
+        19.5,
+        19.92
+      ],
+      [
+        25.43,
+        26.05
+      ],
+      [
+        27.15,
+        27.62
+      ]
+    ],
+    "framediff": {
+      "frames": 373,
+      "cuts": [
+        9.75,
+        9.83,
+        19.5,
+        19.58,
+        29.25,
+        29.33,
+        29.42
+      ],
+      "motion_mean": 2.83,
+      "motion_median": 2.26,
+      "motion_p95": 7.31,
+      "motion_first3s": 3.6,
+      "motion_per_sec": [
+        2.35,
+        3.76,
+        4.71,
+        5.96,
+        6.53,
+        7.34,
+        5.32,
+        3.16,
+        1.72,
+        6.36,
+        4.12,
+        3.73,
+        3.11,
+        3.13,
+        3.16,
+        2.76,
+        3.6,
+        1.99,
+        1.52,
+        5.82,
+        0.2,
+        0.2,
+        0.16,
+        0.29,
+        0.25,
+        0.35,
+        0.22,
+        0.21,
+        0.21,
+        5.5,
+        0.01
+      ]
+    },
+    "asr_segments": [
+      {
+        "start": 10.16,
+        "end": 21.76,
+        "text": "这手法练过吧,我还有俩问题,一人一床一计师。",
+        "no_speech_prob": 0.013,
+        "avg_logprob": -0.473
+      },
+      {
+        "start": 25.32,
+        "end": 28.6,
+        "text": "哎,那俩问题呢?",
+        "no_speech_prob": 0.043,
+        "avg_logprob": -0.827
+      }
+    ],
+    "speech": {
+      "text": "这手法练过吧,我还有俩问题,一人一床一计师。哎,那俩问题呢?",
+      "chars": 25,
+      "chars_per_sec_total": 0.81,
+      "chars_per_sec_speech": 1.68,
+      "speech_time": 14.88,
+      "speech_coverage": 0.479,
+      "first_speech_start": 10.16,
+      "n_segments": 2,
+      "gaps": [
+        3.56
+      ],
+      "max_gap": 3.56
+    },
+    "audio_levels": {
+      "speech_rms_db": -38.4,
+      "nonspeech_rms_db": -52.7,
+      "overall_rms_db": -45.8,
+      "first3s_rms_db": -56.1,
+      "p10_db": -57.9,
+      "p90_db": -14.1
+    },
+    "frames": {
+      "sheet": "E:\\video\\_qa_temp\\quality_batch1\\analyze_out\\frames\\ep_03_sheet.jpg",
+      "hook": "E:\\video\\_qa_temp\\quality_batch1\\analyze_out\\frames\\ep_03_hook.jpg"
+    },
+    "final_verify_verdict": "PASS",
+    "final_verify_warns": [],
+    "peak_db_from_verify": "峰值 -2.8dB（上限 -1.5dB）",
+    "bgm_from_verify": "尾卡区间平均音量 -44.4dB，源音乐目标 -44.0±2.0dB；是否好听需人工听",
+    "extra": {
+      "srt_lines": 5,
+      "srt_overlap_count": 0,
+      "srt_first_start": 10.11,
+      "srt_last_end": 31.05,
+      "first_selling_point_sub_start": 10.11,
+      "mean_shot_dur_from_timeline": null,
+      "n_body_clips": null,
+      "tail_duration": null
+    },
+    "analysis_wall_sec": 4.2
+  },
+  {
+    "tag": "ep_04",
+    "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_04_这池子蓝得不像话\\07_交付\\成片.mp4",
+    "probe": {
+      "duration": 30.0,
+      "bitrate_kbps": 2738,
+      "vcodec": "h264",
+      "width": 720,
+      "height": 1280,
+      "fps": 24.0,
+      "acodec": "aac",
+      "sample_rate": 48000,
+      "channels": "stereo"
+    },
+    "loudness": {
+      "integrated_lufs": -11.4,
+      "lra_lu": 9.5,
+      "true_peak_dbfs": -2.9
+    },
+    "silences_-40dB_0.35s": [
+      [
+        0.18,
+        1.14
+      ],
+      [
+        2.68,
+        3.51
+      ],
+      [
+        3.53,
+        3.95
+      ],
+      [
+        4.02,
+        4.41
+      ],
+      [
+        4.44,
+        4.89
+      ],
+      [
+        7.87,
+        8.56
+      ],
+      [
+        13.38,
+        14.21
+      ],
+      [
+        17.74,
+        18.16
+      ],
+      [
+        18.64,
+        19.04
+      ],
+      [
+        25.49,
+        26.23
+      ],
+      [
+        26.74,
+        27.13
+      ],
+      [
+        27.19,
+        27.61
+      ],
+      [
+        27.66,
+        28.94
+      ]
+    ],
+    "framediff": {
+      "frames": 360,
+      "cuts": [
+        9.5,
+        9.58,
+        19.0,
+        19.08,
+        28.5,
+        28.58,
+        28.67
+      ],
+      "motion_mean": 1.12,
+      "motion_median": 0.76,
+      "motion_p95": 2.03,
+      "motion_first3s": 1.01,
+      "motion_per_sec": [
+        1.18,
+        0.87,
+        0.97,
+        0.77,
+        0.82,
+        0.62,
+        0.71,
+        0.77,
+        0.78,
+        2.66,
+        1.54,
+        1.24,
+        1.0,
+        1.54,
+        1.79,
+        1.75,
+        1.12,
+        1.03,
+        3.06,
+        2.22,
+        0.25,
+        0.24,
+        0.29,
+        0.22,
+        0.18,
+        0.22,
+        0.2,
+        0.31,
+        5.01,
+        0.01
+      ]
+    },
+    "asr_segments": [
+      {
+        "start": 0.74,
+        "end": 2.42,
+        "text": "你们把天搬进来了?",
+        "no_speech_prob": 0.019,
+        "avg_logprob": -0.378
+      },
+      {
+        "start": 4.82,
+        "end": 6.94,
+        "text": "看仔细,蓝马赛克。",
+        "no_speech_prob": 0.019,
+        "avg_logprob": -0.378
+      },
+      {
+        "start": 9.9,
+        "end": 12.04,
+        "text": "这得有多少块啊?",
+        "no_speech_prob": 0.019,
+        "avg_logprob": -0.378
+      },
+      {
+        "start": 14.06,
+        "end": 16.32,
+        "text": "水一晃,又得重数。",
+        "no_speech_prob": 0.019,
+        "avg_logprob": -0.378
+      },
+      {
+        "start": 19.28,
+        "end": 20.78,
+        "text": "这回不数了吧?",
+        "no_speech_prob": 0.019,
+        "avg_logprob": -0.378
+      },
+      {
+        "start": 22.3,
+        "end": 25.26,
+        "text": "这回,数木板。",
+        "no_speech_prob": 0.019,
+        "avg_logprob": -0.378
+      }
+    ],
+    "speech": {
+      "text": "你们把天搬进来了?看仔细,蓝马赛克。这得有多少块啊?水一晃,又得重数。这回不数了吧?这回,数木板。",
+      "chars": 40,
+      "chars_per_sec_total": 1.33,
+      "chars_per_sec_speech": 3.16,
+      "speech_time": 12.66,
+      "speech_coverage": 0.422,
+      "first_speech_start": 0.74,
+      "n_segments": 6,
+      "gaps": [
+        2.4,
+        2.96,
+        2.02,
+        2.96,
+        1.52
+      ],
+      "max_gap": 2.96
+    },
+    "audio_levels": {
+      "speech_rms_db": -24.3,
+      "nonspeech_rms_db": -51.6,
+      "overall_rms_db": -39.9,
+      "first3s_rms_db": -35.3,
+      "p10_db": -58.2,
+      "p90_db": -11.9
+    },
+    "frames": {
+      "sheet": "E:\\video\\_qa_temp\\quality_batch1\\analyze_out\\frames\\ep_04_sheet.jpg",
+      "hook": "E:\\video\\_qa_temp\\quality_batch1\\analyze_out\\frames\\ep_04_hook.jpg"
+    },
+    "final_verify_verdict": "PASS",
+    "final_verify_warns": [
+      {
+        "item": "cut@9.50s",
+        "verdict": "WARN",
+        "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 115.0, 'min_near_cut': 112.8, 'ydif_peak': 8.0, 'elevated_frames': 2}"
+      }
+    ],
+    "peak_db_from_verify": "峰值 -2.9dB（上限 -1.5dB）",
+    "bgm_from_verify": "尾卡区间平均音量 -44.3dB，源音乐目标 -44.0±2.0dB；是否好听需人工听",
+    "extra": {
+      "srt_lines": 7,
+      "srt_overlap_count": 0,
+      "srt_first_start": 0.58,
+      "srt_last_end": 30.0,
+      "first_selling_point_sub_start": 2.82,
+      "mean_shot_dur_from_timeline": null,
+      "n_body_clips": null,
+      "tail_duration": null
+    },
+    "analysis_wall_sec": 3.6
+  },
+  {
+    "tag": "ep_05",
+    "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒\\07_交付\\成片.mp4",
+    "probe": {
+      "duration": 27.0,
+      "bitrate_kbps": 2283,
+      "vcodec": "h264",
+      "width": 720,
+      "height": 1280,
+      "fps": 24.0,
+      "acodec": "aac",
+      "sample_rate": 48000,
+      "channels": "stereo"
+    },
+    "loudness": {
+      "integrated_lufs": -13.2,
+      "lra_lu": 23.9,
+      "true_peak_dbfs": -2.8
+    },
+    "silences_-40dB_0.35s": [
+      [
+        0.0,
+        0.54
+      ],
+      [
+        7.34,
+        7.84
+      ]
+    ],
+    "framediff": {
+      "frames": 324,
+      "cuts": [
+        8.33,
+        8.42,
+        16.67,
+        16.75,
+        24.92,
+        25.0,
+        25.08,
+        25.17
+      ],
+      "motion_mean": 1.52,
+      "motion_median": 1.03,
+      "motion_p95": 2.61,
+      "motion_first3s": 1.93,
+      "motion_per_sec": [
+        1.64,
+        2.08,
+        2.08,
+        2.0,
+        1.72,
+        1.6,
+        1.28,
+        1.6,
+        4.74,
+        0.29,
+        0.38,
+        0.24,
+        0.27,
+        0.28,
+        0.25,
+        0.21,
+        5.17,
+        1.29,
+        1.25,
+        1.11,
+        1.26,
+        1.14,
+        1.12,
+        1.18,
+        3.52,
+        3.3,
+        0.01
+      ]
+    },
+    "asr_segments": [
+      {
+        "start": 0.0,
+        "end": 2.08,
+        "text": "先躺一会儿。",
+        "no_speech_prob": 0.022,
+        "avg_logprob": -0.285
+      },
+      {
+        "start": 3.24,
+        "end": 4.34,
+        "text": "这灯真暖。",
+        "no_speech_prob": 0.022,
+        "avg_logprob": -0.285
+      },
+      {
+        "start": 10.82,
+        "end": 12.04,
+        "text": "这里不用说话。",
+        "no_speech_prob": 0.022,
+        "avg_logprob": -0.285
+      },
+      {
+        "start": 20.16,
+        "end": 22.12,
+        "text": "再待一会儿。",
+        "no_speech_prob": 0.022,
+        "avg_logprob": -0.285
+      }
+    ],
+    "speech": {
+      "text": "先躺一会儿。这灯真暖。这里不用说话。再待一会儿。",
+      "chars": 20,
+      "chars_per_sec_total": 0.74,
+      "chars_per_sec_speech": 3.14,
+      "speech_time": 6.36,
+      "speech_coverage": 0.236,
+      "first_speech_start": 0.0,
+      "n_segments": 4,
+      "gaps": [
+        1.16,
+        6.48,
+        8.12
+      ],
+      "max_gap": 8.12
+    },
+    "audio_levels": {
+      "speech_rms_db": -30.5,
+      "nonspeech_rms_db": -45.0,
+      "overall_rms_db": -41.5,
+      "first3s_rms_db": -36.7,
+      "p10_db": -51.9,
+      "p90_db": -20.1
+    },
+    "frames": {
+      "sheet": "E:\\video\\_qa_temp\\quality_batch1\\analyze_out\\frames\\ep_05_sheet.jpg",
+      "hook": "E:\\video\\_qa_temp\\quality_batch1\\analyze_out\\frames\\ep_05_hook.jpg"
+    },
+    "final_verify_verdict": "PASS",
+    "final_verify_warns": [],
+    "peak_db_from_verify": "峰值 -2.8dB（上限 -1.5dB）",
+    "bgm_from_verify": "尾卡区间平均音量 -46.8dB，源音乐目标 -46.5±2.0dB；是否好听需人工听",
+    "extra": {
+      "srt_lines": 5,
+      "srt_overlap_count": 0,
+      "srt_first_start": 0.01,
+      "srt_last_end": 26.999,
+      "first_selling_point_sub_start": 0.01,
+      "mean_shot_dur_from_timeline": null,
+      "n_body_clips": null,
+      "tail_duration": null
+    },
+    "analysis_wall_sec": 3.0
+  },
+  {
+    "tag": "ep_06",
+    "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_06_木屋里坐十分钟\\07_交付\\成片.mp4",
+    "probe": {
+      "duration": 26.0,
+      "bitrate_kbps": 3227,
+      "vcodec": "h264",
+      "width": 720,
+      "height": 1280,
+      "fps": 24.0,
+      "acodec": "aac",
+      "sample_rate": 48000,
+      "channels": "stereo"
+    },
+    "loudness": {
+      "integrated_lufs": -14.3,
+      "lra_lu": 25.0,
+      "true_peak_dbfs": -3.0
+    },
+    "silences_-40dB_0.35s": [
+      [
+        0.0,
+        1.14
+      ],
+      [
+        1.22,
+        1.6
+      ],
+      [
+        2.28,
+        2.86
+      ],
+      [
+        2.9,
+        3.49
+      ],
+      [
+        4.01,
+        4.41
+      ],
+      [
+        4.46,
+        4.89
+      ],
+      [
+        7.19,
+        7.88
+      ],
+      [
+        7.95,
+        8.58
+      ],
+      [
+        10.78,
+        11.18
+      ],
+      [
+        11.22,
+        11.62
+      ],
+      [
+        11.63,
+        12.06
+      ],
+      [
+        14.3,
+        14.69
+      ],
+      [
+        25.46,
+        26.0
+      ]
+    ],
+    "framediff": {
+      "frames": 312,
+      "cuts": [
+        8.0,
+        8.08,
+        16.0,
+        16.08,
+        24.0,
+        24.08,
+        24.17
+      ],
+      "motion_mean": 4.1,
+      "motion_median": 2.12,
+      "motion_p95": 15.83,
+      "motion_first3s": 9.29,
+      "motion_per_sec": [
+        6.23,
+        8.32,
+        13.31,
+        15.71,
+        9.05,
+        8.76,
+        6.58,
+        5.28,
+        2.82,
+        0.45,
+        0.3,
+        0.21,
+        0.43,
+        0.37,
+        0.32,
+        2.11,
+        3.93,
+        3.72,
+        4.21,
+        3.84,
+        2.59,
+        1.58,
+        0.88,
+        2.48,
+        2.68,
+        0.01
+      ]
+    },
+    "asr_segments": [
+      {
+        "start": 8.92,
+        "end": 15.18,
+        "text": "10分钟还掐表啊 坐一会儿别影称",
+        "no_speech_prob": 0.022,
+        "avg_logprob": -0.513
+      }
+    ],
+    "speech": {
+      "text": "10分钟还掐表啊 坐一会儿别影称",
+      "chars": 15,
+      "chars_per_sec_total": 0.58,
+      "chars_per_sec_speech": 2.4,
+      "speech_time": 6.26,
+      "speech_coverage": 0.241,
+      "first_speech_start": 8.92,
+      "n_segments": 1,
+      "gaps": [],
+      "max_gap": null
+    },
+    "audio_levels": {
+      "speech_rms_db": -40.7,
+      "nonspeech_rms_db": -49.1,
+      "overall_rms_db": -47.1,
+      "first3s_rms_db": -58.3,
+      "p10_db": -61.0,
+      "p90_db": -39.3
+    },
+    "frames": {
+      "sheet": "E:\\video\\_qa_temp\\quality_batch1\\analyze_out\\frames\\ep_06_sheet.jpg",
+      "hook": "E:\\video\\_qa_temp\\quality_batch1\\analyze_out\\frames\\ep_06_hook.jpg"
+    },
+    "final_verify_verdict": "PASS",
+    "final_verify_warns": [
+      {
+        "item": "cut@16.00s",
+        "verdict": "WARN",
+        "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 118.9, 'min_near_cut': 99.8, 'ydif_peak': 9.7, 'elevated_frames': 4}"
+      }
+    ],
+    "peak_db_from_verify": "峰值 -3.0dB（上限 -1.5dB）",
+    "bgm_from_verify": "尾卡区间平均音量 -44.0dB，源音乐目标 -44.0±2.0dB；是否好听需人工听",
+    "extra": {
+      "srt_lines": 3,
+      "srt_overlap_count": 0,
+      "srt_first_start": 8.58,
+      "srt_last_end": 26.0,
+      "first_selling_point_sub_start": 8.58,
+      "mean_shot_dur_from_timeline": null,
+      "n_body_clips": null,
+      "tail_duration": null
+    },
+    "analysis_wall_sec": 2.8
+  },
+  {
+    "tag": "ep_07",
+    "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_07_躺床上还能看山水\\07_交付\\成片.mp4",
+    "probe": {
+      "duration": 34.0,
+      "bitrate_kbps": 2715,
+      "vcodec": "h264",
+      "width": 720,
+      "height": 1280,
+      "fps": 24.0,
+      "acodec": "aac",
+      "sample_rate": 48000,
+      "channels": "stereo"
+    },
+    "loudness": {
+      "integrated_lufs": -12.5,
+      "lra_lu": 11.2,
+      "true_peak_dbfs": -2.9
+    },
+    "silences_-40dB_0.35s": [
+      [
+        0.0,
+        0.48
+      ],
+      [
+        1.22,
+        1.61
+      ],
+      [
+        2.87,
+        3.51
+      ],
+      [
+        3.55,
+        3.95
+      ],
+      [
+        4.0,
+        4.41
+      ],
+      [
+        6.91,
+        7.26
+      ],
+      [
+        7.43,
+        8.58
+      ],
+      [
+        11.23,
+        11.62
+      ],
+      [
+        11.64,
+        12.06
+      ],
+      [
+        17.74,
+        18.16
+      ],
+      [
+        18.62,
+        19.04
+      ],
+      [
+        20.44,
+        20.79
+      ],
+      [
+        20.86,
+        21.23
+      ],
+      [
+        25.44,
+        26.23
+      ]
+    ],
+    "framediff": {
+      "frames": 408,
+      "cuts": [
+        0.83,
+        8.0,
+        8.08,
+        24.0,
+        24.08
+      ],
+      "motion_mean": 7.38,
+      "motion_median": 4.7,
+      "motion_p95": 24.86,
+      "motion_first3s": 6.55,
+      "motion_per_sec": [
+        5.14,
+        6.6,
+        7.91,
+        8.03,
+        8.94,
+        3.68,
+        5.32,
+        8.01,
+        3.69,
+        2.81,
+        2.89,
+        2.98,
+        2.92,
+        3.91,
+        7.47,
+        18.53,
+        10.68,
+        14.85,
+        24.61,
+        25.08,
+        13.0,
+        12.49,
+        12.6,
+        11.52,
+        2.98,
+        2.4,
+        4.67,
+        4.74,
+        2.57,
+        2.2,
+        1.62,
+        2.78,
+        2.7,
+        0.01
+      ]
+    },
+    "asr_segments": [
+      {
+        "start": 0.0,
+        "end": 5.98,
+        "text": "老周,山在哪儿?我看见上山的路了。",
+        "no_speech_prob": 0.002,
+        "avg_logprob": -0.314
+      },
+      {
+        "start": 9.52,
+        "end": 14.0,
+        "text": "那是前台的山水画。先带你去歇歇脚。",
+        "no_speech_prob": 0.002,
+        "avg_logprob": -0.314
+      },
+      {
+        "start": 24.12,
+        "end": 25.16,
+        "text": "还上山吗?",
+        "no_speech_prob": 0.002,
+        "avg_logprob": -0.314
+      },
+      {
+        "start": 27.88,
+        "end": 29.04,
+        "text": "今天就到山脚吧。",
+        "no_speech_prob": 0.002,
+        "avg_logprob": -0.314
+      }
+    ],
+    "speech": {
+      "text": "老周,山在哪儿?我看见上山的路了。那是前台的山水画。先带你去歇歇脚。还上山吗?今天就到山脚吧。",
+      "chars": 40,
+      "chars_per_sec_total": 1.18,
+      "chars_per_sec_speech": 3.16,
+      "speech_time": 12.66,
+      "speech_coverage": 0.372,
+      "first_speech_start": 0.0,
+      "n_segments": 4,
+      "gaps": [
+        3.54,
+        10.12,
+        2.72
+      ],
+      "max_gap": 10.12
+    },
+    "audio_levels": {
+      "speech_rms_db": -36.0,
+      "nonspeech_rms_db": -49.9,
+      "overall_rms_db": -44.7,
+      "first3s_rms_db": -43.0,
+      "p10_db": -58.0,
+      "p90_db": -14.6
+    },
+    "frames": {
+      "sheet": "E:\\video\\_qa_temp\\quality_batch2\\analyze_out\\frames\\ep_07_sheet.jpg",
+      "hook": "E:\\video\\_qa_temp\\quality_batch2\\analyze_out\\frames\\ep_07_hook.jpg"
+    },
+    "final_verify_verdict": "PASS",
+    "final_verify_warns": [],
+    "peak_db_from_verify": "峰值 -2.9dB（上限 -1.5dB）",
+    "bgm_from_verify": "尾卡区间平均音量 -44.1dB，源音乐目标 -44.0±2.0dB；是否好听需人工听",
+    "extra": {
+      "srt_lines": 7,
+      "srt_overlap_count": 0,
+      "srt_first_start": 0.0,
+      "srt_last_end": 34.0,
+      "first_selling_point_sub_start": 0.0,
+      "mean_shot_dur_from_timeline": 8.0,
+      "n_body_clips": 4,
+      "tail_duration": 0.8
+    },
+    "analysis_wall_sec": 5.9
+  },
+  {
+    "tag": "ep_08",
+    "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_08_蓝色天花板下面\\07_交付\\成片.mp4",
+    "probe": {
+      "duration": 30.0,
+      "bitrate_kbps": 2596,
+      "vcodec": "h264",
+      "width": 720,
+      "height": 1280,
+      "fps": 24.0,
+      "acodec": "aac",
+      "sample_rate": 48000,
+      "channels": "stereo"
+    },
+    "loudness": {
+      "integrated_lufs": -12.1,
+      "lra_lu": 13.4,
+      "true_peak_dbfs": -2.9
+    },
+    "silences_-40dB_0.35s": [
+      [
+        0.48,
+        0.88
+      ],
+      [
+        3.03,
+        3.44
+      ],
+      [
+        7.12,
+        8.58
+      ],
+      [
+        11.64,
+        12.06
+      ],
+      [
+        12.12,
+        12.54
+      ],
+      [
+        20.41,
+        20.79
+      ],
+      [
+        20.82,
+        21.24
+      ],
+      [
+        25.44,
+        26.23
+      ],
+      [
+        27.66,
+        28.94
+      ]
+    ],
+    "framediff": {
+      "frames": 360,
+      "cuts": [
+        7.17,
+        14.25,
+        14.33,
+        21.42,
+        28.5,
+        28.58,
+        28.67
+      ],
+      "motion_mean": 1.98,
+      "motion_median": 1.12,
+      "motion_p95": 4.42,
+      "motion_first3s": 0.88,
+      "motion_per_sec": [
+        1.54,
+        0.6,
+        0.5,
+        0.77,
+        0.65,
+        0.48,
+        0.61,
+        4.83,
+        2.71,
+        3.81,
+        3.88,
+        2.16,
+        2.48,
+        2.14,
+        4.99,
+        0.87,
+        0.58,
+        0.59,
+        0.81,
+        0.57,
+        0.57,
+        5.12,
+        1.71,
+        1.78,
+        2.42,
+        1.61,
+        1.7,
+        2.6,
+        6.07,
+        0.01
+      ]
+    },
+    "asr_segments": [
+      {
+        "start": 0.58,
+        "end": 3.12,
+        "text": "这柜子通哪儿?",
+        "no_speech_prob": 0.007,
+        "avg_logprob": -0.238
+      },
+      {
+        "start": 3.7,
+        "end": 5.62,
+        "text": "能传送到玉池吗?",
+        "no_speech_prob": 0.007,
+        "avg_logprob": -0.238
+      },
+      {
+        "start": 10.22,
+        "end": 14.12,
+        "text": "只通你的衣服,洗素台在这边。",
+        "no_speech_prob": 0.007,
+        "avg_logprob": -0.238
+      },
+      {
+        "start": 15.12,
+        "end": 16.78,
+        "text": "那劝放过期了呢?",
+        "no_speech_prob": 0.007,
+        "avg_logprob": -0.238
+      },
+      {
+        "start": 18.32,
+        "end": 20.3,
+        "text": "过期不怕,先看卷上柜子。",
+        "no_speech_prob": 0.007,
+        "avg_logprob": -0.238
+      },
+      {
+        "start": 21.82,
+        "end": 24.88,
+        "text": "还真到玉池了,原来得自己走。",
+        "no_speech_prob": 0.007,
+        "avg_logprob": -0.238
+      }
+    ],
+    "speech": {
+      "text": "这柜子通哪儿?能传送到玉池吗?只通你的衣服,洗素台在这边。那劝放过期了呢?过期不怕,先看卷上柜子。还真到玉池了,原来得自己走。",
+      "chars": 54,
+      "chars_per_sec_total": 1.8,
+      "chars_per_sec_speech": 3.59,
+      "speech_time": 15.06,
+      "speech_coverage": 0.502,
+      "first_speech_start": 0.58,
+      "n_segments": 6,
+      "gaps": [
+        0.58,
+        4.6,
+        1.0,
+        1.54,
+        1.52
+      ],
+      "max_gap": 4.6
+    },
+    "audio_levels": {
+      "speech_rms_db": -28.5,
+      "nonspeech_rms_db": -51.4,
+      "overall_rms_db": -39.9,
+      "first3s_rms_db": -37.5,
+      "p10_db": -57.9,
+      "p90_db": -12.0
+    },
+    "frames": {
+      "sheet": "E:\\video\\_qa_temp\\quality_batch2\\analyze_out\\frames\\ep_08_sheet.jpg",
+      "hook": "E:\\video\\_qa_temp\\quality_batch2\\analyze_out\\frames\\ep_08_hook.jpg"
+    },
+    "final_verify_verdict": "PASS",
+    "final_verify_warns": [],
+    "peak_db_from_verify": "峰值 -2.9dB（上限 -1.5dB）",
+    "bgm_from_verify": "尾卡区间平均音量 -44.3dB，源音乐目标 -44.0±2.0dB；是否好听需人工听",
+    "extra": {
+      "srt_lines": 9,
+      "srt_overlap_count": 0,
+      "srt_first_start": 0.33,
+      "srt_last_end": 30.0,
+      "first_selling_point_sub_start": 0.33,
+      "mean_shot_dur_from_timeline": 7.125,
+      "n_body_clips": 4,
+      "tail_duration": 1.5
+    },
+    "analysis_wall_sec": 4.7
+  },
+  {
+    "tag": "ep_09",
+    "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_09_两百多，泡得舒服\\07_交付\\成片.mp4",
+    "probe": {
+      "duration": 40.46,
+      "bitrate_kbps": 3208,
+      "vcodec": "h264",
+      "width": 720,
+      "height": 1280,
+      "fps": 24.0,
+      "acodec": "aac",
+      "sample_rate": 48000,
+      "channels": "stereo"
+    },
+    "loudness": {
+      "integrated_lufs": -11.6,
+      "lra_lu": 8.8,
+      "true_peak_dbfs": -2.9
+    },
+    "silences_-40dB_0.35s": [
+      [
+        0.0,
+        1.34
+      ],
+      [
+        4.91,
+        5.69
+      ],
+      [
+        11.62,
+        12.06
+      ],
+      [
+        12.06,
+        12.82
+      ],
+      [
+        13.28,
+        13.9
+      ],
+      [
+        15.66,
+        16.34
+      ],
+      [
+        18.23,
+        19.06
+      ],
+      [
+        20.47,
+        21.24
+      ],
+      [
+        27.79,
+        28.45
+      ]
+    ],
+    "framediff": {
+      "frames": 486,
+      "cuts": [
+        7.83,
+        15.58,
+        15.67,
+        23.42,
+        31.17,
+        31.25,
+        38.92,
+        39.0,
+        39.08
+      ],
+      "motion_mean": 4.05,
+      "motion_median": 1.8,
+      "motion_p95": 17.09,
+      "motion_first3s": 10.6,
+      "motion_per_sec": [
+        4.61,
+        9.07,
+        18.12,
+        16.18,
+        9.68,
+        4.75,
+        4.19,
+        9.13,
+        0.52,
+        0.56,
+        0.54,
+        0.6,
+        0.44,
+        0.51,
+        0.4,
+        7.04,
+        17.06,
+        7.87,
+        3.0,
+        3.26,
+        3.55,
+        3.46,
+        3.77,
+        6.31,
+        3.93,
+        2.08,
+        1.38,
+        1.02,
+        1.38,
+        1.76,
+        3.81,
+        4.89,
+        0.42,
+        0.52,
+        0.63,
+        0.85,
+        0.4,
+        0.4,
+        3.5,
+        2.05,
+        0.0
+      ]
+    },
+    "asr_segments": [
+      {
+        "start": 1.42,
+        "end": 8.0,
+        "text": "七十分钟的云输意境,得四位数吧。",
+        "no_speech_prob": 0.363,
+        "avg_logprob": -0.293
+      },
+      {
+        "start": 9.88,
+        "end": 14.98,
+        "text": "少猜一位,再给你两次机会。",
+        "no_speech_prob": 0.363,
+        "avg_logprob": -0.293
+      },
+      {
+        "start": 16.88,
+        "end": 22.52,
+        "text": "八开头的,五开头的。",
+        "no_speech_prob": 0.363,
+        "avg_logprob": -0.293
+      },
+      {
+        "start": 24.6,
+        "end": 26.84,
+        "text": "这款团购两百多。",
+        "no_speech_prob": 0.363,
+        "avg_logprob": -0.293
+      },
+      {
+        "start": 27.94,
+        "end": 29.8,
+        "text": "具体价看团购业。",
+        "no_speech_prob": 0.184,
+        "avg_logprob": -0.156
+      },
+      {
+        "start": 31.38,
+        "end": 33.1,
+        "text": "随时退的条件也看清。",
+        "no_speech_prob": 0.184,
+        "avg_logprob": -0.156
+      },
+      {
+        "start": 34.8,
+        "end": 36.16,
+        "text": "光算账我就累了。",
+        "no_speech_prob": 0.184,
+        "avg_logprob": -0.156
+      }
+    ],
+    "speech": {
+      "text": "七十分钟的云输意境,得四位数吧。少猜一位,再给你两次机会。八开头的,五开头的。这款团购两百多。具体价看团购业。随时退的条件也看清。光算账我就累了。",
+      "chars": 63,
+      "chars_per_sec_total": 1.56,
+      "chars_per_sec_speech": 2.57,
+      "speech_time": 24.5,
+      "speech_coverage": 0.606,
+      "first_speech_start": 1.42,
+      "n_segments": 7,
+      "gaps": [
+        1.88,
+        1.9,
+        2.08,
+        1.1,
+        1.58,
+        1.7
+      ],
+      "max_gap": 2.08
+    },
+    "audio_levels": {
+      "speech_rms_db": -31.5,
+      "nonspeech_rms_db": -50.6,
+      "overall_rms_db": -38.9,
+      "first3s_rms_db": -44.7,
+      "p10_db": -56.6,
+      "p90_db": -12.0
+    },
+    "frames": {
+      "sheet": "E:\\video\\_qa_temp\\quality_batch2\\analyze_out\\frames\\ep_09_sheet.jpg",
+      "hook": "E:\\video\\_qa_temp\\quality_batch2\\analyze_out\\frames\\ep_09_hook.jpg"
+    },
+    "final_verify_verdict": "PASS",
+    "final_verify_warns": [
+      {
+        "item": "企划时长",
+        "verdict": "WARN",
+        "detail": "导出片长 40.458 秒，企划 30 秒，偏差 +10.458 秒，参考范围 25～45 秒，调整记录 为保猜价短句『八开头的/五开头的』变速后清晰可辨（原fit_duration拟合1.776x，实测1.32x-1.45x Whisper small变速听写均产生误听，1.3x相似度1.0），改用官方vlog_standard 1.3x口播预设，片长相应由30s调整至约40.4s（在25-45s参考范围内），不改动企划原文件。请复核镜头数量、节奏档位及尾卡时长"
+      }
+    ],
+    "peak_db_from_verify": "峰值 -2.9dB（上限 -1.5dB）",
+    "bgm_from_verify": "尾卡区间平均音量 -44.1dB，源音乐目标 -44.0±2.0dB；是否好听需人工听",
+    "extra": {
+      "srt_lines": 11,
+      "srt_overlap_count": 0,
+      "srt_first_start": 2.074,
+      "srt_last_end": 40.46,
+      "first_selling_point_sub_start": 2.074,
+      "mean_shot_dur_from_timeline": 7.792,
+      "n_body_clips": 5,
+      "tail_duration": 1.5
+    },
+    "analysis_wall_sec": 5.7
+  },
+  {
+    "tag": "ep_10",
+    "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_10_随时退，这三个字最管用\\07_交付\\成片.mp4",
+    "probe": {
+      "duration": 29.96,
+      "bitrate_kbps": 2254,
+      "vcodec": "h264",
+      "width": 720,
+      "height": 1280,
+      "fps": 24.0,
+      "acodec": "aac",
+      "sample_rate": 48000,
+      "channels": "stereo"
+    },
+    "loudness": {
+      "integrated_lufs": -11.7,
+      "lra_lu": 7.2,
+      "true_peak_dbfs": -2.9
+    },
+    "silences_-40dB_0.35s": [
+      [
+        0.0,
+        1.14
+      ],
+      [
+        1.22,
+        1.61
+      ],
+      [
+        4.0,
+        4.41
+      ],
+      [
+        7.21,
+        7.81
+      ],
+      [
+        8.12,
+        8.5
+      ],
+      [
+        11.24,
+        11.62
+      ],
+      [
+        14.3,
+        14.68
+      ],
+      [
+        25.8,
+        26.23
+      ],
+      [
+        27.73,
+        28.93
+      ]
+    ],
+    "framediff": {
+      "frames": 360,
+      "cuts": [
+        7.08,
+        7.17,
+        14.08,
+        14.17,
+        21.17,
+        28.33
+      ],
+      "motion_mean": 2.14,
+      "motion_median": 1.03,
+      "motion_p95": 7.92,
+      "motion_first3s": 1.88,
+      "motion_per_sec": [
+        1.92,
+        2.76,
+        0.97,
+        0.59,
+        0.82,
+        0.55,
+        0.55,
+        6.21,
+        3.76,
+        2.42,
+        2.02,
+        1.56,
+        1.05,
+        1.27,
+        4.51,
+        0.73,
+        0.76,
+        1.24,
+        0.92,
+        0.56,
+        0.63,
+        3.16,
+        0.42,
+        0.77,
+        1.22,
+        3.2,
+        4.83,
+        8.51,
+        6.09,
+        0.01
+      ]
+    },
+    "asr_segments": [
+      {
+        "start": 1.86,
+        "end": 6.86,
+        "text": "买之前我先问一句,随时退是这么退吗?",
+        "no_speech_prob": 0.138,
+        "avg_logprob": -0.187
+      },
+      {
+        "start": 9.1,
+        "end": 11.04,
+        "text": "人站好,说的是退卷。",
+        "no_speech_prob": 0.138,
+        "avg_logprob": -0.187
+      },
+      {
+        "start": 12.38,
+        "end": 15.94,
+        "text": "先看团购业怎么写,那我忘了用呢。",
+        "no_speech_prob": 0.138,
+        "avg_logprob": -0.187
+      },
+      {
+        "start": 18.6,
+        "end": 20.8,
+        "text": "过期不怕,也得看条件。",
+        "no_speech_prob": 0.138,
+        "avg_logprob": -0.187
+      },
+      {
+        "start": 21.62,
+        "end": 24.68,
+        "text": "随时退,规则看明白了,这回能往前走了。",
+        "no_speech_prob": 0.138,
+        "avg_logprob": -0.187
+      }
+    ],
+    "speech": {
+      "text": "买之前我先问一句,随时退是这么退吗?人站好,说的是退卷。先看团购业怎么写,那我忘了用呢。过期不怕,也得看条件。随时退,规则看明白了,这回能往前走了。",
+      "chars": 63,
+      "chars_per_sec_total": 2.1,
+      "chars_per_sec_speech": 4.0,
+      "speech_time": 15.76,
+      "speech_coverage": 0.526,
+      "first_speech_start": 1.86,
+      "n_segments": 5,
+      "gaps": [
+        2.24,
+        1.34,
+        2.66,
+        0.82
+      ],
+      "max_gap": 2.66
+    },
+    "audio_levels": {
+      "speech_rms_db": -27.0,
+      "nonspeech_rms_db": -52.3,
+      "overall_rms_db": -38.9,
+      "first3s_rms_db": -51.9,
+      "p10_db": -57.7,
+      "p90_db": -11.6
+    },
+    "frames": {
+      "sheet": "E:\\video\\_qa_temp\\quality_batch2\\analyze_out\\frames\\ep_10_sheet.jpg",
+      "hook": "E:\\video\\_qa_temp\\quality_batch2\\analyze_out\\frames\\ep_10_hook.jpg"
+    },
+    "final_verify_verdict": "PASS",
+    "final_verify_warns": [
+      {
+        "item": "cut@21.13s",
+        "verdict": "WARN",
+        "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 106.9, 'min_near_cut': 105.8, 'ydif_peak': 7.6, 'elevated_frames': 3}"
+      }
+    ],
+    "peak_db_from_verify": "峰值 -2.9dB（上限 -1.5dB）",
+    "bgm_from_verify": "尾卡区间平均音量 -44.2dB，源音乐目标 -44.0±2.0dB；是否好听需人工听",
+    "extra": {
+      "srt_lines": 9,
+      "srt_overlap_count": 0,
+      "srt_first_start": 1.54,
+      "srt_last_end": 29.968,
+      "first_selling_point_sub_start": 4.28,
+      "mean_shot_dur_from_timeline": 7.042,
+      "n_body_clips": 4,
+      "tail_duration": 1.8000000000000007
+    },
+    "analysis_wall_sec": 4.2
+  }
+]

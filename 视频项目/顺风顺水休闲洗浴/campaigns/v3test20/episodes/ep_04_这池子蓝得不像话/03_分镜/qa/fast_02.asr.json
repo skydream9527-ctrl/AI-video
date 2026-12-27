@@ -1,12 +1,12 @@
 {
-  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_04_这池子蓝得不像话\\04_切片视频\\fast\\fast_02.mp4",
-  "clip_sha": "f90c3fd0dffa10fd45e8eb363da90bde8b34d900aa115afab1eb0f4e537eb242",
+  "clip": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_04_这池子蓝得不像话\\04_切片视频\\fast\\fast_02.mp4",
+  "clip_sha": "b5ff892c8ace0bf1bdf8369855bdddbe6b6f7e20b38ab450f7b75b79ee910ee4",
   "model": "small",
   "segments": [
     {
-      "start": 0.46,
+      "start": 0.43,
       "end": 7.48,
-      "text": "这得有多少块啊，水一晃,又得重熟。"
+      "text": "这得有多少块啊﹐水一晃,又得重熟!"
     }
   ],
   "no_dialogue": false,
@@ -21,16 +21,16 @@
       "matched": true,
       "similarity": 1.0,
       "segment": 0,
-      "start": 0.46,
-      "end": 3.97
+      "start": 0.43,
+      "end": 3.955
     },
     {
       "line": "水一晃，又得重数！",
       "matched": true,
       "similarity": 0.857,
       "segment": 0,
-      "start": 3.97,
-      "end": 6.979
+      "start": 3.955,
+      "end": 6.976
     }
   ],
   "extra": [],

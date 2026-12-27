@@ -1,0 +1,38 @@
+{
+  "round": "r02",
+  "title": "字号校准",
+  "mode": "followup",
+  "name": "顺风顺水休闲洗浴 · ep_02 浴资里还带一池子水",
+  "prompt_file": "r02_字号校准.md",
+  "attachments": [],
+  "export_title": "ep_02_浴资里还带一池子水_r02",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 33.0,
+    "transitions": [
+      7.875,
+      15.75,
+      23.625
+    ],
+    "tail": {
+      "start": 31.5,
+      "end": 33.0
+    },
+    "subtitles": [
+      {
+        "start": 2.797,
+        "end": 7.2,
+        "text": "泡这个池子／另算钱吗？"
+      },
+      {
+        "start": 20.585,
+        "end": 23.625,
+        "text": "你来泡澡还／是量房啊？"
+      }
+    ],
+    "tail_subtitle": null,
+    "bgm": false
+  }
+}

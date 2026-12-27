@@ -1,0 +1,38 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_05",
+  "generation_key": "dcdfebd3effacbd0f9300ee9091755ab79f9f82001f0e0460dc431cdda75f68a",
+  "clip_sha": "5a874c666405e829e6cb9cdd7f36b2859e15567a3edcaad24a4c0a9db5e1d5b3",
+  "fast_sha": "a38b154f0d9b282d04d2cec4675d06e9dd87b8196e2f763467ff670845c53858",
+  "factor": 1.3,
+  "subtitle_mask": {
+    "x": 0.165,
+    "y": 0.69,
+    "w": 0.67,
+    "h": 0.06,
+    "spans": [
+      [
+        0.35,
+        2.65
+      ],
+      [
+        4.95,
+        6.9
+      ]
+    ],
+    "clip_sha": "5a874c666405e829e6cb9cdd7f36b2859e15567a3edcaad24a4c0a9db5e1d5b3",
+    "travel_px": [
+      [
+        1,
+        3
+      ],
+      [
+        -2,
+        0
+      ]
+    ]
+  },
+  "verdict": "pass",
+  "note": "1.3x重变速后复核：两人站立对望、扇形灯居中、阿星触角放大确认清晰；自带白字经travel_px修补后完全无痕无残字，复扫为空；1.3x变速后『随时退的条件也看清/光算账我就累了』听写更清晰，原速与1.3x变速ASR均通过，未做人耳试听",
+  "at": "2026-12-27T13:23:49"
+}

@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_06_木屋里坐十分钟\\04_切片视频\\fast\\fast_02.mp4",
+  "clip_sha": "bfef910b336e4cec6e24f11b7171d88d136337d64dfb51b903058d6d16c8297b",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.78,
+      "end": 7.43,
+      "text": "十分钟还掐表啊 坐一会儿 别硬撑"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "十分钟还掐表啊？",
+    "坐一会儿，别硬撑。"
+  ],
+  "matches": [
+    {
+      "line": "十分钟还掐表啊？",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.78,
+      "end": 4.105
+    },
+    {
+      "line": "坐一会儿，别硬撑。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 4.105,
+      "end": 7.43
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 8.0
+}

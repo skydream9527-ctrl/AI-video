@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_01",
+  "generation_key": "41316b54ea09eca96c2dbe7415f03220937c91ef7cc78fb0a065008351d1714f",
+  "clip_sha": "7724813862aedc0546b20083e6a6a811be52fee819e49c9d0ffc10ba767ed039",
+  "fast_sha": "8cf99f0cdab6063b8e9496cc84bd12419becf396ec1cfdb9a6ac4f6f7efc1f07",
+  "factor": 1.265625,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "实看本次新生成shot_01_sheet.png（11:29前后）：阿星在柜台外侧客人区（未站柜台内），水墨山水在前台墙上背景，镜头缓慢推近至面部特写，短银触角可见、五官自然无畸形，原速ASR两句相似度过且4fps白字扫描无自带字幕，判pass。",
+  "at": "2026-12-27T11:51:43"
+}

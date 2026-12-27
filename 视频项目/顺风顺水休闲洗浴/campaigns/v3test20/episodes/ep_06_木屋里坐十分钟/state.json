@@ -1,0 +1,94 @@
+{
+  "schema": "ai-video-state/v1",
+  "episode_id": "ep_06_木屋里坐十分钟",
+  "shots": {
+    "shot_01": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262601,
+            "input_sha": "7e8fddf27403d76cc74d5b511226b1dae6022c10477b76fd402f02aab1397fe7",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261227_110131_WIN-3080",
+            "boost": false,
+            "at": "2026-12-27T11:06:53",
+            "generation_key": "17269081c74a5388ed6c906661998b95ebcc5878818a32369aa1e4c8a5f524b4"
+          }
+        ],
+        "generation_key": "17269081c74a5388ed6c906661998b95ebcc5878818a32369aa1e4c8a5f524b4",
+        "selected_seed": 20262601,
+        "clip_sha": "ebb8b6ea955a8696bad68c7cdd34951dffb6471a29f834ac6c28e01730d04707"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.265625,
+        "src_sha": "ebb8b6ea955a8696bad68c7cdd34951dffb6471a29f834ac6c28e01730d04707",
+        "dst": "fast_01.mp4",
+        "asr": "pass",
+        "dst_sha": "1d8d4c55f29a081da39a491dd1bf2d4106424f22f4083bf3b8ebe974d0574f8e",
+        "at": "2026-12-27T11:17:32"
+      }
+    },
+    "shot_02": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262602,
+            "input_sha": "ae02576495dd0caeb2528d673352cccbd9c7606d9478bac32ca3eb0b03910957",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261227_110131_WIN-3080",
+            "boost": false,
+            "at": "2026-12-27T11:12:11",
+            "generation_key": "0644acaef3a64c353f9a4f4c37acc0e10aa6f18ecad9d184176fac1379fa1d17"
+          }
+        ],
+        "generation_key": "0644acaef3a64c353f9a4f4c37acc0e10aa6f18ecad9d184176fac1379fa1d17",
+        "selected_seed": 20262602,
+        "clip_sha": "7319c08546c8d96c32820bdbad148bf25114a8186cc6e77555c13e842fba00ef"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.265625,
+        "src_sha": "7319c08546c8d96c32820bdbad148bf25114a8186cc6e77555c13e842fba00ef",
+        "dst": "fast_02.mp4",
+        "asr": "pass",
+        "dst_sha": "bfef910b336e4cec6e24f11b7171d88d136337d64dfb51b903058d6d16c8297b",
+        "at": "2026-12-27T11:17:39"
+      }
+    },
+    "shot_03": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262603,
+            "input_sha": "ece7615653badd1577468a09c36e264abb56d9f4bdf013e8d2f13e1a37afd4e5",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261227_110131_WIN-3080",
+            "boost": false,
+            "at": "2026-12-27T11:17:26",
+            "generation_key": "18e4aba267bce471b794b07b126cc84f17c02f8e6b942b7016be9faf723a677c"
+          }
+        ],
+        "generation_key": "18e4aba267bce471b794b07b126cc84f17c02f8e6b942b7016be9faf723a677c",
+        "selected_seed": 20262603,
+        "clip_sha": "10cc43893afc4e58e932b8de6a0276db5f5f2008af13743fb145eb7af8105dca"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.265625,
+        "src_sha": "10cc43893afc4e58e932b8de6a0276db5f5f2008af13743fb145eb7af8105dca",
+        "dst": "fast_03.mp4",
+        "asr": "pass",
+        "dst_sha": "a085f67472d79e9b6db5948f62baa8f060bc00c9807838639633402f4f58e125",
+        "at": "2026-12-27T11:17:44"
+      }
+    }
+  },
+  "updated_at": "2026-12-27T11:17:44"
+}

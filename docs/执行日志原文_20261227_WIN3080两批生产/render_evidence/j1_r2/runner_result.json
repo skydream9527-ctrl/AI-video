@@ -1,0 +1,61 @@
+{
+ "wall_sec": 132.458,
+ "episodes": [
+  {
+   "ep_dir": "E:\\video\\_qa_temp\\bench_render_20261227_final\\runs_j1_r2\\campaign\\episodes\\ep_07_躺床上还能看山水",
+   "start": "2026-12-27T13:44:52.422",
+   "end": "2026-12-27T13:45:25.923",
+   "wall_sec": 33.5,
+   "waiting": "review_delivery",
+   "error": null,
+   "final_mp4_exists": true,
+   "final_mp4_sha256": "22385eedd7d10e14a02daf432dfb64835ac27612413113b146b7ebf33e71bb42",
+   "final_mp4_mtime_after_start": true,
+   "render_json_sha256": "ca244ddafc0fda6bfc1f898dc9c02799fb9c6514302fcb1abeb0a0c68178a76b",
+   "verify_verdict": "PASS",
+   "duration_sec": 34.0
+  },
+  {
+   "ep_dir": "E:\\video\\_qa_temp\\bench_render_20261227_final\\runs_j1_r2\\campaign\\episodes\\ep_08_蓝色天花板下面",
+   "start": "2026-12-27T13:45:25.934",
+   "end": "2026-12-27T13:45:57.403",
+   "wall_sec": 31.469,
+   "waiting": "review_delivery",
+   "error": null,
+   "final_mp4_exists": true,
+   "final_mp4_sha256": "dc5ea4dad714a8738ab44ed33cf98b7a8767256bd20a1bfb083863d70926050a",
+   "final_mp4_mtime_after_start": true,
+   "render_json_sha256": "31a239f42511ac87c1606321389588facb4723360e4461682a9583a7b331d6ed",
+   "verify_verdict": "PASS",
+   "duration_sec": 30.0
+  },
+  {
+   "ep_dir": "E:\\video\\_qa_temp\\bench_render_20261227_final\\runs_j1_r2\\campaign\\episodes\\ep_09_两百多，泡得舒服",
+   "start": "2026-12-27T13:45:57.412",
+   "end": "2026-12-27T13:46:33.675",
+   "wall_sec": 36.263,
+   "waiting": "review_delivery",
+   "error": null,
+   "final_mp4_exists": true,
+   "final_mp4_sha256": "765361b666a3fbff97683587b6484e97b0c06201dfe195e922a7dce895a4c9a6",
+   "final_mp4_mtime_after_start": true,
+   "render_json_sha256": "7cd88100fdfe9684fc47b384700b94f47ca9003548fc72c2d59773a66ac8c3c7",
+   "verify_verdict": "PASS",
+   "duration_sec": 40.458
+  },
+  {
+   "ep_dir": "E:\\video\\_qa_temp\\bench_render_20261227_final\\runs_j1_r2\\campaign\\episodes\\ep_10_随时退，这三个字最管用",
+   "start": "2026-12-27T13:46:33.690",
+   "end": "2026-12-27T13:47:04.683",
+   "wall_sec": 30.993,
+   "waiting": "review_delivery",
+   "error": null,
+   "final_mp4_exists": true,
+   "final_mp4_sha256": "36e5e510e2075c75f4af48050d4f4bec29799d94de3b91f64eec2bb3c734f8c8",
+   "final_mp4_mtime_after_start": true,
+   "render_json_sha256": "957d1064386dab18a094ad5ab87cbf3e68aaa4f79569475c20084e293c2360b2",
+   "verify_verdict": "PASS",
+   "duration_sec": 29.958
+  }
+ ]
+}

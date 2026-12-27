@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_10_随时退，这三个字最管用\\04_切片视频\\shot_03.mp4",
+  "clip_sha": "7cc0d58fa79279b73f3ace4f7c8b5b078f3f487e18f103244881fccc230557ee",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.46,
+      "end": 9.56,
+      "text": "那我忘了用呢，过期不怕,也得看条件。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "那我忘了用呢？",
+    "过期不怕，也得看条件。"
+  ],
+  "matches": [
+    {
+      "line": "那我忘了用呢？",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.46,
+      "end": 4.1
+    },
+    {
+      "line": "过期不怕，也得看条件。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 4.1,
+      "end": 9.56
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125
+}

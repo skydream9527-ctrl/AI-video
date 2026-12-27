@@ -1,0 +1,466 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_10 随时退，这三个字最管用",
+  "speedup_factor": 1.43617,
+  "style": {
+    "name": "product",
+    "font": 21,
+    "gain": -26,
+    "transition": 0.12,
+    "tail": 1.8,
+    "music": "轻电子节拍，95–110 BPM",
+    "rhythm": "细节展示与重点定格"
+  },
+  "voice_gain": 0,
+  "opening_card": null,
+  "segments": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 7.042,
+      "duration": 7.042
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 7.042,
+      "end": 14.084,
+      "duration": 7.042
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 14.084,
+      "end": 21.126,
+      "duration": 7.042
+    },
+    {
+      "id": "shot_04",
+      "file": "fast_04.mp4",
+      "start": 21.126,
+      "end": 28.168,
+      "duration": 7.042
+    }
+  ],
+  "transitions": [
+    {
+      "time": 7.042,
+      "duration": 0.12
+    },
+    {
+      "time": 14.084,
+      "duration": 0.12
+    },
+    {
+      "time": 21.126,
+      "duration": 0.12
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 1.54,
+      "end": 4.2,
+      "lines": [
+        "买之前我",
+        "先问一句。"
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "start": 4.28,
+      "end": 6.94,
+      "lines": [
+        "随时退，",
+        "是这么退吗？"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 8.782,
+      "end": 11.286,
+      "lines": [
+        "人站好，",
+        "说的是退券。"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 11.365,
+      "end": 14.044,
+      "lines": [
+        "先看团购",
+        "页怎么写。"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 14.124,
+      "end": 16.86,
+      "lines": [
+        "那我忘了用呢？"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 16.94,
+      "end": 21.054,
+      "lines": [
+        "过期不怕，",
+        "也得看条件。"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 21.326,
+      "end": 23.511,
+      "lines": [
+        "随时退，",
+        "规则看明白了。"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 23.591,
+      "end": 25.326,
+      "lines": [
+        "这回能往前走了。"
+      ]
+    }
+  ],
+  "subtitle_adjustments": [
+    {
+      "shot": "shot_01",
+      "lines": [
+        "买之前我",
+        "先问一句。"
+      ],
+      "from": [
+        1.54,
+        4.44
+      ],
+      "to": [
+        1.54,
+        4.2
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "lines": [
+        "随时退，",
+        "是这么退吗？"
+      ],
+      "from": [
+        4.04,
+        6.94
+      ],
+      "to": [
+        4.28,
+        6.94
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "lines": [
+        "人站好，",
+        "说的是退券。"
+      ],
+      "from": [
+        8.782,
+        11.369
+      ],
+      "to": [
+        8.782,
+        11.286
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "lines": [
+        "先看团购",
+        "页怎么写。"
+      ],
+      "from": [
+        11.282,
+        14.084
+      ],
+      "to": [
+        11.365,
+        14.044
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "lines": [
+        "那我忘了用呢？"
+      ],
+      "from": [
+        14.084,
+        17.1
+      ],
+      "to": [
+        14.124,
+        16.86
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "lines": [
+        "过期不怕，",
+        "也得看条件。"
+      ],
+      "from": [
+        16.7,
+        21.054
+      ],
+      "to": [
+        16.94,
+        21.054
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "lines": [
+        "随时退，",
+        "规则看明白了。"
+      ],
+      "from": [
+        21.326,
+        23.751
+      ],
+      "to": [
+        21.326,
+        23.511
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "lines": [
+        "这回能往前走了。"
+      ],
+      "from": [
+        23.351,
+        25.326
+      ],
+      "to": [
+        23.591,
+        25.326
+      ]
+    }
+  ],
+  "bgm": {
+    "start": 0,
+    "end": 29.968,
+    "volume_db": -26,
+    "fade_out": 0.4,
+    "file": "BGM_剪映素材库_轻柔纯音乐.mp3"
+  },
+  "tail_card": {
+    "file": "门头尾卡_720x1280.jpg",
+    "start": 28.168,
+    "end": 29.968,
+    "dissolve": 0.3,
+    "subtitle": [
+      "随时退"
+    ]
+  },
+  "total": 29.968,
+  "name": "ep_10_随时退，这三个字最管用",
+  "display_name": "顺风顺水休闲洗浴 · ep_10 随时退，这三个字最管用",
+  "jianying_problems": [],
+  "rounds": [
+    {
+      "id": "r01",
+      "title": "画面骨架",
+      "mode": "new",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 29.968,
+        "transitions": [
+          7.042,
+          14.084,
+          21.126
+        ],
+        "tail": {
+          "start": 28.168,
+          "end": 29.968
+        },
+        "subtitles": [],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r02",
+      "title": "字号校准",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 29.968,
+        "transitions": [
+          7.042,
+          14.084,
+          21.126
+        ],
+        "tail": {
+          "start": 28.168,
+          "end": 29.968
+        },
+        "subtitles": [
+          {
+            "start": 16.94,
+            "end": 21.054,
+            "text": "过期不怕，／也得看条件。"
+          },
+          {
+            "start": 21.326,
+            "end": 23.511,
+            "text": "随时退，／规则看明白了。"
+          }
+        ],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r03",
+      "title": "字幕补齐",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 29.968,
+        "transitions": [
+          7.042,
+          14.084,
+          21.126
+        ],
+        "tail": {
+          "start": 28.168,
+          "end": 29.968
+        },
+        "subtitles": [
+          {
+            "start": 1.54,
+            "end": 4.2,
+            "text": "买之前我／先问一句。"
+          },
+          {
+            "start": 4.28,
+            "end": 6.94,
+            "text": "随时退，／是这么退吗？"
+          },
+          {
+            "start": 8.782,
+            "end": 11.286,
+            "text": "人站好，／说的是退券。"
+          },
+          {
+            "start": 11.365,
+            "end": 14.044,
+            "text": "先看团购／页怎么写。"
+          },
+          {
+            "start": 14.124,
+            "end": 16.86,
+            "text": "那我忘了用呢？"
+          },
+          {
+            "start": 16.94,
+            "end": 21.054,
+            "text": "过期不怕，／也得看条件。"
+          },
+          {
+            "start": 21.326,
+            "end": 23.511,
+            "text": "随时退，／规则看明白了。"
+          },
+          {
+            "start": 23.591,
+            "end": 25.326,
+            "text": "这回能往前走了。"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 28.168,
+          "end": 29.968,
+          "text": "随时退"
+        },
+        "bgm": false
+      }
+    },
+    {
+      "id": "r04",
+      "title": "BGM",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 29.968,
+        "transitions": [
+          7.042,
+          14.084,
+          21.126
+        ],
+        "tail": {
+          "start": 28.168,
+          "end": 29.968
+        },
+        "subtitles": [
+          {
+            "start": 1.54,
+            "end": 4.2,
+            "text": "买之前我／先问一句。"
+          },
+          {
+            "start": 4.28,
+            "end": 6.94,
+            "text": "随时退，／是这么退吗？"
+          },
+          {
+            "start": 8.782,
+            "end": 11.286,
+            "text": "人站好，／说的是退券。"
+          },
+          {
+            "start": 11.365,
+            "end": 14.044,
+            "text": "先看团购／页怎么写。"
+          },
+          {
+            "start": 14.124,
+            "end": 16.86,
+            "text": "那我忘了用呢？"
+          },
+          {
+            "start": 16.94,
+            "end": 21.054,
+            "text": "过期不怕，／也得看条件。"
+          },
+          {
+            "start": 21.326,
+            "end": 23.511,
+            "text": "随时退，／规则看明白了。"
+          },
+          {
+            "start": 23.591,
+            "end": 25.326,
+            "text": "这回能往前走了。"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 28.168,
+          "end": 29.968,
+          "text": "随时退"
+        },
+        "bgm": true
+      }
+    }
+  ]
+}

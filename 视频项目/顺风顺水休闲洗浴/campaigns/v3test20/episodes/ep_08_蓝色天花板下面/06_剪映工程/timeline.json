@@ -1,0 +1,196 @@
+{
+  "schema": "ai-video-timeline/v2",
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24
+  },
+  "duration": 30.0,
+  "assets": {
+    "fast_01.mp4": {
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_08_蓝色天花板下面\\04_切片视频\\fast\\fast_01.mp4",
+      "sha256": "f117ffb7e049fc6863fe2e45fc55830a4a47f33e37d7d556dcd2e4b40681ce09"
+    },
+    "fast_02.mp4": {
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_08_蓝色天花板下面\\04_切片视频\\fast\\fast_02.mp4",
+      "sha256": "757dc4a993c98cd761871e311e0b1f01d688e58512777ad851b708f8bfef9c77"
+    },
+    "fast_03.mp4": {
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_08_蓝色天花板下面\\04_切片视频\\fast\\fast_03.mp4",
+      "sha256": "09062fbf6fb76c988391c94eeb7bfea18755e78a23337bfc39d5d7907c4f925f"
+    },
+    "fast_04.mp4": {
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_08_蓝色天花板下面\\04_切片视频\\fast\\fast_04.mp4",
+      "sha256": "59dec3bf7fa6e9212e1e11d4a6aeb5752044623dcc3a2d96e94c176aa3205c2c"
+    },
+    "门头尾卡_720x1280.jpg": {
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\门头尾卡_720x1280.jpg",
+      "sha256": "45daa52dcea718c8c492b00d531630e9d5a3a957a41b4566928087fe45110d95"
+    },
+    "BGM_剪映素材库_轻柔纯音乐.mp3": {
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\BGM_剪映素材库_轻柔纯音乐.mp3",
+      "sha256": "beab77e2ddd8bec4d771167f2bfdb2167ca976be099f81c994f699c15a1882e8"
+    }
+  },
+  "video_tracks": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 7.125,
+      "duration": 7.125,
+      "type": "video"
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 7.125,
+      "end": 14.25,
+      "duration": 7.125,
+      "type": "video"
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 14.25,
+      "end": 21.375,
+      "duration": 7.125,
+      "type": "video"
+    },
+    {
+      "id": "shot_04",
+      "file": "fast_04.mp4",
+      "start": 21.375,
+      "end": 28.5,
+      "duration": 7.125,
+      "type": "video"
+    },
+    {
+      "file": "门头尾卡_720x1280.jpg",
+      "start": 28.5,
+      "end": 30.0,
+      "dissolve": 0.3,
+      "subtitle": [
+        "更衣柜与洗漱区"
+      ],
+      "type": "still"
+    }
+  ],
+  "audio_tracks": [
+    {
+      "type": "original",
+      "gain_db": 0
+    },
+    {
+      "type": "music",
+      "start": 0,
+      "end": 30.0,
+      "volume_db": -25,
+      "fade_out": 0.4,
+      "file": "BGM_剪映素材库_轻柔纯音乐.mp3"
+    }
+  ],
+  "transitions": [
+    {
+      "time": 7.125,
+      "duration": 0.1
+    },
+    {
+      "time": 14.25,
+      "duration": 0.1
+    },
+    {
+      "time": 21.375,
+      "duration": 0.1
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 0.33,
+      "end": 2.987,
+      "lines": [
+        "这柜子通哪儿？"
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "start": 3.067,
+      "end": 6.14,
+      "lines": [
+        "能传送到浴池吗？"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 10.278,
+      "end": 12.105,
+      "lines": [
+        "只通你的衣服。"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 12.185,
+      "end": 14.25,
+      "lines": [
+        "洗漱台在这边。"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 14.83,
+      "end": 17.51,
+      "lines": [
+        "那券放过期了呢？"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 18.11,
+      "end": 21.31,
+      "lines": [
+        "过期不怕，",
+        "先看券上规则。"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 21.575,
+      "end": 23.485,
+      "lines": [
+        "还真到浴池了。"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 23.565,
+      "end": 25.475,
+      "lines": [
+        "原来得自己走！"
+      ]
+    },
+    {
+      "lines": [
+        "更衣柜与洗漱区"
+      ],
+      "start": 28.5,
+      "end": 30.0,
+      "tail": true
+    }
+  ],
+  "style": {
+    "name": "comedy",
+    "font": 21,
+    "gain": -25,
+    "transition": 0.1,
+    "tail": 1.5,
+    "music": "俏皮拨弦，110–125 BPM",
+    "rhythm": "快切，包袱后留白"
+  },
+  "export": {
+    "container": "mp4",
+    "video": "h264",
+    "audio": "aac"
+  }
+}

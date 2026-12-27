@@ -17,14 +17,14 @@
     "message": "导出片长 33 秒，企划 33 秒，偏差 +0 秒，参考范围 25～45 秒",
     "status": "ok"
   },
-  "video_sha": "69982df8134b8621dec7af52ffe8ccf87e37c0b291774368159bff24f8afca36",
-  "inputs": "7ed512db561468471bbfa20aae04cf216312e95157865d940a94b7bad263da4e",
-  "check": "a368302cf84fa84424037c321747e2c1a8ba5b6b230aba270fb375d3b343c015",
+  "video_sha": "af94e762b53ac5e8bf9589e9829a159d62d043758236a19d6451341fc0611e9f",
+  "inputs": "1211631d8c202d7b62cac2507c98e072d09f9fd00ff0bdf7b65995aae258f167",
+  "check": "5cde8b29020a922935a09601ba2d59e0343ffcd29a4eacc05b210069b4ae0609",
   "warnings": [
     {
       "item": "cut@15.75s",
       "verdict": "WARN",
-      "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 115.5, 'min_near_cut': 114.6, 'ydif_peak': 7.6, 'elevated_frames': 2}"
+      "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 116.7, 'min_near_cut': 114.7, 'ydif_peak': 7.5, 'elevated_frames': 2}"
     }
   ]
 }

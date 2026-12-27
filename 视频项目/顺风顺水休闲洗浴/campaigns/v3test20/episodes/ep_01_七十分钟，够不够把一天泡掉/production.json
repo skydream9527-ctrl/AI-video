@@ -17,8 +17,8 @@
     "message": "导出片长 31.875 秒，企划 32 秒，偏差 -0.125 秒，参考范围 25～45 秒。请复核镜头数量、节奏档位及尾卡时长",
     "status": "warning"
   },
-  "video": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\06_剪映工程\\render\\final.mp4",
-  "report": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\06_剪映工程\\render\\final_verify.md",
+  "video": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\06_剪映工程\\render\\final.mp4",
+  "report": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\06_剪映工程\\render\\final_verify.md",
   "warnings": [
     {
       "item": "企划时长",

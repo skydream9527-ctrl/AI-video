@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_03",
+  "generation_key": "7d03765b00d4538a49bc4fa3b9aaf75c3f60d49fbae84b3226b21f052c7f9a60",
+  "clip_sha": "8a02ebfa63cc1d39ca25d1cb1a70d36bd5d5a7fcfe6f85be08ccf5586374dd92",
+  "fast_sha": "0fba05f04ceb5fb11d2ab609299e168f4ea5b3f406c45e224bdfc3518b22e566",
+  "factor": 1.265625,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "实看shot_03_sheet.png：休息大厅成排躺床、墨绿枕头、叠放毛巾与深色格栅顶空镜，向下俯拍推进自然、无人无对白（扫描器两处报警经实看为白色枕面与顶灯高反差边误报，非字幕），保留真实织物与房间材质，判pass。",
+  "at": "2026-12-27T11:51:45"
+}

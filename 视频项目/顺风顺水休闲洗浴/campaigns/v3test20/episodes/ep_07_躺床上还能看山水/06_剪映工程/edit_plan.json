@@ -1,0 +1,400 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_07 躺床上还能看山水",
+  "speedup_factor": 1.265625,
+  "style": {
+    "name": "vlog",
+    "font": 19,
+    "gain": -24,
+    "transition": 0.18,
+    "tail": 2.0,
+    "music": "轻快木吉他，90–105 BPM",
+    "rhythm": "自然跟拍"
+  },
+  "voice_gain": 0,
+  "opening_card": {
+    "file": "门头尾卡_720x1280.jpg",
+    "start": 0.0,
+    "end": 0.8,
+    "duration": 0.8,
+    "mode": "overlay"
+  },
+  "segments": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 8.0,
+      "duration": 8.0
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 8.0,
+      "end": 16.0,
+      "duration": 8.0
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 16.0,
+      "end": 24.0,
+      "duration": 8.0
+    },
+    {
+      "id": "shot_04",
+      "file": "fast_04.mp4",
+      "start": 24.0,
+      "end": 32.0,
+      "duration": 8.0
+    }
+  ],
+  "transitions": [
+    {
+      "time": 8.0,
+      "duration": 0.18
+    },
+    {
+      "time": 16.0,
+      "duration": 0.18
+    },
+    {
+      "time": 24.0,
+      "duration": 0.18
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 0.0,
+      "end": 2.611,
+      "lines": [
+        "老周，山在哪儿？"
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "start": 2.691,
+      "end": 6.28,
+      "lines": [
+        "我看见上",
+        "山的路了。"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 9.26,
+      "end": 12.7,
+      "lines": [
+        "那是前台",
+        "的山水画。"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 12.78,
+      "end": 14.654,
+      "lines": [
+        "先带你去歇歇脚。"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 24.0,
+      "end": 25.51,
+      "lines": [
+        "还上山吗？"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 25.59,
+      "end": 29.83,
+      "lines": [
+        "今天就到山脚吧。"
+      ]
+    }
+  ],
+  "subtitle_adjustments": [
+    {
+      "shot": "shot_01",
+      "lines": [
+        "老周，山在哪儿？"
+      ],
+      "from": [
+        0.0,
+        2.851
+      ],
+      "to": [
+        0.0,
+        2.611
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "lines": [
+        "我看见上",
+        "山的路了。"
+      ],
+      "from": [
+        2.451,
+        6.28
+      ],
+      "to": [
+        2.691,
+        6.28
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "lines": [
+        "那是前台",
+        "的山水画。"
+      ],
+      "from": [
+        9.26,
+        12.94
+      ],
+      "to": [
+        9.26,
+        12.7
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "lines": [
+        "先带你去歇歇脚。"
+      ],
+      "from": [
+        12.54,
+        14.654
+      ],
+      "to": [
+        12.78,
+        14.654
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "lines": [
+        "还上山吗？"
+      ],
+      "from": [
+        24.0,
+        25.75
+      ],
+      "to": [
+        24.0,
+        25.51
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "lines": [
+        "今天就到山脚吧。"
+      ],
+      "from": [
+        25.35,
+        29.83
+      ],
+      "to": [
+        25.59,
+        29.83
+      ]
+    }
+  ],
+  "bgm": {
+    "start": 0,
+    "end": 34.0,
+    "volume_db": -24,
+    "fade_out": 0.4,
+    "file": "BGM_剪映素材库_轻柔纯音乐.mp3"
+  },
+  "tail_card": {
+    "file": "门头尾卡_720x1280.jpg",
+    "start": 32.0,
+    "end": 34.0,
+    "dissolve": 0.3,
+    "subtitle": [
+      "休息大厅山水墙"
+    ]
+  },
+  "total": 34.0,
+  "name": "ep_07_躺床上还能看山水",
+  "display_name": "顺风顺水休闲洗浴 · ep_07 躺床上还能看山水",
+  "jianying_problems": [],
+  "rounds": [
+    {
+      "id": "r01",
+      "title": "画面骨架",
+      "mode": "new",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 34.0,
+        "transitions": [
+          8.0,
+          16.0,
+          24.0
+        ],
+        "tail": {
+          "start": 32.0,
+          "end": 34.0
+        },
+        "subtitles": [],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r02",
+      "title": "字号校准",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 34.0,
+        "transitions": [
+          8.0,
+          16.0,
+          24.0
+        ],
+        "tail": {
+          "start": 32.0,
+          "end": 34.0
+        },
+        "subtitles": [
+          {
+            "start": 2.691,
+            "end": 6.28,
+            "text": "我看见上／山的路了。"
+          },
+          {
+            "start": 9.26,
+            "end": 12.7,
+            "text": "那是前台／的山水画。"
+          }
+        ],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r03",
+      "title": "字幕补齐",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 34.0,
+        "transitions": [
+          8.0,
+          16.0,
+          24.0
+        ],
+        "tail": {
+          "start": 32.0,
+          "end": 34.0
+        },
+        "subtitles": [
+          {
+            "start": 0.0,
+            "end": 2.611,
+            "text": "老周，山在哪儿？"
+          },
+          {
+            "start": 2.691,
+            "end": 6.28,
+            "text": "我看见上／山的路了。"
+          },
+          {
+            "start": 9.26,
+            "end": 12.7,
+            "text": "那是前台／的山水画。"
+          },
+          {
+            "start": 12.78,
+            "end": 14.654,
+            "text": "先带你去歇歇脚。"
+          },
+          {
+            "start": 24.0,
+            "end": 25.51,
+            "text": "还上山吗？"
+          },
+          {
+            "start": 25.59,
+            "end": 29.83,
+            "text": "今天就到山脚吧。"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 32.0,
+          "end": 34.0,
+          "text": "休息大厅山水墙"
+        },
+        "bgm": false
+      }
+    },
+    {
+      "id": "r04",
+      "title": "BGM",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 34.0,
+        "transitions": [
+          8.0,
+          16.0,
+          24.0
+        ],
+        "tail": {
+          "start": 32.0,
+          "end": 34.0
+        },
+        "subtitles": [
+          {
+            "start": 0.0,
+            "end": 2.611,
+            "text": "老周，山在哪儿？"
+          },
+          {
+            "start": 2.691,
+            "end": 6.28,
+            "text": "我看见上／山的路了。"
+          },
+          {
+            "start": 9.26,
+            "end": 12.7,
+            "text": "那是前台／的山水画。"
+          },
+          {
+            "start": 12.78,
+            "end": 14.654,
+            "text": "先带你去歇歇脚。"
+          },
+          {
+            "start": 24.0,
+            "end": 25.51,
+            "text": "还上山吗？"
+          },
+          {
+            "start": 25.59,
+            "end": 29.83,
+            "text": "今天就到山脚吧。"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 32.0,
+          "end": 34.0,
+          "text": "休息大厅山水墙"
+        },
+        "bgm": true
+      }
+    }
+  ]
+}

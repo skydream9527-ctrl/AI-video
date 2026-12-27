@@ -1,0 +1,11 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_03 第 1 次生成，seed 20263903
+[run] 已提交 prompt_id=70f65d65-cd38-44ab-a932-d0d4ca559e73
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_09_两百多，泡得舒服\04_切片视频\shot_03_00014_.mp4 (4639493 bytes)
+[run-project]   1.71–9.29  8开头的，5开头的。
+[speedup] shot_03.mp4 -> fast_03.mp4  factor=1.776316  4066478 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_09_两百多，泡得舒服\04_切片视频\fast\fast_03.mp4
+[run-project] 1 个镜头未完成，其余已完成：
+  - shot_03: 变速后质检未通过：缺句或含混：「八开头的？」没有对上听写结果，缺句或含混：「五开头的？」没有对上听写结果
+处理后用 --only shot_03 重跑

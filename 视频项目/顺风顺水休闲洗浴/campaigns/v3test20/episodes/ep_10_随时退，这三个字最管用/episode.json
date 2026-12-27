@@ -1,0 +1,307 @@
+{
+  "title": "随时退，这三个字最管用",
+  "pilot": false,
+  "idea_id": "idea_23",
+  "hook": "刚说要买，阿星先往后退了一步。",
+  "plot_summary": "阿星误把随时退理解成要在前台往后退。老周用团购页上的规则解开误会。阿星最后向前迈回半步，说这步才算想清楚。",
+  "cast_ids": [
+    "alien_guest",
+    "regular_guest"
+  ],
+  "primary_selling_point": "sp_10",
+  "secondary_selling_points": [
+    "sp_11",
+    "sp_13"
+  ],
+  "emotion": "犹豫→确认→下单",
+  "motivation": "怕被套住",
+  "conflict": "对退改不信任",
+  "cta": "下单前确认券面是否标明随时退，并看清适用条件和有效期。",
+  "tail_subtitle": "随时退",
+  "edit_style": "product",
+  "schema": "ai-video-episode/v2",
+  "planned_duration": 30,
+  "episode_id": "ep_10",
+  "narrative_template": "hook_first",
+  "seed_base": 20263000,
+  "pacing_preset": "comedy_fast",
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "往后退",
+      "purpose": "开头让观众先看见退半步的动作。",
+      "photo": "photo_05",
+      "point": "sp_10",
+      "mode": "comfy_i2i",
+      "cast": [
+        "alien_guest"
+      ],
+      "scene": "A warm reception desk with a framed ink landscape centered behind the counter, amber wall lights and a square grid ceiling.",
+      "shot_type": "medium wide shot",
+      "composition": "A-Xing stands on open floor in front of the counter with one foot slightly behind the other",
+      "action": "A-Xing stands on open floor in front of the counter with one foot slightly behind the other",
+      "gaze": "He looks to his right for reassurance",
+      "camera": "Fixed camera with clear floor space",
+      "say": [
+        [
+          "alien_guest",
+          "买之前我先问一句。",
+          "hesitant"
+        ],
+        [
+          "alien_guest",
+          "随时退，是这么退吗？",
+          "earnest"
+        ]
+      ],
+      "h3_action": "A-Xing takes a small step back. {1} He checks his footing and turns his eyes right. {2} His stance holds.",
+      "ambience": "Soft footsteps in the lobby and low indoor room tone",
+      "transition": "Cut on his puzzled expression",
+      "difficulty": "low",
+      "cast_positions": {
+        "alien_guest": "left of center, facing the lobby counter in three quarter profile, a young Chinese man with short black hair, warm natural skin, two short silver antennae and a closed light grey cotton bathrobe"
+      },
+      "overrides": [
+        {
+          "field": "kf_extra_en",
+          "op": "append",
+          "value": "A-Xing stands on open lobby floor on the guest side in front of the reception counter, left of center, full legs and feet visible on the open carpet with one foot stepping slightly behind the other in a small step back. Three-quarter profile facing right toward the counter for reassurance, both hands relaxed at his sides, the wooden reception counter surface and the framed ink landscape are in the background behind him.",
+          "reason": "首帧阿星站在柜台后方、腿从柜台下空隙露出像前台员工，改为站柜台外客人区空地并做退半步动作"
+        },
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "standing behind counter",
+            "hands resting on counter",
+            "receptionist",
+            "counter glass gap legs",
+            "computer monitor"
+          ],
+          "reason": "首帧阿星站在柜台后方、腿从柜台下空隙露出像前台员工，改为站柜台外客人区空地并做退半步动作"
+        },
+        {
+          "field": "denoise",
+          "op": "set",
+          "value": 0.82,
+          "reason": "首帧阿星站在柜台后方、腿从柜台下空隙露出像前台员工，改为站柜台外客人区空地并做退半步动作"
+        }
+      ]
+    },
+    {
+      "id": "shot_02",
+      "title": "是退券",
+      "purpose": "第一次解释所指对象，明确规则来源。",
+      "photo": "photo_05",
+      "point": "sp_10",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "scene": "A warm reception desk with a framed ink landscape centered behind the counter, amber wall lights and a square grid ceiling.",
+      "shot_type": "medium close-up",
+      "composition": "Lao Zhou holds back a smile with the lobby painting behind his shoulder",
+      "action": "Lao Zhou holds back a smile with the lobby painting behind his shoulder",
+      "gaze": "He looks left toward A-Xing",
+      "camera": "Static reverse angle",
+      "say": [
+        [
+          "regular_guest",
+          "人站好，说的是退券。",
+          "amused"
+        ],
+        [
+          "regular_guest",
+          "先看团购页怎么写。",
+          "guiding"
+        ]
+      ],
+      "h3_action": "Lao Zhou gives a brief smile. {1} He tilts his head and speaks carefully. {2} His expression stays warm.",
+      "ambience": "Soft footsteps in the lobby and low indoor room tone",
+      "transition": "Cut to a tighter angle by the bed",
+      "difficulty": "low",
+      "cast_positions": {
+        "regular_guest": "right of center, facing the lobby counter in three quarter profile, a middle-aged Chinese man with a neat dark hairline and a closed light grey cotton bathrobe"
+      },
+      "overrides": [
+        {
+          "field": "kf_extra_en",
+          "op": "append",
+          "value": "Lao Zhou, a middle-aged Chinese guest in a closed light grey bathrobe, stands on the guest side of the lobby in front of the reception counter (not behind it), right of center, medium close-up of head and shoulders, turned in three-quarter profile looking left toward A-Xing with a suppressed smile. The framed ink landscape hangs on the wall behind his shoulder, plain background counter with no computer screens.",
+          "reason": "首帧老周在柜台后面对收银屏像前台接待员，改为柜台外侧客人侧身朝左看向阿星"
+        },
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "behind the counter",
+            "receptionist",
+            "pos terminal",
+            "computer monitor",
+            "cash register",
+            "hotel staff"
+          ],
+          "reason": "首帧老周在柜台后面对收银屏像前台接待员，改为柜台外侧客人侧身朝左看向阿星"
+        },
+        {
+          "field": "denoise",
+          "op": "set",
+          "value": 0.82,
+          "reason": "首帧老周在柜台后面对收银屏像前台接待员，改为柜台外侧客人侧身朝左看向阿星"
+        }
+      ]
+    },
+    {
+      "id": "shot_03",
+      "title": "再问一次",
+      "purpose": "把过期和退款分开问，不补写到账时间或无条件承诺。",
+      "photo": "photo_07",
+      "point": "sp_11",
+      "mode": "comfy_i2i",
+      "cast": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "scene": "A warm wood treatment room with one cream massage bed, a grey towel, a green pillow and one glowing fan-shaped wall lamp above dark landscape wallpaper.",
+      "shot_type": "medium two-shot",
+      "composition": "Two guests stand near the bed foot with the fan lamp visible in the gap between them",
+      "action": "Two guests stand near the bed foot with the fan lamp visible in the gap between them",
+      "gaze": "A-Xing looks right and Lao Zhou looks left",
+      "camera": "Locked eye level",
+      "say": [
+        [
+          "alien_guest",
+          "那我忘了用呢？",
+          "concerned"
+        ],
+        [
+          "regular_guest",
+          "过期不怕，也得看条件。",
+          "measured"
+        ]
+      ],
+      "h3_action": "A-Xing frowns gently. {1} He falls quiet. Lao Zhou turns his chin toward him. {2} They share a small nod.",
+      "ambience": "Quiet room ambience with a soft rustle of cotton",
+      "transition": "Cut to A-Xing in the same warm light",
+      "difficulty": "medium",
+      "cast_positions": {
+        "alien_guest": "left of center, standing beside the foot of the bed, a young Chinese man with short black hair, warm natural skin, two short silver antennae and a closed light grey cotton bathrobe",
+        "regular_guest": "right of center, standing beside the foot of the bed, a middle-aged Chinese man with a neat dark hairline and a closed light grey cotton bathrobe"
+      },
+      "overrides": [
+        {
+          "field": "kf_extra_en",
+          "op": "append",
+          "value": "Exactly two Chinese men standing upright on the floor near the foot of the cream massage bed, neither sitting on the bed. On the left stands A-Xing, a young man with short black hair and two clearly visible short silver antennae, grey bathrobe, turned slightly right looking right toward his friend. On the right stands Lao Zhou, an older middle-aged man with a neat dark hairline and no antennae, grey bathrobe, looking left back at A-Xing. A glowing fan-shaped wall lamp is clearly visible on the dark landscape wallpaper in the gap between them.",
+          "reason": "首帧一坐姿一站姿且人物特征混淆、触角不清，按剧本重出阿星左站（短银触角）+老周右站、两人均站立、扇形灯在缝隙可见"
+        },
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "sitting on bed",
+            "woman",
+            "female face",
+            "hair bun",
+            "missing antennae",
+            "extra person",
+            "third person",
+            "identical twins"
+          ],
+          "reason": "首帧一坐姿一站姿且人物特征混淆、触角不清，按剧本重出阿星左站（短银触角）+老周右站、两人均站立、扇形灯在缝隙可见"
+        },
+        {
+          "field": "denoise",
+          "op": "set",
+          "value": 0.78,
+          "reason": "首帧一坐姿一站姿且人物特征混淆、触角不清，按剧本重出阿星左站（短银触角）+老周右站、两人均站立、扇形灯在缝隙可见"
+        },
+        {
+          "field": "subtitle_mask",
+          "op": "set",
+          "value": {
+            "x": 0.285,
+            "y": 0.688,
+            "w": 0.43,
+            "h": 0.05,
+            "spans": [
+              [
+                0.95,
+                2.5
+              ],
+              [
+                6.7,
+                10.12
+              ]
+            ]
+          },
+          "reason": "3080 H3 自带字幕 4fps 像素扫描定位（时段 [[0.95, 2.5], [6.7, 10.12]]），分时 delogo 避免全片压画面，复用已合格 H3 源片仅重变速"
+        }
+      ]
+    },
+    {
+      "id": "shot_04",
+      "title": "往前一步",
+      "purpose": "收回开头那半步，把购买决定落在看清条件上。",
+      "photo": "photo_07",
+      "point": "sp_10",
+      "mode": "comfy_i2i",
+      "cast": [
+        "alien_guest"
+      ],
+      "scene": "A warm wood treatment room with one cream massage bed, a grey towel, a green pillow and one glowing fan-shaped wall lamp above dark landscape wallpaper.",
+      "shot_type": "medium shot",
+      "composition": "A-Xing stands beside the cream bed with space ahead and the fan lamp clear of his head",
+      "action": "A-Xing stands beside the cream bed with space ahead and the fan lamp clear of his head",
+      "gaze": "His eyes lift toward the right",
+      "camera": "Gentle upward finish",
+      "say": [
+        [
+          "alien_guest",
+          "随时退，规则看明白了。",
+          "satisfied"
+        ],
+        [
+          "alien_guest",
+          "这回能往前走了。",
+          "relieved"
+        ]
+      ],
+      "h3_action": "A-Xing nods. {1} He leans forward a little. {2} He takes a half step toward his friend. The lens tilts to the fan lamp.",
+      "ambience": "Quiet room ambience with a soft rustle of cotton",
+      "transition": "Dissolve into the storefront card",
+      "difficulty": "low",
+      "cast_positions": {
+        "alien_guest": "left of center, standing beside the foot of the bed, a young Chinese man with short black hair, warm natural skin, two short silver antennae and a closed light grey cotton bathrobe"
+      },
+      "overrides": [
+        {
+          "field": "kf_extra_en",
+          "op": "append",
+          "value": "A-Xing stands beside the foot of the cream massage bed, left of center, with open floor space ahead of him, eyes lifting toward the right. On the wall behind him glows the single signature fan-shaped wall lamp (a wide semicircular folding-fan light fixture mounted flat on dark landscape wallpaper), clearly separated above and away from his head. Cream bed sheet, grey folded towel and dark green pillow on the bed, warm wood paneling.",
+          "reason": "首帧扇形壁灯被改画成圆环吊灯+挂钟灯且墙纸变色，强化招牌扇形壁灯与深色山水墙纸特征"
+        },
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "ring wire on ceiling",
+            "hanging pendant lamp",
+            "round paper lantern",
+            "golden mountain mural",
+            "extra person"
+          ],
+          "reason": "首帧扇形壁灯被改画成圆环吊灯+挂钟灯且墙纸变色，强化招牌扇形壁灯与深色山水墙纸特征"
+        },
+        {
+          "field": "denoise",
+          "op": "set",
+          "value": 0.7,
+          "reason": "首帧扇形壁灯被改画成圆环吊灯+挂钟灯且墙纸变色，强化招牌扇形壁灯与深色山水墙纸特征"
+        }
+      ]
+    }
+  ],
+  "fit_duration": true,
+  "style_override": "Live-action vertical 9:16 footage, realistic proportions, natural skin and fabric textures, restrained contrast and practical indoor lighting. Keep the original room geometry and materials."
+}

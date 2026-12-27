@@ -2,11 +2,11 @@
   "schema": "ai-video-visual/v1",
   "shot": "shot_01",
   "generation_key": "f2d7cbe145b243c42342202d92b15f39f24dd7805d3539746ab61e438222e002",
-  "clip_sha": "8cbf73256a93b1ff726b29c94d07cfd92320a2f39ab7e26629bbf0f0df995569",
-  "fast_sha": "4f07dd2451fef0686d6ed753fb471e1c2a8e296b3efc0259887e575b87581ed8",
+  "clip_sha": "385ea1bdacbbb523d475c698037efed11e7591c6ad69cf0eadfb86bac56095f1",
+  "fast_sha": "fbb84c47dbc0a633527cda7d8af47a752c0cf7271ac44f0505bf71f5fe655cfc",
   "factor": 1.285714,
   "subtitle_mask": null,
   "verdict": "pass",
-  "note": "qa拼图14格：阿星单人中近景、双银触角清晰、浅灰浴袍与池边一致、表情与喊停/追问口型匹配、无画内字幕与额外人物；原速变速听写通过",
-  "at": "2026-12-26T14:27:32"
+  "note": "实看11帧拼图：蓝马赛克大池与花岗岩池沿真实，阿星短银触角清晰，推近特写面部正常，全程无自带文字；原速/1.286x变速ASR pass（浴资等同音字已核对matched）。",
+  "at": "2026-12-27T10:22:50"
 }

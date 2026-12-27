@@ -1,0 +1,78 @@
+{
+  "run_id": "20261227_110131_WIN-3080",
+  "machine": "WIN-3080",
+  "hostname": "武装直升机",
+  "platform": "Windows 11",
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "commit": "f10caa3",
+  "started_at": "2026-12-27T11:01:31",
+  "shots_path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_06_木屋里坐十分钟\\05_ComfyUI工作流\\shots.json",
+  "args": {
+    "i2v": true,
+    "only": null,
+    "force": false,
+    "retry": 2,
+    "timeout": 5400,
+    "asr_model": "small",
+    "asr_device": "cpu",
+    "vad": true
+  },
+  "shots": [
+    {
+      "id": "shot_01",
+      "attempt": 1,
+      "seed": 20262601,
+      "generation_sec": 309.667,
+      "prompt_id": "44585e75-c414-460e-9d72-28a1ec5564c2",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.125
+    },
+    {
+      "id": "shot_02",
+      "attempt": 1,
+      "seed": 20262602,
+      "generation_sec": 309.577,
+      "prompt_id": "46fbb11e-2f91-4afe-a743-32d3cbb17636",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.125
+    },
+    {
+      "id": "shot_03",
+      "attempt": 1,
+      "seed": 20262603,
+      "generation_sec": 309.707,
+      "prompt_id": "dbc807e3-83a2-478b-ade9-26bf5762e54c",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.125
+    }
+  ],
+  "speedup": [
+    {
+      "id": "shot_01",
+      "fast": "fast_01.mp4",
+      "factor": 1.265625,
+      "verdict": "pass",
+      "duration": 8.0
+    },
+    {
+      "id": "shot_02",
+      "fast": "fast_02.mp4",
+      "factor": 1.265625,
+      "verdict": "pass",
+      "duration": 8.0
+    },
+    {
+      "id": "shot_03",
+      "fast": "fast_03.mp4",
+      "factor": 1.265625,
+      "verdict": "pass",
+      "duration": 8.0
+    }
+  ],
+  "status": "success",
+  "finished_at": "2026-12-27T11:17:44",
+  "elapsed_sec": 973.2
+}

@@ -1,0 +1,58 @@
+{
+  "round": "final",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 34.0,
+    "transitions": [
+      8.0,
+      16.0,
+      24.0
+    ],
+    "tail": {
+      "start": 32.0,
+      "end": 34.0
+    },
+    "subtitles": [
+      {
+        "start": 0.0,
+        "end": 2.611,
+        "text": "老周，山在哪儿？"
+      },
+      {
+        "start": 2.691,
+        "end": 6.28,
+        "text": "我看见上／山的路了。"
+      },
+      {
+        "start": 9.26,
+        "end": 12.7,
+        "text": "那是前台／的山水画。"
+      },
+      {
+        "start": 12.78,
+        "end": 14.654,
+        "text": "先带你去歇歇脚。"
+      },
+      {
+        "start": 24.0,
+        "end": 25.51,
+        "text": "还上山吗？"
+      },
+      {
+        "start": 25.59,
+        "end": 29.83,
+        "text": "今天就到山脚吧。"
+      }
+    ],
+    "tail_subtitle": {
+      "start": 32.0,
+      "end": 34.0,
+      "text": "休息大厅山水墙"
+    },
+    "bgm": true,
+    "final": true,
+    "bgm_target_mean_db": -44.0
+  }
+}

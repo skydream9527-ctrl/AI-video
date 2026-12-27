@@ -1,0 +1,38 @@
+{
+  "round": "r02",
+  "title": "字号校准",
+  "mode": "followup",
+  "name": "顺风顺水休闲洗浴 · ep_07 躺床上还能看山水",
+  "prompt_file": "r02_字号校准.md",
+  "attachments": [],
+  "export_title": "ep_07_躺床上还能看山水_r02",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 34.0,
+    "transitions": [
+      8.0,
+      16.0,
+      24.0
+    ],
+    "tail": {
+      "start": 32.0,
+      "end": 34.0
+    },
+    "subtitles": [
+      {
+        "start": 2.691,
+        "end": 6.28,
+        "text": "我看见上／山的路了。"
+      },
+      {
+        "start": 9.26,
+        "end": 12.7,
+        "text": "那是前台／的山水画。"
+      }
+    ],
+    "tail_subtitle": null,
+    "bgm": false
+  }
+}

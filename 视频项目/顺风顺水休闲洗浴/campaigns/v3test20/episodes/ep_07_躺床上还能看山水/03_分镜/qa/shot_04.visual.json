@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_04",
+  "generation_key": "b1462599537ba32fcbd266e2870d20c020697a4ab64f69163cca4d136d1ccc01",
+  "clip_sha": "2766d06f11112057d31a42dfcff4efbf37f51d8d31cbc7964362e8a5ccdad81d",
+  "fast_sha": "5c8f10ebbf7627103313e6ea3b853d70002fa3aeccebba8f00172c78e348f852",
+  "factor": 1.265625,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "实看shot_04_sheet.png：两人并坐白躺床收尾（左阿星右老周、年龄差与发际线可辨，中景下短银触角偏细但头顶细丝可辨；坐姿由首帧并排躺床延续，两人各自靠坐未重叠），视线与表情自然、无多余人物，原速与变速ASR全pass（还上山吗/今天就到山脚吧），无自带字幕，判pass。",
+  "at": "2026-12-27T11:51:47"
+}

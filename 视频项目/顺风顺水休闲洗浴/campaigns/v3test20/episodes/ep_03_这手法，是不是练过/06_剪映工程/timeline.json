@@ -8,23 +8,23 @@
   "duration": 31.05,
   "assets": {
     "fast_01.mp4": {
-      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\04_切片视频\\fast\\fast_01.mp4",
-      "sha256": "10459801eb2a5a7527038a5aa5f6280f0a233e4d5b1d82ac467bdc6268b0afdf"
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\04_切片视频\\fast\\fast_01.mp4",
+      "sha256": "b89afa519a6fe05348cb5f9a4a2e9597580572a3a78edf1e1acb598fc9031246"
     },
     "fast_02.mp4": {
-      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\04_切片视频\\fast\\fast_02.mp4",
-      "sha256": "4994d7bfc1ef3a0885d8b39eec1b3dc20103e831eca4f51745cdc36f86288d3a"
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\04_切片视频\\fast\\fast_02.mp4",
+      "sha256": "ff1cbaafb1984d80456d5b38b8564d0585935597f6b53c15625812ef7719ec41"
     },
     "fast_03.mp4": {
-      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\04_切片视频\\fast\\fast_03.mp4",
-      "sha256": "b1ab9b940ff352d49047bb528da84502be9d62ead23ef94242c367dcde2b75ad"
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\04_切片视频\\fast\\fast_03.mp4",
+      "sha256": "994509673cacecba39b1aa2ffd6ae689ee93eb9b9c5e81280a138ec6f406bd62"
     },
     "门头尾卡_720x1280.jpg": {
-      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\门头尾卡_720x1280.jpg",
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\门头尾卡_720x1280.jpg",
       "sha256": "45daa52dcea718c8c492b00d531630e9d5a3a957a41b4566928087fe45110d95"
     },
     "BGM_剪映素材库_轻柔纯音乐.mp3": {
-      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\BGM_剪映素材库_轻柔纯音乐.mp3",
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\BGM_剪映素材库_轻柔纯音乐.mp3",
       "sha256": "beab77e2ddd8bec4d771167f2bfdb2167ca976be099f81c994f699c15a1882e8"
     }
   },
@@ -91,31 +91,31 @@
   "subtitles": [
     {
       "shot": "shot_02",
-      "start": 10.24,
-      "end": 14.055,
+      "start": 10.11,
+      "end": 14.16,
       "lines": [
         "这手法，练过吧？"
       ]
     },
     {
       "shot": "shot_02",
-      "start": 14.135,
-      "end": 17.95,
+      "start": 14.24,
+      "end": 18.29,
       "lines": [
         "我还有俩问题。"
       ]
     },
     {
       "shot": "shot_03",
-      "start": 19.6,
-      "end": 23.883,
+      "start": 19.57,
+      "end": 23.857,
       "lines": [
         "一人一床一技师。"
       ]
     },
     {
       "shot": "shot_03",
-      "start": 25.037,
+      "start": 25.013,
       "end": 29.25,
       "lines": [
         "哎，那俩问题呢？"

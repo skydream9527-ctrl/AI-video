@@ -1,0 +1,38 @@
+{
+  "round": "r02",
+  "title": "字号校准",
+  "mode": "followup",
+  "name": "顺风顺水休闲洗浴 · ep_10 随时退，这三个字最管用",
+  "prompt_file": "r02_字号校准.md",
+  "attachments": [],
+  "export_title": "ep_10_随时退，这三个字最管用_r02",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 29.968,
+    "transitions": [
+      7.042,
+      14.084,
+      21.126
+    ],
+    "tail": {
+      "start": 28.168,
+      "end": 29.968
+    },
+    "subtitles": [
+      {
+        "start": 16.94,
+        "end": 21.054,
+        "text": "过期不怕，／也得看条件。"
+      },
+      {
+        "start": 21.326,
+        "end": 23.511,
+        "text": "随时退，／规则看明白了。"
+      }
+    ],
+    "tail_subtitle": null,
+    "bgm": false
+  }
+}

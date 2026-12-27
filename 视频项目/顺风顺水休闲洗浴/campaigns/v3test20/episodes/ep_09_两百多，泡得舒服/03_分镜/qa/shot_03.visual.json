@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_03",
+  "generation_key": "b420443d8f24f6360cc64745cd14dbe825560723018947a0d47559c97774d010",
+  "clip_sha": "e9f6bd00b07c69117797708cf2af36adbd7e689b85fe64629dd0a3e4c34f4b63",
+  "fast_sha": "bdf1119e38e48878d1308752f8c1198048ac99e41e85b02a439e922e7f30102e",
+  "factor": 1.3,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "1.3x及重出后复核：shot_03曾两次在1.776x变速后ASR失败（第一次8系统的/5系统的，重出seed 20263903后一次为巴啟图幻觉），倍率梯度实验证明1.32x-1.45x均误听而1.3x下『八开头的,五开头的』相似度1.0真实通过（期间一次CTranslate2多线程beam复读逗号异常，换次重听即恢复准确文本）；新seed 20263903画面升级为池边近景、触角清晰生动、无自带字（扫描框经抽帧核实为白牙齿高光误报）；shot_progress=(True,True)，未做人耳试听",
+  "at": "2026-12-27T13:23:47"
+}

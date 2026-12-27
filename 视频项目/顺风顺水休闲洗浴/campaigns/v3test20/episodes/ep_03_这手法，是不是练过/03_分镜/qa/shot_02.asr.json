@@ -1,11 +1,11 @@
 {
-  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\04_切片视频\\shot_02.mp4",
-  "clip_sha": "83b9f23d56dee3525c2d00a3314eb69be7060db1152afc0d754684bc2cb39920",
+  "clip": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\04_切片视频\\shot_02.mp4",
+  "clip_sha": "6c06f3b1c53cb54dabed422221d6d78d65b20dc09abd930b8a047e879ded96b6",
   "model": "small",
   "segments": [
     {
-      "start": 0.75,
-      "end": 8.32,
+      "start": 0.53,
+      "end": 8.47,
       "text": "这手法 练过吧 我还有俩问题。"
     }
   ],
@@ -21,16 +21,16 @@
       "matched": true,
       "similarity": 1.0,
       "segment": 0,
-      "start": 0.75,
-      "end": 4.535
+      "start": 0.53,
+      "end": 4.5
     },
     {
       "line": "我还有俩问题。",
       "matched": true,
       "similarity": 1.0,
       "segment": 0,
-      "start": 4.535,
-      "end": 8.32
+      "start": 4.5,
+      "end": 8.47
     }
   ],
   "extra": [],

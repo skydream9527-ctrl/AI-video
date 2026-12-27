@@ -1,11 +1,11 @@
 {
-  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_02_浴资里还带一池子水\\04_切片视频\\shot_02.mp4",
-  "clip_sha": "1210a5a764370e47bd7e22d1226d75edfb17a13fc4c532383135c8ba75623740",
+  "clip": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_02_浴资里还带一池子水\\04_切片视频\\shot_02.mp4",
+  "clip_sha": "c5d6d61abb44cd1e012e2fa4e9a3823d48d6bc2a7551f2e94a1e5455c0a12f47",
   "model": "small",
   "segments": [
     {
       "start": 0.43,
-      "end": 9.75,
+      "end": 9.72,
       "text": "男士预资含泡藻,那我能泡多大一块?"
     }
   ],
@@ -22,15 +22,15 @@
       "similarity": 0.714,
       "segment": 0,
       "start": 0.43,
-      "end": 4.158
+      "end": 4.146
     },
     {
       "line": "那我能泡多大一块？",
       "matched": true,
       "similarity": 1.0,
       "segment": 0,
-      "start": 4.779,
-      "end": 9.75
+      "start": 4.765,
+      "end": 9.72
     }
   ],
   "extra": [],

@@ -2,11 +2,11 @@
   "schema": "ai-video-visual/v1",
   "shot": "shot_03",
   "generation_key": "a67ecb57f3d2d59683cead9b0cbdf2e1a749ce234c968ae53e43079ef8265034",
-  "clip_sha": "893b9a6afd269e472ba732124dfbdd3bdb52c5e7d519ce61c109a24100ec9740",
-  "fast_sha": "b1ab9b940ff352d49047bb528da84502be9d62ead23ef94242c367dcde2b75ad",
+  "clip_sha": "6180f16a7740d8773b1fbce1bb8154fba1abc968d001d034aa55d5ab162b7e01",
+  "fast_sha": "994509673cacecba39b1aa2ffd6ae689ee93eb9b9c5e81280a138ec6f406bd62",
   "factor": 1.04024,
   "subtitle_mask": null,
   "verdict": "pass",
-  "note": "qa拼图11格：床尾双人全景，阿星靠枕、老周右侧站立，扇形壁灯完整无悬空脸与碎片、无第三人/画内字幕；原速变速听写两句齐全（技师被ASR同音识别为计时，以剧本字幕为准）",
-  "at": "2026-12-26T14:17:16"
+  "note": "实看本次新PNG拼图：坐床阿星与站立灰袍技师双人构图稳定、轮廓无重叠畸形、背景山水与扇形灯一致；4fps像素扫描无自带字，原速/变速ASR pass（同音字闯→床类已在字幕按原剧本呈现）。",
+  "at": "2026-12-27T10:43:22"
 }

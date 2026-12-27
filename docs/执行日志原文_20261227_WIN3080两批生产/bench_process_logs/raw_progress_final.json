@@ -1,0 +1,118 @@
+[
+ {
+  "jobs": 1,
+  "round": 1,
+  "start": "2026-12-27T13:42:37",
+  "wall_outer_sec": 131.623,
+  "wall_inner_sec": 131.102,
+  "sum_ep_wall_sec": 130.874,
+  "episodes": [
+   {
+    "start": "2026-12-27T13:42:38.125",
+    "end": "2026-12-27T13:43:10.483",
+    "wall_sec": 32.358,
+    "final_mp4_sha256": "22385eedd7d10e14a02daf432dfb64835ac27612413113b146b7ebf33e71bb42",
+    "verify_verdict": "PASS",
+    "duration_sec": 34.0
+   },
+   {
+    "start": "2026-12-27T13:43:10.494",
+    "end": "2026-12-27T13:43:41.956",
+    "wall_sec": 31.462,
+    "final_mp4_sha256": "dc5ea4dad714a8738ab44ed33cf98b7a8767256bd20a1bfb083863d70926050a",
+    "verify_verdict": "PASS",
+    "duration_sec": 30.0
+   },
+   {
+    "start": "2026-12-27T13:43:41.965",
+    "end": "2026-12-27T13:44:18.033",
+    "wall_sec": 36.068,
+    "final_mp4_sha256": "765361b666a3fbff97683587b6484e97b0c06201dfe195e922a7dce895a4c9a6",
+    "verify_verdict": "PASS",
+    "duration_sec": 40.458
+   },
+   {
+    "start": "2026-12-27T13:44:18.047",
+    "end": "2026-12-27T13:44:49.034",
+    "wall_sec": 30.986,
+    "final_mp4_sha256": "36e5e510e2075c75f4af48050d4f4bec29799d94de3b91f64eec2bb3c734f8c8",
+    "verify_verdict": "PASS",
+    "duration_sec": 29.958
+   }
+  ],
+  "ep_names": [
+   "ep_07",
+   "ep_08",
+   "ep_09",
+   "ep_10"
+  ],
+  "cpu_mean_pct": 24.8,
+  "cpu_peak_pct": 99.4,
+  "mem_used_peak_gb": 10.7,
+  "avail_mem_min_gb": 21.12,
+  "tree_rss_peak_gb": 0.63,
+  "gpu_util_max_pct": 23.0,
+  "gpu_mem_max_mb": 998.0,
+  "disk_read_mb": 1.9,
+  "disk_write_mb": 347.2,
+  "sample_count": 485
+ },
+ {
+  "jobs": 1,
+  "round": 2,
+  "start": "2026-12-27T13:44:51",
+  "wall_outer_sec": 132.98,
+  "wall_inner_sec": 132.458,
+  "sum_ep_wall_sec": 132.225,
+  "episodes": [
+   {
+    "start": "2026-12-27T13:44:52.422",
+    "end": "2026-12-27T13:45:25.923",
+    "wall_sec": 33.5,
+    "final_mp4_sha256": "22385eedd7d10e14a02daf432dfb64835ac27612413113b146b7ebf33e71bb42",
+    "verify_verdict": "PASS",
+    "duration_sec": 34.0
+   },
+   {
+    "start": "2026-12-27T13:45:25.934",
+    "end": "2026-12-27T13:45:57.403",
+    "wall_sec": 31.469,
+    "final_mp4_sha256": "dc5ea4dad714a8738ab44ed33cf98b7a8767256bd20a1bfb083863d70926050a",
+    "verify_verdict": "PASS",
+    "duration_sec": 30.0
+   },
+   {
+    "start": "2026-12-27T13:45:57.412",
+    "end": "2026-12-27T13:46:33.675",
+    "wall_sec": 36.263,
+    "final_mp4_sha256": "765361b666a3fbff97683587b6484e97b0c06201dfe195e922a7dce895a4c9a6",
+    "verify_verdict": "PASS",
+    "duration_sec": 40.458
+   },
+   {
+    "start": "2026-12-27T13:46:33.690",
+    "end": "2026-12-27T13:47:04.683",
+    "wall_sec": 30.993,
+    "final_mp4_sha256": "36e5e510e2075c75f4af48050d4f4bec29799d94de3b91f64eec2bb3c734f8c8",
+    "verify_verdict": "PASS",
+    "duration_sec": 29.958
+   }
+  ],
+  "ep_names": [
+   "ep_07",
+   "ep_08",
+   "ep_09",
+   "ep_10"
+  ],
+  "cpu_mean_pct": 25.9,
+  "cpu_peak_pct": 100.0,
+  "mem_used_peak_gb": 10.74,
+  "avail_mem_min_gb": 21.08,
+  "tree_rss_peak_gb": 0.63,
+  "gpu_util_max_pct": 22.0,
+  "gpu_mem_max_mb": 1009.0,
+  "disk_read_mb": 35.7,
+  "disk_write_mb": 385.5,
+  "sample_count": 489
+ }
+]

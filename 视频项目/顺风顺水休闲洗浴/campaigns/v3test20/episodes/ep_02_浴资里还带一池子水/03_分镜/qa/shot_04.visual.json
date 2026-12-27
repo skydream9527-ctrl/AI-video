@@ -2,23 +2,26 @@
   "schema": "ai-video-visual/v1",
   "shot": "shot_04",
   "generation_key": "eb6ec50df41fae956b6638b123e0dfa61fddebc0a101ef03fc2f9412466e6de7",
-  "clip_sha": "29b00ac7525fa0faa6a4fd6445e11bc185046435c54ecc68a4246989e6a12231",
-  "fast_sha": "dcb2c84cd01ab25816252a0f04764d0657ad8af3d678ee5651e8f0fb55646b4b",
+  "clip_sha": "4fceac3747c08bd2a1c088923c070885f23fd67fe2d63027db3b0f6a742900a7",
+  "fast_sha": "0fa2e876a58ed87b6f91f1b79ca3e191c4728f6be075cd685e10522ba8e01ef9",
   "factor": 1.285714,
   "subtitle_mask": {
-    "x": 0.16,
-    "y": 0.655,
-    "w": 0.68,
-    "h": 0.08,
+    "x": 0.23,
+    "y": 0.645,
+    "w": 0.6,
+    "h": 0.085,
     "spans": [
       [
-        2.7,
-        9.9
+        2.55,
+        4.2
+      ],
+      [
+        5.8,
+        7.95
       ]
-    ],
-    "clip_sha": "29b00ac7525fa0faa6a4fd6445e11bc185046435c54ecc68a4246989e6a12231"
+    ]
   },
   "verdict": "pass",
-  "note": "已按subtitle_mask(0.16,0.655,0.68,0.08,spans 2.7-9.9)复用原片重做变速，qa拼图核对双人、浅蓝床与玻璃隔断正常，H3自带字幕已清除；原速变速听写两句齐全",
-  "at": "2026-12-26T14:39:23"
+  "note": "实看拼图与修补后fast_04帧：两人站位与浴袍一致、阿星触角可见；2.55-4.2s与5.8-7.95s自带字已框修，文字全消、床沿下沿有轻微柔化但与后期字幕位置错开不重叠；ASR pass。",
+  "at": "2026-12-27T10:22:53"
 }

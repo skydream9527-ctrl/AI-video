@@ -1,0 +1,41 @@
+{
+  "round": "r03",
+  "title": "字幕补齐",
+  "mode": "followup",
+  "name": "顺风顺水休闲洗浴 · ep_06 木屋里坐十分钟",
+  "prompt_file": "r03_字幕补齐.md",
+  "attachments": [],
+  "export_title": "ep_06_木屋里坐十分钟_r03",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 26.0,
+    "transitions": [
+      8.0,
+      16.0
+    ],
+    "tail": {
+      "start": 24.0,
+      "end": 26.0
+    },
+    "subtitles": [
+      {
+        "start": 8.58,
+        "end": 12.065,
+        "text": "十分钟还掐表啊？"
+      },
+      {
+        "start": 12.145,
+        "end": 15.63,
+        "text": "坐一会儿，／别硬撑。"
+      }
+    ],
+    "tail_subtitle": {
+      "start": 24.0,
+      "end": 26.0,
+      "text": "桑拿汗蒸"
+    },
+    "bgm": false
+  }
+}

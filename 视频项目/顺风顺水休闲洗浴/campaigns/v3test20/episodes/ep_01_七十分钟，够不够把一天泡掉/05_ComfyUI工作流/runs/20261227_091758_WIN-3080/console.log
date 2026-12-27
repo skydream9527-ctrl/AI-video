@@ -1,0 +1,24 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 旧片重判仍不通过（多出人声：8.39–9.98s「不许走」）；多出人声（静默约束已加强仍复现）→ 换 seed；若再失败请人工改台词节奏
+[run-project] shot_01 第 1 次生成，seed 20262102
+[run] 已提交 prompt_id=ae2132df-3d63-4ffd-80d7-e0ec7bbca07c
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\04_切片视频\shot_01_00010_.mp4 (2749226 bytes)
+[run-project]   2.06–9.06  70分钟，是罚站吗，是躺着不许走。
+[run-project] shot_02 第 1 次生成，seed 20262102
+[run] 已提交 prompt_id=f659817e-1c86-41d4-9298-952a34f980f9
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\04_切片视频\shot_02_00011_.mp4 (3063518 bytes)
+[run-project]   1.81–9.62  原来不用等,70分钟够用。
+[run-project] shot_03 第 1 次生成，seed 20262103
+[run] 已提交 prompt_id=120024a4-8811-4fc7-a1c6-1f4a62d8085e
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\04_切片视频\shot_03_00004_.mp4 (2194295 bytes)
+[run-project]   1.46–7.46  两百多炮的舒服,下班就能去。
+[speedup] shot_01.mp4 -> fast_01.mp4  factor=1.0  3813666 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\04_切片视频\fast\fast_01.mp4
+[speedup] shot_02.mp4 -> fast_02.mp4  factor=1.0  4158496 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\04_切片视频\fast\fast_02.mp4
+[speedup] shot_03.mp4 -> fast_03.mp4  factor=1.0  3096143 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\04_切片视频\fast\fast_03.mp4
+[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_01_七十分钟，够不够把一天泡掉\05_ComfyUI工作流\shots.json

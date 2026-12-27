@@ -1,17 +1,17 @@
 {
-  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_04_这池子蓝得不像话\\04_切片视频\\shot_01.mp4",
-  "clip_sha": "9cf8e4783836b9f54ad8ecff1dba8477abc776464849d2905069dae2fb40d910",
+  "clip": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_04_这池子蓝得不像话\\04_切片视频\\shot_01.mp4",
+  "clip_sha": "2ef4855af67dfd0eac11ee17442c3ab35530f6e6f6f5da29a34a809987c89d76",
   "model": "small",
   "segments": [
     {
-      "start": 0.78,
-      "end": 2.78,
-      "text": "你们把天搬进来啦!"
+      "start": 0.88,
+      "end": 2.88,
+      "text": "你们把天搬进来了。"
     },
     {
-      "start": 2.78,
+      "start": 2.88,
       "end": 8.12,
-      "text": "看仔细! 蓝马赛克!"
+      "text": "看仔细,蓝马赛克!"
     }
   ],
   "no_dialogue": false,
@@ -24,17 +24,17 @@
     {
       "line": "你们把天搬进来了？",
       "matched": true,
-      "similarity": 0.875,
+      "similarity": 1.0,
       "segment": 0,
-      "start": 0.78,
-      "end": 2.53
+      "start": 0.88,
+      "end": 2.88
     },
     {
       "line": "看仔细，蓝马赛克！",
       "matched": true,
       "similarity": 1.0,
       "segment": 1,
-      "start": 2.78,
+      "start": 2.88,
       "end": 8.12
     }
   ],

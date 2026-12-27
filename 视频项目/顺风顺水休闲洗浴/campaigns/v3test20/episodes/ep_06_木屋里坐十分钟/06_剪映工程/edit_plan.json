@@ -1,0 +1,249 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_06 木屋里坐十分钟",
+  "speedup_factor": 1.265625,
+  "style": {
+    "name": "ambient",
+    "font": 20,
+    "gain": -26,
+    "transition": 0.15,
+    "tail": 2.0,
+    "music": "舒缓治愈轻音乐，钢琴或木吉他，60–75 BPM",
+    "rhythm": "舒缓"
+  },
+  "voice_gain": 0,
+  "opening_card": null,
+  "segments": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 8.0,
+      "duration": 8.0
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 8.0,
+      "end": 16.0,
+      "duration": 8.0
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 16.0,
+      "end": 24.0,
+      "duration": 8.0
+    }
+  ],
+  "transitions": [
+    {
+      "time": 8.0,
+      "duration": 0.15
+    },
+    {
+      "time": 16.0,
+      "duration": 0.15
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_02",
+      "start": 8.58,
+      "end": 12.065,
+      "lines": [
+        "十分钟还掐表啊？"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 12.145,
+      "end": 15.63,
+      "lines": [
+        "坐一会儿，",
+        "别硬撑。"
+      ]
+    }
+  ],
+  "subtitle_adjustments": [
+    {
+      "shot": "shot_02",
+      "lines": [
+        "十分钟还掐表啊？"
+      ],
+      "from": [
+        8.58,
+        12.305
+      ],
+      "to": [
+        8.58,
+        12.065
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "lines": [
+        "坐一会儿，",
+        "别硬撑。"
+      ],
+      "from": [
+        11.905,
+        15.63
+      ],
+      "to": [
+        12.145,
+        15.63
+      ]
+    }
+  ],
+  "bgm": {
+    "start": 0,
+    "end": 26.0,
+    "volume_db": -26,
+    "fade_out": 0.4,
+    "file": "BGM_剪映素材库_轻柔纯音乐.mp3"
+  },
+  "tail_card": {
+    "file": "门头尾卡_720x1280.jpg",
+    "start": 24.0,
+    "end": 26.0,
+    "dissolve": 0.3,
+    "subtitle": [
+      "桑拿汗蒸"
+    ]
+  },
+  "total": 26.0,
+  "name": "ep_06_木屋里坐十分钟",
+  "display_name": "顺风顺水休闲洗浴 · ep_06 木屋里坐十分钟",
+  "jianying_problems": [],
+  "rounds": [
+    {
+      "id": "r01",
+      "title": "画面骨架",
+      "mode": "new",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 26.0,
+        "transitions": [
+          8.0,
+          16.0
+        ],
+        "tail": {
+          "start": 24.0,
+          "end": 26.0
+        },
+        "subtitles": [],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r02",
+      "title": "字号校准",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 26.0,
+        "transitions": [
+          8.0,
+          16.0
+        ],
+        "tail": {
+          "start": 24.0,
+          "end": 26.0
+        },
+        "subtitles": [
+          {
+            "start": 8.58,
+            "end": 12.065,
+            "text": "十分钟还掐表啊？"
+          },
+          {
+            "start": 12.145,
+            "end": 15.63,
+            "text": "坐一会儿，／别硬撑。"
+          }
+        ],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r03",
+      "title": "字幕补齐",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 26.0,
+        "transitions": [
+          8.0,
+          16.0
+        ],
+        "tail": {
+          "start": 24.0,
+          "end": 26.0
+        },
+        "subtitles": [
+          {
+            "start": 8.58,
+            "end": 12.065,
+            "text": "十分钟还掐表啊？"
+          },
+          {
+            "start": 12.145,
+            "end": 15.63,
+            "text": "坐一会儿，／别硬撑。"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 24.0,
+          "end": 26.0,
+          "text": "桑拿汗蒸"
+        },
+        "bgm": false
+      }
+    },
+    {
+      "id": "r04",
+      "title": "BGM",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 26.0,
+        "transitions": [
+          8.0,
+          16.0
+        ],
+        "tail": {
+          "start": 24.0,
+          "end": 26.0
+        },
+        "subtitles": [
+          {
+            "start": 8.58,
+            "end": 12.065,
+            "text": "十分钟还掐表啊？"
+          },
+          {
+            "start": 12.145,
+            "end": 15.63,
+            "text": "坐一会儿，／别硬撑。"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 24.0,
+          "end": 26.0,
+          "text": "桑拿汗蒸"
+        },
+        "bgm": true
+      }
+    }
+  ]
+}

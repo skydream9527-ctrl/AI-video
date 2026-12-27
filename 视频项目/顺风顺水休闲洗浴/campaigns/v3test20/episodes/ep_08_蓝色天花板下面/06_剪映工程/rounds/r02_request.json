@@ -1,0 +1,38 @@
+{
+  "round": "r02",
+  "title": "字号校准",
+  "mode": "followup",
+  "name": "顺风顺水休闲洗浴 · ep_08 蓝色天花板下面",
+  "prompt_file": "r02_字号校准.md",
+  "attachments": [],
+  "export_title": "ep_08_蓝色天花板下面_r02",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 30.0,
+    "transitions": [
+      7.125,
+      14.25,
+      21.375
+    ],
+    "tail": {
+      "start": 28.5,
+      "end": 30.0
+    },
+    "subtitles": [
+      {
+        "start": 3.067,
+        "end": 6.14,
+        "text": "能传送到浴池吗？"
+      },
+      {
+        "start": 18.11,
+        "end": 21.31,
+        "text": "过期不怕，／先看券上规则。"
+      }
+    ],
+    "tail_subtitle": null,
+    "bgm": false
+  }
+}

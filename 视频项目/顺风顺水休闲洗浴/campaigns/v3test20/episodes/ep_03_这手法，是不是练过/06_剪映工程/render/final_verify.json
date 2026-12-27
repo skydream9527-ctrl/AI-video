@@ -1,8 +1,8 @@
 {
   "round": "final",
-  "video": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\06_剪映工程\\render\\final.mp4",
-  "video_sha": "ad05457d8a4bb0c644ace615f58f73ed80e548de407b05034bfef63a49667e84",
-  "baseline": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\06_剪映工程\\render\\clean.mp4",
+  "video": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\06_剪映工程\\render\\final.mp4",
+  "video_sha": "ccfcb0d240399d29192d5b1e51351eed35dd29658a0bb577214c84ba15d0c708",
+  "baseline": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\06_剪映工程\\render\\clean.mp4",
   "verdict": "PASS",
   "info": {
     "width": 720,
@@ -25,12 +25,12 @@
     {
       "item": "cut@9.75s",
       "verdict": "OK",
-      "detail": "OK  {'baseline_luma': 105.0, 'min_near_cut': 81.7, 'ydif_peak': 17.3, 'elevated_frames': 3}"
+      "detail": "OK  {'baseline_luma': 105.2, 'min_near_cut': 80.1, 'ydif_peak': 16.9, 'elevated_frames': 3}"
     },
     {
       "item": "cut@19.50s",
       "verdict": "OK",
-      "detail": "OK  {'baseline_luma': 106.0, 'min_near_cut': 101.9, 'ydif_peak': 17.6, 'elevated_frames': 3}"
+      "detail": "OK  {'baseline_luma': 106.0, 'min_near_cut': 102.7, 'ydif_peak': 17.7, 'elevated_frames': 3}"
     },
     {
       "item": "tail",
@@ -43,34 +43,34 @@
       "detail": "导出片长 31.042 秒，企划 31 秒，偏差 +0.042 秒，参考范围 25～45 秒"
     },
     {
-      "item": "sub01@12.15s",
+      "item": "sub01@12.13s",
       "verdict": "OK",
-      "detail": "OK 字色像素=8611 行结构=[(940, 1013, 73)] 期望「这手法，练过吧？」 条带图 strip_01_t012.15.jpg"
+      "detail": "OK 字色像素=8622 行结构=[(940, 1013, 73)] 期望「这手法，练过吧？」 条带图 strip_01_t012.13.jpg"
     },
     {
-      "item": "sub02@16.04s",
+      "item": "sub02@16.27s",
       "verdict": "OK",
-      "detail": "OK 字色像素=9552 行结构=[(941, 1014, 73)] 期望「我还有俩问题。」 条带图 strip_02_t016.04.jpg"
+      "detail": "OK 字色像素=9540 行结构=[(941, 1014, 73)] 期望「我还有俩问题。」 条带图 strip_02_t016.27.jpg"
     },
     {
-      "item": "sub03@21.74s",
+      "item": "sub03@21.71s",
       "verdict": "OK",
-      "detail": "OK 字色像素=6256 行结构=[(940, 1014, 74)] 期望「一人一床一技师。」 条带图 strip_03_t021.74.jpg"
+      "detail": "OK 字色像素=6258 行结构=[(940, 1014, 74)] 期望「一人一床一技师。」 条带图 strip_03_t021.71.jpg"
     },
     {
-      "item": "sub04@27.14s",
+      "item": "sub04@27.13s",
       "verdict": "OK",
-      "detail": "OK 字色像素=10008 行结构=[(941, 1014, 73)] 期望「哎，那俩问题呢？」 条带图 strip_04_t027.14.jpg"
+      "detail": "OK 字色像素=10005 行结构=[(941, 1014, 73)] 期望「哎，那俩问题呢？」 条带图 strip_04_t027.13.jpg"
     },
     {
       "item": "tail_sub05@30.15s",
       "verdict": "OK",
-      "detail": "OK 字色像素=8211 行结构=[(991, 1065, 74)] 期望「专业技师手法」 条带图 strip_05_t030.15.jpg"
+      "detail": "OK 字色像素=8206 行结构=[(991, 1065, 74)] 期望「专业技师手法」 条带图 strip_05_t030.15.jpg"
     },
     {
       "item": "peak",
       "verdict": "OK",
-      "detail": "峰值 -2.9dB（上限 -1.5dB）"
+      "detail": "峰值 -2.8dB（上限 -1.5dB）"
     },
     {
       "item": "bgm",

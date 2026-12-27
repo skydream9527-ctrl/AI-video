@@ -1,12 +1,12 @@
 {
-  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\04_切片视频\\fast\\fast_03.mp4",
-  "clip_sha": "b1ab9b940ff352d49047bb528da84502be9d62ead23ef94242c367dcde2b75ad",
+  "clip": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\04_切片视频\\fast\\fast_03.mp4",
+  "clip_sha": "994509673cacecba39b1aa2ffd6ae689ee93eb9b9c5e81280a138ec6f406bd62",
   "model": "small",
   "segments": [
     {
-      "start": 0.3,
-      "end": 9.62,
-      "text": "一人一床一计事,那俩问题呢?"
+      "start": 0.27,
+      "end": 9.6,
+      "text": "一人一闯一计时,那俩问题呢?"
     }
   ],
   "no_dialogue": false,
@@ -19,18 +19,18 @@
     {
       "line": "一人一床一技师。",
       "matched": true,
-      "similarity": 0.714,
+      "similarity": 0.571,
       "segment": 0,
-      "start": 0.3,
-      "end": 4.183
+      "start": 0.27,
+      "end": 4.157
     },
     {
       "line": "哎，那俩问题呢？",
       "matched": true,
       "similarity": 0.833,
       "segment": 0,
-      "start": 5.737,
-      "end": 9.62
+      "start": 5.713,
+      "end": 9.6
     }
   ],
   "extra": [],

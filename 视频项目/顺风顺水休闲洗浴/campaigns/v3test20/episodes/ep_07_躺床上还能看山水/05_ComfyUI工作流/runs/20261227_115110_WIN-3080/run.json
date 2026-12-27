@@ -1,0 +1,41 @@
+{
+  "run_id": "20261227_115110_WIN-3080",
+  "machine": "WIN-3080",
+  "hostname": "武装直升机",
+  "platform": "Windows 11",
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "commit": "f10caa3",
+  "started_at": "2026-12-27T11:51:10",
+  "shots_path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_07_躺床上还能看山水\\05_ComfyUI工作流\\shots.json",
+  "args": {
+    "i2v": true,
+    "only": [
+      "shot_02"
+    ],
+    "force": false,
+    "retry": 2,
+    "timeout": 5400,
+    "asr_model": "small",
+    "asr_device": "cpu",
+    "vad": true
+  },
+  "shots": [
+    {
+      "id": "shot_02",
+      "skipped": true,
+      "note": "原速听写已通过，复用源片"
+    }
+  ],
+  "speedup": [
+    {
+      "id": "shot_02",
+      "fast": "fast_02.mp4",
+      "factor": 1.265625,
+      "verdict": "pass",
+      "duration": 8.0
+    }
+  ],
+  "status": "success",
+  "finished_at": "2026-12-27T11:51:27",
+  "elapsed_sec": 16.6
+}

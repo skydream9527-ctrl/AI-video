@@ -1,0 +1,72 @@
+{
+  "round": "r03",
+  "title": "字幕补齐",
+  "mode": "followup",
+  "name": "顺风顺水休闲洗浴 · ep_08 蓝色天花板下面",
+  "prompt_file": "r03_字幕补齐.md",
+  "attachments": [],
+  "export_title": "ep_08_蓝色天花板下面_r03",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 30.0,
+    "transitions": [
+      7.125,
+      14.25,
+      21.375
+    ],
+    "tail": {
+      "start": 28.5,
+      "end": 30.0
+    },
+    "subtitles": [
+      {
+        "start": 0.33,
+        "end": 2.987,
+        "text": "这柜子通哪儿？"
+      },
+      {
+        "start": 3.067,
+        "end": 6.14,
+        "text": "能传送到浴池吗？"
+      },
+      {
+        "start": 10.278,
+        "end": 12.105,
+        "text": "只通你的衣服。"
+      },
+      {
+        "start": 12.185,
+        "end": 14.25,
+        "text": "洗漱台在这边。"
+      },
+      {
+        "start": 14.83,
+        "end": 17.51,
+        "text": "那券放过期了呢？"
+      },
+      {
+        "start": 18.11,
+        "end": 21.31,
+        "text": "过期不怕，／先看券上规则。"
+      },
+      {
+        "start": 21.575,
+        "end": 23.485,
+        "text": "还真到浴池了。"
+      },
+      {
+        "start": 23.565,
+        "end": 25.475,
+        "text": "原来得自己走！"
+      }
+    ],
+    "tail_subtitle": {
+      "start": 28.5,
+      "end": 30.0,
+      "text": "更衣柜与洗漱区"
+    },
+    "bgm": false
+  }
+}

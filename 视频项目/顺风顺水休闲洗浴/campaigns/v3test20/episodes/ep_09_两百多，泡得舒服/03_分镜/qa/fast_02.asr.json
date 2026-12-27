@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_09_两百多，泡得舒服\\04_切片视频\\fast\\fast_02.mp4",
+  "clip_sha": "4e200775fa6a802169e202893bda0eb3d2d8e10605abfd1c3b6ded6635befbff",
+  "model": "small",
+  "segments": [
+    {
+      "start": 2.06,
+      "end": 7.34,
+      "text": "少猜一位,再给你两次机会。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "少猜一位。",
+    "再给你两次机会。"
+  ],
+  "matches": [
+    {
+      "line": "少猜一位。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 2.06,
+      "end": 3.98
+    },
+    {
+      "line": "再给你两次机会。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 3.98,
+      "end": 7.34
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 7.792
+}

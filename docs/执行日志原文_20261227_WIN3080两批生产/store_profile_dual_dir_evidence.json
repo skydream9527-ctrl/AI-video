@@ -1,0 +1,155 @@
+{
+  "stores_path": "E:\\video\\_sync\\AI-video\\stores\\顺风顺水休闲洗浴\\store_profile.json",
+  "stores_sha256": "5018fcfce2588cb4f29eaf0f05b6d67a69104d696c834ba3fd3cf27041abaa3e",
+  "project_path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\store_profile.json",
+  "project_sha256": "2083094dff0e7dffd1e2d562c07c4b176aca958a180a32a39126afcbedaae25b",
+  "selling_points_stores": [
+    {
+      "id": "sp_01",
+      "label": "70分钟云舒意境SPA",
+      "status": null
+    },
+    {
+      "id": "sp_02",
+      "label": "男士浴资含泡澡",
+      "status": null
+    },
+    {
+      "id": "sp_03",
+      "label": "专业技师手法",
+      "status": null
+    },
+    {
+      "id": "sp_04",
+      "label": "蓝色马赛克大浴池",
+      "status": null
+    },
+    {
+      "id": "sp_05",
+      "label": "暖木SPA房与扇形灯",
+      "status": null
+    },
+    {
+      "id": "sp_06",
+      "label": "桑拿汗蒸",
+      "status": null
+    },
+    {
+      "id": "sp_07",
+      "label": "休息大厅山水墙",
+      "status": null
+    },
+    {
+      "id": "sp_08",
+      "label": "更衣柜与洗漱区",
+      "status": null
+    },
+    {
+      "id": "sp_09",
+      "label": "两百多",
+      "status": null
+    },
+    {
+      "id": "sp_10",
+      "label": "随时退",
+      "status": null
+    },
+    {
+      "id": "sp_11",
+      "label": "过期不怕",
+      "status": null
+    },
+    {
+      "id": "sp_12",
+      "label": "能送兄弟",
+      "status": null
+    },
+    {
+      "id": "sp_13",
+      "label": "下班就能去",
+      "status": null
+    },
+    {
+      "id": "sp_14",
+      "label": "去了舍不得走",
+      "status": null
+    }
+  ],
+  "selling_points_project": [
+    {
+      "id": "sp_01",
+      "label": "70分钟云舒意境SPA",
+      "status": "confirmed"
+    },
+    {
+      "id": "sp_02",
+      "label": "男士浴资含泡澡",
+      "status": "confirmed"
+    },
+    {
+      "id": "sp_03",
+      "label": "专业技师手法",
+      "status": "confirmed"
+    },
+    {
+      "id": "sp_04",
+      "label": "蓝色马赛克大浴池",
+      "status": "confirmed"
+    },
+    {
+      "id": "sp_05",
+      "label": "暖木SPA房与扇形灯",
+      "status": "confirmed"
+    },
+    {
+      "id": "sp_06",
+      "label": "桑拿汗蒸",
+      "status": "confirmed"
+    },
+    {
+      "id": "sp_07",
+      "label": "休息大厅山水墙",
+      "status": "confirmed"
+    },
+    {
+      "id": "sp_08",
+      "label": "更衣柜与洗漱区",
+      "status": "confirmed"
+    },
+    {
+      "id": "sp_09",
+      "label": "两百多",
+      "status": "confirmed"
+    },
+    {
+      "id": "sp_10",
+      "label": "随时退",
+      "status": "confirmed"
+    },
+    {
+      "id": "sp_11",
+      "label": "过期不怕",
+      "status": "confirmed"
+    },
+    {
+      "id": "sp_12",
+      "label": "能送兄弟",
+      "status": "confirmed"
+    },
+    {
+      "id": "sp_13",
+      "label": "团购",
+      "status": "confirmed"
+    },
+    {
+      "id": "sp_14",
+      "label": "下班就能去",
+      "status": "confirmed"
+    },
+    {
+      "id": "sp_15",
+      "label": "去了舍不得走",
+      "status": "confirmed"
+    }
+  ]
+}

@@ -2,23 +2,26 @@
   "schema": "ai-video-visual/v1",
   "shot": "shot_01",
   "generation_key": "84bf5bce63bdb9c8d71bd3e7bb77d39f094b3b810db1aea45f89c18bfc1c004d",
-  "clip_sha": "9cf8e4783836b9f54ad8ecff1dba8477abc776464849d2905069dae2fb40d910",
-  "fast_sha": "39626dcec457a46ad200ef57c03a30a1da41a6c24b9f8f38739f8ba11dc32397",
+  "clip_sha": "2ef4855af67dfd0eac11ee17442c3ab35530f6e6f6f5da29a34a809987c89d76",
+  "fast_sha": "dda44659e909d22ff16cf5b7e19f2d99f3e33b1194859a0eb6e8bebbbe28853f",
   "factor": 1.065789,
   "subtitle_mask": {
-    "x": 0.16,
-    "y": 0.7,
-    "w": 0.68,
-    "h": 0.065,
+    "x": 0.17,
+    "y": 0.682,
+    "w": 0.57,
+    "h": 0.075,
     "spans": [
       [
-        0.6,
-        8.8
+        1.1,
+        2.95
+      ],
+      [
+        5.3,
+        7.95
       ]
-    ],
-    "clip_sha": "9cf8e4783836b9f54ad8ecff1dba8477abc776464849d2905069dae2fb40d910"
+    ]
   },
   "verdict": "pass",
-  "note": "已按subtitle_mask(0.16,0.70,0.68,0.065,spans 0.6-8.8)复用原片重做变速，qa拼图核对双人站位、蓝池面与顶灯倒影正常，H3自带字幕已清除；原速变速听写两句齐全",
-  "at": "2026-12-26T14:39:23"
+  "note": "实看全清帧与修补后fast_01帧：两人趴池沿浴袍与阿星触角自然、双手无畸形；原片1.1-2.95s与5.3-7.95s蓝水面自带字已窄框分时修补，修补后无残字，马赛克水面呈竖向波纹状柔化但与后期字幕错开不重叠；变速ASR pass。",
+  "at": "2026-12-27T10:55:14"
 }

@@ -1,0 +1,1475 @@
+{
+ "ep_01": {
+  "title": "七十分钟，够不够把一天泡掉",
+  "primary_selling_point": "sp_01",
+  "secondary_selling_points": [
+   "sp_09",
+   "sp_14"
+  ],
+  "tail_subtitle": "七十分钟云舒意境SPA",
+  "target_duration": null,
+  "delivery_duration": 31.875,
+  "delivery_time": "2026-12-27T09:58:24",
+  "delivery_verdict": "PASS",
+  "delivery_sha256": "b73dc0a5a01b330b7539e715b62a8bef8328b05ab409270077a0e52a8e33339f",
+  "fv_verdict": "PASS",
+  "fv_warns": [
+   {
+    "item": "企划时长",
+    "verdict": "WARN",
+    "detail": "导出片长 31.875 秒，企划 32 秒，偏差 -0.125 秒，参考范围 25～45 秒。请复核镜头数量、节奏档位及尾卡时长"
+   }
+  ],
+  "render_wall_est_sec": 10.35,
+  "firstframe_groups": {},
+  "shots": [
+   {
+    "id": "shot_01",
+    "attempts": [
+     {
+      "run_id": "20261227_091100_WIN-3080",
+      "seed": 20262101,
+      "prompt_id": null,
+      "start": null,
+      "end": null,
+      "wall_sec": null,
+      "gen_sec": null,
+      "verdict": "fail",
+      "reasons": [
+       "多出人声：8.39–9.98s「不许走」"
+      ],
+      "manual_ledger_only": true
+     },
+     {
+      "run_id": "20261227_091758_WIN-3080",
+      "seed": 20262102,
+      "prompt_id": "ae2132df-3d63-4ffd-80d7-e0ec7bbca07c",
+      "start": "2026-12-27 09:18:02",
+      "end": "2026-12-27 09:23:24",
+      "wall_sec": 321.27,
+      "gen_sec": 324.67,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 2,
+    "h3_gen_sum_sec": 324.67,
+    "clip_mtime": "2026-12-27T09:23:27",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 10.89,
+    "src_min_sim": 0.75,
+    "speed_factor": 1.0,
+    "fast_asr_sec_est": 6.83,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": null
+   },
+   {
+    "id": "shot_02",
+    "attempts": [
+     {
+      "run_id": "20261227_091758_WIN-3080",
+      "seed": 20262102,
+      "prompt_id": "f659817e-1c86-41d4-9298-952a34f980f9",
+      "start": "2026-12-27 09:23:38",
+      "end": "2026-12-27 09:29:01",
+      "wall_sec": 323.12,
+      "gen_sec": 324.542,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 324.54,
+    "clip_mtime": "2026-12-27T09:29:03",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 8.12,
+    "src_min_sim": 0.667,
+    "speed_factor": 1.0,
+    "fast_asr_sec_est": 8.29,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": null
+   },
+   {
+    "id": "shot_03",
+    "attempts": [
+     {
+      "run_id": "20261227_091758_WIN-3080",
+      "seed": 20262103,
+      "prompt_id": "120024a4-8811-4fc7-a1c6-1f4a62d8085e",
+      "start": "2026-12-27 09:29:11",
+      "end": "2026-12-27 09:34:36",
+      "wall_sec": 325.02,
+      "gen_sec": 339.62,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 339.62,
+    "clip_mtime": "2026-12-27T09:34:50",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 8.12,
+    "src_min_sim": 0.714,
+    "speed_factor": 1.0,
+    "fast_asr_sec_est": 6.51,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": null
+   }
+  ]
+ },
+ "ep_02": {
+  "title": "浴资里还带一池子水",
+  "primary_selling_point": "sp_02",
+  "secondary_selling_points": [
+   "sp_04",
+   "sp_09"
+  ],
+  "tail_subtitle": "男士浴资含泡澡",
+  "target_duration": 33,
+  "delivery_duration": 33.0,
+  "delivery_time": "2026-12-27T10:24:56",
+  "delivery_verdict": "PASS",
+  "delivery_sha256": "af94e762b53ac5e8bf9589e9829a159d62d043758236a19d6451341fc0611e9f",
+  "fv_verdict": "PASS",
+  "fv_warns": [
+   {
+    "item": "cut@15.75s",
+    "verdict": "WARN",
+    "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 116.7, 'min_near_cut': 114.7, 'ydif_peak': 7.5, 'elevated_frames': 2}"
+   }
+  ],
+  "render_wall_est_sec": 7.83,
+  "firstframe_groups": {},
+  "shots": [
+   {
+    "id": "shot_01",
+    "attempts": [
+     {
+      "run_id": "20261227_095913_WIN-3080",
+      "seed": 20262201,
+      "prompt_id": "c1327e54-efe7-44c9-ba09-36f1423a45d6",
+      "start": "2026-12-27 09:59:18",
+      "end": "2026-12-27 10:04:23",
+      "wall_sec": 305.34,
+      "gen_sec": 309.624,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.62,
+    "clip_mtime": "2026-12-27T10:04:27",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 13.15,
+    "src_min_sim": 1.0,
+    "speed_factor": 1.285714,
+    "fast_asr_sec_est": 6.81,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   },
+   {
+    "id": "shot_02",
+    "attempts": [
+     {
+      "run_id": "20261227_095913_WIN-3080",
+      "seed": 20262202,
+      "prompt_id": "c5876d79-21ad-445a-afa6-ef8d985f8e0a",
+      "start": "2026-12-27 10:04:40",
+      "end": "2026-12-27 10:09:49",
+      "wall_sec": 308.33,
+      "gen_sec": 309.727,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.73,
+    "clip_mtime": "2026-12-27T10:09:50",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 7.95,
+    "src_min_sim": 0.714,
+    "speed_factor": 1.285714,
+    "fast_asr_sec_est": 9.7,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   },
+   {
+    "id": "shot_03",
+    "attempts": [
+     {
+      "run_id": "20261227_095913_WIN-3080",
+      "seed": 20262203,
+      "prompt_id": "3caa3158-b615-406f-8a47-44257bc754ae",
+      "start": "2026-12-27 10:09:58",
+      "end": "2026-12-27 10:15:06",
+      "wall_sec": 307.9,
+      "gen_sec": 309.674,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.67,
+    "clip_mtime": "2026-12-27T10:15:08",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 8.72,
+    "src_min_sim": 0.889,
+    "speed_factor": 1.285714,
+    "fast_asr_sec_est": 6.67,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   },
+   {
+    "id": "shot_04",
+    "attempts": [
+     {
+      "run_id": "20261227_095913_WIN-3080",
+      "seed": 20262204,
+      "prompt_id": "a487af14-078a-4a93-b0c4-12c09386d9ca",
+      "start": "2026-12-27 10:15:17",
+      "end": "2026-12-27 10:20:24",
+      "wall_sec": 307.87,
+      "gen_sec": 309.678,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.68,
+    "clip_mtime": "2026-12-27T10:20:26",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 7.71,
+    "src_min_sim": 0.833,
+    "speed_factor": 1.285714,
+    "fast_asr_sec_est": 21.56,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   }
+  ]
+ },
+ "ep_03": {
+  "title": "这手法，是不是练过",
+  "primary_selling_point": "sp_03",
+  "secondary_selling_points": [
+   "sp_01",
+   "sp_05"
+  ],
+  "tail_subtitle": "专业技师手法",
+  "target_duration": 31,
+  "delivery_duration": 31.042,
+  "delivery_time": "2026-12-27T10:44:26",
+  "delivery_verdict": "PASS",
+  "delivery_sha256": "ccfcb0d240399d29192d5b1e51351eed35dd29658a0bb577214c84ba15d0c708",
+  "fv_verdict": "PASS",
+  "fv_warns": [],
+  "render_wall_est_sec": 8.13,
+  "firstframe_groups": {},
+  "shots": [
+   {
+    "id": "shot_01",
+    "attempts": [
+     {
+      "run_id": "20261227_102120_WIN-3080",
+      "seed": 20262301,
+      "prompt_id": "debc2a48-a21e-4ca4-b894-d929e64cdc15",
+      "start": "2026-12-27 10:21:24",
+      "end": "2026-12-27 10:26:29",
+      "wall_sec": 304.59,
+      "gen_sec": 309.656,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.66,
+    "clip_mtime": "2026-12-27T10:26:34",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 5.54,
+    "src_min_sim": 1.0,
+    "speed_factor": 1.04024,
+    "fast_asr_sec_est": 4.43,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   },
+   {
+    "id": "shot_02",
+    "attempts": [
+     {
+      "run_id": "20261227_102120_WIN-3080",
+      "seed": 20262302,
+      "prompt_id": "ae500952-bcd0-421b-99c8-3c27aebd27c9",
+      "start": "2026-12-27 10:26:39",
+      "end": "2026-12-27 10:31:46",
+      "wall_sec": 306.75,
+      "gen_sec": 309.692,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.69,
+    "clip_mtime": "2026-12-27T10:31:49",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 7.52,
+    "src_min_sim": 1.0,
+    "speed_factor": 1.04024,
+    "fast_asr_sec_est": 6.38,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   },
+   {
+    "id": "shot_03",
+    "attempts": [
+     {
+      "run_id": "20261227_102120_WIN-3080",
+      "seed": 20262303,
+      "prompt_id": "36252448-22c8-4527-bf6b-d5044818bbd6",
+      "start": "2026-12-27 10:31:56",
+      "end": "2026-12-27 10:37:04",
+      "wall_sec": 307.64,
+      "gen_sec": 309.719,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.72,
+    "clip_mtime": "2026-12-27T10:37:06",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 7.62,
+    "src_min_sim": 0.571,
+    "speed_factor": 1.04024,
+    "fast_asr_sec_est": 6.43,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   }
+  ]
+ },
+ "ep_04": {
+  "title": "这池子蓝得不像话",
+  "primary_selling_point": "sp_04",
+  "secondary_selling_points": [
+   "sp_02",
+   "sp_15"
+  ],
+  "tail_subtitle": "蓝色马赛克大浴池",
+  "target_duration": 30,
+  "delivery_duration": 30.0,
+  "delivery_time": "2026-12-27T10:58:56",
+  "delivery_verdict": "PASS",
+  "delivery_sha256": "f7c1c3ee330ec92c9d1dc96c928dba8d22be3386d7c0850b897cca6abbcd7f8d",
+  "fv_verdict": "PASS",
+  "fv_warns": [
+   {
+    "item": "cut@9.50s",
+    "verdict": "WARN",
+    "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 115.0, 'min_near_cut': 112.8, 'ydif_peak': 8.0, 'elevated_frames': 2}"
+   }
+  ],
+  "render_wall_est_sec": 7.1,
+  "firstframe_groups": {},
+  "shots": [
+   {
+    "id": "shot_01",
+    "attempts": [
+     {
+      "run_id": "20261227_103738_WIN-3080",
+      "seed": 20262401,
+      "prompt_id": "7ed42819-cf9f-40f2-adab-3344d3cf643b",
+      "start": "2026-12-27 10:37:42",
+      "end": "2026-12-27 10:42:53",
+      "wall_sec": 310.67,
+      "gen_sec": 324.76,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 324.76,
+    "clip_mtime": "2026-12-27T10:43:07",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 8.37,
+    "src_min_sim": 1.0,
+    "speed_factor": 1.065789,
+    "fast_asr_sec_est": 8.92,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   },
+   {
+    "id": "shot_02",
+    "attempts": [
+     {
+      "run_id": "20261227_103738_WIN-3080",
+      "seed": 20262402,
+      "prompt_id": "7dc02670-1efb-4c02-b139-3099ae03ea71",
+      "start": "2026-12-27 10:43:15",
+      "end": "2026-12-27 10:48:23",
+      "wall_sec": 307.62,
+      "gen_sec": 309.677,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.68,
+    "clip_mtime": "2026-12-27T10:48:25",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 7.82,
+    "src_min_sim": 0.857,
+    "speed_factor": 1.065789,
+    "fast_asr_sec_est": 6.68,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   },
+   {
+    "id": "shot_03",
+    "attempts": [
+     {
+      "run_id": "20261227_103738_WIN-3080",
+      "seed": 20262403,
+      "prompt_id": "20ae0ba4-79ad-4499-b2a8-cf00e735fea2",
+      "start": "2026-12-27 10:48:33",
+      "end": "2026-12-27 10:53:41",
+      "wall_sec": 308.0,
+      "gen_sec": 309.75,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.75,
+    "clip_mtime": "2026-12-27T10:53:43",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 7.54,
+    "src_min_sim": 1.0,
+    "speed_factor": 1.065789,
+    "fast_asr_sec_est": 6.37,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   }
+  ]
+ },
+ "ep_05": {
+  "title": "灯光落在床上的那一秒",
+  "primary_selling_point": "sp_05",
+  "secondary_selling_points": [
+   "sp_03",
+   "sp_15"
+  ],
+  "tail_subtitle": "暖木SPA房与扇形灯",
+  "target_duration": null,
+  "delivery_duration": 27.0,
+  "delivery_time": "2026-12-27T09:58:30",
+  "delivery_verdict": "PASS",
+  "delivery_sha256": "474fc93495ce0d41825cc9948812e1c1669454bc795c8ecedceb303c36472bea",
+  "fv_verdict": "PASS",
+  "fv_warns": [],
+  "render_wall_est_sec": 10.11,
+  "firstframe_groups": {},
+  "shots": [
+   {
+    "id": "shot_01",
+    "attempts": [
+     {
+      "run_id": "20261227_093526_WIN-3080",
+      "seed": 20262505,
+      "prompt_id": "a27ffbb6-e97b-48ac-b17f-6c180bae9918",
+      "start": "2026-12-27 09:35:30",
+      "end": "2026-12-27 09:40:41",
+      "wall_sec": 310.74,
+      "gen_sec": 324.587,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 324.59,
+    "clip_mtime": "2026-12-27T09:40:55",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 8.36,
+    "src_min_sim": 1.0,
+    "speed_factor": 1.215,
+    "fast_asr_sec_est": 8.58,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   },
+   {
+    "id": "shot_02",
+    "attempts": [
+     {
+      "run_id": "20261227_093526_WIN-3080",
+      "seed": 20262504,
+      "prompt_id": "d9580937-3518-43c4-815c-5a3be68777cf",
+      "start": "2026-12-27 09:41:03",
+      "end": "2026-12-27 09:46:12",
+      "wall_sec": 308.68,
+      "gen_sec": 309.645,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.64,
+    "clip_mtime": "2026-12-27T09:46:13",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 8.23,
+    "src_min_sim": 1.0,
+    "speed_factor": 1.215,
+    "fast_asr_sec_est": 6.6,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   },
+   {
+    "id": "shot_03",
+    "attempts": [
+     {
+      "run_id": "20261227_093526_WIN-3080",
+      "seed": 20262506,
+      "prompt_id": "cf9843fb-b616-4549-9b5d-167ed663c23f",
+      "start": "2026-12-27 09:46:21",
+      "end": "2026-12-27 09:51:30",
+      "wall_sec": 309.22,
+      "gen_sec": 309.62,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.62,
+    "clip_mtime": "2026-12-27T09:51:31",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 8.13,
+    "src_min_sim": 1.0,
+    "speed_factor": 1.215,
+    "fast_asr_sec_est": 6.39,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   }
+  ]
+ },
+ "ep_06": {
+  "title": "木屋里坐十分钟",
+  "primary_selling_point": "sp_06",
+  "secondary_selling_points": [
+   "sp_04",
+   "sp_15"
+  ],
+  "tail_subtitle": "桑拿汗蒸",
+  "target_duration": 26,
+  "delivery_duration": 26.0,
+  "delivery_time": "2026-12-27T11:19:38",
+  "delivery_verdict": "PASS",
+  "delivery_sha256": "250e4395bf4491d8e825f702a57ebadb5c47ab445dc52a4e15a1864f7cbf7b14",
+  "fv_verdict": "PASS",
+  "fv_warns": [
+   {
+    "item": "cut@16.00s",
+    "verdict": "WARN",
+    "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 118.9, 'min_near_cut': 99.8, 'ydif_peak': 9.7, 'elevated_frames': 4}"
+   }
+  ],
+  "render_wall_est_sec": 7.78,
+  "firstframe_groups": {
+   "shot_01": [
+    {
+     "first": "2026-12-27 10:54:35",
+     "last": "2026-12-27 10:54:35",
+     "span_sec": 0.0,
+     "n_imgs": 1
+    }
+   ],
+   "shot_02": [
+    {
+     "first": "2026-12-27 10:54:58",
+     "last": "2026-12-27 10:55:05",
+     "span_sec": 7.3,
+     "n_imgs": 2
+    }
+   ],
+   "shot_03": [
+    {
+     "first": "2026-12-27 10:55:14",
+     "last": "2026-12-27 10:55:14",
+     "span_sec": 0.0,
+     "n_imgs": 1
+    }
+   ]
+  },
+  "shots": [
+   {
+    "id": "shot_01",
+    "attempts": [
+     {
+      "run_id": "20261227_110131_WIN-3080",
+      "seed": 20262601,
+      "prompt_id": "44585e75-c414-460e-9d72-28a1ec5564c2",
+      "start": "2026-12-27 11:01:35",
+      "end": "2026-12-27 11:06:40",
+      "wall_sec": 304.93,
+      "gen_sec": 309.667,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.67,
+    "clip_mtime": "2026-12-27T11:06:45",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 7.94,
+    "src_min_sim": 1.0,
+    "speed_factor": 1.265625,
+    "fast_asr_sec_est": 4.46,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   },
+   {
+    "id": "shot_02",
+    "attempts": [
+     {
+      "run_id": "20261227_110131_WIN-3080",
+      "seed": 20262602,
+      "prompt_id": "46fbb11e-2f91-4afe-a743-32d3cbb17636",
+      "start": "2026-12-27 11:06:53",
+      "end": "2026-12-27 11:11:59",
+      "wall_sec": 306.51,
+      "gen_sec": 309.577,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.58,
+    "clip_mtime": "2026-12-27T11:12:02",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 8.61,
+    "src_min_sim": 1.0,
+    "speed_factor": 1.265625,
+    "fast_asr_sec_est": 6.52,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   },
+   {
+    "id": "shot_03",
+    "attempts": [
+     {
+      "run_id": "20261227_110131_WIN-3080",
+      "seed": 20262603,
+      "prompt_id": "dbc807e3-83a2-478b-ade9-26bf5762e54c",
+      "start": "2026-12-27 11:12:11",
+      "end": "2026-12-27 11:17:16",
+      "wall_sec": 305.38,
+      "gen_sec": 309.707,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.71,
+    "clip_mtime": "2026-12-27T11:17:21",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 5.49,
+    "src_min_sim": 1.0,
+    "speed_factor": 1.265625,
+    "fast_asr_sec_est": 4.36,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   }
+  ]
+ },
+ "ep_07": {
+  "title": "躺床上还能看山水",
+  "primary_selling_point": "sp_07",
+  "secondary_selling_points": [
+   "sp_08",
+   "sp_15"
+  ],
+  "tail_subtitle": "休息大厅山水墙",
+  "target_duration": 34,
+  "delivery_duration": 34.0,
+  "delivery_time": "2026-12-27T11:53:04",
+  "delivery_verdict": "PASS",
+  "delivery_sha256": "22385eedd7d10e14a02daf432dfb64835ac27612413113b146b7ebf33e71bb42",
+  "fv_verdict": "PASS",
+  "fv_warns": [],
+  "render_wall_est_sec": 8.26,
+  "firstframe_groups": {
+   "shot_01": [
+    {
+     "first": "2026-12-27 10:56:21",
+     "last": "2026-12-27 10:56:21",
+     "span_sec": 0.0,
+     "n_imgs": 1
+    },
+    {
+     "first": "2026-12-27 11:18:18",
+     "last": "2026-12-27 11:18:25",
+     "span_sec": 7.5,
+     "n_imgs": 2
+    }
+   ],
+   "shot_02": [
+    {
+     "first": "2026-12-27 10:56:37",
+     "last": "2026-12-27 10:56:37",
+     "span_sec": 0.0,
+     "n_imgs": 1
+    },
+    {
+     "first": "2026-12-27 11:18:42",
+     "last": "2026-12-27 11:18:52",
+     "span_sec": 9.9,
+     "n_imgs": 2
+    }
+   ],
+   "shot_03": [
+    {
+     "first": "2026-12-27 10:56:45",
+     "last": "2026-12-27 10:56:45",
+     "span_sec": 0.0,
+     "n_imgs": 1
+    }
+   ],
+   "shot_04": [
+    {
+     "first": "2026-12-27 10:57:05",
+     "last": "2026-12-27 10:57:05",
+     "span_sec": 0.0,
+     "n_imgs": 1
+    }
+   ]
+  },
+  "shots": [
+   {
+    "id": "shot_01",
+    "attempts": [
+     {
+      "run_id": "20261227_112400_WIN-3080",
+      "seed": 20262701,
+      "prompt_id": "0be37cfb-8e31-49f7-ba6b-8a694d2f7a5c",
+      "start": "2026-12-27 11:24:04",
+      "end": "2026-12-27 11:29:11",
+      "wall_sec": 306.39,
+      "gen_sec": 309.701,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.7,
+    "clip_mtime": "2026-12-27T11:29:14",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 10.55,
+    "src_min_sim": 1.0,
+    "speed_factor": 1.265625,
+    "fast_asr_sec_est": 6.66,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   },
+   {
+    "id": "shot_02",
+    "attempts": [
+     {
+      "run_id": "20261227_112400_WIN-3080",
+      "seed": 20262702,
+      "prompt_id": "db39d58c-4de8-4fd2-8735-7051b739615a",
+      "start": "2026-12-27 11:29:25",
+      "end": "2026-12-27 11:34:32",
+      "wall_sec": 307.28,
+      "gen_sec": 309.583,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.58,
+    "clip_mtime": "2026-12-27T11:34:34",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 7.62,
+    "src_min_sim": 1.0,
+    "speed_factor": 1.265625,
+    "fast_asr_sec_est": 9.54,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   },
+   {
+    "id": "shot_03",
+    "attempts": [
+     {
+      "run_id": "20261227_112400_WIN-3080",
+      "seed": 20262703,
+      "prompt_id": "dd6dda9b-dbd1-4f9b-957b-58db72ed493d",
+      "start": "2026-12-27 11:34:42",
+      "end": "2026-12-27 11:39:47",
+      "wall_sec": 305.18,
+      "gen_sec": 309.645,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.64,
+    "clip_mtime": "2026-12-27T11:39:52",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 5.5,
+    "src_min_sim": 1.0,
+    "speed_factor": 1.265625,
+    "fast_asr_sec_est": 4.34,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   },
+   {
+    "id": "shot_04",
+    "attempts": [
+     {
+      "run_id": "20261227_112400_WIN-3080",
+      "seed": 20262704,
+      "prompt_id": "8124886f-cabf-46a7-a377-07725ed6661d",
+      "start": "2026-12-27 11:39:57",
+      "end": "2026-12-27 11:45:05",
+      "wall_sec": 307.97,
+      "gen_sec": 309.711,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.71,
+    "clip_mtime": "2026-12-27T11:45:07",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 8.43,
+    "src_min_sim": 1.0,
+    "speed_factor": 1.265625,
+    "fast_asr_sec_est": 6.31,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   }
+  ]
+ },
+ "ep_08": {
+  "title": "蓝色天花板下面",
+  "primary_selling_point": "sp_08",
+  "secondary_selling_points": [
+   "sp_04",
+   "sp_11"
+  ],
+  "tail_subtitle": "更衣柜与洗漱区",
+  "target_duration": 30,
+  "delivery_duration": 30.0,
+  "delivery_time": "2026-12-27T12:17:54",
+  "delivery_verdict": "PASS",
+  "delivery_sha256": "dc5ea4dad714a8738ab44ed33cf98b7a8767256bd20a1bfb083863d70926050a",
+  "fv_verdict": "PASS",
+  "fv_warns": [],
+  "render_wall_est_sec": 7.46,
+  "firstframe_groups": {
+   "shot_01": [
+    {
+     "first": "2026-12-27 10:57:29",
+     "last": "2026-12-27 10:57:29",
+     "span_sec": 0.0,
+     "n_imgs": 1
+    },
+    {
+     "first": "2026-12-27 11:19:19",
+     "last": "2026-12-27 11:19:30",
+     "span_sec": 11.4,
+     "n_imgs": 2
+    }
+   ],
+   "shot_02": [
+    {
+     "first": "2026-12-27 10:57:49",
+     "last": "2026-12-27 10:57:49",
+     "span_sec": 0.0,
+     "n_imgs": 1
+    }
+   ],
+   "shot_03": [
+    {
+     "first": "2026-12-27 10:58:05",
+     "last": "2026-12-27 10:58:05",
+     "span_sec": 0.0,
+     "n_imgs": 1
+    }
+   ],
+   "shot_04": [
+    {
+     "first": "2026-12-27 10:58:21",
+     "last": "2026-12-27 10:58:21",
+     "span_sec": 0.0,
+     "n_imgs": 1
+    },
+    {
+     "first": "2026-12-27 11:19:47",
+     "last": "2026-12-27 11:19:54",
+     "span_sec": 7.3,
+     "n_imgs": 2
+    }
+   ]
+  },
+  "shots": [
+   {
+    "id": "shot_01",
+    "attempts": [
+     {
+      "run_id": "20261227_114547_WIN-3080",
+      "seed": 20262801,
+      "prompt_id": "6adaf21b-2910-4bcb-9d92-e47f4734f348",
+      "start": "2026-12-27 11:45:51",
+      "end": "2026-12-27 11:50:57",
+      "wall_sec": 305.88,
+      "gen_sec": 309.641,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.64,
+    "clip_mtime": "2026-12-27T11:51:01",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 7.09,
+    "src_min_sim": 0.857,
+    "speed_factor": 1.421053,
+    "fast_asr_sec_est": 6.64,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   },
+   {
+    "id": "shot_02",
+    "attempts": [
+     {
+      "run_id": "20261227_114547_WIN-3080",
+      "seed": 20262802,
+      "prompt_id": "40fe0977-8ebe-4175-853e-f11a00775ccc",
+      "start": "2026-12-27 11:51:08",
+      "end": "2026-12-27 11:56:15",
+      "wall_sec": 307.07,
+      "gen_sec": 309.629,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.63,
+    "clip_mtime": "2026-12-27T11:56:17",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 8.32,
+    "src_min_sim": 0.833,
+    "speed_factor": 1.421053,
+    "fast_asr_sec_est": 6.41,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   },
+   {
+    "id": "shot_03",
+    "attempts": [
+     {
+      "run_id": "20261227_114547_WIN-3080",
+      "seed": 20262803,
+      "prompt_id": "d4ecfea5-60fa-4e19-9d87-663cf4170a71",
+      "start": "2026-12-27 11:56:26",
+      "end": "2026-12-27 12:01:33",
+      "wall_sec": 306.92,
+      "gen_sec": 309.64,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.64,
+    "clip_mtime": "2026-12-27T12:01:35",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 7.96,
+    "src_min_sim": 0.857,
+    "speed_factor": 1.421053,
+    "fast_asr_sec_est": 6.77,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   },
+   {
+    "id": "shot_04",
+    "attempts": [
+     {
+      "run_id": "20261227_114547_WIN-3080",
+      "seed": 20262804,
+      "prompt_id": "a2c3edd1-36aa-4387-ae61-09a8cb7f381a",
+      "start": "2026-12-27 12:01:43",
+      "end": "2026-12-27 12:06:50",
+      "wall_sec": 306.69,
+      "gen_sec": 309.695,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.69,
+    "clip_mtime": "2026-12-27T12:06:53",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 7.98,
+    "src_min_sim": 0.667,
+    "speed_factor": 1.421053,
+    "fast_asr_sec_est": 9.02,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   }
+  ]
+ },
+ "ep_09": {
+  "title": "两百多，泡得舒服",
+  "primary_selling_point": "sp_09",
+  "secondary_selling_points": [
+   "sp_01",
+   "sp_10"
+  ],
+  "tail_subtitle": "两百多，泡得舒服",
+  "target_duration": 30,
+  "delivery_duration": 40.458,
+  "delivery_time": "2026-12-27T13:25:04",
+  "delivery_verdict": "PASS",
+  "delivery_sha256": "765361b666a3fbff97683587b6484e97b0c06201dfe195e922a7dce895a4c9a6",
+  "fv_verdict": "PASS",
+  "fv_warns": [
+   {
+    "item": "企划时长",
+    "verdict": "WARN",
+    "detail": "导出片长 40.458 秒，企划 30 秒，偏差 +10.458 秒，参考范围 25～45 秒，调整记录 为保猜价短句『八开头的/五开头的』变速后清晰可辨（原fit_duration拟合1.776x，实测1.32x-1.45x Whisper small变速听写均产生误听，1.3x相似度1.0），改用官方vlog_standard 1.3x口播预设，片长相应由30s调整至约40.4s（在25-45s参考范围内），不改动企划原文件。请复核镜头数量、节奏档位及尾卡时长"
+   }
+  ],
+  "render_wall_est_sec": 8.67,
+  "firstframe_groups": {
+   "shot_01": [
+    {
+     "first": "2026-12-27 10:58:46",
+     "last": "2026-12-27 10:58:46",
+     "span_sec": 0.0,
+     "n_imgs": 1
+    }
+   ],
+   "shot_02": [
+    {
+     "first": "2026-12-27 10:59:06",
+     "last": "2026-12-27 10:59:06",
+     "span_sec": 0.0,
+     "n_imgs": 1
+    }
+   ],
+   "shot_03": [
+    {
+     "first": "2026-12-27 10:59:22",
+     "last": "2026-12-27 10:59:22",
+     "span_sec": 0.0,
+     "n_imgs": 1
+    }
+   ],
+   "shot_04": [
+    {
+     "first": "2026-12-27 10:59:38",
+     "last": "2026-12-27 10:59:38",
+     "span_sec": 0.0,
+     "n_imgs": 1
+    },
+    {
+     "first": "2026-12-27 11:20:15",
+     "last": "2026-12-27 11:20:22",
+     "span_sec": 7.3,
+     "n_imgs": 2
+    }
+   ],
+   "shot_05": [
+    {
+     "first": "2026-12-27 10:59:58",
+     "last": "2026-12-27 10:59:58",
+     "span_sec": 0.0,
+     "n_imgs": 1
+    },
+    {
+     "first": "2026-12-27 11:20:42",
+     "last": "2026-12-27 11:20:53",
+     "span_sec": 11.3,
+     "n_imgs": 2
+    }
+   ]
+  },
+  "shots": [
+   {
+    "id": "shot_01",
+    "attempts": [
+     {
+      "run_id": "20261227_120734_WIN-3080",
+      "seed": 20262901,
+      "prompt_id": "23f00caa-4ce1-43bb-be45-52297a1ffbb4",
+      "start": "2026-12-27 12:07:39",
+      "end": "2026-12-27 12:12:44",
+      "wall_sec": 305.82,
+      "gen_sec": 309.577,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.58,
+    "clip_mtime": "2026-12-27T12:12:48",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 7.59,
+    "src_min_sim": 0.889,
+    "speed_factor": 1.3,
+    "fast_asr_sec_est": 8.34,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   },
+   {
+    "id": "shot_02",
+    "attempts": [
+     {
+      "run_id": "20261227_120734_WIN-3080",
+      "seed": 20262902,
+      "prompt_id": "41682631-d273-4b59-b82d-aeef7eeb5dfb",
+      "start": "2026-12-27 12:12:56",
+      "end": "2026-12-27 12:18:03",
+      "wall_sec": 307.03,
+      "gen_sec": 309.678,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.68,
+    "clip_mtime": "2026-12-27T12:18:05",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 6.94,
+    "src_min_sim": 1.0,
+    "speed_factor": 1.3,
+    "fast_asr_sec_est": 6.42,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   },
+   {
+    "id": "shot_03",
+    "attempts": [
+     {
+      "run_id": "20261227_120734_WIN-3080",
+      "seed": 20262903,
+      "prompt_id": "162df892-82ed-41e1-9791-15d2da791c1b",
+      "start": "2026-12-27 12:18:12",
+      "end": "2026-12-27 12:23:20",
+      "wall_sec": 307.64,
+      "gen_sec": 309.604,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     },
+     {
+      "run_id": "20261227_130219_WIN-3080",
+      "seed": 20263903,
+      "prompt_id": "70f65d65-cd38-44ab-a932-d0d4ca559e73",
+      "start": "2026-12-27 13:02:24",
+      "end": "2026-12-27 13:07:30",
+      "wall_sec": 306.46,
+      "gen_sec": 309.565,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 2,
+    "h3_gen_sum_sec": 619.17,
+    "clip_mtime": "2026-12-27T13:07:33",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 9.82,
+    "src_min_sim": 0.75,
+    "speed_factor": 1.3,
+    "fast_asr_sec_est": 187.86,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   },
+   {
+    "id": "shot_04",
+    "attempts": [
+     {
+      "run_id": "20261227_120734_WIN-3080",
+      "seed": 20262904,
+      "prompt_id": "dfa7e3b2-4bb6-4090-b851-01dec2293d8e",
+      "start": "2026-12-27 12:23:30",
+      "end": "2026-12-27 12:28:37",
+      "wall_sec": 306.67,
+      "gen_sec": 309.677,
+      "verdict": "fail",
+      "reasons": [
+       "缺句或含混：「具体价看团购页。」没有对上听写结果"
+      ],
+      "manual_ledger_only": false
+     },
+     {
+      "run_id": "20261227_120734_WIN-3080",
+      "seed": 20262905,
+      "prompt_id": "e6ae4d4a-a9f9-4a1f-bd57-d23fc2dfb9de",
+      "start": "2026-12-27 12:28:48",
+      "end": "2026-12-27 12:33:46",
+      "wall_sec": 298.11,
+      "gen_sec": 309.765,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 2,
+    "h3_gen_sum_sec": 619.44,
+    "clip_mtime": "2026-12-27T12:33:58",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 7.96,
+    "src_min_sim": 1.0,
+    "speed_factor": 1.3,
+    "fast_asr_sec_est": 6.6,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   },
+   {
+    "id": "shot_05",
+    "attempts": [
+     {
+      "run_id": "20261227_120734_WIN-3080",
+      "seed": 20262905,
+      "prompt_id": "b157c389-29dc-47fe-b4b4-9fe0b66fd51b",
+      "start": "2026-12-27 12:34:06",
+      "end": "2026-12-27 12:39:12",
+      "wall_sec": 306.65,
+      "gen_sec": 309.611,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.61,
+    "clip_mtime": "2026-12-27T12:39:15",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 7.78,
+    "src_min_sim": 1.0,
+    "speed_factor": 1.3,
+    "fast_asr_sec_est": 6.53,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   }
+  ]
+ },
+ "ep_10": {
+  "title": "随时退，这三个字最管用",
+  "primary_selling_point": "sp_10",
+  "secondary_selling_points": [
+   "sp_11",
+   "sp_13"
+  ],
+  "tail_subtitle": "随时退",
+  "target_duration": 30,
+  "delivery_duration": 29.958,
+  "delivery_time": "2026-12-27T13:05:04",
+  "delivery_verdict": "PASS",
+  "delivery_sha256": "36e5e510e2075c75f4af48050d4f4bec29799d94de3b91f64eec2bb3c734f8c8",
+  "fv_verdict": "PASS",
+  "fv_warns": [
+   {
+    "item": "cut@21.13s",
+    "verdict": "WARN",
+    "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 106.9, 'min_near_cut': 105.8, 'ydif_peak': 7.6, 'elevated_frames': 3}"
+   }
+  ],
+  "render_wall_est_sec": 7.38,
+  "firstframe_groups": {
+   "shot_01": [
+    {
+     "first": "2026-12-27 11:00:18",
+     "last": "2026-12-27 11:00:18",
+     "span_sec": 0.0,
+     "n_imgs": 1
+    },
+    {
+     "first": "2026-12-27 11:21:14",
+     "last": "2026-12-27 11:21:22",
+     "span_sec": 7.4,
+     "n_imgs": 2
+    }
+   ],
+   "shot_02": [
+    {
+     "first": "2026-12-27 11:00:34",
+     "last": "2026-12-27 11:00:34",
+     "span_sec": 0.0,
+     "n_imgs": 1
+    },
+    {
+     "first": "2026-12-27 11:21:38",
+     "last": "2026-12-27 11:21:45",
+     "span_sec": 7.3,
+     "n_imgs": 2
+    }
+   ],
+   "shot_03": [
+    {
+     "first": "2026-12-27 11:00:54",
+     "last": "2026-12-27 11:00:54",
+     "span_sec": 0.0,
+     "n_imgs": 1
+    },
+    {
+     "first": "2026-12-27 11:22:05",
+     "last": "2026-12-27 11:22:16",
+     "span_sec": 11.3,
+     "n_imgs": 2
+    }
+   ],
+   "shot_04": [
+    {
+     "first": "2026-12-27 11:01:13",
+     "last": "2026-12-27 11:01:13",
+     "span_sec": 0.0,
+     "n_imgs": 1
+    },
+    {
+     "first": "2026-12-27 11:22:36",
+     "last": "2026-12-27 11:22:47",
+     "span_sec": 11.3,
+     "n_imgs": 2
+    }
+   ]
+  },
+  "shots": [
+   {
+    "id": "shot_01",
+    "attempts": [
+     {
+      "run_id": "20261227_124003_WIN-3080",
+      "seed": 20263001,
+      "prompt_id": "35a8b098-d7e9-4e9f-885e-ee9ae4b7cd5f",
+      "start": "2026-12-27 12:40:08",
+      "end": "2026-12-27 12:45:13",
+      "wall_sec": 305.61,
+      "gen_sec": 309.614,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.61,
+    "clip_mtime": "2026-12-27T12:45:17",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 7.51,
+    "src_min_sim": 1.0,
+    "speed_factor": 1.43617,
+    "fast_asr_sec_est": 6.59,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   },
+   {
+    "id": "shot_02",
+    "attempts": [
+     {
+      "run_id": "20261227_124003_WIN-3080",
+      "seed": 20263002,
+      "prompt_id": "cc95f9c4-709c-4dba-bdbe-115ceff09c21",
+      "start": "2026-12-27 12:45:25",
+      "end": "2026-12-27 12:50:32",
+      "wall_sec": 306.98,
+      "gen_sec": 309.744,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.74,
+    "clip_mtime": "2026-12-27T12:50:34",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 7.82,
+    "src_min_sim": 0.75,
+    "speed_factor": 1.43617,
+    "fast_asr_sec_est": 6.62,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   },
+   {
+    "id": "shot_03",
+    "attempts": [
+     {
+      "run_id": "20261227_124003_WIN-3080",
+      "seed": 20263003,
+      "prompt_id": "0ecd73dd-7c02-41e5-b581-885559645b65",
+      "start": "2026-12-27 12:50:42",
+      "end": "2026-12-27 12:55:49",
+      "wall_sec": 306.89,
+      "gen_sec": 309.677,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.68,
+    "clip_mtime": "2026-12-27T12:55:52",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 8.26,
+    "src_min_sim": 1.0,
+    "speed_factor": 1.43617,
+    "fast_asr_sec_est": 9.42,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   },
+   {
+    "id": "shot_04",
+    "attempts": [
+     {
+      "run_id": "20261227_124003_WIN-3080",
+      "seed": 20263004,
+      "prompt_id": "4e039373-dc83-4d28-8917-2299b151a590",
+      "start": "2026-12-27 12:56:00",
+      "end": "2026-12-27 13:01:08",
+      "wall_sec": 307.65,
+      "gen_sec": 309.691,
+      "verdict": "pass",
+      "reasons": [],
+      "manual_ledger_only": false
+     }
+    ],
+    "n_attempts_3080": 1,
+    "h3_gen_sum_sec": 309.69,
+    "clip_mtime": "2026-12-27T13:01:10",
+    "src_asr_verdict": "pass",
+    "src_asr_sec_est": 7.76,
+    "src_min_sim": 1.0,
+    "speed_factor": 1.43617,
+    "fast_asr_sec_est": 6.56,
+    "fast_asr_verdict": "pass",
+    "visual_verdict": "pass"
+   }
+  ]
+ }
+}

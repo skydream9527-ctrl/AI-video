@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_02",
+  "generation_key": "0644acaef3a64c353f9a4f4c37acc0e10aa6f18ecad9d184176fac1379fa1d17",
+  "clip_sha": "7319c08546c8d96c32820bdbad148bf25114a8186cc6e77555c13e842fba00ef",
+  "fast_sha": "bfef910b336e4cec6e24f11b7171d88d136337d64dfb51b903058d6d16c8297b",
+  "factor": 1.265625,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "实看本次11:12新生成的shot_02_sheet.png：老周独坐桑拿木凳，发际线与灰色浴袍一致、双手自然无畸形、人物朝向稳定，原速ASR两句「十分钟还掐表啊/坐一会儿别硬撑」相似度1.0无多出人声，变速1.265625x后ASR仍pass，无画内白字，判pass。",
+  "at": "2026-12-27T11:18:27"
+}

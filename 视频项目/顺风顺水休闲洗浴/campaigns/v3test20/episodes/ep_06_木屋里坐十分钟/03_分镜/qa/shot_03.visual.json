@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_03",
+  "generation_key": "18e4aba267bce471b794b07b126cc84f17c02f8e6b942b7016be9faf723a677c",
+  "clip_sha": "10cc43893afc4e58e932b8de6a0276db5f5f2008af13743fb145eb7af8105dca",
+  "fast_sha": "a085f67472d79e9b6db5948f62baa8f060bc00c9807838639633402f4f58e125",
+  "factor": 1.265625,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "实看本次11:17新生成的shot_03_sheet.png：蓝马赛克大池空镜无人物无对白，水面波纹与灯光倒影自然，无自带字幕，与尾卡桑拿汗蒸卖点形成场景收尾衔接，判pass。",
+  "at": "2026-12-27T11:18:28"
+}

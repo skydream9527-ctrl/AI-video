@@ -1,0 +1,230 @@
+{
+  "schema": "ai-video-timeline/v2",
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24
+  },
+  "duration": 40.46,
+  "assets": {
+    "fast_01.mp4": {
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_09_两百多，泡得舒服\\04_切片视频\\fast\\fast_01.mp4",
+      "sha256": "972d2e5721a6e9e89bfbd7fa31f1b79206114ac7d2fb826bcf56e8f920d9e86f"
+    },
+    "fast_02.mp4": {
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_09_两百多，泡得舒服\\04_切片视频\\fast\\fast_02.mp4",
+      "sha256": "4e200775fa6a802169e202893bda0eb3d2d8e10605abfd1c3b6ded6635befbff"
+    },
+    "fast_03.mp4": {
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_09_两百多，泡得舒服\\04_切片视频\\fast\\fast_03.mp4",
+      "sha256": "bdf1119e38e48878d1308752f8c1198048ac99e41e85b02a439e922e7f30102e"
+    },
+    "fast_04.mp4": {
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_09_两百多，泡得舒服\\04_切片视频\\fast\\fast_04.mp4",
+      "sha256": "54232588c9cb8a960e76f18950a738ffe59cf9b11a43481e6dcd3898d95c4541"
+    },
+    "fast_05.mp4": {
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_09_两百多，泡得舒服\\04_切片视频\\fast\\fast_05.mp4",
+      "sha256": "a38b154f0d9b282d04d2cec4675d06e9dd87b8196e2f763467ff670845c53858"
+    },
+    "门头尾卡_720x1280.jpg": {
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\门头尾卡_720x1280.jpg",
+      "sha256": "45daa52dcea718c8c492b00d531630e9d5a3a957a41b4566928087fe45110d95"
+    },
+    "BGM_剪映素材库_轻柔纯音乐.mp3": {
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\BGM_剪映素材库_轻柔纯音乐.mp3",
+      "sha256": "beab77e2ddd8bec4d771167f2bfdb2167ca976be099f81c994f699c15a1882e8"
+    }
+  },
+  "video_tracks": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 7.792,
+      "duration": 7.792,
+      "type": "video"
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 7.792,
+      "end": 15.584,
+      "duration": 7.792,
+      "type": "video"
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 15.584,
+      "end": 23.376,
+      "duration": 7.792,
+      "type": "video"
+    },
+    {
+      "id": "shot_04",
+      "file": "fast_04.mp4",
+      "start": 23.376,
+      "end": 31.168,
+      "duration": 7.792,
+      "type": "video"
+    },
+    {
+      "id": "shot_05",
+      "file": "fast_05.mp4",
+      "start": 31.168,
+      "end": 38.96,
+      "duration": 7.792,
+      "type": "video"
+    },
+    {
+      "file": "门头尾卡_720x1280.jpg",
+      "start": 38.96,
+      "end": 40.46,
+      "dissolve": 0.3,
+      "subtitle": [
+        "两百多，泡得舒服"
+      ],
+      "type": "still"
+    }
+  ],
+  "audio_tracks": [
+    {
+      "type": "original",
+      "gain_db": 0
+    },
+    {
+      "type": "music",
+      "start": 0,
+      "end": 40.46,
+      "volume_db": -25,
+      "fade_out": 0.4,
+      "file": "BGM_剪映素材库_轻柔纯音乐.mp3"
+    }
+  ],
+  "transitions": [
+    {
+      "time": 7.792,
+      "duration": 0.1
+    },
+    {
+      "time": 15.584,
+      "duration": 0.1
+    },
+    {
+      "time": 23.376,
+      "duration": 0.1
+    },
+    {
+      "time": 31.168,
+      "duration": 0.1
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 2.074,
+      "end": 5.434,
+      "lines": [
+        "七十分钟的",
+        "云舒意境。"
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "start": 5.514,
+      "end": 7.792,
+      "lines": [
+        "得四位数吧？"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 9.652,
+      "end": 11.732,
+      "lines": [
+        "少猜一位。"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 11.812,
+      "end": 15.332,
+      "lines": [
+        "再给你两次机会。"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 16.614,
+      "end": 19.724,
+      "lines": [
+        "八开头的？"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 19.804,
+      "end": 22.914,
+      "lines": [
+        "五开头的？"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 24.346,
+      "end": 27.506,
+      "lines": [
+        "这款团购，",
+        "两百多。"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 27.586,
+      "end": 30.746,
+      "lines": [
+        "具体价看团购页。"
+      ]
+    },
+    {
+      "shot": "shot_05",
+      "start": 31.168,
+      "end": 33.178,
+      "lines": [
+        "随时退的条",
+        "件也看清。"
+      ]
+    },
+    {
+      "shot": "shot_05",
+      "start": 33.258,
+      "end": 36.728,
+      "lines": [
+        "光算账我就累了。"
+      ]
+    },
+    {
+      "lines": [
+        "两百多，泡得舒服"
+      ],
+      "start": 38.96,
+      "end": 40.46,
+      "tail": true
+    }
+  ],
+  "style": {
+    "name": "comedy",
+    "font": 21,
+    "gain": -25,
+    "transition": 0.1,
+    "tail": 1.5,
+    "music": "俏皮拨弦，110–125 BPM",
+    "rhythm": "快切，包袱后留白"
+  },
+  "export": {
+    "container": "mp4",
+    "video": "h264",
+    "audio": "aac"
+  }
+}

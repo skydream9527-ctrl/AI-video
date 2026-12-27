@@ -1,0 +1,77 @@
+[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 34.00s，计划 34.00s（差 +0.00s）
+[verify] OK   cut@8.00s        OK  {'baseline_luma': 122.7, 'min_near_cut': 104.5, 'ydif_peak': 11.1, 'elevated_frames': 10}
+[verify] OK   cut@16.00s       OK  {'baseline_luma': 111.1, 'min_near_cut': 107.7, 'ydif_peak': 20.1, 'elevated_frames': 11}
+[verify] OK   cut@24.00s       OK  {'baseline_luma': 106.2, 'min_near_cut': 90.3, 'ydif_peak': 12.2, 'elevated_frames': 8}
+[verify] OK   tail             OK {'median_luma': 91.3, 'min': 91.3, 'max': 91.3}
+[verify] OK   企划时长             导出片长 34 秒，企划 34 秒，偏差 +0 秒
+[verify] OK   sub01@1.31s      OK 字色像素=7688 行结构=[(944, 1010, 66)] 期望「老周，山在哪儿？」 条带图 strip_01_t001.31.jpg
+[verify] OK   sub02@4.49s      OK 字色像素=10027 行结构=[(898, 962, 64), (990, 1056, 66)] 期望「我看见上／山的路了。」 条带图 strip_02_t004.49.jpg
+[verify] OK   sub03@10.98s     OK 字色像素=10765 行结构=[(897, 963, 66), (990, 1056, 66)] 期望「那是前台／的山水画。」 条带图 strip_03_t010.98.jpg
+[verify] OK   sub04@13.72s     OK 字色像素=9487 行结构=[(943, 1010, 67)] 期望「先带你去歇歇脚。」 条带图 strip_04_t013.72.jpg
+[verify] OK   sub05@24.76s     OK 字色像素=4622 行结构=[(945, 1009, 64)] 期望「还上山吗？」 条带图 strip_05_t024.76.jpg
+[verify] OK   sub06@27.71s     OK 字色像素=8895 行结构=[(943, 1009, 66)] 期望「今天就到山脚吧。」 条带图 strip_06_t027.71.jpg
+[verify] OK   tail_sub07@33.00s OK 字色像素=7988 行结构=[(994, 1061, 67)] 期望「休息大厅山水墙」 条带图 strip_07_t033.00.jpg
+[verify] OK   peak             峰值 -2.9dB（上限 -1.5dB）
+[verify] OK   bgm              尾卡区间平均音量 -44.1dB，源音乐目标 -44.0±2.0dB；是否好听需人工听
+[verify] final 结论 PASS -> E:\video\_qa_temp\bench_render_20261227_final\runs_j1_r2\campaign\episodes\ep_07_躺床上还能看山水\06_剪映工程\render\final_verify.md
+[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 30.00s，计划 30.00s（差 +0.00s）
+[verify] OK   cut@7.12s        OK  {'baseline_luma': 124.2, 'min_near_cut': 101.1, 'ydif_peak': 20.3, 'elevated_frames': 2}
+[verify] OK   cut@14.25s       OK  {'baseline_luma': 123.9, 'min_near_cut': 122.3, 'ydif_peak': 18.5, 'elevated_frames': 2}
+[verify] OK   cut@21.38s       OK  {'baseline_luma': 126.5, 'min_near_cut': 114.9, 'ydif_peak': 20.9, 'elevated_frames': 2}
+[verify] OK   tail             OK {'median_luma': 91.6, 'min': 91.6, 'max': 91.6}
+[verify] OK   企划时长             导出片长 30 秒，企划 30 秒，偏差 +0 秒
+[verify] OK   sub01@1.66s      OK 字色像素=8699 行结构=[(941, 1013, 72)] 期望「这柜子通哪儿？」 条带图 strip_01_t001.66.jpg
+[verify] OK   sub02@4.60s      OK 字色像素=10872 行结构=[(940, 1014, 74)] 期望「能传送到浴池吗？」 条带图 strip_02_t004.60.jpg
+[verify] OK   sub03@11.19s     OK 字色像素=9000 行结构=[(940, 1013, 73)] 期望「只通你的衣服。」 条带图 strip_03_t011.19.jpg
+[verify] OK   sub04@13.22s     OK 字色像素=8466 行结构=[(940, 1014, 74)] 期望「洗漱台在这边。」 条带图 strip_04_t013.22.jpg
+[verify] OK   sub05@16.17s     OK 字色像素=10649 行结构=[(940, 1014, 74)] 期望「那券放过期了呢？」 条带图 strip_05_t016.17.jpg
+[verify] OK   sub06@19.71s     OK 字色像素=14301 行结构=[(888, 962, 74), (993, 1066, 73)] 期望「过期不怕，／先看券上规则。」 条带图 strip_06_t019.71.jpg
+[verify] OK   sub07@22.53s     OK 字色像素=8433 行结构=[(942, 1013, 71)] 期望「还真到浴池了。」 条带图 strip_07_t022.53.jpg
+[verify] OK   sub08@24.52s     OK 字色像素=8717 行结构=[(941, 1014, 73)] 期望「原来得自己走！」 条带图 strip_08_t024.52.jpg
+[verify] OK   tail_sub09@29.25s OK 字色像素=10100 行结构=[(991, 1065, 74)] 期望「更衣柜与洗漱区」 条带图 strip_09_t029.25.jpg
+[verify] OK   peak             峰值 -2.9dB（上限 -1.5dB）
+[verify] OK   bgm              尾卡区间平均音量 -44.3dB，源音乐目标 -44.0±2.0dB；是否好听需人工听
+[verify] final 结论 PASS -> E:\video\_qa_temp\bench_render_20261227_final\runs_j1_r2\campaign\episodes\ep_08_蓝色天花板下面\06_剪映工程\render\final_verify.md
+[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 40.46s，计划 40.46s（差 -0.00s）
+[verify] OK   cut@7.79s        OK  {'baseline_luma': 112.2, 'min_near_cut': 106.0, 'ydif_peak': 29.1, 'elevated_frames': 2}
+[verify] OK   cut@15.58s       OK  {'baseline_luma': 117.8, 'min_near_cut': 104.9, 'ydif_peak': 21.4, 'elevated_frames': 2}
+[verify] OK   cut@23.38s       OK  {'baseline_luma': 117.0, 'min_near_cut': 113.8, 'ydif_peak': 20.2, 'elevated_frames': 2}
+[verify] OK   cut@31.17s       OK  {'baseline_luma': 118.5, 'min_near_cut': 104.3, 'ydif_peak': 21.0, 'elevated_frames': 2}
+[verify] OK   tail             OK {'median_luma': 91.9, 'min': 91.9, 'max': 91.9}
+[verify] WARN 企划时长             导出片长 40.458 秒，企划 30 秒，偏差 +10.458 秒，调整记录 为保猜价短句『八开头的/五开头的』变速后清晰可辨（原fit_duration拟合1.776x，实测1.32x-1.45x Whisper small变速听写均产生误听，1.3x相似度1.0），改用官方vlog_standard 1.3x口播预设，片长相应由30s调整至约40.4s（在25-45s参考范围内），不改动企划原文件。请复核镜头数量、节奏档位及尾卡时长
+[verify] OK   sub01@3.75s      OK 字色像素=12029 行结构=[(888, 961, 73), (992, 1017, 25), (1020, 1065, 45)] 期望「七十分钟的／云舒意境。」 条带图 strip_01_t003.75.jpg
+[verify] OK   sub02@6.65s      OK 字色像素=8192 行结构=[(940, 1014, 74)] 期望「得四位数吧？」 条带图 strip_02_t006.65.jpg
+[verify] OK   sub03@10.69s     OK 字色像素=4548 行结构=[(940, 1013, 73)] 期望「少猜一位。」 条带图 strip_03_t010.69.jpg
+[verify] OK   sub04@13.57s     OK 字色像素=9839 行结构=[(940, 1014, 74)] 期望「再给你两次机会。」 条带图 strip_04_t013.57.jpg
+[verify] OK   sub05@18.17s     OK 字色像素=5140 行结构=[(942, 1013, 71)] 期望「八开头的？」 条带图 strip_05_t018.17.jpg
+[verify] OK   sub06@21.36s     OK 字色像素=5620 行结构=[(942, 1013, 71)] 期望「五开头的？」 条带图 strip_06_t021.36.jpg
+[verify] OK   sub07@25.93s     OK 字色像素=11066 行结构=[(888, 961, 73), (995, 1066, 71)] 期望「这款团购，／两百多。」 条带图 strip_07_t025.93.jpg
+[verify] OK   sub08@29.17s     OK 字色像素=10917 行结构=[(940, 1014, 74)] 期望「具体价看团购页。」 条带图 strip_08_t029.17.jpg
+[verify] OK   sub09@32.17s     OK 字色像素=14322 行结构=[(888, 961, 73), (993, 1066, 73)] 期望「随时退的条／件也看清。」 条带图 strip_09_t032.17.jpg
+[verify] OK   sub10@34.99s     OK 字色像素=10427 行结构=[(939, 1014, 75)] 期望「光算账我就累了。」 条带图 strip_10_t034.99.jpg
+[verify] OK   tail_sub11@39.71s OK 字色像素=11314 行结构=[(991, 1065, 74)] 期望「两百多，泡得舒服」 条带图 strip_11_t039.71.jpg
+[verify] OK   peak             峰值 -2.9dB（上限 -1.5dB）
+[verify] OK   bgm              尾卡区间平均音量 -44.1dB，源音乐目标 -44.0±2.0dB；是否好听需人工听
+[verify] final 结论 PASS -> E:\video\_qa_temp\bench_render_20261227_final\runs_j1_r2\campaign\episodes\ep_09_两百多，泡得舒服\06_剪映工程\render\final_verify.md
+[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 29.96s，计划 29.97s（差 -0.01s）
+[verify] OK   cut@7.04s        OK  {'baseline_luma': 107.1, 'min_near_cut': 104.1, 'ydif_peak': 10.9, 'elevated_frames': 3}
+[verify] OK   cut@14.08s       OK  {'baseline_luma': 107.4, 'min_near_cut': 105.4, 'ydif_peak': 13.2, 'elevated_frames': 3}
+[verify] WARN cut@21.13s       UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 106.9, 'min_near_cut': 105.8, 'ydif_peak': 7.6, 'elevated_frames': 3}
+[verify] OK   tail             OK {'median_luma': 90.8, 'min': 90.8, 'max': 90.9}
+[verify] OK   企划时长             导出片长 29.958 秒，企划 30 秒，偏差 -0.042 秒
+[verify] OK   sub01@2.87s      OK 字色像素=9869 行结构=[(889, 961, 72), (994, 1066, 72)] 期望「买之前我／先问一句。」 条带图 strip_01_t002.87.jpg
+[verify] OK   sub02@5.61s      OK 字色像素=12378 行结构=[(891, 961, 70), (994, 1065, 71)] 期望「随时退，／是这么退吗？」 条带图 strip_02_t005.61.jpg
+[verify] OK   sub03@10.03s     OK 字色像素=11426 行结构=[(888, 961, 73), (992, 1065, 73)] 期望「人站好，／说的是退券。」 条带图 strip_03_t010.03.jpg
+[verify] OK   sub04@12.70s     OK 字色像素=11665 行结构=[(890, 962, 72), (995, 1065, 70)] 期望「先看团购／页怎么写。」 条带图 strip_04_t012.70.jpg
+[verify] OK   sub05@15.49s     OK 字色像素=9088 行结构=[(943, 1013, 70)] 期望「那我忘了用呢？」 条带图 strip_05_t015.49.jpg
+[verify] OK   sub06@19.00s     OK 字色像素=13288 行结构=[(888, 962, 74), (992, 1066, 74)] 期望「过期不怕，／也得看条件。」 条带图 strip_06_t019.00.jpg
+[verify] OK   sub07@22.42s     OK 字色像素=13801 行结构=[(891, 961, 70), (993, 1066, 73)] 期望「随时退，／规则看明白了。」 条带图 strip_07_t022.42.jpg
+[verify] OK   sub08@24.46s     OK 字色像素=9807 行结构=[(940, 1014, 74)] 期望「这回能往前走了。」 条带图 strip_08_t024.46.jpg
+[verify] OK   tail_sub09@29.07s OK 字色像素=4886 行结构=[(994, 1064, 70)] 期望「随时退」 条带图 strip_09_t029.07.jpg
+[verify] OK   peak             峰值 -2.9dB（上限 -1.5dB）
+[verify] OK   bgm              尾卡区间平均音量 -44.2dB，源音乐目标 -44.0±2.0dB；是否好听需人工听
+[verify] final 结论 PASS -> E:\video\_qa_temp\bench_render_20261227_final\runs_j1_r2\campaign\episodes\ep_10_随时退，这三个字最管用\06_剪映工程\render\final_verify.md

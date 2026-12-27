@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_01",
+  "generation_key": "490ca74e3cf4260f543674db25b5e30755f8db2a9c0c772f479a9b0a54590fc2",
+  "clip_sha": "5edb1106dba0b81a23b627f546572d46ae8475e92422225eb31cb3ecdc8a8ebb",
+  "fast_sha": "24c10f199f27218b0fa798f4780a9437a1e465a6b618a6ede03fdf8b78a161e4",
+  "factor": 1.43617,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "实看本次新_sheet.png（12:45）：阿星全身站姿在柜台外侧客人区、赤脚立干区地砖，背景水墨画与壁灯无变形，无自带字幕（4fps扫描为空）；speed=1.43617，原速与变速ASR相似度1.0通过，未做人耳试听",
+  "at": "2026-12-27T13:03:48"
+}

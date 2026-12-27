@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_02",
+  "generation_key": "c3e0dc71c5c2355016f4b8dc352d32c81f10591ff3a00b4430b337132efc98aa",
+  "clip_sha": "0b2717d45b4e0cfcf6fc0344677e06d29a0e20289da8f7fd4caa71d367cb510f",
+  "fast_sha": "2de2b39fa591caaba71d0558bec8eb8c35dd5bb5aa3196fcbd1d346160e76b23",
+  "factor": 1.43617,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "实看本次_sheet.png（12:50）：老周半身侧转头微笑说话、双手交握自然，水墨画背景稳定无乱码，无自带字幕（扫描为空）；speed=1.43617，原速与变速ASR通过（同音字人占好/退卷，SRT按剧本原字），未做人耳试听",
+  "at": "2026-12-27T13:03:49"
+}

@@ -1,0 +1,43 @@
+{
+  "round": "r01",
+  "title": "画面骨架",
+  "mode": "new",
+  "name": "顺风顺水休闲洗浴 · ep_05 灯光落在床上的那一秒",
+  "prompt_file": "r01_画面骨架.md",
+  "attachments": [
+    {
+      "path": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒\\04_切片视频\\fast\\fast_01.mp4",
+      "name": "fast_01.mp4"
+    },
+    {
+      "path": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒\\04_切片视频\\fast\\fast_02.mp4",
+      "name": "fast_02.mp4"
+    },
+    {
+      "path": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_05_灯光落在床上的那一秒\\04_切片视频\\fast\\fast_03.mp4",
+      "name": "fast_03.mp4"
+    },
+    {
+      "path": "D:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\门头尾卡_720x1280.jpg",
+      "name": "门头尾卡_720x1280.jpg"
+    }
+  ],
+  "export_title": "ep_05_灯光落在床上的那一秒_r01",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 26.999,
+    "transitions": [
+      8.333,
+      16.666
+    ],
+    "tail": {
+      "start": 24.999,
+      "end": 26.999
+    },
+    "subtitles": [],
+    "tail_subtitle": null,
+    "bgm": false
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_02",
+  "generation_key": "db520168225b78bceb5bf5846ca5b8d62999b728dfcf32260d7c171d80fd8d89",
+  "clip_sha": "a057cea3d996941465ec13c7590f634a9170318a232e2f835527074c0ee9f9f2",
+  "fast_sha": "4e200775fa6a802169e202893bda0eb3d2d8e10605abfd1c3b6ded6635befbff",
+  "factor": 1.3,
+  "subtitle_mask": {
+    "x": 0.19,
+    "y": 0.688,
+    "w": 0.62,
+    "h": 0.105,
+    "spans": [
+      [
+        2.5,
+        4.6
+      ],
+      [
+        7.5,
+        9.85
+      ]
+    ],
+    "clip_sha": "a057cea3d996941465ec13c7590f634a9170318a232e2f835527074c0ee9f9f2",
+    "travel_px": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        -1
+      ]
+    ]
+  },
+  "verdict": "pass",
+  "note": "1.3x重变速后复核：原黑底自带中文字及乱码小英文经travel_px邻帧羽化完全去除，复扫为空，画面无文字残留；白床单折痕处留有极淡细线（已如实记录）；原速与1.3x变速ASR均通过，未做人耳试听",
+  "at": "2026-12-27T13:23:46"
+}

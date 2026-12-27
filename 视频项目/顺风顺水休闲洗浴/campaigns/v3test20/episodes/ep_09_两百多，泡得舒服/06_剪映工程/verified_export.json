@@ -1,0 +1,30 @@
+{
+  "renderer": "ffmpeg",
+  "report": "06_剪映工程/render/final_verify.json",
+  "export": null,
+  "duration": {
+    "stage": "导出",
+    "target_sec": 30,
+    "actual_sec": 40.458,
+    "delta_sec": 10.458,
+    "range_sec": [
+      25,
+      45
+    ],
+    "strict": false,
+    "tolerance_sec": null,
+    "note": "为保猜价短句『八开头的/五开头的』变速后清晰可辨（原fit_duration拟合1.776x，实测1.32x-1.45x Whisper small变速听写均产生误听，1.3x相似度1.0），改用官方vlog_standard 1.3x口播预设，片长相应由30s调整至约40.4s（在25-45s参考范围内），不改动企划原文件",
+    "message": "导出片长 40.458 秒，企划 30 秒，偏差 +10.458 秒，参考范围 25～45 秒，调整记录 为保猜价短句『八开头的/五开头的』变速后清晰可辨（原fit_duration拟合1.776x，实测1.32x-1.45x Whisper small变速听写均产生误听，1.3x相似度1.0），改用官方vlog_standard 1.3x口播预设，片长相应由30s调整至约40.4s（在25-45s参考范围内），不改动企划原文件。请复核镜头数量、节奏档位及尾卡时长",
+    "status": "warning"
+  },
+  "video_sha": "765361b666a3fbff97683587b6484e97b0c06201dfe195e922a7dce895a4c9a6",
+  "inputs": "f41a56839f89ddce89a132007761f9b3fa74603ea7985cf38d040a1128795d67",
+  "check": "b5be24684b75b850d6551f2584b622442e58fd119fdf30ba2b6bc69f3ca0f727",
+  "warnings": [
+    {
+      "item": "企划时长",
+      "verdict": "WARN",
+      "detail": "导出片长 40.458 秒，企划 30 秒，偏差 +10.458 秒，参考范围 25～45 秒，调整记录 为保猜价短句『八开头的/五开头的』变速后清晰可辨（原fit_duration拟合1.776x，实测1.32x-1.45x Whisper small变速听写均产生误听，1.3x相似度1.0），改用官方vlog_standard 1.3x口播预设，片长相应由30s调整至约40.4s（在25-45s参考范围内），不改动企划原文件。请复核镜头数量、节奏档位及尾卡时长"
+    }
+  ]
+}

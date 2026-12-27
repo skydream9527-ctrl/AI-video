@@ -1,0 +1,39 @@
+{
+  "round": "r02",
+  "title": "字号校准",
+  "mode": "followup",
+  "name": "顺风顺水休闲洗浴 · ep_09 两百多，泡得舒服",
+  "prompt_file": "r02_字号校准.md",
+  "attachments": [],
+  "export_title": "ep_09_两百多，泡得舒服_r02",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 40.46,
+    "transitions": [
+      7.792,
+      15.584,
+      23.376,
+      31.168
+    ],
+    "tail": {
+      "start": 38.96,
+      "end": 40.46
+    },
+    "subtitles": [
+      {
+        "start": 2.074,
+        "end": 5.434,
+        "text": "七十分钟的／云舒意境。"
+      },
+      {
+        "start": 31.168,
+        "end": 33.178,
+        "text": "随时退的条／件也看清。"
+      }
+    ],
+    "tail_subtitle": null,
+    "bgm": false
+  }
+}

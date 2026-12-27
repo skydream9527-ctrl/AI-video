@@ -1,0 +1,33 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 第 1 次生成，seed 20262801
+[run] 已提交 prompt_id=6adaf21b-2910-4bcb-9d92-e47f4734f348
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_08_蓝色天花板下面\04_切片视频\shot_01_00017_.mp4 (1111843 bytes)
+[run-project]   0.88–8.22  这柜子通哪儿?能传送到玉池吗?
+[run-project] shot_02 第 1 次生成，seed 20262802
+[run] 已提交 prompt_id=40fe0977-8ebe-4175-853e-f11a00775ccc
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_08_蓝色天花板下面\04_切片视频\shot_02_00018_.mp4 (1884808 bytes)
+[run-project]   4.46–9.96  指通你的衣服,洗漱台在这边。
+[run-project] shot_03 第 1 次生成，seed 20262803
+[run] 已提交 prompt_id=d4ecfea5-60fa-4e19-9d87-663cf4170a71
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_08_蓝色天花板下面\04_切片视频\shot_03_00011_.mp4 (1868159 bytes)
+[run-project]   1.30–3.80  那劝放过期了呢?
+[run-project]   3.80–8.72  过期不怕。先看卷上规则。
+[run-project] shot_04 第 1 次生成，seed 20262804
+[run] 已提交 prompt_id=a2c3edd1-36aa-4387-ae61-09a8cb7f381a
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_08_蓝色天花板下面\04_切片视频\shot_04_00005_.mp4 (3716851 bytes)
+[run-project]   0.72–5.22  还真到遇迟了，原来得自己走，
+[speedup] shot_01.mp4 -> fast_01.mp4  factor=1.421053  1373819 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_08_蓝色天花板下面\04_切片视频\fast\fast_01.mp4
+[speedup] shot_02.mp4 -> fast_02.mp4  factor=1.421053  2173457 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_08_蓝色天花板下面\04_切片视频\fast\fast_02.mp4
+[speedup] shot_03.mp4 -> fast_03.mp4  factor=1.421053  2091357 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_08_蓝色天花板下面\04_切片视频\fast\fast_03.mp4
+[speedup] shot_04.mp4 -> fast_04.mp4  factor=1.421053  3876094 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_08_蓝色天花板下面\04_切片视频\fast\fast_04.mp4
+[run-project] 本次所选镜头原速和变速听写通过。剪辑前请逐镜复核画面并试听。
+先查看进度  python pipeline/aiv.py status "E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20"
+记录复核结果（填 pass 或 fail）  python pipeline/aiv.py review-shot "E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_08_蓝色天花板下面" 镜号 结果 --note "复核依据"

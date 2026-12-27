@@ -11,11 +11,11 @@
             "input_sha": "0062e894f775bbb57682b51f76bf1fd7f2fbde603e9621e20a40267cf9e4f1e3",
             "verdict": "fail",
             "reasons": [
-              "多出人声：8.45–10.04s「不许走」"
+              "多出人声：8.39–9.98s「不许走」"
             ],
-            "run": "20261222_162739_WIN-4090D",
+            "run": "20261227_091100_WIN-3080",
             "boost": false,
-            "at": "2026-12-22T16:30:27",
+            "at": "2026-12-27T09:17:49",
             "generation_key": "0e25697af8bbb08fd61ac98ef86cf139e4cd8d7bd37340edf93a9a46f99d109b"
           },
           {
@@ -23,25 +23,25 @@
             "input_sha": "d37ee71db688c287afd1d719a22e8bd65b859321159362edd62b4f2014cfba75",
             "verdict": "pass",
             "reasons": [],
-            "run": "20261222_162739_WIN-4090D",
+            "run": "20261227_091758_WIN-3080",
             "boost": true,
-            "at": "2026-12-22T16:33:10",
+            "at": "2026-12-27T09:23:38",
             "generation_key": "0e25697af8bbb08fd61ac98ef86cf139e4cd8d7bd37340edf93a9a46f99d109b"
           }
         ],
         "generation_key": "0e25697af8bbb08fd61ac98ef86cf139e4cd8d7bd37340edf93a9a46f99d109b",
         "boost": true,
         "selected_seed": 20262102,
-        "clip_sha": "fb22f19bf7b866152b76841394a0d477a6f948a515d790f96606fd46c1ad1681"
+        "clip_sha": "72881fa5aada6b07b44442d633f312eedcc4cd3f933be1a9265d2a247a436dd6"
       },
       "speed": {
         "status": "done",
         "factor": 1.0,
-        "src_sha": "fb22f19bf7b866152b76841394a0d477a6f948a515d790f96606fd46c1ad1681",
+        "src_sha": "72881fa5aada6b07b44442d633f312eedcc4cd3f933be1a9265d2a247a436dd6",
         "dst": "fast_01.mp4",
         "asr": "pass",
-        "dst_sha": "5249da0421e19cd3d628d688ab66eeebba922cd1000e8afa2d176be7f34d7624",
-        "at": "2026-12-23T20:35:46"
+        "dst_sha": "4a476fecdc15021ccf2def8c2db8f71c9e51abec37ac8091a609812dae2771e5",
+        "at": "2026-12-27T09:35:06"
       }
     },
     "shot_02": {
@@ -53,116 +53,37 @@
             "input_sha": "ffdea07ca7c4fc5448000cab4e1c45636ee52b502578336a5435327399620277",
             "verdict": "pass",
             "reasons": [],
-            "run": "20261222_162739_WIN-4090D",
+            "run": "20261227_091758_WIN-3080",
             "boost": false,
-            "at": "2026-12-22T16:36:08",
+            "at": "2026-12-27T09:29:11",
             "generation_key": "c295bf4aa05d8c0199fac6c9920dc6c0209d2e7cc48510bdcd63d4cfb27ef87f"
           }
         ],
         "generation_key": "c295bf4aa05d8c0199fac6c9920dc6c0209d2e7cc48510bdcd63d4cfb27ef87f",
         "selected_seed": 20262102,
-        "clip_sha": "e49d70346a19de8a7ea1e59010a2e29dead99ea03020ec0bf8236cb6823c7fd4"
+        "clip_sha": "b94ca64014bbe2282da7f6c5ad54e2b6e28910f224f965732d49304e9ae6314b"
       },
       "speed": {
         "status": "done",
         "factor": 1.0,
-        "src_sha": "e49d70346a19de8a7ea1e59010a2e29dead99ea03020ec0bf8236cb6823c7fd4",
+        "src_sha": "b94ca64014bbe2282da7f6c5ad54e2b6e28910f224f965732d49304e9ae6314b",
         "dst": "fast_02.mp4",
         "asr": "pass",
-        "dst_sha": "4c32672203d8bd766eea20a6d507caeab0df5a1b1e254165a4e3e0cab8f73a57",
-        "at": "2026-12-24T21:36:38",
+        "dst_sha": "9df91940b9ffe412290c53e8b72f890c5fd32852ca3d52e739286dec65a5b68c",
+        "at": "2026-12-27T09:54:00",
         "subtitle_mask": {
-          "x": 0.283,
-          "y": 0.677,
-          "w": 0.434,
-          "h": 0.072,
+          "x": 0.29,
+          "y": 0.68,
+          "w": 0.41,
+          "h": 0.055,
           "spans": [
             [
-              2.11,
-              3.72
+              2.05,
+              3.95
             ],
             [
-              6.58,
-              9.18
-            ]
-          ],
-          "clip_sha": "e49d70346a19de8a7ea1e59010a2e29dead99ea03020ec0bf8236cb6823c7fd4",
-          "travel_px": [
-            [
-              [
-                -6,
-                167
-              ],
-              [
-                -7,
-                163
-              ],
-              [
-                -4,
-                157
-              ],
-              [
-                0,
-                144
-              ],
-              [
-                -2,
-                128
-              ],
-              [
-                0,
-                102
-              ],
-              [
-                -1,
-                61
-              ],
-              [
-                -3,
-                31
-              ],
-              [
-                -1,
-                6
-              ]
-            ],
-            [
-              [
-                -13,
-                10
-              ],
-              [
-                -7,
-                9
-              ],
-              [
-                3,
-                6
-              ],
-              [
-                7,
-                4
-              ],
-              [
-                10,
-                1
-              ],
-              [
-                13,
-                -3
-              ],
-              [
-                10,
-                -3
-              ],
-              [
-                2,
-                -4
-              ],
-              [
-                0,
-                -1
-              ]
+              6.55,
+              9.45
             ]
           ]
         }
@@ -177,26 +98,26 @@
             "input_sha": "69261047f50e90586caaeed95e81ff27789cfebcfd4c3d39ef771a2cd562d443",
             "verdict": "pass",
             "reasons": [],
-            "run": "20261222_162739_WIN-4090D",
+            "run": "20261227_091758_WIN-3080",
             "boost": false,
-            "at": "2026-12-22T16:39:07",
+            "at": "2026-12-27T09:34:58",
             "generation_key": "44bac9e0616175ae668ef05dd113ddc7549f400f48fe43cf1190bbdc3a44a5ec"
           }
         ],
         "generation_key": "44bac9e0616175ae668ef05dd113ddc7549f400f48fe43cf1190bbdc3a44a5ec",
         "selected_seed": 20262103,
-        "clip_sha": "afa88b35409aaf10a70265d6610e0e2b2cbd903491c18fe55d8214b2d6f9d7f4"
+        "clip_sha": "37f038ea0fa245c6a0857e8cf76472b710ebc39a8b1acc0cf38ecf49298b224c"
       },
       "speed": {
         "status": "done",
         "factor": 1.0,
-        "src_sha": "afa88b35409aaf10a70265d6610e0e2b2cbd903491c18fe55d8214b2d6f9d7f4",
+        "src_sha": "37f038ea0fa245c6a0857e8cf76472b710ebc39a8b1acc0cf38ecf49298b224c",
         "dst": "fast_03.mp4",
         "asr": "pass",
-        "dst_sha": "a639c61bde2119854278e9ee6847d2b751bad73fa6314079a8b2e9309eece990",
-        "at": "2026-12-23T20:35:55"
+        "dst_sha": "85f8825f6891c567ef0885a3759a195a191741bd9ed693d474505fd20f014fcc",
+        "at": "2026-12-27T09:35:21"
       }
     }
   },
-  "updated_at": "2026-12-24T21:36:38"
+  "updated_at": "2026-12-27T09:54:00"
 }

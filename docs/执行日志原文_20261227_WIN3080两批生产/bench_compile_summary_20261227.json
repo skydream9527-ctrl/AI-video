@@ -1,0 +1,219 @@
+{
+ "tested_at": "2026-12-27T13:29:24",
+ "hardware_note": "WIN-3080：i7-12700F / 31.8GB RAM / RTX 3080 12GB（非64GB设定主机），编译为纯CPU阶段、GPU空闲",
+ "method": "与渲染基准同一快照，每轮全新复制 campaign 并删除 shots.json 强制 compile_episode + preflight，ThreadPoolExecutor(max_workers=jobs)，预热1轮不计入，各档位3轮取中位",
+ "summary": {
+  "1": {
+   "rounds_inner_sec": [
+    16.35,
+    16.228,
+    16.386
+   ],
+   "rounds_outer_sec": [
+    16.844,
+    16.845,
+    16.844
+   ],
+   "median_inner_sec": 16.35,
+   "median_outer_sec": 16.844,
+   "speedup_vs_jobs1": 1.0,
+   "savings_pct_vs_jobs1": 0.0,
+   "cpu_peak_pct_max": 36.1,
+   "mem_used_peak_gb_max": 9.92,
+   "avail_mem_min_gb_min": 21.89
+  },
+  "2": {
+   "rounds_inner_sec": [
+    11.586,
+    11.431,
+    11.545
+   ],
+   "rounds_outer_sec": [
+    12.034,
+    12.037,
+    12.034
+   ],
+   "median_inner_sec": 11.545,
+   "median_outer_sec": 12.034,
+   "speedup_vs_jobs1": 1.416,
+   "savings_pct_vs_jobs1": 29.39,
+   "cpu_peak_pct_max": 47.6,
+   "mem_used_peak_gb_max": 10.0,
+   "avail_mem_min_gb_min": 21.82
+  },
+  "4": {
+   "rounds_inner_sec": [
+    6.701,
+    6.536,
+    6.369
+   ],
+   "rounds_outer_sec": [
+    7.225,
+    7.02,
+    7.018
+   ],
+   "median_inner_sec": 6.536,
+   "median_outer_sec": 7.02,
+   "speedup_vs_jobs1": 2.502,
+   "savings_pct_vs_jobs1": 60.02,
+   "cpu_peak_pct_max": 58.2,
+   "mem_used_peak_gb_max": 10.1,
+   "avail_mem_min_gb_min": 21.71
+  }
+ },
+ "raw": [
+  {
+   "jobs": 1,
+   "wall_inner_sec": 16.35,
+   "wall_outer_sec": 16.844,
+   "sum_ep_sec": 16.345,
+   "ep_sec": [
+    4.361,
+    3.984,
+    4.009,
+    3.991
+   ],
+   "cpu_mean_pct": 10.3,
+   "cpu_peak_pct": 35.7,
+   "mem_used_peak_gb": 9.92,
+   "avail_mem_min_gb": 21.89,
+   "gpu_util_max_pct": null
+  },
+  {
+   "jobs": 1,
+   "wall_inner_sec": 16.228,
+   "wall_outer_sec": 16.845,
+   "sum_ep_sec": 16.222,
+   "ep_sec": [
+    4.342,
+    3.965,
+    3.944,
+    3.971
+   ],
+   "cpu_mean_pct": 9.9,
+   "cpu_peak_pct": 30.6,
+   "mem_used_peak_gb": 9.9,
+   "avail_mem_min_gb": 21.92,
+   "gpu_util_max_pct": null
+  },
+  {
+   "jobs": 1,
+   "wall_inner_sec": 16.386,
+   "wall_outer_sec": 16.844,
+   "sum_ep_sec": 16.38,
+   "ep_sec": [
+    4.365,
+    3.993,
+    3.978,
+    4.044
+   ],
+   "cpu_mean_pct": 9.6,
+   "cpu_peak_pct": 36.1,
+   "mem_used_peak_gb": 9.9,
+   "avail_mem_min_gb": 21.92,
+   "gpu_util_max_pct": null
+  },
+  {
+   "jobs": 2,
+   "wall_inner_sec": 11.586,
+   "wall_outer_sec": 12.034,
+   "sum_ep_sec": 23.159,
+   "ep_sec": [
+    5.983,
+    5.98,
+    5.599,
+    5.597
+   ],
+   "cpu_mean_pct": 13.9,
+   "cpu_peak_pct": 34.5,
+   "mem_used_peak_gb": 9.91,
+   "avail_mem_min_gb": 21.91,
+   "gpu_util_max_pct": null
+  },
+  {
+   "jobs": 2,
+   "wall_inner_sec": 11.431,
+   "wall_outer_sec": 12.037,
+   "sum_ep_sec": 22.849,
+   "ep_sec": [
+    6.003,
+    6.006,
+    5.422,
+    5.418
+   ],
+   "cpu_mean_pct": 14.3,
+   "cpu_peak_pct": 47.6,
+   "mem_used_peak_gb": 10.0,
+   "avail_mem_min_gb": 21.82,
+   "gpu_util_max_pct": null
+  },
+  {
+   "jobs": 2,
+   "wall_inner_sec": 11.545,
+   "wall_outer_sec": 12.034,
+   "sum_ep_sec": 23.077,
+   "ep_sec": [
+    6.053,
+    6.056,
+    5.486,
+    5.482
+   ],
+   "cpu_mean_pct": 14.6,
+   "cpu_peak_pct": 40.7,
+   "mem_used_peak_gb": 9.98,
+   "avail_mem_min_gb": 21.84,
+   "gpu_util_max_pct": null
+  },
+  {
+   "jobs": 4,
+   "wall_inner_sec": 6.701,
+   "wall_outer_sec": 7.225,
+   "sum_ep_sec": 26.752,
+   "ep_sec": [
+    6.687,
+    6.695,
+    6.691,
+    6.679
+   ],
+   "cpu_mean_pct": 23.2,
+   "cpu_peak_pct": 57.6,
+   "mem_used_peak_gb": 10.0,
+   "avail_mem_min_gb": 21.82,
+   "gpu_util_max_pct": null
+  },
+  {
+   "jobs": 4,
+   "wall_inner_sec": 6.536,
+   "wall_outer_sec": 7.02,
+   "sum_ep_sec": 26.004,
+   "ep_sec": [
+    6.529,
+    6.524,
+    6.48,
+    6.471
+   ],
+   "cpu_mean_pct": 23.4,
+   "cpu_peak_pct": 58.2,
+   "mem_used_peak_gb": 10.07,
+   "avail_mem_min_gb": 21.74,
+   "gpu_util_max_pct": null
+  },
+  {
+   "jobs": 4,
+   "wall_inner_sec": 6.369,
+   "wall_outer_sec": 7.018,
+   "sum_ep_sec": 25.269,
+   "ep_sec": [
+    6.272,
+    6.362,
+    6.274,
+    6.361
+   ],
+   "cpu_mean_pct": 23.6,
+   "cpu_peak_pct": 42.0,
+   "mem_used_peak_gb": 10.1,
+   "avail_mem_min_gb": 21.71,
+   "gpu_util_max_pct": null
+  }
+ ]
+}

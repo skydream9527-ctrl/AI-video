@@ -8,23 +8,23 @@
   "duration": 30.0,
   "assets": {
     "fast_01.mp4": {
-      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_04_这池子蓝得不像话\\04_切片视频\\fast\\fast_01.mp4",
-      "sha256": "39626dcec457a46ad200ef57c03a30a1da41a6c24b9f8f38739f8ba11dc32397"
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_04_这池子蓝得不像话\\04_切片视频\\fast\\fast_01.mp4",
+      "sha256": "dda44659e909d22ff16cf5b7e19f2d99f3e33b1194859a0eb6e8bebbbe28853f"
     },
     "fast_02.mp4": {
-      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_04_这池子蓝得不像话\\04_切片视频\\fast\\fast_02.mp4",
-      "sha256": "f90c3fd0dffa10fd45e8eb363da90bde8b34d900aa115afab1eb0f4e537eb242"
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_04_这池子蓝得不像话\\04_切片视频\\fast\\fast_02.mp4",
+      "sha256": "b5ff892c8ace0bf1bdf8369855bdddbe6b6f7e20b38ab450f7b75b79ee910ee4"
     },
     "fast_03.mp4": {
-      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_04_这池子蓝得不像话\\04_切片视频\\fast\\fast_03.mp4",
-      "sha256": "37ef0b8ce13eaded5d28b4d6abb4c9bf288d4014a5e642e8255bd4c0b6f4a984"
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_04_这池子蓝得不像话\\04_切片视频\\fast\\fast_03.mp4",
+      "sha256": "8a7ad99a31194071789b6ad0d83da354d470a0569fefff4ea458866ba65a5670"
     },
     "门头尾卡_720x1280.jpg": {
-      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\门头尾卡_720x1280.jpg",
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\门头尾卡_720x1280.jpg",
       "sha256": "45daa52dcea718c8c492b00d531630e9d5a3a957a41b4566928087fe45110d95"
     },
     "BGM_剪映素材库_轻柔纯音乐.mp3": {
-      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\BGM_剪映素材库_轻柔纯音乐.mp3",
+      "path": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\BGM_剪映素材库_轻柔纯音乐.mp3",
       "sha256": "beab77e2ddd8bec4d771167f2bfdb2167ca976be099f81c994f699c15a1882e8"
     }
   },
@@ -91,8 +91,8 @@
   "subtitles": [
     {
       "shot": "shot_01",
-      "start": 0.52,
-      "end": 2.555,
+      "start": 0.58,
+      "end": 2.74,
       "lines": [
         "你们把天",
         "搬进来了？"
@@ -100,7 +100,7 @@
     },
     {
       "shot": "shot_01",
-      "start": 2.635,
+      "start": 2.82,
       "end": 8.06,
       "lines": [
         "看仔细，",
@@ -109,16 +109,16 @@
     },
     {
       "shot": "shot_02",
-      "start": 9.76,
-      "end": 13.43,
+      "start": 9.73,
+      "end": 13.415,
       "lines": [
         "这得有多少块啊？"
       ]
     },
     {
       "shot": "shot_02",
-      "start": 13.51,
-      "end": 16.679,
+      "start": 13.495,
+      "end": 16.676,
       "lines": [
         "水一晃，",
         "又得重数！"

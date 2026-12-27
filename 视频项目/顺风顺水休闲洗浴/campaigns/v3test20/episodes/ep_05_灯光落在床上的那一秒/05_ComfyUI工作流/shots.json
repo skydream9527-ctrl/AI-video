@@ -119,41 +119,17 @@
       "h3_prompt": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] Live-action, cinematic, a wide two-shot continues from <Picture 1>, keeping every face, hairstyle and outfit, the room layout and the lighting as shown. Exactly two figures are in frame: A-Xing, left, standing by the cream bed, young human man, natural warm skin, neat short black hair, exactly two short thin silver antennae just above his hairline; Lao Zhou, right, seated at the far edge, middle-aged human man, plain short dark hair with a smooth uninterrupted hairline. The camera pushes in with small amplitude at slow speed as the fan-shaped wall lamp glows and warm light spreads across the landscape wallpaper and the cream bed. Lao Zhou slowly turns his head toward A-Xing. Lao Zhou, with a warm low steady middle-aged male Mandarin voice, dry and matter-of-fact (S1) says in a low and unhurried tone: <d>[Chinese] 先躺一会儿。</d> A-Xing lifts his gaze to the glowing lamp and a small smile forms on his face. A-Xing, with a clear bright curious young male Mandarin voice with a slightly formal clipped comic cadence (S2) says in a soft and curious tone: <d>[Chinese] 这灯真暖。</d> Both men close their lips and breathe slowly while the light rests on the wallpaper.\n\noverall_soundscape: Quiet warm spa room tone with faint ventilation hum continues evenly from start to finish. After the spoken words, room tone and quiet breathing carry the rest of the clip.\n\nnon_diegetic_music: N/A",
       "subtitle_mask": {
         "x": 0.32,
-        "y": 0.68,
-        "w": 0.36,
-        "h": 0.075,
+        "y": 0.682,
+        "w": 0.35,
+        "h": 0.062,
         "spans": [
           [
-            0.54,
-            2.06
+            0.35,
+            2.2
           ],
           [
-            3.98,
-            5.78
-          ]
-        ],
-        "clip_sha": "d856d458f6297da595616c3c2ff70e9e747b1a04a0cfbaefa4cf4098b64ce626",
-        "travel_px": [
-          [
-            -6,
-            26
-          ],
-          [
-            -16,
-            37
-          ]
-        ]
-      },
-      "subtitle_timing": {
-        "fast_sha": "11585aaf2e68ece7ae6c0a5a28fb7685cd5d74d7508f268ceb47a72cd5763827",
-        "spans": [
-          [
-            0.46,
-            1.59
-          ],
-          [
-            3.5,
-            4.72
+            4.05,
+            5.95
           ]
         ]
       },
@@ -166,12 +142,7 @@
         {
           "field": "subtitle_mask",
           "op": "set",
-          "reason": "床面原字跨越垫子边缘，周边插值破坏斜线。沿运镜位移混合前后干净帧。"
-        },
-        {
-          "field": "subtitle_timing",
-          "op": "set",
-          "reason": "复听变速原声并核对波形、口型，排除合并听写中的空白、呼吸及铃音。"
+          "reason": "WIN-3080 重出片自带中/英字幕：按 0.25s 像素检测出的时段与包围盒做分时局部修补，非字幕时段保持原片，复用已通过听写的 H3 源片"
         }
       ]
     },
@@ -222,12 +193,15 @@
       "motion_prompt": "Keep each person's features and wardrobe on the same person throughout. A-Xing: left foreground, lowering onto the pillow, young human man, natural warm skin, neat short black hair, exactly two short thin silver antennae just above his hairline. Lao Zhou: right background, standing upright, middle-aged human man, plain short dark hair with a smooth uninterrupted hairline. One single continuous 10-second take, no cuts, no dissolves. The same real warm contemporary spa room, close view of the sage pillow on the cream massage bed, dark brown landscape wallpaper and pale wood panels, steady amber light, vertical 9:16 composition. A-Xing slowly lowers himself onto the cream bed, the sage pillow barely moving; he speaks one short line in a soft curious voice, then closes his mouth and stays silent while Lao Zhou simply breathes and looks around. Exactly two figures in the entire frame: A-Xing and Lao Zhou; no other people, no staff, no attendant, no background figures, no silhouettes.. A-Xing looks at the pillow; Lao Zhou looks toward the wall panels. Camera: Almost static medium shot with a barely perceptible drift. A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene.  Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing.  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. No duplicated characters, no extra limbs, no reflections of people. Exactly two figures in the entire frame: A-Xing and Lao Zhou; no other people, no staff, no attendant, no background figures, no silhouettes. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
       "audio_prompt": "Audio: A-Xing (left foreground) (clear bright curious young male Mandarin voice with a slightly formal clipped comic cadence, soft and wondering) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.4s and finishing before 2.6s: 这里不用说话 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: very quiet warm room tone, no music. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing.",
       "h3_prompt": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] Live-action, cinematic, a locked wide two-shot continues from <Picture 1>, keeping every face, hairstyle and outfit, the room layout and the lighting as shown. Exactly two figures are in frame: A-Xing, the young man with short black hair and two thin silver antennae, leaning over the bed on the left with both hands on the sage pillow; Lao Zhou, the middle-aged man with closely cropped hair standing by the wood panels on the right. The camera stays fixed in one continuous take. The entire glowing cloud-shaped wall lamp and its painted landscape stay clearly visible above the bed. Both men keep their original size and position. A-Xing gently presses the pillow with his palms. Still leaning over the pillow, A-Xing, with a clear bright curious young male Mandarin voice with a slightly formal clipped comic cadence (S1) says in a soft and wondering tone: <d>[Chinese] 这里不用说话。</d> His fingers relax on the fabric. Lao Zhou watches quietly from the right. Both men breathe gently.\n\noverall_soundscape: Very quiet warm room tone continues evenly from start to finish. After the spoken words, room tone and quiet breathing carry the rest of the clip.\n\nnon_diegetic_music: N/A",
-      "subtitle_timing": {
-        "fast_sha": "0814b1a734ab3aa2b920966c92ec09cc14d87fad0b46770bfae5378a2a4d4729",
+      "subtitle_mask": {
+        "x": 0.135,
+        "y": 0.708,
+        "w": 0.73,
+        "h": 0.115,
         "spans": [
           [
-            1.23,
-            2.72
+            3.2,
+            5.3
           ]
         ]
       },
@@ -238,9 +212,9 @@
           "reason": "2026-12-23 阿星变绿、触角转移或过长。保留场景实拍底图并复查两人身份。"
         },
         {
-          "field": "subtitle_timing",
+          "field": "subtitle_mask",
           "op": "set",
-          "reason": "复听变速原声并核对波形、口型，排除合并听写中的空白、呼吸及铃音。"
+          "reason": "WIN-3080 重出片自带中/英字幕：按 0.25s 像素检测出的时段与包围盒做分时局部修补，非字幕时段保持原片，复用已通过听写的 H3 源片"
         }
       ]
     },
@@ -285,25 +259,11 @@
       "motion_prompt": "Keep each person's features and wardrobe on the same person throughout. A-Xing: left, seated on the bench, young human man, natural warm skin, neat short black hair, exactly two short thin silver antennae just above his hairline. Lao Zhou: right, seated on the bench, middle-aged human man, plain short dark hair with a smooth uninterrupted hairline. One single continuous 10-second take, no cuts, no dissolves. The real all-wood sauna room from the supplied photo, two-tier pale wooden bench, horizontal wood plank walls, warm ceiling downlights and a soft diagonal shaft of daylight, vertical 9:16 composition. The diagonal shaft of light slowly shifts across the wooden bench while both figures sit without getting up; Lao Zhou speaks one short line, then both stay silent and still until the take ends. Exactly two figures in the entire frame: A-Xing and Lao Zhou; no other people, no staff, no attendant, no background figures, no silhouettes.. Both look toward the diagonal light on the floor. Camera: Slow pull-back along the wooden bench. A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene.  Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing.  No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no captions, no watermark, no on-screen text of any kind. No extra people, no staff, no background figures. Exactly two figures in the entire frame: A-Xing and Lao Zhou; no other people, no staff, no attendant, no background figures, no silhouettes. Only the speaking character moves lips naturally in sync with the Mandarin dialogue. No signage, no shop name lettering, no price lists, no posters, no calligraphy, no phones, no visible screens, no subtitles, no watermark, no on-screen text of any kind.",
       "audio_prompt": "Audio: Lao Zhou (right) (warm low steady middle-aged male Mandarin voice, dry and matter-of-fact, low and content) speaks exactly one short line in Mandarin Chinese, clearly and naturally, only once, at a normal conversational pace with crisp articulation, beginning around 0.4s and finishing before 2.6s: 再待一会儿 Every Chinese syllable pronounced clearly, no slurring, no long pauses. Lips move in sync with the words, natural mouth articulation. COMPLETE SILENCE between and after spoken lines: no other speech, no mumbling, no gibberish, no third voice, no whispering, no voice-over. After the last line, every speaker closes their mouth and stays silent until the clip ends; the remaining seconds are ambience only. Only very low-level ambience underneath: quiet wooden room tone with faint distant water sound. No on-screen text, no subtitles, no captions, no logos, no watermark, no signage. No background music, no score, no singing.",
       "h3_prompt": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] Live-action, cinematic, a wide two-shot continues from <Picture 1>, keeping every face, hairstyle and outfit, the room layout and the lighting as shown. Exactly two figures are in frame: A-Xing, left, seated on the bench, young human man, natural warm skin, neat short black hair, exactly two short thin silver antennae just above his hairline; Lao Zhou, right, seated on the bench, middle-aged human man, plain short dark hair with a smooth uninterrupted hairline. The camera pulls out with small amplitude at slow speed along the wooden bench while the diagonal shaft of daylight slides slowly across the planks. Both men watch the light on the floor, and Lao Zhou takes one slow breath. Lao Zhou, with a warm low steady middle-aged male Mandarin voice, dry and matter-of-fact (S1) says in a low and content tone: <d>[Chinese] 再待一会儿。</d> His lips close into a calm smile. A-Xing gives a small nod with his lips closed, and both men sit back and breathe slowly as the light reaches the edge of the bench.\n\noverall_soundscape: Quiet wooden room tone with faint distant water sound continues evenly from start to finish. After the spoken words, room tone and quiet breathing carry the rest of the clip.\n\nnon_diegetic_music: N/A",
-      "subtitle_timing": {
-        "fast_sha": "77693217909340c8b2568f386dace0c2c82a4cd220560badb2da0cd80470d0ac",
-        "spans": [
-          [
-            3.68,
-            4.92
-          ]
-        ]
-      },
       "overrides": [
         {
           "field": "negative_extra",
           "op": "append",
           "reason": "2026-12-23 阿星变绿、触角转移或过长。保留场景实拍底图并复查两人身份。"
-        },
-        {
-          "field": "subtitle_timing",
-          "op": "set",
-          "reason": "复听变速原声并核对波形、口型，排除合并听写中的空白、呼吸及铃音。"
         }
       ]
     }
@@ -315,11 +275,11 @@
     "主卖点": 0
   },
   "compiled_from": {
-    "episode_sha": "9aae266fd9059fe5ae7f0b796bf4e463cce50a221fc8cf96eb26b9c2d943df0d",
+    "episode_sha": "0ecf8348e769f9bb7125dc5dda56e34f9a0b61351ed22f8361e903cda6c0e38c",
     "cast_sha": "ca85c643d83af2323bf41a8540be2d8e7bdbbda7b89545145787aabd774b393a",
     "store_sha": "2083094dff0e7dffd1e2d562c07c4b176aca958a180a32a39126afcbedaae25b",
     "compiler": "campaign.py/v3-p0",
     "rules": "2026-12-21",
-    "content_sha": "f436586574241f427d78ee9e5c02587603d4feb04906c411929636f7dac67b59"
+    "content_sha": "1cd59db8824ffa5233862e101659add5b253f81ed18f2a8da9756f6dca4e5f3c"
   }
 }

@@ -1,0 +1,30 @@
+{
+  "renderer": "ffmpeg",
+  "report": "06_剪映工程/render/final_verify.json",
+  "export": null,
+  "duration": {
+    "stage": "导出",
+    "target_sec": 26,
+    "actual_sec": 26.0,
+    "delta_sec": 0.0,
+    "range_sec": [
+      25,
+      45
+    ],
+    "strict": false,
+    "tolerance_sec": null,
+    "note": "",
+    "message": "导出片长 26 秒，企划 26 秒，偏差 +0 秒，参考范围 25～45 秒",
+    "status": "ok"
+  },
+  "video_sha": "250e4395bf4491d8e825f702a57ebadb5c47ab445dc52a4e15a1864f7cbf7b14",
+  "inputs": "7a0f61517638849de1ae9838ff101a8eefeadc43a9b01b4225d1b5e70322a5a7",
+  "check": "3268afb3f544c8b57323c2a7e084cbe0697027d6164c1ee3c91de2d52af55a65",
+  "warnings": [
+    {
+      "item": "cut@16.00s",
+      "verdict": "WARN",
+      "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 118.9, 'min_near_cut': 99.8, 'ydif_peak': 9.7, 'elevated_frames': 4}"
+    }
+  ]
+}

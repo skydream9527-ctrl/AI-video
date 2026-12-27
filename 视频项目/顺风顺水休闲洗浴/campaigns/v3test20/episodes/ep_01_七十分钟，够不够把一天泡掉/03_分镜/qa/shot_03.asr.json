@@ -1,12 +1,12 @@
 {
-  "clip": "D:\\video\\pipeline\\_work\\v3test\\stores\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\04_切片视频\\shot_03.mp4",
-  "clip_sha": "afa88b35409aaf10a70265d6610e0e2b2cbd903491c18fe55d8214b2d6f9d7f4",
+  "clip": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_01_七十分钟，够不够把一天泡掉\\04_切片视频\\shot_03.mp4",
+  "clip_sha": "37f038ea0fa245c6a0857e8cf76472b710ebc39a8b1acc0cf38ecf49298b224c",
   "model": "small",
   "segments": [
     {
-      "start": 1.42,
-      "end": 7.42,
-      "text": "两百多泡的舒服，下班就能去。"
+      "start": 1.46,
+      "end": 7.46,
+      "text": "两百多炮的舒服,下班就能去。"
     }
   ],
   "no_dialogue": false,
@@ -19,18 +19,18 @@
     {
       "line": "两百多，泡得舒服",
       "matched": true,
-      "similarity": 0.857,
+      "similarity": 0.714,
       "segment": 0,
-      "start": 1.42,
-      "end": 4.92
+      "start": 1.46,
+      "end": 4.96
     },
     {
       "line": "下班就能去",
       "matched": true,
       "similarity": 1.0,
       "segment": 0,
-      "start": 4.92,
-      "end": 7.42
+      "start": 4.96,
+      "end": 7.46
     }
   ],
   "extra": [],

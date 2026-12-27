@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_01",
+  "generation_key": "17269081c74a5388ed6c906661998b95ebcc5878818a32369aa1e4c8a5f524b4",
+  "clip_sha": "ebb8b6ea955a8696bad68c7cdd34951dffb6471a29f834ac6c28e01730d04707",
+  "fast_sha": "1d8d4c55f29a081da39a491dd1bf2d4106424f22f4083bf3b8ebe974d0574f8e",
+  "factor": 1.265625,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "实看本次11:06新生成的shot_01_sheet.png（12格抽帧）：桑拿木屋空镜无人物无对白，木板光影随镜头移动自然，无自带字幕（4fps白字扫描为空），首帧实拍裁切与场景一致，判pass。",
+  "at": "2026-12-27T11:18:26"
+}

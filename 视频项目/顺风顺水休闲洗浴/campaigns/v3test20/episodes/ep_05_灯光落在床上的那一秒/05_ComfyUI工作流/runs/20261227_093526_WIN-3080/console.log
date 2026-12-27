@@ -1,0 +1,27 @@
+[run-project] 提示: [R-H3-06] shot_02: 只有一句短台词，H3 可能复读或补念。请复核 h3_action 的台词前后动作，出片后核对实际听写
+[run-project] 提示: [R-H3-06] shot_03: 只有一句短台词，H3 可能复读或补念。请复核 h3_action 的台词前后动作，出片后核对实际听写
+[run-project] shots.json 校验通过（2 条提示）
+[run-project] shot_01 第 1 次生成，seed 20262505
+[run] 已提交 prompt_id=a27ffbb6-e97b-48ac-b17f-6c180bae9918
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\04_切片视频\shot_01_00011_.mp4 (2409937 bytes)
+[run-project]   0.30–5.45  先躺一会儿 这灯真暖
+[run-project] shot_02 第 1 次生成，seed 20262504
+[run] 已提交 prompt_id=d9580937-3518-43c4-815c-5a3be68777cf
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\04_切片视频\shot_02_00012_.mp4 (1185580 bytes)
+[run-project]   3.15–5.15  这里不用说话，。
+[run-project] shot_03 第 1 次生成，seed 20262506
+[run] 已提交 prompt_id=cf9843fb-b616-4549-9b5d-167ed663c23f
+[run] 状态: success
+[run] 产物: E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\04_切片视频\shot_03_00005_.mp4 (1962281 bytes)
+[run-project]   1.84–5.44  再待一会儿。
+[speedup] shot_01.mp4 -> fast_01.mp4  factor=1.215  3022296 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\04_切片视频\fast\fast_01.mp4
+[speedup] shot_02.mp4 -> fast_02.mp4  factor=1.215  1569143 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\04_切片视频\fast\fast_02.mp4
+[speedup] shot_03.mp4 -> fast_03.mp4  factor=1.215  2486114 bytes
+[run-project] 已变速并听写 E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒\04_切片视频\fast\fast_03.mp4
+[run-project] 本次所选镜头原速和变速听写通过。剪辑前请逐镜复核画面并试听。
+先查看进度  python pipeline/aiv.py status "E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20"
+记录复核结果（填 pass 或 fail）  python pipeline/aiv.py review-shot "E:\video\_sync\AI-video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_05_灯光落在床上的那一秒" 镜号 结果 --note "复核依据"

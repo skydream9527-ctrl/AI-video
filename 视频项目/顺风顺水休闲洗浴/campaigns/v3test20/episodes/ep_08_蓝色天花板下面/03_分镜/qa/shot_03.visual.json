@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_03",
+  "generation_key": "bd586fe6030796e32b41c11446d4de33ff0c8cdd2d0c608af46aab1e521ac55a",
+  "clip_sha": "f72c5a77781aa04295c2a0335c8e1bbd03f91f551d7748abb4123cdd9bb3bae1",
+  "fast_sha": "09062fbf6fb76c988391c94eeb7bfea18755e78a23337bfc39d5d7907c4f925f",
+  "factor": 1.421053,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "实看本次_sheet.png：恰好两人同框，年轻男客触角细丝清晰，老周站位符合剧本；墙面深色窄面板无多余人物倒影，无自带字幕；speed=1.421053，原速与变速ASR通过（同音字浴池→玉池），未做人耳试听",
+  "at": "2026-12-27T12:16:45"
+}

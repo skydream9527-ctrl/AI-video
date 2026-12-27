@@ -1,12 +1,17 @@
 {
-  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_02_浴资里还带一池子水\\04_切片视频\\fast\\fast_04.mp4",
-  "clip_sha": "dcb2c84cd01ab25816252a0f04764d0657ad8af3d678ee5651e8f0fb55646b4b",
+  "clip": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_02_浴资里还带一池子水\\04_切片视频\\fast\\fast_04.mp4",
+  "clip_sha": "0fa2e876a58ed87b6f91f1b79ca3e191c4728f6be075cd685e10522ba8e01ef9",
   "model": "small",
   "segments": [
     {
-      "start": 1.68,
-      "end": 6.68,
-      "text": "我先去冲个早﹐ 不量尺寸啦﹐"
+      "start": 1.71,
+      "end": 3.21,
+      "text": "我先去冲个早﹑"
+    },
+    {
+      "start": 4.21,
+      "end": 6.21,
+      "text": "不量尺寸啦﹑"
     }
   ],
   "no_dialogue": false,
@@ -21,16 +26,16 @@
       "matched": true,
       "similarity": 0.833,
       "segment": 0,
-      "start": 1.68,
-      "end": 3.953
+      "start": 1.71,
+      "end": 2.96
     },
     {
       "line": "不量尺寸啦？",
       "matched": true,
       "similarity": 1.0,
-      "segment": 0,
-      "start": 4.407,
-      "end": 6.68
+      "segment": 1,
+      "start": 4.21,
+      "end": 6.21
     }
   ],
   "extra": [],

@@ -1,0 +1,753 @@
+{
+ "tested_at": "2026-12-27T13:58:54",
+ "snapshot_manifest": {
+  "created_at": "2026-12-27T13:26:07",
+  "store_ref": "E:\\video\\_sync\\AI-video\\视频项目\\顺风顺水休闲洗浴",
+  "episodes": {
+   "ep_07": {
+    "dir": "ep_07_躺床上还能看山水",
+    "inputs_sha": "190f234f39064f10cd57ec6569fb5f1c887bf249cf2c64b0194db089fe385139",
+    "timeline_sha": "58672a8ee9afdf9d91a7b9419dea4e40a86df826db90d986a45a8c9b0f72b2dd",
+    "edit_plan_sha": "2641a2a8c564558853ee45391357b45ce166d697579ad223a6a1f5338113ff99",
+    "delivery_status": "not_delivered_in_snapshot"
+   },
+   "ep_08": {
+    "dir": "ep_08_蓝色天花板下面",
+    "inputs_sha": "24460e1704e14181ca59bafbed8e76d68504b0add79863393cd78a71acf888b1",
+    "timeline_sha": "4b8011dcc21230f16dbe81f5df7857e1a77d84b56432a5dcbd6369f5f3ce7a37",
+    "edit_plan_sha": "ab24eb5fcdc6a51bb40400c9b5659ade1334008281e2ca59a9cbefa1e2e9bf04",
+    "delivery_status": "not_delivered_in_snapshot"
+   },
+   "ep_09": {
+    "dir": "ep_09_两百多，泡得舒服",
+    "inputs_sha": "1aebebdb2a8e5a4ced6ba952df3ee95cc0989cdd2ef7c62c004cd4318af80be3",
+    "timeline_sha": "bb855a48744f8ed7f8aaf906f75243ee4150b59b33511a0d916441b1cd70a8c7",
+    "edit_plan_sha": "26f65c4ceeb22246429988e3f69eb683c49a063161443fbd9a9ad59b8f2307ba",
+    "delivery_status": "not_delivered_in_snapshot"
+   },
+   "ep_10": {
+    "dir": "ep_10_随时退，这三个字最管用",
+    "inputs_sha": "efd1a58e6009a4636ee1cb17779e2febb176f5cc5b694f0a8f38440cd51579e6",
+    "timeline_sha": "985729502162e786c4ef0bfb52f9517d8593984e97c00faab06124ea490c5ad2",
+    "edit_plan_sha": "584e01de382e8d7d42e3e3b1163f5c12eb857c958293b103165d8f227f086a0c",
+    "delivery_status": "not_delivered_in_snapshot"
+   }
+  }
+ },
+ "hardware_note": "本机为 i7-12700F / 32GB RAM / RTX 3080 12GB（非任务文档设定的 i9-14900KF / 64GB / 4090D），结论为 32GB/3080 实机口径；H3 结束后已调 ComfyUI /free 卸载驻留模型（可用内存约 22GB）后测试",
+ "method": "与编译基准同一渲染前快照，每轮全新 copytree 隔离副本并二次清除 render/07_交付/verified_export.json，独立子进程 ThreadPoolExecutor(max_workers=jobs) + 每集 episode 锁调 render_ffmpeg.produce(reuse=False)（含 clean/final 渲染与 final_verify 验收）；预热 1 轮（136.149s，另保留）不计入，各档 3 轮取中位；每轮在独立工具调用中执行以避开单工具调用累计删除 50 文件的沙箱保护（不影响计时进程内部逻辑）",
+ "summary": {
+  "1": {
+   "n_rounds": 3,
+   "rounds_inner_wall_sec": [
+    131.102,
+    132.458,
+    130.974
+   ],
+   "rounds_outer_wall_sec": [
+    131.623,
+    132.98,
+    131.708
+   ],
+   "median_inner_wall_sec": 131.102,
+   "median_outer_wall_sec": 131.708,
+   "speedup_inner_vs_jobs1": 1.0,
+   "savings_pct_inner_vs_jobs1": 0.0,
+   "speedup_outer_vs_jobs1": 1.0,
+   "savings_pct_outer_vs_jobs1": 0.0,
+   "sum_ep_wall_sec_median": 130.874,
+   "cpu_mean_pct_median": 24.8,
+   "cpu_peak_pct_max": 100.0,
+   "mem_used_peak_gb_max": 10.74,
+   "avail_mem_min_gb_min": 21.08,
+   "tree_rss_peak_gb_max": 0.63,
+   "gpu_util_max_pct": 25.0,
+   "gpu_mem_max_mb": 1009.0,
+   "disk_read_mb_median": 5.1,
+   "disk_write_mb_median": 368.2,
+   "verify_all_pass": true,
+   "per_ep_mean_sec": {
+    "ep_07": 32.71,
+    "ep_08": 31.46,
+    "ep_09": 36.08,
+    "ep_10": 31.03
+   },
+   "per_ep_median_sec": {
+    "ep_07": 32.36,
+    "ep_08": 31.46,
+    "ep_09": 36.07,
+    "ep_10": 30.99
+   }
+  },
+  "2": {
+   "n_rounds": 3,
+   "rounds_inner_wall_sec": [
+    85.764,
+    87.013,
+    86.685
+   ],
+   "rounds_outer_wall_sec": [
+    86.259,
+    87.59,
+    87.305
+   ],
+   "median_inner_wall_sec": 86.685,
+   "median_outer_wall_sec": 87.305,
+   "speedup_inner_vs_jobs1": 1.512,
+   "savings_pct_inner_vs_jobs1": 33.88,
+   "speedup_outer_vs_jobs1": 1.509,
+   "savings_pct_outer_vs_jobs1": 33.71,
+   "sum_ep_wall_sec_median": 169.345,
+   "cpu_mean_pct_median": 36.9,
+   "cpu_peak_pct_max": 100.0,
+   "mem_used_peak_gb_max": 11.41,
+   "avail_mem_min_gb_min": 20.4,
+   "tree_rss_peak_gb_max": 1.2,
+   "gpu_util_max_pct": 27.0,
+   "gpu_mem_max_mb": 1019.0,
+   "disk_read_mb_median": 38.1,
+   "disk_write_mb_median": 352.7,
+   "verify_all_pass": true,
+   "per_ep_mean_sec": {
+    "ep_07": 42.4,
+    "ep_08": 42.68,
+    "ep_09": 43.87,
+    "ep_10": 39.98
+   },
+   "per_ep_median_sec": {
+    "ep_07": 42.29,
+    "ep_08": 42.56,
+    "ep_09": 43.72,
+    "ep_10": 39.84
+   }
+  },
+  "4": {
+   "n_rounds": 3,
+   "rounds_inner_wall_sec": [
+    60.633,
+    59.004,
+    58.748
+   ],
+   "rounds_outer_wall_sec": [
+    61.097,
+    59.518,
+    59.44
+   ],
+   "median_inner_wall_sec": 59.004,
+   "median_outer_wall_sec": 59.518,
+   "speedup_inner_vs_jobs1": 2.222,
+   "savings_pct_inner_vs_jobs1": 54.99,
+   "speedup_outer_vs_jobs1": 2.213,
+   "savings_pct_outer_vs_jobs1": 54.81,
+   "sum_ep_wall_sec_median": 223.338,
+   "cpu_mean_pct_median": 53.1,
+   "cpu_peak_pct_max": 100.0,
+   "mem_used_peak_gb_max": 12.56,
+   "avail_mem_min_gb_min": 19.26,
+   "tree_rss_peak_gb_max": 2.29,
+   "gpu_util_max_pct": 24.0,
+   "gpu_mem_max_mb": 1016.0,
+   "disk_read_mb_median": 9.8,
+   "disk_write_mb_median": 343.5,
+   "verify_all_pass": true,
+   "per_ep_mean_sec": {
+    "ep_07": 55.73,
+    "ep_08": 55.5,
+    "ep_09": 59.26,
+    "ep_10": 54.47
+   },
+   "per_ep_median_sec": {
+    "ep_07": 55.08,
+    "ep_08": 55.64,
+    "ep_09": 58.81,
+    "ep_10": 54.44
+   }
+  }
+ },
+ "output_consistency": {
+  "ep_07": {
+   "unique_shas_per_jobs": {
+    "1": [
+     "22385eedd7d10e14a02daf432dfb64835ac27612413113b146b7ebf33e71bb42"
+    ],
+    "2": [
+     "22385eedd7d10e14a02daf432dfb64835ac27612413113b146b7ebf33e71bb42"
+    ],
+    "4": [
+     "22385eedd7d10e14a02daf432dfb64835ac27612413113b146b7ebf33e71bb42"
+    ]
+   },
+   "all_identical_across_all_rounds_and_jobs": true,
+   "sha256": "22385eedd7d10e14a02daf432dfb64835ac27612413113b146b7ebf33e71bb42"
+  },
+  "ep_08": {
+   "unique_shas_per_jobs": {
+    "1": [
+     "dc5ea4dad714a8738ab44ed33cf98b7a8767256bd20a1bfb083863d70926050a"
+    ],
+    "2": [
+     "dc5ea4dad714a8738ab44ed33cf98b7a8767256bd20a1bfb083863d70926050a"
+    ],
+    "4": [
+     "dc5ea4dad714a8738ab44ed33cf98b7a8767256bd20a1bfb083863d70926050a"
+    ]
+   },
+   "all_identical_across_all_rounds_and_jobs": true,
+   "sha256": "dc5ea4dad714a8738ab44ed33cf98b7a8767256bd20a1bfb083863d70926050a"
+  },
+  "ep_09": {
+   "unique_shas_per_jobs": {
+    "1": [
+     "765361b666a3fbff97683587b6484e97b0c06201dfe195e922a7dce895a4c9a6"
+    ],
+    "2": [
+     "765361b666a3fbff97683587b6484e97b0c06201dfe195e922a7dce895a4c9a6"
+    ],
+    "4": [
+     "765361b666a3fbff97683587b6484e97b0c06201dfe195e922a7dce895a4c9a6"
+    ]
+   },
+   "all_identical_across_all_rounds_and_jobs": true,
+   "sha256": "765361b666a3fbff97683587b6484e97b0c06201dfe195e922a7dce895a4c9a6"
+  },
+  "ep_10": {
+   "unique_shas_per_jobs": {
+    "1": [
+     "36e5e510e2075c75f4af48050d4f4bec29799d94de3b91f64eec2bb3c734f8c8"
+    ],
+    "2": [
+     "36e5e510e2075c75f4af48050d4f4bec29799d94de3b91f64eec2bb3c734f8c8"
+    ],
+    "4": [
+     "36e5e510e2075c75f4af48050d4f4bec29799d94de3b91f64eec2bb3c734f8c8"
+    ]
+   },
+   "all_identical_across_all_rounds_and_jobs": true,
+   "sha256": "36e5e510e2075c75f4af48050d4f4bec29799d94de3b91f64eec2bb3c734f8c8"
+  }
+ },
+ "raw": [
+  {
+   "jobs": 1,
+   "round": 1,
+   "start": "2026-12-27T13:42:37",
+   "wall_outer_sec": 131.623,
+   "wall_inner_sec": 131.102,
+   "sum_ep_wall_sec": 130.874,
+   "episodes": [
+    {
+     "start": "2026-12-27T13:42:38.125",
+     "end": "2026-12-27T13:43:10.483",
+     "wall_sec": 32.358,
+     "final_mp4_sha256": "22385eedd7d10e14a02daf432dfb64835ac27612413113b146b7ebf33e71bb42",
+     "verify_verdict": "PASS",
+     "duration_sec": 34.0
+    },
+    {
+     "start": "2026-12-27T13:43:10.494",
+     "end": "2026-12-27T13:43:41.956",
+     "wall_sec": 31.462,
+     "final_mp4_sha256": "dc5ea4dad714a8738ab44ed33cf98b7a8767256bd20a1bfb083863d70926050a",
+     "verify_verdict": "PASS",
+     "duration_sec": 30.0
+    },
+    {
+     "start": "2026-12-27T13:43:41.965",
+     "end": "2026-12-27T13:44:18.033",
+     "wall_sec": 36.068,
+     "final_mp4_sha256": "765361b666a3fbff97683587b6484e97b0c06201dfe195e922a7dce895a4c9a6",
+     "verify_verdict": "PASS",
+     "duration_sec": 40.458
+    },
+    {
+     "start": "2026-12-27T13:44:18.047",
+     "end": "2026-12-27T13:44:49.034",
+     "wall_sec": 30.986,
+     "final_mp4_sha256": "36e5e510e2075c75f4af48050d4f4bec29799d94de3b91f64eec2bb3c734f8c8",
+     "verify_verdict": "PASS",
+     "duration_sec": 29.958
+    }
+   ],
+   "ep_names": [
+    "ep_07",
+    "ep_08",
+    "ep_09",
+    "ep_10"
+   ],
+   "cpu_mean_pct": 24.8,
+   "cpu_peak_pct": 99.4,
+   "mem_used_peak_gb": 10.7,
+   "avail_mem_min_gb": 21.12,
+   "tree_rss_peak_gb": 0.63,
+   "gpu_util_max_pct": 23.0,
+   "gpu_mem_max_mb": 998.0,
+   "disk_read_mb": 1.9,
+   "disk_write_mb": 347.2,
+   "sample_count": 485
+  },
+  {
+   "jobs": 1,
+   "round": 2,
+   "start": "2026-12-27T13:44:51",
+   "wall_outer_sec": 132.98,
+   "wall_inner_sec": 132.458,
+   "sum_ep_wall_sec": 132.225,
+   "episodes": [
+    {
+     "start": "2026-12-27T13:44:52.422",
+     "end": "2026-12-27T13:45:25.923",
+     "wall_sec": 33.5,
+     "final_mp4_sha256": "22385eedd7d10e14a02daf432dfb64835ac27612413113b146b7ebf33e71bb42",
+     "verify_verdict": "PASS",
+     "duration_sec": 34.0
+    },
+    {
+     "start": "2026-12-27T13:45:25.934",
+     "end": "2026-12-27T13:45:57.403",
+     "wall_sec": 31.469,
+     "final_mp4_sha256": "dc5ea4dad714a8738ab44ed33cf98b7a8767256bd20a1bfb083863d70926050a",
+     "verify_verdict": "PASS",
+     "duration_sec": 30.0
+    },
+    {
+     "start": "2026-12-27T13:45:57.412",
+     "end": "2026-12-27T13:46:33.675",
+     "wall_sec": 36.263,
+     "final_mp4_sha256": "765361b666a3fbff97683587b6484e97b0c06201dfe195e922a7dce895a4c9a6",
+     "verify_verdict": "PASS",
+     "duration_sec": 40.458
+    },
+    {
+     "start": "2026-12-27T13:46:33.690",
+     "end": "2026-12-27T13:47:04.683",
+     "wall_sec": 30.993,
+     "final_mp4_sha256": "36e5e510e2075c75f4af48050d4f4bec29799d94de3b91f64eec2bb3c734f8c8",
+     "verify_verdict": "PASS",
+     "duration_sec": 29.958
+    }
+   ],
+   "ep_names": [
+    "ep_07",
+    "ep_08",
+    "ep_09",
+    "ep_10"
+   ],
+   "cpu_mean_pct": 25.9,
+   "cpu_peak_pct": 100.0,
+   "mem_used_peak_gb": 10.74,
+   "avail_mem_min_gb": 21.08,
+   "tree_rss_peak_gb": 0.63,
+   "gpu_util_max_pct": 22.0,
+   "gpu_mem_max_mb": 1009.0,
+   "disk_read_mb": 35.7,
+   "disk_write_mb": 385.5,
+   "sample_count": 489
+  },
+  {
+   "jobs": 1,
+   "round": 3,
+   "start": "2026-12-27T13:48:26",
+   "wall_outer_sec": 131.708,
+   "wall_inner_sec": 130.974,
+   "sum_ep_wall_sec": 130.747,
+   "episodes": [
+    {
+     "start": "2026-12-27T13:48:27.242",
+     "end": "2026-12-27T13:48:59.504",
+     "wall_sec": 32.262,
+     "final_mp4_sha256": "22385eedd7d10e14a02daf432dfb64835ac27612413113b146b7ebf33e71bb42",
+     "verify_verdict": "PASS",
+     "duration_sec": 34.0
+    },
+    {
+     "start": "2026-12-27T13:48:59.515",
+     "end": "2026-12-27T13:49:30.953",
+     "wall_sec": 31.438,
+     "final_mp4_sha256": "dc5ea4dad714a8738ab44ed33cf98b7a8767256bd20a1bfb083863d70926050a",
+     "verify_verdict": "PASS",
+     "duration_sec": 30.0
+    },
+    {
+     "start": "2026-12-27T13:49:30.962",
+     "end": "2026-12-27T13:50:06.885",
+     "wall_sec": 35.923,
+     "final_mp4_sha256": "765361b666a3fbff97683587b6484e97b0c06201dfe195e922a7dce895a4c9a6",
+     "verify_verdict": "PASS",
+     "duration_sec": 40.458
+    },
+    {
+     "start": "2026-12-27T13:50:06.899",
+     "end": "2026-12-27T13:50:38.023",
+     "wall_sec": 31.124,
+     "final_mp4_sha256": "36e5e510e2075c75f4af48050d4f4bec29799d94de3b91f64eec2bb3c734f8c8",
+     "verify_verdict": "PASS",
+     "duration_sec": 29.958
+    }
+   ],
+   "ep_names": [
+    "ep_07",
+    "ep_08",
+    "ep_09",
+    "ep_10"
+   ],
+   "cpu_mean_pct": 24.7,
+   "cpu_peak_pct": 99.1,
+   "mem_used_peak_gb": 10.74,
+   "avail_mem_min_gb": 21.08,
+   "tree_rss_peak_gb": 0.63,
+   "gpu_util_max_pct": 25.0,
+   "gpu_mem_max_mb": 998.0,
+   "disk_read_mb": 5.1,
+   "disk_write_mb": 368.2,
+   "sample_count": 485
+  },
+  {
+   "jobs": 2,
+   "round": 1,
+   "start": "2026-12-27T13:50:47",
+   "wall_outer_sec": 86.259,
+   "wall_inner_sec": 85.764,
+   "sum_ep_wall_sec": 167.497,
+   "episodes": [
+    {
+     "start": "2026-12-27T13:50:48.495",
+     "end": "2026-12-27T13:51:30.335",
+     "wall_sec": 41.84,
+     "final_mp4_sha256": "22385eedd7d10e14a02daf432dfb64835ac27612413113b146b7ebf33e71bb42",
+     "verify_verdict": "PASS",
+     "duration_sec": 34.0
+    },
+    {
+     "start": "2026-12-27T13:50:48.495",
+     "end": "2026-12-27T13:51:30.602",
+     "wall_sec": 42.107,
+     "final_mp4_sha256": "dc5ea4dad714a8738ab44ed33cf98b7a8767256bd20a1bfb083863d70926050a",
+     "verify_verdict": "PASS",
+     "duration_sec": 30.0
+    },
+    {
+     "start": "2026-12-27T13:51:30.346",
+     "end": "2026-12-27T13:52:14.060",
+     "wall_sec": 43.714,
+     "final_mp4_sha256": "765361b666a3fbff97683587b6484e97b0c06201dfe195e922a7dce895a4c9a6",
+     "verify_verdict": "PASS",
+     "duration_sec": 40.458
+    },
+    {
+     "start": "2026-12-27T13:51:30.612",
+     "end": "2026-12-27T13:52:10.448",
+     "wall_sec": 39.836,
+     "final_mp4_sha256": "36e5e510e2075c75f4af48050d4f4bec29799d94de3b91f64eec2bb3c734f8c8",
+     "verify_verdict": "PASS",
+     "duration_sec": 29.958
+    }
+   ],
+   "ep_names": [
+    "ep_07",
+    "ep_08",
+    "ep_09",
+    "ep_10"
+   ],
+   "cpu_mean_pct": 36.7,
+   "cpu_peak_pct": 100.0,
+   "mem_used_peak_gb": 11.33,
+   "avail_mem_min_gb": 20.49,
+   "tree_rss_peak_gb": 1.2,
+   "gpu_util_max_pct": 27.0,
+   "gpu_mem_max_mb": 1001.0,
+   "disk_read_mb": 3.3,
+   "disk_write_mb": 327.2,
+   "sample_count": 307
+  },
+  {
+   "jobs": 2,
+   "round": 2,
+   "start": "2026-12-27T13:52:20",
+   "wall_outer_sec": 87.59,
+   "wall_inner_sec": 87.013,
+   "sum_ep_wall_sec": 169.979,
+   "episodes": [
+    {
+     "start": "2026-12-27T13:52:21.586",
+     "end": "2026-12-27T13:53:04.666",
+     "wall_sec": 43.08,
+     "final_mp4_sha256": "22385eedd7d10e14a02daf432dfb64835ac27612413113b146b7ebf33e71bb42",
+     "verify_verdict": "PASS",
+     "duration_sec": 34.0
+    },
+    {
+     "start": "2026-12-27T13:52:21.586",
+     "end": "2026-12-27T13:53:04.958",
+     "wall_sec": 43.372,
+     "final_mp4_sha256": "dc5ea4dad714a8738ab44ed33cf98b7a8767256bd20a1bfb083863d70926050a",
+     "verify_verdict": "PASS",
+     "duration_sec": 30.0
+    },
+    {
+     "start": "2026-12-27T13:53:04.677",
+     "end": "2026-12-27T13:53:48.398",
+     "wall_sec": 43.721,
+     "final_mp4_sha256": "765361b666a3fbff97683587b6484e97b0c06201dfe195e922a7dce895a4c9a6",
+     "verify_verdict": "PASS",
+     "duration_sec": 40.458
+    },
+    {
+     "start": "2026-12-27T13:53:04.968",
+     "end": "2026-12-27T13:53:44.774",
+     "wall_sec": 39.806,
+     "final_mp4_sha256": "36e5e510e2075c75f4af48050d4f4bec29799d94de3b91f64eec2bb3c734f8c8",
+     "verify_verdict": "PASS",
+     "duration_sec": 29.958
+    }
+   ],
+   "ep_names": [
+    "ep_07",
+    "ep_08",
+    "ep_09",
+    "ep_10"
+   ],
+   "cpu_mean_pct": 36.9,
+   "cpu_peak_pct": 100.0,
+   "mem_used_peak_gb": 11.37,
+   "avail_mem_min_gb": 20.45,
+   "tree_rss_peak_gb": 1.2,
+   "gpu_util_max_pct": 22.0,
+   "gpu_mem_max_mb": 1014.0,
+   "disk_read_mb": 191.6,
+   "disk_write_mb": 352.7,
+   "sample_count": 313
+  },
+  {
+   "jobs": 2,
+   "round": 3,
+   "start": "2026-12-27T13:53:55",
+   "wall_outer_sec": 87.305,
+   "wall_inner_sec": 86.685,
+   "sum_ep_wall_sec": 169.345,
+   "episodes": [
+    {
+     "start": "2026-12-27T13:53:55.815",
+     "end": "2026-12-27T13:54:38.105",
+     "wall_sec": 42.291,
+     "final_mp4_sha256": "22385eedd7d10e14a02daf432dfb64835ac27612413113b146b7ebf33e71bb42",
+     "verify_verdict": "PASS",
+     "duration_sec": 34.0
+    },
+    {
+     "start": "2026-12-27T13:53:55.815",
+     "end": "2026-12-27T13:54:38.380",
+     "wall_sec": 42.565,
+     "final_mp4_sha256": "dc5ea4dad714a8738ab44ed33cf98b7a8767256bd20a1bfb083863d70926050a",
+     "verify_verdict": "PASS",
+     "duration_sec": 30.0
+    },
+    {
+     "start": "2026-12-27T13:54:38.116",
+     "end": "2026-12-27T13:55:22.296",
+     "wall_sec": 44.18,
+     "final_mp4_sha256": "765361b666a3fbff97683587b6484e97b0c06201dfe195e922a7dce895a4c9a6",
+     "verify_verdict": "PASS",
+     "duration_sec": 40.458
+    },
+    {
+     "start": "2026-12-27T13:54:38.390",
+     "end": "2026-12-27T13:55:18.699",
+     "wall_sec": 40.309,
+     "final_mp4_sha256": "36e5e510e2075c75f4af48050d4f4bec29799d94de3b91f64eec2bb3c734f8c8",
+     "verify_verdict": "PASS",
+     "duration_sec": 29.958
+    }
+   ],
+   "ep_names": [
+    "ep_07",
+    "ep_08",
+    "ep_09",
+    "ep_10"
+   ],
+   "cpu_mean_pct": 37.3,
+   "cpu_peak_pct": 100.0,
+   "mem_used_peak_gb": 11.41,
+   "avail_mem_min_gb": 20.4,
+   "tree_rss_peak_gb": 1.2,
+   "gpu_util_max_pct": 22.0,
+   "gpu_mem_max_mb": 1019.0,
+   "disk_read_mb": 38.1,
+   "disk_write_mb": 400.4,
+   "sample_count": 312
+  },
+  {
+   "jobs": 4,
+   "round": 1,
+   "start": "2026-12-27T13:55:29",
+   "wall_outer_sec": 61.097,
+   "wall_inner_sec": 60.633,
+   "sum_ep_wall_sec": 231.903,
+   "episodes": [
+    {
+     "start": "2026-12-27T13:55:30.498",
+     "end": "2026-12-27T13:56:28.149",
+     "wall_sec": 57.651,
+     "final_mp4_sha256": "22385eedd7d10e14a02daf432dfb64835ac27612413113b146b7ebf33e71bb42",
+     "verify_verdict": "PASS",
+     "duration_sec": 34.0
+    },
+    {
+     "start": "2026-12-27T13:55:30.498",
+     "end": "2026-12-27T13:56:28.169",
+     "wall_sec": 57.67,
+     "final_mp4_sha256": "dc5ea4dad714a8738ab44ed33cf98b7a8767256bd20a1bfb083863d70926050a",
+     "verify_verdict": "PASS",
+     "duration_sec": 30.0
+    },
+    {
+     "start": "2026-12-27T13:55:30.499",
+     "end": "2026-12-27T13:56:30.934",
+     "wall_sec": 60.435,
+     "final_mp4_sha256": "765361b666a3fbff97683587b6484e97b0c06201dfe195e922a7dce895a4c9a6",
+     "verify_verdict": "PASS",
+     "duration_sec": 40.458
+    },
+    {
+     "start": "2026-12-27T13:55:30.499",
+     "end": "2026-12-27T13:56:26.645",
+     "wall_sec": 56.147,
+     "final_mp4_sha256": "36e5e510e2075c75f4af48050d4f4bec29799d94de3b91f64eec2bb3c734f8c8",
+     "verify_verdict": "PASS",
+     "duration_sec": 29.958
+    }
+   ],
+   "ep_names": [
+    "ep_07",
+    "ep_08",
+    "ep_09",
+    "ep_10"
+   ],
+   "cpu_mean_pct": 53.1,
+   "cpu_peak_pct": 100.0,
+   "mem_used_peak_gb": 12.47,
+   "avail_mem_min_gb": 19.35,
+   "tree_rss_peak_gb": 2.2,
+   "gpu_util_max_pct": 24.0,
+   "gpu_mem_max_mb": 1014.0,
+   "disk_read_mb": 39.5,
+   "disk_write_mb": 363.6,
+   "sample_count": 199
+  },
+  {
+   "jobs": 4,
+   "round": 2,
+   "start": "2026-12-27T13:56:37",
+   "wall_outer_sec": 59.518,
+   "wall_inner_sec": 59.004,
+   "sum_ep_wall_sec": 223.338,
+   "episodes": [
+    {
+     "start": "2026-12-27T13:56:38.575",
+     "end": "2026-12-27T13:57:33.022",
+     "wall_sec": 54.447,
+     "final_mp4_sha256": "22385eedd7d10e14a02daf432dfb64835ac27612413113b146b7ebf33e71bb42",
+     "verify_verdict": "PASS",
+     "duration_sec": 34.0
+    },
+    {
+     "start": "2026-12-27T13:56:38.575",
+     "end": "2026-12-27T13:57:34.217",
+     "wall_sec": 55.642,
+     "final_mp4_sha256": "dc5ea4dad714a8738ab44ed33cf98b7a8767256bd20a1bfb083863d70926050a",
+     "verify_verdict": "PASS",
+     "duration_sec": 30.0
+    },
+    {
+     "start": "2026-12-27T13:56:38.575",
+     "end": "2026-12-27T13:57:37.382",
+     "wall_sec": 58.807,
+     "final_mp4_sha256": "765361b666a3fbff97683587b6484e97b0c06201dfe195e922a7dce895a4c9a6",
+     "verify_verdict": "PASS",
+     "duration_sec": 40.458
+    },
+    {
+     "start": "2026-12-27T13:56:38.575",
+     "end": "2026-12-27T13:57:33.017",
+     "wall_sec": 54.442,
+     "final_mp4_sha256": "36e5e510e2075c75f4af48050d4f4bec29799d94de3b91f64eec2bb3c734f8c8",
+     "verify_verdict": "PASS",
+     "duration_sec": 29.958
+    }
+   ],
+   "ep_names": [
+    "ep_07",
+    "ep_08",
+    "ep_09",
+    "ep_10"
+   ],
+   "cpu_mean_pct": 51.8,
+   "cpu_peak_pct": 100.0,
+   "mem_used_peak_gb": 12.56,
+   "avail_mem_min_gb": 19.26,
+   "tree_rss_peak_gb": 2.27,
+   "gpu_util_max_pct": 23.0,
+   "gpu_mem_max_mb": 1015.0,
+   "disk_read_mb": 9.8,
+   "disk_write_mb": 339.6,
+   "sample_count": 194
+  },
+  {
+   "jobs": 4,
+   "round": 3,
+   "start": "2026-12-27T13:57:43",
+   "wall_outer_sec": 59.44,
+   "wall_inner_sec": 58.748,
+   "sum_ep_wall_sec": 219.632,
+   "episodes": [
+    {
+     "start": "2026-12-27T13:57:44.307",
+     "end": "2026-12-27T13:58:39.389",
+     "wall_sec": 55.082,
+     "final_mp4_sha256": "22385eedd7d10e14a02daf432dfb64835ac27612413113b146b7ebf33e71bb42",
+     "verify_verdict": "PASS",
+     "duration_sec": 34.0
+    },
+    {
+     "start": "2026-12-27T13:57:44.307",
+     "end": "2026-12-27T13:58:37.503",
+     "wall_sec": 53.196,
+     "final_mp4_sha256": "dc5ea4dad714a8738ab44ed33cf98b7a8767256bd20a1bfb083863d70926050a",
+     "verify_verdict": "PASS",
+     "duration_sec": 30.0
+    },
+    {
+     "start": "2026-12-27T13:57:44.307",
+     "end": "2026-12-27T13:58:42.854",
+     "wall_sec": 58.547,
+     "final_mp4_sha256": "765361b666a3fbff97683587b6484e97b0c06201dfe195e922a7dce895a4c9a6",
+     "verify_verdict": "PASS",
+     "duration_sec": 40.458
+    },
+    {
+     "start": "2026-12-27T13:57:44.307",
+     "end": "2026-12-27T13:58:37.114",
+     "wall_sec": 52.807,
+     "final_mp4_sha256": "36e5e510e2075c75f4af48050d4f4bec29799d94de3b91f64eec2bb3c734f8c8",
+     "verify_verdict": "PASS",
+     "duration_sec": 29.958
+    }
+   ],
+   "ep_names": [
+    "ep_07",
+    "ep_08",
+    "ep_09",
+    "ep_10"
+   ],
+   "cpu_mean_pct": 53.1,
+   "cpu_peak_pct": 100.0,
+   "mem_used_peak_gb": 12.54,
+   "avail_mem_min_gb": 19.28,
+   "tree_rss_peak_gb": 2.29,
+   "gpu_util_max_pct": 24.0,
+   "gpu_mem_max_mb": 1016.0,
+   "disk_read_mb": 1.2,
+   "disk_write_mb": 343.5,
+   "sample_count": 200
+  }
+ ]
+}

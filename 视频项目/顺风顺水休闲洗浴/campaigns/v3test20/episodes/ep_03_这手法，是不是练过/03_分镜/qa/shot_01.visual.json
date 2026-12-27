@@ -2,11 +2,11 @@
   "schema": "ai-video-visual/v1",
   "shot": "shot_01",
   "generation_key": "d902b516aa2c2faa11487aa9e7b1ed2a2a75f155dca724bf4c9aafaadc8c3a72",
-  "clip_sha": "881cfe7e909383f43dfe885bd50886457d3c2ed5d0066fbeb03655c9723293c1",
-  "fast_sha": "10459801eb2a5a7527038a5aa5f6280f0a233e4d5b1d82ac467bdc6268b0afdf",
+  "clip_sha": "2a020e2a7f5a4bf2b6e719cf8492e76e25be2c0e75c626293c48f14a549c8a05",
+  "fast_sha": "b89afa519a6fe05348cb5f9a4a2e9597580572a3a78edf1e1acb598fc9031246",
   "factor": 1.04024,
   "subtitle_mask": null,
   "verdict": "pass",
-  "note": "qa拼图14格：技师双手完整、掌根下压深灰毛巾、扇形灯完整无悬空脸、米白床与叠巾清晰、无画内字幕；原速/变速ASR均无额外人声",
-  "at": "2026-12-26T14:17:16"
+  "note": "实看本次新PNG拼图：技师双手按压灰巾手法展示，手指数量正常无畸形，扇形灯背景稳定，空镜无对白；全片4fps像素扫描无自带白字，变速ASR pass(no_dialogue)。",
+  "at": "2026-12-27T10:43:19"
 }
