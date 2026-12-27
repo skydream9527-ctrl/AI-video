@@ -1,0 +1,1575 @@
+[
+ {
+  "tag": "ep_02",
+  "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_02_浴资里还带一池子水\\06_剪映工程\\render\\final.mp4",
+  "probe": {
+   "duration": 33.0,
+   "bitrate_kbps": 3282,
+   "vcodec": "h264",
+   "width": 720,
+   "height": 1280,
+   "fps": 24.0,
+   "acodec": "aac",
+   "sample_rate": 48000,
+   "channels": "stereo"
+  },
+  "loudness": {
+   "integrated_lufs": -11.2,
+   "lra_lu": 7.9,
+   "true_peak_dbfs": -2.8
+  },
+  "silences_-40dB_0.35s": [
+   [
+    2.94,
+    3.51
+   ],
+   [
+    7.85,
+    8.5
+   ],
+   [
+    10.73,
+    11.19
+   ],
+   [
+    11.2,
+    11.62
+   ],
+   [
+    11.63,
+    12.06
+   ],
+   [
+    12.12,
+    12.93
+   ],
+   [
+    17.79,
+    18.15
+   ],
+   [
+    20.38,
+    21.24
+   ],
+   [
+    24.98,
+    25.35
+   ],
+   [
+    26.72,
+    27.13
+   ],
+   [
+    27.16,
+    27.62
+   ],
+   [
+    27.64,
+    28.25
+   ]
+  ],
+  "framediff": {
+   "frames": 396,
+   "cuts": [
+    7.92,
+    23.67,
+    31.5,
+    31.58,
+    31.67
+   ],
+   "motion_mean": 2.28,
+   "motion_median": 0.77,
+   "motion_p95": 10.04,
+   "motion_first3s": 8.92,
+   "motion_per_sec": [
+    3.47,
+    18.59,
+    4.7,
+    2.83,
+    2.6,
+    1.88,
+    1.08,
+    5.11,
+    0.76,
+    0.61,
+    0.71,
+    0.69,
+    0.63,
+    0.58,
+    0.59,
+    2.23,
+    2.71,
+    3.04,
+    4.97,
+    2.82,
+    0.88,
+    0.86,
+    0.74,
+    3.85,
+    0.78,
+    0.66,
+    0.33,
+    0.45,
+    0.35,
+    0.4,
+    0.46,
+    4.53,
+    0.01
+   ]
+  },
+  "asr_segments": [
+   {
+    "start": 0.46,
+    "end": 9.7,
+    "text": "老周 等一下 炮这个池子另算钱吗 南神玉兹含泡澡",
+    "no_speech_prob": 0.07,
+    "avg_logprob": -0.369
+   },
+   {
+    "start": 13.46,
+    "end": 23.46,
+    "text": "那我能泡多大一块 多大一块 你来泡澡还是凉房啊",
+    "no_speech_prob": 0.07,
+    "avg_logprob": -0.369
+   },
+   {
+    "start": 25.4,
+    "end": 26.5,
+    "text": "我先去冲个澡",
+    "no_speech_prob": 0.07,
+    "avg_logprob": -0.369
+   },
+   {
+    "start": 27.84,
+    "end": 29.4,
+    "text": "不量尺寸啦",
+    "no_speech_prob": 0.486,
+    "avg_logprob": -0.322
+   }
+  ],
+  "speech": {
+   "text": "老周 等一下 炮这个池子另算钱吗 南神玉兹含泡澡那我能泡多大一块 多大一块 你来泡澡还是凉房啊我先去冲个澡不量尺寸啦",
+   "chars": 53,
+   "chars_per_sec_total": 1.61,
+   "chars_per_sec_speech": 2.42,
+   "speech_time": 21.9,
+   "speech_coverage": 0.664,
+   "first_speech_start": 0.46,
+   "n_segments": 4,
+   "gaps": [
+    3.76,
+    1.94,
+    1.34
+   ],
+   "max_gap": 3.76
+  },
+  "audio_levels": {
+   "speech_rms_db": -32.6,
+   "nonspeech_rms_db": -49.8,
+   "overall_rms_db": -38.4,
+   "first3s_rms_db": -28.3,
+   "p10_db": -57.8,
+   "p90_db": -11.8
+  },
+  "frames": {
+   "sheet": "E:\\video\\pipeline\\_work\\perf_20261226\\quality\\frames\\ep_02_sheet.jpg",
+   "hook": "E:\\video\\pipeline\\_work\\perf_20261226\\quality\\frames\\ep_02_hook.jpg"
+  }
+ },
+ {
+  "tag": "ep_03",
+  "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\06_剪映工程\\render\\final.mp4",
+  "probe": {
+   "duration": 31.04,
+   "bitrate_kbps": 2214,
+   "vcodec": "h264",
+   "width": 720,
+   "height": 1280,
+   "fps": 24.0,
+   "acodec": "aac",
+   "sample_rate": 48000,
+   "channels": "stereo"
+  },
+  "loudness": {
+   "integrated_lufs": -11.6,
+   "lra_lu": 9.1,
+   "true_peak_dbfs": -2.9
+  },
+  "silences_-40dB_0.35s": [
+   [
+    0.0,
+    1.61
+   ],
+   [
+    1.7,
+    2.08
+   ],
+   [
+    2.13,
+    3.51
+   ],
+   [
+    3.52,
+    3.95
+   ],
+   [
+    4.0,
+    4.41
+   ],
+   [
+    4.44,
+    4.89
+   ],
+   [
+    4.91,
+    5.33
+   ],
+   [
+    6.88,
+    8.58
+   ],
+   [
+    10.44,
+    10.81
+   ],
+   [
+    13.15,
+    14.22
+   ],
+   [
+    14.23,
+    14.69
+   ],
+   [
+    16.02,
+    16.39
+   ],
+   [
+    17.74,
+    18.16
+   ],
+   [
+    18.63,
+    19.05
+   ],
+   [
+    19.12,
+    19.92
+   ],
+   [
+    25.42,
+    26.06
+   ],
+   [
+    27.16,
+    27.62
+   ]
+  ],
+  "framediff": {
+   "frames": 373,
+   "cuts": [
+    9.75,
+    9.83,
+    19.5,
+    19.58,
+    29.25,
+    29.33,
+    29.42
+   ],
+   "motion_mean": 2.84,
+   "motion_median": 2.28,
+   "motion_p95": 7.17,
+   "motion_first3s": 3.59,
+   "motion_per_sec": [
+    2.31,
+    3.75,
+    4.71,
+    5.9,
+    6.5,
+    7.14,
+    5.39,
+    3.3,
+    1.87,
+    6.35,
+    4.13,
+    3.76,
+    3.1,
+    3.12,
+    3.13,
+    2.79,
+    3.56,
+    2.12,
+    1.5,
+    5.93,
+    0.2,
+    0.21,
+    0.16,
+    0.29,
+    0.23,
+    0.35,
+    0.21,
+    0.22,
+    0.21,
+    5.5,
+    0.01
+   ]
+  },
+  "asr_segments": [
+   {
+    "start": 10.44,
+    "end": 17.36,
+    "text": "这手法 练过吧 我还有两问题",
+    "no_speech_prob": 0.006,
+    "avg_logprob": -0.539
+   },
+   {
+    "start": 19.78,
+    "end": 22.0,
+    "text": "一人一床一计师",
+    "no_speech_prob": 0.006,
+    "avg_logprob": -0.539
+   },
+   {
+    "start": 27.18,
+    "end": 28.62,
+    "text": "那两问题呢",
+    "no_speech_prob": 0.032,
+    "avg_logprob": -1.14
+   }
+  ],
+  "speech": {
+   "text": "这手法 练过吧 我还有两问题一人一床一计师那两问题呢",
+   "chars": 24,
+   "chars_per_sec_total": 0.77,
+   "chars_per_sec_speech": 2.27,
+   "speech_time": 10.58,
+   "speech_coverage": 0.341,
+   "first_speech_start": 10.44,
+   "n_segments": 3,
+   "gaps": [
+    2.42,
+    5.18
+   ],
+   "max_gap": 5.18
+  },
+  "audio_levels": {
+   "speech_rms_db": -35.0,
+   "nonspeech_rms_db": -51.2,
+   "overall_rms_db": -45.6,
+   "first3s_rms_db": -55.7,
+   "p10_db": -57.5,
+   "p90_db": -13.9
+  },
+  "frames": {
+   "sheet": "E:\\video\\pipeline\\_work\\perf_20261226\\quality\\frames\\ep_03_sheet.jpg",
+   "hook": "E:\\video\\pipeline\\_work\\perf_20261226\\quality\\frames\\ep_03_hook.jpg"
+  }
+ },
+ {
+  "tag": "ep_04",
+  "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_04_这池子蓝得不像话\\06_剪映工程\\render\\final.mp4",
+  "probe": {
+   "duration": 30.0,
+   "bitrate_kbps": 2695,
+   "vcodec": "h264",
+   "width": 720,
+   "height": 1280,
+   "fps": 24.0,
+   "acodec": "aac",
+   "sample_rate": 48000,
+   "channels": "stereo"
+  },
+  "loudness": {
+   "integrated_lufs": -11.2,
+   "lra_lu": 8.3,
+   "true_peak_dbfs": -2.5
+  },
+  "silences_-40dB_0.35s": [
+   [
+    0.0,
+    1.11
+   ],
+   [
+    2.73,
+    3.51
+   ],
+   [
+    3.56,
+    3.94
+   ],
+   [
+    4.05,
+    4.41
+   ],
+   [
+    4.44,
+    4.89
+   ],
+   [
+    7.34,
+    7.72
+   ],
+   [
+    7.88,
+    8.58
+   ],
+   [
+    12.15,
+    12.51
+   ],
+   [
+    13.38,
+    14.22
+   ],
+   [
+    17.75,
+    18.16
+   ],
+   [
+    18.68,
+    19.04
+   ],
+   [
+    25.47,
+    26.23
+   ],
+   [
+    26.74,
+    27.13
+   ],
+   [
+    27.19,
+    27.61
+   ],
+   [
+    27.66,
+    28.94
+   ]
+  ],
+  "framediff": {
+   "frames": 360,
+   "cuts": [
+    9.5,
+    9.58,
+    19.0,
+    19.08,
+    28.5,
+    28.58,
+    28.67
+   ],
+   "motion_mean": 1.07,
+   "motion_median": 0.73,
+   "motion_p95": 1.82,
+   "motion_first3s": 1.05,
+   "motion_per_sec": [
+    1.26,
+    0.9,
+    0.98,
+    0.82,
+    0.79,
+    0.64,
+    0.77,
+    0.73,
+    0.86,
+    2.69,
+    1.47,
+    1.2,
+    1.01,
+    1.21,
+    1.17,
+    1.44,
+    1.07,
+    1.05,
+    2.96,
+    2.19,
+    0.25,
+    0.24,
+    0.31,
+    0.23,
+    0.17,
+    0.23,
+    0.2,
+    0.31,
+    5.01,
+    0.01
+   ]
+  },
+  "asr_segments": [
+   {
+    "start": 0.7,
+    "end": 2.4,
+    "text": "你们把天搬进来了?",
+    "no_speech_prob": 0.021,
+    "avg_logprob": -0.335
+   },
+   {
+    "start": 4.78,
+    "end": 6.94,
+    "text": "看仔细,蓝马赛克。",
+    "no_speech_prob": 0.021,
+    "avg_logprob": -0.335
+   },
+   {
+    "start": 9.9,
+    "end": 12.06,
+    "text": "这得有多少块啊?",
+    "no_speech_prob": 0.021,
+    "avg_logprob": -0.335
+   },
+   {
+    "start": 14.02,
+    "end": 16.32,
+    "text": "水一晃,又得重数。",
+    "no_speech_prob": 0.021,
+    "avg_logprob": -0.335
+   },
+   {
+    "start": 19.24,
+    "end": 20.78,
+    "text": "这回不数了吧?",
+    "no_speech_prob": 0.021,
+    "avg_logprob": -0.335
+   },
+   {
+    "start": 22.26,
+    "end": 25.26,
+    "text": "这回,数木板。",
+    "no_speech_prob": 0.021,
+    "avg_logprob": -0.335
+   }
+  ],
+  "speech": {
+   "text": "你们把天搬进来了?看仔细,蓝马赛克。这得有多少块啊?水一晃,又得重数。这回不数了吧?这回,数木板。",
+   "chars": 40,
+   "chars_per_sec_total": 1.33,
+   "chars_per_sec_speech": 3.11,
+   "speech_time": 12.86,
+   "speech_coverage": 0.429,
+   "first_speech_start": 0.7,
+   "n_segments": 6,
+   "gaps": [
+    2.38,
+    2.96,
+    1.96,
+    2.92,
+    1.48
+   ],
+   "max_gap": 2.96
+  },
+  "audio_levels": {
+   "speech_rms_db": -24.3,
+   "nonspeech_rms_db": -51.1,
+   "overall_rms_db": -39.6,
+   "first3s_rms_db": -33.9,
+   "p10_db": -57.2,
+   "p90_db": -11.9
+  },
+  "frames": {
+   "sheet": "E:\\video\\pipeline\\_work\\perf_20261226\\quality\\frames\\ep_04_sheet.jpg",
+   "hook": "E:\\video\\pipeline\\_work\\perf_20261226\\quality\\frames\\ep_04_hook.jpg"
+  }
+ },
+ {
+  "tag": "ep_06",
+  "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_06_木屋里坐十分钟\\06_剪映工程\\render\\final.mp4",
+  "probe": {
+   "duration": 26.0,
+   "bitrate_kbps": 3138,
+   "vcodec": "h264",
+   "width": 720,
+   "height": 1280,
+   "fps": 24.0,
+   "acodec": "aac",
+   "sample_rate": 48000,
+   "channels": "stereo"
+  },
+  "loudness": {
+   "integrated_lufs": -14.5,
+   "lra_lu": 24.9,
+   "true_peak_dbfs": -3.1
+  },
+  "silences_-40dB_0.35s": [
+   [
+    0.0,
+    1.14
+   ],
+   [
+    1.22,
+    1.61
+   ],
+   [
+    2.25,
+    3.51
+   ],
+   [
+    3.55,
+    3.95
+   ],
+   [
+    4.01,
+    4.41
+   ],
+   [
+    4.45,
+    4.89
+   ],
+   [
+    7.98,
+    8.58
+   ],
+   [
+    10.76,
+    11.18
+   ],
+   [
+    11.21,
+    11.62
+   ],
+   [
+    11.65,
+    12.06
+   ],
+   [
+    14.3,
+    14.69
+   ],
+   [
+    25.46,
+    26.0
+   ]
+  ],
+  "framediff": {
+   "frames": 312,
+   "cuts": [
+    8.0,
+    8.08,
+    16.0,
+    16.08,
+    24.0,
+    24.08,
+    24.17
+   ],
+   "motion_mean": 4.17,
+   "motion_median": 2.02,
+   "motion_p95": 14.33,
+   "motion_first3s": 8.52,
+   "motion_per_sec": [
+    5.74,
+    8.17,
+    11.65,
+    14.47,
+    11.19,
+    9.79,
+    8.89,
+    5.67,
+    2.84,
+    0.69,
+    0.37,
+    0.25,
+    0.54,
+    0.39,
+    0.35,
+    2.2,
+    4.04,
+    3.72,
+    3.8,
+    3.43,
+    2.55,
+    1.31,
+    0.75,
+    2.46,
+    2.68,
+    0.01
+   ]
+  },
+  "asr_segments": [
+   {
+    "start": 8.84,
+    "end": 15.22,
+    "text": "10分钟还掐表啊 坐一会儿别硬撑",
+    "no_speech_prob": 0.034,
+    "avg_logprob": -0.475
+   }
+  ],
+  "speech": {
+   "text": "10分钟还掐表啊 坐一会儿别硬撑",
+   "chars": 15,
+   "chars_per_sec_total": 0.58,
+   "chars_per_sec_speech": 2.35,
+   "speech_time": 6.38,
+   "speech_coverage": 0.245,
+   "first_speech_start": 8.84,
+   "n_segments": 1,
+   "gaps": [],
+   "max_gap": null
+  },
+  "audio_levels": {
+   "speech_rms_db": -40.4,
+   "nonspeech_rms_db": -49.3,
+   "overall_rms_db": -47.1,
+   "first3s_rms_db": -58.3,
+   "p10_db": -61.1,
+   "p90_db": -39.4
+  },
+  "frames": {
+   "sheet": "E:\\video\\pipeline\\_work\\perf_20261226\\quality\\frames\\ep_06_sheet.jpg",
+   "hook": "E:\\video\\pipeline\\_work\\perf_20261226\\quality\\frames\\ep_06_hook.jpg"
+  }
+ },
+ {
+  "tag": "ep_07",
+  "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_07_躺床上还能看山水\\06_剪映工程\\render\\final.mp4",
+  "probe": {
+   "duration": 34.0,
+   "bitrate_kbps": 2839,
+   "vcodec": "h264",
+   "width": 720,
+   "height": 1280,
+   "fps": 24.0,
+   "acodec": "aac",
+   "sample_rate": 48000,
+   "channels": "stereo"
+  },
+  "loudness": {
+   "integrated_lufs": -12.0,
+   "lra_lu": 6.3,
+   "true_peak_dbfs": -2.9
+  },
+  "silences_-40dB_0.35s": [
+   [
+    0.0,
+    0.51
+   ],
+   [
+    3.53,
+    3.95
+   ],
+   [
+    7.57,
+    8.16
+   ],
+   [
+    8.17,
+    8.58
+   ],
+   [
+    11.22,
+    11.62
+   ],
+   [
+    11.63,
+    12.06
+   ],
+   [
+    17.74,
+    18.16
+   ],
+   [
+    18.62,
+    19.04
+   ],
+   [
+    20.83,
+    21.23
+   ],
+   [
+    25.47,
+    26.23
+   ]
+  ],
+  "framediff": {
+   "frames": 408,
+   "cuts": [
+    0.83,
+    24.0,
+    24.08
+   ],
+   "motion_mean": 8.4,
+   "motion_median": 6.06,
+   "motion_p95": 24.59,
+   "motion_first3s": 4.32,
+   "motion_per_sec": [
+    5.85,
+    3.19,
+    3.91,
+    5.22,
+    5.01,
+    4.65,
+    6.65,
+    7.83,
+    9.59,
+    4.3,
+    5.98,
+    9.21,
+    12.56,
+    14.71,
+    14.65,
+    22.12,
+    10.46,
+    14.8,
+    24.79,
+    24.06,
+    12.54,
+    11.17,
+    11.24,
+    10.47,
+    3.0,
+    2.41,
+    5.12,
+    6.34,
+    3.01,
+    1.49,
+    1.19,
+    4.13,
+    3.1,
+    0.01
+   ]
+  },
+  "asr_segments": [
+   {
+    "start": 1.1,
+    "end": 6.16,
+    "text": "老周,山在哪儿?我看见上山的路了。",
+    "no_speech_prob": 0.013,
+    "avg_logprob": -0.259
+   },
+   {
+    "start": 9.02,
+    "end": 14.2,
+    "text": "那是前台的山水画。先带你去歇歇脚。",
+    "no_speech_prob": 0.013,
+    "avg_logprob": -0.259
+   },
+   {
+    "start": 24.24,
+    "end": 25.24,
+    "text": "还上山吗?",
+    "no_speech_prob": 0.013,
+    "avg_logprob": -0.259
+   },
+   {
+    "start": 27.4,
+    "end": 28.88,
+    "text": "今天就到山脚吧。",
+    "no_speech_prob": 0.013,
+    "avg_logprob": -0.259
+   }
+  ],
+  "speech": {
+   "text": "老周,山在哪儿?我看见上山的路了。那是前台的山水画。先带你去歇歇脚。还上山吗?今天就到山脚吧。",
+   "chars": 40,
+   "chars_per_sec_total": 1.18,
+   "chars_per_sec_speech": 3.14,
+   "speech_time": 12.72,
+   "speech_coverage": 0.374,
+   "first_speech_start": 1.1,
+   "n_segments": 4,
+   "gaps": [
+    2.86,
+    10.04,
+    2.16
+   ],
+   "max_gap": 10.04
+  },
+  "audio_levels": {
+   "speech_rms_db": -32.1,
+   "nonspeech_rms_db": -49.9,
+   "overall_rms_db": -43.2,
+   "first3s_rms_db": -44.3,
+   "p10_db": -58.5,
+   "p90_db": -13.0
+  },
+  "frames": {
+   "sheet": "E:\\video\\pipeline\\_work\\perf_20261226\\quality\\frames\\ep_07_sheet.jpg",
+   "hook": "E:\\video\\pipeline\\_work\\perf_20261226\\quality\\frames\\ep_07_hook.jpg"
+  }
+ },
+ {
+  "tag": "ep_08",
+  "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_08_蓝色天花板下面\\06_剪映工程\\render\\final.mp4",
+  "probe": {
+   "duration": 30.0,
+   "bitrate_kbps": 2908,
+   "vcodec": "h264",
+   "width": 720,
+   "height": 1280,
+   "fps": 24.0,
+   "acodec": "aac",
+   "sample_rate": 48000,
+   "channels": "stereo"
+  },
+  "loudness": {
+   "integrated_lufs": -11.6,
+   "lra_lu": 5.3,
+   "true_peak_dbfs": -2.9
+  },
+  "silences_-40dB_0.35s": [
+   [
+    0.78,
+    1.14
+   ],
+   [
+    3.0,
+    3.5
+   ],
+   [
+    7.1,
+    8.58
+   ],
+   [
+    11.63,
+    12.06
+   ],
+   [
+    12.12,
+    12.54
+   ],
+   [
+    17.47,
+    17.87
+   ],
+   [
+    20.82,
+    21.23
+   ],
+   [
+    27.98,
+    28.94
+   ]
+  ],
+  "framediff": {
+   "frames": 360,
+   "cuts": [
+    7.17,
+    14.25,
+    14.33,
+    21.42,
+    28.5,
+    28.58,
+    28.67
+   ],
+   "motion_mean": 2.67,
+   "motion_median": 1.46,
+   "motion_p95": 7.78,
+   "motion_first3s": 3.42,
+   "motion_per_sec": [
+    3.21,
+    4.2,
+    2.85,
+    1.57,
+    1.99,
+    2.63,
+    1.87,
+    5.44,
+    2.99,
+    8.07,
+    6.4,
+    2.06,
+    2.7,
+    2.65,
+    5.83,
+    0.77,
+    0.82,
+    0.69,
+    0.72,
+    0.78,
+    0.64,
+    4.95,
+    1.05,
+    1.09,
+    1.64,
+    2.07,
+    1.41,
+    2.06,
+    6.75,
+    0.01
+   ]
+  },
+  "asr_segments": [
+   {
+    "start": 1.46,
+    "end": 5.96,
+    "text": "这柜子通哪儿?能传送到玉池吗?",
+    "no_speech_prob": 0.001,
+    "avg_logprob": -0.215
+   },
+   {
+    "start": 10.24,
+    "end": 14.24,
+    "text": "只通你的衣服,洗漱台在这边。",
+    "no_speech_prob": 0.001,
+    "avg_logprob": -0.215
+   },
+   {
+    "start": 15.12,
+    "end": 16.78,
+    "text": "那劝放过期了呢?",
+    "no_speech_prob": 0.001,
+    "avg_logprob": -0.215
+   },
+   {
+    "start": 18.32,
+    "end": 20.38,
+    "text": "过期不怕,先看卷上柜子。",
+    "no_speech_prob": 0.001,
+    "avg_logprob": -0.215
+   },
+   {
+    "start": 22.32,
+    "end": 25.94,
+    "text": "还真到玉池了?原来得自己走!",
+    "no_speech_prob": 0.001,
+    "avg_logprob": -0.215
+   },
+   {
+    "start": 25.94,
+    "end": 26.08,
+    "text": "哦!",
+    "no_speech_prob": 0.952,
+    "avg_logprob": -0.668
+   }
+  ],
+  "speech": {
+   "text": "这柜子通哪儿?能传送到玉池吗?只通你的衣服,洗漱台在这边。那劝放过期了呢?过期不怕,先看卷上柜子。还真到玉池了?原来得自己走!哦!",
+   "chars": 55,
+   "chars_per_sec_total": 1.83,
+   "chars_per_sec_speech": 3.44,
+   "speech_time": 15.98,
+   "speech_coverage": 0.533,
+   "first_speech_start": 1.46,
+   "n_segments": 6,
+   "gaps": [
+    4.28,
+    0.88,
+    1.54,
+    1.94,
+    0.0
+   ],
+   "max_gap": 4.28
+  },
+  "audio_levels": {
+   "speech_rms_db": -28.3,
+   "nonspeech_rms_db": -50.6,
+   "overall_rms_db": -38.9,
+   "first3s_rms_db": -35.3,
+   "p10_db": -57.3,
+   "p90_db": -11.5
+  },
+  "frames": {
+   "sheet": "E:\\video\\pipeline\\_work\\perf_20261226\\quality\\frames\\ep_08_sheet.jpg",
+   "hook": "E:\\video\\pipeline\\_work\\perf_20261226\\quality\\frames\\ep_08_hook.jpg"
+  }
+ },
+ {
+  "tag": "ep_09",
+  "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_09_两百多，泡得舒服\\06_剪映工程\\render\\final.mp4",
+  "probe": {
+   "duration": 30.04,
+   "bitrate_kbps": 3333,
+   "vcodec": "h264",
+   "width": 720,
+   "height": 1280,
+   "fps": 24.0,
+   "acodec": "aac",
+   "sample_rate": 48000,
+   "channels": "stereo"
+  },
+  "loudness": {
+   "integrated_lufs": -12.2,
+   "lra_lu": 7.0,
+   "true_peak_dbfs": -2.7
+  },
+  "silences_-40dB_0.35s": [
+   [
+    0.0,
+    0.98
+   ],
+   [
+    3.53,
+    3.95
+   ],
+   [
+    6.87,
+    7.33
+   ],
+   [
+    13.38,
+    14.22
+   ],
+   [
+    17.73,
+    18.16
+   ],
+   [
+    27.94,
+    28.94
+   ]
+  ],
+  "framediff": {
+   "frames": 361,
+   "cuts": [
+    5.75,
+    11.42,
+    11.5,
+    17.17,
+    22.92,
+    28.5,
+    28.58,
+    28.67
+   ],
+   "motion_mean": 5.12,
+   "motion_median": 2.22,
+   "motion_p95": 20.82,
+   "motion_first3s": 15.89,
+   "motion_per_sec": [
+    7.48,
+    17.94,
+    22.25,
+    11.81,
+    6.38,
+    8.26,
+    0.6,
+    0.71,
+    0.74,
+    0.4,
+    0.59,
+    6.4,
+    3.19,
+    2.87,
+    2.51,
+    2.4,
+    1.87,
+    6.98,
+    11.91,
+    5.29,
+    4.74,
+    4.6,
+    15.01,
+    0.5,
+    0.62,
+    0.64,
+    0.57,
+    0.65,
+    5.61,
+    0.01
+   ]
+  },
+  "asr_segments": [
+   {
+    "start": 1.16,
+    "end": 5.86,
+    "text": "70分钟的云输意境,得四位数吧。",
+    "no_speech_prob": 0.141,
+    "avg_logprob": -0.222
+   },
+   {
+    "start": 7.24,
+    "end": 10.96,
+    "text": "少猜一位,再给你两次机会。",
+    "no_speech_prob": 0.141,
+    "avg_logprob": -0.222
+   },
+   {
+    "start": 12.14,
+    "end": 12.84,
+    "text": "八开头的?",
+    "no_speech_prob": 0.141,
+    "avg_logprob": -0.222
+   },
+   {
+    "start": 15.84,
+    "end": 16.58,
+    "text": "五开头的?",
+    "no_speech_prob": 0.141,
+    "avg_logprob": -0.222
+   },
+   {
+    "start": 18.66,
+    "end": 21.88,
+    "text": "这款团购两百多,具体价看团购业。",
+    "no_speech_prob": 0.141,
+    "avg_logprob": -0.222
+   },
+   {
+    "start": 22.96,
+    "end": 24.12,
+    "text": "随时退的条件也看清。",
+    "no_speech_prob": 0.141,
+    "avg_logprob": -0.222
+   },
+   {
+    "start": 25.56,
+    "end": 26.7,
+    "text": "光算账我就累了。",
+    "no_speech_prob": 0.141,
+    "avg_logprob": -0.222
+   },
+   {
+    "start": 30.0,
+    "end": 30.02,
+    "text": "我现在就帮你。",
+    "no_speech_prob": 0.761,
+    "avg_logprob": -0.947
+   }
+  ],
+  "speech": {
+   "text": "70分钟的云输意境,得四位数吧。少猜一位,再给你两次机会。八开头的?五开头的?这款团购两百多,具体价看团购业。随时退的条件也看清。光算账我就累了。我现在就帮你。",
+   "chars": 69,
+   "chars_per_sec_total": 2.3,
+   "chars_per_sec_speech": 4.48,
+   "speech_time": 15.4,
+   "speech_coverage": 0.513,
+   "first_speech_start": 1.16,
+   "n_segments": 8,
+   "gaps": [
+    1.38,
+    1.18,
+    3.0,
+    2.08,
+    1.08,
+    1.44,
+    3.3
+   ],
+   "max_gap": 3.3
+  },
+  "audio_levels": {
+   "speech_rms_db": -27.2,
+   "nonspeech_rms_db": -51.4,
+   "overall_rms_db": -39.1,
+   "first3s_rms_db": -36.2,
+   "p10_db": -57.8,
+   "p90_db": -12.4
+  },
+  "frames": {
+   "sheet": "E:\\video\\pipeline\\_work\\perf_20261226\\quality\\frames\\ep_09_sheet.jpg",
+   "hook": "E:\\video\\pipeline\\_work\\perf_20261226\\quality\\frames\\ep_09_hook.jpg"
+  }
+ },
+ {
+  "tag": "ep_10",
+  "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_10_随时退，这三个字最管用\\06_剪映工程\\render\\final.mp4",
+  "probe": {
+   "duration": 29.96,
+   "bitrate_kbps": 1979,
+   "vcodec": "h264",
+   "width": 720,
+   "height": 1280,
+   "fps": 24.0,
+   "acodec": "aac",
+   "sample_rate": 48000,
+   "channels": "stereo"
+  },
+  "loudness": {
+   "integrated_lufs": -11.2,
+   "lra_lu": 6.7,
+   "true_peak_dbfs": -2.6
+  },
+  "silences_-40dB_0.35s": [
+   [
+    0.0,
+    1.14
+   ],
+   [
+    1.22,
+    1.61
+   ],
+   [
+    4.0,
+    4.41
+   ],
+   [
+    7.23,
+    8.23
+   ],
+   [
+    11.24,
+    11.62
+   ],
+   [
+    13.58,
+    14.21
+   ],
+   [
+    25.46,
+    26.23
+   ],
+   [
+    27.69,
+    28.93
+   ]
+  ],
+  "framediff": {
+   "frames": 360,
+   "cuts": [
+    7.08,
+    14.08,
+    14.17,
+    21.17,
+    28.08,
+    28.17,
+    28.25,
+    28.33
+   ],
+   "motion_mean": 1.44,
+   "motion_median": 0.75,
+   "motion_p95": 3.43,
+   "motion_first3s": 1.33,
+   "motion_per_sec": [
+    2.1,
+    1.4,
+    0.49,
+    0.51,
+    0.71,
+    0.44,
+    0.43,
+    4.31,
+    2.98,
+    1.48,
+    1.3,
+    1.15,
+    0.87,
+    1.07,
+    4.85,
+    0.6,
+    0.71,
+    0.95,
+    0.43,
+    0.42,
+    0.74,
+    2.23,
+    0.59,
+    0.57,
+    0.4,
+    1.22,
+    2.52,
+    2.71,
+    5.02,
+    0.01
+   ]
+  },
+  "asr_segments": [
+   {
+    "start": 1.52,
+    "end": 6.7,
+    "text": "买之前,我先问一句。随时退,是这么退吗?",
+    "no_speech_prob": 0.058,
+    "avg_logprob": -0.18
+   },
+   {
+    "start": 8.94,
+    "end": 13.56,
+    "text": "人站好,说的是退券。先看团购业怎么写。",
+    "no_speech_prob": 0.058,
+    "avg_logprob": -0.18
+   },
+   {
+    "start": 14.24,
+    "end": 15.38,
+    "text": "那我忘了用呢?",
+    "no_speech_prob": 0.058,
+    "avg_logprob": -0.18
+   },
+   {
+    "start": 17.28,
+    "end": 19.72,
+    "text": "过期不怕,也得看条件。",
+    "no_speech_prob": 0.058,
+    "avg_logprob": -0.18
+   },
+   {
+    "start": 21.7,
+    "end": 24.7,
+    "text": "随时退,规则看明白了。这回能往前走了。",
+    "no_speech_prob": 0.058,
+    "avg_logprob": -0.18
+   }
+  ],
+  "speech": {
+   "text": "买之前,我先问一句。随时退,是这么退吗?人站好,说的是退券。先看团购业怎么写。那我忘了用呢?过期不怕,也得看条件。随时退,规则看明白了。这回能往前走了。",
+   "chars": 63,
+   "chars_per_sec_total": 2.1,
+   "chars_per_sec_speech": 3.85,
+   "speech_time": 16.38,
+   "speech_coverage": 0.547,
+   "first_speech_start": 1.52,
+   "n_segments": 5,
+   "gaps": [
+    2.24,
+    0.68,
+    1.9,
+    1.98
+   ],
+   "max_gap": 2.24
+  },
+  "audio_levels": {
+   "speech_rms_db": -25.1,
+   "nonspeech_rms_db": -54.1,
+   "overall_rms_db": -38.2,
+   "first3s_rms_db": -49.5,
+   "p10_db": -59.3,
+   "p90_db": -10.7
+  },
+  "frames": {
+   "sheet": "E:\\video\\pipeline\\_work\\perf_20261226\\quality\\frames\\ep_10_sheet.jpg",
+   "hook": "E:\\video\\pipeline\\_work\\perf_20261226\\quality\\frames\\ep_10_hook.jpg"
+  }
+ },
+ {
+  "tag": "promo_8shots",
+  "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\卖点宣传_优化版\\episodes\\ep_01_顺风顺水·下班就能去（全卖点高密度宣传）\\07_交付\\成片.mp4",
+  "probe": {
+   "duration": 31.96,
+   "bitrate_kbps": 4548,
+   "vcodec": "h264",
+   "width": 720,
+   "height": 1280,
+   "fps": 24.0,
+   "acodec": "aac",
+   "sample_rate": 48000,
+   "channels": "stereo"
+  },
+  "loudness": {
+   "integrated_lufs": -11.4,
+   "lra_lu": 3.7,
+   "true_peak_dbfs": -2.7
+  },
+  "silences_-40dB_0.35s": [
+   [
+    0.0,
+    0.87
+   ],
+   [
+    1.71,
+    2.09
+   ],
+   [
+    12.17,
+    12.67
+   ],
+   [
+    17.51,
+    18.03
+   ],
+   [
+    20.63,
+    21.18
+   ],
+   [
+    26.42,
+    26.85
+   ],
+   [
+    28.02,
+    28.38
+   ]
+  ],
+  "framediff": {
+   "frames": 384,
+   "cuts": [
+    0.83,
+    4.58,
+    12.0,
+    15.67,
+    19.42,
+    23.08,
+    26.83
+   ],
+   "motion_mean": 7.81,
+   "motion_median": 6.77,
+   "motion_p95": 17.48,
+   "motion_first3s": 9.12,
+   "motion_per_sec": [
+    5.99,
+    7.21,
+    14.17,
+    6.19,
+    7.16,
+    6.87,
+    10.19,
+    13.89,
+    17.19,
+    13.49,
+    8.45,
+    8.11,
+    7.62,
+    9.83,
+    11.84,
+    10.83,
+    2.09,
+    1.06,
+    0.77,
+    5.65,
+    3.09,
+    2.82,
+    2.52,
+    7.78,
+    7.52,
+    8.79,
+    10.46,
+    14.35,
+    11.75,
+    4.58,
+    7.08,
+    0.0
+   ]
+  },
+  "asr_segments": [
+   {
+    "start": 0.72,
+    "end": 11.88,
+    "text": "下班就能去 两百多真不贵 南市御资寒泡澡 蓝马赛客随便泡 七十分钟云输意境 善行登下真放松",
+    "no_speech_prob": 0.59,
+    "avg_logprob": -0.216
+   },
+   {
+    "start": 12.48,
+    "end": 20.96,
+    "text": "一人一床一计时 手法真到家 蒸碗冲个澡 通透 柜子洗漱都干净 山水墙下歇一会儿",
+    "no_speech_prob": 0.59,
+    "avg_logprob": -0.216
+   },
+   {
+    "start": 21.64,
+    "end": 27.78,
+    "text": "去了就舍不得走 随时退 过期不怕 还能送兄弟 团购点左下角",
+    "no_speech_prob": 0.59,
+    "avg_logprob": -0.216
+   },
+   {
+    "start": 29.5,
+    "end": 30.12,
+    "text": "下班就能去",
+    "no_speech_prob": 0.381,
+    "avg_logprob": -0.181
+   }
+  ],
+  "speech": {
+   "text": "下班就能去 两百多真不贵 南市御资寒泡澡 蓝马赛客随便泡 七十分钟云输意境 善行登下真放松一人一床一计时 手法真到家 蒸碗冲个澡 通透 柜子洗漱都干净 山水墙下歇一会儿去了就舍不得走 随时退 过期不怕 还能送兄弟 团购点左下角下班就能去",
+   "chars": 104,
+   "chars_per_sec_total": 3.25,
+   "chars_per_sec_speech": 3.94,
+   "speech_time": 26.4,
+   "speech_coverage": 0.826,
+   "first_speech_start": 0.72,
+   "n_segments": 4,
+   "gaps": [
+    0.6,
+    0.68,
+    1.72
+   ],
+   "max_gap": 1.72
+  },
+  "audio_levels": {
+   "speech_rms_db": -26.3,
+   "nonspeech_rms_db": -54.3,
+   "overall_rms_db": -31.2,
+   "first3s_rms_db": -52.4,
+   "p10_db": -53.4,
+   "p90_db": -11.1
+  },
+  "frames": {
+   "sheet": "E:\\video\\pipeline\\_work\\perf_20261226\\quality\\frames\\promo_8shots_sheet.jpg",
+   "hook": "E:\\video\\pipeline\\_work\\perf_20261226\\quality\\frames\\promo_8shots_hook.jpg"
+  }
+ }
+]

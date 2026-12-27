@@ -1,0 +1,73 @@
+{
+  "run_id": "20261226_225909_WIN-4090D",
+  "machine": "WIN-4090D",
+  "hostname": "DESKTOP-5SV9MKH",
+  "platform": "Windows 11",
+  "gpu": "NVIDIA GeForce RTX 4090 D",
+  "commit": "71378dc",
+  "started_at": "2026-12-26T22:59:09",
+  "shots_path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_06_木屋里坐十分钟\\05_ComfyUI工作流\\shots.json",
+  "args": {
+    "i2v": true,
+    "only": null,
+    "force": false,
+    "retry": 2,
+    "timeout": 5400,
+    "asr_model": "small",
+    "asr_device": "cpu",
+    "vad": true
+  },
+  "shots": [
+    {
+      "id": "shot_01",
+      "skipped": true,
+      "note": "原速听写已通过，复用源片"
+    },
+    {
+      "id": "shot_02",
+      "attempt": 1,
+      "seed": 20262602,
+      "generation_sec": 624.588,
+      "prompt_id": "375f1ac6-5dc3-46b0-bcb8-178eafc88f9a",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.125
+    },
+    {
+      "id": "shot_03",
+      "attempt": 1,
+      "seed": 20262603,
+      "generation_sec": 220.197,
+      "prompt_id": "178c1770-8373-45f9-a403-421bfb2a16cb",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 10.125
+    }
+  ],
+  "speedup": [
+    {
+      "id": "shot_01",
+      "fast": "fast_01.mp4",
+      "factor": 1.265625,
+      "verdict": "pass",
+      "duration": 8.0
+    },
+    {
+      "id": "shot_02",
+      "fast": "fast_02.mp4",
+      "factor": 1.265625,
+      "verdict": "pass",
+      "duration": 8.0
+    },
+    {
+      "id": "shot_03",
+      "fast": "fast_03.mp4",
+      "factor": 1.265625,
+      "verdict": "pass",
+      "duration": 8.0
+    }
+  ],
+  "status": "success",
+  "finished_at": "2026-12-26T23:13:28",
+  "elapsed_sec": 859.2
+}

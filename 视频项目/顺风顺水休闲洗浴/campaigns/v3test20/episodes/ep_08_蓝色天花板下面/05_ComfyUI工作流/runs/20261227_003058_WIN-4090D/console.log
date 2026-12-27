@@ -1,0 +1,13 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 原速听写已通过，复用源片
+[run-project] shot_02 原速听写已通过，复用源片
+[run-project] shot_03 原速听写已通过，复用源片
+[run-project] shot_04 原速听写已通过，复用源片
+[run-project] fast_01.mp4 已变速且听写通过，跳过
+[run-project] fast_02.mp4 已变速且听写通过，跳过
+[run-project] fast_03.mp4 已变速且听写通过，跳过
+[speedup] shot_04.mp4 -> fast_04.mp4  factor=1.421053  4160488 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_08_蓝色天花板下面\04_切片视频\fast\fast_04.mp4
+[run-project] 本次所选镜头原速和变速听写通过。剪辑前请逐镜复核画面并试听。
+先查看进度  python pipeline/aiv.py status "E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20"
+记录复核结果（填 pass 或 fail）  python pipeline/aiv.py review-shot "E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_08_蓝色天花板下面" 镜号 结果 --note "复核依据"

@@ -1,0 +1,122 @@
+WALL_SEC=85.279
+EXIT= 6
+{
+  "episodes": {
+    "ep_07": {
+      "waiting": "review_frames",
+      "sheets": {
+        "shot_01": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_07_躺床上还能看山水\\02_剧情卡\\候选\\shot_01\\20267bb91569e028b139af22533c9206ca146d3269b595f7c2bbec69d21dff0a\\sheet.jpg",
+        "shot_02": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_07_躺床上还能看山水\\02_剧情卡\\候选\\shot_02\\b32775d372ee7f1ad416560ad43d49bf2f38bbf496142ddc7e4673848826bd59\\sheet.jpg",
+        "shot_03": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_07_躺床上还能看山水\\02_剧情卡\\候选\\shot_03\\36ebd078a7d13c7c3da008d48874ae227c135bb06154b8635c4091497c7c7908\\sheet.jpg",
+        "shot_04": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_07_躺床上还能看山水\\02_剧情卡\\候选\\shot_04\\151b0234ee0746e9bb3d503c566f5b28085c9a8fe973c5b98388c650a393ed6f\\sheet.jpg"
+      },
+      "estimated_duration": {
+        "stage": "预演",
+        "target_sec": 34,
+        "actual_sec": 34.0,
+        "delta_sec": 0.0,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "预演片长 34 秒，企划 34 秒，偏差 +0 秒，参考范围 25～45 秒",
+        "status": "ok"
+      }
+    },
+    "ep_08": {
+      "waiting": "review_frames",
+      "sheets": {
+        "shot_01": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_08_蓝色天花板下面\\02_剧情卡\\候选\\shot_01\\547f2517c20d56eec8456eb105bfe35d44b515f3da979ebd97f77e3b7de7b11d\\sheet.jpg",
+        "shot_02": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_08_蓝色天花板下面\\02_剧情卡\\候选\\shot_02\\2cb89e85e6ecc1405dbbc18787ef3e0f57a6d3997f2324f4ef542799ce13dce5\\sheet.jpg",
+        "shot_03": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_08_蓝色天花板下面\\02_剧情卡\\候选\\shot_03\\8f578d3dfe8caf31315d321d62b5c2dc59ac706bd9d38177b38ae5170eba946c\\sheet.jpg",
+        "shot_04": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_08_蓝色天花板下面\\02_剧情卡\\候选\\shot_04\\b2aee80eef5410797f5641da975f63aaa008aa447ea8e424eca1f6930de4da42\\sheet.jpg"
+      },
+      "estimated_duration": {
+        "stage": "预演",
+        "target_sec": 30,
+        "actual_sec": 30.0,
+        "delta_sec": 0.0,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "预演片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+        "status": "ok"
+      }
+    },
+    "ep_09": {
+      "waiting": "review_frames",
+      "sheets": {
+        "shot_01": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_09_两百多，泡得舒服\\02_剧情卡\\候选\\shot_01\\de09638404a9dd0ab5f07ed83865daa0dbcf16ff0a0923834549db6b2bd6f618\\sheet.jpg",
+        "shot_02": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_09_两百多，泡得舒服\\02_剧情卡\\候选\\shot_02\\d745bbd2c8ec0acc665b24c0b95bbdb97d193cf6185ae5c0f0f847be98d91e10\\sheet.jpg",
+        "shot_03": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_09_两百多，泡得舒服\\02_剧情卡\\候选\\shot_03\\e2ea29dd5bc91fcf21aa1ba6e58a9998da1ff6f5463b2b27300d1b6bf85ee56e\\sheet.jpg",
+        "shot_04": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_09_两百多，泡得舒服\\02_剧情卡\\候选\\shot_04\\8852f6cc9e985747783e2a59dce9a9d2c596c03b288a3107d0954173225605de\\sheet.jpg",
+        "shot_05": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_09_两百多，泡得舒服\\02_剧情卡\\候选\\shot_05\\5fdbcf305844f16bd696956f53bb922a5d75aecf789e0b0dd0ff61346443bdba\\sheet.jpg"
+      },
+      "estimated_duration": {
+        "stage": "预演",
+        "target_sec": 30,
+        "actual_sec": 30.0,
+        "delta_sec": 0.0,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "预演片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+        "status": "ok"
+      }
+    },
+    "ep_10": {
+      "waiting": "review_frames",
+      "sheets": {
+        "shot_01": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_10_随时退，这三个字最管用\\02_剧情卡\\候选\\shot_01\\0d286bec53b5ce0af7c484a57e42b440b75fdba75bfa8769aadc7f19b822c955\\sheet.jpg",
+        "shot_02": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_10_随时退，这三个字最管用\\02_剧情卡\\候选\\shot_02\\cb59a3e8d6ba60faf5d9387f9945fec1483398ca1c7d575915ef3dc2b60f0eb2\\sheet.jpg",
+        "shot_03": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_10_随时退，这三个字最管用\\02_剧情卡\\候选\\shot_03\\5bd4f9a39d4addb79c4e512c25f9aee1dfd603e7f3725a58146624020cdcacb5\\sheet.jpg",
+        "shot_04": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_10_随时退，这三个字最管用\\02_剧情卡\\候选\\shot_04\\1243fe49fb9063f7293158a37ea6ffce93cc50ab67ec880043e2f5ad59fbe704\\sheet.jpg"
+      },
+      "estimated_duration": {
+        "stage": "预演",
+        "target_sec": 30,
+        "actual_sec": 30.0,
+        "delta_sec": 0.0,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "预演片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+        "status": "ok"
+      }
+    }
+  },
+  "exit_code": 6
+}
+
+STDERR: 9dce9a9d2c596c03b288a3107d0954173225605de\tmp89ktp1tj\cell_04_00040_.png (824484 bytes)
+[run] 已提交 prompt_id=56a875ef-6eb6-4e76-a330-106e403f73d4
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_09_两百多，泡得舒服\02_剧情卡\候选\shot_05\5fdbcf305844f16bd696956f53bb922a5d75aecf789e0b0dd0ff61346443bdba\tmph5dacs3o\cell_05_00042_.png (615906 bytes)
+[run] 已提交 prompt_id=7f872c5a-1fb8-4812-bb8c-972a7feece98
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\02_剧情卡\候选\shot_01\0d286bec53b5ce0af7c484a57e42b440b75fdba75bfa8769aadc7f19b822c955\tmpp4q3vp_g\cell_01_00064_.png (524952 bytes)
+[run] 已提交 prompt_id=eb447f0c-731a-43c4-ab6c-599c4b811d98
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\02_剧情卡\候选\shot_02\cb59a3e8d6ba60faf5d9387f9945fec1483398ca1c7d575915ef3dc2b60f0eb2\tmptee_lchx\cell_02_00081_.png (508046 bytes)
+[run] 已提交 prompt_id=43ee7381-412d-4f7e-8bbc-b0033d6f9fe0
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\02_剧情卡\候选\shot_03\5bd4f9a39d4addb79c4e512c25f9aee1dfd603e7f3725a58146624020cdcacb5\tmpa9w_fhzy\cell_03_00042_.png (627238 bytes)
+[run] 已提交 prompt_id=b7751ad0-3074-42d5-a720-fd83a420b789
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\02_剧情卡\候选\shot_04\1243fe49fb9063f7293158a37ea6ffce93cc50ab67ec880043e2f5ad59fbe704\tmpe4c8bd2y\cell_04_00041_.png (628325 bytes)
+

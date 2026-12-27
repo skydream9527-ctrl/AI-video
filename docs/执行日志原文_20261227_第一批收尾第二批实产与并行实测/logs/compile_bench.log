@@ -1,0 +1,11 @@
+pristine outputs (should be all None): {'ep_07': None, 'ep_08': None, 'ep_09': None, 'ep_10': None}
+jobs=1 run=0 wall=0.534s tool=0 errors={'ep_07': [], 'ep_08': [], 'ep_09': [], 'ep_10': []}
+jobs=1 run=1 wall=0.547s tool=0 errors={'ep_07': [], 'ep_08': [], 'ep_09': [], 'ep_10': []}
+jobs=1 run=2 wall=0.544s tool=0 errors={'ep_07': [], 'ep_08': [], 'ep_09': [], 'ep_10': []}
+jobs=2 run=0 wall=0.520s tool=0 errors={'ep_07': [], 'ep_08': [], 'ep_09': [], 'ep_10': []}
+jobs=2 run=1 wall=0.521s tool=0 errors={'ep_07': [], 'ep_08': [], 'ep_09': [], 'ep_10': []}
+jobs=2 run=2 wall=0.545s tool=0 errors={'ep_07': [], 'ep_08': [], 'ep_09': [], 'ep_10': []}
+jobs=4 run=0 wall=0.557s tool=0 errors={'ep_07': [], 'ep_08': [], 'ep_09': [], 'ep_10': []}
+jobs=4 run=1 wall=0.517s tool=0 errors={'ep_07': [], 'ep_08': [], 'ep_09': [], 'ep_10': []}
+jobs=4 run=2 wall=0.535s tool=0 errors={'ep_07': [], 'ep_08': [], 'ep_09': [], 'ep_10': []}
+DONE {"1": {"median_sec": 0.544, "runs": [0.534, 0.544, 0.547]}, "2": {"median_sec": 0.521, "runs": [0.52, 0.521, 0.545]}, "4": {"median_sec": 0.535, "runs": [0.517, 0.535, 0.557]}}

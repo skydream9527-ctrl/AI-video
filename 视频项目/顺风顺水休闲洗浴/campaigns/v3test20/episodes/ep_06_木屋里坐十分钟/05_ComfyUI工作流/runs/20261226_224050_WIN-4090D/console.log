@@ -1,0 +1,7 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 第 1 次生成，seed 20262601
+[run] 已提交 prompt_id=72afb08b-325e-4e7d-9ec9-2424838e4b40
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_06_木屋里坐十分钟\04_切片视频\shot_01_00029_.mp4 (3529300 bytes)
+[run-project] shot_02 第 1 次生成，seed 20262602
+[run] 已提交 prompt_id=f5dcb6fc-dd93-4ac1-aeb1-e82edb1445e3
