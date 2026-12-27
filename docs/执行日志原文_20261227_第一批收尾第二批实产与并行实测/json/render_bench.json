@@ -1,0 +1,809 @@
+{
+  "rows": [
+    {
+      "jobs": 1,
+      "wall_sec": 49.055,
+      "exit_code": 6,
+      "tool_exit_code": 6,
+      "tool_result": {
+        "episodes": {
+          "ep_07": {
+            "waiting": "review_delivery",
+            "renderer": "ffmpeg",
+            "duration": {
+              "stage": "导出",
+              "target_sec": 34,
+              "actual_sec": 34.0,
+              "delta_sec": 0.0,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "导出片长 34 秒，企划 34 秒，偏差 +0 秒，参考范围 25～45 秒",
+              "status": "ok"
+            },
+            "video": "E:\\video\\pipeline\\_work\\perf_20261226\\case_r1\\episodes\\ep_07_躺床上还能看山水\\06_剪映工程\\render\\final.mp4",
+            "report": "E:\\video\\pipeline\\_work\\perf_20261226\\case_r1\\episodes\\ep_07_躺床上还能看山水\\06_剪映工程\\render\\final_verify.md",
+            "warnings": [
+              {
+                "item": "cut@8.00s",
+                "verdict": "WARN",
+                "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 116.8, 'min_near_cut': 105.1, 'ydif_peak': 9.7, 'elevated_frames': 11}"
+              }
+            ],
+            "timeline_duration": {
+              "stage": "时间线",
+              "target_sec": 34,
+              "actual_sec": 34.0,
+              "delta_sec": 0.0,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "时间线片长 34 秒，企划 34 秒，偏差 +0 秒，参考范围 25～45 秒",
+              "status": "ok"
+            },
+            "estimated_duration": {
+              "stage": "预演",
+              "target_sec": 34,
+              "actual_sec": 34.0,
+              "delta_sec": 0.0,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "预演片长 34 秒，企划 34 秒，偏差 +0 秒，参考范围 25～45 秒",
+              "status": "ok"
+            }
+          },
+          "ep_08": {
+            "waiting": "review_delivery",
+            "renderer": "ffmpeg",
+            "duration": {
+              "stage": "导出",
+              "target_sec": 30,
+              "actual_sec": 30.0,
+              "delta_sec": 0.0,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "导出片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+              "status": "ok"
+            },
+            "video": "E:\\video\\pipeline\\_work\\perf_20261226\\case_r1\\episodes\\ep_08_蓝色天花板下面\\06_剪映工程\\render\\final.mp4",
+            "report": "E:\\video\\pipeline\\_work\\perf_20261226\\case_r1\\episodes\\ep_08_蓝色天花板下面\\06_剪映工程\\render\\final_verify.md",
+            "warnings": [],
+            "timeline_duration": {
+              "stage": "时间线",
+              "target_sec": 30,
+              "actual_sec": 30.0,
+              "delta_sec": 0.0,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "时间线片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+              "status": "ok"
+            },
+            "estimated_duration": {
+              "stage": "预演",
+              "target_sec": 30,
+              "actual_sec": 30.0,
+              "delta_sec": 0.0,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "预演片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+              "status": "ok"
+            }
+          },
+          "ep_09": {
+            "waiting": "review_delivery",
+            "renderer": "ffmpeg",
+            "duration": {
+              "stage": "导出",
+              "target_sec": 30,
+              "actual_sec": 30.042,
+              "delta_sec": 0.042,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "导出片长 30.042 秒，企划 30 秒，偏差 +0.042 秒，参考范围 25～45 秒",
+              "status": "ok"
+            },
+            "video": "E:\\video\\pipeline\\_work\\perf_20261226\\case_r1\\episodes\\ep_09_两百多，泡得舒服\\06_剪映工程\\render\\final.mp4",
+            "report": "E:\\video\\pipeline\\_work\\perf_20261226\\case_r1\\episodes\\ep_09_两百多，泡得舒服\\06_剪映工程\\render\\final_verify.md",
+            "warnings": [],
+            "timeline_duration": {
+              "stage": "时间线",
+              "target_sec": 30,
+              "actual_sec": 30.04,
+              "delta_sec": 0.04,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "时间线片长 30.04 秒，企划 30 秒，偏差 +0.04 秒，参考范围 25～45 秒",
+              "status": "ok"
+            },
+            "estimated_duration": {
+              "stage": "预演",
+              "target_sec": 30,
+              "actual_sec": 30.0,
+              "delta_sec": 0.0,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "预演片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+              "status": "ok"
+            }
+          },
+          "ep_10": {
+            "waiting": "review_delivery",
+            "renderer": "ffmpeg",
+            "duration": {
+              "stage": "导出",
+              "target_sec": 30,
+              "actual_sec": 29.958,
+              "delta_sec": -0.042,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "导出片长 29.958 秒，企划 30 秒，偏差 -0.042 秒，参考范围 25～45 秒",
+              "status": "ok"
+            },
+            "video": "E:\\video\\pipeline\\_work\\perf_20261226\\case_r1\\episodes\\ep_10_随时退，这三个字最管用\\06_剪映工程\\render\\final.mp4",
+            "report": "E:\\video\\pipeline\\_work\\perf_20261226\\case_r1\\episodes\\ep_10_随时退，这三个字最管用\\06_剪映工程\\render\\final_verify.md",
+            "warnings": [
+              {
+                "item": "cut@7.04s",
+                "verdict": "WARN",
+                "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 109.0, 'min_near_cut': 107.4, 'ydif_peak': 6.0, 'elevated_frames': 5}"
+              },
+              {
+                "item": "cut@21.13s",
+                "verdict": "WARN",
+                "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 106.5, 'min_near_cut': 103.2, 'ydif_peak': 5.2, 'elevated_frames': 3}"
+              }
+            ],
+            "timeline_duration": {
+              "stage": "时间线",
+              "target_sec": 30,
+              "actual_sec": 29.968,
+              "delta_sec": -0.032,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "时间线片长 29.968 秒，企划 30 秒，偏差 -0.032 秒，参考范围 25～45 秒",
+              "status": "ok"
+            },
+            "estimated_duration": {
+              "stage": "预演",
+              "target_sec": 30,
+              "actual_sec": 30.0,
+              "delta_sec": 0.0,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "预演片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+              "status": "ok"
+            }
+          }
+        },
+        "exit_code": 6
+      },
+      "stderr_tail": "6_t019.17.jpg\n[verify] OK   sub07@22.55s     OK 字色像素=13817 行结构=[(891, 961, 70), (993, 1066, 73)] 期望「随时退，／规则看明白了。」 条带图 strip_07_t022.55.jpg\n[verify] OK   sub08@24.59s     OK 字色像素=9802 行结构=[(940, 1014, 74)] 期望「这回能往前走了。」 条带图 strip_08_t024.59.jpg\n[verify] OK   tail_sub09@29.07s OK 字色像素=4871 行结构=[(994, 1064, 70)] 期望「随时退」 条带图 strip_09_t029.07.jpg\n[verify] OK   peak             峰值 -2.7dB（上限 -1.5dB）\n[verify] OK   bgm              尾卡区间平均音量 -44.4dB，源音乐目标 -44.0±2.0dB；是否好听需人工听\n[verify] final 结论 PASS -> E:\\video\\pipeline\\_work\\perf_20261226\\case_r1\\episodes\\ep_10_随时退，这三个字最管用\\06_剪映工程\\render\\final_verify.md\n",
+      "finals": {
+        "ep_07": "54adc50ad7d436562e17c6c2b40f69ce9f41964d8fa4d239d27fd7109c63177b",
+        "ep_08": "124b48f1d1b00a95aab31bbc4d54bfccf790d55ee65e84e5b28d6879ac4b6a40",
+        "ep_09": "aa1bf6e7e1f222a1141849ba4fba31d888108d841d8efc679f878ecab9d1a5a1",
+        "ep_10": "7b86a70903e27fc05ade60bae226cc2663c41c5d9fd9b07cb37610f60da59875"
+      },
+      "verify": {
+        "ep_07": "PASS",
+        "ep_08": "PASS",
+        "ep_09": "PASS",
+        "ep_10": "PASS"
+      },
+      "render_receipt": {
+        "ep_07": "ffmpeg",
+        "ep_08": "ffmpeg",
+        "ep_09": "ffmpeg",
+        "ep_10": "ffmpeg"
+      },
+      "timeline_paths_ok": {
+        "ep_07": true,
+        "ep_08": true,
+        "ep_09": true,
+        "ep_10": true
+      },
+      "identical_to_serial": true,
+      "all_rendered": true
+    },
+    {
+      "jobs": 2,
+      "wall_sec": 31.124,
+      "exit_code": 6,
+      "tool_exit_code": 6,
+      "tool_result": {
+        "episodes": {
+          "ep_07": {
+            "waiting": "review_delivery",
+            "renderer": "ffmpeg",
+            "duration": {
+              "stage": "导出",
+              "target_sec": 34,
+              "actual_sec": 34.0,
+              "delta_sec": 0.0,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "导出片长 34 秒，企划 34 秒，偏差 +0 秒，参考范围 25～45 秒",
+              "status": "ok"
+            },
+            "video": "E:\\video\\pipeline\\_work\\perf_20261226\\case_r2\\episodes\\ep_07_躺床上还能看山水\\06_剪映工程\\render\\final.mp4",
+            "report": "E:\\video\\pipeline\\_work\\perf_20261226\\case_r2\\episodes\\ep_07_躺床上还能看山水\\06_剪映工程\\render\\final_verify.md",
+            "warnings": [
+              {
+                "item": "cut@8.00s",
+                "verdict": "WARN",
+                "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 116.8, 'min_near_cut': 105.1, 'ydif_peak': 9.7, 'elevated_frames': 11}"
+              }
+            ],
+            "timeline_duration": {
+              "stage": "时间线",
+              "target_sec": 34,
+              "actual_sec": 34.0,
+              "delta_sec": 0.0,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "时间线片长 34 秒，企划 34 秒，偏差 +0 秒，参考范围 25～45 秒",
+              "status": "ok"
+            },
+            "estimated_duration": {
+              "stage": "预演",
+              "target_sec": 34,
+              "actual_sec": 34.0,
+              "delta_sec": 0.0,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "预演片长 34 秒，企划 34 秒，偏差 +0 秒，参考范围 25～45 秒",
+              "status": "ok"
+            }
+          },
+          "ep_08": {
+            "waiting": "review_delivery",
+            "renderer": "ffmpeg",
+            "duration": {
+              "stage": "导出",
+              "target_sec": 30,
+              "actual_sec": 30.0,
+              "delta_sec": 0.0,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "导出片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+              "status": "ok"
+            },
+            "video": "E:\\video\\pipeline\\_work\\perf_20261226\\case_r2\\episodes\\ep_08_蓝色天花板下面\\06_剪映工程\\render\\final.mp4",
+            "report": "E:\\video\\pipeline\\_work\\perf_20261226\\case_r2\\episodes\\ep_08_蓝色天花板下面\\06_剪映工程\\render\\final_verify.md",
+            "warnings": [],
+            "timeline_duration": {
+              "stage": "时间线",
+              "target_sec": 30,
+              "actual_sec": 30.0,
+              "delta_sec": 0.0,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "时间线片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+              "status": "ok"
+            },
+            "estimated_duration": {
+              "stage": "预演",
+              "target_sec": 30,
+              "actual_sec": 30.0,
+              "delta_sec": 0.0,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "预演片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+              "status": "ok"
+            }
+          },
+          "ep_09": {
+            "waiting": "review_delivery",
+            "renderer": "ffmpeg",
+            "duration": {
+              "stage": "导出",
+              "target_sec": 30,
+              "actual_sec": 30.042,
+              "delta_sec": 0.042,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "导出片长 30.042 秒，企划 30 秒，偏差 +0.042 秒，参考范围 25～45 秒",
+              "status": "ok"
+            },
+            "video": "E:\\video\\pipeline\\_work\\perf_20261226\\case_r2\\episodes\\ep_09_两百多，泡得舒服\\06_剪映工程\\render\\final.mp4",
+            "report": "E:\\video\\pipeline\\_work\\perf_20261226\\case_r2\\episodes\\ep_09_两百多，泡得舒服\\06_剪映工程\\render\\final_verify.md",
+            "warnings": [],
+            "timeline_duration": {
+              "stage": "时间线",
+              "target_sec": 30,
+              "actual_sec": 30.04,
+              "delta_sec": 0.04,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "时间线片长 30.04 秒，企划 30 秒，偏差 +0.04 秒，参考范围 25～45 秒",
+              "status": "ok"
+            },
+            "estimated_duration": {
+              "stage": "预演",
+              "target_sec": 30,
+              "actual_sec": 30.0,
+              "delta_sec": 0.0,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "预演片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+              "status": "ok"
+            }
+          },
+          "ep_10": {
+            "waiting": "review_delivery",
+            "renderer": "ffmpeg",
+            "duration": {
+              "stage": "导出",
+              "target_sec": 30,
+              "actual_sec": 29.958,
+              "delta_sec": -0.042,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "导出片长 29.958 秒，企划 30 秒，偏差 -0.042 秒，参考范围 25～45 秒",
+              "status": "ok"
+            },
+            "video": "E:\\video\\pipeline\\_work\\perf_20261226\\case_r2\\episodes\\ep_10_随时退，这三个字最管用\\06_剪映工程\\render\\final.mp4",
+            "report": "E:\\video\\pipeline\\_work\\perf_20261226\\case_r2\\episodes\\ep_10_随时退，这三个字最管用\\06_剪映工程\\render\\final_verify.md",
+            "warnings": [
+              {
+                "item": "cut@7.04s",
+                "verdict": "WARN",
+                "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 109.0, 'min_near_cut': 107.4, 'ydif_peak': 6.0, 'elevated_frames': 5}"
+              },
+              {
+                "item": "cut@21.13s",
+                "verdict": "WARN",
+                "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 106.5, 'min_near_cut': 103.2, 'ydif_peak': 5.2, 'elevated_frames': 3}"
+              }
+            ],
+            "timeline_duration": {
+              "stage": "时间线",
+              "target_sec": 30,
+              "actual_sec": 29.968,
+              "delta_sec": -0.032,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "时间线片长 29.968 秒，企划 30 秒，偏差 -0.032 秒，参考范围 25～45 秒",
+              "status": "ok"
+            },
+            "estimated_duration": {
+              "stage": "预演",
+              "target_sec": 30,
+              "actual_sec": 30.0,
+              "delta_sec": 0.0,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "预演片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+              "status": "ok"
+            }
+          }
+        },
+        "exit_code": 6
+      },
+      "stderr_tail": "021.70.jpg\n[verify] OK   sub09@23.81s     OK 字色像素=14316 行结构=[(888, 961, 73), (993, 1066, 73)] 期望「随时退的条／件也看清。」 条带图 strip_09_t023.81.jpg\n[verify] OK   sub10@25.95s     OK 字色像素=10403 行结构=[(939, 1014, 75)] 期望「光算账我就累了。」 条带图 strip_10_t025.95.jpg\n[verify] OK   tail_sub11@29.29s OK 字色像素=11282 行结构=[(991, 1065, 74)] 期望「两百多，泡得舒服」 条带图 strip_11_t029.29.jpg\n[verify] OK   peak             峰值 -2.8dB（上限 -1.5dB）\n[verify] OK   bgm              尾卡区间平均音量 -44.3dB，源音乐目标 -44.0±2.0dB；是否好听需人工听\n[verify] final 结论 PASS -> E:\\video\\pipeline\\_work\\perf_20261226\\case_r2\\episodes\\ep_09_两百多，泡得舒服\\06_剪映工程\\render\\final_verify.md\n",
+      "finals": {
+        "ep_07": "54adc50ad7d436562e17c6c2b40f69ce9f41964d8fa4d239d27fd7109c63177b",
+        "ep_08": "124b48f1d1b00a95aab31bbc4d54bfccf790d55ee65e84e5b28d6879ac4b6a40",
+        "ep_09": "aa1bf6e7e1f222a1141849ba4fba31d888108d841d8efc679f878ecab9d1a5a1",
+        "ep_10": "7b86a70903e27fc05ade60bae226cc2663c41c5d9fd9b07cb37610f60da59875"
+      },
+      "verify": {
+        "ep_07": "PASS",
+        "ep_08": "PASS",
+        "ep_09": "PASS",
+        "ep_10": "PASS"
+      },
+      "render_receipt": {
+        "ep_07": "ffmpeg",
+        "ep_08": "ffmpeg",
+        "ep_09": "ffmpeg",
+        "ep_10": "ffmpeg"
+      },
+      "timeline_paths_ok": {
+        "ep_07": true,
+        "ep_08": true,
+        "ep_09": true,
+        "ep_10": true
+      },
+      "identical_to_serial": true,
+      "all_rendered": true
+    },
+    {
+      "jobs": 4,
+      "wall_sec": 22.895,
+      "exit_code": 6,
+      "tool_exit_code": 6,
+      "tool_result": {
+        "episodes": {
+          "ep_07": {
+            "waiting": "review_delivery",
+            "renderer": "ffmpeg",
+            "duration": {
+              "stage": "导出",
+              "target_sec": 34,
+              "actual_sec": 34.0,
+              "delta_sec": 0.0,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "导出片长 34 秒，企划 34 秒，偏差 +0 秒，参考范围 25～45 秒",
+              "status": "ok"
+            },
+            "video": "E:\\video\\pipeline\\_work\\perf_20261226\\case_r4\\episodes\\ep_07_躺床上还能看山水\\06_剪映工程\\render\\final.mp4",
+            "report": "E:\\video\\pipeline\\_work\\perf_20261226\\case_r4\\episodes\\ep_07_躺床上还能看山水\\06_剪映工程\\render\\final_verify.md",
+            "warnings": [
+              {
+                "item": "cut@8.00s",
+                "verdict": "WARN",
+                "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 116.8, 'min_near_cut': 105.1, 'ydif_peak': 9.7, 'elevated_frames': 11}"
+              }
+            ],
+            "timeline_duration": {
+              "stage": "时间线",
+              "target_sec": 34,
+              "actual_sec": 34.0,
+              "delta_sec": 0.0,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "时间线片长 34 秒，企划 34 秒，偏差 +0 秒，参考范围 25～45 秒",
+              "status": "ok"
+            },
+            "estimated_duration": {
+              "stage": "预演",
+              "target_sec": 34,
+              "actual_sec": 34.0,
+              "delta_sec": 0.0,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "预演片长 34 秒，企划 34 秒，偏差 +0 秒，参考范围 25～45 秒",
+              "status": "ok"
+            }
+          },
+          "ep_08": {
+            "waiting": "review_delivery",
+            "renderer": "ffmpeg",
+            "duration": {
+              "stage": "导出",
+              "target_sec": 30,
+              "actual_sec": 30.0,
+              "delta_sec": 0.0,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "导出片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+              "status": "ok"
+            },
+            "video": "E:\\video\\pipeline\\_work\\perf_20261226\\case_r4\\episodes\\ep_08_蓝色天花板下面\\06_剪映工程\\render\\final.mp4",
+            "report": "E:\\video\\pipeline\\_work\\perf_20261226\\case_r4\\episodes\\ep_08_蓝色天花板下面\\06_剪映工程\\render\\final_verify.md",
+            "warnings": [],
+            "timeline_duration": {
+              "stage": "时间线",
+              "target_sec": 30,
+              "actual_sec": 30.0,
+              "delta_sec": 0.0,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "时间线片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+              "status": "ok"
+            },
+            "estimated_duration": {
+              "stage": "预演",
+              "target_sec": 30,
+              "actual_sec": 30.0,
+              "delta_sec": 0.0,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "预演片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+              "status": "ok"
+            }
+          },
+          "ep_09": {
+            "waiting": "review_delivery",
+            "renderer": "ffmpeg",
+            "duration": {
+              "stage": "导出",
+              "target_sec": 30,
+              "actual_sec": 30.042,
+              "delta_sec": 0.042,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "导出片长 30.042 秒，企划 30 秒，偏差 +0.042 秒，参考范围 25～45 秒",
+              "status": "ok"
+            },
+            "video": "E:\\video\\pipeline\\_work\\perf_20261226\\case_r4\\episodes\\ep_09_两百多，泡得舒服\\06_剪映工程\\render\\final.mp4",
+            "report": "E:\\video\\pipeline\\_work\\perf_20261226\\case_r4\\episodes\\ep_09_两百多，泡得舒服\\06_剪映工程\\render\\final_verify.md",
+            "warnings": [],
+            "timeline_duration": {
+              "stage": "时间线",
+              "target_sec": 30,
+              "actual_sec": 30.04,
+              "delta_sec": 0.04,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "时间线片长 30.04 秒，企划 30 秒，偏差 +0.04 秒，参考范围 25～45 秒",
+              "status": "ok"
+            },
+            "estimated_duration": {
+              "stage": "预演",
+              "target_sec": 30,
+              "actual_sec": 30.0,
+              "delta_sec": 0.0,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "预演片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+              "status": "ok"
+            }
+          },
+          "ep_10": {
+            "waiting": "review_delivery",
+            "renderer": "ffmpeg",
+            "duration": {
+              "stage": "导出",
+              "target_sec": 30,
+              "actual_sec": 29.958,
+              "delta_sec": -0.042,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "导出片长 29.958 秒，企划 30 秒，偏差 -0.042 秒，参考范围 25～45 秒",
+              "status": "ok"
+            },
+            "video": "E:\\video\\pipeline\\_work\\perf_20261226\\case_r4\\episodes\\ep_10_随时退，这三个字最管用\\06_剪映工程\\render\\final.mp4",
+            "report": "E:\\video\\pipeline\\_work\\perf_20261226\\case_r4\\episodes\\ep_10_随时退，这三个字最管用\\06_剪映工程\\render\\final_verify.md",
+            "warnings": [
+              {
+                "item": "cut@7.04s",
+                "verdict": "WARN",
+                "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 109.0, 'min_near_cut': 107.4, 'ydif_peak': 6.0, 'elevated_frames': 5}"
+              },
+              {
+                "item": "cut@21.13s",
+                "verdict": "WARN",
+                "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 106.5, 'min_near_cut': 103.2, 'ydif_peak': 5.2, 'elevated_frames': 3}"
+              }
+            ],
+            "timeline_duration": {
+              "stage": "时间线",
+              "target_sec": 30,
+              "actual_sec": 29.968,
+              "delta_sec": -0.032,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "时间线片长 29.968 秒，企划 30 秒，偏差 -0.032 秒，参考范围 25～45 秒",
+              "status": "ok"
+            },
+            "estimated_duration": {
+              "stage": "预演",
+              "target_sec": 30,
+              "actual_sec": 30.0,
+              "delta_sec": 0.0,
+              "range_sec": [
+                25,
+                45
+              ],
+              "strict": false,
+              "tolerance_sec": null,
+              "note": "",
+              "message": "预演片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+              "status": "ok"
+            }
+          }
+        },
+        "exit_code": 6
+      },
+      "stderr_tail": "021.70.jpg\n[verify] OK   sub09@23.81s     OK 字色像素=14316 行结构=[(888, 961, 73), (993, 1066, 73)] 期望「随时退的条／件也看清。」 条带图 strip_09_t023.81.jpg\n[verify] OK   sub10@25.95s     OK 字色像素=10403 行结构=[(939, 1014, 75)] 期望「光算账我就累了。」 条带图 strip_10_t025.95.jpg\n[verify] OK   tail_sub11@29.29s OK 字色像素=11282 行结构=[(991, 1065, 74)] 期望「两百多，泡得舒服」 条带图 strip_11_t029.29.jpg\n[verify] OK   peak             峰值 -2.8dB（上限 -1.5dB）\n[verify] OK   bgm              尾卡区间平均音量 -44.3dB，源音乐目标 -44.0±2.0dB；是否好听需人工听\n[verify] final 结论 PASS -> E:\\video\\pipeline\\_work\\perf_20261226\\case_r4\\episodes\\ep_09_两百多，泡得舒服\\06_剪映工程\\render\\final_verify.md\n",
+      "finals": {
+        "ep_07": "54adc50ad7d436562e17c6c2b40f69ce9f41964d8fa4d239d27fd7109c63177b",
+        "ep_08": "124b48f1d1b00a95aab31bbc4d54bfccf790d55ee65e84e5b28d6879ac4b6a40",
+        "ep_09": "aa1bf6e7e1f222a1141849ba4fba31d888108d841d8efc679f878ecab9d1a5a1",
+        "ep_10": "7b86a70903e27fc05ade60bae226cc2663c41c5d9fd9b07cb37610f60da59875"
+      },
+      "verify": {
+        "ep_07": "PASS",
+        "ep_08": "PASS",
+        "ep_09": "PASS",
+        "ep_10": "PASS"
+      },
+      "render_receipt": {
+        "ep_07": "ffmpeg",
+        "ep_08": "ffmpeg",
+        "ep_09": "ffmpeg",
+        "ep_10": "ffmpeg"
+      },
+      "timeline_paths_ok": {
+        "ep_07": true,
+        "ep_08": true,
+        "ep_09": true,
+        "ep_10": true
+      },
+      "identical_to_serial": true,
+      "all_rendered": true
+    }
+  ],
+  "speedup": {
+    "1": 1.0,
+    "2": 1.576,
+    "4": 2.143
+  },
+  "saving_pct": {
+    "1": 0.0,
+    "2": 36.55,
+    "4": 53.33
+  },
+  "reference_finals": {
+    "ep_07": "54adc50ad7d436562e17c6c2b40f69ce9f41964d8fa4d239d27fd7109c63177b",
+    "ep_08": "124b48f1d1b00a95aab31bbc4d54bfccf790d55ee65e84e5b28d6879ac4b6a40",
+    "ep_09": "aa1bf6e7e1f222a1141849ba4fba31d888108d841d8efc679f878ecab9d1a5a1",
+    "ep_10": "7b86a70903e27fc05ade60bae226cc2663c41c5d9fd9b07cb37610f60da59875"
+  }
+}

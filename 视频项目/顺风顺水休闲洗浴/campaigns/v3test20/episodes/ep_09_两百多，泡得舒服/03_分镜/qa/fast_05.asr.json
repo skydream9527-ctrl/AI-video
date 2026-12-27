@@ -1,0 +1,47 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_09_两百多，泡得舒服\\04_切片视频\\fast\\fast_05.mp4",
+  "clip_sha": "5f176821b82a4d5af6358e74f4e8a3ca41cf14257f8e703336de8ccc201fa91e",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.0,
+      "text": "随时退的条件也看清。"
+    },
+    {
+      "start": 2.0,
+      "end": 4.0,
+      "text": "光算账我就累了。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "随时退的条件也看清。",
+    "光算账我就累了。"
+  ],
+  "matches": [
+    {
+      "line": "随时退的条件也看清。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.0,
+      "end": 2.0
+    },
+    {
+      "line": "光算账我就累了。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 1,
+      "start": 2.0,
+      "end": 4.0
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 5.708
+}

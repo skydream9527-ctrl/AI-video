@@ -1,0 +1,47 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_07_躺床上还能看山水\\04_切片视频\\fast\\fast_04.mp4",
+  "clip_sha": "d1a206b86ed465bb8139bccf7280024ffc01d3dda88186e78f0ba011ff3a67ef",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.21,
+      "end": 2.21,
+      "text": "还上山吗?"
+    },
+    {
+      "start": 2.21,
+      "end": 5.21,
+      "text": "今天就到山脚吧!"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "还上山吗？",
+    "今天就到山脚吧。"
+  ],
+  "matches": [
+    {
+      "line": "还上山吗？",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.21,
+      "end": 2.21
+    },
+    {
+      "line": "今天就到山脚吧。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 1,
+      "start": 2.21,
+      "end": 5.21
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 8.0
+}

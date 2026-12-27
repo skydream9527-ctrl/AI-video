@@ -1,0 +1,132 @@
+{
+  "schema": "ai-video-timeline/v2",
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24
+  },
+  "duration": 26.0,
+  "assets": {
+    "fast_01.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_06_木屋里坐十分钟\\04_切片视频\\fast\\fast_01.mp4",
+      "sha256": "d320496c8353a479036051d36ea373d4848a9deb5f994d287476b945e58c10b2"
+    },
+    "fast_02.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_06_木屋里坐十分钟\\04_切片视频\\fast\\fast_02.mp4",
+      "sha256": "5c29c3eb009693419071c679e8c9e29934e699203030b5cec5426fba764553cc"
+    },
+    "fast_03.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_06_木屋里坐十分钟\\04_切片视频\\fast\\fast_03.mp4",
+      "sha256": "4f51e05cc573132810a3a06faddf78b350dde8b1477b29e9a6a5d25faeed7e6d"
+    },
+    "门头尾卡_720x1280.jpg": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\门头尾卡_720x1280.jpg",
+      "sha256": "45daa52dcea718c8c492b00d531630e9d5a3a957a41b4566928087fe45110d95"
+    },
+    "BGM_剪映素材库_轻柔纯音乐.mp3": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\BGM_剪映素材库_轻柔纯音乐.mp3",
+      "sha256": "beab77e2ddd8bec4d771167f2bfdb2167ca976be099f81c994f699c15a1882e8"
+    }
+  },
+  "video_tracks": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 8.0,
+      "duration": 8.0,
+      "type": "video"
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 8.0,
+      "end": 16.0,
+      "duration": 8.0,
+      "type": "video"
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 16.0,
+      "end": 24.0,
+      "duration": 8.0,
+      "type": "video"
+    },
+    {
+      "file": "门头尾卡_720x1280.jpg",
+      "start": 24.0,
+      "end": 26.0,
+      "dissolve": 0.3,
+      "subtitle": [
+        "桑拿汗蒸"
+      ],
+      "type": "still"
+    }
+  ],
+  "audio_tracks": [
+    {
+      "type": "original",
+      "gain_db": 0
+    },
+    {
+      "type": "music",
+      "start": 0,
+      "end": 26.0,
+      "volume_db": -26,
+      "fade_out": 0.4,
+      "file": "BGM_剪映素材库_轻柔纯音乐.mp3"
+    }
+  ],
+  "transitions": [
+    {
+      "time": 8.0,
+      "duration": 0.15
+    },
+    {
+      "time": 16.0,
+      "duration": 0.15
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_02",
+      "start": 8.55,
+      "end": 12.02,
+      "lines": [
+        "十分钟还掐表啊？"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 12.1,
+      "end": 15.57,
+      "lines": [
+        "坐一会儿，",
+        "别硬撑。"
+      ]
+    },
+    {
+      "lines": [
+        "桑拿汗蒸"
+      ],
+      "start": 24.0,
+      "end": 26.0,
+      "tail": true
+    }
+  ],
+  "style": {
+    "name": "ambient",
+    "font": 20,
+    "gain": -26,
+    "transition": 0.15,
+    "tail": 2.0,
+    "music": "舒缓治愈轻音乐，钢琴或木吉他，60–75 BPM",
+    "rhythm": "舒缓"
+  },
+  "export": {
+    "container": "mp4",
+    "video": "h264",
+    "audio": "aac"
+  }
+}

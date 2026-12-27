@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_08_蓝色天花板下面\\04_切片视频\\shot_01.mp4",
+  "clip_sha": "a4e3e7308786f5e569bbeaa0f25c89c595f6a2ab094e32d8e58295104f5e7a51",
+  "model": "small",
+  "segments": [
+    {
+      "start": 2.13,
+      "end": 9.13,
+      "text": "这柜子通哪儿?能传送到玉池吗?"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "这柜子通哪儿？",
+    "能传送到浴池吗？"
+  ],
+  "matches": [
+    {
+      "line": "这柜子通哪儿？",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 2.13,
+      "end": 5.361
+    },
+    {
+      "line": "能传送到浴池吗？",
+      "matched": true,
+      "similarity": 0.857,
+      "segment": 0,
+      "start": 5.361,
+      "end": 9.13
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125
+}

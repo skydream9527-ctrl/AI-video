@@ -1,0 +1,12 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_07_躺床上还能看山水\\04_切片视频\\fast\\fast_03.mp4",
+  "clip_sha": "58db8aabbf0522608ae7b0183eff80bf44b8c000f987d18a8741ea5b857f568d",
+  "model": "small",
+  "segments": [],
+  "no_dialogue": true,
+  "qa_version": 2,
+  "expected": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 8.0
+}

@@ -1,0 +1,12 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_06_木屋里坐十分钟\\04_切片视频\\fast\\fast_01.mp4",
+  "clip_sha": "d320496c8353a479036051d36ea373d4848a9deb5f994d287476b945e58c10b2",
+  "model": "small",
+  "segments": [],
+  "no_dialogue": true,
+  "qa_version": 2,
+  "expected": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 8.0
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_01",
+  "generation_key": "dba52c7977ea94fcd6fbd9c397054a54d2c5165661ae2ddb421d54a3e4fab116",
+  "clip_sha": "3007e21b11f6aade42fc89d35ccd2c08ae7c27c13b0dd1cf652c929463e7ee08",
+  "fast_sha": "d6d3d1c1cf8f941546b63be2f595c2236b2f644c0f78e98ec83328c5c80350f7",
+  "factor": 1.776316,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "实际看 pipeline/_work/review_20261226/ep_09_fast_review.jpg（1fps 逐镜看帧拼图） 中 shot_01 的 1fps 全片段帧，并比对 03_分镜/qa QA 拼图与原速/变速听写：阿星在扇形灯下床边起身，短银触角与灰袍一致，6 帧无文字/多余人物；灯罩与床头关系稳定。",
+  "at": "2026-12-27T00:37:10"
+}

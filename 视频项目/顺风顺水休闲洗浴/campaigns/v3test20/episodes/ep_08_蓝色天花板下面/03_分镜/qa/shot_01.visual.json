@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_01",
+  "generation_key": "722a2ac726119deca5dcb7a1c0e58aa7083cdd3968a09b792bee0940faa6acf4",
+  "clip_sha": "a4e3e7308786f5e569bbeaa0f25c89c595f6a2ab094e32d8e58295104f5e7a51",
+  "fast_sha": "61e88aad8d27ce71c8bf177d77d07fb06b05f76b1328c0edee1d263cd68e6878",
+  "factor": 1.421053,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "实际看 pipeline/_work/review_20261226/ep_08_fast_review.jpg（1fps 逐镜看帧拼图） 中 shot_01 的 1fps 全片段帧，并比对 03_分镜/qa QA 拼图与原速/变速听写：蓝色斜顶天花板下阿星单人镜中侧脸，短银触角稳定、无橙色皮肤或光头漂移，7 帧口型连续；符合 ep_08 镜面反射母题。",
+  "at": "2026-12-27T00:37:09"
+}

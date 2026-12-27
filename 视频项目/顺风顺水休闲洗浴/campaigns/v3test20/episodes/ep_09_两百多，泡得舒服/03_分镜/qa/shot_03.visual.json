@@ -1,0 +1,28 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_03",
+  "generation_key": "4a14291004b11b15a74d83cc23f5bf7eab84e3606510eb0e888258116da9f266",
+  "clip_sha": "f395b65ab01500451d4bf828ad92323838fd1c807acce242a69a6de62da06980",
+  "fast_sha": "85a49a4fdf08c047fe3627e1f1eabd888d1a1e321cc3c7ddf10659481f70cc27",
+  "factor": 1.776316,
+  "subtitle_mask": {
+    "x": 0.14,
+    "y": 0.675,
+    "w": 0.72,
+    "h": 0.0563,
+    "spans": [
+      [
+        1.405,
+        3.095
+      ],
+      [
+        8.03,
+        9.595
+      ]
+    ],
+    "clip_sha": "f395b65ab01500451d4bf828ad92323838fd1c807acce242a69a6de62da06980"
+  },
+  "verdict": "pass",
+  "note": "实际看 pipeline/_work/review_20261226/ep_09_fast_review.jpg（1fps 逐镜看帧拼图） 中 shot_03 的 1fps 全片段帧，并比对 03_分镜/qa QA 拼图与原速/变速听写：阿星俯身池边特写，池面与花岗岩池沿一致、触角逐帧稳定；原片 648-702px 偏暗 H3 字幕「6开头的」按 1.405-3.095s、8.03-9.595s 掩膜后无残留，猜价只保留首位信息、无编造价格。",
+  "at": "2026-12-27T00:37:11"
+}

@@ -1,0 +1,174 @@
+{
+  "schema": "ai-video-state/v1",
+  "episode_id": "ep_10_随时退，这三个字最管用",
+  "shots": {
+    "shot_01": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20263001,
+            "input_sha": "77a36d965671f38c5901db81f359193019151323e10c5142a8b1dd3bb4966b0d",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261227_000011_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-27T00:02:40",
+            "generation_key": "47871e2f1d6c340df24f8f9cb15528b5cdb7b8e006388ef48f5ba1c5d2185401"
+          }
+        ],
+        "generation_key": "47871e2f1d6c340df24f8f9cb15528b5cdb7b8e006388ef48f5ba1c5d2185401",
+        "selected_seed": 20263001,
+        "clip_sha": "666dd8946058e4f8eec86dac19d64240fd692043131fef304805bf510e6a9535"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.43617,
+        "src_sha": "666dd8946058e4f8eec86dac19d64240fd692043131fef304805bf510e6a9535",
+        "dst": "fast_01.mp4",
+        "asr": "pass",
+        "dst_sha": "e176991f75ef25e557edae0281f69202e78791285d8411ef1016cd419316530e",
+        "at": "2026-12-27T00:35:33",
+        "subtitle_mask": {
+          "x": 0.14,
+          "y": 0.7083,
+          "w": 0.72,
+          "h": 0.0521,
+          "spans": [
+            [
+              2.28,
+              5.47
+            ],
+            [
+              6.405,
+              9.85
+            ]
+          ],
+          "clip_sha": "666dd8946058e4f8eec86dac19d64240fd692043131fef304805bf510e6a9535"
+        }
+      }
+    },
+    "shot_02": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20263002,
+            "input_sha": "2da10a6c7baa07ba291ace5e63a1f8550e415818eaa5bfa4be8fd00841e832de",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261227_000011_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-27T00:05:07",
+            "generation_key": "f9b3571f8b78b7f2c581d248e5f5a7950704bfd00d1ee151123b84e674c8798c"
+          }
+        ],
+        "generation_key": "f9b3571f8b78b7f2c581d248e5f5a7950704bfd00d1ee151123b84e674c8798c",
+        "selected_seed": 20263002,
+        "clip_sha": "f25441c673ee246aff6be577a68b1b33b96c2d74d1930e4c66e7f6ddf4ff2b75"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.43617,
+        "src_sha": "f25441c673ee246aff6be577a68b1b33b96c2d74d1930e4c66e7f6ddf4ff2b75",
+        "dst": "fast_02.mp4",
+        "asr": "pass",
+        "dst_sha": "b1b97a33b2063b6851026c0eb9dd1749c5e58440fc0dc77365db3241db6c4683",
+        "at": "2026-12-27T00:10:10"
+      }
+    },
+    "shot_03": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20263003,
+            "input_sha": "25451e06bcd0908370785fabfbb37dfeabc487d1797bcf172841802a1d2e3451",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261227_000011_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-27T00:07:35",
+            "generation_key": "fb72bd39dbe767bc332dee307c9ab8b318bcf2a23e8d644b64600d88ebd281e4"
+          }
+        ],
+        "generation_key": "fb72bd39dbe767bc332dee307c9ab8b318bcf2a23e8d644b64600d88ebd281e4",
+        "selected_seed": 20263003,
+        "clip_sha": "6a2ca40c24a4dc3f0c5b80eb4139c0997439a106a83598434282a66fdaf64eb1"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.43617,
+        "src_sha": "6a2ca40c24a4dc3f0c5b80eb4139c0997439a106a83598434282a66fdaf64eb1",
+        "dst": "fast_03.mp4",
+        "asr": "pass",
+        "dst_sha": "ce6f30414356565482a1bbe989f188e951940a940086b3b95d0d5b531ebd8ac1",
+        "at": "2026-12-27T00:35:37",
+        "subtitle_mask": {
+          "x": 0.14,
+          "y": 0.6802,
+          "w": 0.72,
+          "h": 0.0563,
+          "spans": [
+            [
+              0.155,
+              2.22
+            ],
+            [
+              4.78,
+              8.72
+            ]
+          ],
+          "clip_sha": "6a2ca40c24a4dc3f0c5b80eb4139c0997439a106a83598434282a66fdaf64eb1"
+        }
+      }
+    },
+    "shot_04": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20263004,
+            "input_sha": "bf22c43dfefacbd30d10b41bc5de2618cdfa5a6eeec7707b949b976eef908aca",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261227_000011_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-27T00:10:04",
+            "generation_key": "d22bf9bf6780ece5581b5a172a11b55e8d8588ae50b83f9823f9ae2e31b9bdc0"
+          }
+        ],
+        "generation_key": "d22bf9bf6780ece5581b5a172a11b55e8d8588ae50b83f9823f9ae2e31b9bdc0",
+        "selected_seed": 20263004,
+        "clip_sha": "15d4836539a12aac69ab452d79fec81f50a7abf26a9130b503995306fd5487a8"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.43617,
+        "src_sha": "15d4836539a12aac69ab452d79fec81f50a7abf26a9130b503995306fd5487a8",
+        "dst": "fast_04.mp4",
+        "asr": "pass",
+        "dst_sha": "3c02ee904dad2525dea16dae7b3322facb95b46cb6ab31728553af209884f82f",
+        "at": "2026-12-27T00:35:40",
+        "subtitle_mask": {
+          "x": 0.14,
+          "y": 0.6729,
+          "w": 0.72,
+          "h": 0.0521,
+          "spans": [
+            [
+              1.03,
+              5.845
+            ],
+            [
+              7.155,
+              9.095
+            ]
+          ],
+          "clip_sha": "15d4836539a12aac69ab452d79fec81f50a7abf26a9130b503995306fd5487a8"
+        }
+      }
+    }
+  },
+  "updated_at": "2026-12-27T00:35:40"
+}

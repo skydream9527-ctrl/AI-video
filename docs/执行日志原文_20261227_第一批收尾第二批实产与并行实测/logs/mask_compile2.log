@@ -1,0 +1,115 @@
+{
+  "episodes": {
+    "ep_07": {
+      "episode_id": "ep_07",
+      "shots_json": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_07_躺床上还能看山水\\05_ComfyUI工作流\\shots.json",
+      "story_cards": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_07_躺床上还能看山水\\02_剧情卡\\story_cards.json",
+      "review_md": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_07_躺床上还能看山水\\审阅单.md",
+      "errors": [],
+      "warnings": [],
+      "written": true,
+      "notes": [],
+      "duration": {
+        "stage": "预演",
+        "target_sec": 34,
+        "actual_sec": 34.0,
+        "delta_sec": 0.0,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "预演片长 34 秒，企划 34 秒，偏差 +0 秒，参考范围 25～45 秒",
+        "status": "ok"
+      },
+      "shot_savings_pct": 21.0
+    },
+    "ep_08": {
+      "episode_id": "ep_08",
+      "shots_json": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_08_蓝色天花板下面\\05_ComfyUI工作流\\shots.json",
+      "story_cards": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_08_蓝色天花板下面\\02_剧情卡\\story_cards.json",
+      "review_md": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_08_蓝色天花板下面\\审阅单.md",
+      "errors": [],
+      "warnings": [
+        "尾卡 1.5s 短于建议的 2.0s，两行尾卡字幕可能读不完"
+      ],
+      "written": true,
+      "notes": [],
+      "duration": {
+        "stage": "预演",
+        "target_sec": 30,
+        "actual_sec": 30.0,
+        "delta_sec": 0.0,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "预演片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+        "status": "ok"
+      },
+      "shot_savings_pct": 20.5
+    },
+    "ep_09": {
+      "episode_id": "ep_09",
+      "shots_json": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_09_两百多，泡得舒服\\05_ComfyUI工作流\\shots.json",
+      "story_cards": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_09_两百多，泡得舒服\\02_剧情卡\\story_cards.json",
+      "review_md": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_09_两百多，泡得舒服\\审阅单.md",
+      "errors": [],
+      "warnings": [
+        "尾卡 1.5s 短于建议的 2.0s，两行尾卡字幕可能读不完"
+      ],
+      "written": true,
+      "notes": [],
+      "duration": {
+        "stage": "预演",
+        "target_sec": 30,
+        "actual_sec": 30.0,
+        "delta_sec": 0.0,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "预演片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+        "status": "ok"
+      },
+      "shot_savings_pct": 20.3
+    },
+    "ep_10": {
+      "episode_id": "ep_10",
+      "shots_json": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_10_随时退，这三个字最管用\\05_ComfyUI工作流\\shots.json",
+      "story_cards": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_10_随时退，这三个字最管用\\02_剧情卡\\story_cards.json",
+      "review_md": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_10_随时退，这三个字最管用\\审阅单.md",
+      "errors": [],
+      "warnings": [
+        "尾卡 1.8s 短于建议的 2.0s，两行尾卡字幕可能读不完"
+      ],
+      "written": true,
+      "notes": [],
+      "duration": {
+        "stage": "预演",
+        "target_sec": 30,
+        "actual_sec": 30.0,
+        "delta_sec": 0.0,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "预演片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+        "status": "ok"
+      },
+      "shot_savings_pct": 18.7
+    }
+  },
+  "exit_code": 0
+}

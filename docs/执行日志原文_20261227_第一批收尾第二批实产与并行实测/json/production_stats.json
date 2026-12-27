@@ -1,0 +1,359 @@
+[
+ {
+  "episode": "ep_07",
+  "shot": "shot_01",
+  "run_id": "20261226_232150_WIN-4090D",
+  "run_started": "2026-12-26T23:21:50",
+  "run_finished": "2026-12-26T23:34:54",
+  "run_elapsed_sec": 784.8,
+  "attempt": 1,
+  "seed": 20262701,
+  "generation_sec": 234.518,
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125,
+  "attempt_at": [
+   "2026-12-26T23:25:51"
+  ],
+  "speed_factor": 1.265625,
+  "asr_raw": true,
+  "asr_fast": true,
+  "visual_receipt": false
+ },
+ {
+  "episode": "ep_07",
+  "shot": "shot_02",
+  "run_id": "20261226_232150_WIN-4090D",
+  "run_started": "2026-12-26T23:21:50",
+  "run_finished": "2026-12-26T23:34:54",
+  "run_elapsed_sec": 784.8,
+  "attempt": 1,
+  "seed": 20262702,
+  "generation_sec": 219.557,
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125,
+  "attempt_at": [
+   "2026-12-26T23:29:34"
+  ],
+  "speed_factor": 1.265625,
+  "asr_raw": true,
+  "asr_fast": true,
+  "visual_receipt": false
+ },
+ {
+  "episode": "ep_07",
+  "shot": "shot_03",
+  "run_id": "20261226_232150_WIN-4090D",
+  "run_started": "2026-12-26T23:21:50",
+  "run_finished": "2026-12-26T23:34:54",
+  "run_elapsed_sec": 784.8,
+  "attempt": 1,
+  "seed": 20262703,
+  "generation_sec": 144.558,
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125,
+  "attempt_at": [
+   "2026-12-26T23:32:00"
+  ],
+  "speed_factor": 1.265625,
+  "asr_raw": true,
+  "asr_fast": true,
+  "visual_receipt": false
+ },
+ {
+  "episode": "ep_07",
+  "shot": "shot_04",
+  "run_id": "20261226_232150_WIN-4090D",
+  "run_started": "2026-12-26T23:21:50",
+  "run_finished": "2026-12-26T23:34:54",
+  "run_elapsed_sec": 784.8,
+  "attempt": 1,
+  "seed": 20262704,
+  "generation_sec": 159.499,
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125,
+  "attempt_at": [
+   "2026-12-26T23:34:43"
+  ],
+  "speed_factor": 1.265625,
+  "asr_raw": true,
+  "asr_fast": true,
+  "visual_receipt": false
+ },
+ {
+  "episode": "ep_08",
+  "shot": "shot_01",
+  "run_id": "20261226_233455_WIN-4090D",
+  "run_started": "2026-12-26T23:34:55",
+  "run_finished": "2026-12-26T23:46:47",
+  "run_elapsed_sec": 711.8,
+  "attempt": 1,
+  "seed": 20262801,
+  "generation_sec": 174.492,
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125,
+  "attempt_at": [
+   "2026-12-26T23:37:54"
+  ],
+  "speed_factor": 1.421053,
+  "asr_raw": true,
+  "asr_fast": true,
+  "visual_receipt": false
+ },
+ {
+  "episode": "ep_08",
+  "shot": "shot_02",
+  "run_id": "20261226_233455_WIN-4090D",
+  "run_started": "2026-12-26T23:34:55",
+  "run_finished": "2026-12-26T23:46:47",
+  "run_elapsed_sec": 711.8,
+  "attempt": 1,
+  "seed": 20262802,
+  "generation_sec": 159.63,
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125,
+  "attempt_at": [
+   "2026-12-26T23:40:37"
+  ],
+  "speed_factor": 1.421053,
+  "asr_raw": true,
+  "asr_fast": true,
+  "visual_receipt": false
+ },
+ {
+  "episode": "ep_08",
+  "shot": "shot_03",
+  "run_id": "20261226_233455_WIN-4090D",
+  "run_started": "2026-12-26T23:34:55",
+  "run_finished": "2026-12-26T23:46:47",
+  "run_elapsed_sec": 711.8,
+  "attempt": 1,
+  "seed": 20262803,
+  "generation_sec": 189.495,
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125,
+  "attempt_at": [
+   "2026-12-26T23:43:50"
+  ],
+  "speed_factor": 1.421053,
+  "asr_raw": true,
+  "asr_fast": true,
+  "visual_receipt": false
+ },
+ {
+  "episode": "ep_08",
+  "shot": "shot_04",
+  "run_id": "20261226_233455_WIN-4090D",
+  "run_started": "2026-12-26T23:34:55",
+  "run_finished": "2026-12-26T23:46:47",
+  "run_elapsed_sec": 711.8,
+  "attempt": 1,
+  "seed": 20262804,
+  "generation_sec": 159.515,
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125,
+  "attempt_at": [
+   "2026-12-26T23:46:33"
+  ],
+  "speed_factor": 1.421053,
+  "asr_raw": true,
+  "asr_fast": true,
+  "visual_receipt": false
+ },
+ {
+  "episode": "ep_09",
+  "shot": "shot_01",
+  "run_id": "20261226_234648_WIN-4090D",
+  "run_started": "2026-12-26T23:46:48",
+  "run_finished": "2026-12-27T00:00:10",
+  "run_elapsed_sec": 802.5,
+  "attempt": 1,
+  "seed": 20262901,
+  "generation_sec": 189.531,
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125,
+  "attempt_at": [
+   "2026-12-26T23:50:01"
+  ],
+  "speed_factor": 1.776316,
+  "asr_raw": true,
+  "asr_fast": true,
+  "visual_receipt": false
+ },
+ {
+  "episode": "ep_09",
+  "shot": "shot_02",
+  "run_id": "20261226_234648_WIN-4090D",
+  "run_started": "2026-12-26T23:46:48",
+  "run_finished": "2026-12-27T00:00:10",
+  "run_elapsed_sec": 802.5,
+  "attempt": 1,
+  "seed": 20262902,
+  "generation_sec": 144.474,
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125,
+  "attempt_at": [
+   "2026-12-26T23:52:29"
+  ],
+  "speed_factor": 1.776316,
+  "asr_raw": true,
+  "asr_fast": true,
+  "visual_receipt": false
+ },
+ {
+  "episode": "ep_09",
+  "shot": "shot_03",
+  "run_id": "20261226_234648_WIN-4090D",
+  "run_started": "2026-12-26T23:46:48",
+  "run_finished": "2026-12-27T00:00:10",
+  "run_elapsed_sec": 802.5,
+  "attempt": 1,
+  "seed": 20262903,
+  "generation_sec": 144.494,
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125,
+  "attempt_at": [
+   "2026-12-26T23:54:57"
+  ],
+  "speed_factor": 1.776316,
+  "asr_raw": true,
+  "asr_fast": true,
+  "visual_receipt": false
+ },
+ {
+  "episode": "ep_09",
+  "shot": "shot_04",
+  "run_id": "20261226_234648_WIN-4090D",
+  "run_started": "2026-12-26T23:46:48",
+  "run_finished": "2026-12-27T00:00:10",
+  "run_elapsed_sec": 802.5,
+  "attempt": 1,
+  "seed": 20262904,
+  "generation_sec": 144.499,
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125,
+  "attempt_at": [
+   "2026-12-26T23:57:25"
+  ],
+  "speed_factor": 1.776316,
+  "asr_raw": true,
+  "asr_fast": true,
+  "visual_receipt": false
+ },
+ {
+  "episode": "ep_09",
+  "shot": "shot_05",
+  "run_id": "20261226_234648_WIN-4090D",
+  "run_started": "2026-12-26T23:46:48",
+  "run_finished": "2026-12-27T00:00:10",
+  "run_elapsed_sec": 802.5,
+  "attempt": 1,
+  "seed": 20262905,
+  "generation_sec": 144.515,
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125,
+  "attempt_at": [
+   "2026-12-26T23:59:54"
+  ],
+  "speed_factor": 1.776316,
+  "asr_raw": true,
+  "asr_fast": true,
+  "visual_receipt": false
+ },
+ {
+  "episode": "ep_10",
+  "shot": "shot_01",
+  "run_id": "20261227_000011_WIN-4090D",
+  "run_started": "2026-12-27T00:00:11",
+  "run_finished": "2026-12-27T00:10:17",
+  "run_elapsed_sec": 606.0,
+  "attempt": 1,
+  "seed": 20263001,
+  "generation_sec": 144.527,
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125,
+  "attempt_at": [
+   "2026-12-27T00:02:40"
+  ],
+  "speed_factor": 1.43617,
+  "asr_raw": true,
+  "asr_fast": true,
+  "visual_receipt": false
+ },
+ {
+  "episode": "ep_10",
+  "shot": "shot_02",
+  "run_id": "20261227_000011_WIN-4090D",
+  "run_started": "2026-12-27T00:00:11",
+  "run_finished": "2026-12-27T00:10:17",
+  "run_elapsed_sec": 606.0,
+  "attempt": 1,
+  "seed": 20263002,
+  "generation_sec": 144.498,
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125,
+  "attempt_at": [
+   "2026-12-27T00:05:07"
+  ],
+  "speed_factor": 1.43617,
+  "asr_raw": true,
+  "asr_fast": true,
+  "visual_receipt": false
+ },
+ {
+  "episode": "ep_10",
+  "shot": "shot_03",
+  "run_id": "20261227_000011_WIN-4090D",
+  "run_started": "2026-12-27T00:00:11",
+  "run_finished": "2026-12-27T00:10:17",
+  "run_elapsed_sec": 606.0,
+  "attempt": 1,
+  "seed": 20263003,
+  "generation_sec": 144.523,
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125,
+  "attempt_at": [
+   "2026-12-27T00:07:35"
+  ],
+  "speed_factor": 1.43617,
+  "asr_raw": true,
+  "asr_fast": true,
+  "visual_receipt": false
+ },
+ {
+  "episode": "ep_10",
+  "shot": "shot_04",
+  "run_id": "20261227_000011_WIN-4090D",
+  "run_started": "2026-12-27T00:00:11",
+  "run_finished": "2026-12-27T00:10:17",
+  "run_elapsed_sec": 606.0,
+  "attempt": 1,
+  "seed": 20263004,
+  "generation_sec": 144.547,
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125,
+  "attempt_at": [
+   "2026-12-27T00:10:04"
+  ],
+  "speed_factor": 1.43617,
+  "asr_raw": true,
+  "asr_fast": true,
+  "visual_receipt": false
+ }
+]

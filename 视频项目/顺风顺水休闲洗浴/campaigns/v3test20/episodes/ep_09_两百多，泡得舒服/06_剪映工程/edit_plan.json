@@ -1,0 +1,511 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_09 两百多，泡得舒服",
+  "speedup_factor": 1.776316,
+  "style": {
+    "name": "comedy",
+    "font": 21,
+    "gain": -25,
+    "transition": 0.1,
+    "tail": 1.5,
+    "music": "俏皮拨弦，110–125 BPM",
+    "rhythm": "快切，包袱后留白"
+  },
+  "voice_gain": 0,
+  "opening_card": null,
+  "segments": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 5.708,
+      "duration": 5.708
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 5.708,
+      "end": 11.416,
+      "duration": 5.708
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 11.416,
+      "end": 17.124,
+      "duration": 5.708
+    },
+    {
+      "id": "shot_04",
+      "file": "fast_04.mp4",
+      "start": 17.124,
+      "end": 22.832,
+      "duration": 5.708
+    },
+    {
+      "id": "shot_05",
+      "file": "fast_05.mp4",
+      "start": 22.832,
+      "end": 28.54,
+      "duration": 5.708
+    }
+  ],
+  "transitions": [
+    {
+      "time": 5.708,
+      "duration": 0.1
+    },
+    {
+      "time": 11.416,
+      "duration": 0.1
+    },
+    {
+      "time": 17.124,
+      "duration": 0.1
+    },
+    {
+      "time": 22.832,
+      "duration": 0.1
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 1.424,
+      "end": 4.084,
+      "lines": [
+        "七十分钟的",
+        "云舒意境。"
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "start": 4.164,
+      "end": 5.708,
+      "lines": [
+        "得四位数吧？"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 6.928,
+      "end": 8.492,
+      "lines": [
+        "少猜一位。"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 8.572,
+      "end": 11.416,
+      "lines": [
+        "再给你两次机会。"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 12.342,
+      "end": 14.441,
+      "lines": [
+        "八开头的？"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 14.607,
+      "end": 16.706,
+      "lines": [
+        "五开头的？"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 18.314,
+      "end": 20.607,
+      "lines": [
+        "这款团购，",
+        "两百多。"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 20.687,
+      "end": 22.714,
+      "lines": [
+        "具体价看团购页。"
+      ]
+    },
+    {
+      "shot": "shot_05",
+      "start": 22.832,
+      "end": 24.792,
+      "lines": [
+        "随时退的条",
+        "件也看清。"
+      ]
+    },
+    {
+      "shot": "shot_05",
+      "start": 24.872,
+      "end": 27.032,
+      "lines": [
+        "光算账我就累了。"
+      ]
+    }
+  ],
+  "subtitle_adjustments": [
+    {
+      "shot": "shot_01",
+      "lines": [
+        "七十分钟的",
+        "云舒意境。"
+      ],
+      "from": [
+        1.424,
+        4.324
+      ],
+      "to": [
+        1.424,
+        4.084
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "lines": [
+        "得四位数吧？"
+      ],
+      "from": [
+        3.924,
+        5.708
+      ],
+      "to": [
+        4.164,
+        5.708
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "lines": [
+        "少猜一位。"
+      ],
+      "from": [
+        6.928,
+        8.531
+      ],
+      "to": [
+        6.928,
+        8.492
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "lines": [
+        "再给你两次机会。"
+      ],
+      "from": [
+        8.532,
+        11.416
+      ],
+      "to": [
+        8.572,
+        11.416
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "lines": [
+        "这款团购，",
+        "两百多。"
+      ],
+      "from": [
+        18.314,
+        20.847
+      ],
+      "to": [
+        18.314,
+        20.607
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "lines": [
+        "具体价看团购页。"
+      ],
+      "from": [
+        20.447,
+        22.714
+      ],
+      "to": [
+        20.687,
+        22.714
+      ]
+    },
+    {
+      "shot": "shot_05",
+      "lines": [
+        "随时退的条",
+        "件也看清。"
+      ],
+      "from": [
+        22.832,
+        25.032
+      ],
+      "to": [
+        22.832,
+        24.792
+      ]
+    },
+    {
+      "shot": "shot_05",
+      "lines": [
+        "光算账我就累了。"
+      ],
+      "from": [
+        24.632,
+        27.032
+      ],
+      "to": [
+        24.872,
+        27.032
+      ]
+    }
+  ],
+  "bgm": {
+    "start": 0,
+    "end": 30.04,
+    "volume_db": -25,
+    "fade_out": 0.4,
+    "file": "BGM_剪映素材库_轻柔纯音乐.mp3"
+  },
+  "tail_card": {
+    "file": "门头尾卡_720x1280.jpg",
+    "start": 28.54,
+    "end": 30.04,
+    "dissolve": 0.3,
+    "subtitle": [
+      "两百多，泡得舒服"
+    ]
+  },
+  "total": 30.04,
+  "name": "ep_09_两百多，泡得舒服",
+  "display_name": "顺风顺水休闲洗浴 · ep_09 两百多，泡得舒服",
+  "jianying_problems": [],
+  "rounds": [
+    {
+      "id": "r01",
+      "title": "画面骨架",
+      "mode": "new",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 30.04,
+        "transitions": [
+          5.708,
+          11.416,
+          17.124,
+          22.832
+        ],
+        "tail": {
+          "start": 28.54,
+          "end": 30.04
+        },
+        "subtitles": [],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r02",
+      "title": "字号校准",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 30.04,
+        "transitions": [
+          5.708,
+          11.416,
+          17.124,
+          22.832
+        ],
+        "tail": {
+          "start": 28.54,
+          "end": 30.04
+        },
+        "subtitles": [
+          {
+            "start": 1.424,
+            "end": 4.084,
+            "text": "七十分钟的／云舒意境。"
+          },
+          {
+            "start": 22.832,
+            "end": 24.792,
+            "text": "随时退的条／件也看清。"
+          }
+        ],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r03",
+      "title": "字幕补齐",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 30.04,
+        "transitions": [
+          5.708,
+          11.416,
+          17.124,
+          22.832
+        ],
+        "tail": {
+          "start": 28.54,
+          "end": 30.04
+        },
+        "subtitles": [
+          {
+            "start": 1.424,
+            "end": 4.084,
+            "text": "七十分钟的／云舒意境。"
+          },
+          {
+            "start": 4.164,
+            "end": 5.708,
+            "text": "得四位数吧？"
+          },
+          {
+            "start": 6.928,
+            "end": 8.492,
+            "text": "少猜一位。"
+          },
+          {
+            "start": 8.572,
+            "end": 11.416,
+            "text": "再给你两次机会。"
+          },
+          {
+            "start": 12.342,
+            "end": 14.441,
+            "text": "八开头的？"
+          },
+          {
+            "start": 14.607,
+            "end": 16.706,
+            "text": "五开头的？"
+          },
+          {
+            "start": 18.314,
+            "end": 20.607,
+            "text": "这款团购，／两百多。"
+          },
+          {
+            "start": 20.687,
+            "end": 22.714,
+            "text": "具体价看团购页。"
+          },
+          {
+            "start": 22.832,
+            "end": 24.792,
+            "text": "随时退的条／件也看清。"
+          },
+          {
+            "start": 24.872,
+            "end": 27.032,
+            "text": "光算账我就累了。"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 28.54,
+          "end": 30.04,
+          "text": "两百多，泡得舒服"
+        },
+        "bgm": false
+      }
+    },
+    {
+      "id": "r04",
+      "title": "BGM",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 30.04,
+        "transitions": [
+          5.708,
+          11.416,
+          17.124,
+          22.832
+        ],
+        "tail": {
+          "start": 28.54,
+          "end": 30.04
+        },
+        "subtitles": [
+          {
+            "start": 1.424,
+            "end": 4.084,
+            "text": "七十分钟的／云舒意境。"
+          },
+          {
+            "start": 4.164,
+            "end": 5.708,
+            "text": "得四位数吧？"
+          },
+          {
+            "start": 6.928,
+            "end": 8.492,
+            "text": "少猜一位。"
+          },
+          {
+            "start": 8.572,
+            "end": 11.416,
+            "text": "再给你两次机会。"
+          },
+          {
+            "start": 12.342,
+            "end": 14.441,
+            "text": "八开头的？"
+          },
+          {
+            "start": 14.607,
+            "end": 16.706,
+            "text": "五开头的？"
+          },
+          {
+            "start": 18.314,
+            "end": 20.607,
+            "text": "这款团购，／两百多。"
+          },
+          {
+            "start": 20.687,
+            "end": 22.714,
+            "text": "具体价看团购页。"
+          },
+          {
+            "start": 22.832,
+            "end": 24.792,
+            "text": "随时退的条／件也看清。"
+          },
+          {
+            "start": 24.872,
+            "end": 27.032,
+            "text": "光算账我就累了。"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 28.54,
+          "end": 30.04,
+          "text": "两百多，泡得舒服"
+        },
+        "bgm": true
+      }
+    }
+  ]
+}

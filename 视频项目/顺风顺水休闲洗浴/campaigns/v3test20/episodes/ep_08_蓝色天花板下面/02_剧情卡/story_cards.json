@@ -1,0 +1,179 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_08 蓝色天花板下面",
+  "grid": 4,
+  "seed_base": 20262800,
+  "narrative_template": "ip_series",
+  "speedup": {
+    "factor": 1.421053,
+    "tool": "pipeline/local_speedup.py",
+    "method": "setpts=PTS/1.421053 + atempo=1.421053 (pitch-preserving) + scale to 720x1280"
+  },
+  "style": "Live-action vertical 9:16 footage, realistic proportions, natural skin and fabric textures, restrained contrast and practical indoor lighting. Keep the original room geometry and materials.",
+  "negative": "no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers",
+  "characters": [
+    {
+      "id": "alien_guest",
+      "name": "阿星（外星来客）",
+      "name_en": "A-Xing, the alien visitor",
+      "lock": "A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the regular guest"
+    },
+    {
+      "id": "regular_guest",
+      "name": "老周（懂行老客）",
+      "name_en": "Lao Zhou, the seasoned regular",
+      "lock": "Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the alien visitor"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_01",
+      "name": "更衣柜/洗漱区",
+      "lock": "A bank of closed wooden lockers beneath a cool blue ceiling strip, with warm recessed light at floor level.",
+      "ref_photo": "photo_08_photo_08_20261213-182432.jpg"
+    },
+    {
+      "id": "scene_02",
+      "name": "更衣柜/洗漱区",
+      "lock": "A bank of closed wooden lockers beneath a cool blue ceiling strip, with warm recessed light at floor level.",
+      "ref_photo": "photo_08_photo_08_20261213-182432.jpg"
+    },
+    {
+      "id": "scene_03",
+      "name": "更衣柜/洗漱区",
+      "lock": "A bank of closed wooden lockers beneath a cool blue ceiling strip, with warm recessed light at floor level.",
+      "ref_photo": "photo_08_photo_08_20261213-182432.jpg"
+    },
+    {
+      "id": "scene_04",
+      "name": "大浴池区",
+      "lock": "A blue mosaic indoor pool with a broad grey granite rim, a dry stone walkway and round lights reflected on the water.",
+      "ref_photo": "photo_02_photo_02_20261213-182411.jpg"
+    }
+  ],
+  "beats": [
+    {
+      "cell": 1,
+      "shot": "shot_01",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_08_photo_08_20261213-182432.jpg",
+      "ref_crop": {
+        "x": 0.01,
+        "y": 0.27,
+        "w": 0.39,
+        "h": 0.32
+      },
+      "denoise": 0.65,
+      "scene": "scene_01",
+      "characters": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "left of center, standing in front of the locker doors, a young Chinese man with short black hair, warm natural skin, two short silver antennae and a closed light grey cotton bathrobe"
+      },
+      "shot_type": "close profile",
+      "composition": "A-Xing leans one ear toward the closed wooden door, with the blue ceiling above",
+      "action": "A-Xing leans one ear toward the closed wooden door, with the blue ceiling above. He studies the vertical seam at frame right",
+      "dialogue": "这柜子通哪儿？ / 能传送到浴池吗？",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. A-Xing: left of center, standing in front of the locker doors, a young Chinese man with short black hair, warm natural skin, two short silver antennae and a closed light grey cotton bathrobe."
+    },
+    {
+      "cell": 2,
+      "shot": "shot_02",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_08_photo_08_20261213-182432.jpg",
+      "ref_crop": {
+        "x": 0.55,
+        "y": 0.28,
+        "w": 0.44,
+        "h": 0.33
+      },
+      "denoise": 0.65,
+      "scene": "scene_02",
+      "characters": [
+        "regular_guest"
+      ],
+      "cast_positions": {
+        "regular_guest": "right of center, standing in front of the locker doors, a middle-aged Chinese man with a neat dark hairline and a closed light grey cotton bathrobe"
+      },
+      "shot_type": "medium shot",
+      "composition": "Lao Zhou stands beside a row of wooden lockers with arms relaxed",
+      "action": "Lao Zhou stands beside a row of wooden lockers with arms relaxed. He glances left then down at the counter",
+      "dialogue": "只通你的衣服。 / 洗漱台在这边。",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. Lao Zhou: right of center, standing in front of the locker doors, a middle-aged Chinese man with a neat dark hairline and a closed light grey cotton bathrobe."
+    },
+    {
+      "cell": 3,
+      "shot": "shot_03",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_08_photo_08_20261213-182432.jpg",
+      "denoise": 0.65,
+      "scene": "scene_03",
+      "characters": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "left of center, standing in front of the locker doors, a young Chinese man with short black hair, warm natural skin, two short silver antennae and a closed light grey cotton bathrobe",
+        "regular_guest": "right of center, standing in front of the locker doors, a middle-aged Chinese man with a neat dark hairline and a closed light grey cotton bathrobe"
+      },
+      "shot_type": "medium two-shot",
+      "composition": "The guests stand apart behind a long pale wash counter under the blue ceiling",
+      "action": "The guests stand apart behind a long pale wash counter under the blue ceiling. A-Xing looks right and Lao Zhou looks toward him",
+      "dialogue": "那券放过期了呢？ / 过期不怕，先看券上规则。",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. A-Xing: left of center, standing in front of the locker doors, a young Chinese man with short black hair, warm natural skin, two short silver antennae and a closed light grey cotton bathrobe. Lao Zhou: right of center, standing in front of the locker doors, a middle-aged Chinese man with a neat dark hairline and a closed light grey cotton bathrobe."
+    },
+    {
+      "cell": 4,
+      "shot": "shot_04",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_02_photo_02_20261213-182411.jpg",
+      "denoise": 0.65,
+      "scene": "scene_04",
+      "characters": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "left of center, on the dry walkway beside the granite rim, a young Chinese man with short black hair, warm natural skin, two short silver antennae and a closed light grey cotton bathrobe"
+      },
+      "shot_type": "medium close-up",
+      "composition": "A-Xing stands on dry stone above a band of blue water",
+      "action": "A-Xing stands on dry stone above a band of blue water. His eyes drop to his feet then lift to the right",
+      "dialogue": "还真到浴池了。 / 原来得自己走！",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. A-Xing: left of center, on the dry walkway beside the granite rim, a young Chinese man with short black hair, warm natural skin, two short silver antennae and a closed light grey cotton bathrobe."
+    }
+  ],
+  "cast_review": [
+    {
+      "id": "alien_guest",
+      "name": "阿星（外星来客）",
+      "name_en": "A-Xing, the alien visitor",
+      "lock": "A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the regular guest",
+      "voice_en": "clear bright curious young male Mandarin voice with a slightly formal clipped comic cadence",
+      "references": {}
+    },
+    {
+      "id": "regular_guest",
+      "name": "老周（懂行老客）",
+      "name_en": "Lao Zhou, the seasoned regular",
+      "lock": "Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the alien visitor",
+      "voice_en": "warm low steady middle-aged male Mandarin voice, dry and matter-of-fact",
+      "references": {}
+    }
+  ],
+  "compiled_from": {
+    "episode_sha": "eeefeb39f40e3c79b3e23f832313d783b92b99fc61089eb58ba778ab91a79afd",
+    "cast_sha": "ca85c643d83af2323bf41a8540be2d8e7bdbbda7b89545145787aabd774b393a",
+    "store_sha": "2083094dff0e7dffd1e2d562c07c4b176aca958a180a32a39126afcbedaae25b",
+    "compiler": "campaign.py/v3-p0",
+    "rules": "2026-12-21",
+    "content_sha": "31631d21767d7689af671934094a6489a7811e682d3f75d84453cd40d2bc7aab"
+  }
+}

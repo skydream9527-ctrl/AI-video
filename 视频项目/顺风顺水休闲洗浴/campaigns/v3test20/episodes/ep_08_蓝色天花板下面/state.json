@@ -1,0 +1,140 @@
+{
+  "schema": "ai-video-state/v1",
+  "episode_id": "ep_08_蓝色天花板下面",
+  "shots": {
+    "shot_01": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262801,
+            "input_sha": "bfb1a7a8f85af93a158a94897faf22c16fcfb7d29c7cf891b64debca8433de54",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261226_233455_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-26T23:37:54",
+            "generation_key": "722a2ac726119deca5dcb7a1c0e58aa7083cdd3968a09b792bee0940faa6acf4"
+          }
+        ],
+        "generation_key": "722a2ac726119deca5dcb7a1c0e58aa7083cdd3968a09b792bee0940faa6acf4",
+        "selected_seed": 20262801,
+        "clip_sha": "a4e3e7308786f5e569bbeaa0f25c89c595f6a2ab094e32d8e58295104f5e7a51"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.421053,
+        "src_sha": "a4e3e7308786f5e569bbeaa0f25c89c595f6a2ab094e32d8e58295104f5e7a51",
+        "dst": "fast_01.mp4",
+        "asr": "pass",
+        "dst_sha": "61e88aad8d27ce71c8bf177d77d07fb06b05f76b1328c0edee1d263cd68e6878",
+        "at": "2026-12-26T23:46:37"
+      }
+    },
+    "shot_02": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262802,
+            "input_sha": "0d974a3c39c1d17a8bdc39255450a5c4193ed2139ae8941ad375b763bbbdb3aa",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261226_233455_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-26T23:40:37",
+            "generation_key": "d54100605a782290d243273c882cee65e4b44e85c8274b0dda8f1feb8697f5d2"
+          }
+        ],
+        "generation_key": "d54100605a782290d243273c882cee65e4b44e85c8274b0dda8f1feb8697f5d2",
+        "selected_seed": 20262802,
+        "clip_sha": "8e1f4574f8c9a23da2fd812e72d76e696a2750876134df5fb2304f96af559498"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.421053,
+        "src_sha": "8e1f4574f8c9a23da2fd812e72d76e696a2750876134df5fb2304f96af559498",
+        "dst": "fast_02.mp4",
+        "asr": "pass",
+        "dst_sha": "f10e761dea6a93d0285d1b53679bd8e8daca0260cb50efaf66dcfb48f65050be",
+        "at": "2026-12-26T23:46:40"
+      }
+    },
+    "shot_03": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262803,
+            "input_sha": "899d99192d0e1e0599c0c1ca25694e302547f1588503585d5e6cb423a4128307",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261226_233455_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-26T23:43:50",
+            "generation_key": "ac23a8c93b9baaaf64c623ac6ab52ba9dbda659cee393c56f5ede7611e62b425"
+          }
+        ],
+        "generation_key": "ac23a8c93b9baaaf64c623ac6ab52ba9dbda659cee393c56f5ede7611e62b425",
+        "selected_seed": 20262803,
+        "clip_sha": "a9a072fdf423b2878fba5ae14a39221af8b27d3a29b2b2d36c5a7f486db7a54e"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.421053,
+        "src_sha": "a9a072fdf423b2878fba5ae14a39221af8b27d3a29b2b2d36c5a7f486db7a54e",
+        "dst": "fast_03.mp4",
+        "asr": "pass",
+        "dst_sha": "28581ca9a0ee76e2899ce731599f6859af2c206f689c57869092cf91c9a51d7f",
+        "at": "2026-12-26T23:46:43"
+      }
+    },
+    "shot_04": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262804,
+            "input_sha": "887d6d45f0cceb63d0cd4ea3464e194667ef42fb9ca3f3aa247e05c9ec2c87a0",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261226_233455_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-26T23:46:33",
+            "generation_key": "eb79a2b97b62afe999ad1c671c8abdc04b95a4b783461fabc1a697922da4455c"
+          }
+        ],
+        "generation_key": "eb79a2b97b62afe999ad1c671c8abdc04b95a4b783461fabc1a697922da4455c",
+        "selected_seed": 20262804,
+        "clip_sha": "475cb8c628e8659b3dad073b8c6323b8d56cf2baa563496b12e9874eaaff8b35"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.421053,
+        "src_sha": "475cb8c628e8659b3dad073b8c6323b8d56cf2baa563496b12e9874eaaff8b35",
+        "dst": "fast_04.mp4",
+        "asr": "pass",
+        "dst_sha": "016d760b4994759423e0306974df82d838242645eadc6131b54239c9ac50b4f8",
+        "at": "2026-12-27T00:35:18",
+        "subtitle_mask": {
+          "x": 0.14,
+          "y": 0.7177,
+          "w": 0.72,
+          "h": 0.0479,
+          "spans": [
+            [
+              1.405,
+              3.47
+            ],
+            [
+              4.905,
+              6.97
+            ]
+          ],
+          "clip_sha": "475cb8c628e8659b3dad073b8c6323b8d56cf2baa563496b12e9874eaaff8b35"
+        }
+      }
+    }
+  },
+  "updated_at": "2026-12-27T00:35:18"
+}

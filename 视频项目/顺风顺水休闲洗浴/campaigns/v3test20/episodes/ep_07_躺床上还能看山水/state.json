@@ -1,0 +1,140 @@
+{
+  "schema": "ai-video-state/v1",
+  "episode_id": "ep_07_躺床上还能看山水",
+  "shots": {
+    "shot_01": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262701,
+            "input_sha": "0013f434d15c608e65ff788114c62612f98479d829fbf9b28d96a6095900f176",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261226_232150_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-26T23:25:51",
+            "generation_key": "87e691f72a91df0ae93306b6ec52119229e69409ebe22b2b1ad639f4adc0e368"
+          }
+        ],
+        "generation_key": "87e691f72a91df0ae93306b6ec52119229e69409ebe22b2b1ad639f4adc0e368",
+        "selected_seed": 20262701,
+        "clip_sha": "5c6ae14a801c27b0dfb86428a15d01b2c6f3198fd1ad4c5a02711b0ee6515b45"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.265625,
+        "src_sha": "5c6ae14a801c27b0dfb86428a15d01b2c6f3198fd1ad4c5a02711b0ee6515b45",
+        "dst": "fast_01.mp4",
+        "asr": "pass",
+        "dst_sha": "24f88534d508be1e4325ed4a1298c79fe22ce6e80ffcc5b91cb8039ada53399e",
+        "at": "2026-12-26T23:34:46"
+      }
+    },
+    "shot_02": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262702,
+            "input_sha": "d48fec6ea77744828aa65e59b8f1cb32afb04e944b37e73d5056cb2fca705edb",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261226_232150_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-26T23:29:34",
+            "generation_key": "88221d21f1b95af3f977371045957ad8ef8b6fbe2621e673304cc2ed2cfc6bb3"
+          }
+        ],
+        "generation_key": "88221d21f1b95af3f977371045957ad8ef8b6fbe2621e673304cc2ed2cfc6bb3",
+        "selected_seed": 20262702,
+        "clip_sha": "438e08b6750e2046a10618e4c0128b32ac737ea5d10dc6b911724a7a1acfe9bf"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.265625,
+        "src_sha": "438e08b6750e2046a10618e4c0128b32ac737ea5d10dc6b911724a7a1acfe9bf",
+        "dst": "fast_02.mp4",
+        "asr": "pass",
+        "dst_sha": "660df29b07d4d256bc8b9c92f0cb1e6e5d3ad8893a1fb1a02bd9e49529a01aff",
+        "at": "2026-12-27T00:35:13",
+        "subtitle_mask": {
+          "x": 0.14,
+          "y": 0.7354,
+          "w": 0.72,
+          "h": 0.0521,
+          "spans": [
+            [
+              1.28,
+              4.22
+            ],
+            [
+              6.03,
+              8.345
+            ]
+          ],
+          "clip_sha": "438e08b6750e2046a10618e4c0128b32ac737ea5d10dc6b911724a7a1acfe9bf"
+        }
+      }
+    },
+    "shot_03": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262703,
+            "input_sha": "c6e315781daf54fdc90afc4682368adb53b01313c884c4f09d64d8bf4616ced5",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261226_232150_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-26T23:32:00",
+            "generation_key": "106d0175f634b19b614da23d68f915cd5b56ad71908e026e1d8aef78e4b48ebd"
+          }
+        ],
+        "generation_key": "106d0175f634b19b614da23d68f915cd5b56ad71908e026e1d8aef78e4b48ebd",
+        "selected_seed": 20262703,
+        "clip_sha": "76295495f8cb1e19a158c093024e06ca1016ea3dd2c5e11f1ca0630e9d479443"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.265625,
+        "src_sha": "76295495f8cb1e19a158c093024e06ca1016ea3dd2c5e11f1ca0630e9d479443",
+        "dst": "fast_03.mp4",
+        "asr": "pass",
+        "dst_sha": "58db8aabbf0522608ae7b0183eff80bf44b8c000f987d18a8741ea5b857f568d",
+        "at": "2026-12-26T23:34:51"
+      }
+    },
+    "shot_04": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262704,
+            "input_sha": "92bef88600c0713ce4953e39317b276fc3e787530fa9651d9a60c3f5b9b1fb2d",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261226_232150_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-26T23:34:43",
+            "generation_key": "9804225ff66643415e6c49d43d7c11089011815ce4e58f5ab5d8de29342cbdac"
+          }
+        ],
+        "generation_key": "9804225ff66643415e6c49d43d7c11089011815ce4e58f5ab5d8de29342cbdac",
+        "selected_seed": 20262704,
+        "clip_sha": "5d8bba67b5ba6ac61c2ec901ad4b06279f7c9b009e25dcad4b8070d4dbf270ff"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.265625,
+        "src_sha": "5d8bba67b5ba6ac61c2ec901ad4b06279f7c9b009e25dcad4b8070d4dbf270ff",
+        "dst": "fast_04.mp4",
+        "asr": "pass",
+        "dst_sha": "d1a206b86ed465bb8139bccf7280024ffc01d3dda88186e78f0ba011ff3a67ef",
+        "at": "2026-12-26T23:34:54"
+      }
+    }
+  },
+  "updated_at": "2026-12-27T00:35:13"
+}

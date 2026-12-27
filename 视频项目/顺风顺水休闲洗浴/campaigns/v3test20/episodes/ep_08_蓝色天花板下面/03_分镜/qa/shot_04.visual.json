@@ -1,0 +1,28 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_04",
+  "generation_key": "eb79a2b97b62afe999ad1c671c8abdc04b95a4b783461fabc1a697922da4455c",
+  "clip_sha": "475cb8c628e8659b3dad073b8c6323b8d56cf2baa563496b12e9874eaaff8b35",
+  "fast_sha": "016d760b4994759423e0306974df82d838242645eadc6131b54239c9ac50b4f8",
+  "factor": 1.421053,
+  "subtitle_mask": {
+    "x": 0.14,
+    "y": 0.7177,
+    "w": 0.72,
+    "h": 0.0479,
+    "spans": [
+      [
+        1.405,
+        3.47
+      ],
+      [
+        4.905,
+        6.97
+      ]
+    ],
+    "clip_sha": "475cb8c628e8659b3dad073b8c6323b8d56cf2baa563496b12e9874eaaff8b35"
+  },
+  "verdict": "pass",
+  "note": "实际看 pipeline/_work/review_20261226/ep_08_fast_review.jpg（1fps 逐镜看帧拼图） 中 shot_04 的 1fps 全片段帧，并比对 03_分镜/qa QA 拼图与原速/变速听写：阿星立于蓝马赛克池沿干区，单人、触角归位、无顶部多余人物下半身；原片 688-733px 曾有 H3 字幕「还真到浴池了/原来得自己走」，按 1.405-3.47s、4.905-6.97s 掩膜后变速片无字幕残留，池沿有轻微插值带。",
+  "at": "2026-12-27T00:37:10"
+}

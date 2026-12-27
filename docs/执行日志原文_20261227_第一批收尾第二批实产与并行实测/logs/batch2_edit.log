@@ -1,0 +1,311 @@
+[edit_plan] 成片约 34.00s，6 条字幕，4 轮（r01画面骨架 → r02字号校准 → r03字幕补齐 → r04BGM）-> E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_07_躺床上还能看山水\06_剪映工程\rounds
+[edit_plan] 成片约 30.00s，8 条字幕，4 轮（r01画面骨架 → r02字号校准 → r03字幕补齐 → r04BGM）-> E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_08_蓝色天花板下面\06_剪映工程\rounds
+[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 34.00s，计划 34.00s（差 +0.00s）
+[verify] WARN cut@8.00s        UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 116.8, 'min_near_cut': 105.1, 'ydif_peak': 9.7, 'elevated_frames': 11}
+[verify] OK   cut@16.00s       OK  {'baseline_luma': 110.9, 'min_near_cut': 102.9, 'ydif_peak': 12.9, 'elevated_frames': 14}
+[verify] OK   cut@24.00s       OK  {'baseline_luma': 103.6, 'min_near_cut': 91.2, 'ydif_peak': 11.6, 'elevated_frames': 8}
+[verify] OK   tail             OK {'median_luma': 91.3, 'min': 91.3, 'max': 91.3}
+[verify] OK   企划时长             导出片长 34 秒，企划 34 秒，偏差 +0 秒，参考范围 25～45 秒
+[verify] OK   sub01@1.99s      OK 字色像素=7707 行结构=[(944, 1010, 66)] 期望「老周，山在哪儿？」 条带图 strip_01_t001.99.jpg
+[verify] OK   sub02@4.73s      OK 字色像素=10051 行结构=[(898, 962, 64), (991, 1056, 65)] 期望「我看见上／山的路了。」 条带图 strip_02_t004.73.jpg
+[verify] OK   sub03@10.36s     OK 字色像素=10797 行结构=[(897, 963, 66), (990, 1056, 66)] 期望「那是前台／的山水画。」 条带图 strip_03_t010.36.jpg
+[verify] OK   sub04@13.60s     OK 字色像素=9513 行结构=[(943, 1010, 67)] 期望「先带你去歇歇脚。」 条带图 strip_04_t013.60.jpg
+[verify] OK   sub05@25.09s     OK 字色像素=4635 行结构=[(945, 1009, 64)] 期望「还上山吗？」 条带图 strip_05_t025.09.jpg
+[verify] OK   sub06@27.83s     OK 字色像素=8897 行结构=[(943, 1010, 67)] 期望「今天就到山脚吧。」 条带图 strip_06_t027.83.jpg
+[verify] OK   tail_sub07@33.00s OK 字色像素=7981 行结构=[(994, 1061, 67)] 期望「休息大厅山水墙」 条带图 strip_07_t033.00.jpg
+[verify] OK   peak             峰值 -2.9dB（上限 -1.5dB）
+[verify] OK   bgm              尾卡区间平均音量 -44.2dB，源音乐目标 -44.0±2.0dB；是否好听需人工听
+[verify] final 结论 PASS -> E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_07_躺床上还能看山水\06_剪映工程\render\final_verify.md
+[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 30.00s，计划 30.00s（差 +0.00s）
+[verify] OK   cut@7.12s        OK  {'baseline_luma': 124.6, 'min_near_cut': 104.4, 'ydif_peak': 22.5, 'elevated_frames': 2}
+[verify] OK   cut@14.25s       OK  {'baseline_luma': 124.0, 'min_near_cut': 107.6, 'ydif_peak': 22.6, 'elevated_frames': 2}
+[verify] OK   cut@21.38s       OK  {'baseline_luma': 126.7, 'min_near_cut': 114.4, 'ydif_peak': 19.9, 'elevated_frames': 2}
+[verify] OK   tail             OK {'median_luma': 91.6, 'min': 91.6, 'max': 91.6}
+[verify] OK   企划时长             导出片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒
+[verify] OK   sub01@2.42s      OK 字色像素=8693 行结构=[(941, 1013, 72)] 期望「这柜子通哪儿？」 条带图 strip_01_t002.42.jpg
+[verify] OK   sub02@5.16s      OK 字色像素=10874 行结构=[(940, 1014, 74)] 期望「能传送到浴池吗？」 条带图 strip_02_t005.16.jpg
+[verify] OK   sub03@11.23s     OK 字色像素=9039 行结构=[(940, 1014, 74)] 期望「只通你的衣服。」 条带图 strip_03_t011.23.jpg
+[verify] OK   sub04@13.24s     OK 字色像素=8489 行结构=[(940, 1014, 74)] 期望「洗漱台在这边。」 条带图 strip_04_t013.24.jpg
+[verify] OK   sub05@15.91s     OK 字色像素=10650 行结构=[(940, 1014, 74)] 期望「那券放过期了呢？」 条带图 strip_05_t015.91.jpg
+[verify] OK   sub06@19.15s     OK 字色像素=14306 行结构=[(888, 962, 74), (993, 1066, 73)] 期望「过期不怕，／先看券上规则。」 条带图 strip_06_t019.15.jpg
+[verify] OK   sub07@23.13s     OK 字色像素=8443 行结构=[(942, 1013, 71)] 期望「还真到浴池了。」 条带图 strip_07_t023.13.jpg
+[verify] OK   sub08@25.38s     OK 字色像素=8732 行结构=[(941, 1014, 73)] 期望「原来得自己走！」 条带图 strip_08_t025.38.jpg
+[verify] OK   tail_sub09@29.25s OK 字色像素=10136 行结构=[(991, 1065, 74)] 期望「更衣柜与洗漱区」 条带图 strip_09_t029.25.jpg
+[verify] OK   peak             峰值 -2.9dB（上限 -1.5dB）
+[verify] OK   bgm              尾卡区间平均音量 -44.5dB，源音乐目标 -44.0±2.0dB；是否好听需人工听
+[verify] final 结论 PASS -> E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_08_蓝色天花板下面\06_剪映工程\render\final_verify.md
+[edit_plan] 成片约 30.04s，10 条字幕，4 轮（r01画面骨架 → r02字号校准 → r03字幕补齐 → r04BGM）-> E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_09_两百多，泡得舒服\06_剪映工程\rounds
+[edit_plan] 成片约 29.97s，8 条字幕，4 轮（r01画面骨架 → r02字号校准 → r03字幕补齐 → r04BGM）-> E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\06_剪映工程\rounds
+[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 29.96s，计划 29.97s（差 -0.01s）
+[verify] WARN cut@7.04s        UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 109.0, 'min_near_cut': 107.4, 'ydif_peak': 6.0, 'elevated_frames': 5}
+[verify] OK   cut@14.08s       OK  {'baseline_luma': 111.6, 'min_near_cut': 107.9, 'ydif_peak': 14.5, 'elevated_frames': 3}
+[verify] WARN cut@21.13s       UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 106.5, 'min_near_cut': 103.2, 'ydif_peak': 5.2, 'elevated_frames': 3}
+[verify] OK   tail             OK {'median_luma': 90.9, 'min': 90.9, 'max': 90.9}
+[verify] OK   企划时长             导出片长 29.958 秒，企划 30 秒，偏差 -0.042 秒，参考范围 25～45 秒
+[verify] OK   sub01@2.68s      OK 字色像素=9865 行结构=[(889, 961, 72), (994, 1066, 72)] 期望「买之前我／先问一句。」 条带图 strip_01_t002.68.jpg
+[verify] OK   sub02@5.69s      OK 字色像素=12373 行结构=[(891, 961, 70), (994, 1065, 71)] 期望「随时退，／是这么退吗？」 条带图 strip_02_t005.69.jpg
+[verify] OK   sub03@9.95s      OK 字色像素=11416 行结构=[(888, 961, 73), (992, 1065, 73)] 期望「人站好，／说的是退券。」 条带图 strip_03_t009.95.jpg
+[verify] OK   sub04@12.69s     OK 字色像素=11686 行结构=[(890, 962, 72), (995, 1065, 70)] 期望「先看团购／页怎么写。」 条带图 strip_04_t012.69.jpg
+[verify] OK   sub05@15.80s     OK 字色像素=9089 行结构=[(943, 1013, 70)] 期望「那我忘了用呢？」 条带图 strip_05_t015.80.jpg
+[verify] OK   sub06@19.17s     OK 字色像素=13291 行结构=[(888, 962, 74), (992, 1066, 74)] 期望「过期不怕，／也得看条件。」 条带图 strip_06_t019.17.jpg
+[verify] OK   sub07@22.55s     OK 字色像素=13817 行结构=[(891, 961, 70), (993, 1066, 73)] 期望「随时退，／规则看明白了。」 条带图 strip_07_t022.55.jpg
+[verify] OK   sub08@24.59s     OK 字色像素=9802 行结构=[(940, 1014, 74)] 期望「这回能往前走了。」 条带图 strip_08_t024.59.jpg
+[verify] OK   tail_sub09@29.07s OK 字色像素=4871 行结构=[(994, 1064, 70)] 期望「随时退」 条带图 strip_09_t029.07.jpg
+[verify] OK   peak             峰值 -2.7dB（上限 -1.5dB）
+[verify] OK   bgm              尾卡区间平均音量 -44.4dB，源音乐目标 -44.0±2.0dB；是否好听需人工听
+[verify] final 结论 PASS -> E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\06_剪映工程\render\final_verify.md
+[verify] OK   spec             720x1280 24.0fps 音轨=有
+[verify] OK   duration         实测 30.04s，计划 30.04s（差 +0.00s）
+[verify] OK   cut@5.71s        OK  {'baseline_luma': 110.0, 'min_near_cut': 106.2, 'ydif_peak': 28.6, 'elevated_frames': 2}
+[verify] OK   cut@11.42s       OK  {'baseline_luma': 115.3, 'min_near_cut': 105.9, 'ydif_peak': 21.2, 'elevated_frames': 2}
+[verify] OK   cut@17.12s       OK  {'baseline_luma': 114.9, 'min_near_cut': 113.8, 'ydif_peak': 14.4, 'elevated_frames': 2}
+[verify] OK   cut@22.83s       OK  {'baseline_luma': 124.7, 'min_near_cut': 106.1, 'ydif_peak': 23.8, 'elevated_frames': 8}
+[verify] OK   tail             OK {'median_luma': 91.9, 'min': 91.9, 'max': 91.9}
+[verify] OK   企划时长             导出片长 30.042 秒，企划 30 秒，偏差 +0.042 秒，参考范围 25～45 秒
+[verify] OK   sub01@2.75s      OK 字色像素=12024 行结构=[(888, 961, 73), (992, 1017, 25), (1020, 1065, 45)] 期望「七十分钟的／云舒意境。」 条带图 strip_01_t002.75.jpg
+[verify] OK   sub02@4.94s      OK 字色像素=8200 行结构=[(940, 1014, 74)] 期望「得四位数吧？」 条带图 strip_02_t004.94.jpg
+[verify] OK   sub03@7.71s      OK 字色像素=4529 行结构=[(940, 1013, 73)] 期望「少猜一位。」 条带图 strip_03_t007.71.jpg
+[verify] OK   sub04@9.99s      OK 字色像素=9832 行结构=[(940, 1014, 74)] 期望「再给你两次机会。」 条带图 strip_04_t009.99.jpg
+[verify] OK   sub05@13.39s     OK 字色像素=5154 行结构=[(942, 1013, 71)] 期望「八开头的？」 条带图 strip_05_t013.39.jpg
+[verify] OK   sub06@15.66s     OK 字色像素=5627 行结构=[(942, 1013, 71)] 期望「五开头的？」 条带图 strip_06_t015.66.jpg
+[verify] OK   sub07@19.46s     OK 字色像素=11095 行结构=[(888, 961, 73), (995, 1066, 71)] 期望「这款团购，／两百多。」 条带图 strip_07_t019.46.jpg
+[verify] OK   sub08@21.70s     OK 字色像素=10924 行结构=[(940, 1014, 74)] 期望「具体价看团购页。」 条带图 strip_08_t021.70.jpg
+[verify] OK   sub09@23.81s     OK 字色像素=14316 行结构=[(888, 961, 73), (993, 1066, 73)] 期望「随时退的条／件也看清。」 条带图 strip_09_t023.81.jpg
+[verify] OK   sub10@25.95s     OK 字色像素=10403 行结构=[(939, 1014, 75)] 期望「光算账我就累了。」 条带图 strip_10_t025.95.jpg
+[verify] OK   tail_sub11@29.29s OK 字色像素=11282 行结构=[(991, 1065, 74)] 期望「两百多，泡得舒服」 条带图 strip_11_t029.29.jpg
+[verify] OK   peak             峰值 -2.8dB（上限 -1.5dB）
+[verify] OK   bgm              尾卡区间平均音量 -44.3dB，源音乐目标 -44.0±2.0dB；是否好听需人工听
+[verify] final 结论 PASS -> E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_09_两百多，泡得舒服\06_剪映工程\render\final_verify.md
+{
+  "episodes": {
+    "ep_07": {
+      "waiting": "review_delivery",
+      "renderer": "ffmpeg",
+      "duration": {
+        "stage": "导出",
+        "target_sec": 34,
+        "actual_sec": 34.0,
+        "delta_sec": 0.0,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "导出片长 34 秒，企划 34 秒，偏差 +0 秒，参考范围 25～45 秒",
+        "status": "ok"
+      },
+      "video": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_07_躺床上还能看山水\\06_剪映工程\\render\\final.mp4",
+      "report": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_07_躺床上还能看山水\\06_剪映工程\\render\\final_verify.md",
+      "warnings": [
+        {
+          "item": "cut@8.00s",
+          "verdict": "WARN",
+          "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 116.8, 'min_near_cut': 105.1, 'ydif_peak': 9.7, 'elevated_frames': 11}"
+        }
+      ],
+      "timeline_duration": {
+        "stage": "时间线",
+        "target_sec": 34,
+        "actual_sec": 34.0,
+        "delta_sec": 0.0,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "时间线片长 34 秒，企划 34 秒，偏差 +0 秒，参考范围 25～45 秒",
+        "status": "ok"
+      },
+      "estimated_duration": {
+        "stage": "预演",
+        "target_sec": 34,
+        "actual_sec": 34.0,
+        "delta_sec": 0.0,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "预演片长 34 秒，企划 34 秒，偏差 +0 秒，参考范围 25～45 秒",
+        "status": "ok"
+      }
+    },
+    "ep_08": {
+      "waiting": "review_delivery",
+      "renderer": "ffmpeg",
+      "duration": {
+        "stage": "导出",
+        "target_sec": 30,
+        "actual_sec": 30.0,
+        "delta_sec": 0.0,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "导出片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+        "status": "ok"
+      },
+      "video": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_08_蓝色天花板下面\\06_剪映工程\\render\\final.mp4",
+      "report": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_08_蓝色天花板下面\\06_剪映工程\\render\\final_verify.md",
+      "warnings": [],
+      "timeline_duration": {
+        "stage": "时间线",
+        "target_sec": 30,
+        "actual_sec": 30.0,
+        "delta_sec": 0.0,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "时间线片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+        "status": "ok"
+      },
+      "estimated_duration": {
+        "stage": "预演",
+        "target_sec": 30,
+        "actual_sec": 30.0,
+        "delta_sec": 0.0,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "预演片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+        "status": "ok"
+      }
+    },
+    "ep_09": {
+      "waiting": "review_delivery",
+      "renderer": "ffmpeg",
+      "duration": {
+        "stage": "导出",
+        "target_sec": 30,
+        "actual_sec": 30.042,
+        "delta_sec": 0.042,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "导出片长 30.042 秒，企划 30 秒，偏差 +0.042 秒，参考范围 25～45 秒",
+        "status": "ok"
+      },
+      "video": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_09_两百多，泡得舒服\\06_剪映工程\\render\\final.mp4",
+      "report": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_09_两百多，泡得舒服\\06_剪映工程\\render\\final_verify.md",
+      "warnings": [],
+      "timeline_duration": {
+        "stage": "时间线",
+        "target_sec": 30,
+        "actual_sec": 30.04,
+        "delta_sec": 0.04,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "时间线片长 30.04 秒，企划 30 秒，偏差 +0.04 秒，参考范围 25～45 秒",
+        "status": "ok"
+      },
+      "estimated_duration": {
+        "stage": "预演",
+        "target_sec": 30,
+        "actual_sec": 30.0,
+        "delta_sec": 0.0,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "预演片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+        "status": "ok"
+      }
+    },
+    "ep_10": {
+      "waiting": "review_delivery",
+      "renderer": "ffmpeg",
+      "duration": {
+        "stage": "导出",
+        "target_sec": 30,
+        "actual_sec": 29.958,
+        "delta_sec": -0.042,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "导出片长 29.958 秒，企划 30 秒，偏差 -0.042 秒，参考范围 25～45 秒",
+        "status": "ok"
+      },
+      "video": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_10_随时退，这三个字最管用\\06_剪映工程\\render\\final.mp4",
+      "report": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_10_随时退，这三个字最管用\\06_剪映工程\\render\\final_verify.md",
+      "warnings": [
+        {
+          "item": "cut@7.04s",
+          "verdict": "WARN",
+          "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 109.0, 'min_near_cut': 107.4, 'ydif_peak': 6.0, 'elevated_frames': 5}"
+        },
+        {
+          "item": "cut@21.13s",
+          "verdict": "WARN",
+          "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 106.5, 'min_near_cut': 103.2, 'ydif_peak': 5.2, 'elevated_frames': 3}"
+        }
+      ],
+      "timeline_duration": {
+        "stage": "时间线",
+        "target_sec": 30,
+        "actual_sec": 29.968,
+        "delta_sec": -0.032,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "时间线片长 29.968 秒，企划 30 秒，偏差 -0.032 秒，参考范围 25～45 秒",
+        "status": "ok"
+      },
+      "estimated_duration": {
+        "stage": "预演",
+        "target_sec": 30,
+        "actual_sec": 30.0,
+        "delta_sec": 0.0,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "预演片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+        "status": "ok"
+      }
+    }
+  },
+  "exit_code": 6
+}

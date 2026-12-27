@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_03",
+  "generation_key": "106d0175f634b19b614da23d68f915cd5b56ad71908e026e1d8aef78e4b48ebd",
+  "clip_sha": "76295495f8cb1e19a158c093024e06ca1016ea3dd2c5e11f1ca0630e9d479443",
+  "fast_sha": "58db8aabbf0522608ae7b0183eff80bf44b8c000f987d18a8741ea5b857f568d",
+  "factor": 1.265625,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "实际看 pipeline/_work/review_20261226/ep_07_fast_review.jpg（1fps 逐镜看帧拼图） 中 shot_03 的 1fps 全片段帧，并比对 03_分镜/qa QA 拼图与原速/变速听写：休息厅空镜：木格栅顶、绿帘、成排躺床与绿枕，8 帧为缓慢推近，无人物、无画内文字，与 ep_07 前台山水画另拍要求不冲突。",
+  "at": "2026-12-27T00:37:09"
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_05",
+  "generation_key": "313ab87215d26553216c2ccffaa413ae90f1c16655007d3c096ea87cae67444d",
+  "clip_sha": "a6ced889b0715632fffecaebfdec9647e1842b367f0c1dfc4adbfdaf55ffe581",
+  "fast_sha": "5f176821b82a4d5af6358e74f4e8a3ca41cf14257f8e703336de8ccc201fa91e",
+  "factor": 1.776316,
+  "subtitle_mask": {
+    "x": 0.14,
+    "y": 0.7042,
+    "w": 0.72,
+    "h": 0.0542,
+    "spans": [
+      [
+        0.405,
+        2.72
+      ],
+      [
+        5.03,
+        7.22
+      ]
+    ],
+    "clip_sha": "a6ced889b0715632fffecaebfdec9647e1842b367f0c1dfc4adbfdaf55ffe581"
+  },
+  "verdict": "pass",
+  "note": "实际看 pipeline/_work/review_20261226/ep_09_fast_review.jpg（1fps 逐镜看帧拼图） 中 shot_05 的 1fps 全片段帧，并比对 03_分镜/qa QA 拼图与原速/变速听写：两镜分立床尾两侧、扇形灯居中的双人镜头（补候选 2 已修正 3 人问题），6 帧人数与站位稳定；原片 676-728px H3 字幕按 0.405-2.72s、5.03-7.22s 掩膜后无残留，团购价仅表述为「两百多/具体价看团购页」。",
+  "at": "2026-12-27T00:37:11"
+}

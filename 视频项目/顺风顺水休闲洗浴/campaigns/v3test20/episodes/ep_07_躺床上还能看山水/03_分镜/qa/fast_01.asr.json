@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_07_躺床上还能看山水\\04_切片视频\\fast\\fast_01.mp4",
+  "clip_sha": "24f88534d508be1e4325ed4a1298c79fe22ce6e80ffcc5b91cb8039ada53399e",
+  "model": "small",
+  "segments": [
+    {
+      "start": 1.04,
+      "end": 6.04,
+      "text": "老周,山在哪儿?我看见上山的路了!"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "老周，山在哪儿？",
+    "我看见上山的路了。"
+  ],
+  "matches": [
+    {
+      "line": "老周，山在哪儿？",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 1.04,
+      "end": 3.183
+    },
+    {
+      "line": "我看见上山的路了。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 3.183,
+      "end": 6.04
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 8.0
+}

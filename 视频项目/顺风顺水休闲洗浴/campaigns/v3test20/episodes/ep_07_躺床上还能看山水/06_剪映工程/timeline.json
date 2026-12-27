@@ -1,0 +1,189 @@
+{
+  "schema": "ai-video-timeline/v2",
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24
+  },
+  "duration": 34.0,
+  "assets": {
+    "fast_01.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_07_躺床上还能看山水\\04_切片视频\\fast\\fast_01.mp4",
+      "sha256": "24f88534d508be1e4325ed4a1298c79fe22ce6e80ffcc5b91cb8039ada53399e"
+    },
+    "fast_02.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_07_躺床上还能看山水\\04_切片视频\\fast\\fast_02.mp4",
+      "sha256": "660df29b07d4d256bc8b9c92f0cb1e6e5d3ad8893a1fb1a02bd9e49529a01aff"
+    },
+    "fast_03.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_07_躺床上还能看山水\\04_切片视频\\fast\\fast_03.mp4",
+      "sha256": "58db8aabbf0522608ae7b0183eff80bf44b8c000f987d18a8741ea5b857f568d"
+    },
+    "fast_04.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_07_躺床上还能看山水\\04_切片视频\\fast\\fast_04.mp4",
+      "sha256": "d1a206b86ed465bb8139bccf7280024ffc01d3dda88186e78f0ba011ff3a67ef"
+    },
+    "门头尾卡_720x1280.jpg": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\门头尾卡_720x1280.jpg",
+      "sha256": "45daa52dcea718c8c492b00d531630e9d5a3a957a41b4566928087fe45110d95"
+    },
+    "BGM_剪映素材库_轻柔纯音乐.mp3": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\BGM_剪映素材库_轻柔纯音乐.mp3",
+      "sha256": "beab77e2ddd8bec4d771167f2bfdb2167ca976be099f81c994f699c15a1882e8"
+    }
+  },
+  "video_tracks": [
+    {
+      "file": "门头尾卡_720x1280.jpg",
+      "start": 0.0,
+      "end": 0.8,
+      "duration": 0.8,
+      "mode": "overlay",
+      "type": "still"
+    },
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 8.0,
+      "duration": 8.0,
+      "type": "video"
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 8.0,
+      "end": 16.0,
+      "duration": 8.0,
+      "type": "video"
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 16.0,
+      "end": 24.0,
+      "duration": 8.0,
+      "type": "video"
+    },
+    {
+      "id": "shot_04",
+      "file": "fast_04.mp4",
+      "start": 24.0,
+      "end": 32.0,
+      "duration": 8.0,
+      "type": "video"
+    },
+    {
+      "file": "门头尾卡_720x1280.jpg",
+      "start": 32.0,
+      "end": 34.0,
+      "dissolve": 0.3,
+      "subtitle": [
+        "休息大厅山水墙"
+      ],
+      "type": "still"
+    }
+  ],
+  "audio_tracks": [
+    {
+      "type": "original",
+      "gain_db": 0
+    },
+    {
+      "type": "music",
+      "start": 0,
+      "end": 34.0,
+      "volume_db": -24,
+      "fade_out": 0.4,
+      "file": "BGM_剪映素材库_轻柔纯音乐.mp3"
+    }
+  ],
+  "transitions": [
+    {
+      "time": 8.0,
+      "duration": 0.18
+    },
+    {
+      "time": 16.0,
+      "duration": 0.18
+    },
+    {
+      "time": 24.0,
+      "duration": 0.18
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 0.84,
+      "end": 3.143,
+      "lines": [
+        "老周，山在哪儿？"
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "start": 3.223,
+      "end": 6.24,
+      "lines": [
+        "我看见上",
+        "山的路了。"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 8.78,
+      "end": 11.94,
+      "lines": [
+        "那是前台",
+        "的山水画。"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 12.02,
+      "end": 15.18,
+      "lines": [
+        "先带你去歇歇脚。"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 24.01,
+      "end": 26.17,
+      "lines": [
+        "还上山吗？"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 26.25,
+      "end": 29.41,
+      "lines": [
+        "今天就到山脚吧。"
+      ]
+    },
+    {
+      "lines": [
+        "休息大厅山水墙"
+      ],
+      "start": 32.0,
+      "end": 34.0,
+      "tail": true
+    }
+  ],
+  "style": {
+    "name": "vlog",
+    "font": 19,
+    "gain": -24,
+    "transition": 0.18,
+    "tail": 2.0,
+    "music": "轻快木吉他，90–105 BPM",
+    "rhythm": "自然跟拍"
+  },
+  "export": {
+    "container": "mp4",
+    "video": "h264",
+    "audio": "aac"
+  }
+}

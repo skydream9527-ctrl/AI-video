@@ -1,0 +1,28 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_02",
+  "generation_key": "7aaf7cd8fa133cc681649819ff4f89cfe77516159f7fb1adfa815e1945f05e09",
+  "clip_sha": "be126c4cf56d7f2092cdadc28d2ea568d509a0533ad436260de4e140b6f9092c",
+  "fast_sha": "cc69c01748f3d7603fe717a3603c345620540af29d1a16619f237b3cac7d6f4e",
+  "factor": 1.776316,
+  "subtitle_mask": {
+    "x": 0.14,
+    "y": 0.6969,
+    "w": 0.72,
+    "h": 0.0552,
+    "spans": [
+      [
+        2.655,
+        4.47
+      ],
+      [
+        7.78,
+        9.845
+      ]
+    ],
+    "clip_sha": "be126c4cf56d7f2092cdadc28d2ea568d509a0533ad436260de4e140b6f9092c"
+  },
+  "verdict": "pass",
+  "note": "实际看 pipeline/_work/review_20261226/ep_09_fast_review.jpg（1fps 逐镜看帧拼图） 中 shot_02 的 1fps 全片段帧，并比对 03_分镜/qa QA 拼图与原速/变速听写：扇形灯居中、单人立床侧的对称构图，6 帧无漂移；原片 669-721px H3 字幕「少猜一位/再给你两次机会」按 2.655-4.47s、7.78-9.845s 分时掩膜后无残留，未出现未核实价格或具体数字。",
+  "at": "2026-12-27T00:37:11"
+}

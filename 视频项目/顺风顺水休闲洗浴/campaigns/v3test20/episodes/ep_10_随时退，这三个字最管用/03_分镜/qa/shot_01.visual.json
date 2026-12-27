@@ -1,0 +1,28 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_01",
+  "generation_key": "47871e2f1d6c340df24f8f9cb15528b5cdb7b8e006388ef48f5ba1c5d2185401",
+  "clip_sha": "666dd8946058e4f8eec86dac19d64240fd692043131fef304805bf510e6a9535",
+  "fast_sha": "e176991f75ef25e557edae0281f69202e78791285d8411ef1016cd419316530e",
+  "factor": 1.43617,
+  "subtitle_mask": {
+    "x": 0.14,
+    "y": 0.7083,
+    "w": 0.72,
+    "h": 0.0521,
+    "spans": [
+      [
+        2.28,
+        5.47
+      ],
+      [
+        6.405,
+        9.85
+      ]
+    ],
+    "clip_sha": "666dd8946058e4f8eec86dac19d64240fd692043131fef304805bf510e6a9535"
+  },
+  "verdict": "pass",
+  "note": "实际看 pipeline/_work/review_20261226/ep_10_fast_review.jpg（1fps 逐镜看帧拼图） 中 shot_01 的 1fps 全片段帧，并比对 03_分镜/qa QA 拼图与原速/变速听写：前台山水画前阿星单人全身、柜台与高脚凳完整，7 帧人数锚为 1；原片 679-729px H3 字幕「买之前我先问一句」按 2.28-5.47s、6.405-9.85s 掩膜后无残留，柜台面有轻微插值带。",
+  "at": "2026-12-27T00:37:12"
+}

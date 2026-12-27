@@ -1,0 +1,28 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_04",
+  "generation_key": "d22bf9bf6780ece5581b5a172a11b55e8d8588ae50b83f9823f9ae2e31b9bdc0",
+  "clip_sha": "15d4836539a12aac69ab452d79fec81f50a7abf26a9130b503995306fd5487a8",
+  "fast_sha": "3c02ee904dad2525dea16dae7b3322facb95b46cb6ab31728553af209884f82f",
+  "factor": 1.43617,
+  "subtitle_mask": {
+    "x": 0.14,
+    "y": 0.6729,
+    "w": 0.72,
+    "h": 0.0521,
+    "spans": [
+      [
+        1.03,
+        5.845
+      ],
+      [
+        7.155,
+        9.095
+      ]
+    ],
+    "clip_sha": "15d4836539a12aac69ab452d79fec81f50a7abf26a9130b503995306fd5487a8"
+  },
+  "verdict": "pass",
+  "note": "实际看 pipeline/_work/review_20261226/ep_10_fast_review.jpg（1fps 逐镜看帧拼图） 中 shot_04 的 1fps 全片段帧，并比对 03_分镜/qa QA 拼图与原速/变速听写：山水墙与床前阿星单人站立，7 帧场景与人物一致；原片 645-695px H3 字幕「看明白了/这回能往前走了」经 8fps 精扫修正为 1.03-5.845s、7.155-9.095s 分时掩膜后变速片逐帧复核无残留，退券条件表述未超出确认事实。",
+  "at": "2026-12-27T00:37:12"
+}

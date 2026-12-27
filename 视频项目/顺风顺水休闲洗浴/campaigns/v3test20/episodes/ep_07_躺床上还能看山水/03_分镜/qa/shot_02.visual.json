@@ -1,0 +1,28 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_02",
+  "generation_key": "88221d21f1b95af3f977371045957ad8ef8b6fbe2621e673304cc2ed2cfc6bb3",
+  "clip_sha": "438e08b6750e2046a10618e4c0128b32ac737ea5d10dc6b911724a7a1acfe9bf",
+  "fast_sha": "660df29b07d4d256bc8b9c92f0cb1e6e5d3ad8893a1fb1a02bd9e49529a01aff",
+  "factor": 1.265625,
+  "subtitle_mask": {
+    "x": 0.14,
+    "y": 0.7354,
+    "w": 0.72,
+    "h": 0.0521,
+    "spans": [
+      [
+        1.28,
+        4.22
+      ],
+      [
+        6.03,
+        8.345
+      ]
+    ],
+    "clip_sha": "438e08b6750e2046a10618e4c0128b32ac737ea5d10dc6b911724a7a1acfe9bf"
+  },
+  "verdict": "pass",
+  "note": "实际看 pipeline/_work/review_20261226/ep_07_fast_review.jpg（1fps 逐镜看帧拼图） 中 shot_02 的 1fps 全片段帧，并比对 03_分镜/qa QA 拼图与原速/变速听写：老周单人前台中景，8 帧口型与视线连续；原片 706-756px 曾有 H3 自发字幕「那是前台的山水画/先带你去歇歇脚」，按 8fps 精扫窗口 1.28-4.22s、6.03-8.345s 分时 delogo 修补后变速片已无双行叠影，仅柜面留轻微插值带；无多余人物。",
+  "at": "2026-12-27T00:37:08"
+}

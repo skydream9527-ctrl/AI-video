@@ -1,0 +1,144 @@
+[runlog] 机器 WIN-4090D，运行记录目录: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_07_躺床上还能看山水\05_ComfyUI工作流\runs\20261227_003507_WIN-4090D
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 原速听写已通过，复用源片
+[run-project] shot_02 原速听写已通过，复用源片
+[run-project] shot_03 原速听写已通过，复用源片
+[run-project] shot_04 原速听写已通过，复用源片
+[run-project] fast_01.mp4 已变速且听写通过，跳过
+[speedup] shot_02.mp4 -> fast_02.mp4  factor=1.265625  3565472 bytes
+[2026-12-27 00:35:10.513] [ctranslate2] [thread 42056] [warning] The compute type inferred from the saved model is float16, but the target device or backend do not support efficient float16 computation. The model weights have been automatically converted to use the float32 compute type instead.
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_07_躺床上还能看山水\04_切片视频\fast\fast_02.mp4
+[run-project] fast_03.mp4 已变速且听写通过，跳过
+[run-project] fast_04.mp4 已变速且听写通过，跳过
+[run-project] 本次所选镜头原速和变速听写通过。剪辑前请逐镜复核画面并试听。
+先查看进度  python pipeline/aiv.py status "E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20"
+记录复核结果（填 pass 或 fail）  python pipeline/aiv.py review-shot "E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_07_躺床上还能看山水" 镜号 结果 --note "复核依据"
+[runlog] 运行记录: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_07_躺床上还能看山水\05_ComfyUI工作流\runs\20261227_003507_WIN-4090D\run.json
+[runlog] 机器 WIN-4090D，运行记录目录: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_08_蓝色天花板下面\05_ComfyUI工作流\runs\20261227_003514_WIN-4090D
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 原速听写已通过，复用源片
+[run-project] shot_02 原速听写已通过，复用源片
+[run-project] shot_03 原速听写已通过，复用源片
+[run-project] shot_04 原速听写已通过，复用源片
+[run-project] fast_01.mp4 已变速且听写通过，跳过
+[run-project] fast_02.mp4 已变速且听写通过，跳过
+[run-project] fast_03.mp4 已变速且听写通过，跳过
+[speedup] shot_04.mp4 -> fast_04.mp4  factor=1.421053  4150101 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_08_蓝色天花板下面\04_切片视频\fast\fast_04.mp4
+[run-project] 本次所选镜头原速和变速听写通过。剪辑前请逐镜复核画面并试听。
+先查看进度  python pipeline/aiv.py status "E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20"
+记录复核结果（填 pass 或 fail）  python pipeline/aiv.py review-shot "E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_08_蓝色天花板下面" 镜号 结果 --note "复核依据"
+[runlog] 运行记录: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_08_蓝色天花板下面\05_ComfyUI工作流\runs\20261227_003514_WIN-4090D\run.json
+[runlog] 机器 WIN-4090D，运行记录目录: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_09_两百多，泡得舒服\05_ComfyUI工作流\runs\20261227_003518_WIN-4090D
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 原速听写已通过，复用源片
+[run-project] shot_02 原速听写已通过，复用源片
+[run-project] shot_03 原速听写已通过，复用源片
+[run-project] shot_04 原速听写已通过，复用源片
+[run-project] shot_05 原速听写已通过，复用源片
+[run-project] fast_01.mp4 已变速且听写通过，跳过
+[speedup] shot_02.mp4 -> fast_02.mp4  factor=1.776316  1490662 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_09_两百多，泡得舒服\04_切片视频\fast\fast_02.mp4
+[speedup] shot_03.mp4 -> fast_03.mp4  factor=1.776316  3277282 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_09_两百多，泡得舒服\04_切片视频\fast\fast_03.mp4
+[run-project] fast_04.mp4 已变速且听写通过，跳过
+[speedup] shot_05.mp4 -> fast_05.mp4  factor=1.776316  1378269 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_09_两百多，泡得舒服\04_切片视频\fast\fast_05.mp4
+[run-project] 本次所选镜头原速和变速听写通过。剪辑前请逐镜复核画面并试听。
+先查看进度  python pipeline/aiv.py status "E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20"
+记录复核结果（填 pass 或 fail）  python pipeline/aiv.py review-shot "E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_09_两百多，泡得舒服" 镜号 结果 --note "复核依据"
+[runlog] 运行记录: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_09_两百多，泡得舒服\05_ComfyUI工作流\runs\20261227_003518_WIN-4090D\run.json
+[runlog] 机器 WIN-4090D，运行记录目录: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\05_ComfyUI工作流\runs\20261227_003529_WIN-4090D
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 原速听写已通过，复用源片
+[run-project] shot_02 原速听写已通过，复用源片
+[run-project] shot_03 原速听写已通过，复用源片
+[run-project] shot_04 原速听写已通过，复用源片
+[speedup] shot_01.mp4 -> fast_01.mp4  factor=1.43617  1429843 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\04_切片视频\fast\fast_01.mp4
+[run-project] fast_02.mp4 已变速且听写通过，跳过
+[speedup] shot_03.mp4 -> fast_03.mp4  factor=1.43617  1687278 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\04_切片视频\fast\fast_03.mp4
+[speedup] shot_04.mp4 -> fast_04.mp4  factor=1.43617  2008311 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\04_切片视频\fast\fast_04.mp4
+[run-project] 本次所选镜头原速和变速听写通过。剪辑前请逐镜复核画面并试听。
+先查看进度  python pipeline/aiv.py status "E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20"
+记录复核结果（填 pass 或 fail）  python pipeline/aiv.py review-shot "E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用" 镜号 结果 --note "复核依据"
+[runlog] 运行记录: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\05_ComfyUI工作流\runs\20261227_003529_WIN-4090D\run.json
+{
+  "episodes": {
+    "ep_07": {
+      "ready": "video",
+      "estimated_duration": {
+        "stage": "预演",
+        "target_sec": 34,
+        "actual_sec": 34.0,
+        "delta_sec": 0.0,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "预演片长 34 秒，企划 34 秒，偏差 +0 秒，参考范围 25～45 秒",
+        "status": "ok"
+      }
+    },
+    "ep_08": {
+      "ready": "video",
+      "estimated_duration": {
+        "stage": "预演",
+        "target_sec": 30,
+        "actual_sec": 30.0,
+        "delta_sec": 0.0,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "预演片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+        "status": "ok"
+      }
+    },
+    "ep_09": {
+      "ready": "video",
+      "estimated_duration": {
+        "stage": "预演",
+        "target_sec": 30,
+        "actual_sec": 30.0,
+        "delta_sec": 0.0,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "预演片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+        "status": "ok"
+      }
+    },
+    "ep_10": {
+      "ready": "video",
+      "estimated_duration": {
+        "stage": "预演",
+        "target_sec": 30,
+        "actual_sec": 30.0,
+        "delta_sec": 0.0,
+        "range_sec": [
+          25,
+          45
+        ],
+        "strict": false,
+        "tolerance_sec": null,
+        "note": "",
+        "message": "预演片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒",
+        "status": "ok"
+      }
+    }
+  },
+  "exit_code": 0
+}

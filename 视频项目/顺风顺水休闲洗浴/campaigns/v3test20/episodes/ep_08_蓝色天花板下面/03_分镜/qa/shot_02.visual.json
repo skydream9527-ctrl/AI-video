@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_02",
+  "generation_key": "d54100605a782290d243273c882cee65e4b44e85c8274b0dda8f1feb8697f5d2",
+  "clip_sha": "8e1f4574f8c9a23da2fd812e72d76e696a2750876134df5fb2304f96af559498",
+  "fast_sha": "f10e761dea6a93d0285d1b53679bd8e8daca0260cb50efaf66dcfb48f65050be",
+  "factor": 1.421053,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "实际看 pipeline/_work/review_20261226/ep_08_fast_review.jpg（1fps 逐镜看帧拼图） 中 shot_02 的 1fps 全片段帧，并比对 03_分镜/qa QA 拼图与原速/变速听写：老周单人立床尾、前景有深色浴袍镜像，7 帧人数锚为 1（镜像不新增人物）、床品与扇形灯一致，无画内文字。",
+  "at": "2026-12-27T00:37:09"
+}

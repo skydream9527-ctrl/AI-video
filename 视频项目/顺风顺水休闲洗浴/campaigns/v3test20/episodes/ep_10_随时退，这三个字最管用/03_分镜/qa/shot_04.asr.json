@@ -1,0 +1,47 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_10_随时退，这三个字最管用\\04_切片视频\\shot_04.mp4",
+  "clip_sha": "15d4836539a12aac69ab452d79fec81f50a7abf26a9130b503995306fd5487a8",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.91,
+      "end": 3.91,
+      "text": "随时退,规则看明白了。"
+    },
+    {
+      "start": 3.91,
+      "end": 5.91,
+      "text": "这回能往前走了。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "随时退，规则看明白了。",
+    "这回能往前走了。"
+  ],
+  "matches": [
+    {
+      "line": "随时退，规则看明白了。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.91,
+      "end": 3.91
+    },
+    {
+      "line": "这回能往前走了。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 1,
+      "start": 3.91,
+      "end": 5.91
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125
+}

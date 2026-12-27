@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_03",
+  "generation_key": "12ec41390d7d6052856e6124a246fcf7954c9edf3931f4d19e6a2f5e3169d908",
+  "clip_sha": "c165ecaa6daee4b457a4e1bbaf74c1429c494af5709e85f0ec5f9b14010f34a0",
+  "fast_sha": "4f51e05cc573132810a3a06faddf78b350dde8b1477b29e9a6a5d25faeed7e6d",
+  "factor": 1.265625,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "实看 7 帧全片抽帧：空池水面、蓝色马赛克网格、花岗岩池沿自左下入画，圆形顶灯反射随浅波纹拉成短线后复圆，无人物、无多余反射、无画内乱码字幕；原速与变速均 no_dialogue 判定正确",
+  "at": "2026-12-26T23:14:09"
+}

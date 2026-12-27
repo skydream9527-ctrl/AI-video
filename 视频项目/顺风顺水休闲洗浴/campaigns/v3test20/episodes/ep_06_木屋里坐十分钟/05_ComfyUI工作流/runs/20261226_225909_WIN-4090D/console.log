@@ -1,0 +1,20 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 原速听写已通过，复用源片
+[run-project] shot_02 第 1 次生成，seed 20262602
+[run] 已提交 prompt_id=375f1ac6-5dc3-46b0-bcb8-178eafc88f9a
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_06_木屋里坐十分钟\04_切片视频\shot_02_00031_.mp4 (1283583 bytes)
+[run-project]   1.04–9.85  十分钟还掐表啊 坐一会儿 别硬撑
+[run-project] shot_03 第 1 次生成，seed 20262603
+[run] 已提交 prompt_id=178c1770-8373-45f9-a403-421bfb2a16cb
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_06_木屋里坐十分钟\04_切片视频\shot_03_00052_.mp4 (3839608 bytes)
+[speedup] shot_01.mp4 -> fast_01.mp4  factor=1.265625  4079144 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_06_木屋里坐十分钟\04_切片视频\fast\fast_01.mp4
+[speedup] shot_02.mp4 -> fast_02.mp4  factor=1.265625  1642184 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_06_木屋里坐十分钟\04_切片视频\fast\fast_02.mp4
+[speedup] shot_03.mp4 -> fast_03.mp4  factor=1.265625  4424965 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_06_木屋里坐十分钟\04_切片视频\fast\fast_03.mp4
+[run-project] 本次所选镜头原速和变速听写通过。剪辑前请逐镜复核画面并试听。
+先查看进度  python pipeline/aiv.py status "E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20"
+记录复核结果（填 pass 或 fail）  python pipeline/aiv.py review-shot "E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_06_木屋里坐十分钟" 镜号 结果 --note "复核依据"

@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_09_两百多，泡得舒服\\04_切片视频\\fast\\fast_01.mp4",
+  "clip_sha": "d6d3d1c1cf8f941546b63be2f595c2236b2f644c0f78e98ec83328c5c80350f7",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.91,
+      "end": 5.91,
+      "text": "70分钟的云输意境,得四为数吧。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "七十分钟的云舒意境。",
+    "得四位数吧？"
+  ],
+  "matches": [
+    {
+      "line": "七十分钟的云舒意境。",
+      "matched": true,
+      "similarity": 0.667,
+      "segment": 0,
+      "start": 1.624,
+      "end": 4.124
+    },
+    {
+      "line": "得四位数吧？",
+      "matched": true,
+      "similarity": 0.8,
+      "segment": 0,
+      "start": 4.124,
+      "end": 5.91
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 5.708
+}

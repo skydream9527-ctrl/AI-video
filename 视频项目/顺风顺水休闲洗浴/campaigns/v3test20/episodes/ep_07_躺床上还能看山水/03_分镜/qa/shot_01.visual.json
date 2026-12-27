@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_01",
+  "generation_key": "87e691f72a91df0ae93306b6ec52119229e69409ebe22b2b1ad639f4adc0e368",
+  "clip_sha": "5c6ae14a801c27b0dfb86428a15d01b2c6f3198fd1ad4c5a02711b0ee6515b45",
+  "fast_sha": "24f88534d508be1e4325ed4a1298c79fe22ce6e80ffcc5b91cb8039ada53399e",
+  "factor": 1.265625,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "实际看 pipeline/_work/review_20261226/ep_07_fast_review.jpg（1fps 逐镜看帧拼图） 中 shot_01 的 1fps 全片段帧，并比对 03_分镜/qa QA 拼图与原速/变速听写：前台山水画前阿星单人灰袍、短银触角，抬头看向天花格，8 帧中人物与画框一致、无多余人物/文字；前台山水画与休息厅分镜边界清楚；原速/变速听写均通过。",
+  "at": "2026-12-27T00:37:08"
+}

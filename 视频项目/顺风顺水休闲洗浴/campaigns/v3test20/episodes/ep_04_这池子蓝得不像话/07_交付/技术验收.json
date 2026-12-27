@@ -1,0 +1,91 @@
+{
+  "round": "final",
+  "video": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_04_这池子蓝得不像话\\06_剪映工程\\render\\final.mp4",
+  "video_sha": "663c9fa3c8dfeb0e524f10ccee72c4be0e6c1c76bd3fe07a3b92448cab2034c1",
+  "baseline": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_04_这池子蓝得不像话\\06_剪映工程\\render\\clean.mp4",
+  "verdict": "PASS",
+  "info": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24.0,
+    "has_audio": true,
+    "duration": 30.0
+  },
+  "results": [
+    {
+      "item": "spec",
+      "verdict": "OK",
+      "detail": "720x1280 24.0fps 音轨=有"
+    },
+    {
+      "item": "duration",
+      "verdict": "OK",
+      "detail": "实测 30.00s，计划 30.00s（差 +0.00s）"
+    },
+    {
+      "item": "cut@9.50s",
+      "verdict": "WARN",
+      "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 115.0, 'min_near_cut': 113.0, 'ydif_peak': 8.0, 'elevated_frames': 2}"
+    },
+    {
+      "item": "cut@19.00s",
+      "verdict": "OK",
+      "detail": "OK  {'baseline_luma': 115.1, 'min_near_cut': 101.3, 'ydif_peak': 20.0, 'elevated_frames': 2}"
+    },
+    {
+      "item": "tail",
+      "verdict": "OK",
+      "detail": "OK {'median_luma': 91.9, 'min': 91.9, 'max': 91.9}"
+    },
+    {
+      "item": "企划时长",
+      "verdict": "OK",
+      "detail": "导出片长 30 秒，企划 30 秒，偏差 +0 秒，参考范围 25～45 秒"
+    },
+    {
+      "item": "sub01@1.54s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=11081 行结构=[(889, 961, 72), (992, 1065, 73)] 期望「你们把天／搬进来了？」 条带图 strip_01_t001.54.jpg"
+    },
+    {
+      "item": "sub02@5.35s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=11015 行结构=[(890, 962, 72), (992, 1065, 73)] 期望「看仔细，／蓝马赛克！」 条带图 strip_02_t005.35.jpg"
+    },
+    {
+      "item": "sub03@11.59s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=10152 行结构=[(940, 1014, 74)] 期望「这得有多少块啊？」 条带图 strip_03_t011.59.jpg"
+    },
+    {
+      "item": "sub04@15.09s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=9875 行结构=[(901, 961, 60), (994, 1065, 71)] 期望「水一晃，／又得重数！」 条带图 strip_04_t015.09.jpg"
+    },
+    {
+      "item": "sub05@20.82s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=8363 行结构=[(942, 1014, 72)] 期望「这回不数了吧？」 条带图 strip_05_t020.82.jpg"
+    },
+    {
+      "item": "sub06@24.06s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=7469 行结构=[(940, 1014, 74)] 期望「这回数木板。」 条带图 strip_06_t024.06.jpg"
+    },
+    {
+      "item": "tail_sub07@29.25s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=11216 行结构=[(990, 1065, 75)] 期望「蓝色马赛克大浴池」 条带图 strip_07_t029.25.jpg"
+    },
+    {
+      "item": "peak",
+      "verdict": "OK",
+      "detail": "峰值 -2.6dB（上限 -1.5dB）"
+    },
+    {
+      "item": "bgm",
+      "verdict": "OK",
+      "detail": "尾卡区间平均音量 -44.5dB，源音乐目标 -44.0±2.0dB；是否好听需人工听"
+    }
+  ]
+}

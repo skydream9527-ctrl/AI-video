@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_07_躺床上还能看山水\\04_切片视频\\fast\\fast_02.mp4",
+  "clip_sha": "660df29b07d4d256bc8b9c92f0cb1e6e5d3ad8893a1fb1a02bd9e49529a01aff",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.98,
+      "end": 6.98,
+      "text": "那是前台的山水话， 先带你去歇歇脚。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "那是前台的山水画。",
+    "先带你去歇歇脚。"
+  ],
+  "matches": [
+    {
+      "line": "那是前台的山水画。",
+      "matched": true,
+      "similarity": 0.875,
+      "segment": 0,
+      "start": 0.98,
+      "end": 3.78
+    },
+    {
+      "line": "先带你去歇歇脚。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 4.18,
+      "end": 6.98
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 8.0
+}

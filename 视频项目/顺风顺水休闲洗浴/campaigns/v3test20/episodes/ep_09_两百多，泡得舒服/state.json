@@ -1,0 +1,203 @@
+{
+  "schema": "ai-video-state/v1",
+  "episode_id": "ep_09_两百多，泡得舒服",
+  "shots": {
+    "shot_01": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262901,
+            "input_sha": "defdf3b0b88f92364edf33d6f67a51ae5f006dc01c47e7e98c185a059730f056",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261226_234648_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-26T23:50:01",
+            "generation_key": "dba52c7977ea94fcd6fbd9c397054a54d2c5165661ae2ddb421d54a3e4fab116"
+          }
+        ],
+        "generation_key": "dba52c7977ea94fcd6fbd9c397054a54d2c5165661ae2ddb421d54a3e4fab116",
+        "selected_seed": 20262901,
+        "clip_sha": "3007e21b11f6aade42fc89d35ccd2c08ae7c27c13b0dd1cf652c929463e7ee08"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.776316,
+        "src_sha": "3007e21b11f6aade42fc89d35ccd2c08ae7c27c13b0dd1cf652c929463e7ee08",
+        "dst": "fast_01.mp4",
+        "asr": "pass",
+        "dst_sha": "d6d3d1c1cf8f941546b63be2f595c2236b2f644c0f78e98ec83328c5c80350f7",
+        "at": "2026-12-26T23:59:57"
+      }
+    },
+    "shot_02": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262902,
+            "input_sha": "3f3027ea96e632a1a332288f308d6654c0e343a889ca55995355642bbfdbaebe",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261226_234648_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-26T23:52:29",
+            "generation_key": "7aaf7cd8fa133cc681649819ff4f89cfe77516159f7fb1adfa815e1945f05e09"
+          }
+        ],
+        "generation_key": "7aaf7cd8fa133cc681649819ff4f89cfe77516159f7fb1adfa815e1945f05e09",
+        "selected_seed": 20262902,
+        "clip_sha": "be126c4cf56d7f2092cdadc28d2ea568d509a0533ad436260de4e140b6f9092c"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.776316,
+        "src_sha": "be126c4cf56d7f2092cdadc28d2ea568d509a0533ad436260de4e140b6f9092c",
+        "dst": "fast_02.mp4",
+        "asr": "pass",
+        "dst_sha": "cc69c01748f3d7603fe717a3603c345620540af29d1a16619f237b3cac7d6f4e",
+        "at": "2026-12-27T00:35:22",
+        "subtitle_mask": {
+          "x": 0.14,
+          "y": 0.6969,
+          "w": 0.72,
+          "h": 0.0552,
+          "spans": [
+            [
+              2.655,
+              4.47
+            ],
+            [
+              7.78,
+              9.845
+            ]
+          ],
+          "clip_sha": "be126c4cf56d7f2092cdadc28d2ea568d509a0533ad436260de4e140b6f9092c"
+        }
+      }
+    },
+    "shot_03": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262903,
+            "input_sha": "3629c1a9967990b016372a185e73e15a5bda5fc921bcdb4771db4af36102ed59",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261226_234648_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-26T23:54:57",
+            "generation_key": "4a14291004b11b15a74d83cc23f5bf7eab84e3606510eb0e888258116da9f266"
+          }
+        ],
+        "generation_key": "4a14291004b11b15a74d83cc23f5bf7eab84e3606510eb0e888258116da9f266",
+        "selected_seed": 20262903,
+        "clip_sha": "f395b65ab01500451d4bf828ad92323838fd1c807acce242a69a6de62da06980"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.776316,
+        "src_sha": "f395b65ab01500451d4bf828ad92323838fd1c807acce242a69a6de62da06980",
+        "dst": "fast_03.mp4",
+        "asr": "pass",
+        "dst_sha": "85a49a4fdf08c047fe3627e1f1eabd888d1a1e321cc3c7ddf10659481f70cc27",
+        "at": "2026-12-27T00:35:25",
+        "subtitle_mask": {
+          "x": 0.14,
+          "y": 0.675,
+          "w": 0.72,
+          "h": 0.0563,
+          "spans": [
+            [
+              1.405,
+              3.095
+            ],
+            [
+              8.03,
+              9.595
+            ]
+          ],
+          "clip_sha": "f395b65ab01500451d4bf828ad92323838fd1c807acce242a69a6de62da06980"
+        }
+      }
+    },
+    "shot_04": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262904,
+            "input_sha": "52627a8316a5197b8ef923b224bf40c4a14e7a845530c019463899aee8164464",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261226_234648_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-26T23:57:25",
+            "generation_key": "84c8ad549f627416b2cacfc869973c6911a9ce613dcb143b82896453cbf88ad3"
+          }
+        ],
+        "generation_key": "84c8ad549f627416b2cacfc869973c6911a9ce613dcb143b82896453cbf88ad3",
+        "selected_seed": 20262904,
+        "clip_sha": "bd5c830d09fdd3e42a284892da508710592c0e3f085eb631a3c6bafb090cbdb9"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.776316,
+        "src_sha": "bd5c830d09fdd3e42a284892da508710592c0e3f085eb631a3c6bafb090cbdb9",
+        "dst": "fast_04.mp4",
+        "asr": "pass",
+        "dst_sha": "1e75dd627051af9a88f44405288d0bb8158e8f68026074c45b75e2923602a190",
+        "at": "2026-12-27T00:00:07"
+      }
+    },
+    "shot_05": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20262905,
+            "input_sha": "5daf99e0c3d5ee9bb20c5a2e6c759006effd4d663da77c7f3b56e24323be9b31",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261226_234648_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-26T23:59:54",
+            "generation_key": "313ab87215d26553216c2ccffaa413ae90f1c16655007d3c096ea87cae67444d"
+          }
+        ],
+        "generation_key": "313ab87215d26553216c2ccffaa413ae90f1c16655007d3c096ea87cae67444d",
+        "selected_seed": 20262905,
+        "clip_sha": "a6ced889b0715632fffecaebfdec9647e1842b367f0c1dfc4adbfdaf55ffe581"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.776316,
+        "src_sha": "a6ced889b0715632fffecaebfdec9647e1842b367f0c1dfc4adbfdaf55ffe581",
+        "dst": "fast_05.mp4",
+        "asr": "pass",
+        "dst_sha": "5f176821b82a4d5af6358e74f4e8a3ca41cf14257f8e703336de8ccc201fa91e",
+        "at": "2026-12-27T00:35:29",
+        "subtitle_mask": {
+          "x": 0.14,
+          "y": 0.7042,
+          "w": 0.72,
+          "h": 0.0542,
+          "spans": [
+            [
+              0.405,
+              2.72
+            ],
+            [
+              5.03,
+              7.22
+            ]
+          ],
+          "clip_sha": "a6ced889b0715632fffecaebfdec9647e1842b367f0c1dfc4adbfdaf55ffe581"
+        }
+      }
+    }
+  },
+  "updated_at": "2026-12-27T00:35:29"
+}

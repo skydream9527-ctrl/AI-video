@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_09_两百多，泡得舒服\\04_切片视频\\shot_03.mp4",
+  "clip_sha": "f395b65ab01500451d4bf828ad92323838fd1c807acce242a69a6de62da06980",
+  "model": "small",
+  "segments": [
+    {
+      "start": 1.3,
+      "end": 9.54,
+      "text": "8开头的，5开头的。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "八开头的？",
+    "五开头的？"
+  ],
+  "matches": [
+    {
+      "line": "八开头的？",
+      "matched": true,
+      "similarity": 0.75,
+      "segment": 0,
+      "start": 2.33,
+      "end": 5.42
+    },
+    {
+      "line": "五开头的？",
+      "matched": true,
+      "similarity": 0.75,
+      "segment": 0,
+      "start": 6.45,
+      "end": 9.54
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125
+}

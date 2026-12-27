@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_08_蓝色天花板下面\\04_切片视频\\fast\\fast_02.mp4",
+  "clip_sha": "f10e761dea6a93d0285d1b53679bd8e8daca0260cb50efaf66dcfb48f65050be",
+  "model": "small",
+  "segments": [
+    {
+      "start": 3.06,
+      "end": 7.06,
+      "text": "指通你的衣服,洗漱台在这边。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "只通你的衣服。",
+    "洗漱台在这边。"
+  ],
+  "matches": [
+    {
+      "line": "只通你的衣服。",
+      "matched": true,
+      "similarity": 0.833,
+      "segment": 0,
+      "start": 3.393,
+      "end": 5.06
+    },
+    {
+      "line": "洗漱台在这边。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 5.06,
+      "end": 7.06
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 7.125
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_04",
+  "generation_key": "84c8ad549f627416b2cacfc869973c6911a9ce613dcb143b82896453cbf88ad3",
+  "clip_sha": "bd5c830d09fdd3e42a284892da508710592c0e3f085eb631a3c6bafb090cbdb9",
+  "fast_sha": "1e75dd627051af9a88f44405288d0bb8158e8f68026074c45b75e2923602a190",
+  "factor": 1.776316,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "实际看 pipeline/_work/review_20261226/ep_09_fast_review.jpg（1fps 逐镜看帧拼图） 中 shot_04 的 1fps 全片段帧，并比对 03_分镜/qa QA 拼图与原速/变速听写：老周靠池边俯身特写，灰袍与发型跨帧一致、无第三人与画内文字，6 帧池面反射连续。",
+  "at": "2026-12-27T00:37:11"
+}

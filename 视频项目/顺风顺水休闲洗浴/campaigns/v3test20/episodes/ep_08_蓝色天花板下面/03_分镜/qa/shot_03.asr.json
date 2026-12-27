@@ -1,0 +1,47 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_08_蓝色天花板下面\\04_切片视频\\shot_03.mp4",
+  "clip_sha": "a9a072fdf423b2878fba5ae14a39221af8b27d3a29b2b2d36c5a7f486db7a54e",
+  "model": "small",
+  "segments": [
+    {
+      "start": 1.26,
+      "end": 3.76,
+      "text": "那劝放过期了呢?"
+    },
+    {
+      "start": 3.76,
+      "end": 9.15,
+      "text": "过期不怕。先看眷上规则。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "那券放过期了呢？",
+    "过期不怕，先看券上规则。"
+  ],
+  "matches": [
+    {
+      "line": "那券放过期了呢？",
+      "matched": true,
+      "similarity": 0.857,
+      "segment": 0,
+      "start": 1.26,
+      "end": 3.76
+    },
+    {
+      "line": "过期不怕，先看券上规则。",
+      "matched": true,
+      "similarity": 0.9,
+      "segment": 1,
+      "start": 3.76,
+      "end": 9.15
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125
+}

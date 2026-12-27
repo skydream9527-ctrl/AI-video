@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_01",
+  "generation_key": "2cde56c564658e80e9a224cd1e17025d7042cf53cd81aa90be5276268be19a21",
+  "clip_sha": "28e8844d693b1cfdbb016206e328faf1f6b5c95722c6c9663530cc7039eaa523",
+  "fast_sha": "d320496c8353a479036051d36ea373d4848a9deb5f994d287476b945e58c10b2",
+  "factor": 1.265625,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "实看 qa/shot_01_sheet.jpg 与第 60/100/140/180 帧全分辨率抽帧：空木屋双层座台、斜光带与木纹连续，镜头缓慢前推，窗格投影为弯折光带而非人形；全镜 0 人物、0 画内文字；原速与变速均 no_dialogue 判定正确，无对白、无重复人声",
+  "at": "2026-12-26T23:14:08"
+}

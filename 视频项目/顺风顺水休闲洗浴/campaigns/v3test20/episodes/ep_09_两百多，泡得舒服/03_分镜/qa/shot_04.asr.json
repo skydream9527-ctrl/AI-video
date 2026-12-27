@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_09_两百多，泡得舒服\\04_切片视频\\shot_04.mp4",
+  "clip_sha": "bd5c830d09fdd3e42a284892da508710592c0e3f085eb631a3c6bafb090cbdb9",
+  "model": "small",
+  "segments": [
+    {
+      "start": 2.8,
+      "end": 8.8,
+      "text": "这款团购两百多,具体价看团购页。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "这款团购，两百多。",
+    "具体价看团购页。"
+  ],
+  "matches": [
+    {
+      "line": "这款团购，两百多。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 2.8,
+      "end": 5.8
+    },
+    {
+      "line": "具体价看团购页。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 5.8,
+      "end": 8.8
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125
+}

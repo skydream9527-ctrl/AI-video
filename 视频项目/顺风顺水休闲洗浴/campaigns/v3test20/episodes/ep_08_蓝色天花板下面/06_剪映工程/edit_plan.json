@@ -1,0 +1,456 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_08 蓝色天花板下面",
+  "speedup_factor": 1.421053,
+  "style": {
+    "name": "comedy",
+    "font": 21,
+    "gain": -25,
+    "transition": 0.1,
+    "tail": 1.5,
+    "music": "俏皮拨弦，110–125 BPM",
+    "rhythm": "快切，包袱后留白"
+  },
+  "voice_gain": 0,
+  "opening_card": null,
+  "segments": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 7.125,
+      "duration": 7.125
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 7.125,
+      "end": 14.25,
+      "duration": 7.125
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 14.25,
+      "end": 21.375,
+      "duration": 7.125
+    },
+    {
+      "id": "shot_04",
+      "file": "fast_04.mp4",
+      "start": 21.375,
+      "end": 28.5,
+      "duration": 7.125
+    }
+  ],
+  "transitions": [
+    {
+      "time": 7.125,
+      "duration": 0.1
+    },
+    {
+      "time": 14.25,
+      "duration": 0.1
+    },
+    {
+      "time": 21.375,
+      "duration": 0.1
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 1.19,
+      "end": 3.658,
+      "lines": [
+        "这柜子通哪儿？"
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "start": 3.738,
+      "end": 6.59,
+      "lines": [
+        "能传送到浴池吗？"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 10.318,
+      "end": 12.145,
+      "lines": [
+        "只通你的衣服。"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 12.225,
+      "end": 14.25,
+      "lines": [
+        "洗漱台在这边。"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 14.83,
+      "end": 16.99,
+      "lines": [
+        "那券放过期了呢？"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 17.07,
+      "end": 21.23,
+      "lines": [
+        "过期不怕，",
+        "先看券上规则。"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 22.055,
+      "end": 24.215,
+      "lines": [
+        "还真到浴池了。"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 24.295,
+      "end": 26.455,
+      "lines": [
+        "原来得自己走！"
+      ]
+    }
+  ],
+  "subtitle_adjustments": [
+    {
+      "shot": "shot_01",
+      "lines": [
+        "这柜子通哪儿？"
+      ],
+      "from": [
+        1.19,
+        3.898
+      ],
+      "to": [
+        1.19,
+        3.658
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "lines": [
+        "能传送到浴池吗？"
+      ],
+      "from": [
+        3.498,
+        6.59
+      ],
+      "to": [
+        3.738,
+        6.59
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "lines": [
+        "只通你的衣服。"
+      ],
+      "from": [
+        10.318,
+        12.385
+      ],
+      "to": [
+        10.318,
+        12.145
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "lines": [
+        "洗漱台在这边。"
+      ],
+      "from": [
+        11.985,
+        14.25
+      ],
+      "to": [
+        12.225,
+        14.25
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "lines": [
+        "那券放过期了呢？"
+      ],
+      "from": [
+        14.83,
+        17.23
+      ],
+      "to": [
+        14.83,
+        16.99
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "lines": [
+        "过期不怕，",
+        "先看券上规则。"
+      ],
+      "from": [
+        16.83,
+        21.23
+      ],
+      "to": [
+        17.07,
+        21.23
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "lines": [
+        "还真到浴池了。"
+      ],
+      "from": [
+        22.055,
+        24.455
+      ],
+      "to": [
+        22.055,
+        24.215
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "lines": [
+        "原来得自己走！"
+      ],
+      "from": [
+        24.055,
+        26.455
+      ],
+      "to": [
+        24.295,
+        26.455
+      ]
+    }
+  ],
+  "bgm": {
+    "start": 0,
+    "end": 30.0,
+    "volume_db": -25,
+    "fade_out": 0.4,
+    "file": "BGM_剪映素材库_轻柔纯音乐.mp3"
+  },
+  "tail_card": {
+    "file": "门头尾卡_720x1280.jpg",
+    "start": 28.5,
+    "end": 30.0,
+    "dissolve": 0.3,
+    "subtitle": [
+      "更衣柜与洗漱区"
+    ]
+  },
+  "total": 30.0,
+  "name": "ep_08_蓝色天花板下面",
+  "display_name": "顺风顺水休闲洗浴 · ep_08 蓝色天花板下面",
+  "jianying_problems": [],
+  "rounds": [
+    {
+      "id": "r01",
+      "title": "画面骨架",
+      "mode": "new",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 30.0,
+        "transitions": [
+          7.125,
+          14.25,
+          21.375
+        ],
+        "tail": {
+          "start": 28.5,
+          "end": 30.0
+        },
+        "subtitles": [],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r02",
+      "title": "字号校准",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 30.0,
+        "transitions": [
+          7.125,
+          14.25,
+          21.375
+        ],
+        "tail": {
+          "start": 28.5,
+          "end": 30.0
+        },
+        "subtitles": [
+          {
+            "start": 3.738,
+            "end": 6.59,
+            "text": "能传送到浴池吗？"
+          },
+          {
+            "start": 17.07,
+            "end": 21.23,
+            "text": "过期不怕，／先看券上规则。"
+          }
+        ],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r03",
+      "title": "字幕补齐",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 30.0,
+        "transitions": [
+          7.125,
+          14.25,
+          21.375
+        ],
+        "tail": {
+          "start": 28.5,
+          "end": 30.0
+        },
+        "subtitles": [
+          {
+            "start": 1.19,
+            "end": 3.658,
+            "text": "这柜子通哪儿？"
+          },
+          {
+            "start": 3.738,
+            "end": 6.59,
+            "text": "能传送到浴池吗？"
+          },
+          {
+            "start": 10.318,
+            "end": 12.145,
+            "text": "只通你的衣服。"
+          },
+          {
+            "start": 12.225,
+            "end": 14.25,
+            "text": "洗漱台在这边。"
+          },
+          {
+            "start": 14.83,
+            "end": 16.99,
+            "text": "那券放过期了呢？"
+          },
+          {
+            "start": 17.07,
+            "end": 21.23,
+            "text": "过期不怕，／先看券上规则。"
+          },
+          {
+            "start": 22.055,
+            "end": 24.215,
+            "text": "还真到浴池了。"
+          },
+          {
+            "start": 24.295,
+            "end": 26.455,
+            "text": "原来得自己走！"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 28.5,
+          "end": 30.0,
+          "text": "更衣柜与洗漱区"
+        },
+        "bgm": false
+      }
+    },
+    {
+      "id": "r04",
+      "title": "BGM",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 30.0,
+        "transitions": [
+          7.125,
+          14.25,
+          21.375
+        ],
+        "tail": {
+          "start": 28.5,
+          "end": 30.0
+        },
+        "subtitles": [
+          {
+            "start": 1.19,
+            "end": 3.658,
+            "text": "这柜子通哪儿？"
+          },
+          {
+            "start": 3.738,
+            "end": 6.59,
+            "text": "能传送到浴池吗？"
+          },
+          {
+            "start": 10.318,
+            "end": 12.145,
+            "text": "只通你的衣服。"
+          },
+          {
+            "start": 12.225,
+            "end": 14.25,
+            "text": "洗漱台在这边。"
+          },
+          {
+            "start": 14.83,
+            "end": 16.99,
+            "text": "那券放过期了呢？"
+          },
+          {
+            "start": 17.07,
+            "end": 21.23,
+            "text": "过期不怕，／先看券上规则。"
+          },
+          {
+            "start": 22.055,
+            "end": 24.215,
+            "text": "还真到浴池了。"
+          },
+          {
+            "start": 24.295,
+            "end": 26.455,
+            "text": "原来得自己走！"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 28.5,
+          "end": 30.0,
+          "text": "更衣柜与洗漱区"
+        },
+        "bgm": true
+      }
+    }
+  ]
+}

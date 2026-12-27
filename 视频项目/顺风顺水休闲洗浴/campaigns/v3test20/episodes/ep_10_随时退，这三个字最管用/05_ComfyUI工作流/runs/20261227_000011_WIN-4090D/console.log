@@ -1,0 +1,34 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 第 1 次生成，seed 20263001
+[run] 已提交 prompt_id=9d93db17-3c47-4725-b623-6cb9f4ffc248
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\04_切片视频\shot_01_00033_.mp4 (1256159 bytes)
+[run-project]   2.06–10.06  买之前,我先问一句。随时退,是这么退吗?
+[run-project] shot_02 第 1 次生成，seed 20263002
+[run] 已提交 prompt_id=65fd445e-224f-4d42-b94d-290dffeaf53f
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\04_切片视频\shot_02_00035_.mp4 (1326722 bytes)
+[run-project]   2.74–9.34  人占好 说的是退券 先看团购业怎么写
+[run-project] shot_03 第 1 次生成，seed 20263003
+[run] 已提交 prompt_id=a5fa4b54-3a2b-42e4-8364-7ff264ad7edf
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\04_切片视频\shot_03_00056_.mp4 (1484658 bytes)
+[run-project]   0.00–2.00  那我忘了用呢?
+[run-project]   2.00–8.53  过期不怕,也得看条件。
+[run-project] shot_04 第 1 次生成，seed 20263004
+[run] 已提交 prompt_id=f331e6dc-968a-481c-83a4-3d67c81e0e13
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\04_切片视频\shot_04_00016_.mp4 (1864626 bytes)
+[run-project]   0.91–3.91  随时退,规则看明白了。
+[run-project]   3.91–5.91  这回能往前走了。
+[speedup] shot_01.mp4 -> fast_01.mp4  factor=1.43617  1489303 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\04_切片视频\fast\fast_01.mp4
+[speedup] shot_02.mp4 -> fast_02.mp4  factor=1.43617  1544125 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\04_切片视频\fast\fast_02.mp4
+[speedup] shot_03.mp4 -> fast_03.mp4  factor=1.43617  1733126 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\04_切片视频\fast\fast_03.mp4
+[speedup] shot_04.mp4 -> fast_04.mp4  factor=1.43617  2083354 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用\04_切片视频\fast\fast_04.mp4
+[run-project] 本次所选镜头原速和变速听写通过。剪辑前请逐镜复核画面并试听。
+先查看进度  python pipeline/aiv.py status "E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20"
+记录复核结果（填 pass 或 fail）  python pipeline/aiv.py review-shot "E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_10_随时退，这三个字最管用" 镜号 结果 --note "复核依据"

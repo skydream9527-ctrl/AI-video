@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_10_随时退，这三个字最管用\\04_切片视频\\shot_01.mp4",
+  "clip_sha": "666dd8946058e4f8eec86dac19d64240fd692043131fef304805bf510e6a9535",
+  "model": "small",
+  "segments": [
+    {
+      "start": 2.06,
+      "end": 10.06,
+      "text": "买之前,我先问一句。随时退,是这么退吗?"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "买之前我先问一句。",
+    "随时退，是这么退吗？"
+  ],
+  "matches": [
+    {
+      "line": "买之前我先问一句。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 2.06,
+      "end": 6.06
+    },
+    {
+      "line": "随时退，是这么退吗？",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 6.06,
+      "end": 10.06
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125
+}

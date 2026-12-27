@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_04",
+  "generation_key": "9804225ff66643415e6c49d43d7c11089011815ce4e58f5ab5d8de29342cbdac",
+  "clip_sha": "5d8bba67b5ba6ac61c2ec901ad4b06279f7c9b009e25dcad4b8070d4dbf270ff",
+  "fast_sha": "d1a206b86ed465bb8139bccf7280024ffc01d3dda88186e78f0ba011ff3a67ef",
+  "factor": 1.265625,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "实际看 pipeline/_work/review_20261226/ep_07_fast_review.jpg（1fps 逐镜看帧拼图） 中 shot_04 的 1fps 全片段帧，并比对 03_分镜/qa QA 拼图与原速/变速听写：双人各坐一张躺床的镜面构图，阿星短银触角与老周灰袍跨帧一致、肩膀分开、无第三人与明显碎片；补候选 3 已规避 3 人/触角漂移，成片仍需关注老周头顶细线 WARN。",
+  "at": "2026-12-27T00:37:09"
+}

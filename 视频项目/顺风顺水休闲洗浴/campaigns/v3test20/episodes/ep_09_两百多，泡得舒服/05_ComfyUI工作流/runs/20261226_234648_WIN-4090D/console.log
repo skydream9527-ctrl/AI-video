@@ -1,0 +1,40 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 第 1 次生成，seed 20262901
+[run] 已提交 prompt_id=7b5dc8b3-874e-49a6-bbe2-b47758d31416
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_09_两百多，泡得舒服\04_切片视频\shot_01_00032_.mp4 (3051742 bytes)
+[run-project]   1.90–9.90  70分钟的云书意境, 得四位数吧。
+[run-project] shot_02 第 1 次生成，seed 20262902
+[run] 已提交 prompt_id=c34dcd0a-be20-4667-a95d-dc75f7551821
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_09_两百多，泡得舒服\04_切片视频\shot_02_00034_.mp4 (1515697 bytes)
+[run-project]   2.77–10.03  少猜一味,再给你两次机会。
+[run-project] shot_03 第 1 次生成，seed 20262903
+[run] 已提交 prompt_id=6361bcbc-ac59-42a0-a5e9-5bff150bdb62
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_09_两百多，泡得舒服\04_切片视频\shot_03_00055_.mp4 (3646697 bytes)
+[run-project]   1.30–9.54  8开头的，5开头的。
+[run-project] shot_04 第 1 次生成，seed 20262904
+[run] 已提交 prompt_id=b1ef2605-83dd-4f9c-b7f6-49b4f2178e70
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_09_两百多，泡得舒服\04_切片视频\shot_04_00015_.mp4 (4443816 bytes)
+[run-project]   2.80–8.80  这款团购两百多,具体价看团购页。
+[run-project] shot_05 第 1 次生成，seed 20262905
+[run] 已提交 prompt_id=7efe531e-145e-47fc-b96c-389ef63ed49e
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_09_两百多，泡得舒服\04_切片视频\shot_05_00009_.mp4 (1419466 bytes)
+[run-project]   0.18–2.68  随时退的条件也看清。
+[run-project]   2.68–6.82  光算账我就累了。
+[speedup] shot_01.mp4 -> fast_01.mp4  factor=1.776316  2853274 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_09_两百多，泡得舒服\04_切片视频\fast\fast_01.mp4
+[speedup] shot_02.mp4 -> fast_02.mp4  factor=1.776316  1513051 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_09_两百多，泡得舒服\04_切片视频\fast\fast_02.mp4
+[speedup] shot_03.mp4 -> fast_03.mp4  factor=1.776316  3305880 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_09_两百多，泡得舒服\04_切片视频\fast\fast_03.mp4
+[speedup] shot_04.mp4 -> fast_04.mp4  factor=1.776316  3905414 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_09_两百多，泡得舒服\04_切片视频\fast\fast_04.mp4
+[speedup] shot_05.mp4 -> fast_05.mp4  factor=1.776316  1429230 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_09_两百多，泡得舒服\04_切片视频\fast\fast_05.mp4
+[run-project] 本次所选镜头原速和变速听写通过。剪辑前请逐镜复核画面并试听。
+先查看进度  python pipeline/aiv.py status "E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20"
+记录复核结果（填 pass 或 fail）  python pipeline/aiv.py review-shot "E:\video\视频项目\顺风顺水休闲洗浴\campaigns\v3test20\episodes\ep_09_两百多，泡得舒服" 镜号 结果 --note "复核依据"

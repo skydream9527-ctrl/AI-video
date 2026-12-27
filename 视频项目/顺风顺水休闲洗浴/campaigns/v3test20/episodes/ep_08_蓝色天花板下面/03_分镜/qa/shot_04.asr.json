@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_08_蓝色天花板下面\\04_切片视频\\shot_04.mp4",
+  "clip_sha": "475cb8c628e8659b3dad073b8c6323b8d56cf2baa563496b12e9874eaaff8b35",
+  "model": "small",
+  "segments": [
+    {
+      "start": 1.42,
+      "end": 6.97,
+      "text": "还真到遇迟了，原来得自己走!"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "还真到浴池了。",
+    "原来得自己走！"
+  ],
+  "matches": [
+    {
+      "line": "还真到浴池了。",
+      "matched": true,
+      "similarity": 0.667,
+      "segment": 0,
+      "start": 1.42,
+      "end": 4.195
+    },
+    {
+      "line": "原来得自己走！",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 4.195,
+      "end": 6.97
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125
+}

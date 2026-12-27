@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_03",
+  "generation_key": "ac23a8c93b9baaaf64c623ac6ab52ba9dbda659cee393c56f5ede7611e62b425",
+  "clip_sha": "a9a072fdf423b2878fba5ae14a39221af8b27d3a29b2b2d36c5a7f486db7a54e",
+  "fast_sha": "28581ca9a0ee76e2899ce731599f6859af2c206f689c57869092cf91c9a51d7f",
+  "factor": 1.421053,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "实际看 pipeline/_work/review_20261226/ep_08_fast_review.jpg（1fps 逐镜看帧拼图） 中 shot_03 的 1fps 全片段帧，并比对 03_分镜/qa QA 拼图与原速/变速听写：台面镜面反射镜头，阿星与镜中像对应、椅背与台面小物无穿帮，7 帧反射关系稳定，符合镜面反射复核项。",
+  "at": "2026-12-27T00:37:10"
+}

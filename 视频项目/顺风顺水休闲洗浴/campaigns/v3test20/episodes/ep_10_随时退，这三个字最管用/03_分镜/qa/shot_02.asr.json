@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_10_随时退，这三个字最管用\\04_切片视频\\shot_02.mp4",
+  "clip_sha": "f25441c673ee246aff6be577a68b1b33b96c2d74d1930e4c66e7f6ddf4ff2b75",
+  "model": "small",
+  "segments": [
+    {
+      "start": 2.74,
+      "end": 9.34,
+      "text": "人占好 说的是退券 先看团购业怎么写"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "人站好，说的是退券。",
+    "先看团购页怎么写。"
+  ],
+  "matches": [
+    {
+      "line": "人站好，说的是退券。",
+      "matched": true,
+      "similarity": 0.875,
+      "segment": 0,
+      "start": 2.74,
+      "end": 6.04
+    },
+    {
+      "line": "先看团购页怎么写。",
+      "matched": true,
+      "similarity": 0.875,
+      "segment": 0,
+      "start": 6.04,
+      "end": 9.34
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 10.125
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_03",
+  "generation_key": "fb72bd39dbe767bc332dee307c9ab8b318bcf2a23e8d644b64600d88ebd281e4",
+  "clip_sha": "6a2ca40c24a4dc3f0c5b80eb4139c0997439a106a83598434282a66fdaf64eb1",
+  "fast_sha": "ce6f30414356565482a1bbe989f188e951940a940086b3b95d0d5b531ebd8ac1",
+  "factor": 1.43617,
+  "subtitle_mask": {
+    "x": 0.14,
+    "y": 0.6802,
+    "w": 0.72,
+    "h": 0.0563,
+    "spans": [
+      [
+        0.155,
+        2.22
+      ],
+      [
+        4.78,
+        8.72
+      ]
+    ],
+    "clip_sha": "6a2ca40c24a4dc3f0c5b80eb4139c0997439a106a83598434282a66fdaf64eb1"
+  },
+  "verdict": "pass",
+  "note": "实际看 pipeline/_work/review_20261226/ep_10_fast_review.jpg（1fps 逐镜看帧拼图） 中 shot_03 的 1fps 全片段帧，并比对 03_分镜/qa QA 拼图与原速/变速听写：扇形灯前两人分立床两侧的双人镜头（补候选 2 修正一人坐一人站），7 帧站位与人数稳定；原片 652-706px H3 字幕按 0.155-2.22s、4.78-8.72s 掩膜后无残留，台词强调「先看团购页怎么写」不越事实边界。",
+  "at": "2026-12-27T00:37:12"
+}
