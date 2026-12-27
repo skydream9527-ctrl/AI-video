@@ -1,0 +1,51 @@
+{
+  "machine": "WIN-3080",
+  "cpu": "i7-12700F 12C20T",
+  "ram_total_gb": 31.8,
+  "gpu": "RTX 3080 12GB",
+  "episodes": [
+    "ep_07",
+    "ep_08",
+    "ep_09",
+    "ep_10"
+  ],
+  "note": "隔离副本 compile_ready 全量编译+preflight，同一副本快照，3轮取中位",
+  "results": {
+    "jobs1": {
+      "wall_s": [
+        17.981,
+        18.36,
+        18.91
+      ],
+      "median_s": 18.36,
+      "cpu_peak_pct": 38.6,
+      "cpu_avg_pct": 15.7,
+      "ram_peak_gb": 15.0,
+      "samples": 221
+    },
+    "jobs2": {
+      "wall_s": [
+        10.794,
+        10.853,
+        10.862
+      ],
+      "median_s": 10.853,
+      "cpu_peak_pct": 34.1,
+      "cpu_avg_pct": 16.1,
+      "ram_peak_gb": 15.1,
+      "samples": 132
+    },
+    "jobs4": {
+      "wall_s": [
+        6.129,
+        5.986,
+        6.369
+      ],
+      "median_s": 6.129,
+      "cpu_peak_pct": 37.7,
+      "cpu_avg_pct": 24.0,
+      "ram_peak_gb": 15.1,
+      "samples": 75
+    }
+  }
+}

@@ -1,0 +1,542 @@
+{
+  "ep_02": [
+    {
+      "shot": "shot_01",
+      "say": [
+        [
+          "alien_guest",
+          "老周，等一下！",
+          "alert"
+        ],
+        [
+          "alien_guest",
+          "泡这个池子另算钱吗？",
+          "cautious"
+        ]
+      ],
+      "asr": {
+        "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_02_浴资里还带一池子水\\04_切片视频\\shot_01.mp4",
+        "clip_sha": "8cbf73256a93b1ff726b29c94d07cfd92320a2f39ab7e26629bbf0f0df995569",
+        "model": "small",
+        "segments": [
+          {
+            "start": 0.62,
+            "end": 8.18,
+            "text": "老周,等一下,泡这个池子另算钱吗?"
+          }
+        ],
+        "no_dialogue": false,
+        "qa_version": 2,
+        "expected": [
+          "老周，等一下！",
+          "泡这个池子另算钱吗？"
+        ],
+        "matches": [
+          {
+            "line": "老周，等一下！",
+            "matched": true,
+            "similarity": 1.0,
+            "segment": 0,
+            "start": 0.62,
+            "end": 3.32
+          },
+          {
+            "line": "泡这个池子另算钱吗？",
+            "matched": true,
+            "similarity": 1.0,
+            "segment": 0,
+            "start": 3.32,
+            "end": 8.18
+          }
+        ],
+        "extra": [],
+        "minor_insertions": [],
+        "warnings": [],
+        "verdict": "pass",
+        "reasons": [],
+        "duration": 10.125
+      }
+    },
+    {
+      "shot": "shot_02",
+      "say": [
+        [
+          "regular_guest",
+          "男士浴资含泡澡。",
+          "matter-of-fact"
+        ],
+        [
+          "alien_guest",
+          "那我能泡多大一块？",
+          "earnest"
+        ]
+      ],
+      "asr": {
+        "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_02_浴资里还带一池子水\\04_切片视频\\shot_02.mp4",
+        "clip_sha": "1210a5a764370e47bd7e22d1226d75edfb17a13fc4c532383135c8ba75623740",
+        "model": "small",
+        "segments": [
+          {
+            "start": 0.43,
+            "end": 9.75,
+            "text": "男士预资含泡藻,那我能泡多大一块?"
+          }
+        ],
+        "no_dialogue": false,
+        "qa_version": 2,
+        "expected": [
+          "男士浴资含泡澡。",
+          "那我能泡多大一块？"
+        ],
+        "matches": [
+          {
+            "line": "男士浴资含泡澡。",
+            "matched": true,
+            "similarity": 0.714,
+            "segment": 0,
+            "start": 0.43,
+            "end": 4.158
+          },
+          {
+            "line": "那我能泡多大一块？",
+            "matched": true,
+            "similarity": 1.0,
+            "segment": 0,
+            "start": 4.779,
+            "end": 9.75
+          }
+        ],
+        "extra": [],
+        "minor_insertions": [],
+        "warnings": [],
+        "verdict": "pass",
+        "reasons": [],
+        "duration": 10.125
+      }
+    },
+    {
+      "shot": "shot_03",
+      "say": [
+        [
+          "regular_guest",
+          "多大一块？",
+          "puzzled"
+        ],
+        [
+          "regular_guest",
+          "你来泡澡还是量房啊？",
+          "dryly amused"
+        ]
+      ],
+      "asr": {
+        "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_02_浴资里还带一池子水\\04_切片视频\\shot_03.mp4",
+        "clip_sha": "4622360fd251d7b236a12af60ab383703d36d7ac5c9deb770e120f8b0647e15a",
+        "model": "small",
+        "segments": [
+          {
+            "start": 0.3,
+            "end": 9.6,
+            "text": "多大一块，你来泡澡还是凉房啊?"
+          }
+        ],
+        "no_dialogue": false,
+        "qa_version": 2,
+        "expected": [
+          "多大一块？",
+          "你来泡澡还是量房啊？"
+        ],
+        "matches": [
+          {
+            "line": "多大一块？",
+            "matched": true,
+            "similarity": 1.0,
+            "segment": 0,
+            "start": 0.3,
+            "end": 3.162
+          },
+          {
+            "line": "你来泡澡还是量房啊？",
+            "matched": true,
+            "similarity": 0.889,
+            "segment": 0,
+            "start": 3.162,
+            "end": 9.6
+          }
+        ],
+        "extra": [],
+        "minor_insertions": [],
+        "warnings": [],
+        "verdict": "pass",
+        "reasons": [],
+        "duration": 10.125
+      }
+    },
+    {
+      "shot": "shot_04",
+      "say": [
+        [
+          "alien_guest",
+          "我先去冲个澡！",
+          "cheerful"
+        ],
+        [
+          "regular_guest",
+          "不量尺寸啦？",
+          "teasing"
+        ]
+      ],
+      "asr": {
+        "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_02_浴资里还带一池子水\\04_切片视频\\shot_04.mp4",
+        "clip_sha": "29b00ac7525fa0faa6a4fd6445e11bc185046435c54ecc68a4246989e6a12231",
+        "model": "small",
+        "segments": [
+          {
+            "start": 2.29,
+            "end": 7.63,
+            "text": "我先去冲个早﹐ 不量尺寸啦。"
+          }
+        ],
+        "no_dialogue": false,
+        "qa_version": 2,
+        "expected": [
+          "我先去冲个澡！",
+          "不量尺寸啦？"
+        ],
+        "matches": [
+          {
+            "line": "我先去冲个澡！",
+            "matched": true,
+            "similarity": 0.833,
+            "segment": 0,
+            "start": 2.29,
+            "end": 4.717
+          },
+          {
+            "line": "不量尺寸啦？",
+            "matched": true,
+            "similarity": 1.0,
+            "segment": 0,
+            "start": 5.203,
+            "end": 7.63
+          }
+        ],
+        "extra": [],
+        "minor_insertions": [],
+        "warnings": [],
+        "verdict": "pass",
+        "reasons": [],
+        "duration": 10.125
+      }
+    }
+  ],
+  "ep_03": [
+    {
+      "shot": "shot_01",
+      "say": "",
+      "asr": {
+        "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\04_切片视频\\shot_01.mp4",
+        "clip_sha": "881cfe7e909383f43dfe885bd50886457d3c2ed5d0066fbeb03655c9723293c1",
+        "model": "small",
+        "segments": [],
+        "no_dialogue": true,
+        "qa_version": 2,
+        "expected": [],
+        "verdict": "pass",
+        "reasons": [],
+        "duration": 10.125
+      }
+    },
+    {
+      "shot": "shot_02",
+      "say": [
+        [
+          "alien_guest",
+          "这手法，练过吧？",
+          "impressed"
+        ],
+        [
+          "alien_guest",
+          "我还有俩问题。",
+          "eager"
+        ]
+      ],
+      "asr": {
+        "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\04_切片视频\\shot_02.mp4",
+        "clip_sha": "83b9f23d56dee3525c2d00a3314eb69be7060db1152afc0d754684bc2cb39920",
+        "model": "small",
+        "segments": [
+          {
+            "start": 0.75,
+            "end": 8.32,
+            "text": "这手法 练过吧 我还有俩问题。"
+          }
+        ],
+        "no_dialogue": false,
+        "qa_version": 2,
+        "expected": [
+          "这手法，练过吧？",
+          "我还有俩问题。"
+        ],
+        "matches": [
+          {
+            "line": "这手法，练过吧？",
+            "matched": true,
+            "similarity": 1.0,
+            "segment": 0,
+            "start": 0.75,
+            "end": 4.535
+          },
+          {
+            "line": "我还有俩问题。",
+            "matched": true,
+            "similarity": 1.0,
+            "segment": 0,
+            "start": 4.535,
+            "end": 8.32
+          }
+        ],
+        "extra": [],
+        "minor_insertions": [],
+        "warnings": [],
+        "verdict": "pass",
+        "reasons": [],
+        "duration": 10.125
+      }
+    },
+    {
+      "shot": "shot_03",
+      "say": [
+        [
+          "regular_guest",
+          "一人一床一技师。",
+          "assured"
+        ],
+        [
+          "regular_guest",
+          "哎，那俩问题呢？",
+          "gently amused"
+        ]
+      ],
+      "asr": {
+        "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_03_这手法，是不是练过\\04_切片视频\\shot_03.mp4",
+        "clip_sha": "893b9a6afd269e472ba732124dfbdd3bdb52c5e7d519ce61c109a24100ec9740",
+        "model": "small",
+        "segments": [
+          {
+            "start": 0.3,
+            "end": 9.94,
+            "text": "一人一床一计时,那俩问题呢?"
+          }
+        ],
+        "no_dialogue": false,
+        "qa_version": 2,
+        "expected": [
+          "一人一床一技师。",
+          "哎，那俩问题呢？"
+        ],
+        "matches": [
+          {
+            "line": "一人一床一技师。",
+            "matched": true,
+            "similarity": 0.714,
+            "segment": 0,
+            "start": 0.3,
+            "end": 4.317
+          },
+          {
+            "line": "哎，那俩问题呢？",
+            "matched": true,
+            "similarity": 0.833,
+            "segment": 0,
+            "start": 5.923,
+            "end": 9.94
+          }
+        ],
+        "extra": [],
+        "minor_insertions": [],
+        "warnings": [],
+        "verdict": "pass",
+        "reasons": [],
+        "duration": 10.125
+      }
+    }
+  ],
+  "ep_04": [
+    {
+      "shot": "shot_01",
+      "say": [
+        [
+          "alien_guest",
+          "你们把天搬进来了？",
+          "astonished"
+        ],
+        [
+          "regular_guest",
+          "看仔细，蓝马赛克！",
+          "amused"
+        ]
+      ],
+      "asr": {
+        "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_04_这池子蓝得不像话\\04_切片视频\\shot_01.mp4",
+        "clip_sha": "9cf8e4783836b9f54ad8ecff1dba8477abc776464849d2905069dae2fb40d910",
+        "model": "small",
+        "segments": [
+          {
+            "start": 0.78,
+            "end": 2.78,
+            "text": "你们把天搬进来啦!"
+          },
+          {
+            "start": 2.78,
+            "end": 8.12,
+            "text": "看仔细! 蓝马赛克!"
+          }
+        ],
+        "no_dialogue": false,
+        "qa_version": 2,
+        "expected": [
+          "你们把天搬进来了？",
+          "看仔细，蓝马赛克！"
+        ],
+        "matches": [
+          {
+            "line": "你们把天搬进来了？",
+            "matched": true,
+            "similarity": 0.875,
+            "segment": 0,
+            "start": 0.78,
+            "end": 2.53
+          },
+          {
+            "line": "看仔细，蓝马赛克！",
+            "matched": true,
+            "similarity": 1.0,
+            "segment": 1,
+            "start": 2.78,
+            "end": 8.12
+          }
+        ],
+        "extra": [],
+        "minor_insertions": [],
+        "warnings": [],
+        "verdict": "pass",
+        "reasons": [],
+        "duration": 10.125
+      }
+    },
+    {
+      "shot": "shot_02",
+      "say": [
+        [
+          "alien_guest",
+          "这得有多少块啊？",
+          "absorbed"
+        ],
+        [
+          "alien_guest",
+          "水一晃，又得重数！",
+          "frustrated"
+        ]
+      ],
+      "asr": {
+        "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_04_这池子蓝得不像话\\04_切片视频\\shot_02.mp4",
+        "clip_sha": "138e2025f3f8a6ec0c0c227a61ccccac163be324774634b3586fa57320ae8638",
+        "model": "small",
+        "segments": [
+          {
+            "start": 0.53,
+            "end": 7.77,
+            "text": "这得有多少块啊，水一晃,又得重熟。"
+          }
+        ],
+        "no_dialogue": false,
+        "qa_version": 2,
+        "expected": [
+          "这得有多少块啊？",
+          "水一晃，又得重数！"
+        ],
+        "matches": [
+          {
+            "line": "这得有多少块啊？",
+            "matched": true,
+            "similarity": 1.0,
+            "segment": 0,
+            "start": 0.53,
+            "end": 4.15
+          },
+          {
+            "line": "水一晃，又得重数！",
+            "matched": true,
+            "similarity": 0.857,
+            "segment": 0,
+            "start": 4.15,
+            "end": 7.253
+          }
+        ],
+        "extra": [],
+        "minor_insertions": [],
+        "warnings": [],
+        "verdict": "pass",
+        "reasons": [],
+        "duration": 10.125
+      }
+    },
+    {
+      "shot": "shot_03",
+      "say": [
+        [
+          "regular_guest",
+          "这回不数了吧？",
+          "playful"
+        ],
+        [
+          "alien_guest",
+          "这回数木板。",
+          "deadpan"
+        ]
+      ],
+      "asr": {
+        "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\campaigns\\v3test20\\episodes\\ep_04_这池子蓝得不像话\\04_切片视频\\shot_03.mp4",
+        "clip_sha": "1c672dfcb4da60344ea73c2e5679c725edaaab72c59faeef165646c624e89dd9",
+        "model": "small",
+        "segments": [
+          {
+            "start": 0.34,
+            "end": 7.34,
+            "text": "这回不数了吧﹐这回数木板。"
+          }
+        ],
+        "no_dialogue": false,
+        "qa_version": 2,
+        "expected": [
+          "这回不数了吧？",
+          "这回数木板。"
+        ],
+        "matches": [
+          {
+            "line": "这回不数了吧？",
+            "matched": true,
+            "similarity": 1.0,
+            "segment": 0,
+            "start": 0.34,
+            "end": 4.158
+          },
+          {
+            "line": "这回数木板。",
+            "matched": true,
+            "similarity": 1.0,
+            "segment": 0,
+            "start": 4.158,
+            "end": 7.34
+          }
+        ],
+        "extra": [],
+        "minor_insertions": [],
+        "warnings": [],
+        "verdict": "pass",
+        "reasons": [],
+        "duration": 10.125
+      }
+    }
+  ]
+}
