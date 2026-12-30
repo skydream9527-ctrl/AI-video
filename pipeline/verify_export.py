@@ -254,6 +254,11 @@ def check_subtitles(ff: str, video: Path, base: Path | None, exp: dict, info: di
             verdict, level = "TOO-SMALL（在位但字号过小，需放大到 20）", "FAIL"
         else:
             verdict, level = "MISSING（未渲染或位置不在下方字幕带）", "FAIL"
+        center = exp.get("tail_center" if s.get("tail") else "subtitle_center")
+        if center is not None and level == "OK":
+            measured = (bands[0][0] + bands[-1][1]) / (2*h)
+            if abs(measured - center) > 0.055:
+                level, verdict = "WARN", f"字幕中心 {measured:.1%} 偏离预设 {center:.1%}，请检查平台遮挡"
         strip = strip_dir / f"strip_{i:02d}_t{t:06.2f}.jpg"
         save_strip(ff, video, t, w, h, strip)
         if base and base_frame is None:
@@ -305,6 +310,9 @@ def check_audio(ff: str, video: Path, exp: dict) -> list[dict]:
                 ok = mean is not None and abs(mean - target) <= tolerance
                 detail = f"尾卡区间平均音量 {mean}dB，源音乐目标 {target}±{tolerance}dB；是否好听需人工听"
             faint = ok and target is not None and mean <= BGM_MIN_DB
+            if exp.get("mix") == "speech" and mean is not None and -85 < mean <= BGM_MIN_DB:
+                faint = True
+                detail += "。动态混音偏弱，请复听"
             if faint:
                 detail += "。配乐在位但偏轻，手机外放可能听不见"
             out.append({"item": "bgm", "verdict": "WARN" if faint else "OK" if ok else "FAIL", "detail": detail})
@@ -375,6 +383,20 @@ def main() -> None:
             level = {"blocked": "FAIL", "warning": "WARN", "ok": "OK"}[assessment["status"]]
             results.append({"item": "企划时长", "verdict": level, "detail": assessment["message"]})
     results += check_subtitles(ff, video, base, exp, info, strip_dir) + check_audio(ff, video, exp)
+    if rid == "final":
+        import quality
+        dynamic = exp.get("mix") == "speech"
+        try:
+            info["audio"] = m = quality.analyze(ff, video, True)
+            over = m["dbtp"] > PEAK_MAX
+            off = dynamic and abs(m["lufs"] - exp.get("target_lufs", -16)) > 2
+            results.append({"item": "loudness",
+                            "verdict": "FAIL" if over and dynamic else "WARN" if over or off else "OK",
+                            "detail": f"{m['lufs']} LUFS，LRA {m['lra']} LU，真峰值 {m['dbtp']} dBTP，"
+                                      f"低于 -40 dB 且持续至少 0.35 秒的部分共 {m['quiet_sec']} 秒"})
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            results.append({"item": "loudness", "verdict": "FAIL" if dynamic else "WARN",
+                            "detail": f"无法复测响度和真峰值 {exc}"})
     for r in results:
         print(f"[verify] {r['verdict']:<4} {r['item']:<16} {r['detail']}")
     verdict = "FAIL" if any(r["verdict"] == "FAIL" for r in results) else "PASS"

@@ -28,6 +28,7 @@ from datetime import datetime
 from pathlib import Path
 
 import rules
+import post
 import visual_review
 from ffmpeg_path import probe_duration, require_ffmpeg
 from jy_rounds import SUB_LINE_LIMIT as LINE_LIMIT
@@ -99,8 +100,19 @@ def _find_in_assets(project: Path, pattern_or_name: str) -> Path | None:
     return None
 
 
-def _find_bgm(project: Path) -> Path | None:
-    """BGM 查找顺序：本项目 02_素材 → 门店 shared_assets → 旧系列 _系列共享。"""
+def _find_bgm(project: Path, data=None) -> Path | None:
+    data = data or {}
+    name = post.options(data).get("bgm")
+    if name:
+        for folder in _shared_asset_dirs(project):
+            candidate = folder / name
+            if candidate.is_file() and candidate.resolve().is_relative_to(folder.resolve()):
+                return candidate.resolve()
+        raise ValueError(f"指定的背景音乐不存在 {name}")
+    if data.get("edit_style"):
+        preferred = _find_in_assets(project, f"BGM_{preset(data['edit_style'])['name']}_*.mp3")
+        if preferred:
+            return preferred
     return _find_in_assets(project, "BGM_*.mp3")
 
 
@@ -118,7 +130,7 @@ def _reviewed_timing(shot: dict) -> dict | None:
 def build_plan(data: dict, durations: dict, asr: dict, tail_file: str | None,
                tail_duration: float | None = None, opening_card: dict | None = None) -> dict:
     """data 为 shots.json；durations 为 {镜头 id: 变速后时长}；asr 为 {镜头 id: 听写片段列表}。"""
-    style = preset(data.get("edit_style"))
+    style = post.style(data)
     if tail_duration is None:
         tail_duration = style["tail"]
     factor = data["speedup"]["factor"]
@@ -247,7 +259,7 @@ def render_markdown(plan: dict, name: str, export_name: str, bgm_file: str | Non
             tail_block += (
                 f"**尾卡字幕（剪映文字轨，随本轮导出）**：在尾卡区间 {tail['start']:.2f}–{tail['end']:.2f}s "
                 f"添加一条字幕，文本逐字为「{'／'.join(tail['subtitle'])}」（`／` 表示换行）；"
-                "白色普通字体、水平居中，放在画面高度约 60% 处（招牌下方），不遮挡招牌文字；"
+                f"白色普通字体、水平居中，放在画面高度约 {plan['style'].get('tail_center', .80):.0%} 处（招牌下方），不遮挡招牌文字；"
                 "不加动画/花字/描边动效。这是台词之外的补充文案，不配语音。\n\n"
             )
         last_rule = f"最后一条 {plan['subtitles'][-1]['end']:.1f}s 结束，**不跨进门头尾卡区间**。" if plan["subtitles"] else ""
@@ -345,6 +357,8 @@ def main() -> None:
         visual_review.require(project, data, book)
     except ValueError as exc:
         raise SystemExit(f"[edit_plan] {exc}") from exc
+    import fact_review
+    fact_review.require(project, data)
     durations, asr = {}, {}
     for i, shot in enumerate(data["shots"], 1):
         fast = fast_dir / f"fast_{i:02d}.mp4"
@@ -408,7 +422,7 @@ def main() -> None:
         if opening_path:
             opening_cfg["file"] = opening_path.name
 
-    bgm = _find_bgm(project)
+    bgm = _find_bgm(project, data)
     if bgm is None:
         print("[edit_plan] 提示: 本项目与共享素材目录都没有 BGM_*.mp3，ffmpeg 成片将没有配乐，"
               "建议把系列同款曲放到门店 shared_assets/BGM_*.mp3 后重跑", flush=True)

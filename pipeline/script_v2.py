@@ -7,7 +7,23 @@ from campaign_common import NARRATIVE_TEMPLATES, PACING_PRESETS, SKELETON_LINES
 SCHEMA = "ai-video-episode/v2"
 
 
-def expand(ep: dict, profile: dict) -> dict:
+def preview_spans(row, seconds):
+    lines = row.get("say", [])
+    if (not row.get("h3_action") or not lines or seconds >= 8.5
+            or any(o.get("field") == "dialogue_timing" for o in row.get("overrides", []))):
+        return SKELETON_LINES
+    # H3 receives dialogue tags. These timestamps are only used for editing estimates.
+    start, end = 0.4, int((seconds - 0.9) * 10) / 10
+    if end - start < (1.8 if len(lines) == 2 else 0.5):
+        raise ValueError(f"{row.get('id', '分镜')} 过短，请减少台词或延长片段")
+    if len(lines) == 1:
+        return [(start, end)]
+    a, b = (max(1, len(line[1])) for line in lines)
+    cut = round(start + max(0.5, min(end - start - 1.4, (end - start - 0.9) * a / (a + b))), 1)
+    return [(start, cut), (round(cut + 0.9, 1), end)]
+
+
+def expand(ep: dict, profile: dict, seconds=10.125) -> dict:
     if ep.get("schema") != SCHEMA:
         return ep
     if (
@@ -22,11 +38,12 @@ def expand(ep: dict, profile: dict) -> dict:
         lines = row.get("say", [])
         if len(lines) > 2:
             raise ValueError("精简格式每镜最多两句，更多台词请拆镜")
+        if any(not isinstance(line, (list, tuple)) or not 2 <= len(line) <= 3
+               or not isinstance(line[1], str) or not line[1].strip() for line in lines):
+            raise ValueError("say 应为 [角色 ID, 台词, 可选语气]")
         cast = row.get("cast", ep.get("cast_ids", []))
         dialogue = []
-        for line, (start, end) in zip(lines, SKELETON_LINES):
-            if not 2 <= len(line) <= 3 or not line[1].strip():
-                raise ValueError("say 应为 [角色 ID, 台词, 可选语气]")
+        for line, (start, end) in zip(lines, preview_spans(row, seconds)):
             dialogue.append(
                 {
                     "speaker_id": line[0],
@@ -111,8 +128,8 @@ def inspect_script(ep, seconds, factor):
         if not ep.get(k)
     ]
     op = ep.get("opening_card") or {}
-    offset = float(op.get("duration", 0)) if op.get("mode") == "prepend" else 0
-    times = {"门店": 0 if op else None, "主卖点": None}
+    offset = float(op.get("duration", .8)) if op.get("file") and str(op.get("mode")).strip().lower() == "prepend" else 0
+    times = {"门店": 0 if op.get("file") else None, "主卖点": None}
     for row in ep["shots"]:
         if (
             times["门店"] is None

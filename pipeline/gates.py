@@ -5,7 +5,7 @@ from campaign_common import _load_json as read
 from campaign_common import _locate_store_dir, _now
 from orchestrator import save
 from state import file_sha256, text_sha
-from store_review import review_store
+from store_review import review_store, shared_manifest
 
 ORDER = ("store", "plan", "pilot")
 
@@ -55,7 +55,11 @@ def waiting(root, gate):
     for name in ORDER[: ORDER.index(gate) + 1]:
         path = receipt(root, name)
         try:
-            recorded = read(path)["digest"]
+            approval = read(path)
+            recorded = approval["digest"]
+            if name == "store" and "shared_assets" in approval:
+                if approval["shared_assets"] != shared_manifest(path.parent):
+                    return "approve_store"
             current, missing = _fingerprint(root, name)
             if recorded != current:
                 return "approve_" + name
@@ -119,6 +123,8 @@ def approve(root, gate, note):
         ):
             raise ValueError(f"计划、目标或试片数量不符 {errors}")
     data = {"gate": gate, "at": _now(), "note": note, "digest": digest(root, gate)}
+    if gate == "store":
+        data["shared_assets"] = shared_manifest(root)
     if gate == "pilot":
         data["settings"] = cfg
         data["pilots"] = [r["id"] for r in plan["episodes"] if r.get("pilot")]

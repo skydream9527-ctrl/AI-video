@@ -273,6 +273,10 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
     subtitle_timing = overrides.last_set(ovs, "subtitle_timing")
     if subtitle_timing and len(subtitle_timing["spans"]) != len(lines):
         raise SystemExit(f"[compile] {where} 的 subtitle_timing 必须逐句对应台词")
+    roles = sh.get("fact_roles")
+    if roles is not None and (not isinstance(roles, list) or len(roles) != len(lines)
+                              or any(v not in ("疑问", "猜价", "纠正", "承诺", "普通") for v in roles)):
+        raise ValueError(f"{where} fact_roles 应逐句指定疑问、猜价、纠正、承诺或普通")
     spec = ctx["spec"]
     shot = {
         "id": sid,
@@ -293,6 +297,8 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
         **({"ref_crop": ref_crop} if ref_crop else {}),
         "scene": str(sh.get("scene_name") or ""),
         "lines": lines,
+        **({"fact_roles": roles} if roles else {}),
+        **({"point": sh["point"]} if sh.get("point") else {}),
         "subtitle": [{"time": "TODO-按ASR实测", "text": t} for t in lines],
         "kf_prompt": kf_prompt,
         "motion_prompt": motion_prompt,
@@ -343,7 +349,7 @@ def _collect_cast(ep: dict, char_map: dict) -> list[str]:
 def _resolve_spec(ep: dict, ep_dir: Path) -> dict:
     spec = dict(DEFAULT_H3_SPEC)
     prev_shots = ep_dir / "05_ComfyUI工作流" / "shots.json"
-    if prev_shots.is_file():
+    if ep.get("schema") != script_v2.SCHEMA and prev_shots.is_file():
         try:
             prev = json.loads(prev_shots.read_text(encoding="utf-8-sig"))
             if isinstance(prev.get("spec"), dict) and prev["spec"]:
@@ -352,6 +358,16 @@ def _resolve_spec(ep: dict, ep_dir: Path) -> dict:
             pass  # 旧文件坏了不影响取默认规格；覆盖前 provenance.read_previous 会再报
     if isinstance(ep.get("spec"), dict) and ep["spec"]:
         spec.update(ep["spec"])
+    fps, frames = spec.get("fps"), spec.get("frames")
+    if type(fps) is not int or fps <= 0 or type(frames) is not int or frames <= 0 or frames % 17 != 5:
+        raise ValueError("检查帧率与帧数，H3 需要正整数 fps 和 17k+5 帧")
+    # Preserve equivalent historical rounding, including the generation key.
+    declared = (ep.get("spec") or {}).get("seconds")
+    if declared is not None and (type(declared) not in (int, float)
+                                 or not abs(declared - frames / fps) <= 0.0005):
+        raise ValueError("spec.seconds 与 frames/fps 冲突，请移除 seconds 或修正帧数")
+    if declared is None:
+        spec["seconds"] = round(frames / fps, 6)
     return spec
 
 
@@ -366,7 +382,25 @@ def compile_episode(episode_path: Path, force: bool = False) -> dict:
     ep_dir = episode_path.parent
     store_dir = _locate_store_dir(episode_path)
     profile = _load_json(store_dir / "store_profile.json")
-    ep = script_v2.expand(ep, profile)
+    spec = _resolve_spec(ep, ep_dir)
+    points = {p["id"]: p for p in profile.get("selling_points", [])}
+    audited = any("status" in p for p in points.values())
+
+    def check_point(label, key):
+        if key and "selling_points" in profile and (
+            key not in points or (audited and points[key].get("status") != "confirmed")
+        ):
+            raise ValueError(f"{label} 卖点不存在或待确认 {key}")
+
+    if audited and ep.get("schema") == script_v2.SCHEMA:
+        check_point("主卖点", ep.get("primary_selling_point"))
+        for key in ep.get("secondary_selling_points") or []:
+            check_point("辅助卖点", key)
+    for row in ep.get("shots", []):
+        if any(k in row for k in ("frames", "length", "length_preset", "seconds")) or row.get("broll"):
+            raise ValueError(f"{row.get('id', '分镜')} 尚不支持逐镜时长或 broll，请使用整集 spec")
+        check_point(row.get("id", "分镜"), row.get("point"))
+    ep = script_v2.expand(ep, profile, spec["seconds"])
     cast_bible = _load_json(store_dir / "cast_bible.json")
 
     style = str(ep.get("style_override") or profile.get("style_lock") or "").strip()
@@ -392,7 +426,6 @@ def compile_episode(episode_path: Path, force: bool = False) -> dict:
     review = (script_v2.cast_references(store_dir, list(char_map.values()), used_cids)
               if ep.get("schema") == script_v2.SCHEMA else [])
     seed_base = int(ep.get("seed_base") or 20262000)
-    spec = _resolve_spec(ep, ep_dir)
     factor = duration.fitted_speed(ep_dir, ep, spec, pacing_meta["factor"])
 
     ctx = {"episode_id": ep.get("episode_id"), "char_map": char_map, "photo_map": photo_map,
@@ -421,6 +454,9 @@ def compile_episode(episode_path: Path, force: bool = False) -> dict:
         "dialogue_style": pacing_meta["dialogue_style"],
         "shots": [c["shot"] for c in compiled],
     }
+    if "post" in ep or "bgm" in ep:
+        import post
+        shots_data.update(post.options(ep))
     if ep.get("edit_style"):
         from jy_rounds import preset
         shots_data["edit_style"] = preset(ep["edit_style"])["name"]

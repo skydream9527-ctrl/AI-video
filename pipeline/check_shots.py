@@ -312,13 +312,17 @@ def check(data: dict, i2v: bool = False, need_speedup: bool = True,
 
     spec = data.get("spec") or {}
     frames = spec.get("frames")
-    if not isinstance(frames, int) or frames % 17 != 5:
+    if type(frames) is not int or frames <= 0 or frames % 17 != 5:
         errors.append(f"spec.frames 必须落在 17k+5 网格，当前 {frames!r}")
     for key in ("width", "height", "fps", "steps"):
         val = spec.get(key)
-        if not isinstance(val, int) or val <= 0:
+        if type(val) is not int or val <= 0:
             errors.append(f"spec.{key} 必须是正整数，当前 {val!r}")
 
+    if (type(frames) is int and type(spec.get("fps")) is int and spec["fps"] > 0
+            and "seconds" in spec and (type(spec["seconds"]) not in (int, float)
+            or not abs(spec["seconds"] - frames / spec["fps"]) <= 0.0005)):
+        errors.append("spec.seconds 与 frames/fps 冲突")
     speedup = data.get("speedup") or {}
     factor = speedup.get("factor")
     if need_speedup and (not isinstance(factor, (int, float)) or isinstance(factor, bool)
@@ -335,6 +339,7 @@ def check(data: dict, i2v: bool = False, need_speedup: bool = True,
     if require_storefront is None:
         require_storefront = template in ("", "storefront_progressive")
 
+    from fact_review import declared, normalized
     # 事实边界：可选顶层 fact_guardrails.forbidden_claims（禁止出现在台词/尾卡中的未证实承诺词）
     guardrails = data.get("fact_guardrails") or {}
     forbidden_claims = [
@@ -342,7 +347,7 @@ def check(data: dict, i2v: bool = False, need_speedup: bool = True,
     ]
     tail_sub = str(data.get("tail_subtitle") or "")
     for claim in forbidden_claims:
-        if claim in tail_sub:
+        if normalized(claim) and normalized(claim) in normalized(tail_sub):
             errors.append(f"tail_subtitle 触发事实边界禁词「{claim}」")
 
     style = str(data.get("style") or "").strip()
@@ -406,6 +411,8 @@ def check(data: dict, i2v: bool = False, need_speedup: bool = True,
             if i2v and not str(shot.get("first_frame") or "").strip():
                 errors.append(f"{sid}: 缺少 first_frame，无法生成 I2V 工作流")
 
+        for item in declared(shot, data):
+            warnings.append(f"{sid} 宣传事实待核实 " + "、".join(item["reasons"]))
         for line in shot.get("lines") or []:
             line_str = str(line)
             n = speech_chars(line_str)
@@ -413,7 +420,7 @@ def check(data: dict, i2v: bool = False, need_speedup: bool = True,
                 level = "超出上限" if n > LINE_HARD_LIMIT else "偏长"
                 warnings.append(f"{sid}: 台词「{line}」{n} 字{level}（建议 ≤{LINE_SOFT_LIMIT}，上限 {LINE_HARD_LIMIT}）")
             for claim in forbidden_claims:
-                if claim in line_str:
+                if normalized(claim) and normalized(claim) in normalized(line_str):
                     errors.append(f"{sid}: 台词「{line}」触发事实边界禁词「{claim}」")
 
         word = _has_speed_word(shot.get("audio_prompt"))
@@ -421,7 +428,7 @@ def check(data: dict, i2v: bool = False, need_speedup: bool = True,
             warnings.append(f"{sid}: audio_prompt 含「{word}」，生成阶段应保持正常语速（禁止二次提速）")
         audio_str = str(shot.get("audio_prompt") or "")
         for claim in forbidden_claims:
-            if claim in audio_str:
+            if normalized(claim) and normalized(claim) in normalized(audio_str):
                 errors.append(f"{sid}: audio_prompt 触发事实边界禁词「{claim}」")
 
         if pos == 0 and require_storefront:

@@ -63,8 +63,8 @@ def subtitle_style(plan=None) -> str:
         f"（剪映精修下限 {FONT_MIN}，禁止 12——12 号在导出画面里几乎看不见；ffmpeg 正式渲染按字体度量可到 15），"
         f"导出画面上单个汉字高约 {round(CHAR_PX * size / FONT_SIZE)} 像素；"
         f"每行最多 {SUB_LINE_LIMIT} 个汉字，文本框宽 ≤560 像素，左右距画面边缘各 ≥80 像素，首尾汉字不得被裁切；"
-        f"水平居中，用「底部居中」位置预设，字幕块中心在画面高度 **{center:.0%}**（整体落在 70%–92%），"
-        "不遮挡人脸、不放画面顶部；若只有坐标参数：量程 -1~+1 时 `x=0, y=+0.52`，量程 0~1 时 `x=0.5, y=0.76`。"
+        f"水平居中，用「底部居中」位置预设，字幕块中心在画面高度 **{center:.0%}**，"
+        f"不遮挡人脸、不放画面顶部；量程 -1~+1 时 `x=0, y={2*center-1:+.2f}`，量程 0~1 时 `x=0.5, y={center:.2f}`。"
         "禁用入场/退场/循环动画、花字、贴纸、字幕转场/特效/滤镜/蒙版。"
     )
 
@@ -175,7 +175,7 @@ def _r03(plan: dict, name: str, calib: list[dict], rest: list[dict]) -> str:
     if tc.get("subtitle"):
         body += (
             f"**尾卡字幕**：在尾卡区间 {tc['start']:.2f}–{tc['end']:.2f}s 加 1 条，文本逐字为「{'／'.join(tc['subtitle'])}」"
-            f"（`／` 表示换行）；字号 {plan.get('style', {}).get('font', FONT_SIZE)}、白色普通字体、水平居中，放在画面高度约 60%（招牌下方），"
+            f"（`／` 表示换行）；字号 {plan.get('style', {}).get('font', FONT_SIZE)}、白色普通字体、水平居中，放在画面高度约 {plan.get('style', {}).get('tail_center', .80):.0%}（招牌下方），"
             "不遮挡招牌文字、不加动画。这是台词之外的补充文案，不配语音。\n\n"
         )
     return body + f"{voice_rules()}\n\n完成后列出：全片字幕条数、每条起止时间、字号与位置。**本轮不要导出**。\n"
@@ -206,6 +206,8 @@ def _expect(plan: dict, subtitles: list[dict], tail_subtitle: bool, bgm: bool) -
         "width": 720, "height": 1280, "fps": 24,
         "duration": plan["total"],
         "transitions": [t["time"] for t in plan["transitions"]],
+        "subtitle_center": plan.get("style", {}).get("subtitle_center", SUB_CENTER),
+        "tail_center": plan.get("style", {}).get("tail_center", .80),
         "tail": {"start": tc["start"], "end": tc["end"]} if tc else None,
         "subtitles": [{"start": s["start"], "end": s["end"], "text": "／".join(s["lines"])} for s in subtitles],
         "tail_subtitle": ({"start": tc["start"], "end": tc["end"], "text": "／".join(tc["subtitle"])}

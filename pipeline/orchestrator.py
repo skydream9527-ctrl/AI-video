@@ -153,7 +153,7 @@ def execute_stage(root, folder, a):
             a.shots,
             False,
             cfg["attempt_limit"] - 1,
-            cfg.get("asr_model", "small"),
+            cfg.get("asr_model", bridge.qa_shot.DEFAULT_MODEL),
             "cpu",
         )
         if a.stage == "video" or a.shots:
@@ -241,7 +241,8 @@ def _run_episode(root, folder, item, a):
             delivery = delivery_status(root)
             if delivery == "media_missing":
                 return {"waiting": "verify_media"}
-            if delivery == "delivered" and a.cmd == "resume":
+            # Even a compile can change files pinned by an earlier delivery.
+            if delivery == "delivered":
                 return {"ready": "delivered"}
         with (
             gpu()
@@ -326,6 +327,13 @@ def status(folder):
             evidence = read(path) if path.is_file() else {}
             if evidence.get("duration"):
                 r["duration"] = evidence["duration"]
+        if r["compiled"] and not (root / "07_交付/delivery.json").exists() and (root / SHOTS).is_file():
+            import fact_review
+            current_shots = read(root / SHOTS)
+            r["fact_pending"] = [
+                s["id"] for i, s in enumerate(current_shots["shots"], 1)
+                if fact_review.inspect(root, s, i, current_shots)["pending"]
+            ]
         if r["delivered"]:
             action = "done"
         elif (r.get("reports_only") or r["delivery"] in ("media_missing", "legacy_report")
@@ -340,6 +348,9 @@ def status(folder):
         elif (r.get("visual_pending") and r["fast_pass"] == f"{r['shots']}/{r['shots']}"
               and not (jy and jy["next"] == "poll")):
             action = "review_visual"
+        elif (r.get("fact_pending") and r["fast_pass"] == f"{r['shots']}/{r['shots']}"
+              and not (jy and jy["next"] == "poll")):
+            action = "review_facts"
         elif r["delivery"] == "verified":
             action = "review_delivery"
         elif receipt.get("error") and not (jy and jy["next"] == "poll"):
@@ -357,7 +368,7 @@ def status(folder):
                 r["error"] = jy.get("error") or action
         elif r["delivery"] == "exported":
             action = "verify_delivery"
-        elif receipt.get("waiting") not in (None, "edit_in_jianying", "review_delivery", "review_visual", "repair_visual"):
+        elif receipt.get("waiting") not in (None, "edit_in_jianying", "review_delivery", "review_visual", "repair_visual", "review_facts"):
             action = receipt["waiting"]
         elif not r["compiled"]:
             action = "write_script"
@@ -412,6 +423,8 @@ def status_text(report):
         )
         if r.get("error"):
             head.append(f"  {r.get('error_stage') or '生产'} 异常　{r['error']}")
+        if r.get("fact_pending"):
+            head.append("  待复听宣传事实　" + "、".join(r["fact_pending"]))
         if r.get("visual_pending"):
             head.append("  待看画面　" + "、".join(r["visual_pending"]))
         for sid, reason in r.get("visual_failed", {}).items():

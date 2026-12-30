@@ -12,6 +12,8 @@ from pathlib import Path
 from typing import NamedTuple
 
 import duration
+import quality
+from ffmpeg_path import require_filters
 from edit_plan import LINE_LIMIT
 from ffmpeg_path import missing_features, require_ffmpeg
 from jy_rounds import CHAR_PX, FONT_SIZE, SUB_CENTER
@@ -113,6 +115,23 @@ def picture_args(data: dict) -> list[str]:
     return [*args, "-filter_complex", ";".join(chains), "-map", f"[{last}]", "-an", "-frames:v", str(total)]
 
 
+def renderer_profile(subtitles):
+    font = locate() if subtitles else None
+    return {"version": 2, "ffmpeg_sha": file_sha256(Path(require_ffmpeg())),
+            "font_sha": file_sha256(font) if font else None}
+
+
+def ducking(data):
+    # A closed envelope per spoken line. A title card has no voice to duck for.
+    ramps = [f"clip(min((t-{float(s['start']):.4f}+0.10)/0.10,"
+             f"({float(s['end']):.4f}+0.25-t)/0.25),0,1)"
+             for s in data["subtitles"] if not s.get("tail")]
+    depth = data["style"].get("duck_db", 5)
+    if not ramps or not depth:
+        return ""
+    return f"volume='pow(10,-{depth}/20*min(1,{'+'.join(ramps)}))':eval=frame,"
+
+
 def sound_args(data: dict, gain_db: float = 0.0) -> tuple[list[str], str]:
     """对白逐段放在本段起点，静帧处为静音，再叠一条连续配乐。音频输入从序号 1 开始，0 留给画面。"""
     paths = {k: v["path"] for k, v in data["assets"].items()}
@@ -132,16 +151,24 @@ def sound_args(data: dict, gain_db: float = 0.0) -> tuple[list[str], str]:
                       f"afade=t=out:st={seconds - SEAM:.6f}:d={SEAM}[a{i}]")
         labels.append(f"[a{i}]")
     chains.append(f"{''.join(labels)}concat=n={len(clips)}:v=0:a=1[voice]")
+    style = data.get("style", {})
+    speech = style.get("mix") == "speech"
     voice = "[voice]"
+    if speech:
+        chains.append("[voice]highpass=f=70,acompressor=threshold=0.15:ratio=2:attack=15:release=180[dialogue]")
+        voice = "[dialogue]"
     if music.get("file"):
         index = 1 + len(args) // 2
         args += ["-stream_loop", "-1", "-i", paths[music["file"]]]
         fade = music.get("fade_out", 0.4)
-        chains.append(f"[{index}:a]aresample={RATE},{STEREO},"
+        chains.append(f"[{index}:a]aresample={RATE},{STEREO},asetpts=PTS-STARTPTS,"
                       f"atrim=duration={total:.6f},volume={music['volume_db']}dB,"
-                      f"afade=t=out:st={total - fade:.6f}:d={fade}[music]")
-        chains.append("[voice][music]amix=inputs=2:duration=first:normalize=0[both]")
+                      f"{ducking(data) if speech else ''}afade=t=out:st={total - fade:.6f}:d={fade}[music]")
+        chains.append(f"{voice}[music]amix=inputs=2:duration=first:normalize=0[both]")
         voice = "[both]"
+    if speech:
+        voice += (f"loudnorm=I={style.get('target_lufs', -16)}:LRA={style.get('target_lra', 7)}:"
+                  f"TP=-2.5,aresample={RATE},")
     chains.append(f"{voice}alimiter=limit={LIMIT}:level=disabled,volume={gain_db:.2f}dB[sound]")
     return args, ";".join(chains)
 
@@ -154,6 +181,7 @@ def _clock(seconds: float) -> str:
 def ass_text(data: dict, font: Font) -> str:
     """字号按字体度量换算，换字体或换机器时单字高不变。"""
     subs = data["subtitles"]
+    style = data["style"]
     char = CHAR_PX * data["style"].get("font", FONT_SIZE) / FONT_SIZE
     longest = max([LINE_LIMIT, *(len(line) for s in subs for line in s["lines"])])
     squeeze = min(100.0, SAFE_WIDTH / (longest * char) * 100)
@@ -164,14 +192,15 @@ def ass_text(data: dict, font: Font) -> str:
         "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, "
         "Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
         f"Style: Default,{font.family},{char * font.cell:.2f},&H00FAF9F8,&H00FAF9F8,&H00000000,&H00000000,"
-        f"0,0,0,0,{int(squeeze * 100) / 100},100,0,0,1,2,0,5,0,0,0,1",
+        f"{-1 if style.get('bold') else 0},0,0,0,{int(squeeze * 100) / 100},100,0,0,1,"
+        f"{style.get('outline', 2)},{style.get('shadow', 0)},5,0,0,0,1",
         "", "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
     literal = str.maketrans({"{": "｛", "}": "｝", "\\": "＼"})
     for s in subs:
         center = data["style"].get("subtitle_center", SUB_CENTER)
-        y = round(H * (TAIL_CENTER if s.get("tail") else center))
+        y = round(H * (style.get("tail_center", TAIL_CENTER) if s.get("tail") else center))
         text = r"\N".join(line.translate(literal) for line in s["lines"])
         rows.append(f"Dialogue: 0,{_clock(s['start'])},{_clock(s['end'])},Default,,0,0,0,,"
                     rf"{{\pos({W // 2},{y})}}{text}")
@@ -212,6 +241,8 @@ def _mix(data: dict, ffmpeg: str, picture: str, work: Path) -> float:
         _, peak = volume(ffmpeg, work / FINAL)
         if peak is None:
             raise ValueError("混音后没有可用音轨，请检查变速素材")
+        if data.get("style", {}).get("mix") == "speech":
+            peak = max(peak, quality.analyze(ffmpeg, work / FINAL, True)["dbtp"])
         if peak <= PEAK_MAX:
             return gain
         gain -= peak - PEAK_MAX + 0.5
@@ -221,18 +252,22 @@ def _mix(data: dict, ffmpeg: str, picture: str, work: Path) -> float:
 def render(data: dict, out: Path) -> dict:
     """全部成功后才替换旧成片。返回并保存与文件哈希绑定的回执。"""
     ffmpeg = require_ffmpeg()
+    if data.get("style", {}).get("mix") == "speech":
+        require_filters(ffmpeg, ["highpass", "acompressor", "volume", "loudnorm", "alimiter",
+                                 "ebur128", "silencedetect", "aresample"])
     out.mkdir(parents=True, exist_ok=True)
     x264 = ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", str(FPS)]
     with tempfile.TemporaryDirectory(dir=out) as tmp:
         work = Path(tmp).resolve()
         burn, family = _subtitle_filter(data, ffmpeg, work)
+        profile = renderer_profile(bool(burn))
         _run(ffmpeg, [*picture_args(data), *x264, "-preset", "veryfast", "-crf", "14", CLEAN], work)
         picture = CLEAN
         if burn:
             picture = "burned.mp4"
             _run(ffmpeg, ["-i", CLEAN, "-vf", burn, *x264, "-preset", "medium", "-crf", "18", picture], work)
         gain = _mix(data, ffmpeg, picture, work)
-        receipt = {"renderer": "ffmpeg", "ffmpeg": ffmpeg, "font": family,
+        receipt = {"renderer": "ffmpeg", "ffmpeg": ffmpeg, "font": family, "profile": profile,
                    "music": data["audio_tracks"][1].get("file"), "mix_gain_db": round(gain, 2),
                    "video_sha": file_sha256(work / FINAL), "clean_sha": file_sha256(work / CLEAN)}
         try:
@@ -318,7 +353,11 @@ def produce(root: Path, reuse: bool = False) -> dict:
     data, mix = balance_music(data, expect.get("tail"), options.get("bgm_adjust_db"))
     receipt = render(data, out)
     expect = {**expect, "bgm": bool(receipt["music"]), "final": True}
-    target = music_target(data, expect.get("tail"), receipt["mix_gain_db"])
+    speech = data["style"].get("mix") == "speech"
+    if speech:
+        expect.pop("bgm_target_mean_db", None)
+        expect.update(mix="speech", target_lufs=data["style"].get("target_lufs", -16))
+    target = None if speech else music_target(data, expect.get("tail"), receipt["mix_gain_db"])
     if target is not None:
         expect["bgm_target_mean_db"] = target
     save(out / REQUEST, {"round": "final", "expect": expect})

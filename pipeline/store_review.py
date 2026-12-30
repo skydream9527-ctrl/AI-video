@@ -109,9 +109,24 @@ def fact_issues(profile):
     return issues
 
 
+def shared_manifest(root):
+    """Track replaced files and changes to automatic selection independently of the names."""
+    folder = root / "shared_assets"
+    if not folder.is_dir():
+        return {}
+    return {p.name: file_sha256(p) for p in sorted(folder.iterdir())
+            if p.is_file() and p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp", ".mp3"}}
+
+
 def review_store(root: Path):
     profile = _load_json(root / "store_profile.json")
     pending = visual_issues(profile, root) + fact_issues(profile)
+    shared = shared_manifest(root)
+    config = profile.get("shared_assets") or {}
+    for name in [config.get("opening_card"), config.get("tail_card"), *config.get("bgm_files", [])]:
+        if name and name not in shared:
+            pending.append(f"待核对共享素材 {name}")
+    _save_json(root / "共享素材清单.json", shared)
     _save_json(root / "scene_bible.json", scenes(profile))
     (root / "门店分析报告.md").write_text(render_summary(profile), encoding="utf-8")
     rows = ["# 卖点清单", ""]

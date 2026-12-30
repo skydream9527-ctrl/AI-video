@@ -93,6 +93,14 @@ def missing_features(exe: str) -> tuple[str, ...]:
     return _probe(exe, Path(exe).stat().st_mtime_ns)
 
 
+def require_filters(exe, names):
+    listing = subprocess.run([exe, "-hide_banner", "-filters"], capture_output=True,
+                             encoding="utf8", errors="replace", check=True, timeout=15).stdout
+    missing = [name for name in names if not re.search(rf"^\s*\S+\s+{name}\s", listing, re.M)]
+    if missing:
+        raise ValueError(f"{exe} 缺少滤镜 " + "、".join(missing))
+
+
 def find_ffmpeg() -> str | None:
     """先找能拼图、转场、混音和烧字幕的版本；都不齐全时优先选带 libx264 的版本。"""
     seen: set[str] = set()

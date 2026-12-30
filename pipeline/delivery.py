@@ -49,7 +49,7 @@ def export_matches(root, record):
     if record.get("renderer") == "ffmpeg":
         try:
             return rendered(root, record["video_sha"], record["inputs"])
-        except (ValueError, KeyError, OSError):
+        except (ValueError, KeyError, OSError, SystemExit):
             return False
     receipt, busy = session_state(root)
     return not busy and record.get("export") == receipt
@@ -63,6 +63,10 @@ def rendered(root, sha, inputs):
         return False
     if receipt.get("inputs") != inputs:
         raise ValueError("剪辑依据已变更，成片由旧时间线渲染，请重新执行 render")
+    if receipt.get("profile"):
+        from render_ffmpeg import renderer_profile
+        if receipt["profile"] != renderer_profile(bool(receipt.get("font"))):
+            raise ValueError("渲染版本、FFmpeg 或字体变化，请重新执行 render")
     request = path.with_name("final_request.json")
     if "request_sha" in receipt and (not request.is_file() or file_sha256(request) != receipt["request_sha"]):
         raise ValueError("成片验收要求已变化，请重新执行 render")

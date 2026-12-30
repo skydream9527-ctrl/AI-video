@@ -71,6 +71,30 @@ def parser():
     p.add_argument("shot")
     p.add_argument("verdict", choices=("pass", "fail"))
     p.add_argument("--note", required=True, help="看过的内容、时间点及判断依据")
+    p = add("review-facts", "记录当前镜头的宣传事实复听结果，root 为单集")
+    p.add_argument("shot")
+    p.add_argument("verdict", choices=("pass", "fail"))
+    p.add_argument("--note", required=True)
+    p = add("recheck", "仅重听已有片段，默认只更新变速片，root 为单集")
+    p.add_argument("--shots", nargs="+")
+    p.add_argument("--track", choices=("raw", "fast", "both"), default="fast")
+    from qa_shot import DEFAULT_MODEL
+    p.add_argument("--asr-model", default=DEFAULT_MODEL)
+    p.add_argument("--asr-device", choices=("cpu", "cuda", "auto"))
+    p.add_argument("--precision", choices=("default", "int8", "float32", "float16"))
+    p.add_argument("--compare", action="store_true", help="仅输出新旧听写及时间差，不更新回执")
+    p.add_argument("--no-words", action="store_true")
+    p.add_argument("--no-vad", action="store_true")
+    p = add("trim-preview", "计算对白镜头首尾静音可裁量，只读，root 为单集")
+    p.add_argument("--max-loss", type=float, default=1.5)
+    p.add_argument("--protect", nargs="+", help="保留整镜动作的镜号")
+    p = add("review-board", "生成本机离线审阅页，root 为战役")
+    p.add_argument("--batch", type=int)
+    p.add_argument("--episodes", nargs="+")
+    p.add_argument("--cast", action="store_true", help="同时生成跨镜角色对照")
+    p.add_argument("--scan", action="store_true", help="抽样检查画内字、运动和低电平")
+    p = add("apply-reviews", "核验并逐项导入审阅页的人工决定，root 为战役")
+    p.add_argument("file", type=Path)
     for cmd in ("run", "resume"):
         sub.choices[cmd].add_argument(
             "--jobs", type=int, choices=range(1, 5), default=1,
@@ -122,7 +146,7 @@ def dispatch(a):
     from production_guard import episode
 
     if a.cmd in ("render", "verify", "deliver", "draft", "preview", "package",
-                 "pick", "review-shot", "claim", "release", "media") or (
+                 "pick", "review-shot", "review-facts", "recheck", "claim", "release", "media") or (
         a.cmd == "jy" and a.action != "status"
     ):
         with episode(a.root):
@@ -175,7 +199,7 @@ def _dispatch(a):
         return ownership.claim(root)
     if a.cmd == "release":
         return ownership.release(root)
-    if a.cmd in ("render", "verify", "deliver", "draft", "preview", "package", "jy", "pick", "review-shot"):
+    if a.cmd in ("render", "verify", "deliver", "draft", "preview", "package", "jy", "pick", "review-shot", "review-facts", "recheck"):
         ownership.check(root, required=bool(ownership.mount()))
         campaign_dir = root.parent.parent
         if (campaign_dir / "brief.json").is_file():
@@ -193,6 +217,23 @@ def _dispatch(a):
             waiting = gates.waiting(campaign_dir, "plan" if item.get("pilot") else "pilot")
             if waiting:
                 return {"exit_code": 6, "waiting": waiting}
+    if a.cmd in ("review-board", "apply-reviews"):
+        import review_board
+
+        if a.cmd == "review-board":
+            return review_board.build(root, a.batch, a.episodes, a.scan, a.cast)
+        return review_board.apply(root, a.file)
+    if a.cmd in ("review-facts", "recheck", "trim-preview"):
+        import review_tools
+
+        if a.cmd == "trim-preview":
+            return review_tools.preview(root, a.max_loss, a.protect)
+        review_tools.ensure_open(root)
+        if a.cmd == "review-facts":
+            import fact_review
+
+            return fact_review.record(root, a.shot, a.verdict, a.note)
+        return review_tools.recheck(root, a)
     if a.cmd == "store":
         if not a.name and not (root / "store_profile.json").exists():
             raise ValueError("新门店须指定 --name")
@@ -261,6 +302,7 @@ def main(argv=None):
         code = result.get("exit_code", 0)
     except (
         ValueError,
+        RuntimeError,
         KeyError,
         TypeError,
         IndexError,

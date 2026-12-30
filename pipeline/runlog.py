@@ -162,6 +162,9 @@ class RunLogger:
         if note:
             entry["note"] = note
         if result:
+            for key in ("asr_sec", "runtime", "asr_profile", "timing_fallbacks", "fact_issues", "poll_sec", "download_sec", "encode_sec"):
+                if key in result:
+                    entry[key] = result[key]
             entry["verdict"] = result.get("verdict")
             entry["reasons"] = result.get("reasons") or []
             if result.get("duration") is not None:
@@ -177,6 +180,9 @@ class RunLogger:
         if skipped:
             entry["skipped"] = True
         if result:
+            for key in ("asr_sec", "runtime", "asr_profile", "timing_fallbacks", "fact_issues", "poll_sec", "download_sec", "encode_sec"):
+                if key in result:
+                    entry[key] = result[key]
             entry["verdict"] = result.get("verdict")
             if result.get("duration") is not None:
                 entry["duration"] = result["duration"]

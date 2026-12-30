@@ -6,7 +6,7 @@ H3 会「加戏」（两句台词之间多出含混人声）或吞字，抽帧�
 本脚本只听写与比对，不生成、不改台词；字幕仍由剪映出，这里得到的时间供 edit_plan.py 使用。
 
 用法：
-  python pipeline/qa_shot.py <clip.mp4> --shots <shots.json> --shot shot_01 [--out DIR] [--asr-model medium]
+  python pipeline/qa_shot.py <clip.mp4> --shots <shots.json> --shot shot_01 [--out DIR] [--asr-model small]
 产物（默认 <项目>/03_分镜/qa/）：
   <clip 名>.asr.json    听写片段、逐句比对结果、verdict（pass/fail/unchecked）及原因、
                        clip_sha（片子内容哈希，续跑据此判断听写是不是这条片的）
@@ -21,9 +21,13 @@ import argparse
 import difflib
 import json
 import math
+import os
 import re
 import subprocess
 import sys
+import time
+import uuid
+from importlib import metadata
 from pathlib import Path, PureWindowsPath
 
 from ffmpeg_path import probe_duration, require_ffmpeg
@@ -39,6 +43,23 @@ SILENCE_BOOST = (
 )
 
 _MODELS: dict = {}
+DEFAULT_MODEL = "small"
+
+
+def profile(model, device, vad, *, words=True, precision=None):
+    try:
+        version = metadata.version("faster-whisper")
+    except metadata.PackageNotFoundError:
+        version = "unknown"
+    return {"model": model, "device": device, "vad": vad, "language": "zh",
+            "compute_type": precision or ("int8" if device == "cpu" else "default"),
+            "word_timestamps": words, "engine": version, "decoder": 1}
+
+
+def save_result(path, result):
+    tmp = path.with_name(f".{path.name}.{uuid.uuid4().hex}.tmp")
+    tmp.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(tmp, path)
 
 
 def normalize(text: str) -> str:
@@ -52,13 +73,13 @@ def similarity(a: str, b: str) -> float:
     return difflib.SequenceMatcher(None, a, b).ratio()
 
 
-def load_asr(model_name: str, device: str = "auto"):
+def load_asr(model_name: str, device: str = "auto", compute_type="default"):
     """加载 faster-whisper 模型并缓存。
 
     默认由调用方传入 cpu（见 machine_profile.default_asr_device）；也可显式 auto/cuda。
     CUDA 初始化失败（显存不足/驱动问题）时自动降级 CPU，不让质检卡死出片流程。
     """
-    key = (model_name, device)
+    key = (model_name, device, compute_type)
     if key not in _MODELS:
         try:
             from faster_whisper import WhisperModel
@@ -66,34 +87,40 @@ def load_asr(model_name: str, device: str = "auto"):
             raise SystemExit(
                 "[qa] 未安装 faster-whisper，无法听写质检：pip install -r requirements.txt"
             )
-        try:
-            _MODELS[key] = WhisperModel(model_name, device=device)
-        except Exception as e:
-            if device == "cpu":
-                raise
-            print(f"[qa] {device} 设备加载失败（{e}），降级 CPU 重试", flush=True)
-            _MODELS[key] = WhisperModel(model_name, device="cpu")
+        _MODELS[key] = WhisperModel(model_name, device=device, compute_type=compute_type)
     return _MODELS[key]
 
 
-def transcribe(clip: Path, model_name: str = "medium", device: str = "auto",
-               vad: bool = True) -> list[dict]:
+def transcribe(clip: Path, model_name: str = DEFAULT_MODEL, device: str = "auto",
+               vad: bool = True, *, settings=None, actual=None) -> list[dict]:
     """听写整段音频，返回 [{start, end, text}]（秒）。
 
     vad=True 用 silero VAD 跳过静默段（H3 片段大量纯静默），提速并减少静默段幻觉碎句；
     若实测发现 VAD 误杀轻声尾字，用 --no-vad 关闭对照。
     CUDA 推理阶段失败（缺 cublas、显存被 H3 占满）时降级 CPU 再听写一次。
     """
+    settings = settings or profile(model_name, device, vad)
+
     def _run(dev: str):
-        model = load_asr(model_name, dev)
+        precision = settings["compute_type"] if dev == device else "int8"
+        model = load_asr(model_name, dev, precision)
+        backend = getattr(model, "model", None)
+        if actual is not None:
+            actual.update(device=getattr(backend, "device", dev),
+                          compute_type=getattr(backend, "compute_type", precision))
         segments, _ = model.transcribe(
             str(clip), language="zh", beam_size=5, vad_filter=vad,
             condition_on_previous_text=False, initial_prompt=ASR_PROMPT,
+            word_timestamps=settings["word_timestamps"],
         )
-        return [
-            {"start": round(s.start, 3), "end": round(s.end, 3), "text": s.text.strip()}
-            for s in segments
-        ]
+        rows = []
+        for s in segments:
+            row = {"start": round(s.start, 3), "end": round(s.end, 3), "text": s.text.strip()}
+            if getattr(s, "words", None):
+                row["words"] = [{"start": w.start, "end": w.end, "word": w.word}
+                                for w in s.words]
+            rows.append(row)
+        return rows
 
     try:
         return _run(device)
@@ -101,8 +128,30 @@ def transcribe(clip: Path, model_name: str = "medium", device: str = "auto",
         if device == "cpu":
             raise
         print(f"[qa] {device} 听写失败（{e}），降级 CPU 重试", flush=True)
-        _MODELS.pop((model_name, device), None)
+        _MODELS.pop((model_name, device, settings["compute_type"]), None)
         return _run("cpu")
+
+
+def word_spans(seg, duration=math.inf):
+    """Use complete, ordered, text-equivalent word alignments only."""
+    rows, previous = [], max(0, float(seg["start"]) - 0.05)
+    if not isinstance(seg.get("words"), list):
+        return []
+    for w in seg["words"]:
+        if not isinstance(w, dict):
+            return []
+        if not isinstance(w.get("word"), str):
+            return []
+        text = normalize(w["word"])
+        if not text:
+            continue
+        a, b = w.get("start"), w.get("end")
+        if (type(a) not in (int, float) or type(b) not in (int, float)
+                or not previous <= a < b <= min(duration, float(seg["end"]) + 0.05)):
+            return []
+        rows.append((text, a, b))
+        previous = b
+    return rows if "".join(x[0] for x in rows) == normalize(seg["text"]) else []
 
 
 def _timed_chars(segments: list[dict]) -> list[dict]:
@@ -116,18 +165,13 @@ def _timed_chars(segments: list[dict]) -> list[dict]:
         text = normalize(seg.get("text", ""))
         if not text:
             continue
-        start = float(seg["start"])
-        end = float(seg["end"])
-        span = max(0.0, end - start)
-        for i, ch in enumerate(text):
-            cs = start + span * i / len(text)
-            ce = start + span * (i + 1) / len(text)
-            chars.append({
-                "char": ch,
-                "segment": seg_idx,
-                "start": round(cs, 3),
-                "end": round(max(ce, cs), 3),
-            })
+        spans = word_spans(seg) if not seg.get("timing_fallback") else []
+        for group, start, end in spans or [(text, float(seg["start"]), float(seg["end"]))]:
+            step = max(0.0, end - start) / len(group)
+            for i, ch in enumerate(group):
+                chars.append({"char": ch, "segment": seg_idx,
+                              "start": round(start + step * i, 3),
+                              "end": round(start + step * (i + 1), 3)})
     return chars
 
 
@@ -149,7 +193,19 @@ def match_lines(lines: list[str], segments: list[dict]) -> dict:
     * 只有 insert，或 replace 中明显多出的 ASR 字符数达到 EXTRA_CHARS，才判 extra；
     * 不足阈值的短语气词/识别噪声放 minor_insertions，只提示不判失败。
     """
+    from fact_review import NUMBER, number
+
     norm_lines = [normalize(line) for line in lines]
+    chars = _timed_chars(segments)
+    heard = "".join(item["char"] for item in chars)
+    # Map equivalent numeral spellings to the same token without losing the
+    # first/last word boundary, even when Whisper used one word per digit.
+    canonical = [NUMBER.sub(number, s) for s in norm_lines]
+    if heard != "".join(norm_lines) and "".join(canonical) == NUMBER.sub(number, heard):
+        norm_lines = canonical
+        for m in reversed(list(NUMBER.finditer(heard))):
+            first, last = chars[m.start()], chars[m.end()-1]
+            chars[m.start():m.end()] = [{**first, "char": c, "end": last["end"]} for c in number(m)]
     line_spans: list[tuple[int, int]] = []
     expected_parts: list[str] = []
     cursor = 0
@@ -159,7 +215,6 @@ def match_lines(lines: list[str], segments: list[dict]) -> dict:
         cursor += len(text)
     expected_text = "".join(expected_parts)
 
-    chars = _timed_chars(segments)
     asr_text = "".join(item["char"] for item in chars)
     matches: list[dict] = [{"line": line, "matched": False} for line in lines]
 
@@ -286,6 +341,8 @@ def accepted(result: dict, shot: dict, clip: Path) -> bool:
 def apply_match_result(result: dict, lines: list[str], segments: list[dict]) -> dict:
     """把台词匹配结果写入 ASR 记录，并统一生成 verdict/reasons/warnings。"""
     reasons: list[str] = []
+    for k in ("matches", "extra", "minor_insertions", "warnings", "note", "fact_issues"):
+        result.pop(k, None)
     result["qa_version"] = QA_VERSION
     if not lines and result.get("no_dialogue"):
         result["expected"] = []
@@ -312,22 +369,40 @@ def apply_match_result(result: dict, lines: list[str], segments: list[dict]) -> 
         result["note"] = "shots.json 没有给该镜头写 lines，未做台词比对，请人工听一遍"
         result["verdict"] = "unchecked"
     result["reasons"] = reasons
+    spans = [x for x in result.get("matches", []) if x.get("matched")]
+    result["first_speech_sec"] = spans[0]["start"] if spans else None
+    result["max_line_gap_sec"] = max((round(max(0, b["start"] - a["end"]), 3)
+                                      for a, b in zip(spans, spans[1:])), default=None)
+    from fact_review import issues
+    result["fact_issues"] = issues(lines, segments)
+    if result["fact_issues"]:
+        result.setdefault("warnings", []).append("宣传事实有差异，需复听后再交付")
     return result
 
 
-def run(clip: Path, lines: list[str], out_dir: Path, model_name: str = "medium",
-        make_sheet: bool = True, device: str | None = None, vad: bool = True, no_dialogue: bool = False) -> dict:
+def run(clip: Path, lines: list[str], out_dir: Path, model_name: str = DEFAULT_MODEL,
+        make_sheet: bool = True, device: str | None = None, vad: bool = True, no_dialogue: bool = False, *, settings=None) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
-    segments = transcribe(clip, model_name, device or default_asr_device(), vad)
+    settings = settings or profile(model_name, device or default_asr_device(), vad)
+    actual = {}
+    started = time.monotonic()
+    segments = transcribe(clip, model_name, settings["device"], vad, settings=settings, actual=actual)
     result: dict = {
         "clip": str(clip), "clip_sha": file_sha256(clip), "model": model_name,
-        "segments": segments, "no_dialogue": no_dialogue,
+        "asr_sec": round(time.monotonic() - started, 3),
+        "segments": segments, "no_dialogue": no_dialogue, "asr_profile": settings, "runtime": actual,
     }
-    apply_match_result(result, lines, segments)
-
     ffmpeg = require_ffmpeg()
     duration = probe_duration(ffmpeg, clip)
     result["duration"] = round(duration, 3)
+    previous = 0
+    for seg in segments:
+        spans = word_spans(seg, duration)
+        if not spans or spans[0][1] < previous:
+            seg["timing_fallback"] = True
+        previous = max(previous, spans[-1][2] if spans else seg["end"])
+    apply_match_result(result, lines, segments)
+    result["timing_fallbacks"] = sum(bool(s.get("timing_fallback")) for s in segments)
     if make_sheet:
         png = out_dir / f"{clip.stem}_sheet.png"
         sheet(ffmpeg, clip, duration, png)
@@ -335,7 +410,7 @@ def run(clip: Path, lines: list[str], out_dir: Path, model_name: str = "medium",
             # 通过版额外导出压缩 jpg 进 git（.gitignore 只放行 *_sheet.jpg），Mac 端可直接看图
             export_sheet_jpg(ffmpeg, png)
     out = out_dir / f"{clip.stem}.asr.json"
-    out.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    save_result(out, result)
     return result
 
 
@@ -358,7 +433,7 @@ def replay(cached_path: Path, lines: list[str], out_dir: Path) -> tuple[dict, Pa
     out_dir = out_dir.resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / f"{stem}.asr.json"
-    out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    save_result(out_path, result)
 
     # 缓存重判把 fail 改成 pass 时，原 PNG 过程稿还在；补导出压缩 JPG，
     # 让该镜头满足“通过版 sheet.jpg 进 git 供 Review”的交付约定。
@@ -382,7 +457,7 @@ def main() -> None:
     ap.add_argument("--shots", required=True, help="shots.json 路径（台词来源）")
     ap.add_argument("--shot", required=True, help="镜头 id，如 shot_01")
     ap.add_argument("--out", default=None, help="产物目录，默认 <项目>/03_分镜/qa")
-    ap.add_argument("--asr-model", default="medium", help="faster-whisper 模型，默认 medium")
+    ap.add_argument("--asr-model", default=DEFAULT_MODEL, help="faster-whisper 模型，默认 small")
     ap.add_argument("--asr-device", default=None, choices=["auto", "cuda", "cpu"],
                     help="听写设备；默认 cpu，可用 AIVIDEO_ASR_DEVICE 覆盖")
     ap.add_argument("--no-vad", action="store_true", help="关闭 VAD 静默过滤（对照误杀时用）")

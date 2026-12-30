@@ -19,8 +19,9 @@ def package(check=False):
     ):
         if not (SRC / link).is_file():
             raise SystemExit(f"缺少 {link}")
+    # Match the same LF archive after a Windows checkout with core.autocrlf.
     contents = {
-        p.relative_to(SRC.parent).as_posix(): p.read_bytes()
+        p.relative_to(SRC.parent).as_posix(): p.read_text(encoding="utf-8").encode("utf-8")
         for p in sorted(SRC.rglob("*.md"))
     }
     rules = render_markdown().encode("utf-8")
@@ -34,7 +35,7 @@ def package(check=False):
     with zipfile.ZipFile(ZIP) as z:
         if {
             n: z.read(n) for n in z.namelist()
-        } != contents or RULES.read_bytes() != rules:
+        } != contents or RULES.read_text(encoding="utf-8").encode("utf-8") != rules:
             raise SystemExit(
                 "分发包或规则清单过期。运行 python pipeline/package_skill.py"
             )

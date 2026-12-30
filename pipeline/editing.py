@@ -8,6 +8,7 @@ import uuid
 from pathlib import Path
 
 import duration
+import fact_review
 import state
 import timeline
 import visual_review
@@ -63,6 +64,7 @@ def sources(root):
             [clip, qa, fast, asr, bridge._find_first_frame(root, shot["first_frame"])]
         )
     files.extend(visual_review.require(root, data, book, checked=True))
+    files.extend(fact_review.require(root, data))
     return {p.relative_to(root).as_posix(): file_sha256(p) for p in files}
 
 
@@ -93,15 +95,23 @@ def current(root, *, check_duration=True):
 def prepare(root):
     from campaign import delivery_status
     from edit_plan import _find_bgm, _find_in_assets
+    import post
 
     out = root / EDIT
+    if (root / "07_交付/delivery.json").is_file() and delivery_status(root) == "delivered":
+        return {"ready": "delivered"}
     try:
         sources(root)
-    except visual_review.ReviewRequired as exc:
+    except (visual_review.ReviewRequired, fact_review.Pending) as exc:
         return exc.result
     try:
         data = current(root, check_duration=False)
-        files = [_find_bgm(root), _find_in_assets(root, "门头尾卡*.jpg")]
+        shots = read(root / SHOTS) if (root / SHOTS).is_file() else {}
+        if shots and data.get("style") != post.style(shots):
+            raise ValueError("后期配置已更新")
+        files = [_find_bgm(root, shots), _find_in_assets(root, "门头尾卡*.jpg")]
+        if opening := shots.get("opening_card"):
+            files.append(_find_in_assets(root, opening["file"]))
         if any(
             p and str(p.resolve()) not in {v["path"] for v in data["assets"].values()}
             for p in files
@@ -341,7 +351,9 @@ def draft(data, name, folder):
             "\n".join(s["lines"]),
             span(s),
             style=d.TextStyle(size=data["style"].get("font", 20), align=1),
-            clip_settings=d.ClipSettings(transform_y=-0.2 if s.get("tail") else -0.52),
+            clip_settings=d.ClipSettings(transform_y=1 - 2 * (
+                data["style"].get("tail_center", 0.80) if s.get("tail")
+                else data["style"].get("subtitle_center", 0.76))),
         )
         script.add_segment(text, track="subs")
     script.save()

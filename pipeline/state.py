@@ -116,6 +116,26 @@ def bind_generation(state: dict, sid: str, key: str | None) -> dict:
     return _with_section(state, sid, "h3", {**h3, "generation_key": key})
 
 
+def rebind(book, sid, key):
+    """Change only the current link. Keep historical attempts intact."""
+    return _with_section(book, sid, "h3", {**h3_of(book, sid), "generation_key": key})
+
+
+def downloaded(book, sid, key, *, clip_sha, prompt_id, generation_sec, **args):
+    """Charge the attempt before ASR, including interrupted attempts."""
+    book = record_attempt(book, sid, verdict="pending", reasons=[], **args)
+    book = bind_generation(book, sid, key)
+    h3 = h3_of(book, sid)
+    h3["attempts"][-1].update(prompt_id=prompt_id, generation_sec=generation_sec)
+    return _with_section(book, sid, "h3", {**h3, "status": "downloaded", "clip_sha": clip_sha})
+
+
+def judged(book, sid, result):
+    h3 = h3_of(book, sid)
+    h3["attempts"][-1].update(verdict=result["verdict"], reasons=result.get("reasons") or [])
+    return _with_section(book, sid, "h3", {**h3, "status": "running"})
+
+
 def mark_passed(state: dict, sid: str, seed: int | None, clip_sha: str) -> dict:
     h3 = {k: v for k, v in h3_of(state, sid).items() if k != "error"}
     h3 = {**h3, "status": "passed", "selected_seed": int(seed) if seed is not None else None, "clip_sha": clip_sha}

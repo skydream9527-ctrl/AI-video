@@ -470,7 +470,17 @@ def _generate_status(root: Path, details: dict | None = None) -> tuple[str, str,
         for key, label in (("visual_failed", "未通过"), ("visual_pending", "待复核")):
             if visual[key]:
                 summary += f"，{label} " + "、".join(visual[key])
-    if fast_pass == total and not (visual.get("visual_pending") or visual.get("visual_failed")):
+    facts = []
+    if book and not (root / "07_交付/delivery.json").exists():
+        import fact_review
+
+        facts = [s["id"] for i, s in enumerate(shots, 1)
+                 if s.get("id") in ready and fact_review.inspect(root, s, i, data)["pending"]]
+        if facts:
+            summary += "，待复听宣传事实 " + "、".join(facts)
+            if details is not None:
+                details["fact_pending"] = facts
+    if fast_pass == total and not (facts or visual.get("visual_pending") or visual.get("visual_failed")):
         status = "done"
     elif source_pass or fast_pass:
         status = "partial"
@@ -518,6 +528,8 @@ def status_project(root: Path) -> list[dict]:
                 command = "核对未通过的镜头，在 episode.json 修复后仅重跑受影响的镜头"
             elif details.get("visual_pending"):
                 command = '检查原片和变速片后执行 python pipeline/aiv.py review-shot <项目> <镜号> <pass或fail> --note "依据"'
+            elif details.get("fact_pending"):
+                command = '复听原片与变速片后执行 python pipeline/aiv.py review-facts <项目> <镜号> <pass或fail> --note "依据"'
         elif sid == "dialogue":
             state, summary, outputs = _dialogue_status(root)
         elif sid == "character":

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分镜审阅 · AI-Video</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;background:#f5f5ef;color:#192d30;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main,header{padding:14px max(5vw, (100vw - 1140px)/2)}
+header{display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:1;background:#103936;color:white}
+header strong{flex:auto;font-size:21px}header button{background:#d2f2be;color:#123931;padding:10px 18px}
+h2{margin:35px 0 8px;font-size:26px}h3{margin:0 0 16px}h4{margin:10px 0}
+article{padding:24px;background:white;border:1px solid #d5dcd9;border-radius:16px;margin:24px auto}
+a,summary{color:#116657;cursor:pointer}.warn{color:#994020;background:#fff2db;border-radius:6px;padding:6px 10px}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+video{display:block;width:100%;height:min(55vh,520px);background:#152324;border-radius:12px;margin-bottom:10px}
+.gallery{display:flex;gap:14px;overflow:auto;text-align:center}.gallery img{height:160px;border-radius:8px}
+button,select,input{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid #ccd9d4}
+button{color:#11594d;background:#e8f3ed;border:none;cursor:pointer;margin:3px 0}
+fieldset{padding:16px 0 0;margin-top:14px;border:0;border-top:1px solid #eee;display:flex;flex-wrap:wrap;gap:12px}
+input{flex:1;min-width:160px}details{padding:12px;background:#e6ede8;border-radius:8px}
+@media(max-width:600px){article{padding:14px}header strong{font-size:16px}header{gap:8px;font-size:13px}}
+</style>
+<header><strong>分镜审阅</strong><span id="count">已选 0 项</span><button id="export">导出决定</button></header>
+<main>
+<p>点时间跳转，点图片查看原图。对照原速与变速片，逐镜核对人物、口型、宣传事实和画内文字。未看项留空。</p>
+<p>导出仅下载本地 JSON。用 apply-reviews 核验后写入回执。换片或重听后请重新生成本页。</p>
+<!-- CARDS -->
+</main>
+<script>
+const selected = () => Array.from(document.querySelectorAll("fieldset")).filter(f => f.querySelector("select").value)
+document.addEventListener("change", () => {
+  document.querySelector("#count").textContent = "已选 " + selected().length + " 项"
+})
+document.querySelectorAll("button[data-time]").forEach(b => b.onclick = () => {
+  const v = b.parentElement.querySelector("video")
+  if (v) {
+    document.querySelectorAll("video").forEach(other => other.pause())
+    v.currentTime = Number(b.dataset.time)
+    v.play().catch(() => v.focus())
+  }
+})
+document.querySelector("#export").onclick = () => {
+  const rows = []
+  for (const field of selected()) {
+    const {kind, token} = field.dataset
+    const {episode, shot} = field.closest("article").dataset
+    const decision = field.querySelector("select").value
+    const note = field.querySelector("input")?.value.trim() || ""
+    if (kind !== "pick" && !note) {
+      field.querySelector("input").focus()
+      return alert("请填写 " + episode + " " + shot + " 的审阅依据")
+    }
+    rows.push({episode, shot, kind, decision, note, token})
+  }
+  if (!rows.length) return alert("尚未填写审阅决定")
+  const content = JSON.stringify({schema:"ai-video-reviews/v1", rows}, null, 2)
+  const link = document.createElement("a")
+  link.href = URL.createObjectURL(new Blob([content], {type:"application/json"}))
+  link.download = "reviews.json"
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(link.href), 5000)
+}
+</script>
+</html>

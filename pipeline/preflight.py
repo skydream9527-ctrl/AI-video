@@ -154,7 +154,7 @@ def preflight(shots_path: Path, tail: float | None = None, target_total: float |
 
     fast_dir = project / "04_切片视频" / "fast"
     seg_files = [fast_dir / s["file"] for s in plan["segments"]]
-    bgm = _find_bgm(project)
+    bgm = _find_bgm(project, data)
     display = str(data.get("project") or project.name)
     rounds = build_rounds(plan, display, seg_files, opening_path, tail_path, bgm)
     for r in rounds:
