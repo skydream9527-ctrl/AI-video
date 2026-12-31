@@ -304,7 +304,7 @@ def process(root, data, *, checked=False):
 
     def preflight():
         nonlocal checked
-        if not checked and bridge.check():
+        if not checked and bridge.check(start_comfy=True):
             raise ValueError("请检查 ComfyUI、FFmpeg 和字幕字体后重试")
         checked = True
 

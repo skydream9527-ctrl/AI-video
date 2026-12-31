@@ -80,8 +80,8 @@ def run(root, doc, *, auto=False):
     ownership.check(root)
     new_project = not root.exists()
     if new_project:
-        if bridge.check():
-            raise SystemExit("自检未通过，请先启动 ComfyUI 并按上方提示检查依赖。")
+        if bridge.check(start_comfy=auto):
+            raise SystemExit("自检未通过，请按上方提示检查依赖。")
         root.parent.mkdir(parents=True, exist_ok=True)
         draft.stage(root.parent, [doc])
     elif not (root / SHOTS).is_file():
@@ -137,7 +137,7 @@ def manual(root, data, ep, new_project):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--auto", action="store_true", help="本地 AI 选帧和审片，通过后自动剪辑")
+    parser.add_argument("--auto", action="store_true", help="复用或启动 ComfyUI，本地 AI 选帧和审片，通过后自动剪辑")
     parser.add_argument("--preview", action="store_true", help="只在临时目录编译本集，不提交 GPU 任务")
     args = parser.parse_args()
     doc = next(d for d in draft.scripts() if d["episode_id"] == EPISODE and d["title"] == TITLE)

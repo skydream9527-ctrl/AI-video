@@ -116,7 +116,7 @@ class LocalReview(unittest.TestCase):
             pilot.main()
             pilot.main()
             prepare.assert_called_once()
-            check.assert_called_once()
+            check.assert_called_once_with(start_comfy=True)
             self.assertEqual(produce.call_count, 2)
             self.assertEqual(self.events, [f"shot_{i:02d}" for i in range(1, 7)] + ["shot_05", "shot_01"])
             self.assertEqual((self.selections, self.viewed), (7, 7))

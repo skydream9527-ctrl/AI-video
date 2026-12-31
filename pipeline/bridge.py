@@ -88,6 +88,8 @@ def http_get(path: str, timeout: int = 5):
 def comfy_status() -> dict:
     try:
         s = http_get("/system_stats", timeout=3)
+        if not isinstance(s, dict) or not isinstance(s.get("system"), dict) or not isinstance(s.get("devices"), list):
+            return {"ok": False, "error": "端口响应不符合 ComfyUI /system_stats 格式"}
     except Exception as e:
         return {"ok": False, "error": str(e)}
     dev = (s.get("devices") or [{}])[0]
@@ -308,7 +310,7 @@ def mcp_registered() -> bool:
         return False
 
 
-def check() -> int:
+def check(*, start_comfy=False) -> int:
     print("=" * 62)
     print("ComfyUI <-> 剪映 打通自检")
     print("=" * 62)
@@ -319,7 +321,11 @@ def check() -> int:
     print(f"    听写默认设备 {default_asr_device()}（可用 --asr-device 或 AIVIDEO_ASR_DEVICE 覆盖）")
     print("    12GB / 24GB 都要安装 AIVideoH3MemoryBridge，出片必须串行")
 
-    c = comfy_status()
+    if start_comfy:
+        from comfy_start import ensure
+        c = ensure(COMFY_URL, comfy_status)
+    else:
+        c = comfy_status()
     print("\n[1] ComfyUI  (" + COMFY_URL + ")")
     shared = find_comfy_shared()
     bridge_node = None
@@ -330,6 +336,8 @@ def check() -> int:
         try:
             info = http_get("/object_info/AIVideoH3MemoryBridge", timeout=5)
             bridge_node = isinstance(info, dict) and bool(info)
+            if start_comfy:
+                bridge_node = bridge_node and "AIVideoH3MemoryBridge" in info
             if bridge_node:
                 print("    自定义节点 AIVideoH3MemoryBridge 已加载")
             else:
@@ -339,6 +347,15 @@ def check() -> int:
             bridge_node = False
             print("    缺少 AIVideoH3MemoryBridge：把 pipeline/comfyui_nodes/ai_video_h3_memory_bridge.py")
             print("    复制到 ComfyUI custom_nodes/ 后重启服务")
+        if start_comfy:
+            node = "MiniMaxH3ImageToVideo"
+            try:
+                loaded = http_get("/object_info/" + node, timeout=10)
+            except Exception:
+                loaded = None
+            if not isinstance(loaded, dict) or node not in loaded:
+                print(f"    当前服务未加载 {node}，请核对 ComfyUI 版本及模型目录")
+                bridge_node = False
     else:
         print(f"    离线：{c['error']}")
         print("    → 启动 ComfyUI 后端服务（不是只开 Desktop 外壳），端口默认 8188")
