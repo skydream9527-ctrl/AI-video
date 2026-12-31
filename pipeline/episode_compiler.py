@@ -238,6 +238,17 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
                 if "h3_action" in sh and not sh.get("broll") else "")
 
     mode = str(sh.get("first_frame_mode") or "comfy_i2i").strip().lower()
+    review = {}
+    if "visual_check" in sh:
+        check = sh["visual_check"]
+        if (not isinstance(check, str) or not check.strip() or not official
+                or not str(sh.get("ref_photo_id") or "").strip()
+                or mode not in ("comfy_i2i", "photo_crop")
+                or (shot_cids and mode != "comfy_i2i")):
+            raise ValueError(f"{where} visual_check 需写明观察点，使用 h3_action，人物须同景图生图")
+        if sh.get("first_frame", f"{sid}_firstframe.jpg") != f"{sid}_firstframe.jpg":
+            raise ValueError(f"{where} 需使用本镜审核锁定的首帧")
+        review["visual_check"] = check.strip()
     if mode not in FIRST_FRAME_MODES:
         raise SystemExit(f"[compile] {where}: 未知 first_frame_mode={mode!r}")
     ref_photo_id = str(sh.get("ref_photo_id") or "").strip()
@@ -271,8 +282,9 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
         frame_extra = (identity + " " + frame_extra).strip()
     denoise = denoise_override if denoise_override is not None else sh.get(
         "denoise", 0.65 if mode == "comfy_i2i" else 1.0)
-    if role_ref is not None and (type(denoise) not in (int, float) or not 0 < denoise < 1):
-        raise ValueError(f"{where} 角色参考图要求 0 < denoise < 1")
+    if (role_ref is not None or (review and mode == "comfy_i2i")) and (
+            type(denoise) not in (int, float) or not 0 < denoise < 1):
+        raise ValueError(f"{where} 角色参考图或同景图生图要求 0 < denoise < 1")
     subtitle_mask = overrides.last_set(ovs, "subtitle_mask")
     subtitle_timing = overrides.last_set(ovs, "subtitle_timing")
     if subtitle_timing and len(subtitle_timing["spans"]) != len(lines):
@@ -286,6 +298,8 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
     shot = {
         "id": sid,
         "title": str(sh.get("title") or sid),
+        **review,
+        **({"cut_in": sh["cut_in"]} if "cut_in" in sh else {}),
         **({"director":sh["director"]} if "director" in sh else {}),
         "seconds": spec["seconds"],
         "frames": spec["frames"],
@@ -317,6 +331,7 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
     }
     scene_id = f"scene_{idx:02d}"
     beat = {
+        **review,
         "cell": idx,
         "shot": sid,
         "is_first_frame": True,
@@ -653,6 +668,12 @@ def render_episode_review(ep: dict, shots_data: dict, profile: dict) -> str:
             f"`{sh.get('first_frame_mode', 'comfy_i2i')}` | `{sh.get('ref_photo_id') or '—'}`"
             f"{'（安全框裁切）' if sh.get('ref_crop') else ''} | {source} · {estimate:.2f}s | {dl} |"
         )
+    if any(sh.get("visual_check") for sh in shots_data["shots"]):
+        lines += ["", "## 原速和变速片复核", ""]
+        for sh in shots_data["shots"]:
+            if sh.get("visual_check"):
+                cut = {"hard": "硬切", "dissolve": "叠化"}.get(sh.get("cut_in"), "默认")
+                lines.append(f"- {sh['id']}（{cut}）　{sh['visual_check']}")
     return "\n".join(lines) + "\n"
 
 

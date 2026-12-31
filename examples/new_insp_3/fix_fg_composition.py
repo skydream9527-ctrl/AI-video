@@ -147,4 +147,4 @@ def apply_all():
 
 
 if __name__ == "__main__":
-    apply_all()
+    raise SystemExit("已停用旧版前景拼贴修补，请用同景图生图并检查承托和遮挡。")

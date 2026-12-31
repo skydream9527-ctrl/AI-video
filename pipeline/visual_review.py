@@ -1,6 +1,7 @@
 """按镜记录人工看过的原片和变速片。听写通过不代表画面通过。"""
 
 import json
+import re
 from pathlib import Path
 
 import state
@@ -31,7 +32,17 @@ def _identity(book, shot):
         "schema": SCHEMA, "shot": sid, "generation_key": h3["generation_key"],
         "clip_sha": h3["clip_sha"], "fast_sha": speed["dst_sha"],
         "factor": speed["factor"], "subtitle_mask": speed.get("subtitle_mask"),
+        **({"visual_check": shot["visual_check"]} if shot.get("visual_check") else {}),
     }
+
+
+def _observed(shot, note):
+    if not shot.get("visual_check"):
+        return True
+    # 输入是原速片上的观察时间。动作是否真实仍由看过片子的人判断。
+    stamps = re.findall(r"(?<![\d.\-])(\d+(?:\.\d+)?)\s*(?:秒|s)\s*[:：,，]?\s*[a-zA-Z\u4e00-\u9fff]", note)
+    times = {float(t) for t in stamps if 0 <= float(t) < shot["seconds"]}
+    return len(times) >= 2
 
 
 def record(root, sid, verdict, note):
@@ -47,13 +58,20 @@ def record(root, sid, verdict, note):
     indices = [i for i, s in enumerate(data["shots"], 1) if s["id"] == sid]
     if len(indices) != 1:
         raise ValueError("镜头编号不存在或重复")
+    shot = data["shots"][indices[0] - 1]
+    if verdict == "pass" and not _observed(shot, note):
+        raise ValueError(f"{sid} 请记录两个不同的原速时间点及实际动作或支撑关系，如 0.2s 扶柜，1.8s 松手")
     if "compiled_from" in data:
         check_compilation(root, data)
+    if verdict == "pass" and shot.get("visual_check"):
+        import frames
+
+        frames.require_native(root, shot)
     book = state.load(root / state.STATE_NAME, root.name)
     # 看板可在只有报告时读历史记录，签发回执必须核对两份本地 MP4。
     if not shot_progress(root, data, book, indices[0])[1]:
         raise ValueError(f"{sid} 请核对当前原片、变速片及两份听写，再记录画面复核")
-    receipt = {**_identity(book, data["shots"][indices[0] - 1]), "verdict": verdict, "note": note.strip(), "at": _now()}
+    receipt = {**_identity(book, shot), "verdict": verdict, "note": note.strip(), "at": _now()}
     save(path(root, sid), receipt)
     return receipt
 
@@ -74,6 +92,7 @@ def summary(root, data, book, ready):
             item = None
         if (not isinstance(item, dict) or item.get("verdict") not in ("pass", "fail")
                 or not isinstance(item.get("note"), str) or not item["note"].strip()
+                or (item["verdict"] == "pass" and not _observed(shot, item["note"]))
                 or any(item.get(k) != v for k, v in _identity(book, shot).items())):
             pending.append(sid)
         elif item["verdict"] == "fail":
@@ -101,6 +120,10 @@ def require(root, data, book, *, checked=False):
 
     ready = set()
     for i, shot in enumerate(data["shots"], 1):
+        if not checked and shot.get("visual_check"):
+            import frames
+
+            frames.require_native(root, shot)
         if not checked and not shot_progress(root, data, book, i)[1]:
             raise ValueError(f"{shot['id']} 原片、变速或听写已变化，先续跑 video")
         ready.add(shot["id"])

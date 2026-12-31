@@ -1,0 +1,171 @@
+{
+  "schema": "ai-video-inspiration/v3",
+  "industry": "洗浴SPA",
+  "status": "draft",
+  "title": "改天是星期几",
+  "hook": "阿星很认真地问，地球上的“改天”是星期几？",
+  "plot_summary": "阿星真的按约来泡澡了。老周想用“下次”搪塞，阿星已经等了三个生日。老周把团购留给两个人，最后却又差点说出老毛病。",
+  "emotion": "一本正经 → 心虚 → 笑着认错",
+  "pacing_preset": "ambient_chill",
+  "edit_style": "comedy",
+  "template": "ip_series",
+  "track": "drama_comedy",
+  "story_pattern": "shared_bond",
+  "selling_point_kind": "decision_reason",
+  "audience": "总约不上老友的上班族",
+  "relationship": "总说改天的老友与按字面理解的外星朋友",
+  "ending": "老周刚说下次就自己改口，给出一个具体日子。",
+  "difficulty": "中",
+  "duration": 26,
+  "estimated_shots": 6,
+  "selling_point": "用团购把一句客套话变成一次见面。",
+  "cta_slot": "团购约上老朋友",
+  "tags": [
+    "老友",
+    "客套话",
+    "科幻喜剧"
+  ],
+  "cast": [
+    {
+      "id": "alien_guest",
+      "name": "阿星",
+      "role": "来赴约的外星朋友",
+      "description": "短发青年，银色短触角一对，浅灰浴袍。把客套话当作精确时间。"
+    },
+    {
+      "id": "regular_guest",
+      "name": "老周",
+      "role": "下班来放松的老客",
+      "description": "四十五岁上下，短黑发，浅灰浴袍。说到心虚的地方先看旁边。"
+    }
+  ],
+  "shots": [
+    {
+      "purpose": "问错了日历",
+      "scene": "更衣柜",
+      "shot_type": "close-up",
+      "camera": "Locked eye-level camera",
+      "length": "mid",
+      "cast": [
+        "alien_guest"
+      ],
+      "say": [
+        [
+          "alien_guest",
+          "改天是星期几啊？",
+          "earnest"
+        ]
+      ],
+      "action": "阿星盯住画右，真的在等一个日期。",
+      "id": "shot_01"
+    },
+    {
+      "purpose": "朋友认账",
+      "scene": "更衣柜",
+      "shot_type": "reverse close-up",
+      "camera": "Locked eye-level camera",
+      "length": "short",
+      "cast": [
+        "regular_guest"
+      ],
+      "say": [
+        [
+          "regular_guest",
+          "团购你都挑好了？",
+          "surprised"
+        ]
+      ],
+      "action": "老周的笑停在半路。",
+      "id": "shot_02"
+    },
+    {
+      "purpose": "交代等了多久",
+      "scene": "更衣柜",
+      "shot_type": "medium close-up",
+      "camera": "A gentle push in settles on his face",
+      "length": "long",
+      "cast": [
+        "alien_guest"
+      ],
+      "say": [
+        [
+          "alien_guest",
+          "你说改天请我泡澡。",
+          "plain"
+        ],
+        [
+          "alien_guest",
+          "我都过仨生日了。",
+          "deadpan"
+        ]
+      ],
+      "action": "阿星平静地算账，停一下才说过了几个生日。",
+      "id": "shot_03"
+    },
+    {
+      "purpose": "让水声接住沉默",
+      "scene": "蓝色浴池",
+      "shot_type": "water detail",
+      "camera": "Fixed low camera",
+      "length": "micro",
+      "cast": [],
+      "say": [],
+      "action": "让水面的一圈波纹填掉老周的尴尬。",
+      "id": "shot_04"
+    },
+    {
+      "purpose": "兑现一次",
+      "scene": "木质桑拿房",
+      "shot_type": "medium shot",
+      "camera": "A small lateral slide reveals the empty seat on screen left",
+      "length": "mid",
+      "cast": [
+        "regular_guest"
+      ],
+      "say": [
+        [
+          "regular_guest",
+          "今天我团了两份。",
+          "sheepish"
+        ]
+      ],
+      "action": "老周给朋友让出旁边的位置。",
+      "id": "shot_05"
+    },
+    {
+      "purpose": "差点又说改天",
+      "scene": "木质桑拿房",
+      "shot_type": "close-up",
+      "camera": "Locked eye-level camera",
+      "length": "mid",
+      "cast": [
+        "regular_guest"
+      ],
+      "say": [
+        [
+          "regular_guest",
+          "下次咱们改天……",
+          "casual"
+        ],
+        [
+          "regular_guest",
+          "就下周六。",
+          "decisive"
+        ]
+      ],
+      "action": "老周又说漏嘴，赶紧定下周六。",
+      "id": "shot_06"
+    }
+  ],
+  "scene_needs": [
+    "更衣柜",
+    "蓝色浴池",
+    "木质桑拿房"
+  ],
+  "adapt_notes": "正反打分开生成，阿星看画右，老周看画左。团购是两人各一份，不能暗示买一送一或双人套餐。",
+  "id": "insp_51",
+  "origin": {
+    "source": "Codex",
+    "batch_id": "spa_story_20261231"
+  }
+}

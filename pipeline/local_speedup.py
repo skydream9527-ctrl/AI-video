@@ -151,9 +151,10 @@ def speed_up(src: pathlib.Path, dst: pathlib.Path, factor: float, ffmpeg: str,
     # rawvideo 补片从 0 起算。原片视频流比音频晚开始时，也要对齐到同一时间原点。
     fps = "fps=24:start_time=0" if subtitle_mask and "travel_px" in subtitle_mask else "fps=24"
     timing = ",".join([*v_filters, fps])
+    # 先按原时间戳选帧，和 _windows 完全一致。部分 ffmpeg 7 构建在裁切后重采样会少一帧。
     v_filters.append(
-        "scale=720:1280:force_original_aspect_ratio=increase,"
-        f"crop=720:1280,setsar=1,{fps},format=yuv420p"
+        f"{fps},scale=720:1280:force_original_aspect_ratio=increase,"
+        "crop=720:1280,setsar=1,format=yuv420p"
     )
     if subtitle_mask is not None:
         if "clip_sha" in subtitle_mask:

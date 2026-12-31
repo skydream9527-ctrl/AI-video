@@ -1,6 +1,6 @@
 {
   "schema": "ai-video-inspiration-catalog/v1",
-  "count": 50,
+  "count": 53,
   "items": [
     {
       "id": "insp_01",
@@ -1374,6 +1374,96 @@
       "chars_per_sec": 1.31,
       "solo": true,
       "has_broll": true
+    },
+    {
+      "id": "insp_51",
+      "title": "改天是星期几",
+      "industry": "洗浴SPA",
+      "template": "ip_series",
+      "duration": 26,
+      "audience": "总约不上老友的上班族",
+      "tags": [
+        "老友",
+        "客套话",
+        "科幻喜剧"
+      ],
+      "selling_point_kind": "decision_reason",
+      "selling_point": "用团购把一句客套话变成一次见面。",
+      "origin": {
+        "source": "Codex",
+        "batch_id": "spa_story_20261231"
+      },
+      "core_idea": "阿星很认真地问，地球上的“改天”是星期几。阿星真的按约来泡澡了。老周想用“下次”搪塞，阿星已经等了三个生日。老周把团购留给两个人，最后却又差点说出老毛病。",
+      "schema": "ai-video-inspiration/v3",
+      "track": "drama_comedy",
+      "story_pattern": "shared_bond",
+      "status": "draft",
+      "edit_style": "comedy",
+      "estimated_shots": 6,
+      "multi_cast_shots": 0,
+      "chars_per_sec": 1.77,
+      "solo": false,
+      "has_broll": true
+    },
+    {
+      "id": "insp_52",
+      "title": "最后一条",
+      "industry": "洗浴SPA",
+      "template": "hook_first",
+      "duration": 25,
+      "audience": "脑子还没下班的人",
+      "tags": [
+        "下班",
+        "手部动作",
+        "自嘲"
+      ],
+      "selling_point_kind": "decision_reason",
+      "selling_point": "给总想再忙两分钟的人一个下班就能去的地方。",
+      "origin": {
+        "source": "Codex",
+        "batch_id": "spa_story_20261231"
+      },
+      "core_idea": "柜门刚合上，他又条件反射去拉。老周已经换了浴袍，还要回最后一条消息。他听见自己重复六点说过的话，第一次把手从柜门上拿开。在休息区坐下后，手指又习惯性地敲了两下，这次他自己按住了。",
+      "schema": "ai-video-inspiration/v3",
+      "track": "drama_comedy",
+      "story_pattern": "habit_reversal",
+      "status": "draft",
+      "edit_style": "vlog",
+      "estimated_shots": 6,
+      "multi_cast_shots": 0,
+      "chars_per_sec": 1.32,
+      "solo": true,
+      "has_broll": true
+    },
+    {
+      "id": "insp_53",
+      "title": "今天不说随便",
+      "industry": "洗浴SPA",
+      "template": "ambient_showcase",
+      "duration": 26,
+      "audience": "初次体验时不好意思提要求的人",
+      "tags": [
+        "分寸",
+        "手法",
+        "反复改口"
+      ],
+      "selling_point_kind": "product_feature",
+      "selling_point": "看见技师根据客人的反馈调整手法。",
+      "origin": {
+        "source": "Codex",
+        "batch_id": "spa_story_20261231"
+      },
+      "core_idea": "老周嘴里说着随便，右肩却快碰到耳朵了。他习惯对别人说都行。技师还没用力，老周就耸肩。技师停手等他开口。他第一次认真指出位置，说清轻重，最后给出了自己的答案。",
+      "schema": "ai-video-inspiration/v3",
+      "track": "sensory",
+      "story_pattern": "process_reveal",
+      "status": "draft",
+      "edit_style": "drama",
+      "estimated_shots": 5,
+      "multi_cast_shots": 2,
+      "chars_per_sec": 1.23,
+      "solo": false,
+      "has_broll": false
     }
   ]
 }

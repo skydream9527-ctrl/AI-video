@@ -1,0 +1,154 @@
+{
+  "schema": "ai-video-inspiration/v3",
+  "industry": "洗浴SPA",
+  "status": "draft",
+  "title": "最后一条",
+  "hook": "柜门刚合上，他又条件反射去拉。",
+  "plot_summary": "老周已经换了浴袍，还要回最后一条消息。他听见自己重复六点说过的话，第一次把手从柜门上拿开。在休息区坐下后，手指又习惯性地敲了两下，这次他自己按住了。",
+  "emotion": "急着去拿 → 自嘲 → 松开",
+  "pacing_preset": "ambient_chill",
+  "edit_style": "vlog",
+  "template": "hook_first",
+  "track": "drama_comedy",
+  "story_pattern": "habit_reversal",
+  "selling_point_kind": "decision_reason",
+  "audience": "脑子还没下班的人",
+  "relationship": "老周和自己那只闲不住的手",
+  "ending": "枕头上的手停住，明早上班再回你。",
+  "difficulty": "低",
+  "duration": 25,
+  "estimated_shots": 6,
+  "selling_point": "给总想再忙两分钟的人一个下班就能去的地方。",
+  "cta_slot": "下班就能去",
+  "tags": [
+    "下班",
+    "手部动作",
+    "自嘲"
+  ],
+  "cast": [
+    {
+      "id": "regular_guest",
+      "name": "老周",
+      "role": "下班来放松的老客",
+      "description": "四十五岁上下，短黑发，浅灰浴袍。说到心虚的地方先看旁边。"
+    }
+  ],
+  "shots": [
+    {
+      "purpose": "收回去的手又伸出来",
+      "scene": "更衣柜",
+      "shot_type": "waist-up shot",
+      "camera": "A short tracking move follows his hand towards the latch",
+      "length": "short",
+      "cast": [
+        "regular_guest"
+      ],
+      "say": [
+        [
+          "regular_guest",
+          "回完这条就下班。",
+          "hurried"
+        ]
+      ],
+      "action": "老周拍完柜门，又把右手伸了回去。",
+      "id": "shot_01"
+    },
+    {
+      "purpose": "听见自己说过的话",
+      "scene": "更衣柜",
+      "shot_type": "medium close-up",
+      "camera": "Locked eye-level camera",
+      "length": "long",
+      "cast": [
+        "regular_guest"
+      ],
+      "say": [
+        [
+          "regular_guest",
+          "等会儿。",
+          "hesitant"
+        ],
+        [
+          "regular_guest",
+          "这话我六点就说过了。",
+          "amused"
+        ]
+      ],
+      "action": "低头看浴袍，发现自己在重复下班前的那句话。",
+      "id": "shot_02"
+    },
+    {
+      "purpose": "切断忙音",
+      "scene": "蓝色浴池",
+      "shot_type": "low-angle detail",
+      "camera": "Fixed low camera",
+      "length": "micro",
+      "cast": [],
+      "say": [],
+      "action": "从柜门的闷响切到清脆的水声。",
+      "id": "shot_03"
+    },
+    {
+      "purpose": "手又开始打字",
+      "scene": "休息大厅",
+      "shot_type": "medium shot",
+      "camera": "Focus shifts from his tapping fingers to his eyes",
+      "length": "mid",
+      "cast": [
+        "regular_guest"
+      ],
+      "say": [
+        [
+          "regular_guest",
+          "你怎么还在上班？",
+          "incredulous"
+        ]
+      ],
+      "action": "右手又在打字，他低头问自己的手。",
+      "id": "shot_04"
+    },
+    {
+      "purpose": "替自己做决定",
+      "scene": "休息大厅",
+      "shot_type": "medium close-up",
+      "camera": "Locked eye-level camera",
+      "length": "short",
+      "cast": [
+        "regular_guest"
+      ],
+      "say": [
+        [
+          "regular_guest",
+          "明早上班再回你。",
+          "relieved"
+        ]
+      ],
+      "action": "左手轻轻盖住右手，说完才放肩。",
+      "id": "shot_05"
+    },
+    {
+      "purpose": "让动作收尾",
+      "scene": "休息大厅",
+      "shot_type": "close-up",
+      "camera": "Locked eye-level camera",
+      "length": "micro",
+      "cast": [
+        "regular_guest"
+      ],
+      "say": [],
+      "action": "闭眼，留一口气再出门头。",
+      "id": "shot_06"
+    }
+  ],
+  "scene_needs": [
+    "更衣柜",
+    "蓝色浴池",
+    "休息大厅"
+  ],
+  "adapt_notes": "看柜门旁伸出的右手和靠枕上的右手。屏幕、工牌和外套均无需入画，敲击是现场动作声。",
+  "id": "insp_52",
+  "origin": {
+    "source": "Codex",
+    "batch_id": "spa_story_20261231"
+  }
+}

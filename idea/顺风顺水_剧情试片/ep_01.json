@@ -1,0 +1,255 @@
+{
+  "schema": "ai-video-episode/v2",
+  "episode_id": "ep_01",
+  "inspiration_id": "insp_51",
+  "idea_id": "story_01",
+  "title": "改天是星期几",
+  "hook": "阿星很认真地问，地球上的“改天”是星期几？",
+  "plot_summary": "阿星真的按约来泡澡了。老周想用“下次”搪塞，阿星已经等了三个生日。老周把团购留给两个人，最后却又差点说出老毛病。",
+  "emotion": "一本正经 → 心虚 → 笑着认错",
+  "pacing_preset": "ambient_chill",
+  "edit_style": "comedy",
+  "cast_ids": [
+    "alien_guest",
+    "regular_guest"
+  ],
+  "narrative_template": "ip_series",
+  "planned_duration": 26,
+  "fit_duration": true,
+  "spec": {
+    "frames": 124,
+    "width": 544,
+    "height": 960,
+    "fps": 24,
+    "steps": 6
+  },
+  "seed_base": 20264200,
+  "primary_selling_point": "sp_13",
+  "motivation": "用团购把一句客套话变成一次见面。",
+  "conflict": "一个当成客套，一个把日子记了三年。",
+  "cta": "团购约上老朋友",
+  "tail_subtitle": "团购约上老朋友",
+  "style_override": "Live-action vertical 9:16. Natural skin texture, everyday gestures, practical indoor light. Preserve the geometry, perspective and surface texture of the real room. Consistent light direction, contact shadows and scale. No signage, no text, no watermark.",
+  "post": {
+    "mix": "speech",
+    "duck_db": 6,
+    "subtitle_center": 0.8
+  },
+  "shots": [
+    {
+      "title": "问错了日历",
+      "purpose": "问错了日历",
+      "photo": "photo_08",
+      "length": "mid",
+      "mode": "comfy_i2i",
+      "cast": [
+        "alien_guest"
+      ],
+      "scene": "Honey oak locker doors with small brass catches, warm plinth lights and a wood floor.",
+      "shot_type": "close-up",
+      "composition": "A-Xing stands beside closed lockers, brows knit, both antennae below the top margin.",
+      "action": "A-Xing stands beside closed lockers, brows knit, both antennae below the top margin.",
+      "gaze": "Eyes fixed on his friend off screen right.",
+      "camera": "Locked eye-level camera",
+      "transition": "动作起画",
+      "difficulty": "low",
+      "say": [
+        [
+          "alien_guest",
+          "改天是星期几啊？",
+          "earnest"
+        ]
+      ],
+      "h3_action": "Locked eye-level camera. A-Xing tilts his head toward a friend off screen right. {1} He waits for a precise answer.",
+      "ambience": "Quiet room tone and soft cotton rustle",
+      "visual_check": "两根触角不出框，目光停在画右，嘴停后不再补话。",
+      "ref_crop": {
+        "x": 0,
+        "y": 0,
+        "w": 0.52,
+        "h": 1
+      },
+      "cast_positions": {
+        "alien_guest": "left third, facing screen right, silver antennae fully visible"
+      },
+      "id": "shot_01"
+    },
+    {
+      "title": "朋友认账",
+      "purpose": "朋友认账",
+      "photo": "photo_08",
+      "length": "short",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "scene": "Honey oak locker doors with small brass catches, warm plinth lights and a wood floor.",
+      "shot_type": "reverse close-up",
+      "composition": "Lao Zhou stands with a hand resting on a closed wooden locker.",
+      "action": "Lao Zhou stands with a hand resting on a closed wooden locker.",
+      "gaze": "He looks left toward the questioner.",
+      "camera": "Locked eye-level camera",
+      "transition": "沿动作直接切入",
+      "cut_in": "hard",
+      "difficulty": "low",
+      "say": [
+        [
+          "regular_guest",
+          "团购你都挑好了？",
+          "surprised"
+        ]
+      ],
+      "h3_action": "Locked eye-level camera. Lao Zhou starts to smile, then studies his friend. {1} His smile fades.",
+      "ambience": "Quiet room tone and soft cotton rustle",
+      "visual_check": "老周视线接画左，柜门不动，别多出触角。",
+      "ref_crop": {
+        "x": 0,
+        "y": 0,
+        "w": 0.52,
+        "h": 1
+      },
+      "cast_positions": {
+        "regular_guest": "right third, facing screen left, upright at the lockers"
+      },
+      "point": "sp_13",
+      "id": "shot_02"
+    },
+    {
+      "title": "交代等了多久",
+      "purpose": "交代等了多久",
+      "photo": "photo_08",
+      "length": "long",
+      "mode": "comfy_i2i",
+      "cast": [
+        "alien_guest"
+      ],
+      "scene": "Honey oak locker doors with small brass catches, warm plinth lights and a wood floor.",
+      "shot_type": "medium close-up",
+      "composition": "A-Xing stands beside the oak lockers with his chin slightly raised.",
+      "action": "A-Xing stands beside the oak lockers with his chin slightly raised.",
+      "gaze": "He faces the same friend on screen right.",
+      "camera": "A gentle push in settles on his face",
+      "transition": "沿动作直接切入",
+      "cut_in": "hard",
+      "difficulty": "low",
+      "say": [
+        [
+          "alien_guest",
+          "你说改天请我泡澡。",
+          "plain"
+        ],
+        [
+          "alien_guest",
+          "我都过仨生日了。",
+          "deadpan"
+        ]
+      ],
+      "h3_action": "A gentle push in settles on his face. A-Xing looks right. {1} He pauses for his friend to answer. {2} He gives a tiny shrug.",
+      "ambience": "Quiet room tone and soft cotton rustle",
+      "visual_check": "与首镜朝向相同，停顿后再说仨生日，触角数量不变。",
+      "ref_crop": {
+        "x": 0,
+        "y": 0,
+        "w": 0.52,
+        "h": 1
+      },
+      "cast_positions": {
+        "alien_guest": "left third, facing right, two short silver antennae"
+      },
+      "id": "shot_03"
+    },
+    {
+      "title": "让水声接住沉默",
+      "purpose": "让水声接住沉默",
+      "photo": "photo_02",
+      "length": "micro",
+      "mode": "photo_crop",
+      "cast": [],
+      "scene": "Blue mosaic bathing pool with a broad granite rim, still ceiling lights reflected in rippling water.",
+      "shot_type": "water detail",
+      "composition": "Small ripples meet a sharp granite edge.",
+      "action": "Small ripples meet a sharp granite edge.",
+      "camera": "Fixed low camera",
+      "transition": "沿动作直接切入",
+      "cut_in": "hard",
+      "difficulty": "low",
+      "say": [],
+      "h3_action": "Fixed low camera. A single ripple spreads across the reflected lights while the tile grid stays fixed.",
+      "ambience": "Small waves lapping against stone",
+      "visual_check": "只有水光移动，池边无人物，瓷砖不漂。",
+      "id": "shot_04"
+    },
+    {
+      "title": "兑现一次",
+      "purpose": "兑现一次",
+      "photo": "photo_09",
+      "length": "mid",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "scene": "Light pine sauna walls with a closed wooden door and two tiers of solid slatted benches.",
+      "shot_type": "medium shot",
+      "composition": "Lao Zhou sits on a pine bench, right palm resting next to him.",
+      "action": "Lao Zhou sits on a pine bench, right palm resting next to him.",
+      "gaze": "He looks at the empty seat on screen left.",
+      "camera": "A small lateral slide reveals the empty seat on screen left",
+      "transition": "沿动作直接切入",
+      "cut_in": "hard",
+      "difficulty": "low",
+      "say": [
+        [
+          "regular_guest",
+          "今天我团了两份。",
+          "sheepish"
+        ]
+      ],
+      "h3_action": "A small lateral slide reveals the empty seat on screen left. Lao Zhou pats the empty space on the bench once. {1} He glances to screen left.",
+      "ambience": "A soft palm tap on wood and a low fan hum",
+      "visual_check": "手拍到真实木凳，臀部压在凳面，画左留空。",
+      "cast_positions": {
+        "regular_guest": "right third seated on a wooden bench, looking left"
+      },
+      "point": "sp_13",
+      "id": "shot_05"
+    },
+    {
+      "title": "差点又说改天",
+      "purpose": "差点又说改天",
+      "photo": "photo_09",
+      "length": "mid",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "scene": "Light pine sauna walls with a closed wooden door and two tiers of solid slatted benches.",
+      "shot_type": "close-up",
+      "composition": "Lao Zhou rests his back against the slatted wall, lips parted.",
+      "action": "Lao Zhou rests his back against the slatted wall, lips parted.",
+      "gaze": "His eyes stay to screen left.",
+      "camera": "Locked eye-level camera",
+      "transition": "沿动作直接切入",
+      "cut_in": "hard",
+      "difficulty": "low",
+      "say": [
+        [
+          "regular_guest",
+          "下次咱们改天……",
+          "casual"
+        ],
+        [
+          "regular_guest",
+          "就下周六。",
+          "decisive"
+        ]
+      ],
+      "h3_action": "Locked eye-level camera. Lao Zhou leans forward. {1} He catches himself and grins. {2} He nods decisively.",
+      "ambience": "A low fan hum and a quiet breath",
+      "visual_check": "停顿后自己改口，视线仍向画左。",
+      "cast_positions": {
+        "regular_guest": "right third seated, eyes to screen left"
+      },
+      "id": "shot_06"
+    }
+  ]
+}

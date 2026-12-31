@@ -20,8 +20,10 @@ def preview_spans(row, seconds):
     if len(lines) == 1:
         return [(start, end)]
     a, b = (max(1, len(line[1])) for line in lines)
-    cut = round(start + max(0.5, min(end - start - 1.4, (end - start - 0.9) * a / (a + b))), 1)
-    return [(start, cut), (round(cut + 0.9, 1), end)]
+    gap = 1.5 if row.get("visual_check") and end - start >= 3.5 else 0.9
+    budget = end - start - gap
+    cut = round(start + max(0.5, min(budget - 0.5, budget * a / (a + b))), 1)
+    return [(start, cut), (round(cut + gap, 1), end)]
 
 
 def expand(ep: dict, profile: dict, seconds=10.125) -> dict:
@@ -117,6 +119,10 @@ def write_script(folder: Path, ep: dict):
             ]
         )
         body.append(" · ".join(str(v) for v in s["director"].values() if v))
+        if s.get("cut_in"):
+            body.append("- 切入方式　" + ("硬切" if s["cut_in"] == "hard" else "叠化"))
+        if s.get("visual_check"):
+            body.append(f"- 画面复核　{s['visual_check']}")
         body.extend(f"- {d['speaker_id']}　{d['text']}" for d in s["dialogues"])
         body.append("")
     (out / "剧本.md").write_text("\n".join(body), encoding="utf-8")
@@ -131,7 +137,14 @@ def inspect_script(ep, seconds, factor):
     op = ep.get("opening_card") or {}
     offset = float(op.get("duration", .8)) if op.get("file") and str(op.get("mode")).strip().lower() == "prepend" else 0
     times = {"门店": 0 if op.get("file") else None, "主卖点": None}
+    spoken = [s for s in ep["shots"] if s.get("dialogues")]
+    if len(spoken) >= 4 and all(len(s["dialogues"]) == 2 for s in spoken):
+        issues.append("每个对白镜头都是两句，检查能否用动作反应替掉重复解说")
+    if len(ep["shots"]) >= 4 and len({shot_spec.seconds(s, seconds, factor) for s in ep["shots"]}) == 1:
+        issues.append("全片等长镜头，复核动作落点及换场节奏，可逐镜设置 length")
     for row in ep["shots"]:
+        if not row.get("cast_ids") and shot_spec.seconds(row, seconds, factor) > 3:
+            issues.append(f"{row['id']} 空镜超过 3 秒，确认有信息变化或缩短至 micro")
         if (
             times["门店"] is None
             and row.get("ref_photo_id")

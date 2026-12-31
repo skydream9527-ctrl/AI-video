@@ -40,6 +40,9 @@ def jobs(root, only=None):
             json.dumps([wf, b.get("ref_crop"), mode], sort_keys=True),
             file_sha256(raw) if raw else "",
         )
+        if b.get("visual_check"):
+            # 隔离老目录中直接拷入的候选，沿用相同生成参数时只需重新审片。
+            key = text_sha(key, "native-candidate-v1")
         folder = root / "02_剧情卡" / "候选" / sid / key
         yield sid, b, raw, dirs, wf, folder
 
@@ -48,14 +51,37 @@ def frame_path(root, sid):
     return root / "02_素材/first_frames" / f"{sid}_firstframe.jpg"
 
 
-def ready(root, sid, folder):
+def _native(folder, number, digest):
+    source = folder / f"{number:02d}.source.json"
+    try:
+        return json.loads(source.read_text(encoding="utf-8-sig")) == {"input": folder.name, "sha256": digest}
+    except (OSError, ValueError):
+        return False
+
+
+def ready(root, sid, folder, *, native=False):
     choice = folder / "pick.json"
     frame = frame_path(root, sid)
-    return (
-        choice.exists()
-        and frame.is_file()
-        and read(choice)["sha256"] == file_sha256(frame)
-    )
+    if not choice.is_file() or not frame.is_file():
+        return False
+    receipt = read(choice)
+    digest = file_sha256(frame)
+    if receipt.get("sha256") != digest:
+        return False
+    if native or receipt.get("native"):
+        number = receipt.get("candidate")
+        return type(number) is int and _native(folder, number, digest)
+    return True
+
+
+def require_native(root, shot):
+    sid = shot["id"]
+    _, beat, _, _, _, folder = next(jobs(root, [sid]))
+    if (shot["visual_check"] != beat.get("visual_check")
+            or shot["first_frame_mode"] != beat.get("first_frame_mode")
+            or shot["first_frame"] != frame_path(root, sid).name
+            or not ready(root, sid, folder, native=True)):
+        raise ValueError(f"{sid} 首帧与原始候选不符，请核对剧情卡并重新选帧")
 
 
 def render(src, dest, crop=None):
@@ -86,7 +112,8 @@ def candidates(root, only=None, n=1):
     reviews = {}
     for sid, b, raw, dirs, wf, folder in jobs(root, only):
         total = n if wf else 1
-        if ready(root, sid, folder) and (
+        native = bool(b.get("visual_check"))
+        if ready(root, sid, folder, native=native) and (
             total == 1 or all((folder / f"{i:02d}.jpg").is_file() for i in range(1, total + 1))
         ):
             continue
@@ -94,6 +121,8 @@ def candidates(root, only=None, n=1):
         for i in range(1, total + 1):
             dest = folder / f"{i:02d}.jpg"
             if dest.exists():
+                if native and not _native(folder, i, file_sha256(dest)):
+                    raise ValueError(f"{sid} 候选 {i} 来源缺失或已改动，请隔离该图后重出候选")
                 continue
             with tempfile.TemporaryDirectory(dir=folder) as temp:
                 work = Path(temp)
@@ -131,6 +160,9 @@ def candidates(root, only=None, n=1):
                     if len(images) != 1:
                         raise ValueError(f"{sid} 应返回一张首帧")
                     render(images[0], work / "crop.jpg")
+                if native:
+                    save(folder / f"{i:02d}.source.json",
+                         {"input": folder.name, "sha256": file_sha256(work / "crop.jpg")})
                 (work / "crop.jpg").replace(dest)
         sheet = folder / "sheet.jpg"
         subprocess.run(
@@ -156,13 +188,18 @@ def candidates(root, only=None, n=1):
 
 
 def pick(root, sid, number):
-    _, _, _, _, _, folder = next(jobs(root, [sid]))
+    _, beat, _, _, _, folder = next(jobs(root, [sid]))
     path = folder / f"{number:02d}.jpg"
     if not path.is_file():
         raise ValueError("没有当前版本的候选图")
+    native = bool(beat.get("visual_check"))
+    if native and not _native(folder, number, file_sha256(path)):
+        raise ValueError(f"{sid} 未通过原始候选校验，不能覆盖候选图后选帧")
     dest = frame_path(root, sid)
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(path.read_bytes())
     receipt = {"candidate": number, "sha256": file_sha256(dest)}
+    if native:
+        receipt["native"] = True
     save(folder / "pick.json", receipt)
     return receipt

@@ -1,0 +1,207 @@
+{
+  "schema": "ai-video-episode/v2",
+  "episode_id": "ep_03",
+  "inspiration_id": "insp_53",
+  "idea_id": "story_03",
+  "title": "今天不说随便",
+  "hook": "老周嘴里说着随便，右肩却快碰到耳朵了。",
+  "plot_summary": "他习惯对别人说都行。技师还没用力，老周就耸肩。技师停手等他开口。他第一次认真指出位置，说清轻重，最后给出了自己的答案。",
+  "emotion": "逞强 → 说真话 → 放松",
+  "pacing_preset": "ambient_chill",
+  "edit_style": "drama",
+  "cast_ids": [
+    "regular_guest",
+    "therapist"
+  ],
+  "narrative_template": "ambient_showcase",
+  "planned_duration": 26,
+  "fit_duration": true,
+  "spec": {
+    "frames": 124,
+    "width": 544,
+    "height": 960,
+    "fps": 24,
+    "steps": 6
+  },
+  "seed_base": 20264400,
+  "primary_selling_point": "sp_03",
+  "motivation": "看见技师根据客人的反馈调整手法。",
+  "conflict": "怕麻烦别人，又确实想要轻一点。",
+  "cta": "专业技师手法",
+  "tail_subtitle": "专业技师手法",
+  "style_override": "Live-action vertical 9:16. Natural skin texture, everyday gestures, practical indoor light. Preserve the geometry, perspective and surface texture of the real room. Consistent light direction, contact shadows and scale. No signage, no text, no watermark.",
+  "post": {
+    "mix": "speech",
+    "duck_db": 6,
+    "subtitle_center": 0.8
+  },
+  "shots": [
+    {
+      "title": "嘴和肩膀各说各的",
+      "purpose": "嘴和肩膀各说各的",
+      "photo": "photo_04",
+      "length": "mid",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "scene": "A light blue padded massage table with a folded white towel, opaque grey glass panels behind.",
+      "shot_type": "chest-up close-up",
+      "composition": "Lao Zhou sits upright on the near edge of the blue treatment table, looking slightly left, both shoulders initially level.",
+      "action": "Lao Zhou sits upright on the near edge of the blue treatment table, looking slightly left, both shoulders initially level.",
+      "gaze": "His eyes follow the therapist to screen left.",
+      "camera": "A slow push in keeps both shoulders visible",
+      "transition": "动作起画",
+      "difficulty": "low",
+      "say": [
+        [
+          "regular_guest",
+          "我这人都行，您随便。",
+          "polite"
+        ]
+      ],
+      "h3_action": "A slow push in keeps both shoulders visible. Lao Zhou smiles politely. {1} His right shoulder creeps up toward his ear while the other stays low.",
+      "ambience": "A small breath and fabric under tension",
+      "visual_check": "客人自己的右肩在画左，台词后耸肩，不做抬臂测试。",
+      "cast_positions": {
+        "regular_guest": "centered, seated upright with his right shoulder on screen left"
+      },
+      "point": "sp_03",
+      "id": "shot_01"
+    },
+    {
+      "title": "等他开口",
+      "purpose": "等他开口",
+      "photo": "photo_04",
+      "length": "short",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest",
+        "therapist"
+      ],
+      "scene": "A light blue padded massage table with a folded white towel, opaque grey glass panels behind.",
+      "shot_type": "medium shot",
+      "composition": "A seated guest faces forward. A standing therapist watches his raised right shoulder, one open palm hovering just above the grey fabric.",
+      "action": "A seated guest faces forward. A standing therapist watches his raised right shoulder, one open palm hovering just above the grey fabric.",
+      "gaze": "She looks down at the raised shoulder.",
+      "camera": "Locked eye-level camera",
+      "transition": "沿动作直接切入",
+      "cut_in": "hard",
+      "difficulty": "medium",
+      "say": [],
+      "h3_action": "Locked eye-level camera. The therapist draws her open palm back a few centimeters and waits. Lao Zhou glances left, keeping his lips together.",
+      "ambience": "A brief rustle of cotton and quiet breathing",
+      "visual_check": "恰好两人。技师收手等回应，不说话，双手不穿衣。",
+      "cast_positions": {
+        "regular_guest": "seated at center on the edge of the blue table, his raised right shoulder on screen left",
+        "therapist": "standing behind on screen left in dark workwear, palm just above his right shoulder"
+      },
+      "id": "shot_02"
+    },
+    {
+      "title": "改口指位置",
+      "purpose": "改口指位置",
+      "photo": "photo_04",
+      "length": "long",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "scene": "A light blue padded massage table with a folded white towel, opaque grey glass panels behind.",
+      "shot_type": "close-up",
+      "composition": "Lao Zhou faces slightly left, one hand resting near his robe collar.",
+      "action": "Lao Zhou faces slightly left, one hand resting near his robe collar.",
+      "gaze": "His gaze drops to his own right shoulder.",
+      "camera": "Locked eye-level camera",
+      "transition": "沿动作直接切入",
+      "cut_in": "hard",
+      "difficulty": "low",
+      "say": [
+        [
+          "regular_guest",
+          "还真有个地方。",
+          "hesitant"
+        ],
+        [
+          "regular_guest",
+          "右边，轻一点。",
+          "honest"
+        ]
+      ],
+      "h3_action": "Locked eye-level camera. He starts to answer. {1} He glances at his right shoulder and touches it lightly with his left hand. {2} He lowers his hand.",
+      "ambience": "Quiet room tone and soft cotton rustle",
+      "visual_check": "左手跨过衣领指自己的右肩，不能换边或多出手。",
+      "cast_positions": {
+        "regular_guest": "centered upright, his right shoulder on the left of the image"
+      },
+      "id": "shot_03"
+    },
+    {
+      "title": "给出看得见的回应",
+      "purpose": "给出看得见的回应",
+      "photo": "photo_04",
+      "length": "short",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest",
+        "therapist"
+      ],
+      "scene": "A light blue padded massage table with a folded white towel, opaque grey glass panels behind.",
+      "shot_type": "shoulder detail",
+      "composition": "A side-lit detail of one open palm resting gently on the grey fabric of the seated guest’s right shoulder. Blue treatment table behind.",
+      "action": "A side-lit detail of one open palm resting gently on the grey fabric of the seated guest’s right shoulder. Blue treatment table behind.",
+      "camera": "A static close view holds on the contact between palm and fabric",
+      "transition": "沿动作直接切入",
+      "cut_in": "hard",
+      "difficulty": "medium",
+      "say": [],
+      "h3_action": "A static close view holds on the contact between palm and fabric. The therapist gently presses once with a flat palm and releases. The grey cotton wrinkles then settles as the guest exhales.",
+      "ambience": "Soft pressure against cotton and a long exhale",
+      "visual_check": "落手在画左同一侧，布纹随掌心有一次压放，手指不融合。",
+      "cast_positions": {
+        "regular_guest": "seated facing forward, right shoulder screen left in grey cotton",
+        "therapist": "behind on screen left, dark uniform and one relaxed hand in view"
+      },
+      "point": "sp_03",
+      "id": "shot_04"
+    },
+    {
+      "title": "把随便咽回去",
+      "purpose": "把随便咽回去",
+      "photo": "photo_04",
+      "length": "mid",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "scene": "A light blue padded massage table with a folded white towel, opaque grey glass panels behind.",
+      "shot_type": "close-up",
+      "composition": "Lao Zhou remains upright with shoulders level. He looks toward the therapist off screen left.",
+      "action": "Lao Zhou remains upright with shoulders level. He looks toward the therapist off screen left.",
+      "gaze": "He looks at the therapist off screen left.",
+      "camera": "Locked eye-level camera",
+      "transition": "沿动作直接切入",
+      "cut_in": "hard",
+      "difficulty": "low",
+      "say": [
+        [
+          "regular_guest",
+          "差点又说随便。",
+          "reflexive"
+        ],
+        [
+          "regular_guest",
+          "这个劲儿刚刚好。",
+          "warm"
+        ]
+      ],
+      "h3_action": "Locked eye-level camera. He starts his usual answer. {1} He pauses and smiles at himself. {2} He nods once.",
+      "ambience": "A calm breath in a quiet room",
+      "visual_check": "停顿后改口，不重复整句，双肩自然落下。",
+      "cast_positions": {
+        "regular_guest": "centered seated upright, eyes to screen left, right shoulder screen left"
+      },
+      "id": "shot_05"
+    }
+  ]
+}

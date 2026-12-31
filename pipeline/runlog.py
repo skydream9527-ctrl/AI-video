@@ -162,7 +162,7 @@ class RunLogger:
         if note:
             entry["note"] = note
         if result:
-            for key in ("asr_sec", "runtime", "asr_profile", "timing_fallbacks", "fact_issues", "poll_sec", "download_sec", "encode_sec"):
+            for key in ("engine", "asr_sec", "runtime", "asr_profile", "timing_fallbacks", "fact_issues", "poll_sec", "download_sec", "encode_sec"):
                 if key in result:
                     entry[key] = result[key]
             entry["verdict"] = result.get("verdict")

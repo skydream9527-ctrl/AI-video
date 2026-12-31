@@ -57,7 +57,7 @@ def snapshot(folder, item, root, sid):
     if not (root / "07_交付/delivery.json").exists():
         if choices and not ready:
             tokens["pick"] = base
-        if ready and frames.ready(root, sid, directory):
+        if ready and frames.ready(root, sid, directory, native=bool(shot.get("visual_check"))):
             if visual_review.required(data):
                 tokens["visual"] = state.text_sha(base, sha(visual_review.path(root, sid)))
             if finding["conflicts"]:
@@ -95,10 +95,13 @@ def player(clip, title, scan):
     return "".join(body) + "</div>"
 
 
-def card(folder, item, root, sid, timeline, scan):
+def card(folder, item, root, sid, timeline, scan, *, kinds=None):
     shot, ref, picked, choices, raw, fast, finding, tokens = snapshot(folder, item, root, sid)
     body = [f'<article data-episode="{escape(item["id"])}" data-shot="{escape(sid)}">',
             f'<h3>{escape(sid)}　{escape(" / ".join(shot.get("lines", [])) or "无对白")}</h3>']
+    if shot.get("visual_check"):
+        body.append(f'<p class="warn">MiniMax H3 · {escape(shot["visual_check"])}'
+                    '　通过时填写两处原速时间及动作，例如 0.2s 扶柜，1.8s 松手</p>')
     if shot.get("point") or shot.get("fact_roles"):
         body.append(f'<p>卖点 {escape(shot.get("point", ""))}　'
                     f'{escape(" / ".join(shot.get("fact_roles", [])))}</p>')
@@ -130,6 +133,8 @@ def card(folder, item, root, sid, timeline, scan):
         elif sid not in status["visual_pending"]:
             body.append("<p>当前版本画面已复核通过</p>")
     for kind, token in tokens.items():
+        if kinds is not None and kind not in kinds:
+            continue
         label = {"pick": "选帧", "visual": "画面", "facts": "事实复听"}[kind]
         options = ([(str(n), f"候选 {n}") for n in choices] if kind == "pick"
                    else [("pass", "通过"), ("fail", "退回")])
@@ -184,24 +189,29 @@ def build(folder, batch=None, episodes=None, scan=False, cast=False):
 
 def apply_one(folder, item, row):
     root = _resolve_episode_dir(folder, item)
-    sid, kind, decision = row["shot"], row["kind"], row["decision"]
     with production_guard.episode(root):
         ownership.check(root, required=bool(ownership.mount()))
         ensure_open(root)
         if waiting := gates.waiting(folder, "plan" if item.get("pilot") else "pilot"):
             raise ValueError(waiting)
-        _, _, _, choices, _, _, _, tokens = snapshot(folder, item, root, sid)
-        if kind not in tokens or tokens[kind] != row["token"]:
-            raise ValueError("素材、听写或回执已变，请刷新审阅页")
-        if kind == "pick":
-            if str(decision) not in {str(n) for n in choices}:
-                raise ValueError("无效候选编号")
-            frames.pick(root, sid, int(decision))
-        else:
-            if not isinstance(row.get("note"), str) or not row["note"].strip():
-                raise ValueError("缺少实际审阅依据")
-            module = visual_review if kind == "visual" else fact_review
-            module.record(root, sid, decision, row["note"])
+        record_locked(folder, item, root, row)
+
+
+def record_locked(folder, item, root, row):
+    """调用方先持有单集锁并检查归属、交付状态及适用的企划审批。"""
+    sid, kind, decision = row["shot"], row["kind"], row["decision"]
+    _, _, _, choices, _, _, _, tokens = snapshot(folder, item, root, sid)
+    if row["episode"] != item["id"] or kind not in tokens or tokens[kind] != row["token"]:
+        raise ValueError("素材、听写或回执已变，请刷新审阅页")
+    if kind == "pick":
+        if str(decision) not in {str(n) for n in choices}:
+            raise ValueError("无效候选编号")
+        frames.pick(root, sid, int(decision))
+    else:
+        if not isinstance(row.get("note"), str) or not row["note"].strip():
+            raise ValueError("缺少实际审阅依据")
+        module = visual_review if kind == "visual" else fact_review
+        module.record(root, sid, decision, row["note"])
 
 
 def apply(folder, file):

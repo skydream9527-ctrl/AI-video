@@ -10,6 +10,8 @@ MOTIONS = ("push_in", "pull_out")
 def resolve(row, spec):
     """Validate authored/compiled fields. H3 inherits the episode frame rate."""
     sid = row.get("id", "分镜")
+    if row.get("cut_in", "dissolve") not in ("hard", "dissolve"):
+        raise ValueError(f"{sid} cut_in 只能为 hard 或 dissolve")
     if type(row.get("broll", False)) is not bool:
         raise ValueError(f"{sid} broll 必须为布尔值")
     if "length_preset" in row:

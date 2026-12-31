@@ -104,4 +104,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit("旧批次已交付。第二版请在对应 episode.json 修改后按镜重出候选。")

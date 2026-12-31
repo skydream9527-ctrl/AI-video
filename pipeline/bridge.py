@@ -620,6 +620,10 @@ def _run_project_impl(path: Path, out_dir: str | None, timeout: int, i2v: bool,
     shots = [s for s in data["shots"] if not only or s["id"] in only]
     if not shots:
         raise SystemExit(f"[run-project] --only 没有匹配到任何镜头: {only}")
+    for shot in shots:
+        if shot.get("visual_check"):
+            import frames
+            frames.require_native(project, shot)
 
     book = ledger.load(ctx.state_path, project.name)
     book, moved = ledger.migrate_from_shots(book, data, boost_marker=qa_shot.SILENCE_BOOST)
@@ -901,14 +905,22 @@ def _render_and_check(ctx: _RunContext, shot: dict, attempt: int) -> tuple[dict,
             shutil.copy2(clip, archive / clip.name)
             shutil.copy2(ctx.qa_dir / f"{sid}.asr.json", archive / f"{sid}.asr.json")
     os.replace(videos[0], clip)
+    clip_sha = ledger.file_sha256(clip)
     if ctx.on_download:
-        ctx.on_download(input_sha=input_sha, clip_sha=ledger.file_sha256(clip),
+        ctx.on_download(input_sha=input_sha, clip_sha=clip_sha,
                         prompt_id=meta.get("prompt_id"), generation_sec=elapsed)
         wf_path.with_suffix(".pending.json").unlink(missing_ok=True)
     result = qa_shot.run(clip, _lines_of(shot), ctx.qa_dir, ctx.asr_model,
                          device=ctx.asr_device, vad=ctx.vad, no_dialogue=bool(shot.get("no_dialogue")))
+    nodes = {v.get("class_type"): v.get("inputs", {}) for v in wf.values()}
+    h3 = nodes.get("MiniMaxH3ImageToVideo")
+    engine = {"node": "MiniMaxH3ImageToVideo" if h3 else None,
+              "model": nodes.get("UNETLoader", {}).get("unet_name"),
+              "frames": (h3 or {}).get("length"), "first_frame_sha": frame_sha,
+              "workflow_sha": ledger.file_sha256(wf_path), "clip_sha": clip_sha}
     ctx.logger.record_shot(sid, attempt, shot["seed"],
-                           {**result, **{k: meta[k] for k in ("poll_sec", "download_sec") if k in meta}},
+                           {**result, "engine": engine,
+                            **{k: meta[k] for k in ("poll_sec", "download_sec") if k in meta}},
                            prompt_id=meta.get("prompt_id"), generation_sec=elapsed)
     for s in result["segments"]:
         print(f"[run-project]   {s['start']:.2f}–{s['end']:.2f}  {s['text']}", flush=True)

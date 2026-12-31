@@ -1,0 +1,226 @@
+{
+  "weights": {
+    "hook": 20,
+    "selling": 20,
+    "originality": 15,
+    "assets": 15,
+    "feasibility": 15,
+    "conversion": 10,
+    "cost": 5
+  },
+  "ideas": [
+    {
+      "id": "story_01",
+      "inspiration_id": "insp_51",
+      "title": "改天是星期几",
+      "hook": "阿星很认真地问，地球上的“改天”是星期几？",
+      "plot_summary": "阿星真的按约来泡澡了。老周想用“下次”搪塞，阿星已经等了三个生日。老周把团购留给两个人，最后却又差点说出老毛病。",
+      "emotion": "一本正经 → 心虚 → 笑着认错",
+      "pacing_preset": "ambient_chill",
+      "edit_style": "comedy",
+      "template": "ip_series",
+      "track": "drama_comedy",
+      "story_pattern": "shared_bond",
+      "selling_point_kind": "decision_reason",
+      "audience": "总约不上老友的上班族",
+      "relationship": "总说改天的老友与按字面理解的外星朋友",
+      "ending": "老周刚说下次就自己改口，给出一个具体日子。",
+      "difficulty": "中",
+      "duration": 26,
+      "estimated_shots": 6,
+      "cast_ids": [
+        "alien_guest",
+        "regular_guest"
+      ],
+      "primary_selling_point": "sp_13",
+      "photo_refs": [
+        "photo_08",
+        "photo_02",
+        "photo_09"
+      ],
+      "structure": "问错了日历 → 朋友认账 → 交代等了多久 → 让水声接住沉默 → 兑现一次 → 差点又说改天",
+      "rationale": "正反打分开生成，阿星看画右，老周看画左。团购是两人各一份，不能暗示买一送一或双人套餐。",
+      "dialogue_preview": "改天是星期几啊？ / 团购你都挑好了？ / 你说改天请我泡澡。 / 我都过仨生日了。 / 今天我团了两份。 / 下次咱们改天…… / 就下周六。",
+      "tail_subtitle": "团购约上老朋友",
+      "scores": {
+        "hook": 19,
+        "selling": 17,
+        "originality": 15,
+        "assets": 12,
+        "feasibility": 12,
+        "conversion": 9,
+        "cost": 4
+      }
+    },
+    {
+      "id": "story_02",
+      "inspiration_id": "insp_52",
+      "title": "最后一条",
+      "hook": "柜门刚合上，他又条件反射去拉。",
+      "plot_summary": "老周已经换了浴袍，还要回最后一条消息。他听见自己重复六点说过的话，第一次把手从柜门上拿开。在休息区坐下后，手指又习惯性地敲了两下，这次他自己按住了。",
+      "emotion": "急着去拿 → 自嘲 → 松开",
+      "pacing_preset": "ambient_chill",
+      "edit_style": "vlog",
+      "template": "hook_first",
+      "track": "drama_comedy",
+      "story_pattern": "habit_reversal",
+      "selling_point_kind": "decision_reason",
+      "audience": "脑子还没下班的人",
+      "relationship": "老周和自己那只闲不住的手",
+      "ending": "枕头上的手停住，明早上班再回你。",
+      "difficulty": "低",
+      "duration": 25,
+      "estimated_shots": 6,
+      "cast_ids": [
+        "regular_guest"
+      ],
+      "primary_selling_point": "sp_14",
+      "photo_refs": [
+        "photo_08",
+        "photo_02",
+        "photo_03"
+      ],
+      "structure": "柜门回弹 → 听见自己说过的话 → 切断忙音 → 手又开始打字 → 替自己做决定 → 让动作收尾",
+      "rationale": "看柜门旁伸出的右手和靠枕上的右手。屏幕、工牌和外套均无需入画，敲击是现场动作声。",
+      "dialogue_preview": "回完这条就下班。 / 等会儿。 / 这话我六点就说过了。 / 你怎么还在上班？ / 明早上班再回你。",
+      "tail_subtitle": "下班就能去",
+      "scores": {
+        "hook": 18,
+        "selling": 18,
+        "originality": 13,
+        "assets": 14,
+        "feasibility": 14,
+        "conversion": 8,
+        "cost": 4
+      }
+    },
+    {
+      "id": "story_03",
+      "inspiration_id": "insp_53",
+      "title": "今天不说随便",
+      "hook": "老周嘴里说着随便，右肩却快碰到耳朵了。",
+      "plot_summary": "他习惯对别人说都行。技师还没用力，老周就耸肩。技师停手等他开口。他第一次认真指出位置，说清轻重，最后给出了自己的答案。",
+      "emotion": "逞强 → 说真话 → 放松",
+      "pacing_preset": "ambient_chill",
+      "edit_style": "drama",
+      "template": "ambient_showcase",
+      "track": "sensory",
+      "story_pattern": "process_reveal",
+      "selling_point_kind": "product_feature",
+      "audience": "初次体验时不好意思提要求的人",
+      "relationship": "客人开口，技师用停手和调整回应",
+      "ending": "一句“刚刚好”收住。动作只展示沟通，避免恢复能力的对比。",
+      "difficulty": "中",
+      "duration": 26,
+      "estimated_shots": 5,
+      "cast_ids": [
+        "regular_guest",
+        "therapist"
+      ],
+      "primary_selling_point": "sp_03",
+      "photo_refs": [
+        "photo_04"
+      ],
+      "structure": "嘴和肩膀各说各的 → 等他开口 → 改口指位置 → 给出看得见的回应 → 把随便咽回去",
+      "rationale": "人物镜只用蓝床同侧，老周右肩始终在画左。技师着深色衣服，只做动作。双人接触不合格就换成获准的实拍操作细节，不能拿空房冒充手法实证。",
+      "dialogue_preview": "我这人都行，您随便。 / 还真有个地方。 / 右边，轻一点。 / 差点又说随便。 / 这个劲儿刚刚好。",
+      "tail_subtitle": "专业技师手法",
+      "scores": {
+        "hook": 17,
+        "selling": 19,
+        "originality": 13,
+        "assets": 12,
+        "feasibility": 11,
+        "conversion": 9,
+        "cost": 3
+      }
+    },
+    {
+      "id": "story_04",
+      "title": "先把下班声关了",
+      "hook": "敲柜门的三下，怎么听着像在敲键盘？",
+      "plot_summary": "用三组越来越慢的声音做转场。手在柜门上敲三下、水滴落两下，最后手心落在枕头上，安静。",
+      "primary_selling_point": "sp_14",
+      "template": "ambient_showcase",
+      "audience": "下班想去洗浴放松的人",
+      "structure": "用三组越来越慢的声音做转场。手在柜门上敲三下、水滴落两下，最后手心落在枕头上，安静。",
+      "relationship": "独处",
+      "ending": "停在张开的手心，让下班落在最后一声。",
+      "difficulty": "中",
+      "duration": 25,
+      "photo_refs": [
+        "photo_08",
+        "photo_02",
+        "photo_03"
+      ],
+      "story_pattern": "sensory_mystery",
+      "scores": {
+        "hook": 15,
+        "selling": 15,
+        "originality": 12,
+        "assets": 11,
+        "feasibility": 11,
+        "conversion": 7,
+        "cost": 3
+      },
+      "rationale": "收音需要补录，先作备选。"
+    },
+    {
+      "id": "story_05",
+      "title": "谁把我那份送了",
+      "hook": "两个老朋友都说自己没买。",
+      "plot_summary": "单人反打揭晓两个人都只顾送给对方，前后接同一声笑。",
+      "primary_selling_point": "sp_13",
+      "template": "hook_first",
+      "audience": "下班想去洗浴放松的人",
+      "structure": "单人反打揭晓两个人都只顾送给对方，前后接同一声笑。",
+      "relationship": "老友",
+      "ending": "镜头转到并排两个座位，落团购入口。",
+      "difficulty": "中",
+      "duration": 25,
+      "photo_refs": [
+        "photo_08",
+        "photo_09"
+      ],
+      "story_pattern": "counter_intuitive_hook",
+      "scores": {
+        "hook": 15,
+        "selling": 15,
+        "originality": 12,
+        "assets": 11,
+        "feasibility": 11,
+        "conversion": 7,
+        "cost": 3
+      },
+      "rationale": "分别送出需要先核实使用规则。"
+    },
+    {
+      "id": "story_06",
+      "title": "我只会点头",
+      "hook": "老周一直点头，技师把手悬停在两个位置之间。",
+      "plot_summary": "技师左右示意，老周都点头，才发现这次得认真选。他抬手指了一个位置。",
+      "primary_selling_point": "sp_03",
+      "template": "hook_first",
+      "audience": "下班想去洗浴放松的人",
+      "structure": "技师左右示意，老周都点头，才发现这次得认真选。他抬手指了一个位置。",
+      "relationship": "技师与客人",
+      "ending": "手落在选好的地方，老周这次才点头。",
+      "difficulty": "中",
+      "duration": 25,
+      "photo_refs": [
+        "photo_04"
+      ],
+      "story_pattern": "rookie_vs_veteran",
+      "scores": {
+        "hook": 15,
+        "selling": 15,
+        "originality": 12,
+        "assets": 11,
+        "feasibility": 11,
+        "conversion": 7,
+        "cost": 3
+      },
+      "rationale": "两人动作配合风险高，优先拍单人的选择。"
+    }
+  ]
+}

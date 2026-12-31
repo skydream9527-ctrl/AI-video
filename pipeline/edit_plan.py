@@ -31,7 +31,7 @@ import post
 import visual_review
 from ffmpeg_path import probe_duration, require_ffmpeg
 from jy_rounds import SUB_LINE_LIMIT as LINE_LIMIT
-from jy_rounds import build_rounds, check_limits, preset, subtitle_style
+from jy_rounds import build_rounds, check_limits, preset, subtitle_style, transition_note
 from overrides import validate_subtitle_timing
 from qa_shot import accepted, match_lines
 from state import file_sha256, load
@@ -40,6 +40,7 @@ from store_locator import store_subdir
 TAIL_DISSOLVE = 0.3  # 尾卡入场叠化时长（秒）
 SUB_PAD = 0.2        # 字幕比语音提前/延后的余量（秒）
 PUNCT = "，。！？；：、,.!?;:"
+KEEP_TOGETHER = re.compile(r"左下角|右下角|下班|团购|动作|直接|一半|今晚|七十分钟|云舒意境|[0-9]+(?:分钟|小时|元)?")
 
 
 def wrap_line(text: str, limit: int = LINE_LIMIT) -> list[str]:
@@ -49,6 +50,15 @@ def wrap_line(text: str, limit: int = LINE_LIMIT) -> list[str]:
         while len(chunk) > limit:
             parts = -(-len(chunk) // limit)
             size = len(chunk) // parts
+            # 在行数和字数上限内挪动切点，避免把“左下角”等词切开。
+            for match in KEEP_TOGETHER.finditer(chunk):
+                if match.start() < size < match.end():
+                    choices = [k for k in match.span() if 0 < k <= limit
+                               and 0 < len(chunk) - k <= (parts - 1) * limit
+                               and chunk[k] not in PUNCT]
+                    if choices:
+                        size = min(choices, key=lambda k: abs(k - size))
+                    break
             pieces.append(chunk[:size])
             chunk = chunk[size:]
         pieces.append(chunk)
@@ -178,7 +188,7 @@ def build_plan(data: dict, durations: dict, asr: dict, tail_file: str | None,
                 subtitles.append({"shot": shot["id"], "start": round(start, 3), "end": round(end, 3),
                                   "lines": wrap_line(x["line"])})
         t += d
-        if i < len(shots):
+        if i < len(shots) and shots[i].get("cut_in") != "hard":
             transitions.append({"time": round(t, 3), "duration": style["transition"]})
 
     # 只调整自动对齐的字幕。复听校时已含显示余量，跨镜头也要保留其起止时间。
@@ -267,7 +277,6 @@ def render_markdown(plan: dict, name: str, export_name: str, bgm_file: str | Non
         opening = f"按顺序拼接 {n} 段素材，成片总长约 **{total:.2f} 秒**。"
         tail_block = ""
         last_rule = ""
-    points = " 与 ".join(f"**{tr['time']:.2f}s**" for tr in plan["transitions"]) or "（仅一段，无转场）"
     subs = plan["subtitles"]
     if subs:
         table = "\n".join(f"| {s['start']:.1f}–{s['end']:.1f} | {'／'.join(s['lines'])} |" for s in subs)
@@ -307,7 +316,7 @@ def render_markdown(plan: dict, name: str, export_name: str, bgm_file: str | Non
         f"**素材与缩放**：{seg_text}。\n"
         "各段素材已是 720×1280 / 24fps，**等比例铺满画面、不加模糊背景、不裁切、不非等比拉伸**；"
         "以素材实际时长首尾相接为准，误差不超过 0.05s。画面轨道除转场、片头静帧、尾卡外不改动。\n\n"
-        f"**节奏**：{plan['style']['rhythm']}。**转场**：{points} 处各用 **{plan['style']['transition']:.2f} 秒「叠化」（交叉溶解）**，画面不经过黑场；叠化不得让成片变短。"
+        f"**节奏**：{plan['style']['rhythm']}。**转场**：{transition_note(plan)}"
         "禁止闪黑、马赛克、碎片/网格溶解、百叶窗、缩放、旋转以及任何其它转场。"
         "衔接处音频做 0.15s 交叉淡化，**不得切掉任何一句台词的尾字**；若交叉淡化会切字，只对画面叠化、音频不做淡化。\n\n"
         f"**原声（最高优先级）**：实拍动效段保持静音，其他镜头自带的中文对白是视频模型（MiniMax H3）原生生成、口型与语音已对齐，"

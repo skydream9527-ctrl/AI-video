@@ -1,0 +1,254 @@
+{
+  "schema": "ai-video-episode/v2",
+  "episode_id": "ep_02",
+  "inspiration_id": "insp_52",
+  "idea_id": "story_02",
+  "title": "最后一条",
+  "hook": "柜门刚合上，他又条件反射去拉。",
+  "plot_summary": "老周已经换了浴袍，还要回最后一条消息。他听见自己重复六点说过的话，第一次把手从柜门上拿开。在休息区坐下后，手指又习惯性地敲了两下，这次他自己按住了。",
+  "emotion": "急着去拿 → 自嘲 → 松开",
+  "pacing_preset": "ambient_chill",
+  "edit_style": "vlog",
+  "cast_ids": [
+    "regular_guest"
+  ],
+  "narrative_template": "hook_first",
+  "planned_duration": 25,
+  "fit_duration": true,
+  "spec": {
+    "frames": 124,
+    "width": 544,
+    "height": 960,
+    "fps": 24,
+    "steps": 6
+  },
+  "seed_base": 20264300,
+  "primary_selling_point": "sp_14",
+  "motivation": "给总想再忙两分钟的人一个下班就能去的地方。",
+  "conflict": "人已经下班，手还在加班。",
+  "cta": "下班就能去",
+  "tail_subtitle": "下班就能去",
+  "style_override": "Live-action vertical 9:16. Natural skin texture, everyday gestures, practical indoor light. Preserve the geometry, perspective and surface texture of the real room. Consistent light direction, contact shadows and scale. No signage, no text, no watermark.",
+  "post": {
+    "mix": "speech",
+    "duck_db": 6,
+    "subtitle_center": 0.8
+  },
+  "shots": [
+    {
+      "title": "收回去的手又伸出来",
+      "purpose": "收回去的手又伸出来",
+      "photo": "photo_08",
+      "length": "short",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "scene": "Honey oak locker doors with small brass catches, warm plinth lights and a wood floor.",
+      "shot_type": "waist-up shot",
+      "composition": "His empty right hand rests on the closed wooden locker door at chest height.",
+      "action": "His empty right hand rests on the closed wooden locker door at chest height.",
+      "gaze": "His eyes are on the latch.",
+      "camera": "A short tracking move follows his hand towards the latch",
+      "transition": "动作起画",
+      "difficulty": "low",
+      "say": [
+        [
+          "regular_guest",
+          "回完这条就下班。",
+          "hurried"
+        ]
+      ],
+      "h3_action": "A single muted click comes from the closed locker as Lao Zhou lifts his right hand away. A short tracking move follows his hand back toward the same latch. {1} His fingers stop.",
+      "ambience": "Soft cotton rustle and quiet room tone",
+      "visual_check": "右手先离开又停在同一把手前，柜门位置不跳。",
+      "ref_crop": {
+        "x": 0,
+        "y": 0,
+        "w": 0.52,
+        "h": 1
+      },
+      "cast_positions": {
+        "regular_guest": "right third in profile facing left, standing at a wooden locker"
+      },
+      "point": "sp_14",
+      "id": "shot_01"
+    },
+    {
+      "title": "听见自己说过的话",
+      "purpose": "听见自己说过的话",
+      "photo": "photo_08",
+      "length": "long",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "scene": "Honey oak locker doors with small brass catches, warm plinth lights and a wood floor.",
+      "shot_type": "medium close-up",
+      "composition": "His right hand hovers a finger width from the locker. The grey robe collar is in view.",
+      "action": "His right hand hovers a finger width from the locker. The grey robe collar is in view.",
+      "gaze": "His eyes follow his right hand.",
+      "camera": "Locked eye-level camera",
+      "transition": "沿动作直接切入",
+      "cut_in": "hard",
+      "difficulty": "low",
+      "say": [
+        [
+          "regular_guest",
+          "等会儿。",
+          "hesitant"
+        ],
+        [
+          "regular_guest",
+          "这话我六点就说过了。",
+          "amused"
+        ]
+      ],
+      "h3_action": "Locked eye-level camera. He glances down at his robe. {1} He laughs under his breath. {2} His right hand drops to his side.",
+      "ambience": "Quiet room tone and soft cotton rustle",
+      "visual_check": "右手收回，眼睛先看浴袍再笑，不能拉开柜门。",
+      "ref_crop": {
+        "x": 0,
+        "y": 0,
+        "w": 0.52,
+        "h": 1
+      },
+      "cast_positions": {
+        "regular_guest": "right third in profile, facing the same locker on his left"
+      },
+      "id": "shot_02"
+    },
+    {
+      "title": "切断忙音",
+      "purpose": "切断忙音",
+      "photo": "photo_02",
+      "length": "micro",
+      "mode": "photo_crop",
+      "cast": [],
+      "scene": "Blue mosaic bathing pool with a broad granite rim, still ceiling lights reflected in rippling water.",
+      "shot_type": "low-angle detail",
+      "composition": "Light reflections on blue tile near the granite edge.",
+      "action": "Light reflections on blue tile near the granite edge.",
+      "camera": "Fixed low camera",
+      "transition": "沿动作直接切入",
+      "cut_in": "hard",
+      "difficulty": "low",
+      "say": [],
+      "h3_action": "Fixed low camera. Reflections break into tiny ripples along the stationary rim.",
+      "ambience": "A single splash and soft indoor water echoes",
+      "visual_check": "水声自然起，只有水面在动，池边不生人。",
+      "id": "shot_03"
+    },
+    {
+      "title": "手又开始打字",
+      "purpose": "手又开始打字",
+      "photo": "photo_03",
+      "length": "mid",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "scene": "White daybeds with dark green cushions in a quiet lounge, brown wall and wood ceiling slats.",
+      "shot_type": "medium shot",
+      "composition": "Both empty hands rest flat on a green cushion on his lap. The cushion is visibly compressed under his palms.",
+      "action": "Both empty hands rest flat on a green cushion on his lap. The cushion is visibly compressed under his palms.",
+      "gaze": "He watches his own fingers.",
+      "camera": "Focus shifts from his tapping fingers to his eyes",
+      "transition": "沿动作直接切入",
+      "cut_in": "hard",
+      "difficulty": "low",
+      "say": [
+        [
+          "regular_guest",
+          "你怎么还在上班？",
+          "incredulous"
+        ]
+      ],
+      "h3_action": "His right index finger taps the cushion twice with two faint thuds. Focus shifts from the fingers to his eyes. He looks down in surprise at his own hand. {1} His right hand goes still.",
+      "ambience": "Soft breathing and a quiet room tone",
+      "visual_check": "先看见右手在抱枕上敲两下，再看见他低头问手，指尖和枕面接触。",
+      "ref_crop": {
+        "x": 0,
+        "y": 0.12,
+        "w": 0.39,
+        "h": 0.88
+      },
+      "cast_positions": {
+        "regular_guest": "centered, seated on the near daybed with a green cushion on his thighs"
+      },
+      "id": "shot_04"
+    },
+    {
+      "title": "替自己做决定",
+      "purpose": "替自己做决定",
+      "photo": "photo_03",
+      "length": "short",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "scene": "White daybeds with dark green cushions in a quiet lounge, brown wall and wood ceiling slats.",
+      "shot_type": "medium close-up",
+      "composition": "His eyes are on his right hand, resting on the dark green cushion across his lap.",
+      "action": "His eyes are on his right hand, resting on the dark green cushion across his lap.",
+      "gaze": "His gaze stays on the cushion.",
+      "camera": "Locked eye-level camera",
+      "transition": "沿动作直接切入",
+      "cut_in": "hard",
+      "difficulty": "low",
+      "say": [
+        [
+          "regular_guest",
+          "明早上班再回你。",
+          "relieved"
+        ]
+      ],
+      "h3_action": "Locked eye-level camera. He gently covers his right hand with his left. {1} His shoulders drop as he exhales.",
+      "ambience": "Quiet room tone and soft cotton rustle",
+      "visual_check": "左手只轻盖右手，指头不粘连，身体不穿床。",
+      "ref_crop": {
+        "x": 0,
+        "y": 0.12,
+        "w": 0.39,
+        "h": 0.88
+      },
+      "cast_positions": {
+        "regular_guest": "centered, seated with both hands resting on a cushion"
+      },
+      "id": "shot_05"
+    },
+    {
+      "title": "让动作收尾",
+      "purpose": "让动作收尾",
+      "photo": "photo_03",
+      "length": "micro",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "scene": "White daybeds with dark green cushions in a quiet lounge, brown wall and wood ceiling slats.",
+      "shot_type": "close-up",
+      "composition": "His head rests against a white cushion, lips together, eyes half open.",
+      "action": "His head rests against a white cushion, lips together, eyes half open.",
+      "gaze": "His eyelids are half closed.",
+      "camera": "Locked eye-level camera",
+      "transition": "环境声延续，短叠化换场",
+      "cut_in": "dissolve",
+      "difficulty": "low",
+      "say": [],
+      "h3_action": "Locked eye-level camera. His eyelids close slowly and his breathing settles. His lips stay closed.",
+      "ambience": "A quiet exhale and the soft fabric of a cushion",
+      "visual_check": "闭眼只呼吸，听写确认无新增话音，枕头始终托住头。",
+      "ref_crop": {
+        "x": 0,
+        "y": 0.12,
+        "w": 0.39,
+        "h": 0.88
+      },
+      "cast_positions": {
+        "regular_guest": "centered, leaning back against the white daybed, head supported by a white pillow"
+      },
+      "id": "shot_06"
+    }
+  ]
+}

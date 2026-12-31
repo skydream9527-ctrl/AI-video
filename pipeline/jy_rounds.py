@@ -127,17 +127,27 @@ def _tail_block(tc: dict | None) -> str:
     )
 
 
+def transition_note(plan: dict) -> str:
+    if len(plan["segments"]) < 2:
+        return "单段正片，无段间转场。"
+    points = " 与 ".join(f"**{t['time']:.2f}s**" for t in plan["transitions"])
+    if not points:
+        return "正片各段直接硬切，保留动作落点。"
+    duration = plan.get("style", {}).get("transition", TRANSITION)
+    return (f"{points} 处各用 **{duration:.2f} 秒「叠化」（交叉溶解）**，"
+            "其余正片切点硬切，画面不经过黑场，叠化不得让成片变短。")
+
+
 def _r01(plan: dict, name: str) -> str:
     seg_text = "，".join(f"`{s['file']}` 放 {s['start']:.2f}–{s['end']:.2f}s" for s in plan["segments"])
-    points = " 与 ".join(f"**{t['time']:.2f}s**" for t in plan["transitions"]) or "（仅一段，无转场）"
     return (
-        f"新建**竖版 9:16（720×1280 / 24fps）**工程「{name}」。**本轮只搭画面骨架**：素材落轨 + 段间叠化"
+        f"新建**竖版 9:16（720×1280 / 24fps）**工程「{name}」。**本轮只搭画面骨架**：素材落轨 + 切点处理"
         f"{' + 片头静帧' if plan.get('opening_card') else ''}{' + 门头尾卡' if plan.get('tail_card') else ''}，"
         f"成片总长约 **{plan['total']:.2f}s**；**本轮不加任何字幕、文字、BGM**（后续轮次再加）。\n\n"
         f"**素材落轨**：{seg_text}。各段已是 720×1280/24fps，等比例铺满、不裁切、不加模糊背景、不非等比拉伸；"
         "按素材实际时长首尾相接，误差 ≤0.05s。\n\n"
         f"{_opening_block(plan.get('opening_card'))}"
-        f"**转场**：{points} 处各用 **{plan.get('style', {}).get('transition', TRANSITION):.2f} 秒「叠化」（交叉溶解）**，画面不经过黑场，叠化不得让成片变短；"
+        f"**转场**：{transition_note(plan)}"
         "禁止闪黑、马赛克、碎片、百叶窗、缩放、旋转等其它转场。音频交叉淡化若会切掉台词尾字，只叠化画面。\n\n"
         f"{_tail_block(plan.get('tail_card'))}"
         f"{voice_rules()}\n\n"

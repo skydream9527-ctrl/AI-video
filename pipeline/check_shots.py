@@ -141,6 +141,10 @@ def check_editability(data: dict) -> tuple[list[str], list[str]]:
 
     for shot in shots:
         sid = str(shot.get("id") or "<无 id>")
+        if shot.get("visual_check") and not shot.get("h3_prompt"):
+            errors.append(f"{sid}: visual_check 缺少 MiniMax H3 动作提示词")
+        if shot.get("visual_check") and shot.get("broll"):
+            errors.append(f"{sid}: 需要 H3 动作复核的镜头不能降为静音照片动效")
         lines = [str(x).strip() for x in (shot.get("lines") or []) if str(x).strip()]
         audio = str(shot.get("audio_prompt") or "")
         if shot.get("no_dialogue") is True and lines:

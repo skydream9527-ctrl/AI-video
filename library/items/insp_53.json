@@ -1,0 +1,148 @@
+{
+  "schema": "ai-video-inspiration/v3",
+  "industry": "洗浴SPA",
+  "status": "draft",
+  "title": "今天不说随便",
+  "hook": "老周嘴里说着随便，右肩却快碰到耳朵了。",
+  "plot_summary": "他习惯对别人说都行。技师还没用力，老周就耸肩。技师停手等他开口。他第一次认真指出位置，说清轻重，最后给出了自己的答案。",
+  "emotion": "逞强 → 说真话 → 放松",
+  "pacing_preset": "ambient_chill",
+  "edit_style": "drama",
+  "template": "ambient_showcase",
+  "track": "sensory",
+  "story_pattern": "process_reveal",
+  "selling_point_kind": "product_feature",
+  "audience": "初次体验时不好意思提要求的人",
+  "relationship": "客人开口，技师用停手和调整回应",
+  "ending": "一句“刚刚好”收住。动作只展示沟通，避免恢复能力的对比。",
+  "difficulty": "中",
+  "duration": 26,
+  "estimated_shots": 5,
+  "selling_point": "看见技师根据客人的反馈调整手法。",
+  "cta_slot": "专业技师手法",
+  "tags": [
+    "分寸",
+    "手法",
+    "反复改口"
+  ],
+  "cast": [
+    {
+      "id": "regular_guest",
+      "name": "老周",
+      "role": "下班来放松的老客",
+      "description": "四十五岁上下，短黑发，浅灰浴袍。说到心虚的地方先看旁边。"
+    },
+    {
+      "id": "therapist",
+      "name": "技师",
+      "role": "听客人反馈调整力度",
+      "description": "头发束起，深灰短袖工作服，视线落在肩部，只做动作。"
+    }
+  ],
+  "shots": [
+    {
+      "purpose": "嘴和肩膀各说各的",
+      "scene": "蓝床护理区",
+      "shot_type": "chest-up close-up",
+      "camera": "A slow push in keeps both shoulders visible",
+      "length": "mid",
+      "cast": [
+        "regular_guest"
+      ],
+      "say": [
+        [
+          "regular_guest",
+          "我这人都行，您随便。",
+          "polite"
+        ]
+      ],
+      "action": "嘴里说随便，右肩悄悄往耳朵边缩。",
+      "id": "shot_01"
+    },
+    {
+      "purpose": "等他开口",
+      "scene": "蓝床护理区",
+      "shot_type": "medium shot",
+      "camera": "Locked eye-level camera",
+      "length": "short",
+      "cast": [
+        "regular_guest",
+        "therapist"
+      ],
+      "say": [],
+      "action": "技师看见他缩肩，先把手收回来等着。",
+      "id": "shot_02"
+    },
+    {
+      "purpose": "改口指位置",
+      "scene": "蓝床护理区",
+      "shot_type": "close-up",
+      "camera": "Locked eye-level camera",
+      "length": "long",
+      "cast": [
+        "regular_guest"
+      ],
+      "say": [
+        [
+          "regular_guest",
+          "还真有个地方。",
+          "hesitant"
+        ],
+        [
+          "regular_guest",
+          "右边，轻一点。",
+          "honest"
+        ]
+      ],
+      "action": "老周看向右肩，终于把需要的力度说出来。",
+      "id": "shot_03"
+    },
+    {
+      "purpose": "给出看得见的回应",
+      "scene": "蓝床护理区",
+      "shot_type": "shoulder detail",
+      "camera": "A static close view holds on the contact between palm and fabric",
+      "length": "short",
+      "cast": [
+        "regular_guest",
+        "therapist"
+      ],
+      "say": [],
+      "action": "深色袖口旁的掌心轻轻压下再松开，浴袍布纹跟着动。",
+      "id": "shot_04"
+    },
+    {
+      "purpose": "把随便咽回去",
+      "scene": "蓝床护理区",
+      "shot_type": "close-up",
+      "camera": "Locked eye-level camera",
+      "length": "mid",
+      "cast": [
+        "regular_guest"
+      ],
+      "say": [
+        [
+          "regular_guest",
+          "差点又说随便。",
+          "reflexive"
+        ],
+        [
+          "regular_guest",
+          "这个劲儿刚刚好。",
+          "warm"
+        ]
+      ],
+      "action": "他差点又脱口说随便，笑着把话改了。",
+      "id": "shot_05"
+    }
+  ],
+  "scene_needs": [
+    "蓝床护理区"
+  ],
+  "adapt_notes": "人物镜只用蓝床同侧，老周右肩始终在画左。技师着深色衣服，只做动作。双人接触不合格就换成获准的实拍操作细节，不能拿空房冒充手法实证。",
+  "id": "insp_53",
+  "origin": {
+    "source": "Codex",
+    "batch_id": "spa_story_20261231"
+  }
+}

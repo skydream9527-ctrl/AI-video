@@ -49,7 +49,10 @@ def sources(root):
     files = [root / "episode.json", root / SHOTS]
     for n, shot in enumerate(data["shots"], 1):
         sid = shot["id"]
-        if shot.get("cast_reference") or shot.get("cast_positions"):
+        if shot.get("visual_check"):
+            import frames
+            frames.require_native(root, shot)
+        elif shot.get("cast_reference") or shot.get("cast_positions"):
             import frames
 
             directory = next(frames.jobs(root, [sid]))[-1]

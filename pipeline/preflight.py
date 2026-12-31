@@ -181,7 +181,7 @@ def preflight(shots_path: Path, tail: float | None = None, target_total: float |
     if tail > 0:
         if tail < TAIL_HARD_MIN:
             errors.append(f"尾卡只有 {tail}s，短于 {TAIL_HARD_MIN}s，尾卡字幕读不完")
-        elif tail < TAIL_MIN:
+        elif tail < TAIL_MIN and len((plan.get("tail_card") or {}).get("subtitle") or []) > 1:
             warnings.append(f"尾卡 {tail}s 短于建议的 {TAIL_MIN}s，两行尾卡字幕可能读不完")
 
     if bgm is None:

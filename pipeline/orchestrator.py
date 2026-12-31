@@ -140,8 +140,8 @@ def execute_stage(root, folder, a):
             return {"waiting": "review_frames", "sheets": pending}
     if a.stage == "firstframe":
         return {"ready": "frames"}
-    for sid, _, _, _, _, directory in frames.jobs(root, a.shots):
-        if not frames.ready(root, sid, directory):
+    for sid, beat, _, _, _, directory in frames.jobs(root, a.shots):
+        if not frames.ready(root, sid, directory, native=bool(beat.get("visual_check"))):
             return {"waiting": "review_frames", "shot": sid}
     if a.stage in ("video", "all"):
         import bridge
