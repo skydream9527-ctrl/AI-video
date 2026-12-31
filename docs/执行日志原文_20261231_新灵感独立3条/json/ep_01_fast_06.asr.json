@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_01_同一晚两种耗法\\04_切片视频\\fast\\fast_06.mp4",
+  "clip_sha": "0878ae64ba46e65b8c8602116919f224716e68a3b6ed42617ac8442651cc3550",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.21,
+      "end": 3.81,
+      "text": "70分钟 云输意境 随时退 过期不怕"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "七十分钟云舒意境。",
+    "随时退，过期不怕。"
+  ],
+  "matches": [
+    {
+      "line": "七十分钟云舒意境。",
+      "matched": true,
+      "similarity": 0.625,
+      "segment": 0,
+      "start": 0.69,
+      "end": 2.13
+    },
+    {
+      "line": "随时退，过期不怕。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 2.13,
+      "end": 3.81
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 3.792
+}

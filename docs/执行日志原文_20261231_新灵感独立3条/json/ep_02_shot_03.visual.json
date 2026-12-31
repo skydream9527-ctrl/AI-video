@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_03",
+  "generation_key": "e15f96003290a7ebfb029c884e891697b13e89de32f81f714afd82609c77acff",
+  "clip_sha": "1ce15654ebb5567e31189e9895f53ef37eb55131bcfa0fd7d7f7c13446c20ef2",
+  "fast_sha": "9cc8f24085453d2ba87c9130a6de4a4f81788465bb64437e3eeeb1c31dce1b15",
+  "factor": 1.3552,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "Lao Zhou seated on near granite pool edge speaking naturally, 1 person, blue mosaic pool behind, no captions",
+  "at": "2026-12-30T18:37:37"
+}

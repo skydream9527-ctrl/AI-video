@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_02_工牌还在外套先飞\\04_切片视频\\fast\\fast_07.mp4",
+  "clip_sha": "b175a52c1ff27d4e4bd15be7007aabf3cf14245e8247a22484d18f874c1b2a35",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.8,
+      "text": "习惯改完 人轻易解 随时退 过期也不怕"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "习惯改完人轻一截。",
+    "随时退，过期也不怕。"
+  ],
+  "matches": [
+    {
+      "line": "习惯改完人轻一截。",
+      "matched": true,
+      "similarity": 0.75,
+      "segment": 0,
+      "start": 0.0,
+      "end": 1.425
+    },
+    {
+      "line": "随时退，过期也不怕。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 1.9,
+      "end": 3.8
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 3.792
+}

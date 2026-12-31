@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_04",
+  "generation_key": "9f391ae0fae92e38b11aade3c5b0ef99a81a7bc1c06f96b8ff135e724d582011",
+  "clip_sha": "73d24d45d77bf50a94187b3d085806ec7c31340e82d4e3ef2b07f54a29eaa750",
+  "fast_sha": "8eaeea201048d3d1817c2cd2914aa2781eff57631d78d7f2dc1ec116418d1734",
+  "factor": 1.3552,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "sauna room wooden benches intact, Lao Zhou seated speaking and gesturing, 1 person, no text",
+  "at": "2026-12-30T18:27:29"
+}

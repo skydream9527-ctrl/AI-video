@@ -1,0 +1,12 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_03_肩峰抬到一半僵住\\04_切片视频\\shot_03.mp4",
+  "clip_sha": "dc52a4bf1e7e9b669bf18a7d271645ac32596aa697cec12618c352ceda4a0e0f",
+  "model": "small",
+  "segments": [],
+  "no_dialogue": true,
+  "qa_version": 2,
+  "expected": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 6.583
+}

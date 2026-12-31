@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_03",
+  "generation_key": "969eb7ee536f7c44dc8ec30e6ca5578ef2c8258bb8236f9443ebc9d1b95639b4",
+  "clip_sha": "46e9c8c7e997f402726517c2805ce5e72cd6a3349c1e32857c20cca3e9cc352a",
+  "fast_sha": "a563ca07ebacf77fcf86dc72229a1ef3901839cd82727c8829193a58001b7616",
+  "factor": 1.3552,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "Lao Zhou rises/crouches at pool edge speaking, 1 person only, face consistent, no subtitles burned in",
+  "at": "2026-12-30T18:27:29"
+}

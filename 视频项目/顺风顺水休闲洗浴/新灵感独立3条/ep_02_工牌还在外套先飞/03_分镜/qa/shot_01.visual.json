@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_01",
+  "generation_key": "7416da54bb828e9488ed6d526bd491127b28a2535fc0ae94ceee1da71a162d32",
+  "clip_sha": "e252619815340975be60b4c7bcf19bbdb31d40b103a5565ce98766ba8684debe",
+  "fast_sha": "2985468df8484319d0ba4640d0693728351d0fde06da739498e16248a5ce2e58",
+  "factor": 1.3552,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "locker room Lao Zhou turns to camera speaking and gesturing, 1 person, lockers behind, no burned-in captions",
+  "at": "2026-12-30T18:37:37"
+}

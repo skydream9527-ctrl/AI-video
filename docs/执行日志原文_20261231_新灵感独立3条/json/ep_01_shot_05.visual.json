@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_05",
+  "generation_key": "a2146fee352036cb507e9e26a4c7cdcfa79e70d871b253d4e197ad5ac3c99aaa",
+  "clip_sha": "404edfa31dc39d2d22806ba436ba771df789bb9ced8a69fb9ea7466013e17586",
+  "fast_sha": "9297b38d410546c568ad40353bebc7a11ed9ad07d34a892e2de57b13652b7597",
+  "factor": 1.3552,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "massage room empty beds establishing pan, no text, lighting natural",
+  "at": "2026-12-30T18:27:29"
+}

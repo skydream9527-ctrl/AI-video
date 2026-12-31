@@ -53,3 +53,10 @@ Desktop.ini
 /视频项目/顺风顺水休闲洗浴/语速修订/顺风顺水_语速修订_双版本.zip
 /对比分析_20261226/_tmp/
 /对比分析_20261226/frames/
+
+# ---- 本次新灵感生产的本机辅助工具与中间预览（模型权重与 pip 依赖包不进 git）----
+/examples/new_insp_3/tools/
+/examples/new_insp_3/_collected/
+/examples/new_insp_3/previews/
+/examples/new_insp_3/previews2/
+/examples/new_insp_3/*.png

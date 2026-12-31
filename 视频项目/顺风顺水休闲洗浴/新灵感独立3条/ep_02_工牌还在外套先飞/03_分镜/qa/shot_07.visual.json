@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_07",
+  "generation_key": "96446dadcbabe5ed6bfa654521c2b22d96aa4c9a48f1d271db3b1a686fc3ccf4",
+  "clip_sha": "3935bf91b32146021bba1f15e4ce55a74403f426e49ad792ebd9ed1df8e2b1d3",
+  "fast_sha": "b175a52c1ff27d4e4bd15be7007aabf3cf14245e8247a22484d18f874c1b2a35",
+  "factor": 1.3552,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "lounge room Lao Zhou seated foreground speaking with hand gestures, 1 person, no text",
+  "at": "2026-12-30T18:37:37"
+}

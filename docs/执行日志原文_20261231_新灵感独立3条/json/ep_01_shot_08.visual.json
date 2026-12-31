@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_08",
+  "generation_key": "c9da677c6204385956be3705ca0a1ab7583262eb044da86a14aade7b856fa407",
+  "clip_sha": "25536b0cd237130315a156bd46c79c8cdd689ff01e6b34a6b77a5dc4d9a705d5",
+  "fast_sha": "ce8260d1dfbc0c9d64a3bd5642db3cd8f60dde7c86cee47027dc16c31a4f9922",
+  "factor": 1.3552,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "fan-shell lamp intact, Lao Zhou speaking and gesturing CTA, 1 person, no text",
+  "at": "2026-12-30T18:27:29"
+}

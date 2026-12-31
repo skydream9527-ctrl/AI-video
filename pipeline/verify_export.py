@@ -157,15 +157,21 @@ def subtitle_pixels(frame: bytes, base: bytes | None, w: int, h: int) -> tuple[i
 
 
 def _line_bands(counts: list[int], y0: int, min_px: int = 15, min_h: int = 10) -> list[tuple]:
-    bands, start = [], None
+    raw, start = [], None
     for i, c in enumerate(counts + [0]):
         if c > min_px and start is None:
             start = i
         elif c <= min_px and start is not None:
-            if i - start > min_h:
-                bands.append((start + y0, i + y0, i - start))
+            raw.append((start, i))
             start = None
-    return bands
+    # 汉字内部笔画间距（≤4px 低像素行）不把同一行字幕劈成两段
+    bands = []
+    for s, e in raw:
+        if bands and s - bands[-1][1] <= 5:
+            bands[-1] = (bands[-1][0], e)
+        else:
+            bands.append((s, e))
+    return [(s + y0, e + y0, e - s) for s, e in bands if e - s > min_h]
 
 
 def save_strip(ff: str, video: Path, t: float, w: int, h: int, out: Path) -> None:

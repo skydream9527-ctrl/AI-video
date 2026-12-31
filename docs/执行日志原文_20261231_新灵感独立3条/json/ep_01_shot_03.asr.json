@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_01_同一晚两种耗法\\04_切片视频\\shot_03.mp4",
+  "clip_sha": "46e9c8c7e997f402726517c2805ce5e72cd6a3349c1e32857c20cca3e9cc352a",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.66,
+      "end": 5.66,
+      "text": "先把池子算进去 预资里就含泡澡。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "先把池子算进去。",
+    "浴资里就含泡澡。"
+  ],
+  "matches": [
+    {
+      "line": "先把池子算进去。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.66,
+      "end": 3.16
+    },
+    {
+      "line": "浴资里就含泡澡。",
+      "matched": true,
+      "similarity": 0.857,
+      "segment": 0,
+      "start": 3.517,
+      "end": 5.66
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 5.167
+}

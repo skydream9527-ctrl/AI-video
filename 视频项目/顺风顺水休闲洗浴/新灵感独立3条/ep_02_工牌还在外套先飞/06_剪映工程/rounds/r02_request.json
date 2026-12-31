@@ -1,0 +1,42 @@
+{
+  "round": "r02",
+  "title": "字号校准",
+  "mode": "followup",
+  "name": "顺风顺水休闲洗浴 · ep_02 工牌还在，外套先飞",
+  "prompt_file": "r02_字号校准.md",
+  "attachments": [],
+  "export_title": "ep_02_工牌还在外套先飞_r02",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 31.836,
+    "transitions": [
+      3.792,
+      7.584,
+      11.376,
+      15.168,
+      18.96,
+      22.752,
+      26.544
+    ],
+    "tail": {
+      "start": 30.336,
+      "end": 31.836
+    },
+    "subtitles": [
+      {
+        "start": 0.34,
+        "end": 1.9,
+        "text": "工牌还在，／外套先飞。"
+      },
+      {
+        "start": 13.416,
+        "end": 15.132,
+        "text": "下班就能去，／不用另排。"
+      }
+    ],
+    "tail_subtitle": null,
+    "bgm": false
+  }
+}

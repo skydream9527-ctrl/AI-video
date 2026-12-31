@@ -1,0 +1,485 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_03 肩峰抬到一半僵住",
+  "speedup_factor": 1.196964,
+  "style": {
+    "name": "drama",
+    "font": 20,
+    "gain": -28,
+    "transition": 0.25,
+    "tail": 2.5,
+    "music": "轻弦乐，70–85 BPM",
+    "rhythm": "对话停顿与反应镜头"
+  },
+  "voice_gain": 0,
+  "opening_card": null,
+  "segments": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 5.5,
+      "duration": 5.5
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 5.5,
+      "end": 11.0,
+      "duration": 5.5
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 11.0,
+      "end": 16.5,
+      "duration": 5.5
+    },
+    {
+      "id": "shot_04",
+      "file": "fast_04.mp4",
+      "start": 16.5,
+      "end": 22.0,
+      "duration": 5.5
+    },
+    {
+      "id": "shot_05",
+      "file": "fast_05.mp4",
+      "start": 22.0,
+      "end": 27.5,
+      "duration": 5.5
+    }
+  ],
+  "transitions": [
+    {
+      "time": 5.5,
+      "duration": 0.25
+    },
+    {
+      "time": 11.0,
+      "duration": 0.25
+    },
+    {
+      "time": 16.5,
+      "duration": 0.25
+    },
+    {
+      "time": 22.0,
+      "duration": 0.25
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 0.0,
+      "end": 2.607,
+      "lines": [
+        "肩膀抬到一",
+        "半卡住了。"
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "start": 2.687,
+      "end": 5.2,
+      "lines": [
+        "先救左边",
+        "还是右边。"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 5.5,
+      "end": 8.51,
+      "lines": [
+        "先去浴池把",
+        "身体泡开。"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 8.59,
+      "end": 11.0,
+      "lines": [
+        "僵住的地方",
+        "会先松一点。"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 16.5,
+      "end": 19.46,
+      "lines": [
+        "再进护理房",
+        "对着酸处做。"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 19.54,
+      "end": 21.7,
+      "lines": [
+        "手法过程我",
+        "能看清楚。"
+      ]
+    },
+    {
+      "shot": "shot_05",
+      "start": 22.124,
+      "end": 24.71,
+      "lines": [
+        "救的是今晚",
+        "这身紧绷。"
+      ]
+    },
+    {
+      "shot": "shot_05",
+      "start": 24.79,
+      "end": 27.5,
+      "lines": [
+        "做完手臂",
+        "能抬过肩。"
+      ]
+    }
+  ],
+  "subtitle_adjustments": [
+    {
+      "shot": "shot_01",
+      "lines": [
+        "肩膀抬到一",
+        "半卡住了。"
+      ],
+      "from": [
+        0.0,
+        2.847
+      ],
+      "to": [
+        0.0,
+        2.607
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "lines": [
+        "先救左边",
+        "还是右边。"
+      ],
+      "from": [
+        2.447,
+        5.2
+      ],
+      "to": [
+        2.687,
+        5.2
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "lines": [
+        "先去浴池把",
+        "身体泡开。"
+      ],
+      "from": [
+        5.5,
+        8.592
+      ],
+      "to": [
+        5.5,
+        8.51
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "lines": [
+        "僵住的地方",
+        "会先松一点。"
+      ],
+      "from": [
+        8.508,
+        11.0
+      ],
+      "to": [
+        8.59,
+        11.0
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "lines": [
+        "再进护理房",
+        "对着酸处做。"
+      ],
+      "from": [
+        16.5,
+        19.7
+      ],
+      "to": [
+        16.5,
+        19.46
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "lines": [
+        "手法过程我",
+        "能看清楚。"
+      ],
+      "from": [
+        19.3,
+        21.7
+      ],
+      "to": [
+        19.54,
+        21.7
+      ]
+    },
+    {
+      "shot": "shot_05",
+      "lines": [
+        "救的是今晚",
+        "这身紧绷。"
+      ],
+      "from": [
+        22.124,
+        24.788
+      ],
+      "to": [
+        22.124,
+        24.71
+      ]
+    },
+    {
+      "shot": "shot_05",
+      "lines": [
+        "做完手臂",
+        "能抬过肩。"
+      ],
+      "from": [
+        24.712,
+        27.5
+      ],
+      "to": [
+        24.79,
+        27.5
+      ]
+    }
+  ],
+  "bgm": {
+    "start": 0,
+    "end": 30.0,
+    "volume_db": -28,
+    "fade_out": 0.4,
+    "file": "BGM_剪映素材库_轻柔纯音乐.mp3"
+  },
+  "tail_card": {
+    "file": "门头尾卡_720x1280.jpg",
+    "start": 27.5,
+    "end": 30.0,
+    "dissolve": 0.3,
+    "subtitle": [
+      "专业技师手法"
+    ]
+  },
+  "total": 30.0,
+  "name": "ep_03_肩峰抬到一半僵住",
+  "display_name": "顺风顺水休闲洗浴 · ep_03 肩峰抬到一半僵住",
+  "jianying_problems": [],
+  "rounds": [
+    {
+      "id": "r01",
+      "title": "画面骨架",
+      "mode": "new",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 30.0,
+        "transitions": [
+          5.5,
+          11.0,
+          16.5,
+          22.0
+        ],
+        "tail": {
+          "start": 27.5,
+          "end": 30.0
+        },
+        "subtitles": [],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r02",
+      "title": "字号校准",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 30.0,
+        "transitions": [
+          5.5,
+          11.0,
+          16.5,
+          22.0
+        ],
+        "tail": {
+          "start": 27.5,
+          "end": 30.0
+        },
+        "subtitles": [
+          {
+            "start": 8.59,
+            "end": 11.0,
+            "text": "僵住的地方／会先松一点。"
+          },
+          {
+            "start": 16.5,
+            "end": 19.46,
+            "text": "再进护理房／对着酸处做。"
+          }
+        ],
+        "tail_subtitle": null,
+        "bgm": false
+      }
+    },
+    {
+      "id": "r03",
+      "title": "字幕补齐",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 30.0,
+        "transitions": [
+          5.5,
+          11.0,
+          16.5,
+          22.0
+        ],
+        "tail": {
+          "start": 27.5,
+          "end": 30.0
+        },
+        "subtitles": [
+          {
+            "start": 0.0,
+            "end": 2.607,
+            "text": "肩膀抬到一／半卡住了。"
+          },
+          {
+            "start": 2.687,
+            "end": 5.2,
+            "text": "先救左边／还是右边。"
+          },
+          {
+            "start": 5.5,
+            "end": 8.51,
+            "text": "先去浴池把／身体泡开。"
+          },
+          {
+            "start": 8.59,
+            "end": 11.0,
+            "text": "僵住的地方／会先松一点。"
+          },
+          {
+            "start": 16.5,
+            "end": 19.46,
+            "text": "再进护理房／对着酸处做。"
+          },
+          {
+            "start": 19.54,
+            "end": 21.7,
+            "text": "手法过程我／能看清楚。"
+          },
+          {
+            "start": 22.124,
+            "end": 24.71,
+            "text": "救的是今晚／这身紧绷。"
+          },
+          {
+            "start": 24.79,
+            "end": 27.5,
+            "text": "做完手臂／能抬过肩。"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 27.5,
+          "end": 30.0,
+          "text": "专业技师手法"
+        },
+        "bgm": false
+      }
+    },
+    {
+      "id": "r04",
+      "title": "BGM",
+      "mode": "followup",
+      "expect": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "duration": 30.0,
+        "transitions": [
+          5.5,
+          11.0,
+          16.5,
+          22.0
+        ],
+        "tail": {
+          "start": 27.5,
+          "end": 30.0
+        },
+        "subtitles": [
+          {
+            "start": 0.0,
+            "end": 2.607,
+            "text": "肩膀抬到一／半卡住了。"
+          },
+          {
+            "start": 2.687,
+            "end": 5.2,
+            "text": "先救左边／还是右边。"
+          },
+          {
+            "start": 5.5,
+            "end": 8.51,
+            "text": "先去浴池把／身体泡开。"
+          },
+          {
+            "start": 8.59,
+            "end": 11.0,
+            "text": "僵住的地方／会先松一点。"
+          },
+          {
+            "start": 16.5,
+            "end": 19.46,
+            "text": "再进护理房／对着酸处做。"
+          },
+          {
+            "start": 19.54,
+            "end": 21.7,
+            "text": "手法过程我／能看清楚。"
+          },
+          {
+            "start": 22.124,
+            "end": 24.71,
+            "text": "救的是今晚／这身紧绷。"
+          },
+          {
+            "start": 24.79,
+            "end": 27.5,
+            "text": "做完手臂／能抬过肩。"
+          }
+        ],
+        "tail_subtitle": {
+          "start": 27.5,
+          "end": 30.0,
+          "text": "专业技师手法"
+        },
+        "bgm": true
+      }
+    }
+  ]
+}

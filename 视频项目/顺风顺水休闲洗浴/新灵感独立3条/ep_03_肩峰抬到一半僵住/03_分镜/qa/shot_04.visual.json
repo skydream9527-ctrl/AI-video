@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_04",
+  "generation_key": "a5652d10be5bf33c1ef368423a94f43ce2adad250e9d05d8c19c71dc4a97d621",
+  "clip_sha": "e789fbf21c0b9f3e0e5f8f67598afc6e16a11610e03d0d7c25b736f2d263846a",
+  "fast_sha": "7452408972e8c1f4e624198eb7802e51ba3ad310978832135d86e89a5de3239e",
+  "factor": 1.196964,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "Lao Zhou points to shoulder/acupoint and gestures technique, 1 person, fan-shaped lamp preserved, no text",
+  "at": "2026-12-30T18:46:34"
+}

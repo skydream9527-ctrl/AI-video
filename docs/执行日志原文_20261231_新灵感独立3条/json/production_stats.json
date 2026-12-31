@@ -1,0 +1,362 @@
+{
+  "machine": "WIN-4090D",
+  "gpu": "NVIDIA GeForce RTX 4090 D 24GB",
+  "asr": "faster-whisper small (cpu)",
+  "episodes": {
+    "ep_01_同一晚两种耗法": {
+      "dir": "ep_01_同一晚两种耗法",
+      "runs": [
+        {
+          "run_id": "20261230_181655_WIN-4090D",
+          "commit": "b17211b",
+          "started_at": "2026-12-30T18:16:55",
+          "finished_at": "2026-12-30T18:27:05",
+          "elapsed_sec": 610.7,
+          "status": "success"
+        }
+      ],
+      "shots": [
+        {
+          "id": "shot_01",
+          "attempt": 1,
+          "seed": 20263101,
+          "generation_sec": 69.945,
+          "prompt_id": "313c03dc-0d06-4173-8e18-b3578153134b",
+          "verdict": "pass",
+          "reasons": [],
+          "duration": 5.167
+        },
+        {
+          "id": "shot_02",
+          "attempt": 1,
+          "seed": 20263102,
+          "generation_sec": 69.518,
+          "prompt_id": "5d39a837-ab4d-4fe4-9ff3-49e2c0eb1eca",
+          "verdict": "pass",
+          "reasons": [],
+          "duration": 5.167
+        },
+        {
+          "id": "shot_03",
+          "attempt": 1,
+          "seed": 20263103,
+          "generation_sec": 69.575,
+          "prompt_id": "8c3f5e17-70ee-48e6-a141-63b8df060e9a",
+          "verdict": "pass",
+          "reasons": [],
+          "duration": 5.167
+        },
+        {
+          "id": "shot_04",
+          "attempt": 1,
+          "seed": 20263104,
+          "generation_sec": 69.467,
+          "prompt_id": "933ad0e8-acfd-45d0-a38b-69db6ce5384f",
+          "verdict": "pass",
+          "reasons": [],
+          "duration": 5.167
+        },
+        {
+          "id": "shot_05",
+          "attempt": 1,
+          "seed": 20263105,
+          "generation_sec": 69.461,
+          "prompt_id": "71b97ef0-21f8-4521-bf28-bdb06d381023",
+          "verdict": "pass",
+          "reasons": [],
+          "duration": 5.167
+        },
+        {
+          "id": "shot_06",
+          "attempt": 1,
+          "seed": 20263106,
+          "generation_sec": 69.486,
+          "prompt_id": "37d24e29-b552-4357-8ecf-fb95e9bf962b",
+          "verdict": "pass",
+          "reasons": [],
+          "duration": 5.167
+        },
+        {
+          "id": "shot_07",
+          "attempt": 1,
+          "seed": 20263107,
+          "generation_sec": 69.489,
+          "prompt_id": "949592b7-5c1e-4530-870d-a0dc5ed40761",
+          "verdict": "pass",
+          "reasons": [],
+          "duration": 5.167
+        },
+        {
+          "id": "shot_08",
+          "attempt": 1,
+          "seed": 20263108,
+          "generation_sec": 69.504,
+          "prompt_id": "4a37386e-bbb3-4ce7-9bbc-0e697e147ede",
+          "verdict": "pass",
+          "reasons": [],
+          "duration": 5.167
+        }
+      ],
+      "summary": {
+        "beats": 8,
+        "total_attempts": 8,
+        "gen_sec_sum": 556.45,
+        "gen_sec_mean": 69.56,
+        "raw_asr_pass": 8,
+        "fast_asr_pass": 8,
+        "visual_review_pass": 8,
+        "factor": 1.3552,
+        "final_duration_s": 31.833,
+        "final_resolution": "720x1280",
+        "final_verify": "PASS",
+        "verify_non_ok": [
+          {
+            "item": "cut@3.79s",
+            "verdict": "WARN",
+            "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 118.4, 'min_near_cut': 114.5, 'ydif_peak': 3.2, 'elevated_frames': 6}"
+          },
+          {
+            "item": "cut@7.58s",
+            "verdict": "WARN",
+            "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 117.9, 'min_near_cut': 115.3, 'ydif_peak': 9.7, 'elevated_frames': 7}"
+          },
+          {
+            "item": "企划时长",
+            "verdict": "WARN",
+            "detail": "导出片长 31.833 秒，企划 32 秒，偏差 -0.167 秒。请复核镜头数量、节奏档位及尾卡时长"
+          }
+        ],
+        "delivery": "PASS"
+      }
+    },
+    "ep_02_工牌还在外套先飞": {
+      "dir": "ep_02_工牌还在外套先飞",
+      "runs": [
+        {
+          "run_id": "20261230_182708_WIN-4090D",
+          "commit": "b17211b",
+          "started_at": "2026-12-30T18:27:08",
+          "finished_at": "2026-12-30T18:37:18",
+          "elapsed_sec": 609.7,
+          "status": "success"
+        }
+      ],
+      "shots": [
+        {
+          "id": "shot_01",
+          "attempt": 1,
+          "seed": 20263201,
+          "generation_sec": 69.536,
+          "prompt_id": "c252e241-a2ea-4e2a-9af4-26716117f562",
+          "verdict": "pass",
+          "reasons": [],
+          "duration": 5.167
+        },
+        {
+          "id": "shot_02",
+          "attempt": 1,
+          "seed": 20263202,
+          "generation_sec": 69.473,
+          "prompt_id": "9ff870ae-6877-4738-950f-11badf614f6f",
+          "verdict": "pass",
+          "reasons": [],
+          "duration": 5.167
+        },
+        {
+          "id": "shot_03",
+          "attempt": 1,
+          "seed": 20263203,
+          "generation_sec": 69.528,
+          "prompt_id": "f4964e0c-9696-42c1-a16a-0b85d4c61514",
+          "verdict": "pass",
+          "reasons": [],
+          "duration": 5.167
+        },
+        {
+          "id": "shot_04",
+          "attempt": 1,
+          "seed": 20263204,
+          "generation_sec": 69.485,
+          "prompt_id": "a695c69e-e5a5-4471-b1ea-4287302c85e4",
+          "verdict": "pass",
+          "reasons": [],
+          "duration": 5.167
+        },
+        {
+          "id": "shot_05",
+          "attempt": 1,
+          "seed": 20263205,
+          "generation_sec": 69.514,
+          "prompt_id": "4bec4a47-7ebb-44b3-85df-630320e597df",
+          "verdict": "pass",
+          "reasons": [],
+          "duration": 5.167
+        },
+        {
+          "id": "shot_06",
+          "attempt": 1,
+          "seed": 20263206,
+          "generation_sec": 69.464,
+          "prompt_id": "2c69e773-0558-4054-9337-455212760fc9",
+          "verdict": "pass",
+          "reasons": [],
+          "duration": 5.167
+        },
+        {
+          "id": "shot_07",
+          "attempt": 1,
+          "seed": 20263207,
+          "generation_sec": 69.483,
+          "prompt_id": "b4871984-0a74-4b16-a54b-b3506ae4940a",
+          "verdict": "pass",
+          "reasons": [],
+          "duration": 5.167
+        },
+        {
+          "id": "shot_08",
+          "attempt": 1,
+          "seed": 20263208,
+          "generation_sec": 69.479,
+          "prompt_id": "abd6d8ea-d520-4f45-a1d0-0c79371bb0a6",
+          "verdict": "pass",
+          "reasons": [],
+          "duration": 5.167
+        }
+      ],
+      "summary": {
+        "beats": 8,
+        "total_attempts": 8,
+        "gen_sec_sum": 555.96,
+        "gen_sec_mean": 69.5,
+        "raw_asr_pass": 8,
+        "fast_asr_pass": 8,
+        "visual_review_pass": 8,
+        "factor": 1.3552,
+        "final_duration_s": 31.833,
+        "final_resolution": "720x1280",
+        "final_verify": "PASS",
+        "verify_non_ok": [
+          {
+            "item": "企划时长",
+            "verdict": "WARN",
+            "detail": "导出片长 31.833 秒，企划 32 秒，偏差 -0.167 秒。请复核镜头数量、节奏档位及尾卡时长"
+          }
+        ],
+        "delivery": "PASS"
+      }
+    },
+    "ep_03_肩峰抬到一半僵住": {
+      "dir": "ep_03_肩峰抬到一半僵住",
+      "runs": [
+        {
+          "run_id": "20261230_183725_WIN-4090D",
+          "commit": "b17211b",
+          "started_at": "2026-12-30T18:37:25",
+          "finished_at": "2026-12-30T18:46:17",
+          "elapsed_sec": 532.3,
+          "status": "success"
+        }
+      ],
+      "shots": [
+        {
+          "id": "shot_01",
+          "attempt": 1,
+          "seed": 20263301,
+          "generation_sec": 84.68,
+          "prompt_id": "43d75ca1-ab26-4fda-ad02-14ad9aec449e",
+          "verdict": "pass",
+          "reasons": [],
+          "duration": 6.583
+        },
+        {
+          "id": "shot_02",
+          "attempt": 1,
+          "seed": 20263302,
+          "generation_sec": 84.499,
+          "prompt_id": "ed7afd1a-fd23-4e1c-bf24-b77d20634ea1",
+          "verdict": "pass",
+          "reasons": [],
+          "duration": 6.583
+        },
+        {
+          "id": "shot_03",
+          "attempt": 1,
+          "seed": 20263303,
+          "generation_sec": 84.538,
+          "prompt_id": "28aaa37e-cc0f-4a3a-8b2c-eafcfccd72ed",
+          "verdict": "pass",
+          "reasons": [],
+          "duration": 6.583
+        },
+        {
+          "id": "shot_04",
+          "attempt": 1,
+          "seed": 20263304,
+          "generation_sec": 84.518,
+          "prompt_id": "b66cc1a8-f92d-4484-8a33-9be522cb212d",
+          "verdict": "fail",
+          "reasons": [
+            "缺句或含混：「再进护理房对着酸处做。」没有对上听写结果"
+          ],
+          "duration": 6.583
+        },
+        {
+          "id": "shot_04",
+          "attempt": 2,
+          "seed": 20263305,
+          "generation_sec": 69.499,
+          "prompt_id": "6adfc827-047f-47f0-9391-afa556a00d9e",
+          "verdict": "pass",
+          "reasons": [],
+          "duration": 6.583
+        },
+        {
+          "id": "shot_05",
+          "attempt": 1,
+          "seed": 20263305,
+          "generation_sec": 84.533,
+          "prompt_id": "61fcd04d-b238-4c8e-8452-45ce44be1251",
+          "verdict": "pass",
+          "reasons": [],
+          "duration": 6.583
+        }
+      ],
+      "summary": {
+        "beats": 5,
+        "total_attempts": 6,
+        "gen_sec_sum": 492.27,
+        "gen_sec_mean": 82.04,
+        "raw_asr_pass": 5,
+        "fast_asr_pass": 5,
+        "visual_review_pass": 5,
+        "factor": 1.196964,
+        "final_duration_s": 30.0,
+        "final_resolution": "720x1280",
+        "final_verify": "PASS",
+        "verify_non_ok": [
+          {
+            "item": "cut@5.50s",
+            "verdict": "WARN",
+            "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 118.2, 'min_near_cut': 112.3, 'ydif_peak': 6.6, 'elevated_frames': 6}"
+          },
+          {
+            "item": "cut@11.00s",
+            "verdict": "WARN",
+            "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 118.5, 'min_near_cut': 116.2, 'ydif_peak': 5.1, 'elevated_frames': 8}"
+          },
+          {
+            "item": "cut@16.50s",
+            "verdict": "WARN",
+            "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 118.9, 'min_near_cut': 110.5, 'ydif_peak': 9.4, 'elevated_frames': 12}"
+          },
+          {
+            "item": "cut@22.00s",
+            "verdict": "WARN",
+            "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 113.5, 'min_near_cut': 111.1, 'ydif_peak': 8.2, 'elevated_frames': 6}"
+          }
+        ],
+        "delivery": "PASS"
+      }
+    }
+  }
+}

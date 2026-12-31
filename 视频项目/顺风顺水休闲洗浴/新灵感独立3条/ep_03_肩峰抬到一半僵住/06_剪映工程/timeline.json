@@ -1,0 +1,219 @@
+{
+  "schema": "ai-video-timeline/v2",
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24
+  },
+  "duration": 30.0,
+  "assets": {
+    "fast_01.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_03_肩峰抬到一半僵住\\04_切片视频\\fast\\fast_01.mp4",
+      "sha256": "eecc9c6dc2deb67e33161cc032fe111dd0711e2eba1b0a802c10421358b8cff3"
+    },
+    "fast_02.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_03_肩峰抬到一半僵住\\04_切片视频\\fast\\fast_02.mp4",
+      "sha256": "a58de3f060bd15dadd6d71e5e88cb301f6a4e0144023061f8aea13f301568ad8"
+    },
+    "fast_03.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_03_肩峰抬到一半僵住\\04_切片视频\\fast\\fast_03.mp4",
+      "sha256": "69ebde9bf050bb6e4a131735b46b9a1e2935a555c68815b9eadcbb9f9b7c4184"
+    },
+    "fast_04.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_03_肩峰抬到一半僵住\\04_切片视频\\fast\\fast_04.mp4",
+      "sha256": "7452408972e8c1f4e624198eb7802e51ba3ad310978832135d86e89a5de3239e"
+    },
+    "fast_05.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_03_肩峰抬到一半僵住\\04_切片视频\\fast\\fast_05.mp4",
+      "sha256": "71f0d859a818032fa94434f68a6219da748c360e1072759fe6af943fc0ba9b5f"
+    },
+    "门头尾卡_720x1280.jpg": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\门头尾卡_720x1280.jpg",
+      "sha256": "45daa52dcea718c8c492b00d531630e9d5a3a957a41b4566928087fe45110d95"
+    },
+    "BGM_剪映素材库_轻柔纯音乐.mp3": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\BGM_剪映素材库_轻柔纯音乐.mp3",
+      "sha256": "beab77e2ddd8bec4d771167f2bfdb2167ca976be099f81c994f699c15a1882e8"
+    }
+  },
+  "video_tracks": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 5.5,
+      "duration": 5.5,
+      "type": "video"
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 5.5,
+      "end": 11.0,
+      "duration": 5.5,
+      "type": "video"
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 11.0,
+      "end": 16.5,
+      "duration": 5.5,
+      "type": "video"
+    },
+    {
+      "id": "shot_04",
+      "file": "fast_04.mp4",
+      "start": 16.5,
+      "end": 22.0,
+      "duration": 5.5,
+      "type": "video"
+    },
+    {
+      "id": "shot_05",
+      "file": "fast_05.mp4",
+      "start": 22.0,
+      "end": 27.5,
+      "duration": 5.5,
+      "type": "video"
+    },
+    {
+      "file": "门头尾卡_720x1280.jpg",
+      "start": 27.5,
+      "end": 30.0,
+      "dissolve": 0.3,
+      "subtitle": [
+        "专业技师手法"
+      ],
+      "type": "still"
+    }
+  ],
+  "audio_tracks": [
+    {
+      "type": "original",
+      "gain_db": 0
+    },
+    {
+      "type": "music",
+      "start": 0,
+      "end": 30.0,
+      "volume_db": -28,
+      "fade_out": 0.4,
+      "file": "BGM_剪映素材库_轻柔纯音乐.mp3"
+    }
+  ],
+  "transitions": [
+    {
+      "time": 5.5,
+      "duration": 0.25
+    },
+    {
+      "time": 11.0,
+      "duration": 0.25
+    },
+    {
+      "time": 16.5,
+      "duration": 0.25
+    },
+    {
+      "time": 22.0,
+      "duration": 0.25
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 0.0,
+      "end": 2.607,
+      "lines": [
+        "肩膀抬到一",
+        "半卡住了。"
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "start": 2.687,
+      "end": 5.2,
+      "lines": [
+        "先救左边",
+        "还是右边。"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 5.5,
+      "end": 8.51,
+      "lines": [
+        "先去浴池把",
+        "身体泡开。"
+      ]
+    },
+    {
+      "shot": "shot_02",
+      "start": 8.59,
+      "end": 11.0,
+      "lines": [
+        "僵住的地方",
+        "会先松一点。"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 16.5,
+      "end": 19.46,
+      "lines": [
+        "再进护理房",
+        "对着酸处做。"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 19.54,
+      "end": 21.7,
+      "lines": [
+        "手法过程我",
+        "能看清楚。"
+      ]
+    },
+    {
+      "shot": "shot_05",
+      "start": 22.124,
+      "end": 24.71,
+      "lines": [
+        "救的是今晚",
+        "这身紧绷。"
+      ]
+    },
+    {
+      "shot": "shot_05",
+      "start": 24.79,
+      "end": 27.5,
+      "lines": [
+        "做完手臂",
+        "能抬过肩。"
+      ]
+    },
+    {
+      "lines": [
+        "专业技师手法"
+      ],
+      "start": 27.5,
+      "end": 30.0,
+      "tail": true
+    }
+  ],
+  "style": {
+    "name": "drama",
+    "font": 20,
+    "gain": -28,
+    "transition": 0.25,
+    "tail": 2.5,
+    "music": "轻弦乐，70–85 BPM",
+    "rhythm": "对话停顿与反应镜头"
+  },
+  "export": {
+    "container": "mp4",
+    "video": "h264",
+    "audio": "aac"
+  }
+}

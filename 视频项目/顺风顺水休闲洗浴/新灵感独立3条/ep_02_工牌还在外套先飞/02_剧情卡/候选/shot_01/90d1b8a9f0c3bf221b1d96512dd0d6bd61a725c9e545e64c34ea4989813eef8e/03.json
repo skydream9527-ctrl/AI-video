@@ -1,0 +1,135 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "z_image_turbo_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_4b_fp8_mixed.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "Live-action vertical 9:16 footage, realistic proportions, natural skin and fabric textures, restrained contrast and practical warm indoor lighting, Keep the original room geometry and materials. Scene: A warm wood locker room with wooden locker doors along the wall, open cubbies of folded white towels and a wood-framed vanity. Keep each person's features and wardrobe on the same person throughout, Lao Zhou: foreground center, standing directly in front of the wooden lockers, waist-up medium shot, a middle-aged Chinese man around 45 with short black hair and a closed light grey cotton bathrobe, Foreground medium shot of one man standing right in front of the wood lockers, full head and torso visible, lockers directly behind him, Lao Zhou has short neat black hair and is about 45 years old. Lao Zhou: Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor. Lao Zhou wardrobe: plain light grey cotton bathrobe, identical to the alien visitor. Shot: medium shot, Composition: Medium shot, Lao Zhou stands in the foreground directly in front of the wooden lockers, waist-up and facing the camera with a relaxed smile, one hand resting near the locker handle, Warm wood lockers fill the background behind him, Action: Medium shot, Lao Zhou stands in the foreground directly in front of the wooden lockers, waist-up and facing the camera with a relaxed smile, one hand resting near the locker handle, Warm wood lockers fill the background behind him, He turns from the locker to the lens, Emotion: natural"
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers, antennae on Lao Zhou, fantasy features on Lao Zhou, props on Lao Zhou, lettering on clothing on Lao Zhou, counter in front of him, hidden behind a counter, bald head, shaved head, two men, second person, background person, standing in water, extra people, caption text"
+    }
+  },
+  "13": {
+    "class_type": "ModelSamplingAuraFlow",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "shift": 3.0
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "shot_01_ref_photo_08_photo_08_20261213-182432 (2).jpg"
+    }
+  },
+  "11": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "10",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 544,
+      "height": 960,
+      "crop": "center"
+    }
+  },
+  "6": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "11",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "13",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 20265201,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 0.6
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "storyboard/cell_01"
+    }
+  }
+}

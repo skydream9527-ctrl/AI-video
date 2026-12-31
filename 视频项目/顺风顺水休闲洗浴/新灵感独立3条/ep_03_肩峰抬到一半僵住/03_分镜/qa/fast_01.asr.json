@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_03_肩峰抬到一半僵住\\04_切片视频\\fast\\fast_01.mp4",
+  "clip_sha": "eecc9c6dc2deb67e33161cc032fe111dd0711e2eba1b0a802c10421358b8cff3",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.0,
+      "text": "肩膀抬到一半卡住了,先就左边还是右边。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "肩膀抬到一半卡住了。",
+    "先救左边还是右边。"
+  ],
+  "matches": [
+    {
+      "line": "肩膀抬到一半卡住了。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.0,
+      "end": 2.647
+    },
+    {
+      "line": "先救左边还是右边。",
+      "matched": true,
+      "similarity": 0.875,
+      "segment": 0,
+      "start": 2.647,
+      "end": 5.0
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 5.5
+}

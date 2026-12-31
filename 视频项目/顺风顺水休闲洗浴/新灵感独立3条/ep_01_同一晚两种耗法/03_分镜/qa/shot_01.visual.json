@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_01",
+  "generation_key": "ecc2d168bad3a46de90d63da480f3c787883fb842f0043481b13df9b01c788eb",
+  "clip_sha": "e853202339b555f6a7aa5d4952469ade755568afbc964588752e07ae862ab786",
+  "fast_sha": "272afe25973ad9f1374c13af163e10c2409c711b3a2672c36ff6eaed7e32a32b",
+  "factor": 1.3552,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "pool edge Lao Zhou speaks to camera, only 1 person, no on-screen text, room and pool intact",
+  "at": "2026-12-30T18:27:29"
+}

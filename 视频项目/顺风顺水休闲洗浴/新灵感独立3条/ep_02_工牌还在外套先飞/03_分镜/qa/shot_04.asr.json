@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_02_工牌还在外套先飞\\04_切片视频\\shot_04.mp4",
+  "clip_sha": "26200c17da855afc6366663f4dd136c6110fc8326bf31bf6a819398078ec0a78",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 5.05,
+      "text": "到店就能把班位放下,下班就能去,不用令牌。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "到店就能把班味放下。",
+    "下班就能去，不用另排。"
+  ],
+  "matches": [
+    {
+      "line": "到店就能把班味放下。",
+      "matched": true,
+      "similarity": 0.889,
+      "segment": 0,
+      "start": 0.05,
+      "end": 2.55
+    },
+    {
+      "line": "下班就能去，不用另排。",
+      "matched": true,
+      "similarity": 0.778,
+      "segment": 0,
+      "start": 2.55,
+      "end": 4.494
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 5.167
+}

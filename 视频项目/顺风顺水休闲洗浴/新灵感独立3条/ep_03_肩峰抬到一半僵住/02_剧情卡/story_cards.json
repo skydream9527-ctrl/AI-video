@@ -1,0 +1,215 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_03 肩峰抬到一半僵住",
+  "grid": 5,
+  "seed_base": 20263300,
+  "narrative_template": "hook_first",
+  "speedup": {
+    "factor": 1.196964,
+    "tool": "pipeline/local_speedup.py",
+    "method": "setpts=PTS/1.196964 + atempo=1.196964 (pitch-preserving) + scale to 720x1280"
+  },
+  "style": "Live-action vertical 9:16 footage, realistic proportions, natural skin and fabric textures, restrained contrast and practical warm indoor lighting. Keep the original room geometry and materials. No signage, no lettering, no posters, no price lists, no text, no watermark.",
+  "negative": "no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers",
+  "characters": [
+    {
+      "id": "regular_guest",
+      "name": "老周（懂行老客）",
+      "name_en": "Lao Zhou, the seasoned regular",
+      "lock": "Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the alien visitor"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_01",
+      "name": "淋浴隔间/按摩床",
+      "lock": "A pale room with light blue massage beds, frosted glass shower stalls, beige tile floor and folded white towels.",
+      "ref_photo": "photo_04_photo_04_20261213-182419.jpg"
+    },
+    {
+      "id": "scene_02",
+      "name": "大浴池区",
+      "lock": "Close view beside a blue mosaic pool: broad speckled grey granite pool rim in the lower foreground, rippling blue mosaic water behind it with warm ceiling reflections.",
+      "ref_photo": "photo_02_photo_02_20261213-182411.jpg"
+    },
+    {
+      "id": "scene_03",
+      "name": "大浴池区",
+      "lock": "Close view of blue mosaic pool water meeting the speckled grey granite rim, with ceiling lights reflected on the still surface.",
+      "ref_photo": "photo_02_photo_02_20261213-182411.jpg"
+    },
+    {
+      "id": "scene_04",
+      "name": "暖木 SPA 房",
+      "lock": "A warm wood treatment room with one cream massage bed, a sage green pillow and one glowing fan-shaped shell wall lamp on dark brown landscape wallpaper.",
+      "ref_photo": "photo_07_photo_07_20261213-182429.jpg"
+    },
+    {
+      "id": "scene_05",
+      "name": "淋浴隔间/按摩床",
+      "lock": "A pale room with light blue massage beds, frosted glass shower stalls, beige tile floor and folded white towels.",
+      "ref_photo": "photo_04_photo_04_20261213-182419.jpg"
+    }
+  ],
+  "beats": [
+    {
+      "cell": 1,
+      "shot": "shot_01",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_04_photo_04_20261213-182419.jpg",
+      "denoise": 0.65,
+      "scene": "scene_01",
+      "characters": [
+        "regular_guest"
+      ],
+      "cast_positions": {
+        "regular_guest": "left of center, standing beside a light blue massage bed, a middle-aged Chinese man with short neat dark hair and a closed light grey cotton bathrobe"
+      },
+      "shot_type": "medium close-up",
+      "composition": "Lao Zhou stands beside a light blue massage bed, one arm frozen halfway up",
+      "action": "Lao Zhou stands beside a light blue massage bed, one arm frozen halfway up. He looks at the stuck arm then to the lens",
+      "dialogue": "肩膀抬到一半卡住了。 / 先救左边还是右边。",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. Lao Zhou: left of center, standing beside a light blue massage bed, a middle-aged Chinese man with short neat dark hair and a closed light grey cotton bathrobe.",
+      "negative_extra": [
+        "extra people",
+        "duplicate figures",
+        "background staff",
+        "antennae",
+        "caption text",
+        "signage",
+        "watermark"
+      ]
+    },
+    {
+      "cell": 2,
+      "shot": "shot_02",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_02_photo_02_20261213-182411.jpg",
+      "denoise": 0.55,
+      "scene": "scene_02",
+      "characters": [
+        "regular_guest"
+      ],
+      "cast_positions": {
+        "regular_guest": "foreground left-center, seated on the wide granite pool rim, waist-up medium shot, a middle-aged Chinese man around 45 with short black hair and a closed light grey cotton bathrobe"
+      },
+      "shot_type": "medium close-up",
+      "composition": "Medium close-up. Lao Zhou sits on the wide grey granite pool rim in the foreground, slowly lowering one raised arm toward his side, head and shoulders clearly above the blue mosaic water behind him.",
+      "action": "Medium close-up. Lao Zhou sits on the wide grey granite pool rim in the foreground, slowly lowering one raised arm toward his side, head and shoulders clearly above the blue mosaic water behind him.. He watches the arm then looks to the lens",
+      "dialogue": "先去浴池把身体泡开。 / 僵住的地方会先松一点。",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. Lao Zhou: foreground left-center, seated on the wide granite pool rim, waist-up medium shot, a middle-aged Chinese man around 45 with short black hair and a closed light grey cotton bathrobe. One man seated on the stone rim in the near foreground, blue mosaic water behind him, never inside the pool water, single person. Lao Zhou has short neat black hair and is about 45 years old.",
+      "negative_extra": [
+        "bald head",
+        "shaved head",
+        "two men",
+        "second person",
+        "background person",
+        "standing in water",
+        "extra people",
+        "caption text",
+        "signage"
+      ]
+    },
+    {
+      "cell": 3,
+      "shot": "shot_03",
+      "is_first_frame": true,
+      "first_frame_mode": "photo_crop",
+      "ref_image": "photo_02_photo_02_20261213-182411.jpg",
+      "denoise": 1.0,
+      "scene": "scene_03",
+      "characters": [],
+      "shot_type": "close-up",
+      "composition": "The granite rim and mosaic water fill the frame",
+      "action": "The granite rim and mosaic water fill the frame. Focus rests on the waterline",
+      "dialogue": ""
+    },
+    {
+      "cell": 4,
+      "shot": "shot_04",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_07_photo_07_20261213-182429.jpg",
+      "ref_crop": {
+        "x": 0.0,
+        "y": 0.02,
+        "w": 0.84,
+        "h": 0.94
+      },
+      "denoise": 0.5,
+      "scene": "scene_04",
+      "characters": [
+        "regular_guest"
+      ],
+      "cast_positions": {
+        "regular_guest": "foreground left-center, seated on the near edge of the cream bed facing the camera, a middle-aged Chinese man around 45 with short black hair and a closed light grey cotton bathrobe"
+      },
+      "shot_type": "medium shot",
+      "composition": "Medium shot. Lao Zhou sits on the near edge of the cream massage bed in the foreground, pointing gently to his own shoulder while looking at the camera. The glowing fan-shaped shell wall lamp and brown wallpaper are directly behind him.",
+      "action": "Medium shot. Lao Zhou sits on the near edge of the cream massage bed in the foreground, pointing gently to his own shoulder while looking at the camera. The glowing fan-shaped shell wall lamp and brown wallpaper are directly behind him.. He looks at the shoulder then to the lens",
+      "dialogue": "再进护理房对着酸处做。 / 手法过程我能看清楚。",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. Lao Zhou: foreground left-center, seated on the near edge of the cream bed facing the camera, a middle-aged Chinese man around 45 with short black hair and a closed light grey cotton bathrobe. Foreground medium shot of one man seated in front of the bed pointing to his shoulder, glowing fan-shaped wall lamp behind him, not hidden by furniture. Lao Zhou has short neat black hair and is about 45 years old.",
+      "negative_extra": [
+        "bald head",
+        "shaved head",
+        "two men",
+        "second person",
+        "background person",
+        "standing in water",
+        "extra people",
+        "caption text",
+        "signage"
+      ]
+    },
+    {
+      "cell": 5,
+      "shot": "shot_05",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_04_photo_04_20261213-182419.jpg",
+      "denoise": 0.65,
+      "scene": "scene_05",
+      "characters": [
+        "regular_guest"
+      ],
+      "cast_positions": {
+        "regular_guest": "center, standing beside a light blue massage bed, a middle-aged Chinese man with short neat dark hair and a closed light grey cotton bathrobe"
+      },
+      "shot_type": "wide shot",
+      "composition": "Lao Zhou stands beside the light blue bed and lifts the same arm past shoulder height",
+      "action": "Lao Zhou stands beside the light blue bed and lifts the same arm past shoulder height. He watches the arm then looks to the lens",
+      "dialogue": "救的是今晚这身紧绷。 / 做完手臂能抬过肩。",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. Lao Zhou: center, standing beside a light blue massage bed, a middle-aged Chinese man with short neat dark hair and a closed light grey cotton bathrobe.",
+      "negative_extra": [
+        "extra people",
+        "duplicate figures",
+        "background staff",
+        "antennae",
+        "caption text",
+        "signage",
+        "watermark"
+      ]
+    }
+  ],
+  "cast_review": [
+    {
+      "id": "regular_guest",
+      "name": "老周（懂行老客）",
+      "name_en": "Lao Zhou, the seasoned regular",
+      "lock": "Regular guest Lao Zhou: a relaxed middle-aged Chinese man with short neat dark hair, warm knowing smile and unhurried manner, wearing the same plain light grey cotton bathrobe as the alien visitor; no antennae, no fantasy features, no props, no lettering on clothing. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the alien visitor",
+      "voice_en": "warm low steady middle-aged male Mandarin voice, dry and matter-of-fact",
+      "references": {}
+    }
+  ],
+  "compiled_from": {
+    "episode_sha": "bc783725704f8f85f244025d997a9af10a2c04173bbfa1bc5a214ad28f5daa3b",
+    "cast_sha": "ca85c643d83af2323bf41a8540be2d8e7bdbbda7b89545145787aabd774b393a",
+    "store_sha": "2083094dff0e7dffd1e2d562c07c4b176aca958a180a32a39126afcbedaae25b",
+    "compiler": "campaign.py/v3-p0",
+    "rules": "2026-12-21",
+    "content_sha": "3869823673ac5c8788ec7ffeafd7f4dc57b3aedc630a6202449bb44e9416c545"
+  }
+}

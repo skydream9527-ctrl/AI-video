@@ -1,0 +1,12 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_01_同一晚两种耗法\\04_切片视频\\fast\\fast_05.mp4",
+  "clip_sha": "9297b38d410546c568ad40353bebc7a11ed9ad07d34a892e2de57b13652b7597",
+  "model": "small",
+  "segments": [],
+  "no_dialogue": true,
+  "qa_version": 2,
+  "expected": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 3.792
+}

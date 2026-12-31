@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_04",
+  "generation_key": "cfc042f6a216be247713306821ea4bb812116753fdb4ba8f31791a85fab5febb",
+  "clip_sha": "26200c17da855afc6366663f4dd136c6110fc8326bf31bf6a819398078ec0a78",
+  "fast_sha": "45005c145b18cfa9469406d3e806c0a78075da1b58af11437d755131fb460f8a",
+  "factor": 1.3552,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "Lao Zhou seated on lounge bed speaking, camera pushes in smoothly, 1 person, tiny bathrobe chest pattern only (not caption), no burned-in subtitles",
+  "at": "2026-12-30T18:37:37"
+}

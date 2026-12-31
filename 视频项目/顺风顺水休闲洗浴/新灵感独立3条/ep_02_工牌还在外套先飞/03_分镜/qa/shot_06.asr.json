@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_02_工牌还在外套先飞\\04_切片视频\\shot_06.mp4",
+  "clip_sha": "6bf9583b0e901d3be7908048f21a84199298f644a48ec0b426e6b294eeeb00d2",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.46,
+      "end": 4.96,
+      "text": "70分钟 先松开 少在回家路上硬扛"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "七十分钟先松开。",
+    "少在回家路上硬扛。"
+  ],
+  "matches": [
+    {
+      "line": "七十分钟先松开。",
+      "matched": true,
+      "similarity": 0.714,
+      "segment": 0,
+      "start": 1.06,
+      "end": 2.56
+    },
+    {
+      "line": "少在回家路上硬扛。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 2.56,
+      "end": 4.96
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 5.167
+}

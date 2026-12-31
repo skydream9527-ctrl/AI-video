@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_02_工牌还在外套先飞\\04_切片视频\\shot_01.mp4",
+  "clip_sha": "e252619815340975be60b4c7bcf19bbdb31d40b103a5565ce98766ba8684debe",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.59,
+      "end": 4.89,
+      "text": "公拍还在 外套线飞 下班固定动作今晚改"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "工牌还在，外套先飞。",
+    "下班固定动作今晚改。"
+  ],
+  "matches": [
+    {
+      "line": "工牌还在，外套先飞。",
+      "matched": true,
+      "similarity": 0.625,
+      "segment": 0,
+      "start": 1.096,
+      "end": 2.614
+    },
+    {
+      "line": "下班固定动作今晚改。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 2.614,
+      "end": 4.89
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 5.167
+}

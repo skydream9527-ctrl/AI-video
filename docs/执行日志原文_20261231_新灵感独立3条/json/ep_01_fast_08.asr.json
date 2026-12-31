@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_01_同一晚两种耗法\\04_切片视频\\fast\\fast_08.mp4",
+  "clip_sha": "ce8260d1dfbc0c9d64a3bd5642db3cd8f60dde7c86cee47027dc16c31a4f9922",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.11,
+      "end": 3.71,
+      "text": "想试就点左下角团购,先囤着下班再决定。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "想试就点左下角团购。",
+    "先囤着下班再决定。"
+  ],
+  "matches": [
+    {
+      "line": "想试就点左下角团购。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.11,
+      "end": 2.016
+    },
+    {
+      "line": "先囤着下班再决定。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 2.016,
+      "end": 3.71
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 3.792
+}

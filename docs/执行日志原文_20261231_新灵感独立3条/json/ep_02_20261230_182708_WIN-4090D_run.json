@@ -1,0 +1,163 @@
+{
+  "run_id": "20261230_182708_WIN-4090D",
+  "machine": "WIN-4090D",
+  "hostname": "DESKTOP-5SV9MKH",
+  "platform": "Windows 11",
+  "gpu": "NVIDIA GeForce RTX 4090 D",
+  "commit": "b17211b",
+  "started_at": "2026-12-30T18:27:08",
+  "shots_path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_02_工牌还在外套先飞\\05_ComfyUI工作流\\shots.json",
+  "args": {
+    "i2v": true,
+    "only": null,
+    "force": false,
+    "retry": 2,
+    "timeout": 5400,
+    "asr_model": "small",
+    "asr_device": "cpu",
+    "vad": true
+  },
+  "shots": [
+    {
+      "id": "shot_01",
+      "attempt": 1,
+      "seed": 20263201,
+      "generation_sec": 69.536,
+      "prompt_id": "c252e241-a2ea-4e2a-9af4-26716117f562",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 5.167
+    },
+    {
+      "id": "shot_02",
+      "attempt": 1,
+      "seed": 20263202,
+      "generation_sec": 69.473,
+      "prompt_id": "9ff870ae-6877-4738-950f-11badf614f6f",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 5.167
+    },
+    {
+      "id": "shot_03",
+      "attempt": 1,
+      "seed": 20263203,
+      "generation_sec": 69.528,
+      "prompt_id": "f4964e0c-9696-42c1-a16a-0b85d4c61514",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 5.167
+    },
+    {
+      "id": "shot_04",
+      "attempt": 1,
+      "seed": 20263204,
+      "generation_sec": 69.485,
+      "prompt_id": "a695c69e-e5a5-4471-b1ea-4287302c85e4",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 5.167
+    },
+    {
+      "id": "shot_05",
+      "attempt": 1,
+      "seed": 20263205,
+      "generation_sec": 69.514,
+      "prompt_id": "4bec4a47-7ebb-44b3-85df-630320e597df",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 5.167
+    },
+    {
+      "id": "shot_06",
+      "attempt": 1,
+      "seed": 20263206,
+      "generation_sec": 69.464,
+      "prompt_id": "2c69e773-0558-4054-9337-455212760fc9",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 5.167
+    },
+    {
+      "id": "shot_07",
+      "attempt": 1,
+      "seed": 20263207,
+      "generation_sec": 69.483,
+      "prompt_id": "b4871984-0a74-4b16-a54b-b3506ae4940a",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 5.167
+    },
+    {
+      "id": "shot_08",
+      "attempt": 1,
+      "seed": 20263208,
+      "generation_sec": 69.479,
+      "prompt_id": "abd6d8ea-d520-4f45-a1d0-0c79371bb0a6",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 5.167
+    }
+  ],
+  "speedup": [
+    {
+      "id": "shot_01",
+      "fast": "fast_01.mp4",
+      "factor": 1.3552,
+      "verdict": "pass",
+      "duration": 3.792
+    },
+    {
+      "id": "shot_02",
+      "fast": "fast_02.mp4",
+      "factor": 1.3552,
+      "verdict": "pass",
+      "duration": 3.792
+    },
+    {
+      "id": "shot_03",
+      "fast": "fast_03.mp4",
+      "factor": 1.3552,
+      "verdict": "pass",
+      "duration": 3.792
+    },
+    {
+      "id": "shot_04",
+      "fast": "fast_04.mp4",
+      "factor": 1.3552,
+      "verdict": "pass",
+      "duration": 3.792
+    },
+    {
+      "id": "shot_05",
+      "fast": "fast_05.mp4",
+      "factor": 1.3552,
+      "verdict": "pass",
+      "duration": 3.792
+    },
+    {
+      "id": "shot_06",
+      "fast": "fast_06.mp4",
+      "factor": 1.3552,
+      "verdict": "pass",
+      "duration": 3.792
+    },
+    {
+      "id": "shot_07",
+      "fast": "fast_07.mp4",
+      "factor": 1.3552,
+      "verdict": "pass",
+      "duration": 3.792
+    },
+    {
+      "id": "shot_08",
+      "fast": "fast_08.mp4",
+      "factor": 1.3552,
+      "verdict": "pass",
+      "duration": 3.792
+    }
+  ],
+  "status": "success",
+  "finished_at": "2026-12-30T18:37:18",
+  "elapsed_sec": 609.7
+}

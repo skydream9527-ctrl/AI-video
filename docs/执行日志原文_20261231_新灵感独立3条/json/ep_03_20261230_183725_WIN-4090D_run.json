@@ -1,0 +1,124 @@
+{
+  "run_id": "20261230_183725_WIN-4090D",
+  "machine": "WIN-4090D",
+  "hostname": "DESKTOP-5SV9MKH",
+  "platform": "Windows 11",
+  "gpu": "NVIDIA GeForce RTX 4090 D",
+  "commit": "b17211b",
+  "started_at": "2026-12-30T18:37:25",
+  "shots_path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_03_肩峰抬到一半僵住\\05_ComfyUI工作流\\shots.json",
+  "args": {
+    "i2v": true,
+    "only": null,
+    "force": false,
+    "retry": 2,
+    "timeout": 5400,
+    "asr_model": "small",
+    "asr_device": "cpu",
+    "vad": true
+  },
+  "shots": [
+    {
+      "id": "shot_01",
+      "attempt": 1,
+      "seed": 20263301,
+      "generation_sec": 84.68,
+      "prompt_id": "43d75ca1-ab26-4fda-ad02-14ad9aec449e",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 6.583
+    },
+    {
+      "id": "shot_02",
+      "attempt": 1,
+      "seed": 20263302,
+      "generation_sec": 84.499,
+      "prompt_id": "ed7afd1a-fd23-4e1c-bf24-b77d20634ea1",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 6.583
+    },
+    {
+      "id": "shot_03",
+      "attempt": 1,
+      "seed": 20263303,
+      "generation_sec": 84.538,
+      "prompt_id": "28aaa37e-cc0f-4a3a-8b2c-eafcfccd72ed",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 6.583
+    },
+    {
+      "id": "shot_04",
+      "attempt": 1,
+      "seed": 20263304,
+      "generation_sec": 84.518,
+      "prompt_id": "b66cc1a8-f92d-4484-8a33-9be522cb212d",
+      "verdict": "fail",
+      "reasons": [
+        "缺句或含混：「再进护理房对着酸处做。」没有对上听写结果"
+      ],
+      "duration": 6.583
+    },
+    {
+      "id": "shot_04",
+      "attempt": 2,
+      "seed": 20263305,
+      "generation_sec": 69.499,
+      "prompt_id": "6adfc827-047f-47f0-9391-afa556a00d9e",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 6.583
+    },
+    {
+      "id": "shot_05",
+      "attempt": 1,
+      "seed": 20263305,
+      "generation_sec": 84.533,
+      "prompt_id": "61fcd04d-b238-4c8e-8452-45ce44be1251",
+      "verdict": "pass",
+      "reasons": [],
+      "duration": 6.583
+    }
+  ],
+  "speedup": [
+    {
+      "id": "shot_01",
+      "fast": "fast_01.mp4",
+      "factor": 1.196964,
+      "verdict": "pass",
+      "duration": 5.5
+    },
+    {
+      "id": "shot_02",
+      "fast": "fast_02.mp4",
+      "factor": 1.196964,
+      "verdict": "pass",
+      "duration": 5.5
+    },
+    {
+      "id": "shot_03",
+      "fast": "fast_03.mp4",
+      "factor": 1.196964,
+      "verdict": "pass",
+      "duration": 5.5
+    },
+    {
+      "id": "shot_04",
+      "fast": "fast_04.mp4",
+      "factor": 1.196964,
+      "verdict": "pass",
+      "duration": 5.5
+    },
+    {
+      "id": "shot_05",
+      "fast": "fast_05.mp4",
+      "factor": 1.196964,
+      "verdict": "pass",
+      "duration": 5.5
+    }
+  ],
+  "status": "success",
+  "finished_at": "2026-12-30T18:46:17",
+  "elapsed_sec": 532.3
+}

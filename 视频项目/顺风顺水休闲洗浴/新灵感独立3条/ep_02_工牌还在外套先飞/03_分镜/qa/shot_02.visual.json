@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_02",
+  "generation_key": "9cc89c8f606d6422f8fd70e310a5b25e5e817a3c4837ffe1aa54e3978adde9fc",
+  "clip_sha": "b6874f2ee69d1361b574e5444e19466e085efc111dee4e1e08e795d23c0ffee9",
+  "fast_sha": "73a4b23fefa7a2c6eb89311fd8e3b8202f5b7fe60fb86672efe522c6709207b1",
+  "factor": 1.3552,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "locker room benches and lockers smooth push-in, no people, no text",
+  "at": "2026-12-30T18:37:37"
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_02",
+  "generation_key": "ca0ba16c40f037e806d234f72567ff0c15324f3b915d75c27c52b35cb3574f4d",
+  "clip_sha": "68a2c8de7e602fea0ccb875a7401f633bd78a0fd617b73ee173454d11d348990",
+  "fast_sha": "59cec3a7005fe2e112019e7c2305ab52d0b812508d2d70c511a7913760982ff7",
+  "factor": 1.3552,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "clean pool establishing push-in, blue mosaic water and lights normal, no text",
+  "at": "2026-12-30T18:27:29"
+}

@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_03_肩峰抬到一半僵住\\04_切片视频\\fast\\fast_05.mp4",
+  "clip_sha": "71f0d859a818032fa94434f68a6219da748c360e1072759fe6af943fc0ba9b5f",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.5,
+      "text": "就的是今晚这身紧繃,做完手臂能抬过肩。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "救的是今晚这身紧绷。",
+    "做完手臂能抬过肩。"
+  ],
+  "matches": [
+    {
+      "line": "救的是今晚这身紧绷。",
+      "matched": true,
+      "similarity": 0.778,
+      "segment": 0,
+      "start": 0.324,
+      "end": 2.588
+    },
+    {
+      "line": "做完手臂能抬过肩。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 2.912,
+      "end": 5.5
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 5.5
+}

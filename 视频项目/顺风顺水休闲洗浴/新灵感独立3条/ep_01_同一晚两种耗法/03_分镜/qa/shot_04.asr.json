@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_01_同一晚两种耗法\\04_切片视频\\shot_04.mp4",
+  "clip_sha": "73d24d45d77bf50a94187b3d085806ec7c31340e82d4e3ef2b07f54a29eaa750",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.27,
+      "end": 5.27,
+      "text": "汉征这项也能配上﹐别把整碗耗在干坐﹐"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "汗蒸这项也能配上。",
+    "别把整晚耗在干坐。"
+  ],
+  "matches": [
+    {
+      "line": "汗蒸这项也能配上。",
+      "matched": true,
+      "similarity": 0.75,
+      "segment": 0,
+      "start": 0.895,
+      "end": 2.77
+    },
+    {
+      "line": "别把整晚耗在干坐。",
+      "matched": true,
+      "similarity": 0.875,
+      "segment": 0,
+      "start": 2.77,
+      "end": 5.27
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 5.167
+}

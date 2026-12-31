@@ -1,0 +1,164 @@
+{
+  "schema": "ai-video-state/v1",
+  "episode_id": "ep_03_肩峰抬到一半僵住",
+  "shots": {
+    "shot_01": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20263301,
+            "input_sha": "7a6587fc9d54a7b36720d5e48c4f481fcdebbf7a7d649b415e70da42115ce600",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261230_183725_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-30T18:38:57",
+            "generation_key": "9d648129790fd3491d6036f22eb52e44e11ff5da20c31285d50d87c3dff5cfdd"
+          }
+        ],
+        "generation_key": "9d648129790fd3491d6036f22eb52e44e11ff5da20c31285d50d87c3dff5cfdd",
+        "selected_seed": 20263301,
+        "clip_sha": "6c0296f5d3ef6ac04a564d96b204c100e3c8b05ac72f4e6f5486c85796717b28"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.196964,
+        "src_sha": "6c0296f5d3ef6ac04a564d96b204c100e3c8b05ac72f4e6f5486c85796717b28",
+        "dst": "fast_01.mp4",
+        "asr": "pass",
+        "dst_sha": "eecc9c6dc2deb67e33161cc032fe111dd0711e2eba1b0a802c10421358b8cff3",
+        "at": "2026-12-30T18:46:05"
+      }
+    },
+    "shot_02": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20263302,
+            "input_sha": "364800ab6245dd2a922e9f55184a69029f93a83e0eb9e1923579e408c9cd5a9f",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261230_183725_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-30T18:40:25",
+            "generation_key": "a46ebaba9a2f3672df8f018b80a3e772b8ca6cb6437b85f47330dc6b9648a400"
+          }
+        ],
+        "generation_key": "a46ebaba9a2f3672df8f018b80a3e772b8ca6cb6437b85f47330dc6b9648a400",
+        "selected_seed": 20263302,
+        "clip_sha": "c3351917fc167c47fc1b1fc2f29f70081a991a79455314d8ad26e822d5623348"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.196964,
+        "src_sha": "c3351917fc167c47fc1b1fc2f29f70081a991a79455314d8ad26e822d5623348",
+        "dst": "fast_02.mp4",
+        "asr": "pass",
+        "dst_sha": "a58de3f060bd15dadd6d71e5e88cb301f6a4e0144023061f8aea13f301568ad8",
+        "at": "2026-12-30T18:46:09"
+      }
+    },
+    "shot_03": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20263303,
+            "input_sha": "cc8eef0478ecc2058610709a9857cf40ff9f4435df92e35149a06ee2262230ac",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261230_183725_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-30T18:41:51",
+            "generation_key": "975795a5b7b6f39e24e80f069ea0f893584d94ca3d1c32cee1a758300dc4fd42"
+          }
+        ],
+        "generation_key": "975795a5b7b6f39e24e80f069ea0f893584d94ca3d1c32cee1a758300dc4fd42",
+        "selected_seed": 20263303,
+        "clip_sha": "dc52a4bf1e7e9b669bf18a7d271645ac32596aa697cec12618c352ceda4a0e0f"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.196964,
+        "src_sha": "dc52a4bf1e7e9b669bf18a7d271645ac32596aa697cec12618c352ceda4a0e0f",
+        "dst": "fast_03.mp4",
+        "asr": "pass",
+        "dst_sha": "69ebde9bf050bb6e4a131735b46b9a1e2935a555c68815b9eadcbb9f9b7c4184",
+        "at": "2026-12-30T18:46:10"
+      }
+    },
+    "shot_04": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20263304,
+            "input_sha": "ee8f6dbef00287b68f6a8ceaefdabfb54ed87bf82d8ba2c02c9fd61439f5aa60",
+            "verdict": "fail",
+            "reasons": [
+              "缺句或含混：「再进护理房对着酸处做。」没有对上听写结果"
+            ],
+            "run": "20261230_183725_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-30T18:43:19",
+            "generation_key": "a5652d10be5bf33c1ef368423a94f43ce2adad250e9d05d8c19c71dc4a97d621"
+          },
+          {
+            "seed": 20263305,
+            "input_sha": "ee8f6dbef00287b68f6a8ceaefdabfb54ed87bf82d8ba2c02c9fd61439f5aa60",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261230_183725_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-30T18:44:32",
+            "generation_key": "a5652d10be5bf33c1ef368423a94f43ce2adad250e9d05d8c19c71dc4a97d621"
+          }
+        ],
+        "generation_key": "a5652d10be5bf33c1ef368423a94f43ce2adad250e9d05d8c19c71dc4a97d621",
+        "selected_seed": 20263305,
+        "clip_sha": "e789fbf21c0b9f3e0e5f8f67598afc6e16a11610e03d0d7c25b736f2d263846a"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.196964,
+        "src_sha": "e789fbf21c0b9f3e0e5f8f67598afc6e16a11610e03d0d7c25b736f2d263846a",
+        "dst": "fast_04.mp4",
+        "asr": "pass",
+        "dst_sha": "7452408972e8c1f4e624198eb7802e51ba3ad310978832135d86e89a5de3239e",
+        "at": "2026-12-30T18:46:14"
+      }
+    },
+    "shot_05": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20263305,
+            "input_sha": "14931276f09c9ed7570f01c957ba327965f0dc0c814d80db41eecacd9a6b4c98",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261230_183725_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-30T18:46:00",
+            "generation_key": "39cad7a0713587870a7a613aec32ce3c09c0a995179ee061f5884da4ca33f1a1"
+          }
+        ],
+        "generation_key": "39cad7a0713587870a7a613aec32ce3c09c0a995179ee061f5884da4ca33f1a1",
+        "selected_seed": 20263305,
+        "clip_sha": "3509163472c5515099197ebb25d3a3bbd351060c2b811d345a38cdb59001e6f5"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.196964,
+        "src_sha": "3509163472c5515099197ebb25d3a3bbd351060c2b811d345a38cdb59001e6f5",
+        "dst": "fast_05.mp4",
+        "asr": "pass",
+        "dst_sha": "71f0d859a818032fa94434f68a6219da748c360e1072759fe6af943fc0ba9b5f",
+        "at": "2026-12-30T18:46:17"
+      }
+    }
+  },
+  "updated_at": "2026-12-30T18:46:17"
+}

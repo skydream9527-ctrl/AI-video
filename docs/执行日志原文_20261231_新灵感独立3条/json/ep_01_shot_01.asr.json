@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_01_同一晚两种耗法\\04_切片视频\\shot_01.mp4",
+  "clip_sha": "e853202339b555f6a7aa5d4952469ade755568afbc964588752e07ae862ab786",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.0,
+      "text": "同一碗别干耗,摊着耗完还是泡开。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "同一晚，别干耗。",
+    "瘫着耗完还是泡开。"
+  ],
+  "matches": [
+    {
+      "line": "同一晚，别干耗。",
+      "matched": true,
+      "similarity": 0.833,
+      "segment": 0,
+      "start": 0.0,
+      "end": 2.143
+    },
+    {
+      "line": "瘫着耗完还是泡开。",
+      "matched": true,
+      "similarity": 0.875,
+      "segment": 0,
+      "start": 2.5,
+      "end": 5.0
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 5.167
+}

@@ -1,0 +1,44 @@
+[run-project] shots.json 校验通过（0 条提示）
+[run-project] shot_01 第 1 次生成，seed 20263301
+[run] 已提交 prompt_id=43d75ca1-ab26-4fda-ad02-14ad9aec449e
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_03_肩峰抬到一半僵住\04_切片视频\shot_01_00036_.mp4 (1177355 bytes)
+[run-project]   0.00–6.25  肩膀抬到一半卡住了,先就左边还是右边。
+[run-project] shot_02 第 1 次生成，seed 20263302
+[run] 已提交 prompt_id=ed7afd1a-fd23-4e1c-bf24-b77d20634ea1
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_03_肩峰抬到一半僵住\04_切片视频\shot_02_00038_.mp4 (2665486 bytes)
+[run-project]   0.14–7.14  先去预迟把身体泡开, 将住的地方会先松一点。
+[run-project] shot_03 第 1 次生成，seed 20263303
+[run] 已提交 prompt_id=28aaa37e-cc0f-4a3a-8b2c-eafcfccd72ed
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_03_肩峰抬到一半僵住\04_切片视频\shot_03_00059_.mp4 (4802268 bytes)
+[run-project] shot_04 第 1 次生成，seed 20263304
+[run] 已提交 prompt_id=b66cc1a8-f92d-4484-8a33-9be522cb212d
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_03_肩峰抬到一半僵住\04_切片视频\shot_04_00019_.mp4 (843363 bytes)
+[run-project]   0.00–6.00  再进互利房对这算出座，手法过程我能看清楚。
+[run-project] shot_04 不通过：缺句或含混：「再进护理房对着酸处做。」没有对上听写结果
+[run-project] shot_04 缺句/含混 → 换 seed 重出
+[run-project] shot_04 第 2 次生成，seed 20263305
+[run] 已提交 prompt_id=6adfc827-047f-47f0-9391-afa556a00d9e
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_03_肩峰抬到一半僵住\04_切片视频\shot_04_00020_.mp4 (794863 bytes)
+[run-project]   0.00–6.40  在进护理房对着酸醋做,手法过程我能看清楚。
+[run-project] shot_05 第 1 次生成，seed 20263305
+[run] 已提交 prompt_id=61fcd04d-b238-4c8e-8452-45ce44be1251
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_03_肩峰抬到一半僵住\04_切片视频\shot_05_00012_.mp4 (992801 bytes)
+[run-project]   0.00–6.60  就的是今晚这身紧繃,做完手臂能抬过肩。
+[speedup] shot_01.mp4 -> fast_01.mp4  factor=1.196964  1472983 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_03_肩峰抬到一半僵住\04_切片视频\fast\fast_01.mp4
+[speedup] shot_02.mp4 -> fast_02.mp4  factor=1.196964  3088804 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_03_肩峰抬到一半僵住\04_切片视频\fast\fast_02.mp4
+[speedup] shot_03.mp4 -> fast_03.mp4  factor=1.196964  5412518 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_03_肩峰抬到一半僵住\04_切片视频\fast\fast_03.mp4
+[speedup] shot_04.mp4 -> fast_04.mp4  factor=1.196964  1051034 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_03_肩峰抬到一半僵住\04_切片视频\fast\fast_04.mp4
+[speedup] shot_05.mp4 -> fast_05.mp4  factor=1.196964  1256658 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_03_肩峰抬到一半僵住\04_切片视频\fast\fast_05.mp4
+[run-project] 本次所选镜头原速和变速听写通过。剪辑前请逐镜复核画面并试听。
+记录复核结果（填 pass 或 fail）  python pipeline/aiv.py review-shot "E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_03_肩峰抬到一半僵住" 镜号 结果 --note "复核依据"

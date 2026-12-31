@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_05",
+  "generation_key": "1dbd2eb0fc87d594a0daf24fc4e9c0656351a5c46ca981789b199c9162c3d2ba",
+  "clip_sha": "6c4487786c52fe2aa652bea7ce227b35eccd5d68ecc82f80f9ff1609c96d2d42",
+  "fast_sha": "73b73730f9b5bae5c7ce70221b2ef39822004950d0c59063b6b696c91e40ae7b",
+  "factor": 1.3552,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "blue mosaic pool clean push-in empty environment shot, no text",
+  "at": "2026-12-30T18:37:37"
+}

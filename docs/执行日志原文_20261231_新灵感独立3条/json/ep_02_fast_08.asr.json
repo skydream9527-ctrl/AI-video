@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_02_工牌还在外套先飞\\04_切片视频\\fast\\fast_08.mp4",
+  "clip_sha": "508bcd12f539638ad7aba3d9c2a0dc8f61b5594b13915d84d2234f979bd7dca1",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.11,
+      "end": 4.11,
+      "text": "想试就点左下角团购,下班顺路就能去。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "想试就点左下角团购。",
+    "下班顺路就能去。"
+  ],
+  "matches": [
+    {
+      "line": "想试就点左下角团购。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.11,
+      "end": 2.36
+    },
+    {
+      "line": "下班顺路就能去。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 2.36,
+      "end": 4.11
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 3.792
+}

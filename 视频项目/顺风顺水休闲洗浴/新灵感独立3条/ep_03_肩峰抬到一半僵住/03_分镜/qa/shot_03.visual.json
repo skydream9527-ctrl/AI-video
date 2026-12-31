@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_03",
+  "generation_key": "975795a5b7b6f39e24e80f069ea0f893584d94ca3d1c32cee1a758300dc4fd42",
+  "clip_sha": "dc52a4bf1e7e9b669bf18a7d271645ac32596aa697cec12618c352ceda4a0e0f",
+  "fast_sha": "69ebde9bf050bb6e4a131735b46b9a1e2935a555c68815b9eadcbb9f9b7c4184",
+  "factor": 1.196964,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "pool clean environment pan-up to lights, no text",
+  "at": "2026-12-30T18:46:34"
+}

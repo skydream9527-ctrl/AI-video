@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_05",
+  "generation_key": "39cad7a0713587870a7a613aec32ce3c09c0a995179ee061f5884da4ca33f1a1",
+  "clip_sha": "3509163472c5515099197ebb25d3a3bbd351060c2b811d345a38cdb59001e6f5",
+  "fast_sha": "71f0d859a818032fa94434f68a6219da748c360e1072759fe6af943fc0ba9b5f",
+  "factor": 1.196964,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "Lao Zhou raises arm straight overhead matching line arm can lift over shoulder, 1 person, no text",
+  "at": "2026-12-30T18:46:34"
+}

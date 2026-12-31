@@ -1,0 +1,37 @@
+{
+  "renderer": "ffmpeg",
+  "report": "06_剪映工程/render/final_verify.json",
+  "export": null,
+  "duration": {
+    "stage": "导出",
+    "target_sec": 32,
+    "actual_sec": 31.833,
+    "delta_sec": -0.167,
+    "range_sec": null,
+    "strict": false,
+    "tolerance_sec": null,
+    "note": "",
+    "message": "导出片长 31.833 秒，企划 32 秒，偏差 -0.167 秒。请复核镜头数量、节奏档位及尾卡时长",
+    "status": "warning"
+  },
+  "video_sha": "6fe467060fb2d281029b2a979229662662fc1d46de1a15fc5c2f4ef07fdc0661",
+  "inputs": "f2cfe4be91b4f6bb9ca2c51617b76ab25df2226cebd7867d96a0943b66b3b3f5",
+  "check": "ce5cc51d00179b20c08705bb2264c86d7eb8de144869f9ba1e1850e7c461eba4",
+  "warnings": [
+    {
+      "item": "cut@3.79s",
+      "verdict": "WARN",
+      "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 118.4, 'min_near_cut': 114.5, 'ydif_peak': 3.2, 'elevated_frames': 6}"
+    },
+    {
+      "item": "cut@7.58s",
+      "verdict": "WARN",
+      "detail": "UNSURE 前后画面太像，无法自动判定，请人工看 {'baseline_luma': 117.9, 'min_near_cut': 115.3, 'ydif_peak': 9.7, 'elevated_frames': 7}"
+    },
+    {
+      "item": "企划时长",
+      "verdict": "WARN",
+      "detail": "导出片长 31.833 秒，企划 32 秒，偏差 -0.167 秒。请复核镜头数量、节奏档位及尾卡时长"
+    }
+  ]
+}

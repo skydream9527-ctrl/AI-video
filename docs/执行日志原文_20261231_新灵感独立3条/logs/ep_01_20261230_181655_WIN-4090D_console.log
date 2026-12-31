@@ -1,0 +1,63 @@
+[run-project] 提示: [R-H3-02] shot_01: 第 1 与第 2 句锚点只隔 0.90s（建议 ≥1.4s，实测更不易多出人声）
+[run-project] 提示: [R-H3-02] shot_03: 第 1 与第 2 句锚点只隔 0.90s（建议 ≥1.4s，实测更不易多出人声）
+[run-project] 提示: [R-H3-02] shot_04: 第 1 与第 2 句锚点只隔 0.90s（建议 ≥1.4s，实测更不易多出人声）
+[run-project] 提示: [R-H3-02] shot_06: 第 1 与第 2 句锚点只隔 0.90s（建议 ≥1.4s，实测更不易多出人声）
+[run-project] 提示: [R-H3-02] shot_07: 第 1 与第 2 句锚点只隔 0.90s（建议 ≥1.4s，实测更不易多出人声）
+[run-project] 提示: [R-H3-02] shot_08: 第 1 与第 2 句锚点只隔 0.90s（建议 ≥1.4s，实测更不易多出人声）
+[run-project] shots.json 校验通过（6 条提示）
+[run-project] shot_01 第 1 次生成，seed 20263101
+[run] 已提交 prompt_id=313c03dc-0d06-4173-8e18-b3578153134b
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_01_同一晚两种耗法\04_切片视频\shot_01_00034_.mp4 (1283863 bytes)
+[run-project]   0.00–5.00  同一碗别干耗,摊着耗完还是泡开。
+[run-project] shot_02 第 1 次生成，seed 20263102
+[run] 已提交 prompt_id=5d39a837-ab4d-4fe4-9ff3-49e2c0eb1eca
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_01_同一晚两种耗法\04_切片视频\shot_02_00036_.mp4 (3391671 bytes)
+[run-project] shot_03 第 1 次生成，seed 20263103
+[run] 已提交 prompt_id=8c3f5e17-70ee-48e6-a141-63b8df060e9a
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_01_同一晚两种耗法\04_切片视频\shot_03_00057_.mp4 (2191341 bytes)
+[run-project]   0.66–5.66  先把池子算进去 预资里就含泡澡。
+[run-project] shot_04 第 1 次生成，seed 20263104
+[run] 已提交 prompt_id=933ad0e8-acfd-45d0-a38b-69db6ce5384f
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_01_同一晚两种耗法\04_切片视频\shot_04_00017_.mp4 (631842 bytes)
+[run-project]   0.27–5.27  汉征这项也能配上﹐别把整碗耗在干坐﹐
+[run-project] shot_05 第 1 次生成，seed 20263105
+[run] 已提交 prompt_id=71b97ef0-21f8-4521-bf28-bdb06d381023
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_01_同一晚两种耗法\04_切片视频\shot_05_00010_.mp4 (890661 bytes)
+[run-project] shot_06 第 1 次生成，seed 20263106
+[run] 已提交 prompt_id=37d24e29-b552-4357-8ecf-fb95e9bf962b
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_01_同一晚两种耗法\04_切片视频\shot_06_00006_.mp4 (581726 bytes)
+[run-project]   0.43–5.43  70分钟 云输异境 随时退 过期不怕
+[run-project] shot_07 第 1 次生成，seed 20263107
+[run] 已提交 prompt_id=949592b7-5c1e-4530-870d-a0dc5ed40761
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_01_同一晚两种耗法\04_切片视频\shot_07_00007_.mp4 (921376 bytes)
+[run-project]   0.14–5.14  泡澡汉蒸加70分钟 今晚到底值不值?
+[run-project] shot_08 第 1 次生成，seed 20263108
+[run] 已提交 prompt_id=4a37386e-bbb3-4ce7-9bbc-0e697e147ede
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_01_同一晚两种耗法\04_切片视频\shot_08_00002_.mp4 (717064 bytes)
+[run-project]   0.24–5.24  想试就点左下角团购,先囤着下班再决定。
+[speedup] shot_01.mp4 -> fast_01.mp4  factor=1.3552  1406859 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_01_同一晚两种耗法\04_切片视频\fast\fast_01.mp4
+[speedup] shot_02.mp4 -> fast_02.mp4  factor=1.3552  3494840 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_01_同一晚两种耗法\04_切片视频\fast\fast_02.mp4
+[speedup] shot_03.mp4 -> fast_03.mp4  factor=1.3552  2361752 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_01_同一晚两种耗法\04_切片视频\fast\fast_03.mp4
+[speedup] shot_04.mp4 -> fast_04.mp4  factor=1.3552  773535 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_01_同一晚两种耗法\04_切片视频\fast\fast_04.mp4
+[speedup] shot_05.mp4 -> fast_05.mp4  factor=1.3552  1101430 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_01_同一晚两种耗法\04_切片视频\fast\fast_05.mp4
+[speedup] shot_06.mp4 -> fast_06.mp4  factor=1.3552  715836 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_01_同一晚两种耗法\04_切片视频\fast\fast_06.mp4
+[speedup] shot_07.mp4 -> fast_07.mp4  factor=1.3552  1069362 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_01_同一晚两种耗法\04_切片视频\fast\fast_07.mp4
+[speedup] shot_08.mp4 -> fast_08.mp4  factor=1.3552  849472 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_01_同一晚两种耗法\04_切片视频\fast\fast_08.mp4
+[run-project] 本次所选镜头原速和变速听写通过。剪辑前请逐镜复核画面并试听。
+记录复核结果（填 pass 或 fail）  python pipeline/aiv.py review-shot "E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_01_同一晚两种耗法" 镜号 结果 --note "复核依据"

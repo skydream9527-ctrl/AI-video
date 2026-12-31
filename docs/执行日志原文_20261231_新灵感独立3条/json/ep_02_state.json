@@ -1,0 +1,239 @@
+{
+  "schema": "ai-video-state/v1",
+  "episode_id": "ep_02_工牌还在外套先飞",
+  "shots": {
+    "shot_01": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20263201,
+            "input_sha": "1f809be12737adad627ea5b99752dadf3dddb68f98b12a5be6ae86a302afc85a",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261230_182708_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-30T18:28:25",
+            "generation_key": "7416da54bb828e9488ed6d526bd491127b28a2535fc0ae94ceee1da71a162d32"
+          }
+        ],
+        "generation_key": "7416da54bb828e9488ed6d526bd491127b28a2535fc0ae94ceee1da71a162d32",
+        "selected_seed": 20263201,
+        "clip_sha": "e252619815340975be60b4c7bcf19bbdb31d40b103a5565ce98766ba8684debe"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.3552,
+        "src_sha": "e252619815340975be60b4c7bcf19bbdb31d40b103a5565ce98766ba8684debe",
+        "dst": "fast_01.mp4",
+        "asr": "pass",
+        "dst_sha": "2985468df8484319d0ba4640d0693728351d0fde06da739498e16248a5ce2e58",
+        "at": "2026-12-30T18:36:57"
+      }
+    },
+    "shot_02": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20263202,
+            "input_sha": "2a919eb79b9bb94ab7eaa73fc5360e3f75472ade206e867cc4d9b6c12ee319ed",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261230_182708_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-30T18:29:36",
+            "generation_key": "9cc89c8f606d6422f8fd70e310a5b25e5e817a3c4837ffe1aa54e3978adde9fc"
+          }
+        ],
+        "generation_key": "9cc89c8f606d6422f8fd70e310a5b25e5e817a3c4837ffe1aa54e3978adde9fc",
+        "selected_seed": 20263202,
+        "clip_sha": "b6874f2ee69d1361b574e5444e19466e085efc111dee4e1e08e795d23c0ffee9"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.3552,
+        "src_sha": "b6874f2ee69d1361b574e5444e19466e085efc111dee4e1e08e795d23c0ffee9",
+        "dst": "fast_02.mp4",
+        "asr": "pass",
+        "dst_sha": "73a4b23fefa7a2c6eb89311fd8e3b8202f5b7fe60fb86672efe522c6709207b1",
+        "at": "2026-12-30T18:36:58"
+      }
+    },
+    "shot_03": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20263203,
+            "input_sha": "2aa3212034feaa9697151cd2428c12d996ccf491ef0fbe6b124e6b6041ec504d",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261230_182708_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-30T18:30:50",
+            "generation_key": "e15f96003290a7ebfb029c884e891697b13e89de32f81f714afd82609c77acff"
+          }
+        ],
+        "generation_key": "e15f96003290a7ebfb029c884e891697b13e89de32f81f714afd82609c77acff",
+        "selected_seed": 20263203,
+        "clip_sha": "1ce15654ebb5567e31189e9895f53ef37eb55131bcfa0fd7d7f7c13446c20ef2"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.3552,
+        "src_sha": "1ce15654ebb5567e31189e9895f53ef37eb55131bcfa0fd7d7f7c13446c20ef2",
+        "dst": "fast_03.mp4",
+        "asr": "pass",
+        "dst_sha": "9cc8f24085453d2ba87c9130a6de4a4f81788465bb64437e3eeeb1c31dce1b15",
+        "at": "2026-12-30T18:37:03"
+      }
+    },
+    "shot_04": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20263204,
+            "input_sha": "da77b11f19b2c38056ebcd7bb39327f27d13bbc6da4762c8d8f5fbe1de94051f",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261230_182708_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-30T18:32:03",
+            "generation_key": "cfc042f6a216be247713306821ea4bb812116753fdb4ba8f31791a85fab5febb"
+          }
+        ],
+        "generation_key": "cfc042f6a216be247713306821ea4bb812116753fdb4ba8f31791a85fab5febb",
+        "selected_seed": 20263204,
+        "clip_sha": "26200c17da855afc6366663f4dd136c6110fc8326bf31bf6a819398078ec0a78"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.3552,
+        "src_sha": "26200c17da855afc6366663f4dd136c6110fc8326bf31bf6a819398078ec0a78",
+        "dst": "fast_04.mp4",
+        "asr": "pass",
+        "dst_sha": "45005c145b18cfa9469406d3e806c0a78075da1b58af11437d755131fb460f8a",
+        "at": "2026-12-30T18:37:06"
+      }
+    },
+    "shot_05": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20263205,
+            "input_sha": "c2b8bf056df15594f78a8323d1b6175c502e9a93483b212055684489c1ec9778",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261230_182708_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-30T18:33:14",
+            "generation_key": "1dbd2eb0fc87d594a0daf24fc4e9c0656351a5c46ca981789b199c9162c3d2ba"
+          }
+        ],
+        "generation_key": "1dbd2eb0fc87d594a0daf24fc4e9c0656351a5c46ca981789b199c9162c3d2ba",
+        "selected_seed": 20263205,
+        "clip_sha": "6c4487786c52fe2aa652bea7ce227b35eccd5d68ecc82f80f9ff1609c96d2d42"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.3552,
+        "src_sha": "6c4487786c52fe2aa652bea7ce227b35eccd5d68ecc82f80f9ff1609c96d2d42",
+        "dst": "fast_05.mp4",
+        "asr": "pass",
+        "dst_sha": "73b73730f9b5bae5c7ce70221b2ef39822004950d0c59063b6b696c91e40ae7b",
+        "at": "2026-12-30T18:37:08"
+      }
+    },
+    "shot_06": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20263206,
+            "input_sha": "3ae5a3ce471a4ffcdff59cbfa592ae77e4011ce077b4caf1e2bc76aeddf888da",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261230_182708_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-30T18:34:27",
+            "generation_key": "cb06c29a21532230356f5753694dae13b8d9a34b52af95f0d332af766a22915a"
+          }
+        ],
+        "generation_key": "cb06c29a21532230356f5753694dae13b8d9a34b52af95f0d332af766a22915a",
+        "selected_seed": 20263206,
+        "clip_sha": "6bf9583b0e901d3be7908048f21a84199298f644a48ec0b426e6b294eeeb00d2"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.3552,
+        "src_sha": "6bf9583b0e901d3be7908048f21a84199298f644a48ec0b426e6b294eeeb00d2",
+        "dst": "fast_06.mp4",
+        "asr": "pass",
+        "dst_sha": "778382e58ff9c6c51af00530a11a7464fd7c76d8bfaa0dbf0490aee1ddf06498",
+        "at": "2026-12-30T18:37:11"
+      }
+    },
+    "shot_07": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20263207,
+            "input_sha": "4504619ad9f94097ec4ce32b13f18bf65ce75c929b5928955b88ec7ebf031e5d",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261230_182708_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-30T18:35:40",
+            "generation_key": "96446dadcbabe5ed6bfa654521c2b22d96aa4c9a48f1d271db3b1a686fc3ccf4"
+          }
+        ],
+        "generation_key": "96446dadcbabe5ed6bfa654521c2b22d96aa4c9a48f1d271db3b1a686fc3ccf4",
+        "selected_seed": 20263207,
+        "clip_sha": "3935bf91b32146021bba1f15e4ce55a74403f426e49ad792ebd9ed1df8e2b1d3"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.3552,
+        "src_sha": "3935bf91b32146021bba1f15e4ce55a74403f426e49ad792ebd9ed1df8e2b1d3",
+        "dst": "fast_07.mp4",
+        "asr": "pass",
+        "dst_sha": "b175a52c1ff27d4e4bd15be7007aabf3cf14245e8247a22484d18f874c1b2a35",
+        "at": "2026-12-30T18:37:15"
+      }
+    },
+    "shot_08": {
+      "h3": {
+        "status": "passed",
+        "attempts": [
+          {
+            "seed": 20263208,
+            "input_sha": "195ab47a8ceeaf9606e9e643d6eda4864926fdefa4636f5d62d4a2a26dd63e02",
+            "verdict": "pass",
+            "reasons": [],
+            "run": "20261230_182708_WIN-4090D",
+            "boost": false,
+            "at": "2026-12-30T18:36:53",
+            "generation_key": "1469e0bcfb1332a2a98859d5dbe031aec7b1a807f1c7308d0a074c9a45e01bca"
+          }
+        ],
+        "generation_key": "1469e0bcfb1332a2a98859d5dbe031aec7b1a807f1c7308d0a074c9a45e01bca",
+        "selected_seed": 20263208,
+        "clip_sha": "8720590b4817b8ab3113dcb2c2b80d0b892d3c7484fbc3749562744ae64f86dd"
+      },
+      "speed": {
+        "status": "done",
+        "factor": 1.3552,
+        "src_sha": "8720590b4817b8ab3113dcb2c2b80d0b892d3c7484fbc3749562744ae64f86dd",
+        "dst": "fast_08.mp4",
+        "asr": "pass",
+        "dst_sha": "508bcd12f539638ad7aba3d9c2a0dc8f61b5594b13915d84d2234f979bd7dca1",
+        "at": "2026-12-30T18:37:18"
+      }
+    }
+  },
+  "updated_at": "2026-12-30T18:37:18"
+}

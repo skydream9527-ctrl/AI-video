@@ -1,0 +1,146 @@
+{
+  "round": "final",
+  "video": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_02_工牌还在外套先飞\\06_剪映工程\\render\\final.mp4",
+  "video_sha": "7a3535a495f610ad92969fcd51b15075a5aeee1041a0aba9efd865ff16f31dbb",
+  "baseline": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_02_工牌还在外套先飞\\06_剪映工程\\render\\clean.mp4",
+  "verdict": "PASS",
+  "info": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24.0,
+    "has_audio": true,
+    "duration": 31.833
+  },
+  "results": [
+    {
+      "item": "spec",
+      "verdict": "OK",
+      "detail": "720x1280 24.0fps 音轨=有"
+    },
+    {
+      "item": "duration",
+      "verdict": "OK",
+      "detail": "实测 31.83s，计划 31.84s（差 -0.00s）"
+    },
+    {
+      "item": "cut@3.79s",
+      "verdict": "OK",
+      "detail": "OK  {'baseline_luma': 124.5, 'min_near_cut': 101.4, 'ydif_peak': 15.6, 'elevated_frames': 3}"
+    },
+    {
+      "item": "cut@7.58s",
+      "verdict": "OK",
+      "detail": "OK  {'baseline_luma': 113.3, 'min_near_cut': 102.2, 'ydif_peak': 16.5, 'elevated_frames': 3}"
+    },
+    {
+      "item": "cut@11.38s",
+      "verdict": "OK",
+      "detail": "OK  {'baseline_luma': 114.5, 'min_near_cut': 101.2, 'ydif_peak': 15.7, 'elevated_frames': 3}"
+    },
+    {
+      "item": "cut@15.17s",
+      "verdict": "OK",
+      "detail": "OK  {'baseline_luma': 131.5, 'min_near_cut': 118.7, 'ydif_peak': 13.7, 'elevated_frames': 3}"
+    },
+    {
+      "item": "cut@18.96s",
+      "verdict": "OK",
+      "detail": "OK  {'baseline_luma': 115.5, 'min_near_cut': 106.0, 'ydif_peak': 14.4, 'elevated_frames': 3}"
+    },
+    {
+      "item": "cut@22.75s",
+      "verdict": "OK",
+      "detail": "OK  {'baseline_luma': 106.8, 'min_near_cut': 102.0, 'ydif_peak': 16.7, 'elevated_frames': 3}"
+    },
+    {
+      "item": "cut@26.54s",
+      "verdict": "OK",
+      "detail": "OK  {'baseline_luma': 107.6, 'min_near_cut': 101.2, 'ydif_peak': 17.1, 'elevated_frames': 3}"
+    },
+    {
+      "item": "tail",
+      "verdict": "OK",
+      "detail": "OK {'median_luma': 91.2, 'min': 91.2, 'max': 91.2}"
+    },
+    {
+      "item": "企划时长",
+      "verdict": "WARN",
+      "detail": "导出片长 31.833 秒，企划 32 秒，偏差 -0.167 秒。请复核镜头数量、节奏档位及尾卡时长"
+    },
+    {
+      "item": "sub01@1.12s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=8857 行结构=[(1026, 1091, 65), (1118, 1177, 59)] 期望「工牌还在，／外套先飞。」 条带图 strip_01_t001.12.jpg"
+    },
+    {
+      "item": "sub02@2.89s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=10730 行结构=[(1026, 1091, 65), (1118, 1177, 59)] 期望「下班固定动／作今晚改。」 条带图 strip_02_t002.89.jpg"
+    },
+    {
+      "item": "sub03@8.56s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=9588 行结构=[(1024, 1090, 66), (1122, 1177, 55)] 期望「进门先把／肩颈泡开。」 条带图 strip_03_t008.56.jpg"
+    },
+    {
+      "item": "sub04@10.48s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=12333 行结构=[(1024, 1090, 66), (1118, 1177, 59)] 期望「别把僵劲直／接带回家。」 条带图 strip_04_t010.48.jpg"
+    },
+    {
+      "item": "sub05@12.38s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=11646 行结构=[(1024, 1090, 66), (1119, 1177, 58)] 期望「到店就能把／班味放下。」 条带图 strip_05_t012.38.jpg"
+    },
+    {
+      "item": "sub06@14.27s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=11097 行结构=[(1024, 1090, 66), (1120, 1177, 57)] 期望「下班就能去，／不用另排。」 条带图 strip_06_t014.27.jpg"
+    },
+    {
+      "item": "sub07@20.10s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=7408 行结构=[(1071, 1138, 67)] 期望「七十分钟先松开。」 条带图 strip_07_t020.10.jpg"
+    },
+    {
+      "item": "sub08@21.77s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=8957 行结构=[(1025, 1091, 66), (1122, 1177, 55)] 期望「少在回家／路上硬扛。」 条带图 strip_08_t021.77.jpg"
+    },
+    {
+      "item": "sub09@23.58s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=8514 行结构=[(1027, 1090, 63), (1119, 1177, 58)] 期望「习惯改完／人轻一截。」 条带图 strip_09_t023.58.jpg"
+    },
+    {
+      "item": "sub10@25.48s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=9715 行结构=[(1026, 1090, 64), (1118, 1177, 59)] 期望「随时退，／过期也不怕。」 条带图 strip_10_t025.48.jpg"
+    },
+    {
+      "item": "sub11@27.72s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=11251 行结构=[(1024, 1090, 66), (1121, 1177, 56)] 期望「想试就点左／下角团购。」 条带图 strip_11_t027.72.jpg"
+    },
+    {
+      "item": "sub12@29.64s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=9563 行结构=[(1071, 1138, 67)] 期望「下班顺路就能去。」 条带图 strip_12_t029.64.jpg"
+    },
+    {
+      "item": "tail_sub13@31.09s",
+      "verdict": "OK",
+      "detail": "OK 字色像素=6414 行结构=[(994, 1060, 66)] 期望「下班就能去」 条带图 strip_13_t031.09.jpg"
+    },
+    {
+      "item": "peak",
+      "verdict": "OK",
+      "detail": "峰值 -2.7dB（上限 -1.5dB）"
+    },
+    {
+      "item": "bgm",
+      "verdict": "OK",
+      "detail": "尾卡区间平均音量 -44.6dB，源音乐目标 -44.0±2.0dB；是否好听需人工听"
+    }
+  ]
+}

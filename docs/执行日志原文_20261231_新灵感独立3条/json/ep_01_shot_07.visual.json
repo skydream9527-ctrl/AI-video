@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_07",
+  "generation_key": "63a271adb6ceca0b6b37676e4c0b78073576e665da506bbd69e96708435a0e9c",
+  "clip_sha": "85d5dd96d2570817b089d0beac675729f1ac94969ffcda3cc34a710f0197b0a1",
+  "fast_sha": "8ffdf6bc9ff3228d89d3a58edb207c95666dc9aa3698fa960f28329d5f43275d",
+  "factor": 1.3552,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "lounge beds row background intact, Lao Zhou seated foreground speaking with natural gestures, no text",
+  "at": "2026-12-30T18:27:29"
+}

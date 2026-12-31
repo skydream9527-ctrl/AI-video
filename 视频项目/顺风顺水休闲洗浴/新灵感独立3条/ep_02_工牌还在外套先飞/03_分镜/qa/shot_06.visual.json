@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_06",
+  "generation_key": "cb06c29a21532230356f5753694dae13b8d9a34b52af95f0d332af766a22915a",
+  "clip_sha": "6bf9583b0e901d3be7908048f21a84199298f644a48ec0b426e6b294eeeb00d2",
+  "fast_sha": "778382e58ff9c6c51af00530a11a7464fd7c76d8bfaa0dbf0490aee1ddf06498",
+  "factor": 1.3552,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "fan-shell wall lamp room Lao Zhou seated beside bed speaking, 1 person, lamp and bed realistic, no text",
+  "at": "2026-12-30T18:37:37"
+}

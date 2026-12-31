@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_02",
+  "generation_key": "a46ebaba9a2f3672df8f018b80a3e772b8ca6cb6437b85f47330dc6b9648a400",
+  "clip_sha": "c3351917fc167c47fc1b1fc2f29f70081a991a79455314d8ad26e822d5623348",
+  "fast_sha": "a58de3f060bd15dadd6d71e5e88cb301f6a4e0144023061f8aea13f301568ad8",
+  "factor": 1.196964,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "Lao Zhou rises from pool edge and steps forward speaking naturally, 1 person, blue mosaic pool intact, no captions",
+  "at": "2026-12-30T18:46:34"
+}

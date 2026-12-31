@@ -1,0 +1,39 @@
+{
+  "round": "r02",
+  "title": "字号校准",
+  "mode": "followup",
+  "name": "顺风顺水休闲洗浴 · ep_03 肩峰抬到一半僵住",
+  "prompt_file": "r02_字号校准.md",
+  "attachments": [],
+  "export_title": "ep_03_肩峰抬到一半僵住_r02",
+  "expect": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "duration": 30.0,
+    "transitions": [
+      5.5,
+      11.0,
+      16.5,
+      22.0
+    ],
+    "tail": {
+      "start": 27.5,
+      "end": 30.0
+    },
+    "subtitles": [
+      {
+        "start": 8.59,
+        "end": 11.0,
+        "text": "僵住的地方／会先松一点。"
+      },
+      {
+        "start": 16.5,
+        "end": 19.46,
+        "text": "再进护理房／对着酸处做。"
+      }
+    ],
+    "tail_subtitle": null,
+    "bgm": false
+  }
+}

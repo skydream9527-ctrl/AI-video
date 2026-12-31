@@ -1,0 +1,303 @@
+{
+  "schema": "ai-video-timeline/v2",
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24
+  },
+  "duration": 31.836,
+  "assets": {
+    "fast_01.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_02_工牌还在外套先飞\\04_切片视频\\fast\\fast_01.mp4",
+      "sha256": "2985468df8484319d0ba4640d0693728351d0fde06da739498e16248a5ce2e58"
+    },
+    "fast_02.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_02_工牌还在外套先飞\\04_切片视频\\fast\\fast_02.mp4",
+      "sha256": "73a4b23fefa7a2c6eb89311fd8e3b8202f5b7fe60fb86672efe522c6709207b1"
+    },
+    "fast_03.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_02_工牌还在外套先飞\\04_切片视频\\fast\\fast_03.mp4",
+      "sha256": "9cc8f24085453d2ba87c9130a6de4a4f81788465bb64437e3eeeb1c31dce1b15"
+    },
+    "fast_04.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_02_工牌还在外套先飞\\04_切片视频\\fast\\fast_04.mp4",
+      "sha256": "45005c145b18cfa9469406d3e806c0a78075da1b58af11437d755131fb460f8a"
+    },
+    "fast_05.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_02_工牌还在外套先飞\\04_切片视频\\fast\\fast_05.mp4",
+      "sha256": "73b73730f9b5bae5c7ce70221b2ef39822004950d0c59063b6b696c91e40ae7b"
+    },
+    "fast_06.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_02_工牌还在外套先飞\\04_切片视频\\fast\\fast_06.mp4",
+      "sha256": "778382e58ff9c6c51af00530a11a7464fd7c76d8bfaa0dbf0490aee1ddf06498"
+    },
+    "fast_07.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_02_工牌还在外套先飞\\04_切片视频\\fast\\fast_07.mp4",
+      "sha256": "b175a52c1ff27d4e4bd15be7007aabf3cf14245e8247a22484d18f874c1b2a35"
+    },
+    "fast_08.mp4": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_02_工牌还在外套先飞\\04_切片视频\\fast\\fast_08.mp4",
+      "sha256": "508bcd12f539638ad7aba3d9c2a0dc8f61b5594b13915d84d2234f979bd7dca1"
+    },
+    "门头尾卡_720x1280.jpg": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\门头尾卡_720x1280.jpg",
+      "sha256": "45daa52dcea718c8c492b00d531630e9d5a3a957a41b4566928087fe45110d95"
+    },
+    "BGM_剪映素材库_轻柔纯音乐.mp3": {
+      "path": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\shared_assets\\BGM_剪映素材库_轻柔纯音乐.mp3",
+      "sha256": "beab77e2ddd8bec4d771167f2bfdb2167ca976be099f81c994f699c15a1882e8"
+    }
+  },
+  "video_tracks": [
+    {
+      "id": "shot_01",
+      "file": "fast_01.mp4",
+      "start": 0.0,
+      "end": 3.792,
+      "duration": 3.792,
+      "type": "video"
+    },
+    {
+      "id": "shot_02",
+      "file": "fast_02.mp4",
+      "start": 3.792,
+      "end": 7.584,
+      "duration": 3.792,
+      "type": "video"
+    },
+    {
+      "id": "shot_03",
+      "file": "fast_03.mp4",
+      "start": 7.584,
+      "end": 11.376,
+      "duration": 3.792,
+      "type": "video"
+    },
+    {
+      "id": "shot_04",
+      "file": "fast_04.mp4",
+      "start": 11.376,
+      "end": 15.168,
+      "duration": 3.792,
+      "type": "video"
+    },
+    {
+      "id": "shot_05",
+      "file": "fast_05.mp4",
+      "start": 15.168,
+      "end": 18.96,
+      "duration": 3.792,
+      "type": "video"
+    },
+    {
+      "id": "shot_06",
+      "file": "fast_06.mp4",
+      "start": 18.96,
+      "end": 22.752,
+      "duration": 3.792,
+      "type": "video"
+    },
+    {
+      "id": "shot_07",
+      "file": "fast_07.mp4",
+      "start": 22.752,
+      "end": 26.544,
+      "duration": 3.792,
+      "type": "video"
+    },
+    {
+      "id": "shot_08",
+      "file": "fast_08.mp4",
+      "start": 26.544,
+      "end": 30.336,
+      "duration": 3.792,
+      "type": "video"
+    },
+    {
+      "file": "门头尾卡_720x1280.jpg",
+      "start": 30.336,
+      "end": 31.836,
+      "dissolve": 0.3,
+      "subtitle": [
+        "下班就能去"
+      ],
+      "type": "still"
+    }
+  ],
+  "audio_tracks": [
+    {
+      "type": "original",
+      "gain_db": 3.5
+    },
+    {
+      "type": "music",
+      "start": 0,
+      "end": 31.836,
+      "volume_db": -20,
+      "fade_out": 0.4,
+      "file": "BGM_剪映素材库_轻柔纯音乐.mp3"
+    }
+  ],
+  "transitions": [
+    {
+      "time": 3.792,
+      "duration": 0.12
+    },
+    {
+      "time": 7.584,
+      "duration": 0.12
+    },
+    {
+      "time": 11.376,
+      "duration": 0.12
+    },
+    {
+      "time": 15.168,
+      "duration": 0.12
+    },
+    {
+      "time": 18.96,
+      "duration": 0.12
+    },
+    {
+      "time": 22.752,
+      "duration": 0.12
+    },
+    {
+      "time": 26.544,
+      "duration": 0.12
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "shot_01",
+      "start": 0.34,
+      "end": 1.9,
+      "lines": [
+        "工牌还在，",
+        "外套先飞。"
+      ]
+    },
+    {
+      "shot": "shot_01",
+      "start": 1.98,
+      "end": 3.792,
+      "lines": [
+        "下班固定动",
+        "作今晚改。"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 7.584,
+      "end": 9.536,
+      "lines": [
+        "进门先把",
+        "肩颈泡开。"
+      ]
+    },
+    {
+      "shot": "shot_03",
+      "start": 9.616,
+      "end": 11.336,
+      "lines": [
+        "别把僵劲直",
+        "接带回家。"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 11.416,
+      "end": 13.336,
+      "lines": [
+        "到店就能把",
+        "班味放下。"
+      ]
+    },
+    {
+      "shot": "shot_04",
+      "start": 13.416,
+      "end": 15.132,
+      "lines": [
+        "下班就能去，",
+        "不用另排。"
+      ]
+    },
+    {
+      "shot": "shot_06",
+      "start": 19.453,
+      "end": 20.747,
+      "lines": [
+        "七十分钟先松开。"
+      ]
+    },
+    {
+      "shot": "shot_06",
+      "start": 20.827,
+      "end": 22.712,
+      "lines": [
+        "少在回家",
+        "路上硬扛。"
+      ]
+    },
+    {
+      "shot": "shot_07",
+      "start": 22.792,
+      "end": 24.375,
+      "lines": [
+        "习惯改完",
+        "人轻一截。"
+      ]
+    },
+    {
+      "shot": "shot_07",
+      "start": 24.454,
+      "end": 26.504,
+      "lines": [
+        "随时退，",
+        "过期也不怕。"
+      ]
+    },
+    {
+      "shot": "shot_08",
+      "start": 26.584,
+      "end": 28.864,
+      "lines": [
+        "想试就点左",
+        "下角团购。"
+      ]
+    },
+    {
+      "shot": "shot_08",
+      "start": 28.944,
+      "end": 30.336,
+      "lines": [
+        "下班顺路就能去。"
+      ]
+    },
+    {
+      "lines": [
+        "下班就能去"
+      ],
+      "start": 30.336,
+      "end": 31.836,
+      "tail": true
+    }
+  ],
+  "style": {
+    "name": "promo",
+    "font": 19,
+    "gain": -20,
+    "transition": 0.12,
+    "tail": 1.5,
+    "music": "轻快明亮，95–110 BPM",
+    "rhythm": "快切，卖点层层递进，句间不空档",
+    "subtitle_center": 0.86,
+    "voice_gain_db": 3.5
+  },
+  "export": {
+    "container": "mp4",
+    "video": "h264",
+    "audio": "aac"
+  }
+}

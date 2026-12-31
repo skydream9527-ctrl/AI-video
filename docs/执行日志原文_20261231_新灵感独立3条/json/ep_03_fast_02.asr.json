@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_03_肩峰抬到一半僵住\\04_切片视频\\fast\\fast_02.mp4",
+  "clip_sha": "a58de3f060bd15dadd6d71e5e88cb301f6a4e0144023061f8aea13f301568ad8",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 6.05,
+      "text": "先去浴池把身体泡开, 将住的地方会先松一点。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "先去浴池把身体泡开。",
+    "僵住的地方会先松一点。"
+  ],
+  "matches": [
+    {
+      "line": "先去浴池把身体泡开。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 0.05,
+      "end": 2.892
+    },
+    {
+      "line": "僵住的地方会先松一点。",
+      "matched": true,
+      "similarity": 0.9,
+      "segment": 0,
+      "start": 3.208,
+      "end": 6.05
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 5.5
+}

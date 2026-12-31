@@ -1,0 +1,591 @@
+{
+  "schema": "ai-video-episode/v2",
+  "episode_id": "ep_02",
+  "title": "工牌还在，外套先飞",
+  "pilot": true,
+  "inspiration_id": "insp_47",
+  "idea_id": "cand_47",
+  "hook": "老周已经穿着浴袍站在更衣柜前，开口说工牌还在、下班固定动作今晚改了。",
+  "plot_summary": "全片锁定浅灰浴袍，不拍换装过程，也不让角色手持工牌。更衣过程交给更衣柜空镜。老周把回家先瘫改成下班先到店，先在蓝池干区把肩颈松开，再落到休息躺床和护理房。卖点收在下班就能去，不写营业时间。末镜落到团购入口。",
+  "motivation": "下班后不想把僵劲直接带回家",
+  "conflict": "习惯先回家瘫着，不确定下班后能不能直接到店",
+  "emotion": "惯性疲惫→改习惯→决定先看清规则",
+  "cta": "下班就能去。团购点左下角，规则先看清。",
+  "tail_subtitle": "下班就能去",
+  "cast_ids": [
+    "regular_guest"
+  ],
+  "primary_selling_point": "sp_14",
+  "secondary_selling_points": [
+    "sp_02",
+    "sp_01",
+    "sp_10",
+    "sp_11",
+    "sp_13"
+  ],
+  "narrative_template": "hook_first",
+  "pacing_preset": "comedy_fast",
+  "edit_style": "promo",
+  "planned_duration": 32,
+  "fit_duration": true,
+  "seed_base": 20263200,
+  "spec": {
+    "frames": 124,
+    "seconds": 5.1667,
+    "width": 544,
+    "height": 960,
+    "fps": 24,
+    "steps": 6
+  },
+  "style_override": "Live-action vertical 9:16 footage, realistic proportions, natural skin and fabric textures, restrained contrast and practical warm indoor lighting. Keep the original room geometry and materials. No signage, no lettering, no posters, no price lists, no text, no watermark.",
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "习惯改了",
+      "purpose": "前两秒保留习惯反差口播，人从第一镜就穿浴袍。",
+      "photo": "photo_08",
+      "point": "sp_14",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "scene": "A warm wood locker room with wooden locker doors along the wall, open cubbies of folded white towels and a wood-framed vanity.",
+      "shot_type": "medium shot",
+      "composition": "Medium shot. Lao Zhou stands in the foreground directly in front of the wooden lockers, waist-up and facing the camera with a relaxed smile, one hand resting near the locker handle. Warm wood lockers fill the background behind him, not hidden behind a counter.",
+      "action": "Medium shot. Lao Zhou stands in the foreground directly in front of the wooden lockers, waist-up and facing the camera with a relaxed smile, one hand resting near the locker handle. Warm wood lockers fill the background behind him, not hidden behind a counter.",
+      "gaze": "He turns from the locker to the lens",
+      "camera": "Slow push in",
+      "say": [
+        [
+          "regular_guest",
+          "工牌还在，外套先飞。",
+          "bright"
+        ],
+        [
+          "regular_guest",
+          "下班固定动作今晚改。",
+          "confident"
+        ]
+      ],
+      "h3_action": "Lao Zhou taps the locker edge. {1} He turns his face to the lens. {2} His chin lifts slightly.",
+      "ambience": "Soft locker-room room tone and a light wood knock",
+      "transition": "Cut to locker doors in depth",
+      "difficulty": "medium",
+      "cast_positions": {
+        "regular_guest": "foreground center, standing directly in front of the wooden lockers, waist-up medium shot, a middle-aged Chinese man around 45 with short black hair and a closed light grey cotton bathrobe"
+      },
+      "overrides": [
+        {
+          "field": "dialogue_timing",
+          "op": "set",
+          "value": [
+            {
+              "line": 1,
+              "start_s": 0.4,
+              "end_s": 1.85
+            },
+            {
+              "line": 2,
+              "start_s": 2.75,
+              "end_s": 4.25
+            }
+          ],
+          "reason": "124帧镜，2句锚点间隔0.9s（124帧）或1.5s（158帧），兼顾正常语速与防补念"
+        },
+        {
+          "field": "denoise",
+          "op": "set",
+          "value": 0.6,
+          "reason": "首帧二次修正：近景中景构图配合适度重绘"
+        },
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "bald head",
+            "shaved head",
+            "two men",
+            "second person",
+            "background person",
+            "standing in water",
+            "extra people",
+            "caption text",
+            "signage"
+          ],
+          "reason": "首帧二次修正：防多人、下水与光头漂移"
+        },
+        {
+          "field": "kf_extra_en",
+          "op": "append",
+          "value": "Foreground medium shot of one man standing right in front of the wood lockers, full head and torso visible, lockers directly behind him, no counter in front of him. Lao Zhou has short neat black hair and is about 45 years old.",
+          "reason": "首帧二次修正：前景人物与特征锁定"
+        }
+      ],
+      "ref_crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 0.52,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "shot_02",
+      "title": "更衣空镜",
+      "purpose": "换装过程只走更衣柜实拍，避开镜面和出口指示。",
+      "photo": "photo_08",
+      "point": "sp_08",
+      "mode": "photo_crop",
+      "cast": [],
+      "scene": "Light wood locker doors in a row, stacked white towels in open cubbies, and a pale blue ceiling above.",
+      "shot_type": "wide interior shot",
+      "composition": "Locker doors recede along the left wall above the wood floor",
+      "action": "Locker doors recede along the left wall above the wood floor",
+      "gaze": "Focus rests on the nearest locker handles",
+      "camera": "Slow lateral move",
+      "say": [],
+      "h3_action": "The lens slides along the locker doors. Towel stacks stay still in the open cubbies.",
+      "ambience": "Soft locker-room room tone",
+      "transition": "Cut to the pool deck",
+      "difficulty": "medium",
+      "ref_crop": {
+        "x": 0.0,
+        "y": 0.42,
+        "w": 1.0,
+        "h": 0.58
+      }
+    },
+    {
+      "id": "shot_03",
+      "title": "先泡开",
+      "purpose": "新习惯第一步落到已确认的入浴，人停在干区。",
+      "photo": "photo_02",
+      "point": "sp_02",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "scene": "Close view beside a blue mosaic pool: broad speckled grey granite pool rim in the lower foreground, rippling blue mosaic water behind it with warm ceiling reflections.",
+      "shot_type": "medium close-up",
+      "composition": "Medium close-up. Lao Zhou sits ON the wide grey granite pool rim in the foreground, leaning slightly forward with relaxed shoulders, chest-up and waist-up in the near half of the frame. Blue mosaic water fills the background behind him.",
+      "action": "Medium close-up. Lao Zhou sits ON the wide grey granite pool rim in the foreground, leaning slightly forward with relaxed shoulders, chest-up and waist-up in the near half of the frame. Blue mosaic water fills the background behind him.",
+      "gaze": "He looks from the water up to the lens",
+      "camera": "Slow push in",
+      "say": [
+        [
+          "regular_guest",
+          "进门先把肩颈泡开。",
+          "calm"
+        ],
+        [
+          "regular_guest",
+          "别把僵劲直接带回家。",
+          "steady"
+        ]
+      ],
+      "h3_action": "Lao Zhou sits down on the dry deck. {1} His shoulders drop. {2} He looks up to the lens.",
+      "ambience": "Soft water lap against the pool rim and low indoor room tone",
+      "transition": "Cut to cropped lounge daybeds",
+      "difficulty": "low",
+      "cast_positions": {
+        "regular_guest": "foreground left-center, seated on the wide granite pool rim, waist-up medium shot, a middle-aged Chinese man around 45 with short black hair and a closed light grey cotton bathrobe"
+      },
+      "overrides": [
+        {
+          "field": "dialogue_timing",
+          "op": "set",
+          "value": [
+            {
+              "line": 1,
+              "start_s": 0.4,
+              "end_s": 1.85
+            },
+            {
+              "line": 2,
+              "start_s": 2.75,
+              "end_s": 4.25
+            }
+          ],
+          "reason": "124帧镜，2句锚点间隔0.9s（124帧）或1.5s（158帧），兼顾正常语速与防补念"
+        },
+        {
+          "field": "denoise",
+          "op": "set",
+          "value": 0.55,
+          "reason": "首帧二次修正：近景中景构图配合适度重绘"
+        },
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "bald head",
+            "shaved head",
+            "two men",
+            "second person",
+            "background person",
+            "standing in water",
+            "extra people",
+            "caption text",
+            "signage"
+          ],
+          "reason": "首帧二次修正：防多人、下水与光头漂移"
+        },
+        {
+          "field": "kf_extra_en",
+          "op": "append",
+          "value": "One man seated in the near foreground on the stone rim, blue mosaic water directly behind him, waist-up framing, no one else in frame. Lao Zhou has short neat black hair and is about 45 years old.",
+          "reason": "首帧二次修正：前景人物与特征锁定"
+        }
+      ]
+    },
+    {
+      "id": "shot_04",
+      "title": "下班就能去",
+      "purpose": "把改习惯收成已确认的下班就能去，不写钟点。",
+      "photo": "photo_03",
+      "point": "sp_14",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "scene": "A dim rest lounge with rows of white daybeds, dark green pillows, folded grey towels and parallel dark wooden ceiling slats.",
+      "shot_type": "medium shot",
+      "composition": "Medium shot. Lao Zhou sits on the near edge of the front white daybed, one hand resting on a dark green pillow beside him, looking toward the camera. White daybeds and wooden ceiling slats frame the background.",
+      "action": "Medium shot. Lao Zhou sits on the near edge of the front white daybed, one hand resting on a dark green pillow beside him, looking toward the camera. White daybeds and wooden ceiling slats frame the background.",
+      "gaze": "He looks to the lens",
+      "camera": "Slow lateral move",
+      "say": [
+        [
+          "regular_guest",
+          "到店就能把班味放下。",
+          "warm"
+        ],
+        [
+          "regular_guest",
+          "下班就能去，不用另排。",
+          "clear"
+        ]
+      ],
+      "h3_action": "Lao Zhou sits onto the daybed. {1} His hand rests on the pillow. {2} He faces the lens.",
+      "ambience": "Soft cotton rustle over steady indoor room tone",
+      "transition": "Cut to pool-edge empty shot",
+      "difficulty": "medium",
+      "cast_positions": {
+        "regular_guest": "foreground left-center, seated on the near white daybed, waist-up medium shot, a middle-aged Chinese man around 45 with short black hair and a closed light grey cotton bathrobe"
+      },
+      "overrides": [
+        {
+          "field": "dialogue_timing",
+          "op": "set",
+          "value": [
+            {
+              "line": 1,
+              "start_s": 0.4,
+              "end_s": 1.85
+            },
+            {
+              "line": 2,
+              "start_s": 2.75,
+              "end_s": 4.25
+            }
+          ],
+          "reason": "124帧镜，2句锚点间隔0.9s（124帧）或1.5s（158帧），兼顾正常语速与防补念"
+        },
+        {
+          "field": "denoise",
+          "op": "set",
+          "value": 0.55,
+          "reason": "首帧二次修正：近景中景构图配合适度重绘"
+        },
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "bald head",
+            "shaved head",
+            "two men",
+            "second person",
+            "background person",
+            "standing in water",
+            "extra people",
+            "caption text",
+            "signage"
+          ],
+          "reason": "首帧二次修正：防多人、下水与光头漂移"
+        },
+        {
+          "field": "kf_extra_en",
+          "op": "append",
+          "value": "One single man seated in the near foreground on a white daybed, chest and head clearly visible above the mattress, no extra people. Lao Zhou has short neat black hair and is about 45 years old.",
+          "reason": "首帧二次修正：前景人物与特征锁定"
+        }
+      ],
+      "ref_crop": {
+        "x": 0.0,
+        "y": 0.12,
+        "w": 0.39,
+        "h": 0.88
+      }
+    },
+    {
+      "id": "shot_05",
+      "title": "池沿空镜",
+      "purpose": "用池沿实拍过渡，不重复汗蒸护理休息的同一条动线。",
+      "photo": "photo_02",
+      "point": "sp_04",
+      "mode": "photo_crop",
+      "cast": [],
+      "scene": "The speckled grey granite pool rim running beside blue mosaic water, with the dry stone deck in the foreground.",
+      "shot_type": "low-angle wide shot",
+      "composition": "The granite rim leads from the foreground deck toward the far pool wall",
+      "action": "The granite rim leads from the foreground deck toward the far pool wall",
+      "gaze": "Focus rests on the rim edge",
+      "camera": "Slow lateral move",
+      "say": [],
+      "h3_action": "The lens travels along the granite rim. Ceiling lights stay reflected on the still water.",
+      "ambience": "Soft water lap and quiet indoor room tone",
+      "transition": "Cut to the fan-lamp room",
+      "difficulty": "low"
+    },
+    {
+      "id": "shot_06",
+      "title": "回神",
+      "purpose": "护理房只作下班后收束，不展开手法疗效。",
+      "photo": "photo_07",
+      "point": "sp_14",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "scene": "A warm wood treatment room with one cream massage bed, a grey towel, a green pillow and one glowing fan-shaped wall lamp above dark landscape wallpaper.",
+      "shot_type": "medium close-up",
+      "composition": "Lao Zhou sits on the edge of the cream bed, bathrobe closed",
+      "action": "Lao Zhou sits on the edge of the cream bed, bathrobe closed",
+      "gaze": "He looks down at his hands then to the lens",
+      "camera": "Slow downward tilt",
+      "say": [
+        [
+          "regular_guest",
+          "七十分钟先松开。",
+          "warm"
+        ],
+        [
+          "regular_guest",
+          "少在回家路上硬扛。",
+          "steady"
+        ]
+      ],
+      "h3_action": "Lao Zhou sits on the bed edge. {1} He flexes his fingers once. {2} He looks up.",
+      "ambience": "Quiet room ambience with a soft rustle of cotton",
+      "transition": "Cut back to the lounge",
+      "difficulty": "medium",
+      "cast_positions": {
+        "regular_guest": "center, seated on the edge of the cream massage bed, a middle-aged Chinese man with short neat dark hair, a warm knowing smile and a closed light grey cotton bathrobe"
+      },
+      "overrides": [
+        {
+          "field": "dialogue_timing",
+          "op": "set",
+          "value": [
+            {
+              "line": 1,
+              "start_s": 0.4,
+              "end_s": 1.85
+            },
+            {
+              "line": 2,
+              "start_s": 2.75,
+              "end_s": 4.25
+            }
+          ],
+          "reason": "124帧镜，2句锚点间隔0.9s（124帧）或1.5s（158帧），兼顾正常语速与防补念"
+        },
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "extra people",
+            "duplicate figures",
+            "background staff",
+            "antennae",
+            "caption text",
+            "signage",
+            "watermark"
+          ],
+          "reason": "锁人数锚与零文字底线，避免多人和画内字幕"
+        }
+      ]
+    },
+    {
+      "id": "shot_07",
+      "title": "习惯改完",
+      "purpose": "回扣改习惯后的体感，并提醒先看清规则。",
+      "photo": "photo_03",
+      "point": "sp_14",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "scene": "A dim rest lounge with rows of white daybeds, dark green pillows, folded grey towels and parallel dark wooden ceiling slats.",
+      "shot_type": "medium shot",
+      "composition": "Medium shot. Lao Zhou sits comfortably on the edge of the nearest white daybed in the foreground, leaning back slightly and turning his face to the camera. Neat rows of white beds and dark wood ceiling slats recede behind him.",
+      "action": "Medium shot. Lao Zhou sits comfortably on the edge of the nearest white daybed in the foreground, leaning back slightly and turning his face to the camera. Neat rows of white beds and dark wood ceiling slats recede behind him.",
+      "gaze": "He looks to the lens",
+      "camera": "Slow pull back",
+      "say": [
+        [
+          "regular_guest",
+          "习惯改完人轻一截。",
+          "relaxed"
+        ],
+        [
+          "regular_guest",
+          "随时退，过期也不怕。",
+          "steady"
+        ]
+      ],
+      "h3_action": "Lao Zhou leans back. {1} He rolls one shoulder. {2} His face turns serious toward the lens.",
+      "ambience": "Soft cotton rustle over steady indoor room tone",
+      "transition": "Cut to the closing close-up",
+      "difficulty": "medium",
+      "cast_positions": {
+        "regular_guest": "foreground center, seated on the nearest white daybed facing the camera, waist-up medium shot, a middle-aged Chinese man around 45 with short black hair and a closed light grey cotton bathrobe"
+      },
+      "overrides": [
+        {
+          "field": "dialogue_timing",
+          "op": "set",
+          "value": [
+            {
+              "line": 1,
+              "start_s": 0.4,
+              "end_s": 1.85
+            },
+            {
+              "line": 2,
+              "start_s": 2.75,
+              "end_s": 4.25
+            }
+          ],
+          "reason": "124帧镜，2句锚点间隔0.9s（124帧）或1.5s（158帧），兼顾正常语速与防补念"
+        },
+        {
+          "field": "denoise",
+          "op": "set",
+          "value": 0.55,
+          "reason": "首帧二次修正：近景中景构图配合适度重绘"
+        },
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "bald head",
+            "shaved head",
+            "two men",
+            "second person",
+            "background person",
+            "standing in water",
+            "extra people",
+            "caption text",
+            "signage"
+          ],
+          "reason": "首帧二次修正：防多人、下水与光头漂移"
+        },
+        {
+          "field": "kf_extra_en",
+          "op": "append",
+          "value": "One single man seated in the foreground on a white daybed, centered, natural size relative to the bed, no second person. Lao Zhou has short neat black hair and is about 45 years old.",
+          "reason": "首帧二次修正：前景人物与特征锁定"
+        }
+      ],
+      "ref_crop": {
+        "x": 0.0,
+        "y": 0.12,
+        "w": 0.39,
+        "h": 0.88
+      }
+    },
+    {
+      "id": "shot_08",
+      "title": "团购收口",
+      "purpose": "末镜落到团购，不写营业时间。",
+      "photo": "photo_07",
+      "point": "sp_13",
+      "mode": "comfy_i2i",
+      "cast": [
+        "regular_guest"
+      ],
+      "scene": "A warm wood treatment room with one cream massage bed, a sage green pillow and one glowing fan-shaped shell wall lamp on dark brown landscape wallpaper.",
+      "shot_type": "medium close-up",
+      "composition": "Medium close-up. Lao Zhou sits on the near edge of the cream massage bed facing the camera directly, nodding with a warm confident smile, head and chest centered in frame. The fan-shaped shell wall lamp glows behind his shoulder.",
+      "action": "Medium close-up. Lao Zhou sits on the near edge of the cream massage bed facing the camera directly, nodding with a warm confident smile, head and chest centered in frame. The fan-shaped shell wall lamp glows behind his shoulder.",
+      "gaze": "He looks straight into the lens",
+      "camera": "Slow push in",
+      "say": [
+        [
+          "regular_guest",
+          "想试就点左下角团购。",
+          "inviting"
+        ],
+        [
+          "regular_guest",
+          "下班顺路就能去。",
+          "decisive"
+        ]
+      ],
+      "h3_action": "Lao Zhou nods once. {1} He points toward the lower left. {2} His hand lowers.",
+      "ambience": "Quiet room ambience with a soft rustle of cotton",
+      "transition": "Dissolve to the real storefront card",
+      "difficulty": "low",
+      "cast_positions": {
+        "regular_guest": "foreground center, seated on the near edge of the cream bed facing the camera, a middle-aged Chinese man around 45 with short black hair and a closed light grey cotton bathrobe"
+      },
+      "overrides": [
+        {
+          "field": "dialogue_timing",
+          "op": "set",
+          "value": [
+            {
+              "line": 1,
+              "start_s": 0.4,
+              "end_s": 1.85
+            },
+            {
+              "line": 2,
+              "start_s": 2.75,
+              "end_s": 4.25
+            }
+          ],
+          "reason": "124帧镜，2句锚点间隔0.9s（124帧）或1.5s（158帧），兼顾正常语速与防补念"
+        },
+        {
+          "field": "denoise",
+          "op": "set",
+          "value": 0.5,
+          "reason": "首帧二次修正：近景中景构图配合适度重绘"
+        },
+        {
+          "field": "negative_extra",
+          "op": "append",
+          "value": [
+            "bald head",
+            "shaved head",
+            "two men",
+            "second person",
+            "background person",
+            "standing in water",
+            "extra people",
+            "caption text",
+            "signage"
+          ],
+          "reason": "首帧二次修正：防多人、下水与光头漂移"
+        },
+        {
+          "field": "kf_extra_en",
+          "op": "append",
+          "value": "Foreground medium close-up of one smiling man centered in frame, keep the glowing fan-shaped wall lamp behind him, no ceiling pendant, no extra person. Lao Zhou has short neat black hair and is about 45 years old.",
+          "reason": "首帧二次修正：前景人物与特征锁定"
+        }
+      ]
+    }
+  ]
+}

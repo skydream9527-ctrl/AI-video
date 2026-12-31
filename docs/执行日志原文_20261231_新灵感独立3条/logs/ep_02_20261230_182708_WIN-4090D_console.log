@@ -1,0 +1,63 @@
+[run-project] 提示: [R-H3-02] shot_01: 第 1 与第 2 句锚点只隔 0.90s（建议 ≥1.4s，实测更不易多出人声）
+[run-project] 提示: [R-H3-02] shot_03: 第 1 与第 2 句锚点只隔 0.90s（建议 ≥1.4s，实测更不易多出人声）
+[run-project] 提示: [R-H3-02] shot_04: 第 1 与第 2 句锚点只隔 0.90s（建议 ≥1.4s，实测更不易多出人声）
+[run-project] 提示: [R-H3-02] shot_06: 第 1 与第 2 句锚点只隔 0.90s（建议 ≥1.4s，实测更不易多出人声）
+[run-project] 提示: [R-H3-02] shot_07: 第 1 与第 2 句锚点只隔 0.90s（建议 ≥1.4s，实测更不易多出人声）
+[run-project] 提示: [R-H3-02] shot_08: 第 1 与第 2 句锚点只隔 0.90s（建议 ≥1.4s，实测更不易多出人声）
+[run-project] shots.json 校验通过（6 条提示）
+[run-project] shot_01 第 1 次生成，seed 20263201
+[run] 已提交 prompt_id=c252e241-a2ea-4e2a-9af4-26716117f562
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_02_工牌还在外套先飞\04_切片视频\shot_01_00035_.mp4 (1885221 bytes)
+[run-project]   0.59–4.89  公拍还在 外套线飞 下班固定动作今晚改
+[run-project] shot_02 第 1 次生成，seed 20263202
+[run] 已提交 prompt_id=9ff870ae-6877-4738-950f-11badf614f6f
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_02_工牌还在外套先飞\04_切片视频\shot_02_00037_.mp4 (1236869 bytes)
+[run-project] shot_03 第 1 次生成，seed 20263203
+[run] 已提交 prompt_id=f4964e0c-9696-42c1-a16a-0b85d4c61514
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_02_工牌还在外套先飞\04_切片视频\shot_03_00058_.mp4 (1388849 bytes)
+[run-project]   0.27–5.27  进门先把监警抛开,别把将近直接带回家。
+[run-project] shot_04 第 1 次生成，seed 20263204
+[run] 已提交 prompt_id=a695c69e-e5a5-4471-b1ea-4287302c85e4
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_02_工牌还在外套先飞\04_切片视频\shot_04_00018_.mp4 (1321910 bytes)
+[run-project]   0.05–5.05  到店就能把班位放下,下班就能去,不用令牌。
+[run-project] shot_05 第 1 次生成，seed 20263205
+[run] 已提交 prompt_id=4bec4a47-7ebb-44b3-85df-630320e597df
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_02_工牌还在外套先飞\04_切片视频\shot_05_00011_.mp4 (3873322 bytes)
+[run-project] shot_06 第 1 次生成，seed 20263206
+[run] 已提交 prompt_id=2c69e773-0558-4054-9337-455212760fc9
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_02_工牌还在外套先飞\04_切片视频\shot_06_00007_.mp4 (555617 bytes)
+[run-project]   0.46–4.96  70分钟 先松开 少在回家路上硬扛
+[run-project] shot_07 第 1 次生成，seed 20263207
+[run] 已提交 prompt_id=b4871984-0a74-4b16-a54b-b3506ae4940a
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_02_工牌还在外套先飞\04_切片视频\shot_07_00008_.mp4 (516370 bytes)
+[run-project]   0.00–5.00  习惯改完 人轻易解 随时退 过期也不怕。
+[run-project] shot_08 第 1 次生成，seed 20263208
+[run] 已提交 prompt_id=abd6d8ea-d520-4f45-a1d0-0c79371bb0a6
+[run] 状态: success
+[run] 产物: E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_02_工牌还在外套先飞\04_切片视频\shot_08_00003_.mp4 (592022 bytes)
+[run-project]   0.27–5.27  想试就点左下角团购,下班顺路就能去。
+[speedup] shot_01.mp4 -> fast_01.mp4  factor=1.3552  2063317 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_02_工牌还在外套先飞\04_切片视频\fast\fast_01.mp4
+[speedup] shot_02.mp4 -> fast_02.mp4  factor=1.3552  1441030 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_02_工牌还在外套先飞\04_切片视频\fast\fast_02.mp4
+[speedup] shot_03.mp4 -> fast_03.mp4  factor=1.3552  1472005 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_02_工牌还在外套先飞\04_切片视频\fast\fast_03.mp4
+[speedup] shot_04.mp4 -> fast_04.mp4  factor=1.3552  1534948 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_02_工牌还在外套先飞\04_切片视频\fast\fast_04.mp4
+[speedup] shot_05.mp4 -> fast_05.mp4  factor=1.3552  3835063 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_02_工牌还在外套先飞\04_切片视频\fast\fast_05.mp4
+[speedup] shot_06.mp4 -> fast_06.mp4  factor=1.3552  682837 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_02_工牌还在外套先飞\04_切片视频\fast\fast_06.mp4
+[speedup] shot_07.mp4 -> fast_07.mp4  factor=1.3552  653833 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_02_工牌还在外套先飞\04_切片视频\fast\fast_07.mp4
+[speedup] shot_08.mp4 -> fast_08.mp4  factor=1.3552  734998 bytes
+[run-project] 已变速并听写 E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_02_工牌还在外套先飞\04_切片视频\fast\fast_08.mp4
+[run-project] 本次所选镜头原速和变速听写通过。剪辑前请逐镜复核画面并试听。
+记录复核结果（填 pass 或 fail）  python pipeline/aiv.py review-shot "E:\video\视频项目\顺风顺水休闲洗浴\新灵感独立3条\ep_02_工牌还在外套先飞" 镜号 结果 --note "复核依据"

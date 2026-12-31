@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_01",
+  "generation_key": "9d648129790fd3491d6036f22eb52e44e11ff5da20c31285d50d87c3dff5cfdd",
+  "clip_sha": "6c0296f5d3ef6ac04a564d96b204c100e3c8b05ac72f4e6f5486c85796717b28",
+  "fast_sha": "eecc9c6dc2deb67e33161cc032fe111dd0711e2eba1b0a802c10421358b8cff3",
+  "factor": 1.196964,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "Lao Zhou raises arm half-way and gestures shoulder stiffness, 1 person, treatment beds clean, no text",
+  "at": "2026-12-30T18:46:34"
+}

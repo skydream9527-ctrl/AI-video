@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_01_同一晚两种耗法\\04_切片视频\\shot_07.mp4",
+  "clip_sha": "85d5dd96d2570817b089d0beac675729f1ac94969ffcda3cc34a710f0197b0a1",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.14,
+      "end": 5.14,
+      "text": "泡澡汉蒸加70分钟 今晚到底值不值?"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "泡澡汗蒸加七十分钟。",
+    "今晚到底值不值。"
+  ],
+  "matches": [
+    {
+      "line": "泡澡汗蒸加七十分钟。",
+      "matched": true,
+      "similarity": 0.667,
+      "segment": 0,
+      "start": 0.14,
+      "end": 2.953
+    },
+    {
+      "line": "今晚到底值不值。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 2.953,
+      "end": 5.14
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 5.167
+}

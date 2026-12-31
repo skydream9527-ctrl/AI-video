@@ -1,0 +1,12 @@
+{
+  "schema": "ai-video-visual/v1",
+  "shot": "shot_06",
+  "generation_key": "54227ae75bdd1dd3e2ba0cee8bd37eb76faa8845848d8873050702e3118b89ad",
+  "clip_sha": "768b274667d79b3424418b08c65f833a52c76e6d6dbeb706845c56aee39a5184",
+  "fast_sha": "0878ae64ba46e65b8c8602116919f224716e68a3b6ed42617ac8442651cc3550",
+  "factor": 1.3552,
+  "subtitle_mask": null,
+  "verdict": "pass",
+  "note": "fan-shell lamp room intact with clear fan ribs, Lao Zhou seated on bed edge speaking, 1 person, no text",
+  "at": "2026-12-30T18:27:29"
+}

@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_02_工牌还在外套先飞\\04_切片视频\\fast\\fast_03.mp4",
+  "clip_sha": "9cc8f24085453d2ba87c9130a6de4a4f81788465bb64437e3eeeb1c31dce1b15",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.11,
+      "end": 4.11,
+      "text": "进门先把监警泡开,别把将近直接带回家。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "进门先把肩颈泡开。",
+    "别把僵劲直接带回家。"
+  ],
+  "matches": [
+    {
+      "line": "进门先把肩颈泡开。",
+      "matched": true,
+      "similarity": 0.75,
+      "segment": 0,
+      "start": 0.11,
+      "end": 1.992
+    },
+    {
+      "line": "别把僵劲直接带回家。",
+      "matched": true,
+      "similarity": 0.778,
+      "segment": 0,
+      "start": 1.992,
+      "end": 4.11
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 3.792
+}

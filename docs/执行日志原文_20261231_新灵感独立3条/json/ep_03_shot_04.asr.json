@@ -1,0 +1,42 @@
+{
+  "clip": "E:\\video\\视频项目\\顺风顺水休闲洗浴\\新灵感独立3条\\ep_03_肩峰抬到一半僵住\\04_切片视频\\shot_04.mp4",
+  "clip_sha": "e789fbf21c0b9f3e0e5f8f67598afc6e16a11610e03d0d7c25b736f2d263846a",
+  "model": "small",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 6.4,
+      "text": "在进护理房对着酸醋做,手法过程我能看清楚。"
+    }
+  ],
+  "no_dialogue": false,
+  "qa_version": 2,
+  "expected": [
+    "再进护理房对着酸处做。",
+    "手法过程我能看清楚。"
+  ],
+  "matches": [
+    {
+      "line": "再进护理房对着酸处做。",
+      "matched": true,
+      "similarity": 0.8,
+      "segment": 0,
+      "start": 0.337,
+      "end": 3.368
+    },
+    {
+      "line": "手法过程我能看清楚。",
+      "matched": true,
+      "similarity": 1.0,
+      "segment": 0,
+      "start": 3.368,
+      "end": 6.4
+    }
+  ],
+  "extra": [],
+  "minor_insertions": [],
+  "warnings": [],
+  "verdict": "pass",
+  "reasons": [],
+  "duration": 6.583
+}
