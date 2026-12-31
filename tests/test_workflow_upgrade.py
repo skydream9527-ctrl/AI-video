@@ -66,7 +66,7 @@ class Upgrade(unittest.TestCase):
         save(path, ep)
         script_v2.compile_ready(path)
         self.assertEqual(read(self.root / editing.SHOTS), data)
-        for fields in ({"frames": 90}, {"length": "short"}, {"broll": True}, {"point": "unknown"}):
+        for fields in ({"frames": 91}, {"length": "short", "frames": 124}, {"broll": True}, {"point": "unknown"}):
             save(path, {**ep, "shots": [{**ep["shots"][0], **fields}]})
             with self.assertRaises(ValueError):
                 script_v2.compile_ready(path)

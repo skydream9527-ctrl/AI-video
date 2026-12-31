@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+import asset_paths
 from orchestrator import read, save
 from state import file_sha256
 
@@ -31,8 +32,12 @@ def srt(subtitles):
     return "\n".join(lines)
 
 
-def build(plan, files):
-    paths = {p.name: p.resolve() for p in files if p}
+def build(plan, files, root=None):
+    paths = {}
+    for p in filter(None, files):
+        if p.name in paths and paths[p.name] != p:
+            raise ValueError(f"时间线素材同名冲突 {p.name}")
+        paths[p.name] = p
     videos = [{**v, "type": "video"} for v in plan["segments"]]
     subtitles = list(plan["subtitles"])
     if plan.get("opening_card"):
@@ -50,11 +55,12 @@ def build(plan, files):
                 }
             )
     assets = {
-        name: {"path": str(path), "sha256": file_sha256(path)}
+        name: (asset_paths.reference(root, path) if root else
+               {"path": str(path.resolve()), "sha256": file_sha256(path)})
         for name, path in paths.items()
     }
     return {
-        "schema": "ai-video-timeline/v2",
+        "schema": "ai-video-timeline/v3" if root else "ai-video-timeline/v2",
         "canvas": {"width": 720, "height": 1280, "fps": 24},
         "duration": plan["total"],
         "assets": assets,
@@ -71,16 +77,25 @@ def build(plan, files):
 
 
 def write(out, plan, files):
-    data = build(plan, files)
+    data = build(plan, files, out.parent if out.name == "06_剪映工程" else None)
     text = srt(data["subtitles"])
     save(out / "timeline.json", data)
     (out / "subtitles.srt").write_text(text, encoding="utf-8")
 
 
+def asset_path(root, data, name):
+    info = data["assets"][name]
+    if data.get("schema") == "ai-video-timeline/v3" and "scope" not in info:
+        raise ValueError(f"{name} 缺少媒体作用域")
+    return asset_paths.resolve(root, info)
+
+
 def load(root):
     data = read(root / "06_剪映工程/timeline.json")
     for name, info in data["assets"].items():
-        path = Path(info["path"])
+        path = asset_path(root, data, name)
         if not path.is_file() or file_sha256(path) != info["sha256"]:
-            raise ValueError(f"{name} 已变更或缺失，需重建时间线")
+            raise ValueError(f"{name} 已变更或缺失，请核对媒体")
+        info["path"] = str(path)
+        info.pop("scope", None)
     return data

@@ -32,6 +32,7 @@ import uuid
 from datetime import datetime
 from pathlib import Path
 
+import asset_paths
 from jy_rounds import check_limits
 from jy_progress import ACTIVE, FAILED, last_task
 
@@ -176,7 +177,11 @@ def summarize(res: dict) -> None:
 
 def _prompt_and_files(req: dict) -> tuple[str, list[dict]]:
     prompt = (req["_dir"] / req["prompt_file"]).read_text(encoding="utf-8").strip()
-    files = req.get("attachments") or []
+    files = []
+    for item in req.get("attachments") or []:
+        p = (asset_paths.checked(req["_project"], item) if "sha256" in item
+             else asset_paths.resolve(req["_project"], item))
+        files.append({"name": item["name"], "path": str(p)})
     errs = check_limits(prompt, [Path(a["path"]) for a in files])
     if errs:
         raise SystemExit("[jy_flow] 本地预检未通过：" + "；".join(errs))
@@ -500,7 +505,9 @@ def cmd_export(req: dict, a: argparse.Namespace) -> None:
     if path is None or final.get("status") != "completed":
         record(req, session, "export", rid, final, {"export_failed": True})
         raise JyError(f"导出未完成或缺少文件（{final.get('status')}），请检查剪映导出队列")
-    session.setdefault("exports", []).append({"round": req["round"], "path": str(path), "requestId": rid,
+    ref = (asset_paths.reference(req["_project"], path) if path.is_relative_to(req["_project"])
+           else {"path": str(path)})
+    session.setdefault("exports", []).append({"round": req["round"], **ref, "requestId": rid,
                                               "time": datetime.now().isoformat(timespec="seconds")})
     record(req, session, "export", rid, final, {"videoPath": str(path)})
     print(f"[jy_flow] 下一步：python pipeline/verify_export.py {req['_dir'] / (req['round'] + '_request.json')}")

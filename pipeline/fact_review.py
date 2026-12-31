@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 
 from campaign_common import _load_json as read, _now
+from shot_spec import fast_stem
 from state import file_sha256, text_sha
 
 QA = Path("03_分镜/qa")
@@ -114,7 +115,8 @@ def inspect(root, shot, index, data=None):
               "lines": shot.get("lines", []), "guardrails": data.get("fact_guardrails", {})}
     keys = [json.dumps(source, ensure_ascii=False, sort_keys=True)]
     conflicts = declared(shot, data)
-    for label, name in (("原速", sid), ("变速", f"fast_{index:02}")):
+    tracks = [] if shot.get("broll") else [("原速", sid), ("变速", fast_stem(shot, index))]
+    for label, name in tracks:
         src = root / QA / (name + ".asr.json")
         if not src.is_file():
             continue

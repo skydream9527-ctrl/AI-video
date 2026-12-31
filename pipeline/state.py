@@ -38,6 +38,28 @@ def file_sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def evidence_matches(path: Path, expected: str, actual: str | None = None) -> bool:
+    """Git can convert an entire text file between LF and CRLF on checkout.
+
+    Reconstruct only that alternate byte stream. No decoding, stripping,
+    whitespace normalisation or alternate hash is allowed for binary media.
+    """
+    if not path.is_file():
+        return False
+    if (actual or file_sha256(path)) == expected:
+        return True
+    if path.suffix.lower() not in (".json", ".md", ".srt"):
+        return False
+    data = path.read_bytes()
+    lf = data.replace(b"\r\n", b"\n")
+    if b"\r" in lf or b"\0" in data:
+        return False
+    crlf = lf.replace(b"\n", b"\r\n")
+    if data not in (lf, crlf):
+        return False
+    return hashlib.sha256(crlf if data == lf else lf).hexdigest() == expected
+
+
 def text_sha(*parts: str) -> str:
     return hashlib.sha256("\x1f".join(parts).encode("utf-8")).hexdigest()
 
@@ -83,6 +105,11 @@ def _with_section(state: dict, sid: str, key: str, section: dict) -> dict:
     shots = new_state.setdefault("shots", {})
     shots[sid] = {**shots.get(sid, {}), key: section}
     return new_state
+
+
+def record_broll(book: dict, sid: str, receipt: dict) -> dict:
+    """Preserve the H3 history when switching sources."""
+    return _with_section(book, sid, "broll", receipt)
 
 
 def h3_of(state: dict, sid: str) -> dict:

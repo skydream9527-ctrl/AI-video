@@ -124,6 +124,8 @@ def advance(folder, item, a):
     if a.stage == "compile":
         return check
     result = execute_stage(root, folder, a)
+    if check.get("workload"):
+        result["workload"] = check["workload"]
     if check.get("duration"):
         result["estimated_duration"] = check["duration"]
     return result
@@ -308,6 +310,10 @@ def status(folder):
                 and sid not in r["failed_shots"]
             }
         )
+        if "broll_ready" in r:
+            for shot in read(root / SHOTS)["shots"]:
+                if shot.get("broll"):
+                    r["failed_shots"].pop(shot["id"], None)
         for sid, reason in r.get("visual_failed", {}).items():
             r["failed_shots"][sid] = "画面复核未通过：" + reason
         session_file = root / "06_剪映工程/rounds/session.json"
@@ -400,7 +406,7 @@ def status_text(report):
     gate = "试片待恢复并核对媒体" if report.get("waiting") == "verify_media" else f"待审批 {report['approval_due'] or '无'}"
     head = [
         f"交付 {report['delivered']}/{report['total']}　镜头 {report['shots']}　尝试 {report['attempts']}/{report['budget'] or '未设'}　异常 {report['errors']}　{gate}",
-        "批次　集号　首帧　原速听写　变速听写　画面　交付状态　下一步　轮号　任务　失败镜头",
+        "批次　集号　首帧　H3原速听写　实拍动效　剪辑片就绪　画面　交付状态　下一步　轮号　任务　失败镜头",
     ]
     for r in report["episodes"]:
         head.append(
@@ -410,6 +416,7 @@ def status_text(report):
                     r["id"],
                     r["first_frames"],
                     r["h3_pass"],
+                    r.get("broll_ready", "-"),
                     r["fast_pass"],
                     r.get("visual_pass", "-"),
                     r["delivery"],

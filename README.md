@@ -5,6 +5,8 @@ ComfyUI（MiniMax H3 音视频联合生成）出片段，本地 ffmpeg 按时间
 
 当前排产见[批量生产与创意复核](docs/批量生产与创意复核_20261226.md)和[顺风顺水第二批 17 镜](examples/v3test20_batch2/README.md)。64 GB 单卡主机可按集并行编译和渲染，分别试用 `--stage compile --jobs 2`、`--stage edit --jobs 2`。首帧和 H3 串行。收稿统计用 `python pipeline/aiv.py library audit --industry 洗浴SPA`。
 
+[第三阶段操作说明](skills/ai-video-production/references/逐镜时长与跨机剪辑.md) 包含逐镜时长、可选实拍动效、剪映按需准备及跨机只读检查。已有时间线可用 `python pipeline/aiv.py check-edit EP` 核对本机素材。
+
 ## 环境准备
 
 Windows 下如果 `python` 指向 Microsoft Store 占位程序，可在仓库根目录用 `.\aiv-python.cmd pipeline/bridge.py check`。后续命令也可把开头的 `python` 换成 `.\aiv-python.cmd`。它依次查找仓库的 .venv、当前 WorkBuddy Python 和系统 Python，只在本次运行启用 UTF-8。
@@ -73,7 +75,7 @@ pipeline/
   check_shots.py       # shots.json 校验：帧数网格、变速倍率 [1.0, 2.0]、模板化门头校验、事实边界禁词、人物描述逐字一致、字幕文本与语音锚点
   preflight.py         # 脚本/分镜阶段剪映可剪辑性预检（只读、不出片）：字幕两行/锚点/镜头数 + 预演 4 轮需求、尾卡与 BGM 时长、目标总长
   qa_shot.py           # 逐段质检：ASR 字符级对齐（缺句 / 含混 / 实质性多出人声）+ 抽帧拼图；支持 --replay-asr 用缓存重判
-  edit_plan.py         # 按实测时长与听写结果自动算剪辑计划（含片头 opening_card、尾卡与尾卡字幕），生成剪映分轮需求 rounds/
+  edit_plan.py         # 按实测时长与听写结果自动算剪辑计划（含片头 opening_card、尾卡与尾卡字幕），输出时间线和独立验收要求
   jy_rounds.py         # 剪映 4 轮需求：r01 画面骨架 → r02 字号校准 → r03 字幕补齐 → r04 BGM（本地预检字符/附件上限）
   jy_flow.py           # 剪映分轮提交/导出：唯一 requestId、续轮 resumeBoundSession、切换草稿需用户确认、导出不撞名
   verify_export.py     # 成片验收（ffmpeg 成片与剪映导出共用）：规格/时长、叠化无黑场无硬切、尾卡稳定、字幕像素与行高、BGM 在位、峰值
@@ -197,12 +199,14 @@ python pipeline/bridge.py run-project <项目>/05_ComfyUI工作流/shots.json --
 python pipeline/qa_shot.py <项目>/04_切片视频/fast/fast_01.mp4 --shots <项目>/05_ComfyUI工作流/shots.json --shot shot_01
 
 # 剪辑计划：按变速后素材实测时长 + 听写结果算出叠化点、字幕时间表、BGM 区间、尾卡区间，
-# 生成 <项目>/06_剪映工程/edit_plan.json 与 rounds/（r01 骨架 → r02 字号校准 → r03 字幕补齐 → r04 BGM）
+# 生成 <项目>/06_剪映工程/edit_plan.json、timeline.json、subtitles.srt 与剪辑说明
 # 重跑时旧 rounds/ 整体归档为 rounds_<时间>/；BGM 先本项目后门店 shared_assets/ 再 视频项目/_系列共享/
 python pipeline/edit_plan.py <项目>/05_ComfyUI工作流/shots.json
 # 需要锁死成片总长时：python pipeline/edit_plan.py <shots.json> --target-total 45
 
 # 每轮三步，验收 FAIL 不进下一轮（退出码 3 = 剪映开着别的草稿，先征得用户确认再 confirm-switch）
+# 仅需剪映分轮精修时先按需创建 rounds/
+python pipeline/aiv.py jy <项目> prepare
 python pipeline/jy_flow.py submit <项目>/06_剪映工程/rounds/r01_request.json
 python pipeline/jy_flow.py export <项目>/06_剪映工程/rounds/r01_request.json
 python pipeline/verify_export.py  <项目>/06_剪映工程/rounds/r01_request.json

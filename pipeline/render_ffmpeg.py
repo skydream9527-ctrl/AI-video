@@ -322,7 +322,7 @@ def _waiting(root: Path, record: dict) -> dict:
     path = delivery.check_path(root, record)
     return {"waiting": "review_delivery", "renderer": record.get("renderer", "jianying"),
             **({"duration": record["duration"]} if record.get("duration") else {}),
-            "video": read(path)["video"], "report": str(path.with_suffix(".md")), "warnings": record["warnings"]}
+            "video": delivery.report(root)["video"], "report": str(path.with_suffix(".md")), "warnings": record["warnings"]}
 
 
 def produce(root: Path, reuse: bool = False) -> dict:
@@ -346,7 +346,8 @@ def produce(root: Path, reuse: bool = False) -> dict:
     out, edit = root / RENDER, root / editing.EDIT
     # 渲染要几分钟，先记下依据。途中时间线被重排时，验收会拒绝这条旧成片
     inputs = file_sha256(edit / "inputs.json")
-    expect = read(edit / "edit_plan.json")["rounds"][-1]["expect"]
+    plan = read(edit / "edit_plan.json")
+    expect = plan["expect"] if "expect" in plan else plan["rounds"][-1]["expect"]
     data = editing.current(root)
     episode = root / "episode.json"
     options = read(episode) if episode.is_file() else {}

@@ -36,6 +36,8 @@ from datetime import datetime
 from pathlib import Path
 
 import qa_shot
+import photo_motion
+from shot_spec import fast_stem
 import state as ledger
 import visual_review
 from campaign_common import episode_skeleton
@@ -400,7 +402,10 @@ def shot_progress(root: Path, data: dict, book: dict, idx: int, *, reports_only:
     shot = data["shots"][idx - 1]
     sid = shot.get("id") or f"shot_{idx:02d}"
     qa_dir = root / "03_分镜/qa"
-    fast_name = f"fast_{idx:02d}"
+    if shot.get("broll"):
+        ok = photo_motion.current(root, shot, book)
+        return ok, ok
+    fast_name = fast_stem(shot, idx)
 
     def matches(clip: Path, digest: str | None) -> bool:
         receipt = _load_json(qa_dir / f"{clip.stem}.asr.json")
@@ -439,6 +444,7 @@ def _generate_status(root: Path, details: dict | None = None) -> tuple[str, str,
     qa_dir = root / "03_分镜" / "qa"
     clip_dir = root / "04_切片视频"
     fast_dir = clip_dir / "fast"
+    local_pass = 0
     source_pass = 0
     fast_pass = 0
     ready = set()
@@ -447,7 +453,11 @@ def _generate_status(root: Path, details: dict | None = None) -> tuple[str, str,
     for index, shot in enumerate(shots, 1):
         sid = str(shot.get("id") or f"shot_{index:02d}")
         clip = clip_dir / f"{sid}.mp4"
-        if book is None:
+        if shot.get("broll"):
+            clip = photo_motion.path(root, shot)
+            source_ok = fast_ok = bool(book and photo_motion.current(root, shot, book))
+            local_pass += fast_ok
+        elif book is None:
             source_ok = clip.is_file() and _qa_pass(qa_dir / f"{sid}.asr.json")
             fast = fast_dir / f"fast_{index:02d}.mp4"
             fast_ok = source_ok and fast.is_file() and _qa_pass(qa_dir / f"{fast.stem}.asr.json")
@@ -461,15 +471,20 @@ def _generate_status(root: Path, details: dict | None = None) -> tuple[str, str,
             ready.add(sid)
 
     total = len(shots)
+    local_count = sum(bool(s.get("broll")) for s in shots)
+    h3 = total - local_count
     summary = f"源片质检通过 {source_pass}/{total}；变速片质检通过 {fast_pass}/{total}"
     visual = visual_review.summary(root, data, book, ready)
     if visual:
         if details is not None:
             details.update(visual)
-        summary = f"原速听写 {source_pass}/{total}，变速听写 {fast_pass}/{total}，画面通过 {visual['visual_pass']}"
+        summary = (f"原速听写 {source_pass - local_pass}/{h3}，变速听写 {fast_pass - local_pass}/{h3}，"
+                   f"画面通过 {visual['visual_pass']}")
         for key, label in (("visual_failed", "未通过"), ("visual_pending", "待复核")):
             if visual[key]:
                 summary += f"，{label} " + "、".join(visual[key])
+    if local_count:
+        summary = f"实拍动效 {local_pass}/{local_count}（无听写），" + summary
     facts = []
     if book and not (root / "07_交付/delivery.json").exists():
         import fact_review

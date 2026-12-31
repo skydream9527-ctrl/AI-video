@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+import shot_spec
 from campaign_common import NARRATIVE_TEMPLATES, PACING_PRESETS, SKELETON_LINES
 
 SCHEMA = "ai-video-episode/v2"
@@ -43,7 +44,7 @@ def expand(ep: dict, profile: dict, seconds=10.125) -> dict:
             raise ValueError("say 应为 [角色 ID, 台词, 可选语气]")
         cast = row.get("cast", ep.get("cast_ids", []))
         dialogue = []
-        for line, (start, end) in zip(lines, preview_spans(row, seconds)):
+        for line, (start, end) in zip(lines, preview_spans(row, row.get("seconds", seconds))):
             dialogue.append(
                 {
                     "speaker_id": line[0],
@@ -143,7 +144,7 @@ def inspect_script(ep, seconds, factor):
             and row["point"] == ep.get("primary_selling_point")
         ):
             times["主卖点"] = round(offset, 2)
-        offset += seconds / factor
+        offset += shot_spec.seconds(row, seconds, factor)
     for key, t in times.items():
         if t is None or t > (5 if key == "门店" else 10):
             issues.append(
@@ -183,12 +184,14 @@ def compile_ready(path: Path):
     result = compile_episode(path)
     if not result["written"]:
         return result
-    check = preflight(Path(result["shots_json"]))
+    check = preflight(Path(result["shots_json"]), include_rounds=False)
     result["errors"].extend(check["errors"])
     result["warnings"].extend(
         w for w in check["warnings"] if w not in result["warnings"]
     )
     ep = _load_json(path)
+    if check.get("plan"):
+        result["workload"] = check["workload"]
     if check.get("duration"):
         result["duration"] = check["duration"]
         with Path(result["review_md"]).open("a", encoding="utf-8") as review:

@@ -30,6 +30,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import shot_spec
 from check_shots import _anchors, _shot_seconds, check, report
 from edit_plan import _find_bgm, _find_in_assets, build_plan
 from jy_rounds import ATTACH_LIMIT, PROMPT_LIMIT, build_rounds
@@ -92,7 +93,8 @@ def _overlapping_subtitles(plan: dict) -> list[str]:
     return hits
 
 
-def preflight(shots_path: Path, tail: float | None = None, target_total: float | None = None) -> dict:
+def preflight(shots_path: Path, tail: float | None = None, target_total: float | None = None,
+              *, include_rounds=True) -> dict:
     """返回 {errors, warnings, plan, rounds, bgm, tail_path, opening_path}；只读，不写任何文件。"""
     shots_path = Path(shots_path)
     data = json.loads(shots_path.read_text(encoding="utf-8-sig"))
@@ -106,8 +108,7 @@ def preflight(shots_path: Path, tail: float | None = None, target_total: float |
     empty = {"errors": errors, "warnings": warnings, "plan": None, "rounds": [],
              "bgm": None, "tail_path": None, "opening_path": None}
 
-    gen_seconds = _shot_seconds(data.get("spec") or {})
-    if gen_seconds <= 0:
+    if _shot_seconds(data.get("spec") or {}) <= 0:
         errors.append("spec 里算不出生成段时长（seconds 或 frames/fps），无法预演剪辑计划")
         return empty
 
@@ -119,7 +120,13 @@ def preflight(shots_path: Path, tail: float | None = None, target_total: float |
     durations, asr, estimated = {}, {}, []
     for shot in shots:
         sid = str(shot.get("id"))
-        durations[sid] = round(gen_seconds / factor, 4)
+        try:
+            spec = shot_spec.resolve(shot, data["spec"])
+        except (ValueError, KeyError, TypeError, ZeroDivisionError) as exc:
+            if not errors:
+                errors.append(f"{sid} 无法解析镜长 {exc}")
+            return empty
+        durations[sid] = round(_shot_seconds(spec) / (1 if shot.get("broll") else factor), 4)
         segs, exact = _planned_segments(shot, factor)
         asr[sid] = segs
         if not exact:
@@ -156,7 +163,7 @@ def preflight(shots_path: Path, tail: float | None = None, target_total: float |
     seg_files = [fast_dir / s["file"] for s in plan["segments"]]
     bgm = _find_bgm(project, data)
     display = str(data.get("project") or project.name)
-    rounds = build_rounds(plan, display, seg_files, opening_path, tail_path, bgm)
+    rounds = build_rounds(plan, display, seg_files, opening_path, tail_path, bgm) if include_rounds else []
     for r in rounds:
         if len(r["prompt"]) > PROMPT_LIMIT:
             warnings.append(f"{r['id']} 需求 {len(r['prompt'])} 字符，超过剪映上限 {PROMPT_LIMIT}，不影响 ffmpeg 成片")
@@ -202,7 +209,9 @@ def preflight(shots_path: Path, tail: float | None = None, target_total: float |
     if assessment and assessment["status"] != "ok":
         messages = errors if assessment["status"] == "blocked" else warnings
         messages.append(assessment["message"])
-    return {"errors": errors, "warnings": warnings, "plan": plan, "rounds": rounds,
+    workload = {kind: [s["id"] for s in shots if bool(s.get("broll")) == local]
+                for kind, local in (("h3", False), ("broll", True))}
+    return {"errors": errors, "warnings": warnings, "plan": plan, "rounds": rounds, "workload": workload,
             "duration": assessment,
             "bgm": bgm, "tail_path": tail_path, "opening_path": opening_path}
 
@@ -214,14 +223,17 @@ def main() -> None:
     ap.add_argument("shots", help="shots.json 路径")
     ap.add_argument("--tail", type=float, default=None, help="门头尾卡时长（秒），0 表示不加尾卡")
     ap.add_argument("--target-total", type=float, default=None, help="目标成片总长（秒），用于反算尾卡")
+    ap.add_argument("--jianying", action="store_true", help="同时估算可选剪映轮次的字符和附件上限")
     a = ap.parse_args()
 
-    result = preflight(Path(a.shots), a.tail, a.target_total)
+    result = preflight(Path(a.shots), a.tail, a.target_total, include_rounds=a.jianying)
     plan, rounds = result["plan"], result["rounds"]
     if plan:
         print(f"[preflight] 预演总长 {plan['total']:.2f}s｜{len(plan['segments'])} 段｜"
               f"{len(plan['subtitles'])} 条字幕｜{len(plan['transitions'])} 处叠化｜"
               f"BGM 0–{plan['total']:.2f}s")
+        work = result["workload"]
+        print(f"[preflight] H3 {len(work['h3'])} 镜，实拍动效 {len(work['broll'])} 镜 {work['broll']}")
         for r in rounds:
             print(f"[preflight] {r['id']} {r['title']}：{len(r['prompt'])} 字符 / {len(r['attachments'])} 附件")
     report(result["errors"], result["warnings"], "[preflight]")

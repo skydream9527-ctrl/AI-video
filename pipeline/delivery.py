@@ -6,13 +6,14 @@ import tempfile
 from pathlib import Path
 from uuid import uuid4
 
+import asset_paths
 import duration
 import jy_progress
 from campaign_common import _now
 from editing import EDIT, current
 from ffmpeg_path import require_ffmpeg
 from orchestrator import read, save, tool
-from state import file_sha256
+from state import evidence_matches, file_sha256
 
 OUT = Path("07_交付")
 CHECK = EDIT / "rounds/r04_verify.json"
@@ -37,11 +38,16 @@ def export_receipt(root):
 
 def check_path(root, record):
     """ffmpeg 成片与剪映导出各有验收报告，旧记录没有 report 字段时按剪映 r04 读取。"""
-    return root / record.get("report", CHECK.as_posix())
+    path = root / record.get("report", CHECK.as_posix())
+    if not path.resolve().is_relative_to(root.resolve()):
+        raise ValueError("验收报告路径越界")
+    return path
 
 
 def report(root):
-    return read(check_path(root, read(root / EVIDENCE)))
+    result = read(check_path(root, read(root / EVIDENCE)))
+    result["video"] = str(asset_paths.report_path(root, result))
+    return result
 
 
 def export_matches(root, record):
@@ -62,18 +68,36 @@ def rendered(root, sha, inputs):
     if receipt.get("video_sha") != sha:
         return False
     if receipt.get("inputs") != inputs:
-        raise ValueError("剪辑依据已变更，成片由旧时间线渲染，请重新执行 render")
+        # A Windows checkout may have converted the receipt's JSON line endings.
+        source = root / EDIT / "inputs.json"
+        if not (evidence_matches(source, inputs) and evidence_matches(source, receipt.get("inputs"))):
+            raise ValueError("剪辑依据已变更，成片由旧时间线渲染，请重新执行 render")
     if receipt.get("profile"):
         from render_ffmpeg import renderer_profile
         if receipt["profile"] != renderer_profile(bool(receipt.get("font"))):
             raise ValueError("渲染版本、FFmpeg 或字体变化，请重新执行 render")
     request = path.with_name("final_request.json")
-    if "request_sha" in receipt and (not request.is_file() or file_sha256(request) != receipt["request_sha"]):
+    if "request_sha" in receipt and not evidence_matches(request, receipt["request_sha"]):
         raise ValueError("成片验收要求已变化，请重新执行 render")
     clean = path.with_name("clean.mp4")
     if not clean.is_file() or receipt.get("clean_sha") != file_sha256(clean):
         raise ValueError("无字幕基线 clean.mp4 已变化，字幕无法核对，请重新执行 render")
     return True
+
+
+def missing_export(root):
+    evidence = root / EVIDENCE
+    if not evidence.is_file():
+        return False
+    record = read(evidence)
+    path = check_path(root, record)
+    if not evidence_matches(path, record.get("check")):
+        return False
+    info = read(path)
+    if record.get("renderer") == "ffmpeg" and not (root / EDIT / "render/clean.mp4").is_file():
+        return True
+    return (not asset_paths.report_path(root, info).is_file()
+            or bool(info.get("baseline_sha") and not asset_paths.report_path(root, info, "baseline").is_file()))
 
 
 def verified(root):
@@ -82,21 +106,29 @@ def verified(root):
     if not all(p.is_file() for p in (evidence, inputs)):
         return False
     record = read(evidence)
-    if record.get("inputs") != file_sha256(inputs):
+    if not evidence_matches(inputs, record.get("inputs")):
         return False
     # 旧格式没有 visual 回执，改剧本、字幕、变速片后同样要撤回旧成片的待交付状态。
     for name, digest in read(inputs).items():
         path = root / name
-        if not path.resolve().is_relative_to(root.resolve()) or not path.is_file() or file_sha256(path) != digest:
+        if not path.resolve().is_relative_to(root.resolve()) or not evidence_matches(path, digest):
             return False
     check = check_path(root, record)
     if not check.is_file():
         return False
     report = read(check)
-    video = Path(report.get("video", ""))
+    try:
+        video = asset_paths.report_path(root, report)
+        if not asset_paths.baseline_matches(root, report):
+            return False
+        if (root / EDIT / "timeline.json").is_file():
+            import timeline
+            timeline.load(root)
+    except (ValueError, KeyError, OSError, SystemExit):
+        return False
     return (report.get("verdict") == "PASS" and video.is_file()
             and export_matches(root, record)
-            and record.get("check") == file_sha256(check)
+            and evidence_matches(check, record.get("check"))
             and record.get("video_sha") == report.get("video_sha") == file_sha256(video))
 
 
@@ -125,9 +157,16 @@ def verify(root, video):
              "--against", root / folder / "clean.mp4")
     else:
         path = CHECK
-        tool("verify_export.py", root / EDIT / "rounds/r04_request.json", "--video", video)
+        plan_file = root / EDIT / "edit_plan.json"
+        plan = read(plan_file) if plan_file.is_file() else {}
+        if "expect" in plan and not jy_progress.round_ids(root / EDIT, plan):
+            # A manual edit may be returned without any MCP session.
+            path = EDIT / "manual/r04_verify.json"
+            save((root / path).with_name("r04_request.json"), {"round": "r04", "expect": plan["expect"]})
+        tool("verify_export.py", (root / path).with_name("r04_request.json"), "--video", video)
     report = read(root / path)
     if (report["verdict"] != "PASS" or report.get("video_sha") != sha
+            or not asset_paths.baseline_matches(root, report)
             or (not local and receipt != export_receipt(root))):
         raise ValueError("导出验收未通过或视频已被替换")
     actual = duration.assess(root, report["info"]["duration"], "导出")
@@ -162,8 +201,9 @@ def deliver(root, video, visual, content, promotion):
     if (
         file_sha256(video) != record["video_sha"]
         or not export_matches(root, record)
-        or file_sha256(inputs) != record["inputs"]
-        or file_sha256(source) != record["check"]
+        or not evidence_matches(inputs, record["inputs"])
+        or not evidence_matches(source, record["check"])
+        or not asset_paths.baseline_matches(root, check)
         or check["verdict"] != "PASS"
     ):
         raise ValueError("导出文件或剪辑依据变化，须重新执行 verify")

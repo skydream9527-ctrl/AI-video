@@ -6,6 +6,7 @@ import tempfile
 from pathlib import Path
 
 import bridge
+from shot_spec import slot
 import storyboard as sb
 from build_workflows import set_first_frame
 from ffmpeg_path import require_ffmpeg
@@ -25,7 +26,7 @@ def jobs(root, only=None):
             continue
         mode = b["first_frame_mode"]
         raw = None
-        seed = cards["seed_base"] + b["cell"]
+        seed = cards["seed_base"] + slot(sid, b["cell"])
         if mode != "comfy_t2i":
             raw = sb.reference_path(b, dirs)
             if raw is None:
@@ -33,7 +34,7 @@ def jobs(root, only=None):
         wf = (
             None
             if mode == "photo_crop"
-            else sb.build_comfy_image_workflow(cards, b, seed)[0]
+            else sb.build_comfy_image_workflow(cards, {**b, "cell": slot(sid, b["cell"])}, seed)[0]
         )
         key = text_sha(
             json.dumps([wf, b.get("ref_crop"), mode], sort_keys=True),
@@ -114,7 +115,7 @@ def candidates(root, only=None, n=1):
                         if x["class_type"] == "KSampler"
                     )
                     sampler["seed"] = (
-                        read(root / CARDS)["seed_base"] + b["cell"] + 1000 * (i - 1)
+                        read(root / CARDS)["seed_base"] + slot(sid, b["cell"]) + 1000 * (i - 1)
                     )
                     path = folder / f"{i:02d}.json"
                     save(path, wf)

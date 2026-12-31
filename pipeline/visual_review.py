@@ -12,7 +12,7 @@ SCHEMA = "ai-video-visual/v1"
 
 def required(data):
     # 使用新首帧提示词的项目逐镜看完整集，包括同集里的旧格式镜头。
-    return any(s.get("h3_prompt") for s in data.get("shots") or [])
+    return any(s.get("broll") or s.get("h3_prompt") for s in data.get("shots") or [])
 
 
 def path(root: Path, sid: str) -> Path:
@@ -21,8 +21,11 @@ def path(root: Path, sid: str) -> Path:
     return root / "03_分镜/qa" / f"{sid}.visual.json"
 
 
-def _identity(book, sid):
+def _identity(book, shot):
+    sid = shot["id"]
     row = book["shots"][sid]
+    if shot.get("broll"):
+        return {"schema": SCHEMA, "shot": sid, "broll": row["broll"]}
     h3, speed = row["h3"], row["speed"]
     return {
         "schema": SCHEMA, "shot": sid, "generation_key": h3["generation_key"],
@@ -50,7 +53,7 @@ def record(root, sid, verdict, note):
     # 看板可在只有报告时读历史记录，签发回执必须核对两份本地 MP4。
     if not shot_progress(root, data, book, indices[0])[1]:
         raise ValueError(f"{sid} 请核对当前原片、变速片及两份听写，再记录画面复核")
-    receipt = {**_identity(book, sid), "verdict": verdict, "note": note.strip(), "at": _now()}
+    receipt = {**_identity(book, data["shots"][indices[0] - 1]), "verdict": verdict, "note": note.strip(), "at": _now()}
     save(path(root, sid), receipt)
     return receipt
 
@@ -71,7 +74,7 @@ def summary(root, data, book, ready):
             item = None
         if (not isinstance(item, dict) or item.get("verdict") not in ("pass", "fail")
                 or not isinstance(item.get("note"), str) or not item["note"].strip()
-                or any(item.get(k) != v for k, v in _identity(book, sid).items())):
+                or any(item.get(k) != v for k, v in _identity(book, shot).items())):
             pending.append(sid)
         elif item["verdict"] == "fail":
             failed[sid] = item["note"]

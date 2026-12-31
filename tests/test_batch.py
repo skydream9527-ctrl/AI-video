@@ -273,6 +273,8 @@ class Campaign(unittest.TestCase):
                 for key, r in projects.items():
                     self.assertEqual(plans[key].get("waiting"), "review_delivery", plans[key])
                     path = Path(r["project"])
+                    self.assertFalse((path / "06_剪映工程/rounds").exists())
+                    self.assertIn("expect", read(path / "06_剪映工程/edit_plan.json"))
                     if batch or key != next(iter(projects)):
                         execute("deliver", path, "--video", plans[key]["video"], "--visual", "test",
                                 "--content", "test", "--promotion", "test")

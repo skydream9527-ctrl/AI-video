@@ -13,6 +13,7 @@ import json
 from pathlib import Path
 
 import duration
+import shot_spec
 import h3_prompt
 import script_v2
 import overrides
@@ -230,8 +231,11 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
     if str(sh.get("audio_prompt") or "").strip():
         audio_prompt = str(sh["audio_prompt"]).strip()
     audio_prompt = overrides.apply_audio(audio_prompt, ovs)
+    if sh.get("broll") and (shot_cids or lines or not sh.get("no_dialogue")
+                            or any(o["field"] in ("subtitle_timing", "subtitle_mask") for o in ovs)):
+        raise ValueError(f"{where} broll 需显式无人、无对白，不接受字幕修补")
     official = (h3_prompt.compose(timed, shot_cids, char_map, [ov["field"] for ov in ovs], where)
-                if "h3_action" in sh else "")
+                if "h3_action" in sh and not sh.get("broll") else "")
 
     mode = str(sh.get("first_frame_mode") or "comfy_i2i").strip().lower()
     if mode not in FIRST_FRAME_MODES:
@@ -278,14 +282,17 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
                               or any(v not in ("疑问", "猜价", "纠正", "承诺", "普通") for v in roles)):
         raise ValueError(f"{where} fact_roles 应逐句指定疑问、猜价、纠正、承诺或普通")
     spec = ctx["spec"]
+    slot = shot_spec.slot(sid, idx)
     shot = {
         "id": sid,
         "title": str(sh.get("title") or sid),
         **({"director":sh["director"]} if "director" in sh else {}),
         "seconds": spec["seconds"],
         "frames": spec["frames"],
+        **({"broll": True, "motion": sh.get("motion", "push_in"), "fps": spec["fps"]}
+           if sh.get("broll") else ({"fast_slot": slot} if slot != idx else {})),
         "seed": int(seed_override if seed_override is not None
-                    else sh.get("seed") or (ctx["seed_base"] + idx)),
+                    else sh.get("seed") or (ctx["seed_base"] + slot)),
         "speaker": " + ".join(char_map[c].get("name") or c for c in shot_cids),
         **({"cast_positions": positions} if positions else {}),
         **({"cast_ids": shot_cids} if "cast_ids" in sh else {}),
@@ -396,9 +403,11 @@ def compile_episode(episode_path: Path, force: bool = False) -> dict:
         check_point("主卖点", ep.get("primary_selling_point"))
         for key in ep.get("secondary_selling_points") or []:
             check_point("辅助卖点", key)
+    shot_specs = []
     for row in ep.get("shots", []):
-        if any(k in row for k in ("frames", "length", "length_preset", "seconds")) or row.get("broll"):
-            raise ValueError(f"{row.get('id', '分镜')} 尚不支持逐镜时长或 broll，请使用整集 spec")
+        resolved = shot_spec.resolve(row, spec)
+        shot_specs.append(resolved)
+        row["seconds"] = resolved["seconds"]
         check_point(row.get("id", "分镜"), row.get("point"))
     ep = script_v2.expand(ep, profile, spec["seconds"])
     cast_bible = _load_json(store_dir / "cast_bible.json")
@@ -431,7 +440,10 @@ def compile_episode(episode_path: Path, force: bool = False) -> dict:
     ctx = {"episode_id": ep.get("episode_id"), "char_map": char_map, "photo_map": photo_map,
            "used_cids": used_cids, "style": style, "pacing_meta": pacing_meta, "spec": spec,
            "seed_base": seed_base, "references": {c["id"]: c["references"] for c in review}}
-    compiled = [_compile_shot(sh, idx, ctx) for idx, sh in enumerate(ep.get("shots") or [], 1)]
+    compiled = [
+        _compile_shot(sh, idx, {**ctx, "spec": shot_specs[idx - 1]})
+        for idx, sh in enumerate(ep.get("shots") or [], 1)
+    ]
     ep_timed = {**ep, "shots": [c["timed"] for c in compiled]}
 
     method_str = (
@@ -629,15 +641,17 @@ def render_episode_review(ep: dict, shots_data: dict, profile: dict) -> str:
         "",
         f"计划首次露出（秒） {shots_data.get('planned_exposure_s', '旧格式未估算')}",
         "## 分镜与台词表",
-        "| 镜头 | 场景 | 首帧方式 | 实拍参考 | 台词（逐句） |",
-        "|---|---|---|---|---|",
+        "| 镜头 | 场景 | 首帧方式 | 实拍参考 | 片源与预计时长 | 台词（逐句） |",
+        "|---|---|---|---|---|---|",
     ]
     for sh in shots_data["shots"]:
+        source = (f"实拍动效 {sh['motion']} 静音" if sh.get("broll") else f"H3 {sh['frames']} 帧")
+        estimate = shot_spec.seconds(sh, sh["seconds"], factor)
         dl = " / ".join(sh.get("lines") or []) or "（纯画面无台词）"
         lines.append(
             f"| {sh['id']} ({sh.get('title')}) | {sh.get('scene') or '—'} | "
             f"`{sh.get('first_frame_mode', 'comfy_i2i')}` | `{sh.get('ref_photo_id') or '—'}`"
-            f"{'（安全框裁切）' if sh.get('ref_crop') else ''} | {dl} |"
+            f"{'（安全框裁切）' if sh.get('ref_crop') else ''} | {source} · {estimate:.2f}s | {dl} |"
         )
     return "\n".join(lines) + "\n"
 

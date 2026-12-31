@@ -21,6 +21,7 @@ import sys
 from pathlib import Path
 
 import rules
+import shot_spec
 from jy_rounds import ATTACH_LIMIT, SUB_LINE_LIMIT
 from overrides import validate_subtitle_timing
 
@@ -87,6 +88,13 @@ def _shot_seconds(spec: dict) -> float:
     return 0.0
 
 
+def _effective_seconds(shot, spec):
+    try:
+        return _shot_seconds(shot_spec.resolve(shot, spec))
+    except (ValueError, KeyError, TypeError, ZeroDivisionError):
+        return _shot_seconds(shot) or _shot_seconds(spec)
+
+
 def short_single_line(shot: dict) -> bool:
     lines = shot.get("lines") or []
     return not shot.get("no_dialogue") and len(lines) == 1 and 1 <= speech_chars(str(lines[0])) <= 6
@@ -99,7 +107,7 @@ def long_silent_tail(shot: dict, spec: dict) -> float:
     anchors = _anchors(shot.get("audio_prompt"))
     if len(anchors) != 1 or not 0 <= anchors[0][0] < anchors[0][1]:
         return 0.0
-    tail = (_shot_seconds(shot) or _shot_seconds(spec)) - anchors[0][1]
+    tail = _effective_seconds(shot, spec) - anchors[0][1]
     return tail if tail >= 6 else 0.0
 
 
@@ -124,8 +132,6 @@ def check_editability(data: dict) -> tuple[list[str], list[str]]:
             f"> {ATTACH_LIMIT}（最多 {budget} 段）；不影响 ffmpeg 成片，若要用剪映分轮精修需减少镜头或拆成两集"
         )
 
-    seconds = _shot_seconds(data.get("spec") or {})
-    tail_limit = seconds - TAIL_RESERVE if seconds > 0 else None
 
     speedup = data.get("speedup") or {}
     raw_factor = speedup.get("factor")
@@ -188,7 +194,9 @@ def check_editability(data: dict) -> tuple[list[str], list[str]]:
             warnings.append(
                 f"{sid}: 首句起点 {anchors[0][0]}s 早于 {FIRST_LINE_MIN_START}s，开场衔接可能切到第一个字"
             )
-        if tail_limit is not None and anchors[-1][1] > tail_limit:
+        seconds = _effective_seconds(shot, data.get("spec") or {})
+        tail_limit = seconds - TAIL_RESERVE
+        if seconds > 0 and anchors[-1][1] > tail_limit:
             errors.append(
                 f"{sid}: 尾句锚点终点 {anchors[-1][1]}s 超过片尾安全线 {tail_limit:.2f}s"
                 f"（生成段 {seconds}s − {TAIL_RESERVE}s 尾音/叠化预留），叠化会切掉尾字"
@@ -367,11 +375,24 @@ def check(data: dict, i2v: bool = False, need_speedup: bool = True,
         return errors + ["shots 必须是非空数组"], warnings
 
     seen: set[str] = set()
+    names = set()
     for pos, shot in enumerate(shots):
         sid = str(shot.get("id") or "<无 id>")
         if sid in seen:
             errors.append(f"镜头 id 重复: {sid}")
         seen.add(sid)
+        if (type(frames) is int and type(spec.get("fps")) is int and spec["fps"] > 0):
+            try:
+                shot_spec.resolve(shot, spec)
+            except ValueError as exc:
+                errors.append(str(exc))
+        if type(shot.get("fast_slot", pos + 1)) is not int:
+            errors.append(f"{sid}: fast_slot 须为整数")
+        else:
+            name = shot_spec.fast_stem(shot, pos + 1).casefold()
+            if name in names:
+                errors.append(f"{sid}: 剪辑片文件名冲突 {name}")
+            names.add(name)
         if "subtitle_timing" in shot:
             try:
                 validate_subtitle_timing(shot["subtitle_timing"], len(shot.get("lines") or []))

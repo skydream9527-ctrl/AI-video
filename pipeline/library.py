@@ -11,6 +11,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import shot_spec
 from campaign_common import NARRATIVE_TEMPLATES, PACING_PRESETS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,14 +49,8 @@ STORY_PATTERNS = {
     "urgent_rescue",            # 突发状况 / 天气 / 加班救场
     "shared_bond",              # 结伴共享 / 送人 / 亲子互动
 }
-SHOT_LENGTHS = {
-    "micro": 2.3333,    # 56 frames (17*3+5)
-    "short": 3.75,      # 90 frames (17*5+5)
-    "mid": 5.1667,      # 124 frames (17*7+5)
-    "long": 6.5833,     # 158 frames (17*9+5)
-    "full": 10.125,     # 243 frames (17*14+5)
-}
-BROLL_DEFAULT_SEC = 1.5
+SHOT_LENGTHS = {k: round(v / 24, 4) for k, v in shot_spec.LENGTHS.items()}
+BROLL_DEFAULT_SEC = shot_spec.BROLL["seconds"]
 MIN_SHOTS = 3
 MAX_SHOTS = 9
 FORBIDDEN_CLAIMS = (

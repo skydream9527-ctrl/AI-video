@@ -30,6 +30,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import asset_paths
 from ffmpeg_path import probe_duration, require_ffmpeg
 
 DUR_OK, DUR_WARN = 0.5, 1.5
@@ -334,7 +335,9 @@ def pick_video(req_path: Path, round_id: str, explicit: str | None) -> Path:
     exports = [e for e in session.get("exports") or [] if e.get("round") == round_id]
     if not exports:
         raise SystemExit(f"[verify] session.json 里没有 {round_id} 的导出记录；先 jy_flow.py export 或用 --video 指定")
-    return Path(exports[-1]["path"])
+    root = req_path.resolve().parents[2]
+    latest = exports[-1]
+    return asset_paths.checked(root, latest) if "sha256" in latest else asset_paths.resolve(root, latest)
 
 
 def pick_baseline(req_path: Path, round_id: str, exp: dict, explicit: str | None) -> Path | None:
@@ -346,11 +349,18 @@ def pick_baseline(req_path: Path, round_id: str, exp: dict, explicit: str | None
     if not session_file.is_file():
         return None
     session = json.loads(session_file.read_text(encoding="utf-8-sig"))
-    r01 = [e for e in session.get("exports") or [] if e.get("round") == "r01" and Path(e["path"]).is_file()]
-    return Path(r01[-1]["path"]) if r01 else None
+    root = req_path.resolve().parents[2]
+    for entry in reversed(session.get("exports") or []):
+        if entry.get("round") == "r01":
+            if "sha256" in entry:
+                return asset_paths.checked(root, entry)
+            path = asset_paths.resolve(root, entry)
+            if path.is_file():
+                return path
+    return None
 
 
-def render_md(round_id: str, video: Path, base: Path | None, results: list[dict]) -> str:
+def render_md(round_id: str, video: str | Path, base: str | Path | None, results: list[dict]) -> str:
     fails = [r for r in results if r["verdict"] == "FAIL"]
     lines = [f"# {round_id} 导出验收：{'FAIL' if fails else 'PASS'}", "",
              f"- 成片：`{video}`", f"- 字幕基线：`{base}`" if base else "- 字幕基线：无（只按字色判，白墙/灯光可能误判）", "",
@@ -381,7 +391,7 @@ def main() -> None:
 
     info = probe(ff, video)
     results = check_spec(info, exp) + check_cuts(ff, video, exp) + check_tail(ff, video, exp, info["duration"])
-    if (rid, req_path.parent.name) in (("r04", "rounds"), ("final", "render")) and info["duration"] > 0:
+    if (rid, req_path.parent.name) in (("r04", "rounds"), ("r04", "manual"), ("final", "render")) and info["duration"] > 0:
         import duration
 
         assessment = duration.assess(req_path.parents[2], info["duration"], "导出")
@@ -406,17 +416,18 @@ def main() -> None:
     for r in results:
         print(f"[verify] {r['verdict']:<4} {r['item']:<16} {r['detail']}")
     verdict = "FAIL" if any(r["verdict"] == "FAIL" for r in results) else "PASS"
-    from state import file_sha256
-    report = {"round": rid, "video": str(video.resolve()), "video_sha": file_sha256(video), "baseline": str(base) if base else None,
+    root = req_path.resolve().parents[2]
+    report = {"round": rid, **asset_paths.report_fields(root, "video", video),
+              **asset_paths.report_fields(root, "baseline", base),
               "verdict": verdict, "info": info, "results": results}
     session_path = req_path.parent / "session.json"
     if session_path.is_file():
         session = json.loads(session_path.read_text(encoding="utf-8-sig"))
         export = next((e for e in reversed(session.get("exports", [])) if e.get("round") == rid), None)
-        if export and export.get("requestId") and Path(export["path"]).resolve() == video.resolve():
+        if export and export.get("requestId") and asset_paths.resolve(root, export).resolve() == video.resolve():
             report["export_request_id"] = export["requestId"]
     (req_path.parent / f"{rid}_verify.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    (req_path.parent / f"{rid}_verify.md").write_text(render_md(rid, video, base, results), encoding="utf-8")
+    (req_path.parent / f"{rid}_verify.md").write_text(render_md(rid, report["video"], report["baseline"], results), encoding="utf-8")
     print(f"[verify] {rid} 结论 {verdict} -> {req_path.parent / (rid + '_verify.md')}")
     sys.exit(0 if verdict == "PASS" else 1)
 

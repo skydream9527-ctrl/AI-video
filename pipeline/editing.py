@@ -8,6 +8,8 @@ import uuid
 from pathlib import Path
 
 import duration
+import photo_motion
+from shot_spec import fast_stem
 import fact_review
 import state
 import timeline
@@ -26,15 +28,14 @@ def check_compilation(root, data):
     from provenance import stamp
 
     store = _locate_store_dir(root)
-    if (
-        data.get("compiled_from")
-        != stamp(
-            data,
-            root / "episode.json",
-            store / "cast_bible.json",
-            store / "store_profile.json",
-        )["compiled_from"]
-    ):
+    paths = {"episode_sha": root / "episode.json", "cast_sha": store / "cast_bible.json",
+             "store_sha": store / "store_profile.json"}
+    expected = data.get("compiled_from") or {}
+    actual = stamp(data, paths["episode_sha"], paths["cast_sha"], paths["store_sha"])["compiled_from"]
+    for key, path in paths.items():
+        if actual[key] != expected.get(key) and state.evidence_matches(path, expected.get(key), actual[key]):
+            actual[key] = expected[key]
+    if actual != expected:
         raise ValueError("剧本、角色、门店或编译产物变化，请先运行 compile")
 
 
@@ -54,10 +55,15 @@ def sources(root):
             directory = next(frames.jobs(root, [sid]))[-1]
             if not frames.ready(root, sid, directory):
                 raise ValueError(f"{sid} 角色参考图、站位或所选首帧已改变，请重新审图")
+        if shot.get("broll"):
+            if not photo_motion.current(root, shot, book):
+                raise ValueError(f"{sid} 实拍动效或已选首帧已变化，先续跑 video")
+            files.extend([photo_motion.path(root, shot), photo_motion.inputs(root, shot)[1]])
+            continue
         clip = root / CLIPS / (sid + ".mp4")
         qa = root / QA / (sid + ".asr.json")
-        fast = root / CLIPS / "fast" / f"fast_{n:02d}.mp4"
-        asr = root / QA / f"fast_{n:02d}.asr.json"
+        fast = root / CLIPS / "fast" / (fast_stem(shot, n) + ".mp4")
+        asr = root / QA / (fast.stem + ".asr.json")
         if not shot.get("first_frame") or not shot_progress(root, data, book, n)[1]:
             raise ValueError(f"{sid} 源片、变速或听写未通过当前输入校验，先续跑 video")
         files.extend(
@@ -74,7 +80,9 @@ def dependencies(root):
     files = [
         out / name for name in ("timeline.json", "edit_plan.json", "subtitles.srt")
     ]
-    for r in plan["rounds"]:
+    if "expect" in plan:
+        files.append(out / "剪辑说明.md")
+    for r in plan.get("rounds", []):
         req = out / "rounds" / (r["id"] + "_request.json")
         files.extend([req, req.parent / Path(read(req)["prompt_file"]).name])
     return {
@@ -83,23 +91,98 @@ def dependencies(root):
     }
 
 
+def check_edit(root):
+    """Read-only transfer audit. Do not rebuild a timeline or invoke a renderer."""
+    import asset_paths
+    import delivery
+    from campaign import delivery_status
+
+    out = root / EDIT
+    data = read(out / "timeline.json")
+    missing, changed, line_endings = [], [], []
+    checked, absent = {}, set()
+
+    def inspect(path, name, expected):
+        if not path.is_file():
+            if path not in absent:
+                missing.append(name)
+                absent.add(path)
+            return
+        if path not in checked:
+            checked[path] = file_sha256(path)
+        if checked[path] != expected:
+            if state.evidence_matches(path, expected, checked[path]):
+                line_endings.append(name)
+            elif name not in changed:
+                changed.append(name)
+
+    for name, ref in data["assets"].items():
+        path = timeline.asset_path(root, data, name)
+        inspect(path, name, ref["sha256"])
+    inputs = out / "inputs.json"
+    evidence = root / delivery.EVIDENCE
+    record = read(evidence) if evidence.is_file() else None
+    if record is not None:
+        inspect(inputs, inputs.name, record["inputs"])
+    if inputs.is_file() and inputs.name not in changed:
+        for key, digest in read(inputs).items():
+            path = root / key
+            if not path.resolve().is_relative_to(root.resolve()):
+                raise ValueError(f"剪辑依据越界 {key}")
+            inspect(path, key, digest)
+    if record is not None:
+        report = delivery.check_path(root, record)
+        inspect(report, report.name, record["check"])
+        if report.is_file() and report.name not in changed:
+            info = read(report)
+            inspect(asset_paths.report_path(root, info), "验收成片", record["video_sha"])
+            if info.get("baseline_sha"):
+                inspect(asset_paths.report_path(root, info, "baseline"), "字幕基线", info["baseline_sha"])
+        if record.get("renderer") == "ffmpeg":
+            folder = out / "render"
+            receipt = folder / "render.json"
+            if not receipt.is_file():
+                missing.append(receipt.name)
+            else:
+                render = read(receipt)
+                if (render.get("video_sha") != record["video_sha"]
+                        or not state.evidence_matches(inputs, render.get("inputs"))):
+                    changed.append(receipt.name)
+                # Old final_verify.json omitted the baseline hash.
+                inspect(folder / "clean.mp4", "字幕基线", render["clean_sha"])
+                if "request_sha" in render:
+                    inspect(folder / "final_request.json", "final_request.json", render["request_sha"])
+    status = delivery_status(root)
+    issues = bool(missing or changed or status in ("media_missing", "stale"))
+    return {"schema": data.get("schema"), "checked": len(checked), "missing": missing,
+            "line_endings": line_endings, "changed": changed, "delivery": status, "exit_code": 5 if issues else 0,
+            **({"waiting": "verify_media"} if issues else {})}
+
+
 def current(root, *, check_duration=True):
     data = timeline.load(root)
-    if read(root / EDIT / "inputs.json") != dependencies(root):
+    expected = read(root / EDIT / "inputs.json")
+    actual = dependencies(root)
+    if expected.keys() != actual.keys() or any(
+            not state.evidence_matches(root / key, expected[key], digest) for key, digest in actual.items()):
         raise ValueError("剪辑依据已变更，请重新执行 edit")
     if check_duration:
         duration.enforce(duration.assess(root, data["duration"], "时间线"))
     return data
 
 
-def prepare(root):
+def prepare(root, *, jianying=False):
     from campaign import delivery_status
     from edit_plan import _find_bgm, _find_in_assets
     import post
 
     out = root / EDIT
-    if (root / "07_交付/delivery.json").is_file() and delivery_status(root) == "delivered":
-        return {"ready": "delivered"}
+    if (root / "07_交付/delivery.json").is_file():
+        status = delivery_status(root)
+        if status == "delivered":
+            return {"ready": "delivered"}
+        if status == "media_missing":
+            return {"exit_code": 6, "waiting": "verify_media"}
     try:
         sources(root)
     except (visual_review.ReviewRequired, fact_review.Pending) as exc:
@@ -132,11 +215,17 @@ def prepare(root):
         return {"duration": measured, "error": measured["message"], "action": "调整镜头数量或节奏"}
     if delivery_status(root) == "delivered":
         return {"ready": "delivered"}
+    result = {"timeline": str(out / "timeline.json")}
+    if jianying:
+        from edit_plan import prepare_rounds
+        ids = prepare_rounds(out, read(out / "edit_plan.json"), current(root))
+        result.update(waiting="edit_in_jianying", rounds=ids)
+        manifest = out / "rounds/manifest.json"
+        if manifest.is_file() and read(manifest).get("problems"):
+            result["jianying_problems"] = read(manifest)["problems"]
     return {
-        "waiting": "edit_in_jianying",
+        **result,
         **({"duration": measured} if measured else {}),
-        "rounds": [r["id"] for r in read(out / "edit_plan.json")["rounds"]],
-        "timeline": str(out / "timeline.json"),
     }
 
 
@@ -148,7 +237,8 @@ def jy(root, action, rid):
     out = root / EDIT
     rounds = out / "rounds"
     req = rounds / f"{rid}_request.json"
-    ids = [r["id"] for r in read(out / "edit_plan.json")["rounds"]]
+    from jy_progress import round_ids
+    ids = round_ids(out, read(out / "edit_plan.json"), validate=action != "poll")
     if rid not in ids:
         raise ValueError("本集无需该轮")
     session_file = rounds / "session.json"
@@ -216,9 +306,12 @@ def package(data, out):
         if file_sha256(path) != info["sha256"]:
             raise ValueError("素材复制校验失败")
         info["path"] = path.relative_to(dest).as_posix()
+        if data.get("schema") == "ai-video-timeline/v3":
+            info["scope"] = "package"
     save(dest / "timeline.json", data)
     shutil.copy2(out / "subtitles.srt", dest / "subtitles.srt")
-    shutil.copy2(out / "rounds/总览_整片需求.md", dest / "剪辑说明.md")
+    overview = out / "剪辑说明.md"
+    shutil.copy2(overview if overview.is_file() else out / "rounds/总览_整片需求.md", dest / "剪辑说明.md")
     return dest
 
 

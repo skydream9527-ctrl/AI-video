@@ -21,6 +21,7 @@ from datetime import datetime
 from pathlib import Path
 
 import rules
+from shot_spec import fast_stem
 import state as ledger
 
 SCHEMA = "ai-video-baseline/v1"
@@ -83,7 +84,12 @@ def collect(project: Path) -> dict:
     shots = {}
     for idx, shot in enumerate(shots_data.get("shots") or [], start=1):
         sid = shot.get("id") or f"shot_{idx:02d}"
-        asr = _read_json(project / QA_REL / f"fast_{idx:02d}.asr.json")
+        if shot.get("broll"):
+            from photo_motion import current
+            shots[sid] = {**_shot_summary({}, None), "source": "broll", "fast_duration": shot["seconds"],
+                          "status": "passed" if current(project, shot, st) else "pending"}
+            continue
+        asr = _read_json(project / QA_REL / (fast_stem(shot, idx) + ".asr.json"))
         shots[sid] = _shot_summary(ledger.h3_of(st, sid), asr)
     run = _latest_run(project)
     return {

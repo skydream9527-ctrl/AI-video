@@ -5,6 +5,8 @@ from html import escape
 from pathlib import Path
 
 import editing
+import photo_motion
+from shot_spec import fast_stem
 import fact_review
 import flow
 import frames
@@ -39,7 +41,9 @@ def snapshot(folder, item, root, sid):
     choices = {n: p for n in range(1, 9) if (p := directory / f"{n:02}.jpg").is_file()}
     picked = frames.frame_path(root, sid)
     raw = root / editing.CLIPS / f"{sid}.mp4"
-    fast = raw.parent / "fast" / f"fast_{index:02}.mp4"
+    fast = raw.parent / "fast" / (fast_stem(shot, index) + ".mp4")
+    if shot.get("broll"):
+        raw = fast = photo_motion.path(root, shot)
     files = [folder / "campaign_plan.json", folder / "brief.json", root / "episode.json",
              root / editing.SHOTS, root / frames.CARDS, ref, picked, directory / "pick.json",
              raw, fast, root / editing.EDIT / "timeline.json",
@@ -104,7 +108,9 @@ def card(folder, item, root, sid, timeline, scan):
             url = escape(path.as_uri())
             body.append(f'<a href="{url}" target="_blank" rel="noopener"><img loading="lazy" '
                         f'src="{url}" alt="{label}"><br>{label}</a>')
-    body.append('</div><section>' + player(raw, "原速", scan) + player(fast, "变速", scan) + '</section>')
+    players = (player(fast, "实拍动效 · 静音", scan) if shot.get("broll")
+               else player(raw, "原速", scan) + player(fast, "变速", scan))
+    body.append('</div><section>' + players + '</section>')
     for sub in timeline.get("subtitles", []):
         if sub.get("shot") == sid:
             body.append(f'<p>时间线 {sub["start"]:.2f} – {sub["end"]:.2f}s　'

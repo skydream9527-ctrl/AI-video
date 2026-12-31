@@ -2,8 +2,10 @@
 
 from pathlib import Path
 
+import asset_paths
+
 from campaign_common import _load_json as read
-from state import file_sha256
+from state import evidence_matches, file_sha256
 
 ACTIVE = {"accepted", "queued", "pending", "running", "in_progress", "waiting_user"}
 FAILED = {"failed", "error", "cancelled", "not_submitted", "blocked"}
@@ -82,18 +84,34 @@ def checked(rounds, rid, session):
     if latest.get("status") in FAILED | ACTIVE or latest.get("export_failed"):
         return False
     report = read(path)
-    video = Path(report.get("video", ""))
+    root = rounds.parent.parent
+    video = asset_paths.report_path(root, report)
     exports = [e for e in session.get("exports", []) if e["round"] == rid]
     return (
         report.get("verdict") == "PASS"
         and video.is_file()
-        and (not exports or video.resolve() == Path(exports[-1]["path"]).resolve())
+        and asset_paths.baseline_matches(root, report)
+        and (not exports or video.resolve() == asset_paths.resolve(root, exports[-1]).resolve())
         and (
             not exports
             or exports[-1].get("requestId") == report.get("export_request_id")
         )
+        and (not exports or exports[-1].get("sha256", report.get("video_sha")) == report.get("video_sha"))
         and file_sha256(video) == report.get("video_sha")
     )
+
+
+def round_ids(edit, plan, *, validate=True):
+    if "expect" not in plan:
+        return [r["id"] for r in plan.get("rounds", [])]
+    path = edit / "rounds/manifest.json"
+    if not path.is_file():
+        return []
+    meta = read(path)
+    if validate and (not evidence_matches(edit / "edit_plan.json", meta["plan_sha"]) or any(
+            Path(name).name != name or not evidence_matches(path.parent / name, digest) for name, digest in meta["files"].items())):
+        raise ValueError("剪映轮次与剪辑依据不一致，请先核对原轮次和会话")
+    return meta["rounds"]
 
 
 def progress(root, delivered=None):
@@ -116,7 +134,7 @@ def progress(root, delivered=None):
     evidence = root / EVIDENCE
     film = read(evidence).get("renderer") if evidence.is_file() else None
     # ffmpeg 成片总是先于精修就绪，不能因此看不到剪映走到哪一步
-    refining = film == "ffmpeg" and started(session)
+    refining = film == "ffmpeg" and (started(session) or (rounds / "manifest.json").exists())
     if delivered == "delivered" and not refining:
         return {"next": "done"}
     if delivered == "verified" and not refining:
@@ -127,8 +145,7 @@ def progress(root, delivered=None):
         }
     if waiting:
         return waiting
-    for step in read(plan).get("rounds", []):
-        rid = step["id"]
+    for rid in round_ids(edit, read(plan)):
         latest = next(
             (t for t in reversed(session.get("tasks", [])) if t["round"] == rid), {}
         )
@@ -155,11 +172,11 @@ def progress(root, delivered=None):
                 return {
                     **detail,
                     "next": "verify_delivery",
-                    "video": read(report)["video"],
+                    "video": str(asset_paths.report_path(root, read(report))),
                 }
             continue
         if exported:
-            video = Path(exported["path"])
+            video = asset_paths.resolve(root, exported)
             action = "check" if video.is_file() else "repair_export"
             if report.is_file() and video.is_file():
                 old = read(report)

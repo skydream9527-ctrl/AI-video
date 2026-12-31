@@ -16,11 +16,16 @@ import argparse
 import json
 from pathlib import Path
 
+import shot_spec
 from check_shots import check, report
 from rules import total_prompt
 
 
 def build(shot: dict, spec: dict, i2v: bool) -> dict:
+    if shot.get("broll"):
+        raise ValueError("实拍动效无需 H3 工作流")
+    if "frames" in shot or "length" in shot:
+        spec = shot_spec.resolve(shot, spec)
     if shot.get("h3_prompt") and not i2v:
         raise SystemExit(f"[build] {shot['id']} 的 h3_prompt 需要首帧，请使用 --i2v")
     prompt = total_prompt(shot)
@@ -111,12 +116,17 @@ def main() -> None:
     for shot in data["shots"]:
         if a.only and shot["id"] not in a.only:
             continue
+        if shot.get("broll"):
+            print(f"[build] {shot['id']} 实拍动效，跳过 H3")
+            continue
+        if a.frames is not None:
+            shot = {**shot, "frames": a.frames, "seconds": a.frames / spec["fps"]}
         wf = build(shot, spec, a.i2v)
         suffix = ("_" + a.tag) if a.tag else ""
         prefix = "h3_i2v" if a.i2v else "h3_t2v"
         out = out_dir / f"wf_{prefix}_{shot['id']}{suffix}_api.json"
         out.write_text(json.dumps(wf, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"[build] {out.name}  {spec['width']}x{spec['height']} / {spec['frames']} 帧 / "
+        print(f"[build] {out.name}  {spec['width']}x{spec['height']} / {wf['6']['inputs']['length']} 帧 / "
               f"{spec['steps']} 步 / seed {shot['seed']} / "
               f"{'首帧 ' + shot['first_frame'] if a.i2v else 'T2V'}")
 

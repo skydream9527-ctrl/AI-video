@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""由 shots.json + 变速后素材的实际时长 + 听写结果，自动算出剪辑计划并生成剪映需求。
+"""由 shots.json + 变速后素材的实际时长 + 听写结果，自动算出剪辑计划和验收要求。
 
 叠化点、字幕时间、BGM 区间、尾卡区间以前都是手算后写进剪辑需求，改一次变速倍率就要
 整表重算；本脚本从实测数据出发一次算完，是这些数字的唯一来源。
@@ -10,11 +10,7 @@
 前置条件：已跑过 bridge.py run-project（或 local_speedup.py + qa_shot.py），
   <项目>/04_切片视频/fast/fast_01..NN.mp4 与 <项目>/03_分镜/qa/fast_01..NN.asr.json 齐备。
 产物（写入 <项目>/06_剪映工程/，与项目目录骨架一致）：
-  edit_plan.json              剪辑计划（时间线、转场、字幕、BGM、尾卡）+ 各轮验收预期
-  rounds/rNN_<主题>.md        分轮需求（见 jy_rounds.py：r01 骨架 → r02 字号校准 → r03 字幕补齐 → r04 BGM）
-  rounds/rNN_request.json     该轮提交参数（附件为 {path,name} 对象），由 jy_flow.py submit 提交
-  rounds/index.md             轮次总表与逐轮命令；rounds/总览_整片需求.md 为整片需求（人看，不提交）
-  再次运行时旧 rounds/ 整体归档为 rounds_<时间>/，不覆盖已提交记录。
+  edit_plan.json、timeline.json、subtitles.srt、剪辑说明.md。剪映精修另用 aiv.py jy <项目> prepare。
 BGM 查找顺序：本项目 02_素材/BGM_*.mp3 → 系列共享 视频项目/_系列共享/BGM_*.mp3。
 shots.json 可选顶层 tail_subtitle：尾卡静帧上的文字轨字幕（承接「金句移到尾卡」创作规则）。
 """
@@ -27,7 +23,10 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+import asset_paths
 import rules
+from export_spec import expectation
+from shot_spec import fast_stem
 import post
 import visual_review
 from ffmpeg_path import probe_duration, require_ffmpeg
@@ -156,7 +155,8 @@ def build_plan(data: dict, durations: dict, asr: dict, tail_file: str | None,
     shots = data["shots"]
     for i, shot in enumerate(shots, 1):
         d = durations[shot["id"]]
-        segments.append({"id": shot["id"], "file": f"fast_{i:02d}.mp4", "start": round(t, 3),
+        segments.append({"id": shot["id"], "file": fast_stem(shot, i) + ".mp4", "start": round(t, 3),
+                        **({"broll": True} if shot.get("broll") else {}),
                         "end": round(t + d, 3), "duration": d})
         lines = [str(x) for x in shot.get("lines") or []]
         timing = _reviewed_timing(shot)
@@ -237,7 +237,7 @@ def render_markdown(plan: dict, name: str, export_name: str, bgm_file: str | Non
         else:
             opening_card_block = (
                 f"**片头真实门头静帧（画中画叠加，不拉长总时长）**：附件 `{opening_card['file']}` 作为实拍静帧叠加在 "
-                f"`fast_01.mp4` 开头 **{opening_card['start']:.2f}–{opening_card['end']:.2f}s**"
+                f"`{segs[0]['file']}` 开头 **{opening_card['start']:.2f}–{opening_card['end']:.2f}s**"
                 f"（时长 {opening_card['duration']:.2f}s），等比例铺满 720×1280、不裁切招牌文字、不加动画/特效/缩放，"
                 "不改变底层主视频与原声位置。\n\n"
             )
@@ -310,7 +310,7 @@ def render_markdown(plan: dict, name: str, export_name: str, bgm_file: str | Non
         f"**节奏**：{plan['style']['rhythm']}。**转场**：{points} 处各用 **{plan['style']['transition']:.2f} 秒「叠化」（交叉溶解）**，画面不经过黑场；叠化不得让成片变短。"
         "禁止闪黑、马赛克、碎片/网格溶解、百叶窗、缩放、旋转以及任何其它转场。"
         "衔接处音频做 0.15s 交叉淡化，**不得切掉任何一句台词的尾字**；若交叉淡化会切字，只对画面叠化、音频不做淡化。\n\n"
-        f"**原声（最高优先级）**：各段自带中文对白是视频模型（MiniMax H3）原生生成、口型与语音已对齐，"
+        f"**原声（最高优先级）**：实拍动效段保持静音，其他镜头自带的中文对白是视频模型（MiniMax H3）原生生成、口型与语音已对齐，"
         f"{speed_note}"
         "**保留全部原声与环境音，禁止配音、TTS、朗读、变声、替换人声、静音主视频原声、自动音量、ducking、人声增强**，"
         "不得在时间线上改动对白位置。\n\n"
@@ -331,7 +331,7 @@ def render_markdown(plan: dict, name: str, export_name: str, bgm_file: str | Non
 def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    ap = argparse.ArgumentParser(description="shots.json + 实测时长 + 听写 -> 剪辑计划与剪映需求")
+    ap = argparse.ArgumentParser(description="shots.json + 实测时长 + 听写 -> 剪辑计划与验收要求")
     ap.add_argument("shots", help="shots.json 路径")
     ap.add_argument("--tail", type=float, default=None, help="门头尾卡时长（秒），0 表示不加尾卡")
     ap.add_argument("--target-total", type=float, default=None,
@@ -361,14 +361,17 @@ def main() -> None:
     fact_review.require(project, data)
     durations, asr = {}, {}
     for i, shot in enumerate(data["shots"], 1):
-        fast = fast_dir / f"fast_{i:02d}.mp4"
+        if shot.get("broll"):
+            durations[shot["id"]] = shot["seconds"]
+            continue
+        fast = fast_dir / (fast_stem(shot, i) + ".mp4")
         if not fast.is_file():
             raise SystemExit(f"[edit_plan] 缺少变速素材 {fast}，先运行 bridge.py run-project")
         speed = book["shots"].get(shot["id"], {}).get("speed", {})
         if (speed.get("subtitle_mask") != shot.get("subtitle_mask")
                 or (shot.get("subtitle_mask") and speed.get("dst_sha") != file_sha256(fast))):
             raise SystemExit(f"[edit_plan] {shot['id']} 字幕修补与变速素材不一致，请先续跑 video")
-        asr_file = qa_dir / f"fast_{i:02d}.asr.json"
+        asr_file = qa_dir / (fast.stem + ".asr.json")
         if not asr_file.is_file():
             raise SystemExit(f"[edit_plan] 缺少变速后听写结果 {asr_file}，先运行 bridge.py run-project 或 qa_shot.py")
         qa = json.loads(asr_file.read_text(encoding="utf-8-sig"))
@@ -434,24 +437,62 @@ def main() -> None:
     name = re.sub(r"^\d+_", "", project.name)
     display = str(data.get("project") or name)
     segment_files = [fast_dir / s["file"] for s in plan["segments"]]
-    rounds = build_rounds(plan, display, segment_files, opening_path, tail, bgm)
 
     out_dir.mkdir(parents=True, exist_ok=True)
     rounds_dir = out_dir / "rounds"
-    _archive_rounds(rounds_dir)
-    problems = write_rounds(rounds_dir, rounds, display, name)
+    if rounds_dir.is_dir():
+        from jy_progress import pending
+        session_file = rounds_dir / "session.json"
+        if session_file.is_file():
+            waiting = pending(json.loads(session_file.read_text(encoding="utf-8-sig")))
+            if waiting and waiting["next"] == "poll":
+                raise ValueError("剪映仍有待处理任务，请先核实会话")
+        _archive_rounds(rounds_dir)
     overview = render_markdown(plan, display, f"final_{name}_720P.mp4", bgm.name if bgm else None)
-    (rounds_dir / "总览_整片需求.md").write_text(overview, encoding="utf-8")
+    (out_dir / "剪辑说明.md").write_text(overview, encoding="utf-8")
     timeline.write(out_dir, plan, [*segment_files, opening_path, tail, bgm])
-    plan_out = dict(plan, name=name, display_name=display, jianying_problems=problems, rounds=[
-        {"id": r["id"], "title": r["title"], "mode": r["mode"], "expect": r["expect"]} for r in rounds])
+    problems = check_limits("", list(filter(None, [*segment_files, opening_path, tail])))
+    plan_out = dict(plan, name=name, display_name=display, jianying_problems=problems,
+                    expect=expectation(plan, plan["subtitles"], True, bool(bgm)))
     (out_dir / "edit_plan.json").write_text(json.dumps(plan_out, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[edit_plan] 成片约 {plan['total']:.2f}s，{len(plan['subtitles'])} 条字幕，"
-          f"{len(rounds)} 轮（{' → '.join(r['id'] + r['title'] for r in rounds)}）-> {rounds_dir}")
+    print(f"[edit_plan] 成片约 {plan['total']:.2f}s，{len(plan['subtitles'])} 条字幕 -> {out_dir}")
     if problems:
         # 正式成片由 ffmpeg 渲染，剪映限制只影响可选的分轮精修（jy_flow 提交前会再次拦截）
         print("[edit_plan] 提示：以下轮次超出剪映提交限制，不影响 ffmpeg 成片，精修前需先精简：\n  "
               + "\n  ".join(problems), flush=True)
+
+
+def prepare_rounds(out_dir, plan, data):
+    """An optional sidecar, never an input of a new FFmpeg render."""
+    from orchestrator import save
+    from jy_progress import round_ids
+
+    ids = round_ids(out_dir, plan)
+    if ids or "expect" not in plan:
+        return ids
+    assets = data["assets"]
+
+    def source(item):
+        return Path(assets[item["file"]]["path"]) if item and item.get("file") else None
+
+    rounds = build_rounds(plan, plan["display_name"], [source(s) for s in plan["segments"]],
+                          source(plan.get("opening_card")), source(plan.get("tail_card")), source(plan["bgm"]))
+    directory = out_dir / "rounds"
+    directory.mkdir(exist_ok=True)
+    session = directory / "session.json"
+    if session.is_file():
+        from jy_progress import started
+        if started(json.loads(session.read_text(encoding="utf-8-sig"))):
+            raise ValueError("已有剪映会话，先核对 jy status，不能覆盖原轮次")
+    problems = write_rounds(directory, rounds, plan["display_name"], plan["name"], root=out_dir.parent)
+    ids = [r["id"] for r in rounds]
+    files = [directory / f"{r['id']}_{r['title']}.md" for r in rounds]
+    files.extend(directory / f"{rid}_request.json" for rid in ids)
+    save(directory / "manifest.json", {
+        "plan_sha": file_sha256(out_dir / "edit_plan.json"), "rounds": ids, "problems": problems,
+        "files": {p.name: file_sha256(p) for p in files},
+    })
+    return ids
 
 
 def _asr_matches(qa: dict, asr_file: Path, clip: Path) -> bool:
@@ -472,7 +513,7 @@ def _archive_rounds(rounds_dir: Path) -> None:
     verify_export 不会误取旧导出）。
     """
     if rounds_dir.is_dir() and any(rounds_dir.iterdir()):
-        dest = rounds_dir.with_name(f"rounds_{datetime.now():%Y%m%d_%H%M%S}")
+        dest = rounds_dir.with_name(f"rounds_{datetime.now():%Y%m%d_%H%M%S_%f}")
         rounds_dir.rename(dest)
         print(f"[edit_plan] 旧轮次记录已归档 -> {dest.name}（新剪映工程请从 r01 重新提交）")
         rounds_dir.mkdir(parents=True, exist_ok=True)
@@ -496,7 +537,7 @@ def _carry_jy_binding(old_session: Path, new_session: Path) -> None:
     print(f"[edit_plan] 剪映工程绑定已沿用（{binding.get('projectName') or binding['projectId']}）", flush=True)
 
 
-def write_rounds(rounds_dir: Path, rounds: list[dict], display: str, name: str) -> list[str]:
+def write_rounds(rounds_dir: Path, rounds: list[dict], display: str, name: str, *, root=None) -> list[str]:
     """逐轮写需求 md + 提交参数 json + index.md；返回超限问题列表。"""
     problems: list[str] = []
     rows = []
@@ -506,7 +547,8 @@ def write_rounds(rounds_dir: Path, rounds: list[dict], display: str, name: str) 
         request = {
             "round": r["id"], "title": r["title"], "mode": r["mode"], "name": display,
             "prompt_file": prompt_file.name,
-            "attachments": [{"path": str(Path(p).resolve()), "name": Path(p).name} for p in r["attachments"]],
+            "attachments": [{"name": p.name, **(asset_paths.reference(root, p) if root else
+                                                {"path": str(p.resolve())})} for p in r["attachments"]],
             "export_title": f"{name}_{r['id']}",
             "expect": r["expect"],
         }

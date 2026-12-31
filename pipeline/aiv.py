@@ -41,6 +41,7 @@ def parser():
     p.add_argument("--batch-size", type=int, default=4)
     p = add("plan", "校验与排序，默认按分数筛选，可指定正式创意")
     p.add_argument("--ideas", nargs="+")
+    add("check-edit", "只读核对单集时间线、媒体和验收记录，无需共享盘")
     add("stats", "按生成记录统计重试、首过率、耗时和交付率")
     add("status", "查看进度与下一步")
     add("cast-review", "按角色生成跨镜画面与原声对照").add_argument(
@@ -180,6 +181,9 @@ def _dispatch(a):
 
         return build([root, *a.compare])
 
+    if a.cmd == "check-edit":
+        from editing import check_edit
+        return check_edit(root)
     if a.cmd == "stats":
         from production_stats import summarize
 
@@ -257,7 +261,7 @@ def _dispatch(a):
 
         if a.cmd == "jy":
             if a.action == "prepare":
-                result = editing.prepare(root)
+                result = editing.prepare(root, jianying=True)
                 if result.get("error"):
                     result["exit_code"] = 5
                 return result

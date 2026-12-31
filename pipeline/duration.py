@@ -135,7 +135,10 @@ def fitted_speed(root, ep, spec, default):
         fixed += seconds(opening.get("duration", 0.8))
     if _find_in_assets(root, "门头尾卡*.jpg"):
         fixed += preset(ep.get("edit_style"))["tail"]
-    raw = len(ep["shots"]) * _shot_seconds(spec)
+    fixed += sum(s["seconds"] for s in ep["shots"] if s.get("broll"))
+    raw = sum(s.get("seconds", _shot_seconds(spec)) for s in ep["shots"] if not s.get("broll"))
+    if not raw:
+        return 1.0
     return fit(raw, fixed, target)["factor"]
 
 
@@ -146,17 +149,20 @@ def preflight(root, plan):
     result = assess(root, plan["total"], "预演")
     if not result or result["status"] == "ok" or not result["target_sec"]:
         return result
-    segments = plan["segments"]
+    segments = [s for s in plan["segments"] if not s.get("broll")]
+    extra = len(plan["segments"]) - len(segments)
+    if not segments:
+        return result
     body = sum(s["duration"] for s in segments)
     fixed = plan["total"] - body
     raw = body * plan["speedup_factor"] / len(segments)
     # The storyboard grid supports 16 shots. Jianying's attachment limit is advisory.
-    budget = 16
+    budget = 16 - extra
     if result["target_sec"] > fixed:
         proposal = fit(raw * len(segments), fixed, result["target_sec"])
         result["same_shots"] = proposal
         result["message"] += (
-            f"。保留现有 {len(segments)} 镜，fit_duration 可用 "
+            f"。保留现有 {len(segments) + extra} 镜，fit_duration 可用 "
             f"{proposal['factor']:g} 倍，约 {proposal['seconds']:g} 秒"
         )
     choices = []
@@ -175,7 +181,7 @@ def preflight(root, plan):
             ]
         if variants:
             n, t = min(variants, key=lambda pair: abs(pair[1] - result["target_sec"]))
-            choices.append({"pacing": preset, "shots": n, "seconds": t})
+            choices.append({"pacing": preset, "shots": n + extra, "seconds": t})
     result["options"] = choices
     if choices:
         result["message"] += "。保持片头尾卡可选 " + "、".join(

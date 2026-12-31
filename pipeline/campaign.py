@@ -379,7 +379,7 @@ def _legacy_progress(ep_dir: Path, shot: dict, sid: str, idx: int) -> tuple[bool
 
 
 def delivery_status(ep_dir: Path) -> str:
-    from state import file_sha256
+    from state import evidence_matches, file_sha256
     deliver = ep_dir / "07_交付"
     manifest = deliver / "delivery.json"
     if manifest.is_file():
@@ -395,14 +395,16 @@ def delivery_status(ep_dir: Path) -> str:
                 return "stale"
             if not path.is_file():
                 return "media_missing" if path.suffix.lower() == ".mp4" else "stale"
-            if file_sha256(path) != digest:
+            if not evidence_matches(path, digest):
                 return "stale"
         if data.get("verdict") == "PASS" and data.get("report_sha"):
             report = deliver / "质检报告.md"
-            if report.is_file() and file_sha256(report) == data["report_sha"]:
+            if evidence_matches(report, data["report_sha"]):
                 return "delivered"
         return "exported"
-    from delivery import verified
+    from delivery import missing_export, verified
+    if missing_export(ep_dir):
+        return "media_missing"
     if verified(ep_dir):
         return "verified"
     if any(deliver.glob("*.mp4")):
@@ -428,6 +430,7 @@ def campaign_status(plan_path: Path) -> list[dict]:
         shot_total = 0
         ff_ready = 0
         src_pass = 0
+        local = local_ready = 0
         fast_pass = 0
         visual = {}
         if compiled:
@@ -452,7 +455,11 @@ def campaign_status(plan_path: Path) -> list[dict]:
                     source_ok, fast_ok = _legacy_progress(ep_dir, s, sid, idx)
                 else:
                     source_ok, fast_ok = shot_progress(ep_dir, sdata, book, idx, reports_only=reports_only)
-                src_pass += source_ok
+                if s.get("broll"):
+                    local += 1
+                    local_ready += fast_ok
+                else:
+                    src_pass += source_ok
                 fast_pass += fast_ok
                 if book is not None and fast_ok:
                     ready.add(sid)
@@ -478,7 +485,8 @@ def campaign_status(plan_path: Path) -> list[dict]:
             "compiled": compiled,
             "shots": shot_total,
             "first_frames": f"{ff_ready}/{shot_total}" if shot_total else "0/0",
-            "h3_pass": f"{src_pass}/{shot_total}" if shot_total else "0/0",
+            "h3_pass": f"{src_pass}/{shot_total - local}",
+            **({"broll_ready": f"{local_ready}/{local}"} if local else {}),
             "fast_pass": f"{fast_pass}/{shot_total}" if shot_total else "0/0",
             **visual,
             "jianying_ready": jy_req,
@@ -583,7 +591,7 @@ def main() -> None:
                 done = "✅" if r["delivered"] else ("🟡" if r["compiled"] else "⬜")
                 print(
                     f"{done} {star} {r['id']} {r['title']} [{r['template']}] | "
-                    f"首帧 {r['first_frames']} | 原速听写 {r['h3_pass']} | 变速听写 {r['fast_pass']} | "
+                    f"首帧 {r['first_frames']} | 原速听写 {r['h3_pass']} | 实拍动效 {r.get('broll_ready', '-')} | 剪辑片就绪 {r['fast_pass']} | "
                     f"画面 {r.get('visual_pass', '-')} | "
                     f"剪映请求 {'✅' if r['jianying_ready'] else '⬜'} | 成片 {'✅' if r['delivered'] else '⬜'}"
                 )

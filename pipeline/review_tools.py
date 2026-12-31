@@ -12,6 +12,7 @@ import quality
 import state
 from campaign_common import _load_json as read
 from ffmpeg_path import require_ffmpeg
+from shot_spec import fast_stem
 from machine_profile import default_asr_device
 
 
@@ -32,7 +33,7 @@ def inputs(root, only, track):
     tasks = []
     for index, shot in enumerate(data["shots"], 1):
         sid = shot["id"]
-        if only and sid not in only:
+        if shot.get("broll") or (only and sid not in only):
             continue
         row = book["shots"].get(sid, {})
         h3, speed = row.get("h3", {}), row.get("speed", {})
@@ -45,7 +46,7 @@ def inputs(root, only, track):
         if track in ("raw", "both"):
             tasks.append((shot, index, raw, sha, "raw"))
         if track in ("fast", "both"):
-            fast = raw.parent / "fast" / f"fast_{index:02}.mp4"
+            fast = raw.parent / "fast" / (fast_stem(shot, index) + ".mp4")
             factor = data.get("speedup", {}).get("factor")
             if (not factor or not state.speed_fresh(book, sid, factor, sha, shot.get("subtitle_mask"))
                     or speed.get("dst") != fast.name or not fast.is_file()
@@ -140,7 +141,16 @@ def preview(root, max_loss=1.5, protect=None):
     if _find_in_assets(root, "门头尾卡*.jpg"):
         total += style(data)["tail"]
     rows = []
-    for shot, index, clip, digest, _ in tasks:
+    clips = {i: p for _, i, p, _, _ in tasks}
+    for index, shot in enumerate(data["shots"], 1):
+        if shot.get("broll"):
+            if not shot_progress(root, data, book, index)[1]:
+                raise ValueError(f"{shot['id']} 实拍动效需更新")
+            total += shot["seconds"]
+            rows.append({"shot": shot["id"], "duration": shot["seconds"],
+                         "possible_frames": [0, 0], "reason": "固定实拍动效"})
+            continue
+        clip = clips[index]
         sid = shot["id"]
         qa = read(root / editing.QA / (clip.stem + ".asr.json"))
         if not shot_progress(root, data, book, index)[1]:

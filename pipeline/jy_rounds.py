@@ -18,13 +18,14 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from export_spec import SUB_CENTER, expectation as _expect
+
 PROMPT_LIMIT = 2999     # 剪映 MCP 按 Array.from 计字符；Python len(str) 同为按码点计
 ATTACH_LIMIT = 10
 FONT_SIZE = 20          # 720x1280 两行字幕推荐字号（12-19 字号 12 事故后固化）
 FONT_MIN = 18
 CHAR_PX = 75            # 字号 20 时导出画面上单字高约 75px
 SUB_LINE_LIMIT = 8      # 每行最多汉字数
-SUB_CENTER = 0.76       # 字幕块中心位于画面高度的比例
 TRANSITION = 0.15
 BGM_DB = -26
 CALIBRATION_COUNT = 2
@@ -110,7 +111,7 @@ def _opening_block(oc: dict | None) -> str:
     if not oc:
         return ""
     where = ("独立前置在主轨" if oc["mode"] == "prepend"
-             else "作为画中画叠在 `fast_01.mp4` 开头（不拉长总时长、不动底层主视频与原声）")
+             else "作为画中画叠在第一段主视频开头（不拉长总时长、不动底层主视频与原声）")
     return (f"**片头门头静帧**：附件 `{oc['file']}` {where} **{oc['start']:.2f}–{oc['end']:.2f}s**，"
             "等比例铺满 720×1280、不裁切招牌文字、不加动画/特效/缩放。\n\n")
 
@@ -198,22 +199,6 @@ def _r04(plan: dict, name: str, bgm_name: str | None, has_subs: bool) -> str:
         f"{voice_rules()}\n\n"
         "完成后列出：BGM 文件名、条数、起止区间与音量。**本轮不要导出**。\n"
     )
-
-
-def _expect(plan: dict, subtitles: list[dict], tail_subtitle: bool, bgm: bool) -> dict:
-    tc = plan.get("tail_card")
-    return {
-        "width": 720, "height": 1280, "fps": 24,
-        "duration": plan["total"],
-        "transitions": [t["time"] for t in plan["transitions"]],
-        "subtitle_center": plan.get("style", {}).get("subtitle_center", SUB_CENTER),
-        "tail_center": plan.get("style", {}).get("tail_center", .80),
-        "tail": {"start": tc["start"], "end": tc["end"]} if tc else None,
-        "subtitles": [{"start": s["start"], "end": s["end"], "text": "／".join(s["lines"])} for s in subtitles],
-        "tail_subtitle": ({"start": tc["start"], "end": tc["end"], "text": "／".join(tc["subtitle"])}
-                          if tail_subtitle and tc and tc.get("subtitle") else None),
-        "bgm": bgm,
-    }
 
 
 def build_rounds(plan: dict, name: str, segment_files: list[Path], opening: Path | None,

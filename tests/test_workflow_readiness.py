@@ -195,7 +195,7 @@ class Jianying(unittest.TestCase):
         self.assertEqual(self.status(), {"next": "prepare"})
         with patch("editing.prepare", return_value={"rounds": ["r01"]}) as prepare:
             self.assertEqual(execute("jy", self.root, "prepare")["rounds"], ["r01"])
-            prepare.assert_called_once_with(self.root.resolve())
+            prepare.assert_called_once_with(self.root.resolve(), jianying=True)
 
     def test_disconnect_returns_recovery_step(self):
         def disconnected(*args):

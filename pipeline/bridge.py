@@ -59,6 +59,8 @@ from machine_profile import (
 import qa_shot
 import runlog
 import state as ledger
+import photo_motion
+import shot_spec
 import visual_review
 from store_locator import store_subdir
 
@@ -464,6 +466,8 @@ def _effective_shot(shot: dict, seed: int, boosted: bool) -> dict:
 
 def _input_sha(shot: dict, spec: dict, frame_sha: str | None) -> str:
     """同 seed 同输入必然出同一条片；输入指纹 = 提示词 + 时长 + 规格 + 首帧内容。"""
+    if "frames" in spec and "fps" in spec and ("frames" in shot or "length" in shot):
+        spec = shot_spec.resolve(shot, spec)
     prompts = ("h3_prompt",) if shot.get("h3_prompt") else ("kf_prompt", "motion_prompt", "audio_prompt")
     fields = {k: shot.get(k) for k in (*prompts, "seconds", "frames")}
     return ledger.text_sha(json.dumps(fields, ensure_ascii=False, sort_keys=True),
@@ -626,7 +630,15 @@ def _run_project_impl(path: Path, out_dir: str | None, timeout: int, i2v: bool,
 
     failures: dict[str, str] = {}
     for shot in shots:
-        book, err = _generate_shot(ctx, shot, book)
+        if shot.get("broll"):
+            try:
+                book = _save(ctx, photo_motion.prepare(ctx, shot, book, ffmpeg))
+                print(f"[run-project] {shot['id']} 实拍动效已就绪，跳过 H3 和听写", flush=True)
+                continue
+            except (ValueError, OSError, subprocess.CalledProcessError) as exc:
+                err = str(exc)
+        else:
+            book, err = _generate_shot(ctx, shot, book)
         if err:
             failures = {**failures, shot["id"]: err}
             print(f"[run-project] {shot['id']} 未完成，已记入 state.json，继续下一镜：{err}", flush=True)
@@ -640,13 +652,13 @@ def _run_project_impl(path: Path, out_dir: str | None, timeout: int, i2v: bool,
         print(message, flush=True)
         raise PartialFailure(message)
     if visual_review.required(data):
-        print("[run-project] 本次所选镜头原速和变速听写通过。剪辑前请逐镜复核画面并试听。")
+        print("[run-project] 所选镜头已就绪。剪辑前逐镜看画面，H3 镜另需试听原片和变速片。")
         campaign = project.parent.parent
         if (campaign / "campaign_plan.json").is_file():
             print(f'先查看进度  python pipeline/aiv.py status "{campaign}"')
         print(f'记录复核结果（填 pass 或 fail）  python pipeline/aiv.py review-shot "{project}" 镜号 结果 --note "复核依据"')
     else:
-        print(f"[run-project] 全部完成；生成剪映需求：python pipeline/edit_plan.py {path}")
+        print(f"[run-project] 全部完成；生成剪辑计划：python pipeline/edit_plan.py {path}")
 
 
 def _save(ctx: _RunContext, book: dict) -> dict:
@@ -916,13 +928,13 @@ def _speed_all(ctx: _RunContext, data: dict, only: list[str] | None, skip: set[s
     missing: dict[str, str] = {}
     for i, shot in enumerate(data["shots"], 1):
         sid = shot["id"]
-        if (only and sid not in only) or sid in skip:
+        if shot.get("broll") or (only and sid not in only) or sid in skip:
             continue
         clip = ctx.out_dir / f"{sid}.mp4"
         if not clip.is_file():
             missing = {**missing, sid: f"缺少 {clip.name}，无法变速；用 --only {sid} 生成后重跑"}
             continue
-        dst, fast_qa = fast_dir / f"fast_{i:02d}.mp4", ctx.qa_dir / f"fast_{i:02d}.asr.json"
+        dst = fast_dir / (shot_spec.fast_stem(shot, i) + ".mp4")
         src_sha = ledger.file_sha256(clip)
         mask = shot.get("subtitle_mask")
         fresh = ledger.speed_fresh(book, sid, factor, src_sha, mask)
