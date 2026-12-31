@@ -1,4 +1,4 @@
-"""只试跑《最后一条》。两次本地审阅，支持中断续跑，不代选、不自动交付。"""
+"""只试跑《最后一条》。支持本地 AI 审阅和中断续跑，渲染后保留最终验收。"""
 
 import argparse
 import json
@@ -75,7 +75,7 @@ def review(root, item, pending, name):
                 del pending[sid]
 
 
-def run(root, doc):
+def run(root, doc, *, auto=False):
     ensure_open(root)
     ownership.check(root)
     new_project = not root.exists()
@@ -95,6 +95,20 @@ def run(root, doc):
         raise ValueError("请核对第二版剧本与 H3 动作设置")
     if ownership.mount():
         ownership.claim(root)
+    if auto:
+        import ai_review
+        print("自动模式，两次审阅都在本机完成，无需操作审阅页。", flush=True)
+        ai_review.process(root, data, checked=new_project)
+    else:
+        manual(root, data, ep, new_project)
+    result = render_ffmpeg.produce(root, reuse=True)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    if result.get("exit_code"):
+        raise SystemExit(result["exit_code"])
+    print(f"请查看试片　{root / render_ffmpeg.RENDER / render_ffmpeg.FINAL}")
+
+
+def manual(root, data, ep, new_project):
     item = {"id": EPISODE, "primary_selling_point": ep["primary_selling_point"]}
     book = state.load(root / "state.json", root.name)
     missing = {sid: {"pick"} for sid, _, _, _, _, folder in frames.jobs(root)
@@ -119,15 +133,11 @@ def run(root, doc):
         if fact_review.inspect(root, shot, i, data)["pending"]:
             pending.setdefault(shot["id"], set()).add("facts")
     review(root, item, pending, "clips")
-    result = render_ffmpeg.produce(root, reuse=True)
-    print(json.dumps(result, ensure_ascii=False, indent=2))
-    if result.get("exit_code"):
-        raise SystemExit(result["exit_code"])
-    print(f"请查看试片　{root / render_ffmpeg.RENDER / render_ffmpeg.FINAL}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--auto", action="store_true", help="本地 AI 选帧和审片，通过后自动剪辑")
     parser.add_argument("--preview", action="store_true", help="只在临时目录编译本集，不提交 GPU 任务")
     args = parser.parse_args()
     doc = next(d for d in draft.scripts() if d["episode_id"] == EPISODE and d["title"] == TITLE)
@@ -139,7 +149,7 @@ def main():
     root = draft.OUT_PARENT / f"{EPISODE}_{TITLE}"
     print(f"《{TITLE}》　{root}", flush=True)
     with production_guard.episode(root):
-        run(root, doc)
+        run(root, doc, auto=args.auto)
 
 
 if __name__ == "__main__":

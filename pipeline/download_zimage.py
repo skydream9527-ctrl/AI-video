@@ -208,7 +208,7 @@ def fetch_segment(url: str, seg_path: Path, seg_start: int, seg_end: int,
 
 
 def download_one(item: dict, models_root: Path, workers: int,
-                 checksum: bool, force: bool) -> str:
+                 checksum: bool, force: bool, *, sources=None) -> str:
     """返回状态：skipped / downloaded / verified-skip。"""
     target_dir = models_root / item["subdir"]
     target = target_dir / item["name"]
@@ -255,7 +255,7 @@ def download_one(item: dict, models_root: Path, workers: int,
     def worker(idx: int, seg_start: int, seg_end: int) -> None:
         seg_path = seg_paths[idx]
         last_err = ""
-        for source_name, url_tpl in SOURCES:
+        for source_name, url_tpl in (SOURCES if sources is None else sources):
             url = url_tpl.format(path=item["repo_path"])
             for attempt in range(1, MAX_ATTEMPTS_PER_SOURCE + 1):
                 try:

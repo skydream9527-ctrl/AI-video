@@ -1,4 +1,4 @@
-"""按镜记录人工看过的原片和变速片。听写通过不代表画面通过。"""
+"""按镜记录原片和变速片的复核。自动审阅额外保存模型与观察证据。"""
 
 import json
 import re
@@ -45,7 +45,7 @@ def _observed(shot, note):
     return len(times) >= 2
 
 
-def record(root, sid, verdict, note):
+def record(root, sid, verdict, note, *, reviewer=None):
     from editing import check_compilation
     from flow import shot_progress
     from orchestrator import SHOTS, save
@@ -72,6 +72,8 @@ def record(root, sid, verdict, note):
     if not shot_progress(root, data, book, indices[0])[1]:
         raise ValueError(f"{sid} 请核对当前原片、变速片及两份听写，再记录画面复核")
     receipt = {**_identity(book, shot), "verdict": verdict, "note": note.strip(), "at": _now()}
+    if reviewer is not None:
+        receipt["reviewer"] = reviewer
     save(path(root, sid), receipt)
     return receipt
 

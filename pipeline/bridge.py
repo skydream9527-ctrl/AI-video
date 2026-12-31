@@ -409,9 +409,10 @@ def _migrate_lines(data: dict) -> list[str]:
 class PartialFailure(SystemExit):
     """部分镜头没做完、其余已完成：退出码 5（设计稿 §4.3）；失败镜头和原因见消息与 state.json。"""
 
-    def __init__(self, message: str):
+    def __init__(self, message: str, *, retry_fast=()):
         super().__init__(5)
         self.message = message
+        self.retry_fast = tuple(retry_fast)
 
     def __str__(self) -> str:
         return self.message
@@ -647,20 +648,21 @@ def _run_project_impl(path: Path, out_dir: str | None, timeout: int, i2v: bool,
             failures = {**failures, shot["id"]: err}
             print(f"[run-project] {shot['id']} 未完成，已记入 state.json，继续下一镜：{err}", flush=True)
 
-    book, speed_failures = _speed_all(ctx, data, only, set(failures), book, ffmpeg)
+    book, speed_failures, fast_rejected = _speed_all(ctx, data, only, set(failures), book, ffmpeg)
     failures = {**failures, **speed_failures}
     if failures:
         detail = "\n".join(f"  - {sid}: {msg}" for sid, msg in failures.items())
         message = (f"[run-project] {len(failures)} 个镜头未完成，其余已完成：\n{detail}\n"
                    f"处理后用 --only {' '.join(failures)} 重跑")
         print(message, flush=True)
-        raise PartialFailure(message)
+        # 只允许明确的变速听写失败触发自动重做。编码、配置和在途任务异常须保留现场。
+        raise PartialFailure(message, retry_fast=fast_rejected if set(failures) == set(fast_rejected) else ())
     if visual_review.required(data):
         print("[run-project] 所选镜头已就绪。剪辑前逐镜看画面，H3 镜另需试听原片和变速片。")
         campaign = project.parent.parent
         if (campaign / "campaign_plan.json").is_file():
             print(f'先查看进度  python pipeline/aiv.py status "{campaign}"')
-        print(f'记录复核结果（填 pass 或 fail）  python pipeline/aiv.py review-shot "{project}" 镜号 结果 --note "复核依据"')
+        print(f'若启用自动审阅，无需手动记录。手工复核可用  python pipeline/aiv.py review-shot "{project}" 镜号 结果 --note "复核依据"')
     else:
         print(f"[run-project] 全部完成；生成剪辑计划：python pipeline/edit_plan.py {path}")
 
@@ -928,16 +930,17 @@ def _render_and_check(ctx: _RunContext, shot: dict, attempt: int) -> tuple[dict,
 
 
 def _speed_all(ctx: _RunContext, data: dict, only: list[str] | None, skip: set[str],
-               book: dict, ffmpeg: str) -> tuple[dict, dict[str, str]]:
+               book: dict, ffmpeg: str) -> tuple[dict, dict[str, str], list[str]]:
     """整体变速：编号跟随 shots.json 的镜头顺序；变速后再听写一次，作为字幕时间依据。
 
     --only 时只刷新所选镜头；出片失败的镜头跳过；fast 段对应的源片哈希和倍率都没变、
-    且听写通过时跳过（续跑不重复编码）。返回 (新账本, 缺源片的镜头及原因)。
+    且听写通过时跳过（续跑不重复编码）。返回 (新账本, 失败原因, 变速听写退回镜头)。
     """
     fast_dir = ctx.out_dir / "fast"
     fast_dir.mkdir(parents=True, exist_ok=True)
     factor = data["speedup"]["factor"]
     missing: dict[str, str] = {}
+    fast_rejected = []
     for i, shot in enumerate(data["shots"], 1):
         sid = shot["id"]
         if shot.get("broll") or (only and sid not in only) or sid in skip:
@@ -962,6 +965,8 @@ def _speed_all(ctx: _RunContext, data: dict, only: list[str] | None, skip: set[s
             result = _listen(ctx, shot, dst, fast=True)
             if result["verdict"] != "pass":
                 missing[sid] = "变速后听写未通过，请复听或 recheck"
+                if result["verdict"] == "fail":
+                    fast_rejected.append(sid)
                 book = _save(ctx, ledger.record_speed(book, sid, factor=factor, src_sha=src_sha,
                             dst=dst.name, dst_sha=speed["dst_sha"], asr=result["verdict"], subtitle_mask=mask))
                 continue
@@ -991,8 +996,10 @@ def _speed_all(ctx: _RunContext, data: dict, only: list[str] | None, skip: set[s
                                               subtitle_mask=mask))
         if fast_result["verdict"] != "pass":
             missing[sid] = "变速后质检未通过：" + "，".join(fast_result.get("reasons", []))
+            if fast_result["verdict"] == "fail":
+                fast_rejected.append(sid)
         print(f"[run-project] 已变速并听写 {dst}", flush=True)
-    return book, missing
+    return book, missing, fast_rejected
 
 
 def main():

@@ -51,7 +51,7 @@ def frame_path(root, sid):
     return root / "02_素材/first_frames" / f"{sid}_firstframe.jpg"
 
 
-def _native(folder, number, digest):
+def native_candidate(folder, number, digest):
     source = folder / f"{number:02d}.source.json"
     try:
         return json.loads(source.read_text(encoding="utf-8-sig")) == {"input": folder.name, "sha256": digest}
@@ -70,7 +70,7 @@ def ready(root, sid, folder, *, native=False):
         return False
     if native or receipt.get("native"):
         number = receipt.get("candidate")
-        return type(number) is int and _native(folder, number, digest)
+        return type(number) is int and native_candidate(folder, number, digest)
     return True
 
 
@@ -121,7 +121,7 @@ def candidates(root, only=None, n=1):
         for i in range(1, total + 1):
             dest = folder / f"{i:02d}.jpg"
             if dest.exists():
-                if native and not _native(folder, i, file_sha256(dest)):
+                if native and not native_candidate(folder, i, file_sha256(dest)):
                     raise ValueError(f"{sid} 候选 {i} 来源缺失或已改动，请隔离该图后重出候选")
                 continue
             with tempfile.TemporaryDirectory(dir=folder) as temp:
@@ -187,13 +187,13 @@ def candidates(root, only=None, n=1):
     return reviews
 
 
-def pick(root, sid, number):
+def pick(root, sid, number, *, reviewer=None):
     _, beat, _, _, _, folder = next(jobs(root, [sid]))
     path = folder / f"{number:02d}.jpg"
     if not path.is_file():
         raise ValueError("没有当前版本的候选图")
     native = bool(beat.get("visual_check"))
-    if native and not _native(folder, number, file_sha256(path)):
+    if native and not native_candidate(folder, number, file_sha256(path)):
         raise ValueError(f"{sid} 未通过原始候选校验，不能覆盖候选图后选帧")
     dest = frame_path(root, sid)
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -201,5 +201,7 @@ def pick(root, sid, number):
     receipt = {"candidate": number, "sha256": file_sha256(dest)}
     if native:
         receipt["native"] = True
+    if reviewer is not None:
+        receipt["reviewer"] = reviewer
     save(folder / "pick.json", receipt)
     return receipt

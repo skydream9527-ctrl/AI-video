@@ -143,7 +143,7 @@ def inspect(root, shot, index, data=None):
             "source": source, "pending": bool(conflicts) and not approved}
 
 
-def record(root, sid, verdict, note):
+def record(root, sid, verdict, note, *, reviewer=None):
     from editing import check_compilation
     from flow import shot_progress
     from orchestrator import SHOTS, save
@@ -162,6 +162,8 @@ def record(root, sid, verdict, note):
             raise ValueError("仅记录存在差异且已实际复听的镜头，请给出结论与依据")
         item = {k: finding[k] for k in ("signature", "shot", "conflicts", "source")}
         item.update(at=_now(), verdict=verdict, note=note.strip())
+        if reviewer is not None:
+            item["reviewer"] = reviewer
         save(path(root, sid), item)
         return item
     raise ValueError("未知镜号")
