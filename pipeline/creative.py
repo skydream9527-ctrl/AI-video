@@ -47,8 +47,10 @@ def brief(count, points, batch_size=4):
     }
 
 
-def setup(folder: Path, count: int, points: list[str], batch_size=4):
+def setup(folder: Path, count: int, points: list[str], batch_size=4, *, story_first=False):
     cfg = brief(count, points, batch_size)
+    if story_first:
+        cfg.update(story_first=True, duration_range=[30, 40])
     validate_points(_locate_store_dir(folder), points)
     for name, data in (
         ("brief.json", cfg),
@@ -140,6 +142,8 @@ def rank(ideas, cfg, profile):
     ranked = []
     sources = None
     for item in ideas:
+        if cfg.get("story_first"):
+            item = {**item, "story_first": True}
         for k in (
             "id",
             "title",
@@ -161,6 +165,12 @@ def rank(ideas, cfg, profile):
         if not re.fullmatch(r"[\w-]+", key) or key in seen:
             raise ValueError(f"重复或不合法的创意 ID {key}")
         seen.add(key)
+        if "story_id" in item or item.get("story_first"):
+            import story_flow
+
+            story_flow.require(item, story_flow.TEXT, key)
+            if "story_id" in item:
+                story_flow.source(item["story_id"])
         if "inspiration_id" in item:
             if sources is None:
                 sources = {row["id"] for row in library.load_items()}
@@ -323,6 +333,8 @@ def similarities(ideas):
         series = a.get("series") and a["series"] == b.get("series")
         fields = ("hook", "plot_summary", "dialogue_preview", "structure", "ending")
         reasons = [k for k in fields if similar(a.get(k), b.get(k))]
+        if a.get("story_id") and a["story_id"] == b.get("story_id"):
+            reasons.append(f"同源 {a['story_id']}")
         shared = a.get("inspiration_id") and a["inspiration_id"] == b.get("inspiration_id")
         if shared:
             reasons.append(f"同源 {a['inspiration_id']}")
@@ -414,7 +426,7 @@ def plan_campaign(folder: Path, ids=None):
         a = r.get("_audit", {})
         tag = f"{a.get('track', '-')} / {a.get('story_pattern', '-')}"
         review.append(
-            f"| {r['id']} | {r.get('inspiration_id', '—')} | {r['title']} | {tag} | {r['score']} | {'备用' if r['id'] not in selected_idea_ids else '正式'} | {r.get('rationale', '')} |"
+            f"| {r['id']} | {r.get('story_id') or r.get('inspiration_id', '—')} | {r['title']} | {tag} | {r['score']} | {'备用' if r['id'] not in selected_idea_ids else '正式'} | {r.get('rationale', '')} |"
         )
     review.extend(["", *health_lines, "", "## 需人工复核的相似项", "", *similarities(selected)])
     md = [
@@ -430,8 +442,12 @@ def plan_campaign(folder: Path, ids=None):
     ]
     for r in selected:
         md.append(
-            f"| {r['id']} | {r['audience']} | {r['duration']}s | {r['difficulty']} | {r['relationship']} | {r['idea_id']} | {r.get('inspiration_id', '—')} |"
+            f"| {r['id']} | {r['audience']} | {r['duration']}s | {r['difficulty']} | {r['relationship']} | {r['idea_id']} | {r.get('story_id') or r.get('inspiration_id', '—')} |"
         )
+    for r in selected:
+        if r.get("story_id") or r.get("story_first"):
+            md.extend(["", f"### {r['id']}　{r['title']}", "", r["plot_summary"], "", r["ending"],
+                       "", f"动机　{r['motivation']}", "", f"冲突　{r['conflict']}"])
     _save_json(target, data)
     (folder / "creative_review.md").write_text(
         "\n".join(review) + "\n", encoding="utf-8"

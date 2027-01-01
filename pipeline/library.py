@@ -21,6 +21,7 @@ SCHEMA_V3 = "ai-video-inspiration/v3"
 SCHEMAS = {SCHEMA, SCHEMA_V3}
 SENTENCE_END = re.compile(r"[。！？]")
 ACTIONS = (
+    "stories",
     "list",
     "show",
     "search",
@@ -1086,7 +1087,52 @@ def match_store(
     }
 
 
-def render_html(items: list[dict]) -> str:
+def load_stories(folder=None):
+    """完整文字情节可直接入库，不要求先定演员或对白。"""
+    folder = Path(folder or LIBRARY_DIR)
+    rows = json.loads((folder / "stories.json").read_text(encoding="utf-8-sig"))
+    if not isinstance(rows, list):
+        raise ValueError("stories.json 应为故事列表")
+    seen = set()
+    for row in rows:
+        for field in ("id", "title", "genre", "selling", "hook", "motivation", "conflict", "plot_summary", "ending"):
+            if not isinstance(row, dict) or not isinstance(row.get(field), str) or not row[field].strip():
+                raise ValueError(f"文字创意缺少 {field}")
+        key = row["id"]
+        if key in seen or not re.fullmatch(r"story_[0-9]+", key):
+            raise ValueError(f"重复或无效的文字创意编号 {key}")
+        seen.add(key)
+        cover = row.get("cover")
+        if "example" in row and (not isinstance(row["example"], str)
+                                 or not re.fullmatch(r"[\w-]+/ep_\d+", row["example"])):
+            raise ValueError(f"{key} 样例路径错误")
+        if cover and (not isinstance(cover, str) or not re.fullmatch(r"covers/[a-z0-9_-]+\.jpg", cover)
+                      or not (folder / cover).is_file()):
+            raise ValueError(f"{key} 封面不存在或路径错误")
+    return rows
+
+
+def story_page(stories):
+    if not stories:
+        return ""
+    cards = []
+    for row in stories:
+        s = {k: html.escape(v) for k, v in row.items() if isinstance(v, str)}
+        image = f'<img src="{s["cover"]}" alt="{s["title"]} 概念画">' if row.get("cover") else ""
+        link = (f'<a href="../idea/{s["example"]}/创作预览.html">看剧情卡、角色卡与分镜 →</a>'
+                if row.get("example") else "")
+        cards.append(f"""<article>{image}<div>
+        <small>{s['id']}　/　{s['genre']}　·　{s['selling']}</small>
+        <h2>{s['title']}</h2><p>{s['hook']}</p>
+        <details><summary>展开完整情节</summary>
+        <p>{s['plot_summary']}</p><strong>{s['ending']}</strong>
+        <p><b>角色想要什么</b>　{s['motivation']}</p><p><b>阻碍</b>　{s['conflict']}</p>
+        </details>{link}</div></article>""")
+    template = Path(__file__).with_name("story_bank.html").read_text(encoding="utf-8")
+    return template.replace("@COUNT@", str(len(cards))).replace("@CARDS@", "\n".join(cards))
+
+
+def render_html(items: list[dict], stories=None) -> str:
     enriched = [
         {
             **item,
@@ -1172,9 +1218,11 @@ def render_html(items: list[dict]) -> str:
 </style>
 </head>
 <body>
+{story_page(stories)}
 <div class="page">
   <header>
     <h1>门店宣传灵感与素材库</h1>
+    {'<a href="#stories">进入文字创意库　→　奇想季</a>' if stories else ''}
     <p class="lede">共 {len(items)} 条灵感，覆盖 {len(set(i["industry"] for i in items))} 个行业。改写前请核对本店已确认的卖点和实拍。</p>
   </header>
   <div class="toolbar">
@@ -1313,13 +1361,14 @@ renderList();
 """
 
 
-def _outputs(items):
+def _outputs(items, folder):
     catalog = {
         "schema": "ai-video-inspiration-catalog/v1",
         "count": len(items),
         "items": catalog_rows(items),
     }
-    return {"catalog.json": serialize(catalog), "index.html": render_html(items)}
+    stories = load_stories(folder) if (folder / "stories.json").is_file() else []
+    return {"catalog.json": serialize(catalog), "index.html": render_html(items, stories)}
 
 
 @contextmanager
@@ -1339,7 +1388,7 @@ def writer(folder):
 
 def publish(folder, items):
     # Generate both files before replacing either, retaining the first for rollback.
-    outputs = _outputs(items)
+    outputs = _outputs(items, folder)
     with TemporaryDirectory(dir=folder, prefix=".render-") as tmp:
         stage = Path(tmp)
         for name, body in outputs.items():
@@ -1372,7 +1421,7 @@ def render(folder: Path | None = None) -> dict:
 def check(folder=None):
     folder = Path(folder or LIBRARY_DIR)
     items = load_items(folder)
-    for name, body in _outputs(items).items():
+    for name, body in _outputs(items, folder).items():
         path = folder / name
         if not path.is_file() or path.read_text(encoding="utf-8") != body:
             raise ValueError(f"{name} 未同步，请运行 library render")
@@ -1404,6 +1453,10 @@ def run(
         raise ValueError("只有 preview 和 import 支持 --allow-partial")
     if query and action in ("list", "check", "render", "audit"):
         raise ValueError(f"{action} 不接收额外路径或参数")
+    if action == "stories":
+        needle = (query or "").strip().casefold()
+        rows = [s for s in load_stories() if needle in json.dumps(s, ensure_ascii=False).casefold()]
+        return {"count": len(rows), "items": rows[:limit]}
     if action == "audit":
         filtered = _filter_items(
             load_items(),
@@ -1483,7 +1536,7 @@ def arguments(parser):
     parser.add_argument("--status", choices=sorted(STATUSES))
     parser.add_argument("--include-archived", action="store_true")
     parser.add_argument("--allow-partial", action="store_true", help="preview/import 跳过单条校验失败项并列出 rejected")
-    parser.add_argument("--limit", type=int, default=15, help="match 返回条数上限")
+    parser.add_argument("--limit", type=int, default=15, help="match、stories 返回条数上限")
 
 
 def main(argv=None):

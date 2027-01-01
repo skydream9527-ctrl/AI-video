@@ -1,5 +1,7 @@
 # AI-video 短视频生成流水线
 
+[文字创意库](library/index.html#stories) · [奇想季两条 34 秒样例](idea/顺风顺水_奇想季/README.md) · [故事创作流程](skills/ai-video-production/references/故事创作.md)
+
 ComfyUI（MiniMax H3 音视频联合生成）出片段，本地 ffmpeg 按时间线渲染正式成片（叠化、字幕、配乐、尾卡、电平），
 剪映专业版用于可选的人工精修。每条视频一个目录。创意源写在 episode.json，运行账本写在 state.json。
 

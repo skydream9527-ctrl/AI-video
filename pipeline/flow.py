@@ -5,7 +5,7 @@
 这个模块不替代 shots.json / bridge.py / edit_plan.py，只负责把一条视频的生产过程
 显式拆成可检查的阶段，并为新项目创建统一目录、素材清单和状态看板。
 
-逻辑阶段（与用户创作顺序一致）：
+故事项目按 story_flow.STAGES 的四步展示。存量项目保留以下阶段：
   intake      图片 / 照片 / 实拍视频 / 音频素材输入
   plot        情节设计
   character   角色设计
@@ -228,7 +228,7 @@ def _load_json(path: Path) -> dict | list | None:
         return None
 
 
-def init_project(root: Path, title: str | None = None, store: Path | None = None) -> dict:
+def init_project(root: Path, title: str | None = None, store: Path | None = None, *, story_first=False) -> dict:
     """建 01–07 目录与阶段模板；给 store 时再写 project.json（store_ref）与 episode.json 骨架（已有不覆盖）。"""
     root = root.resolve()
     root.mkdir(parents=True, exist_ok=True)
@@ -240,7 +240,7 @@ def init_project(root: Path, title: str | None = None, store: Path | None = None
             created_dirs.append(dirname)
 
     created_docs: list[str] = []
-    for rel, content in TEMPLATES.items():
+    for rel, content in ({} if story_first else TEMPLATES).items():
         doc = root / rel
         if not doc.exists():
             doc.parent.mkdir(parents=True, exist_ok=True)
@@ -249,13 +249,15 @@ def init_project(root: Path, title: str | None = None, store: Path | None = None
 
     manifest_path = root / "video_flow.json"
     if not manifest_path.exists():
+        import story_flow
+
         manifest = {
             "schema": SCHEMA,
             "project": title or root.name,
             "created_at": _now(),
-            "source_of_truth": "episode.json" if store else "05_ComfyUI工作流/shots.json",
+            "source_of_truth": "episode.json" if store or story_first else "05_ComfyUI工作流/shots.json",
             "note": "阶段清单用于导航；镜头执行参数、seed、提示词和质检结果仍以 shots.json / runs/ 为准。",
-            "stages": STAGES,
+            "stages": story_flow.STAGES if story_first else STAGES,
         }
         manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -531,7 +533,12 @@ def _character_status(root: Path) -> tuple[str, str, list[str]]:
 
 
 def status_project(root: Path) -> list[dict]:
+    import story_flow
+
     root = root.resolve()
+    ep = _load_json(root / "episode.json")
+    if isinstance(ep, dict) and story_flow.enabled(ep):
+        return story_flow.status(root, ep)
     results = []
     for stage in STAGES:
         sid = stage["id"]

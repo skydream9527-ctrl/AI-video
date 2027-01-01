@@ -1,0 +1,130 @@
+{
+  "weights": {
+    "hook": 20,
+    "selling": 20,
+    "originality": 15,
+    "assets": 15,
+    "feasibility": 15,
+    "conversion": 10,
+    "cost": 5
+  },
+  "ideas": [
+    {
+      "id": "idea_01",
+      "story_id": "story_01",
+      "title": "全星系都听见了",
+      "hook": "一艘飞船紧咬蓝色目标，外星驾驶员穿着浴袍。",
+      "plot_summary": "飞船逼近地球，阿星却已经把浴袍系好了。他循着蓝色坐标找到一池蓝马赛克，把脚浸进水里，肩膀终于落下来。一声舒服的长叹，头顶两根触角跟着亮了。金色波纹掠过太空，整片星空的飞船一起掉头。他慌忙捏住触角，想了想，又松开一根。",
+      "motivation": "阿星飞了八光年，只想一个人安静泡一会儿。",
+      "conflict": "放松时触角会自动发光，他忘了关掉广播。",
+      "ending": "他补发一句“带上浴巾，分批来啊！”",
+      "audience": "想在下班后松口气的本地上班族",
+      "template": "hook_first",
+      "relationship": "阿星与收到广播的陌生旅客",
+      "structure": "坐标误会、意外广播、主动邀请",
+      "primary_selling_point": "sp_04",
+      "photo_refs": [
+        "photo_02"
+      ],
+      "cast_ids": [
+        "alien_guest"
+      ],
+      "difficulty": "中",
+      "duration": 34,
+      "estimated_shots": 11,
+      "edit_style": "vlog",
+      "pacing_preset": "ambient_chill",
+      "emotion": "严肃 → 放松 → 惊慌 → 大方分享",
+      "cta": "来顺风顺水泡个澡",
+      "tail_subtitle": "顺风顺水，来泡个澡",
+      "scores": {
+        "hook": 19,
+        "selling": 19,
+        "originality": 14,
+        "assets": 12,
+        "feasibility": 11,
+        "conversion": 8,
+        "cost": 3
+      },
+      "rationale": "飞船动机清晰，亮起的触角和太空光环有视觉呼应。先试叹气与灯光的同步。"
+    },
+    {
+      "id": "idea_02",
+      "story_id": "story_02",
+      "title": "谁抢了我的第一",
+      "hook": "蕨林里一阵地动山摇，一截尾巴跑在恐龙前面。",
+      "plot_summary": "史前蕨林里，大角追着一截绿尾巴冲向蓝色光圈。另一头传来一声水响。他赶到蓝色马赛克池边，脚还在半空，尾尖已经悠哉地划着水。大角顺着尾巴一路回头，竟然长在自己身上。他试着扭一下腰，尾尖同步晃动，水花正好弹回鼻尖。",
+      "motivation": "大角好胜，穿过时空也要第一个泡上澡。",
+      "conflict": "一路追赶的对手，总比他的脚快半拍。",
+      "ending": "大角认输，坐稳把脚泡进去。“行，你第一。咱俩并列，行吧？”",
+      "audience": "想在下班后松口气的本地上班族",
+      "template": "hook_first",
+      "relationship": "大角和自己的尾巴",
+      "structure": "假想对手、查找证据、认输和解",
+      "primary_selling_point": "sp_04",
+      "photo_refs": [
+        "photo_02"
+      ],
+      "cast_ids": [
+        "dino_guest"
+      ],
+      "difficulty": "高",
+      "duration": 34,
+      "estimated_shots": 11,
+      "edit_style": "vlog",
+      "pacing_preset": "ambient_chill",
+      "emotion": "好胜 → 诧异 → 自嘲 → 放松",
+      "cta": "来顺风顺水泡个澡",
+      "tail_subtitle": "顺风顺水，来泡个澡",
+      "scores": {
+        "hook": 20,
+        "selling": 18,
+        "originality": 15,
+        "assets": 11,
+        "feasibility": 8,
+        "conversion": 8,
+        "cost": 2
+      },
+      "rationale": "追逐和泡澡反差大。连续单尾、腰尾联动和水面接触难度高。"
+    },
+    {
+      "id": "idea_03",
+      "story_id": "story_05",
+      "title": "月亮被捞走了",
+      "hook": "夜空突然少了一轮月亮，池面上却多了一轮。",
+      "plot_summary": "老周在顺风顺水打了个盹，梦见自己成了巡守。他提着网兜冲进来，看见蓝色池水里一轮满月。网兜一下去，满池都是碎银。他越捞越乱，索性坐在池沿，把脚慢慢浸入水中。波纹散去，月亮重新合圆，他这才抬头。",
+      "motivation": "老周在梦里成了月宫巡守，得赶在天亮前找回月亮。",
+      "conflict": "每次摸到月亮，它都碎成几十片。",
+      "ending": "他望见天上那轮好端端的。梦醒时，手里握着的网兜变回浴巾。他把浴巾垫在脑后，决定再歇一会儿。",
+      "audience": "想在下班后松口气的本地上班族",
+      "template": "hook_first",
+      "relationship": "老周和水里的月亮",
+      "structure": "梦中误会、捞月失败、停下来等水面静止",
+      "primary_selling_point": "sp_04",
+      "photo_refs": [
+        "photo_02"
+      ],
+      "cast_ids": [
+        "regular_guest"
+      ],
+      "difficulty": "高",
+      "duration": 34,
+      "estimated_shots": 10,
+      "edit_style": "vlog",
+      "pacing_preset": "ambient_chill",
+      "emotion": "慌乱 → 释然",
+      "cta": "来顺风顺水泡个澡",
+      "tail_subtitle": "顺风顺水，来泡个澡",
+      "scores": {
+        "hook": 16,
+        "selling": 18,
+        "originality": 13,
+        "assets": 10,
+        "feasibility": 9,
+        "conversion": 7,
+        "cost": 3
+      },
+      "rationale": "蓝色池面直接解开谜题。需要控制倒影，剧情由老周做梦带入，不许把月光天窗当作真实设施。"
+    }
+  ]
+}

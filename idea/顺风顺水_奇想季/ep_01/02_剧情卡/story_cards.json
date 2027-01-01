@@ -1,0 +1,453 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_01 全星系都听见了",
+  "grid": 11,
+  "seed_base": 20265100,
+  "narrative_template": "hook_first",
+  "speedup": {
+    "factor": 1.266927,
+    "tool": "pipeline/local_speedup.py",
+    "method": "setpts=PTS/1.266927 + atempo=1.266927 (pitch-preserving) + scale to 720x1280"
+  },
+  "style": "Vertical cinematic live action with playful photoreal fantasy effects, warm highlights and deep teal shadows, realistic anatomy, stable surface texture, grounded contact shadows and consistent scale. Clean image without lettering or logos.",
+  "negative": "no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers",
+  "characters": [
+    {
+      "id": "alien_guest",
+      "name": "阿星（外星来客）",
+      "name_en": "A-Xing, the alien visitor",
+      "lock": "A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the regular guest"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_01",
+      "name": "Compact brass flight cabin with a round porthole, a large blue Earth outside and amber light on a dark teal control console.",
+      "lock": "Compact brass flight cabin with a round porthole, a large blue Earth outside and amber light on a dark teal control console.",
+      "ref_photo": ""
+    },
+    {
+      "id": "scene_02",
+      "name": "Compact brass flight cabin with a round porthole, a large blue Earth outside and amber light on a dark teal control console.",
+      "lock": "Compact brass flight cabin with a round porthole, a large blue Earth outside and amber light on a dark teal control console.",
+      "ref_photo": ""
+    },
+    {
+      "id": "scene_03",
+      "name": "大浴池区",
+      "lock": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "ref_photo": "photo_02_photo_02_20261213-182411.jpg"
+    },
+    {
+      "id": "scene_04",
+      "name": "大浴池区",
+      "lock": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "ref_photo": "photo_02_photo_02_20261213-182411.jpg"
+    },
+    {
+      "id": "scene_05",
+      "name": "大浴池区",
+      "lock": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "ref_photo": "photo_02_photo_02_20261213-182411.jpg"
+    },
+    {
+      "id": "scene_06",
+      "name": "大浴池区",
+      "lock": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "ref_photo": "photo_02_photo_02_20261213-182411.jpg"
+    },
+    {
+      "id": "scene_07",
+      "name": "Black outer space with pinprick stars, a large blue Earth near the lower left and small bronze saucers in the distance.",
+      "lock": "Black outer space with pinprick stars, a large blue Earth near the lower left and small bronze saucers in the distance.",
+      "ref_photo": ""
+    },
+    {
+      "id": "scene_08",
+      "name": "大浴池区",
+      "lock": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "ref_photo": "photo_02_photo_02_20261213-182411.jpg"
+    },
+    {
+      "id": "scene_09",
+      "name": "Black outer space with pinprick stars, a large blue Earth near the lower left and small bronze saucers in the distance.",
+      "lock": "Black outer space with pinprick stars, a large blue Earth near the lower left and small bronze saucers in the distance.",
+      "ref_photo": ""
+    },
+    {
+      "id": "scene_10",
+      "name": "大浴池区",
+      "lock": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "ref_photo": "photo_02_photo_02_20261213-182411.jpg"
+    },
+    {
+      "id": "scene_11",
+      "name": "大浴池区",
+      "lock": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "ref_photo": "photo_02_photo_02_20261213-182411.jpg"
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "b1",
+      "story_kind": "fantasy",
+      "change": "飞船逼近地球，驾驶员竟然早已换好浴袍。",
+      "review_subject": "阿星（外星来客） A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene.  plain light grey cotton bathrobe, identical to the regular guest 把休假当秘密任务执行。前半段姿势笔直、吐字短促，脚碰水才松肩。慌乱时双手捏住触角，最后只放开一根。人类面孔、黑短发，两根短银触角，浅灰系带浴袍。",
+      "visual_check": "两根银触角在蓝色舷窗前清晰可见，眼神锁住目标，手靠近操纵杆。",
+      "cell": 1,
+      "shot": "shot_01",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_t2i",
+      "ref_image": "",
+      "denoise": 1.0,
+      "scene": "scene_01",
+      "characters": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae"
+      },
+      "shot_type": "tight close-up",
+      "composition": "A-Xing sits upright in a cockpit, silver antennae silhouetted against a circular blue window.",
+      "action": "A-Xing sits upright in a cockpit, silver antennae silhouetted against a circular blue window.",
+      "dialogue": "锁定地球，准备降落。",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. A-Xing: in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae."
+    },
+    {
+      "beat_id": "b1",
+      "story_kind": "fantasy",
+      "change": "飞船逼近地球，驾驶员竟然早已换好浴袍。",
+      "review_subject": "阿星（外星来客） A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene.  plain light grey cotton bathrobe, identical to the regular guest 把休假当秘密任务执行。前半段姿势笔直、吐字短促，脚碰水才松肩。慌乱时双手捏住触角，最后只放开一根。人类面孔、黑短发，两根短银触角，浅灰系带浴袍。",
+      "visual_check": "手把浅灰浴袍腰带又系紧，视线中心变成舷窗里的蓝球。",
+      "cell": 2,
+      "shot": "shot_02",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_t2i",
+      "ref_image": "",
+      "denoise": 1.0,
+      "scene": "scene_02",
+      "characters": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae"
+      },
+      "shot_type": "medium shot",
+      "composition": "A-Xing sits beside the blue circular porthole with one hand at his grey robe belt.",
+      "action": "A-Xing sits beside the blue circular porthole with one hand at his grey robe belt.",
+      "dialogue": "",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. A-Xing: in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae."
+    },
+    {
+      "beat_id": "b2",
+      "story_kind": "store",
+      "change": "舷窗里的蓝球切成蓝色池面。阿星坐在池沿，双脚慢慢入水。",
+      "review_subject": "阿星（外星来客） A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene.  plain light grey cotton bathrobe, identical to the regular guest 把休假当秘密任务执行。前半段姿势笔直、吐字短促，脚碰水才松肩。慌乱时双手捏住触角，最后只放开一根。人类面孔、黑短发，两根短银触角，浅灰系带浴袍。",
+      "review_place": "泳池",
+      "visual_check": "蓝色水面圆形反光接住舷窗，池沿支撑身体，脚尖碰水。",
+      "cell": 3,
+      "shot": "shot_03",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_02_photo_02_20261213-182411.jpg",
+      "denoise": 0.71,
+      "scene": "scene_03",
+      "characters": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae"
+      },
+      "shot_type": "wide shot",
+      "composition": "A-Xing sits squarely on the grey edge beside a blue mosaic bath. His feet hover just above the surface.",
+      "action": "A-Xing sits squarely on the grey edge beside a blue mosaic bath. His feet hover just above the surface.",
+      "dialogue": "",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. A-Xing: in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae."
+    },
+    {
+      "beat_id": "b2",
+      "story_kind": "store",
+      "change": "舷窗里的蓝球切成蓝色池面。阿星坐在池沿，双脚慢慢入水。",
+      "review_subject": "阿星（外星来客） A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene.  plain light grey cotton bathrobe, identical to the regular guest 把休假当秘密任务执行。前半段姿势笔直、吐字短促，脚碰水才松肩。慌乱时双手捏住触角，最后只放开一根。人类面孔、黑短发，两根短银触角，浅灰系带浴袍。",
+      "review_place": "泳池",
+      "visual_check": "人坐实在灰石池沿，双脚入水，低头看着自己带起的涟漪。",
+      "cell": 4,
+      "shot": "shot_04",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_02_photo_02_20261213-182411.jpg",
+      "denoise": 0.71,
+      "scene": "scene_04",
+      "characters": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae"
+      },
+      "shot_type": "medium shot",
+      "composition": "A-Xing sits on the dry granite rim with feet in blue water and hands resting on his knees.",
+      "action": "A-Xing sits on the dry granite rim with feet in blue water and hands resting on his knees.",
+      "dialogue": "飞了八光年，就为泡个澡。",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. A-Xing: in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae."
+    },
+    {
+      "beat_id": "b3",
+      "story_kind": "store",
+      "change": "肩膀落下，舒服地叹气。两根触角随呼气依次亮起。",
+      "review_subject": "阿星（外星来客） A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene.  plain light grey cotton bathrobe, identical to the regular guest 把休假当秘密任务执行。前半段姿势笔直、吐字短促，脚碰水才松肩。慌乱时双手捏住触角，最后只放开一根。人类面孔、黑短发，两根短银触角，浅灰系带浴袍。",
+      "review_place": "泳池",
+      "visual_check": "闭眼、肩膀放松和自然叹气有先后，触角还未发光。",
+      "cell": 5,
+      "shot": "shot_05",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_02_photo_02_20261213-182411.jpg",
+      "denoise": 0.71,
+      "scene": "scene_05",
+      "characters": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae"
+      },
+      "shot_type": "medium close-up",
+      "composition": "A-Xing sits next to the blue mosaic pool, shoulders raised, antennae silver and dim.",
+      "action": "A-Xing sits next to the blue mosaic pool, shoulders raised, antennae silver and dim.",
+      "dialogue": "",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. A-Xing: in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae."
+    },
+    {
+      "beat_id": "b3",
+      "story_kind": "store",
+      "change": "肩膀落下，舒服地叹气。两根触角随呼气依次亮起。",
+      "review_subject": "阿星（外星来客） A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene.  plain light grey cotton bathrobe, identical to the regular guest 把休假当秘密任务执行。前半段姿势笔直、吐字短促，脚碰水才松肩。慌乱时双手捏住触角，最后只放开一根。人类面孔、黑短发，两根短银触角，浅灰系带浴袍。",
+      "review_place": "泳池",
+      "visual_check": "两根触角依次亮起，金色光圈向画面边缘扩散。",
+      "cell": 6,
+      "shot": "shot_06",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_02_photo_02_20261213-182411.jpg",
+      "denoise": 0.71,
+      "scene": "scene_06",
+      "characters": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae"
+      },
+      "shot_type": "close-up",
+      "composition": "A-Xing has his eyes closed. Both silver antenna tips are visible above his hair against dark blue tiles.",
+      "action": "A-Xing has his eyes closed. Both silver antenna tips are visible above his hair against dark blue tiles.",
+      "dialogue": "",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. A-Xing: in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae."
+    },
+    {
+      "beat_id": "b4",
+      "story_kind": "fantasy",
+      "change": "金色信号从蓝色地球向外扩散。",
+      "review_subject": "空镜，无角色",
+      "visual_check": "空镜，金色光环从地球向外穿过小飞船。",
+      "cell": 7,
+      "shot": "shot_07",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_t2i",
+      "ref_image": "",
+      "denoise": 1.0,
+      "scene": "scene_07",
+      "characters": [],
+      "shot_type": "extreme wide shot",
+      "composition": "A narrow amber halo hugs the upper edge of Earth against black space with distant bronze saucers.",
+      "action": "A narrow amber halo hugs the upper edge of Earth against black space with distant bronze saucers.",
+      "dialogue": ""
+    },
+    {
+      "beat_id": "b5",
+      "story_kind": "store",
+      "change": "阿星睁眼，手忙脚乱捂住两根触角。",
+      "review_subject": "阿星（外星来客） A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene.  plain light grey cotton bathrobe, identical to the regular guest 把休假当秘密任务执行。前半段姿势笔直、吐字短促，脚碰水才松肩。慌乱时双手捏住触角，最后只放开一根。人类面孔、黑短发，两根短银触角，浅灰系带浴袍。",
+      "review_place": "泳池",
+      "visual_check": "眼睛睁大，说完才用两只手分别捂住触角，身体仍坐稳。",
+      "cell": 8,
+      "shot": "shot_08",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_02_photo_02_20261213-182411.jpg",
+      "denoise": 0.71,
+      "scene": "scene_08",
+      "characters": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae"
+      },
+      "shot_type": "medium close-up",
+      "composition": "A-Xing is seated by the blue bath, eyes wide open, both silver antenna tips glowing amber.",
+      "action": "A-Xing is seated by the blue bath, eyes wide open, both silver antenna tips glowing amber.",
+      "dialogue": "糟了，我开的是全体广播！",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. A-Xing: in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae."
+    },
+    {
+      "beat_id": "b6",
+      "story_kind": "fantasy",
+      "change": "远处飞船同时转向同一个蓝色目标。",
+      "review_subject": "空镜，无角色",
+      "visual_check": "三艘飞船从飞离地球到集体掉头，沿同一方向靠拢。",
+      "cell": 9,
+      "shot": "shot_09",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_t2i",
+      "ref_image": "",
+      "denoise": 1.0,
+      "scene": "scene_09",
+      "characters": [],
+      "shot_type": "extreme wide shot",
+      "composition": "Three small bronze saucers face away from the blue planet on the lower left.",
+      "action": "Three small bronze saucers face away from the blue planet on the lower left.",
+      "dialogue": ""
+    },
+    {
+      "beat_id": "b7",
+      "story_kind": "store",
+      "change": "本想独享的阿星松开一根触角，主动邀请大家来泡。",
+      "review_subject": "阿星（外星来客） A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene.  plain light grey cotton bathrobe, identical to the regular guest 把休假当秘密任务执行。前半段姿势笔直、吐字短促，脚碰水才松肩。慌乱时双手捏住触角，最后只放开一根。人类面孔、黑短发，两根短银触角，浅灰系带浴袍。",
+      "review_place": "泳池",
+      "visual_check": "迟疑后笑起来，只松开右手，一根触角重新亮起。",
+      "cell": 10,
+      "shot": "shot_10",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_02_photo_02_20261213-182411.jpg",
+      "denoise": 0.71,
+      "scene": "scene_10",
+      "characters": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae"
+      },
+      "shot_type": "close-up",
+      "composition": "A-Xing sits by blue water, each of his hands cupped around one antenna tip.",
+      "action": "A-Xing sits by blue water, each of his hands cupped around one antenna tip.",
+      "dialogue": "",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. A-Xing: in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae."
+    },
+    {
+      "beat_id": "b7",
+      "story_kind": "store",
+      "change": "本想独享的阿星松开一根触角，主动邀请大家来泡。",
+      "review_subject": "阿星（外星来客） A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene.  plain light grey cotton bathrobe, identical to the regular guest 把休假当秘密任务执行。前半段姿势笔直、吐字短促，脚碰水才松肩。慌乱时双手捏住触角，最后只放开一根。人类面孔、黑短发，两根短银触角，浅灰系带浴袍。",
+      "review_place": "泳池",
+      "visual_check": "向上喊话，空着的手招呼一下，脚再往水里浸，蓝池留在画面中。",
+      "cell": 11,
+      "shot": "shot_11",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_02_photo_02_20261213-182411.jpg",
+      "denoise": 0.71,
+      "scene": "scene_11",
+      "characters": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae"
+      },
+      "shot_type": "medium shot",
+      "composition": "A-Xing grins beside the mosaic pool, left hand covering one antenna, the other tip glowing.",
+      "action": "A-Xing grins beside the mosaic pool, left hand covering one antenna, the other tip glowing.",
+      "dialogue": "带上浴巾，分批来啊！",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. A-Xing: in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae."
+    }
+  ],
+  "story": {
+    "roles": {
+      "alien_guest": "把休假当秘密任务执行。前半段姿势笔直、吐字短促，脚碰水才松肩。慌乱时双手捏住触角，最后只放开一根。人类面孔、黑短发，两根短银触角，浅灰系带浴袍。"
+    },
+    "beats": [
+      {
+        "id": "b1",
+        "title": "目标是蓝色的",
+        "change": "飞船逼近地球，驾驶员竟然早已换好浴袍。",
+        "kind": "fantasy",
+        "cast": [
+          "alien_guest"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "飞八光年的理由",
+        "change": "舷窗里的蓝球切成蓝色池面。阿星坐在池沿，双脚慢慢入水。",
+        "kind": "store",
+        "cast": [
+          "alien_guest"
+        ],
+        "photo": "photo_02"
+      },
+      {
+        "id": "b3",
+        "title": "无意按下广播键",
+        "change": "肩膀落下，舒服地叹气。两根触角随呼气依次亮起。",
+        "kind": "store",
+        "cast": [
+          "alien_guest"
+        ],
+        "photo": "photo_02"
+      },
+      {
+        "id": "b4",
+        "title": "声音飞出地球",
+        "change": "金色信号从蓝色地球向外扩散。",
+        "kind": "fantasy",
+        "cast": []
+      },
+      {
+        "id": "b5",
+        "title": "意识到闯祸",
+        "change": "阿星睁眼，手忙脚乱捂住两根触角。",
+        "kind": "store",
+        "cast": [
+          "alien_guest"
+        ],
+        "photo": "photo_02"
+      },
+      {
+        "id": "b6",
+        "title": "已经来不及了",
+        "change": "远处飞船同时转向同一个蓝色目标。",
+        "kind": "fantasy",
+        "cast": []
+      },
+      {
+        "id": "b7",
+        "title": "补发一条通知",
+        "change": "本想独享的阿星松开一根触角，主动邀请大家来泡。",
+        "kind": "store",
+        "cast": [
+          "alien_guest"
+        ],
+        "photo": "photo_02"
+      }
+    ]
+  },
+  "plot_summary": "飞船逼近地球，阿星却已经把浴袍系好了。他循着蓝色坐标找到一池蓝马赛克，把脚浸进水里，肩膀终于落下来。一声舒服的长叹，头顶两根触角跟着亮了。金色波纹掠过太空，整片星空的飞船一起掉头。他慌忙捏住触角，想了想，又松开一根。",
+  "ending": "他补发一句“带上浴巾，分批来啊！”",
+  "cast_review": [
+    {
+      "id": "alien_guest",
+      "name": "阿星（外星来客）",
+      "name_en": "A-Xing, the alien visitor",
+      "lock": "A-Xing: a slim young Chinese man in his late twenties with neat short black hair and curious bright normal human eyes, natural warm human skin, ordinary human nose and ears, a pair of short slim silver antennae growing from the top of the head as the ONLY fantasy feature, calm slightly wondering expression; absolutely no green skin, no grey skin, no large black alien eyes, no bald head, no pointed ears, no spacesuit, no helmet, no extra limbs, no lettering on clothing. Face and hands stay fully human-like. Keep identical facial features, hairstyle and silver antennae in every shot; wardrobe follows the scene. ",
+      "wardrobe": "plain light grey cotton bathrobe, identical to the regular guest",
+      "voice_en": "clear bright curious young male Mandarin voice with a slightly formal clipped comic cadence",
+      "references": {}
+    }
+  ],
+  "compiled_from": {
+    "episode_sha": "4859b4cacbf84dc8fd4ada116a98db907a7173968228a8d7d1fd39056144b957",
+    "cast_sha": "ca85c643d83af2323bf41a8540be2d8e7bdbbda7b89545145787aabd774b393a",
+    "store_sha": "2083094dff0e7dffd1e2d562c07c4b176aca958a180a32a39126afcbedaae25b",
+    "compiler": "campaign.py/v3-p0",
+    "rules": "2026-12-21",
+    "content_sha": "9696012f83fb29d8036d9711933874dc9e7155f1a5215be490bdf67d460a4303"
+  }
+}

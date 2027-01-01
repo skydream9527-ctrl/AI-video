@@ -81,6 +81,13 @@ def write(out, plan, files):
     text = srt(data["subtitles"])
     save(out / "timeline.json", data)
     (out / "subtitles.srt").write_text(text, encoding="utf-8")
+    rows = [s for s in plan["segments"] if "story_kind" in s]
+    if rows:
+        lines = ["# 按剪辑时间线核对剧情", "逐镜对照待审片，确认观众能从动作看出变化。"]
+        for s in rows:
+            cut = "硬切" if s["cut_in"] == "hard" else "叠化"
+            lines.append(f"- [ ] {s['start']:.2f}–{s['end']:.2f}s　{s['beat_id']} / {s['id']}　{cut}　{s['change']}")
+        (out / "剧情核对.md").write_text("\n\n".join(lines) + "\n", encoding="utf-8")
 
 
 def asset_path(root, data, name):

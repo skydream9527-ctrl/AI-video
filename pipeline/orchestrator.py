@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import sys
+import story_flow
 from pathlib import Path
 from uuid import uuid4
 
@@ -57,7 +58,7 @@ def scaffold(folder, item):
     if path.exists():
         return target
     profile = read(_locate_store_dir(folder) / "store_profile.json")
-    init_project(target, title=item["title"])
+    init_project(target, title=item["title"], story_first=story_flow.enabled(item))
     template = item["template"]
     meta = NARRATIVE_TEMPLATES[template]
     opening = profile.get("shared_assets", {}).get("opening_card")
@@ -67,6 +68,8 @@ def scaffold(folder, item):
             "title",
             "pilot",
             "idea_id",
+            "story_id",
+            "story_first",
             "inspiration_id",
             "hook",
             "plot_summary",
@@ -93,6 +96,9 @@ def scaffold(folder, item):
         pacing_preset=item.get("pacing_preset") or meta["default_pacing"],
         shots=[],
     )
+    if story_flow.enabled(data):
+        data.update(ending=item["ending"], story={"roles": {}, "beats": []}, fit_duration=True)
+        story_flow.draft(target, data)
     save(path, data)
     return target
 
@@ -112,11 +118,14 @@ def advance(folder, item, a):
     if not (root / "episode.json").exists():
         return {"waiting": "create_batch"}
     ep = read(root / "episode.json")
+    check_story(item, ep)
     if ep.get("episode_id") != item["id"] or ep.get(
         "primary_selling_point"
     ) != item.get("primary_selling_point"):
         raise ValueError("单集编号或主卖点偏离已审批企划")
     if not ep.get("shots"):
+        if story_flow.enabled(ep):
+            return story_flow.draft(root, ep)
         return {"waiting": "write_script"}
     check = compile_ready(root / "episode.json")
     if check["errors"]:
@@ -129,6 +138,11 @@ def advance(folder, item, a):
     if check.get("duration"):
         result["estimated_duration"] = check["duration"]
     return result
+
+
+def check_story(item, ep):
+    if story_flow.enabled(item) and (not ep.get("story") or item.get("story_id") != ep.get("story_id")):
+        raise ValueError("故事来源或剧情卡偏离已审批企划")
 
 
 def execute_stage(root, folder, a):
@@ -349,6 +363,13 @@ def status(folder):
             action = waiting
         elif not r["episode_json"]:
             action = "batch"
+        elif not r["compiled"] and story_flow.enabled(source := read(root / "episode.json")):
+            if not (source.get("story") or {}).get("beats"):
+                action = "write_cards"
+            elif not source.get("shots"):
+                action = "write_script"
+            else:
+                action = "compile"
         elif r.get("visual_failed") and not (jy and jy["next"] == "poll"):
             action = "repair_visual"
         elif (r.get("visual_pending") and r["fast_pass"] == f"{r['shots']}/{r['shots']}"

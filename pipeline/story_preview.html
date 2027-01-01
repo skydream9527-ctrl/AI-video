@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} · 创作预览</title>
+<style>
+*{{box-sizing:border-box}} body{{margin:0;background:#faf8f2;color:#153a38;font:16px/1.72 system-ui,sans-serif}}
+header,main{{max-width:930px;margin:auto;padding:28px 5%}} header{{padding-bottom:0}}
+h1{{font-size:clamp(32px,5vw,56px);line-height:1.1;letter-spacing:-.04em;margin:22px 0}}
+h2{{font-size:23px;margin:40px 0 16px}} p{{margin:6px 0 12px}} small,aside{{display:block;color:#55716e;font-size:14px}}
+strong{{color:#985925}} b{{font-size:18px}} main{{padding-top:0;padding-bottom:90px}}
+ol{{padding-left:24px;columns:2;column-gap:46px}} li{{break-inside:avoid;padding-left:4px; margin-bottom:14px}}
+nav{{display:flex;gap:3px;margin:12px 0}} a{{display:block;text-align:center;color:white;font-weight:bold;text-decoration:none;border-radius:4px;padding:5px 0}}
+.real{{background:#146963}} .dream{{background:#805029}} a:hover,a:focus{{background:#0d2628}}
+article{{display:grid;grid-template-columns:155px 1fr;gap:14px;padding:22px 6px;border-top:1px solid #d8dbcd;scroll-margin-top:10px}}
+article:target{{background:#ffedbf}} aside{{font-weight:650}} aside small{{font-weight:400}} article small{{margin-top:4px}}
+section{{border-left:4px solid #d6a957;padding:14px 20px;background:#fff}} footer{{padding-top:16px}}
+@media(max-width:610px){{ol{{columns:1}}article{{display:block}}aside small{{display:inline-block;margin:0 10px}}aside{{margin-bottom:6px}}}}
+</style></head><body><header><small>创作预览　/　{point}</small><h1>{title}</h1>
+<p>{count} 镜　·　{silent} 镜无对白　·　预计正片 {duration:.1f} 秒，尾卡另计</p></header>
+<main><h2>01　文字情节</h2><p>{plot}</p><strong>{ending}</strong>
+<h2>02　剧情卡与角色卡</h2><ol>{cards}</ol><section>{roles}</section>
+<h2>03　分镜与对白</h2><small>点镜号看动作和切点。棕色为幻想，绿色为门店。条宽按预计镜长排列。</small>
+<nav aria-label="分镜时间线">{track}</nav>{shots}
+<footer><h2>04　视频制作与验收</h2><section><b>预定尾卡　{tail}</b>
+<p>先静音看一遍，确认看得懂角色为什么来、遇到了什么、最后做了什么。再听一遍，核对语速、笑点、台词和店名。</p>
+<small>本页根据剧本生成。成片以实际听写、剪辑时间线与验收结果为准。</small></section></footer>
+</main></body></html>

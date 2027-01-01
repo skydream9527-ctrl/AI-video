@@ -166,6 +166,8 @@ def build_plan(data: dict, durations: dict, asr: dict, tail_file: str | None,
     for i, shot in enumerate(shots, 1):
         d = durations[shot["id"]]
         segments.append({"id": shot["id"], "file": fast_stem(shot, i) + ".mp4", "start": round(t, 3),
+                        **({k: shot[k] for k in ("beat_id", "change", "story_kind", "cut_in")}
+                           if "story_kind" in shot else {}),
                         **({"broll": True} if shot.get("broll") else {}),
                         "end": round(t + d, 3), "duration": d})
         lines = [str(x) for x in shot.get("lines") or []]

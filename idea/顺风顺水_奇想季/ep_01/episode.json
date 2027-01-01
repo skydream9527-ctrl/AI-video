@@ -1,0 +1,419 @@
+{
+  "schema": "ai-video-episode/v2",
+  "episode_id": "ep_01",
+  "story_id": "story_01",
+  "title": "全星系都听见了",
+  "hook": "一艘飞船紧咬蓝色目标，外星驾驶员穿着浴袍。",
+  "plot_summary": "飞船逼近地球，阿星却已经把浴袍系好了。他循着蓝色坐标找到一池蓝马赛克，把脚浸进水里，肩膀终于落下来。一声舒服的长叹，头顶两根触角跟着亮了。金色波纹掠过太空，整片星空的飞船一起掉头。他慌忙捏住触角，想了想，又松开一根。",
+  "motivation": "阿星飞了八光年，只想一个人安静泡一会儿。",
+  "conflict": "放松时触角会自动发光，他忘了关掉广播。",
+  "ending": "他补发一句“带上浴巾，分批来啊！”",
+  "emotion": "严肃 → 放松 → 惊慌 → 大方分享",
+  "primary_selling_point": "sp_04",
+  "cast_ids": [
+    "alien_guest"
+  ],
+  "story": {
+    "roles": {
+      "alien_guest": "把休假当秘密任务执行。前半段姿势笔直、吐字短促，脚碰水才松肩。慌乱时双手捏住触角，最后只放开一根。人类面孔、黑短发，两根短银触角，浅灰系带浴袍。"
+    },
+    "beats": [
+      {
+        "id": "b1",
+        "title": "目标是蓝色的",
+        "change": "飞船逼近地球，驾驶员竟然早已换好浴袍。",
+        "kind": "fantasy",
+        "cast": [
+          "alien_guest"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "飞八光年的理由",
+        "change": "舷窗里的蓝球切成蓝色池面。阿星坐在池沿，双脚慢慢入水。",
+        "kind": "store",
+        "cast": [
+          "alien_guest"
+        ],
+        "photo": "photo_02"
+      },
+      {
+        "id": "b3",
+        "title": "无意按下广播键",
+        "change": "肩膀落下，舒服地叹气。两根触角随呼气依次亮起。",
+        "kind": "store",
+        "cast": [
+          "alien_guest"
+        ],
+        "photo": "photo_02"
+      },
+      {
+        "id": "b4",
+        "title": "声音飞出地球",
+        "change": "金色信号从蓝色地球向外扩散。",
+        "kind": "fantasy",
+        "cast": []
+      },
+      {
+        "id": "b5",
+        "title": "意识到闯祸",
+        "change": "阿星睁眼，手忙脚乱捂住两根触角。",
+        "kind": "store",
+        "cast": [
+          "alien_guest"
+        ],
+        "photo": "photo_02"
+      },
+      {
+        "id": "b6",
+        "title": "已经来不及了",
+        "change": "远处飞船同时转向同一个蓝色目标。",
+        "kind": "fantasy",
+        "cast": []
+      },
+      {
+        "id": "b7",
+        "title": "补发一条通知",
+        "change": "本想独享的阿星松开一根触角，主动邀请大家来泡。",
+        "kind": "store",
+        "cast": [
+          "alien_guest"
+        ],
+        "photo": "photo_02"
+      }
+    ]
+  },
+  "narrative_template": "hook_first",
+  "pacing_preset": "ambient_chill",
+  "edit_style": "vlog",
+  "planned_duration": 34,
+  "fit_duration": true,
+  "spec": {
+    "frames": 124,
+    "width": 544,
+    "height": 960,
+    "fps": 24,
+    "steps": 6
+  },
+  "seed_base": 20265100,
+  "cta": "来顺风顺水泡个澡",
+  "tail_subtitle": "顺风顺水，来泡个澡",
+  "style_override": "Vertical cinematic live action with playful photoreal fantasy effects, warm highlights and deep teal shadows, realistic anatomy, stable surface texture, grounded contact shadows and consistent scale. Clean image without lettering or logos.",
+  "post": {
+    "mix": "speech",
+    "duck_db": 6,
+    "subtitle_center": 0.8
+  },
+  "shots": [
+    {
+      "id": "shot_01",
+      "beat_id": "b1",
+      "title": "严肃执行降落任务",
+      "purpose": "严肃执行降落任务",
+      "frames": 90,
+      "mode": "comfy_t2i",
+      "cast": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae"
+      },
+      "scene": "Compact brass flight cabin with a round porthole, a large blue Earth outside and amber light on a dark teal control console.",
+      "shot_type": "tight close-up",
+      "composition": "A-Xing sits upright in a cockpit, silver antennae silhouetted against a circular blue window.",
+      "action": "A-Xing sits upright in a cockpit, silver antennae silhouetted against a circular blue window.",
+      "camera": "The camera pushes in slightly",
+      "transition": "发动机声起，蓝光掠过眼睛",
+      "cut_in": "hard",
+      "say": [
+        [
+          "alien_guest",
+          "锁定地球，准备降落。",
+          "brisk and formal"
+        ]
+      ],
+      "h3_action": "The camera pushes in slightly. A-Xing watches the planet intently. {1} His fingers touch the brass lever.",
+      "ambience": "Soft engine hum and small mechanical clicks",
+      "visual_check": "两根银触角在蓝色舷窗前清晰可见，眼神锁住目标，手靠近操纵杆。"
+    },
+    {
+      "id": "shot_02",
+      "beat_id": "b1",
+      "title": "露出早就系好的浴袍",
+      "purpose": "露出早就系好的浴袍",
+      "frames": 56,
+      "mode": "comfy_t2i",
+      "cast": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae"
+      },
+      "scene": "Compact brass flight cabin with a round porthole, a large blue Earth outside and amber light on a dark teal control console.",
+      "shot_type": "medium shot",
+      "composition": "A-Xing sits beside the blue circular porthole with one hand at his grey robe belt.",
+      "action": "A-Xing sits beside the blue circular porthole with one hand at his grey robe belt.",
+      "camera": "The camera tilts from his waist to the porthole",
+      "transition": "顺手势下切，腰带代替安全带",
+      "cut_in": "hard",
+      "say": [],
+      "h3_action": "The camera tilts from his waist to the porthole. He tightens his robe belt with a practiced tug. Blue Earth fills the round window.",
+      "ambience": "Soft engine hum and small mechanical clicks",
+      "visual_check": "手把浅灰浴袍腰带又系紧，视线中心变成舷窗里的蓝球。"
+    },
+    {
+      "id": "shot_03",
+      "beat_id": "b2",
+      "title": "揭晓真正的蓝色目标",
+      "purpose": "揭晓真正的蓝色目标",
+      "frames": 73,
+      "mode": "comfy_i2i",
+      "photo": "photo_02",
+      "point": "sp_04",
+      "denoise": 0.71,
+      "cast": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae"
+      },
+      "scene": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "shot_type": "wide shot",
+      "composition": "A-Xing sits squarely on the grey edge beside a blue mosaic bath. His feet hover just above the surface.",
+      "action": "A-Xing sits squarely on the grey edge beside a blue mosaic bath. His feet hover just above the surface.",
+      "camera": "The camera tilts up from a circular reflection",
+      "transition": "圆形舷窗匹配蓝色水面反光",
+      "cut_in": "hard",
+      "say": [],
+      "h3_action": "The camera tilts up from a circular reflection. The round blue reflection trembles as his toes touch the pool. The seated pilot smiles.",
+      "ambience": "Quiet indoor water lapping and light room echo",
+      "visual_check": "蓝色水面圆形反光接住舷窗，池沿支撑身体，脚尖碰水。"
+    },
+    {
+      "id": "shot_04",
+      "beat_id": "b2",
+      "title": "交代这趟航程有多远",
+      "purpose": "交代这趟航程有多远",
+      "frames": 107,
+      "mode": "comfy_i2i",
+      "photo": "photo_02",
+      "point": "sp_04",
+      "denoise": 0.71,
+      "cast": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae"
+      },
+      "scene": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "shot_type": "medium shot",
+      "composition": "A-Xing sits on the dry granite rim with feet in blue water and hands resting on his knees.",
+      "action": "A-Xing sits on the dry granite rim with feet in blue water and hands resting on his knees.",
+      "camera": "A short dolly moves closer",
+      "transition": "顺着涟漪抬到脸",
+      "cut_in": "hard",
+      "say": [
+        [
+          "alien_guest",
+          "飞了八光年，就为泡个澡。",
+          "quietly delighted"
+        ]
+      ],
+      "h3_action": "A short dolly moves closer. He watches the ripples spreading from his feet. {1} His palms open.",
+      "ambience": "Quiet indoor water lapping and light room echo",
+      "visual_check": "人坐实在灰石池沿，双脚入水，低头看着自己带起的涟漪。"
+    },
+    {
+      "id": "shot_05",
+      "beat_id": "b3",
+      "title": "让观众看见舒服的那一刻",
+      "purpose": "让观众看见舒服的那一刻",
+      "frames": 107,
+      "mode": "comfy_i2i",
+      "photo": "photo_02",
+      "point": "sp_04",
+      "denoise": 0.71,
+      "cast": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae"
+      },
+      "scene": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "shot_type": "medium close-up",
+      "composition": "A-Xing sits next to the blue mosaic pool, shoulders raised, antennae silver and dim.",
+      "action": "A-Xing sits next to the blue mosaic pool, shoulders raised, antennae silver and dim.",
+      "camera": "The camera holds steady",
+      "transition": "台词结束后留一口气",
+      "cut_in": "dissolve",
+      "say": [],
+      "h3_action": "The camera holds steady. His eyes close and his shoulders sink as he releases one long audible contented sigh.",
+      "ambience": "Quiet indoor water lapping and light room echo",
+      "visual_check": "闭眼、肩膀放松和自然叹气有先后，触角还未发光。"
+    },
+    {
+      "id": "shot_06",
+      "beat_id": "b3",
+      "title": "把叹气变成可见信号",
+      "purpose": "把叹气变成可见信号",
+      "frames": 73,
+      "mode": "comfy_i2i",
+      "photo": "photo_02",
+      "point": "sp_04",
+      "denoise": 0.71,
+      "cast": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae"
+      },
+      "scene": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "shot_type": "close-up",
+      "composition": "A-Xing has his eyes closed. Both silver antenna tips are visible above his hair against dark blue tiles.",
+      "action": "A-Xing has his eyes closed. Both silver antenna tips are visible above his hair against dark blue tiles.",
+      "camera": "The camera tilts up slightly",
+      "transition": "跟着呼气切到触角",
+      "cut_in": "hard",
+      "say": [],
+      "h3_action": "The camera tilts up slightly. The two antenna tips light up amber one after the other. One thin gold ring expands outward.",
+      "ambience": "Quiet indoor water lapping and light room echo",
+      "visual_check": "两根触角依次亮起，金色光圈向画面边缘扩散。"
+    },
+    {
+      "id": "shot_07",
+      "beat_id": "b4",
+      "title": "让误播的范围超出想象",
+      "purpose": "让误播的范围超出想象",
+      "frames": 73,
+      "mode": "comfy_t2i",
+      "cast": [],
+      "scene": "Black outer space with pinprick stars, a large blue Earth near the lower left and small bronze saucers in the distance.",
+      "shot_type": "extreme wide shot",
+      "composition": "A narrow amber halo hugs the upper edge of Earth against black space with distant bronze saucers.",
+      "action": "A narrow amber halo hugs the upper edge of Earth against black space with distant bronze saucers.",
+      "camera": "The camera draws back",
+      "transition": "金色光圈形状匹配切到太空",
+      "cut_in": "hard",
+      "say": [],
+      "h3_action": "The camera draws back. One golden circular wave expands from the blue planet and sweeps past the tiny saucers.",
+      "ambience": "A soft distant resonant pulse",
+      "visual_check": "空镜，金色光环从地球向外穿过小飞船。"
+    },
+    {
+      "id": "shot_08",
+      "beat_id": "b5",
+      "title": "捂住已经亮起的触角",
+      "purpose": "捂住已经亮起的触角",
+      "frames": 107,
+      "mode": "comfy_i2i",
+      "photo": "photo_02",
+      "point": "sp_04",
+      "denoise": 0.71,
+      "cast": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae"
+      },
+      "scene": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "shot_type": "medium close-up",
+      "composition": "A-Xing is seated by the blue bath, eyes wide open, both silver antenna tips glowing amber.",
+      "action": "A-Xing is seated by the blue bath, eyes wide open, both silver antenna tips glowing amber.",
+      "camera": "The camera makes a quick push in",
+      "transition": "突然切回本人，打断安静",
+      "cut_in": "hard",
+      "say": [
+        [
+          "alien_guest",
+          "糟了，我开的是全体广播！",
+          "alarmed and quick"
+        ]
+      ],
+      "h3_action": "The camera makes a quick push in. A-Xing glances up. {1} He covers each glowing tip with a hand.",
+      "ambience": "Quiet indoor water lapping and light room echo",
+      "visual_check": "眼睛睁大，说完才用两只手分别捂住触角，身体仍坐稳。"
+    },
+    {
+      "id": "shot_09",
+      "beat_id": "b6",
+      "title": "整个星系都听懂了",
+      "purpose": "整个星系都听懂了",
+      "frames": 90,
+      "mode": "comfy_t2i",
+      "cast": [],
+      "scene": "Black outer space with pinprick stars, a large blue Earth near the lower left and small bronze saucers in the distance.",
+      "shot_type": "extreme wide shot",
+      "composition": "Three small bronze saucers face away from the blue planet on the lower left.",
+      "action": "Three small bronze saucers face away from the blue planet on the lower left.",
+      "camera": "The camera holds a wide view",
+      "transition": "接反应镜，飞船替全星系回答",
+      "cut_in": "hard",
+      "say": [],
+      "h3_action": "The camera holds a wide view. The three saucers swivel toward Earth in unison. Their amber engines flare as they approach the planet.",
+      "ambience": "A soft distant resonant pulse",
+      "visual_check": "三艘飞船从飞离地球到集体掉头，沿同一方向靠拢。"
+    },
+    {
+      "id": "shot_10",
+      "beat_id": "b7",
+      "title": "只松开一根",
+      "purpose": "只松开一根",
+      "frames": 73,
+      "mode": "comfy_i2i",
+      "photo": "photo_02",
+      "point": "sp_04",
+      "denoise": 0.71,
+      "cast": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae"
+      },
+      "scene": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "shot_type": "close-up",
+      "composition": "A-Xing sits by blue water, each of his hands cupped around one antenna tip.",
+      "action": "A-Xing sits by blue water, each of his hands cupped around one antenna tip.",
+      "camera": "The camera holds on his face",
+      "transition": "从发动机亮点切回触角",
+      "cut_in": "hard",
+      "say": [],
+      "h3_action": "The camera holds on his face. He hesitates, grins, then lowers his right hand. The uncovered tip glows gold again.",
+      "ambience": "Quiet indoor water lapping and light room echo",
+      "visual_check": "迟疑后笑起来，只松开右手，一根触角重新亮起。"
+    },
+    {
+      "id": "shot_11",
+      "beat_id": "b7",
+      "title": "把私人假期变成邀请",
+      "purpose": "把私人假期变成邀请",
+      "frames": 124,
+      "mode": "comfy_i2i",
+      "photo": "photo_02",
+      "point": "sp_04",
+      "denoise": 0.71,
+      "cast": [
+        "alien_guest"
+      ],
+      "cast_positions": {
+        "alien_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, short black hair and exactly two short slim silver antennae"
+      },
+      "scene": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "shot_type": "medium shot",
+      "composition": "A-Xing grins beside the mosaic pool, left hand covering one antenna, the other tip glowing.",
+      "action": "A-Xing grins beside the mosaic pool, left hand covering one antenna, the other tip glowing.",
+      "camera": "The camera eases back to show the blue water",
+      "transition": "拉开露出蓝池，再接实拍门头",
+      "cut_in": "hard",
+      "say": [
+        [
+          "alien_guest",
+          "带上浴巾，分批来啊！",
+          "cheerful and brisk"
+        ]
+      ],
+      "h3_action": "The camera eases back to show the blue water. A-Xing speaks into the air with a small grin. {1} He waves his free hand and sinks his feet deeper into the pool.",
+      "ambience": "Quiet indoor water lapping and light room echo",
+      "visual_check": "向上喊话，空着的手招呼一下，脚再往水里浸，蓝池留在画面中。"
+    }
+  ]
+}

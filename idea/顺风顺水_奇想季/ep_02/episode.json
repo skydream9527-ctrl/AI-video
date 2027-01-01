@@ -1,0 +1,425 @@
+{
+  "schema": "ai-video-episode/v2",
+  "episode_id": "ep_02",
+  "story_id": "story_02",
+  "title": "谁抢了我的第一",
+  "hook": "蕨林里一阵地动山摇，一截尾巴跑在恐龙前面。",
+  "plot_summary": "史前蕨林里，大角追着一截绿尾巴冲向蓝色光圈。另一头传来一声水响。他赶到蓝色马赛克池边，脚还在半空，尾尖已经悠哉地划着水。大角顺着尾巴一路回头，竟然长在自己身上。他试着扭一下腰，尾尖同步晃动，水花正好弹回鼻尖。",
+  "motivation": "大角好胜，穿过时空也要第一个泡上澡。",
+  "conflict": "一路追赶的对手，总比他的脚快半拍。",
+  "ending": "大角认输，坐稳把脚泡进去。“行，你第一。咱俩并列，行吧？”",
+  "emotion": "好胜 → 诧异 → 自嘲 → 放松",
+  "primary_selling_point": "sp_04",
+  "cast_ids": [
+    "dino_guest"
+  ],
+  "story": {
+    "roles": {
+      "dino_guest": "大角把泡澡当比赛，双脚急，尾巴慢悠悠。入店后停稳，动作转成小心的试探。发现真相只动腰验证一次，最后让出第一。两米高、橄榄褐色宽吻、琥珀眼、三指、单尾，浅灰系带浴袍。"
+    },
+    "beats": [
+      {
+        "id": "b1",
+        "title": "前方有个对手",
+        "change": "大角追着一截尾尖穿过史前蕨林，一心抢先。",
+        "kind": "fantasy",
+        "cast": [
+          "dino_guest"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "冲出史前",
+        "change": "大角喊着要排队，冲进蓝光。水声从光圈另一头传来。",
+        "kind": "fantasy",
+        "cast": [
+          "dino_guest"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "谁先泡上了",
+        "change": "水面出现小波纹。大角已停在蓝池边，脚还没下水，尾尖却泡上了。",
+        "kind": "store",
+        "cast": [
+          "dino_guest"
+        ],
+        "photo": "photo_02"
+      },
+      {
+        "id": "b4",
+        "title": "顺藤摸瓜",
+        "change": "大角沿着尾巴回头看，发现根部竟然就在自己身后。",
+        "kind": "store",
+        "cast": [
+          "dino_guest"
+        ],
+        "photo": "photo_02"
+      },
+      {
+        "id": "b5",
+        "title": "当场验证",
+        "change": "他扭动一下腰，尾巴跟着一扫，水花弹回鼻尖。",
+        "kind": "store",
+        "cast": [
+          "dino_guest"
+        ],
+        "photo": "photo_02"
+      },
+      {
+        "id": "b6",
+        "title": "承认并列第一",
+        "change": "气势汹汹的追赶者和自己的尾巴一起泡进水里。",
+        "kind": "store",
+        "cast": [
+          "dino_guest"
+        ],
+        "photo": "photo_02"
+      }
+    ]
+  },
+  "narrative_template": "hook_first",
+  "pacing_preset": "ambient_chill",
+  "edit_style": "vlog",
+  "planned_duration": 34,
+  "fit_duration": true,
+  "spec": {
+    "frames": 124,
+    "width": 544,
+    "height": 960,
+    "fps": 24,
+    "steps": 6
+  },
+  "seed_base": 20265200,
+  "cta": "来顺风顺水泡个澡",
+  "tail_subtitle": "顺风顺水，来泡个澡",
+  "style_override": "Vertical cinematic live action with playful photoreal fantasy effects, warm highlights and deep teal shadows, realistic anatomy, stable surface texture, grounded contact shadows and consistent scale. Clean image without lettering or logos.",
+  "post": {
+    "mix": "speech",
+    "duck_db": 6,
+    "subtitle_center": 0.8
+  },
+  "shots": [
+    {
+      "id": "shot_01",
+      "beat_id": "b1",
+      "title": "先看见追兵和跑在前面的尾尖",
+      "purpose": "先看见追兵和跑在前面的尾尖",
+      "frames": 56,
+      "mode": "comfy_t2i",
+      "cast": [
+        "dino_guest"
+      ],
+      "cast_positions": {
+        "dino_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes"
+      },
+      "scene": "Primeval fern forest in golden light. Giant fronds flank a trail leading to a vertical turquoise circular portal. Blue reflections shimmer inside it.",
+      "shot_type": "low tracking shot",
+      "composition": "Dino Guest runs left along a fern trail, one long flexible tail curling ahead of his feet. A bright blue portal glows far ahead.",
+      "action": "Dino Guest runs left along a fern trail, one long flexible tail curling ahead of his feet. A bright blue portal glows far ahead.",
+      "camera": "The camera tracks alongside him",
+      "transition": "借脚步声开场",
+      "cut_in": "hard",
+      "say": [],
+      "h3_action": "The camera tracks alongside him. His heavy stride shakes fern leaves while his olive tail tip flicks ahead into the foreground.",
+      "ambience": "Rustling fern leaves and distant bird calls",
+      "visual_check": "蕨叶被脚步震动，前景露出一截橄榄绿尾尖，大角正向它追来，只有一只恐龙。"
+    },
+    {
+      "id": "shot_02",
+      "beat_id": "b2",
+      "title": "把泡澡拍成一场追逐",
+      "purpose": "把泡澡拍成一场追逐",
+      "frames": 90,
+      "mode": "comfy_t2i",
+      "cast": [
+        "dino_guest"
+      ],
+      "cast_positions": {
+        "dino_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes"
+      },
+      "scene": "Primeval fern forest in golden light. Giant fronds flank a trail leading to a vertical turquoise circular portal. Blue reflections shimmer inside it.",
+      "shot_type": "medium tracking shot",
+      "composition": "Dino Guest is leaning into a glowing turquoise portal, pointing ahead, eyes fixed on the trail, grey robe tied tight.",
+      "action": "Dino Guest is leaning into a glowing turquoise portal, pointing ahead, eyes fixed on the trail, grey robe tied tight.",
+      "camera": "The camera tracks backward",
+      "transition": "跟着脚步切到正面",
+      "cut_in": "hard",
+      "say": [
+        [
+          "dino_guest",
+          "站住！泡澡也得排队！",
+          "indignant and brisk"
+        ]
+      ],
+      "h3_action": "The camera tracks backward. He points ahead. {1} He runs through the blue portal. Turquoise light fills the frame as a small splash is heard.",
+      "ambience": "Rustling fern leaves and distant bird calls",
+      "visual_check": "对着前方喊话，冲过光圈，蓝光扫过宽吻盖满画面，先听见一声水响。"
+    },
+    {
+      "id": "shot_03",
+      "beat_id": "b3",
+      "title": "先让水面泄露线索",
+      "purpose": "先让水面泄露线索",
+      "frames": 73,
+      "mode": "comfy_i2i",
+      "photo": "photo_02",
+      "point": "sp_04",
+      "denoise": 0.35,
+      "cast": [],
+      "scene": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "shot_type": "water level detail shot",
+      "composition": "A round turquoise reflection lies on the empty mosaic bath beside the grey stone rim.",
+      "action": "A round turquoise reflection lies on the empty mosaic bath beside the grey stone rim.",
+      "camera": "The camera holds still at water level",
+      "transition": "光圈匹配水面反光，接住上一镜的水声",
+      "cut_in": "hard",
+      "say": [],
+      "h3_action": "The camera holds still at water level. One small circular ripple crosses the blue mosaic tiles and reaches the grey stone rim.",
+      "ambience": "A light splash followed by gentle ripples",
+      "visual_check": "只见蓝色马赛克池面、石边和一道扩散的波纹，暂时看不到是谁碰了水。"
+    },
+    {
+      "id": "shot_04",
+      "beat_id": "b3",
+      "title": "脚还悬着，水怎么响了",
+      "purpose": "脚还悬着，水怎么响了",
+      "frames": 90,
+      "mode": "comfy_i2i",
+      "photo": "photo_02",
+      "point": "sp_04",
+      "denoise": 0.78,
+      "cast": [
+        "dino_guest"
+      ],
+      "cast_positions": {
+        "dino_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes"
+      },
+      "scene": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "shot_type": "wide shot",
+      "composition": "Dino Guest is seated firmly on a dry granite rim with his feet poised over a blue mosaic bath. His long tail curves around his hip to the water.",
+      "action": "Dino Guest is seated firmly on a dry granite rim with his feet poised over a blue mosaic bath. His long tail curves around his hip to the water.",
+      "camera": "The camera tilts down to the waterline",
+      "transition": "从局部反光切大景，露出悬空的脚和尾尖",
+      "cut_in": "hard",
+      "say": [],
+      "h3_action": "The camera tilts down to the waterline. He raises both feet an inch. A small ripple spreads from the tip of the curling tail across the pool.",
+      "ambience": "Quiet indoor water lapping and light room echo",
+      "visual_check": "切回真实蓝马赛克浴池，大角已坐稳，双脚离水，只有尾尖荡出波纹。"
+    },
+    {
+      "id": "shot_05",
+      "beat_id": "b3",
+      "title": "找到抢先下水的家伙",
+      "purpose": "找到抢先下水的家伙",
+      "frames": 90,
+      "mode": "comfy_i2i",
+      "photo": "photo_02",
+      "point": "sp_04",
+      "denoise": 0.78,
+      "cast": [
+        "dino_guest"
+      ],
+      "cast_positions": {
+        "dino_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes"
+      },
+      "scene": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "shot_type": "medium shot",
+      "composition": "Dino Guest sits on granite, amber eyes lowered toward his olive tail tip resting in the pool beside his feet.",
+      "action": "Dino Guest sits on granite, amber eyes lowered toward his olive tail tip resting in the pool beside his feet.",
+      "camera": "The camera pushes toward his puzzled face",
+      "transition": "沿视线切到尾尖",
+      "cut_in": "hard",
+      "say": [
+        [
+          "dino_guest",
+          "谁让你先下去的？",
+          "mock stern"
+        ]
+      ],
+      "h3_action": "The camera pushes toward his puzzled face. He leans forward and points at the floating tip. {1} His eyes narrow.",
+      "ambience": "Quiet indoor water lapping and light room echo",
+      "visual_check": "大角盯着池中尾尖质问，手指向水里，脚还在水面以上。"
+    },
+    {
+      "id": "shot_06",
+      "beat_id": "b4",
+      "title": "顺着尾巴找主人",
+      "purpose": "顺着尾巴找主人",
+      "frames": 107,
+      "mode": "comfy_i2i",
+      "photo": "photo_02",
+      "point": "sp_04",
+      "denoise": 0.78,
+      "cast": [
+        "dino_guest"
+      ],
+      "cast_positions": {
+        "dino_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes"
+      },
+      "scene": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "shot_type": "high angle shot",
+      "composition": "Dino Guest sits at the pool edge. A single continuous tail curves from his lower back round the side into blue water.",
+      "action": "Dino Guest sits at the pool edge. A single continuous tail curves from his lower back round the side into blue water.",
+      "camera": "The camera follows the curved tail toward his hip",
+      "transition": "沿尾巴弧线换到俯拍",
+      "cut_in": "hard",
+      "say": [],
+      "h3_action": "The camera follows the curved tail toward his hip. His gaze traces the tail from the wet tip back to his own side. He twists his head over his shoulder.",
+      "ambience": "Quiet indoor water lapping and light room echo",
+      "visual_check": "沿着同一根尾巴由水面看到腰后，眼睛跟着转。尾巴中途不断开。"
+    },
+    {
+      "id": "shot_07",
+      "beat_id": "b4",
+      "title": "发现对手就是自己",
+      "purpose": "发现对手就是自己",
+      "frames": 90,
+      "mode": "comfy_i2i",
+      "photo": "photo_02",
+      "point": "sp_04",
+      "denoise": 0.78,
+      "cast": [
+        "dino_guest"
+      ],
+      "cast_positions": {
+        "dino_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes"
+      },
+      "scene": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "shot_type": "close-up",
+      "composition": "Dino Guest looks back over one shoulder by the blue bath, an amber eye wide, one brow ridge raised.",
+      "action": "Dino Guest looks back over one shoulder by the blue bath, an amber eye wide, one brow ridge raised.",
+      "camera": "The camera holds still",
+      "transition": "切表情，留出认错的半拍",
+      "cut_in": "hard",
+      "say": [
+        [
+          "dino_guest",
+          "你怎么长我身上了？",
+          "puzzled and quiet"
+        ]
+      ],
+      "h3_action": "The camera holds still. He blinks twice and turns back toward the water very slowly. {1} His jaw closes.",
+      "ambience": "Quiet indoor water lapping and light room echo",
+      "visual_check": "琥珀眼眨两下，头从后方慢慢转回来，语气从质问变成疑惑。"
+    },
+    {
+      "id": "shot_08",
+      "beat_id": "b5",
+      "title": "让腰和尾尖做同一个动作",
+      "purpose": "让腰和尾尖做同一个动作",
+      "frames": 107,
+      "mode": "comfy_i2i",
+      "photo": "photo_02",
+      "point": "sp_04",
+      "denoise": 0.78,
+      "cast": [
+        "dino_guest"
+      ],
+      "cast_positions": {
+        "dino_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes"
+      },
+      "scene": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "shot_type": "wide side shot",
+      "composition": "Dino Guest is seated at the rim. A single olive tail extends from his hip over the water, its tip partly immersed.",
+      "action": "Dino Guest is seated at the rim. A single olive tail extends from his hip over the water, its tip partly immersed.",
+      "camera": "The camera stays fixed at rim height",
+      "transition": "回全景交代腰、尾巴、水的位置",
+      "cut_in": "hard",
+      "say": [],
+      "h3_action": "The camera stays fixed at rim height. He shifts his hips once to the left. The attached tail sweeps left and flicks a small fan of water toward his face.",
+      "ambience": "Quiet indoor water lapping and light room echo",
+      "visual_check": "腰往左动一下，连着身体的尾巴同步扫向左侧，扇形水花往脸上飞。"
+    },
+    {
+      "id": "shot_09",
+      "beat_id": "b5",
+      "title": "自己溅了自己",
+      "purpose": "自己溅了自己",
+      "frames": 73,
+      "mode": "comfy_i2i",
+      "photo": "photo_02",
+      "point": "sp_04",
+      "denoise": 0.78,
+      "cast": [
+        "dino_guest"
+      ],
+      "cast_positions": {
+        "dino_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes"
+      },
+      "scene": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "shot_type": "tight close-up",
+      "composition": "Dino Guest looks down at the water with his wide snout in profile and a few drops hanging in the air near it.",
+      "action": "Dino Guest looks down at the water with his wide snout in profile and a few drops hanging in the air near it.",
+      "camera": "The camera holds at eye level",
+      "transition": "水花腾起时切到鼻尖",
+      "cut_in": "hard",
+      "say": [],
+      "h3_action": "The camera holds at eye level. A tiny splash lands on his snout. He squints and shakes off a droplet.",
+      "ambience": "Quiet indoor water lapping and light room echo",
+      "visual_check": "小水珠落上鼻尖，大角闭眼甩掉水滴，动作与上一镜同向。"
+    },
+    {
+      "id": "shot_10",
+      "beat_id": "b6",
+      "title": "给自己的尾巴让个位置",
+      "purpose": "给自己的尾巴让个位置",
+      "frames": 107,
+      "mode": "comfy_i2i",
+      "photo": "photo_02",
+      "point": "sp_04",
+      "denoise": 0.78,
+      "cast": [
+        "dino_guest"
+      ],
+      "cast_positions": {
+        "dino_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes"
+      },
+      "scene": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "shot_type": "medium shot",
+      "composition": "Dino Guest sits beside the bath, head bowed toward his tail resting in blue water.",
+      "action": "Dino Guest sits beside the bath, head bowed toward his tail resting in blue water.",
+      "camera": "The camera eases back",
+      "transition": "接甩头后的低头",
+      "cut_in": "hard",
+      "say": [
+        [
+          "dino_guest",
+          "行，你第一。咱俩并列，行吧？",
+          "warm and amused"
+        ]
+      ],
+      "h3_action": "The camera eases back. He gives his tail a resigned nod. {1} His shoulders relax and he lowers both feet into the bath.",
+      "ambience": "Quiet indoor water lapping and light room echo",
+      "visual_check": "朝尾尖点头认输，肩膀放松，两脚终于慢慢浸进水里。"
+    },
+    {
+      "id": "shot_11",
+      "beat_id": "b6",
+      "title": "两只脚和一根尾巴终于一起泡上",
+      "purpose": "两只脚和一根尾巴终于一起泡上",
+      "frames": 90,
+      "mode": "comfy_i2i",
+      "photo": "photo_02",
+      "point": "sp_04",
+      "denoise": 0.78,
+      "cast": [
+        "dino_guest"
+      ],
+      "cast_positions": {
+        "dino_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes"
+      },
+      "scene": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "shot_type": "wide shot",
+      "composition": "Dino Guest sits securely on the granite rim, feet and a single tail tip immersed side by side in the blue mosaic bath.",
+      "action": "Dino Guest sits securely on the granite rim, feet and a single tail tip immersed side by side in the blue mosaic bath.",
+      "camera": "The camera drifts back gently",
+      "transition": "从胜负切到放松，留水声接门头",
+      "cut_in": "dissolve",
+      "say": [],
+      "h3_action": "The camera drifts back gently. He leans on his palms and closes his eyes. Three small ripples merge into one pool of blue.",
+      "ambience": "Quiet indoor water lapping and light room echo",
+      "visual_check": "脚和唯一的尾尖并排泡着，波纹汇合，大角闭眼享受，池面仍看得清。"
+    }
+  ]
+}

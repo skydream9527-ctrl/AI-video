@@ -16,6 +16,7 @@ import duration
 import shot_spec
 import h3_prompt
 import script_v2
+import story_flow
 import overrides
 import provenance
 import rules
@@ -239,12 +240,24 @@ def _compile_shot(sh: dict, idx: int, ctx: dict) -> dict:
 
     mode = str(sh.get("first_frame_mode") or "comfy_i2i").strip().lower()
     review = {}
+    card = ctx.get("cards", {}).get(sh.get("beat_id"))
+    fantasy = bool(card and card["kind"] == "fantasy")
+    if card:
+        subjects = " / ".join(
+            f"{char_map[c]['name']} {char_map[c]['lock']} {char_map[c].get('wardrobe', '')} {ctx['roles'][c]}"
+            for c in shot_cids)
+        review.update(beat_id=card["id"], story_kind=card["kind"], change=card["change"],
+                      review_subject=subjects or "空镜，无角色")
+        scene_type = photo_map.get(card.get("photo"), {}).get("scene_type")
+        place = {"indoor_pool": "泳池", "locker_and_vanity": "更衣柜", "rest_lounge": "休息床"}.get(scene_type)
+        if place:
+            review["review_place"] = place
     if "visual_check" in sh:
         check = sh["visual_check"]
-        if (not isinstance(check, str) or not check.strip() or not official
-                or not str(sh.get("ref_photo_id") or "").strip()
-                or mode not in ("comfy_i2i", "photo_crop")
-                or (shot_cids and mode != "comfy_i2i")):
+        real_scene = (str(sh.get("ref_photo_id") or "").strip()
+                      and (mode == "comfy_i2i" or (not shot_cids and mode == "photo_crop")))
+        if not (isinstance(check, str) and check.strip() and official and
+                (real_scene or (fantasy and mode == "comfy_t2i" and not sh.get("ref_photo_id")))):
             raise ValueError(f"{where} visual_check 需写明观察点，使用 h3_action，人物须同景图生图")
         if sh.get("first_frame", f"{sid}_firstframe.jpg") != f"{sid}_firstframe.jpg":
             raise ValueError(f"{where} 需使用本镜审核锁定的首帧")
@@ -424,8 +437,14 @@ def compile_episode(episode_path: Path, force: bool = False) -> dict:
         shot_specs.append(resolved)
         row["seconds"] = resolved["seconds"]
         check_point(row.get("id", "分镜"), row.get("point"))
-    ep = script_v2.expand(ep, profile, spec["seconds"])
     cast_bible = _load_json(store_dir / "cast_bible.json")
+    story = {}
+    if story_flow.enabled(ep):
+        actors = {a["id"]: a for a in cast_bible["characters"]}
+        if story_flow.validate(ep, profile, actors) != 3:
+            raise ValueError("请先完成剧情卡、角色卡与分镜，再编译")
+        story = ep["story"]
+    ep = script_v2.expand(ep, profile, spec["seconds"])
 
     style = str(ep.get("style_override") or profile.get("style_lock") or "").strip()
     if not style:
@@ -453,6 +472,7 @@ def compile_episode(episode_path: Path, force: bool = False) -> dict:
     factor = duration.fitted_speed(ep_dir, ep, spec, pacing_meta["factor"])
 
     ctx = {"episode_id": ep.get("episode_id"), "char_map": char_map, "photo_map": photo_map,
+           "cards": {b["id"]: b for b in story.get("beats", [])}, "roles": story.get("roles"),
            "used_cids": used_cids, "style": style, "pacing_meta": pacing_meta, "spec": spec,
            "seed_base": seed_base, "references": {c["id"]: c["references"] for c in review}}
     compiled = [
@@ -513,6 +533,10 @@ def compile_episode(episode_path: Path, force: bool = False) -> dict:
         "beats": [c["beat"] for c in compiled],
     }
 
+    if story:
+        cards_data["story"] = story
+        cards_data["plot_summary"] = ep["plot_summary"]
+        cards_data["ending"] = ep["ending"]
     if ep.get("schema") == script_v2.SCHEMA:
         cards_data["cast_review"] = review
     ep_errors, ep_warnings = rules.run("episode", ep_timed)
@@ -545,6 +569,8 @@ def compile_episode(episode_path: Path, force: bool = False) -> dict:
     _save_json(cards_out, provenance.stamp(cards_data, *sources))
     review_out.write_text(render_episode_review(ep_timed, shots_data, profile), encoding="utf-8")
     _write_dialogue_sheet(ep_dir, ep_timed, shots_data)
+    if story:
+        story_flow.sheets(ep_dir, ep_timed, profile, char_map, 3, factor)
     if ep.get("schema") == script_v2.SCHEMA:
         script_v2.write_script(ep_dir, ep_timed)
     return {**result, "written": True, "notes": notes}

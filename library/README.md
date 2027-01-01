@@ -1,5 +1,13 @@
 # 持续补充门店视频灵感
 
+## 先写完整故事
+
+打开[文字创意库](index.html#stories)，也可执行 `python pipeline/aiv.py library stories 恐龙`。每条只需一个能讲完的故事。复制 [stories.json](stories.json) 中一项，分配新的 story_数字 编号，填写标题、类型、卖点方向、钩子、动机、矛盾、经过和结尾。封面 cover 和样例 example 可省略。封面是概念画，禁止当作门店照片。
+
+执行 `python pipeline/aiv.py library render` 和 `python pipeline/aiv.py library check` 刷新并核对离线页。文字库和下方分镜灵感库分别计数，门店改写、建集与拍摄见[故事创作流程](../skills/ai-video-production/references/故事创作.md)。
+
+## 已有分镜与对白的灵感
+
 [离线浏览页](index.html) · [给 Grok 的两阶段投稿提示词](inbox/README.md) · [v3 高密度标杆示例](../examples/grok_v3_promo_batch.json) · [v2 兼容示例](../examples/grok_batch.json) · [生产步骤](../skills/ai-video-production/references/批量命令.md)
 
 建议 Grok 按“先筛 12 张一句话创意卡 → 再展开精简 `v3` JSON”两阶段持续提供跨店创意，策划人员或 Agent 用 `library match` 和 `audit` 筛选改写，生产流程继续核验真实素材、企划和成片。只补灵感时不需要启动 ComfyUI 或剪映。

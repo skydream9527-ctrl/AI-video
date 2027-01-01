@@ -1,0 +1,456 @@
+{
+  "project": "顺风顺水休闲洗浴 · ep_02 谁抢了我的第一",
+  "grid": 11,
+  "seed_base": 20265200,
+  "narrative_template": "hook_first",
+  "speedup": {
+    "factor": 1.266927,
+    "tool": "pipeline/local_speedup.py",
+    "method": "setpts=PTS/1.266927 + atempo=1.266927 (pitch-preserving) + scale to 720x1280"
+  },
+  "style": "Vertical cinematic live action with playful photoreal fantasy effects, warm highlights and deep teal shadows, realistic anatomy, stable surface texture, grounded contact shadows and consistent scale. Clean image without lettering or logos.",
+  "negative": "no signage, no lettering, no posters, no price lists, no calligraphy, no text, no watermark, no logo, no phones, no visible screens, distorted faces, extra fingers",
+  "characters": [
+    {
+      "id": "dino_guest",
+      "name": "大角（人形恐龙）",
+      "name_en": "Dino Guest, the humanoid dinosaur",
+      "lock": "Dino Guest: a tall upright humanoid Tyrannosaurus about two meters tall with realistic olive-green and warm brown scales, a broad heavy Tyrannosaurus-like skull with a wide blunt snout and powerful jaws, large expressive amber eyes, small rounded horn ridges above the brow, a thick muscular neck, a row of soft rounded dorsal ridges running from the neck down the back and along one long thick dinosaur tail, strong arms and legs with three rounded fingers, no wings, no feathers, no extra heads, no extra tails, no extra limbs, no sharp spikes other than the soft dorsal ridges, no beak, no dome-shaped skull, no elongated narrow skull, no armor, no lettering on clothing; keep identical broad skull shape, scale colors, eye color and long thick tail in every shot; wardrobe follows the scene. ",
+      "wardrobe": "plain light grey cotton bathrobe, same as the regular guest"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_01",
+      "name": "Primeval fern forest in golden light. Giant fronds flank a trail leading to a vertical turquoise circular portal. Blue reflections shimmer inside it.",
+      "lock": "Primeval fern forest in golden light. Giant fronds flank a trail leading to a vertical turquoise circular portal. Blue reflections shimmer inside it.",
+      "ref_photo": ""
+    },
+    {
+      "id": "scene_02",
+      "name": "Primeval fern forest in golden light. Giant fronds flank a trail leading to a vertical turquoise circular portal. Blue reflections shimmer inside it.",
+      "lock": "Primeval fern forest in golden light. Giant fronds flank a trail leading to a vertical turquoise circular portal. Blue reflections shimmer inside it.",
+      "ref_photo": ""
+    },
+    {
+      "id": "scene_03",
+      "name": "大浴池区",
+      "lock": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "ref_photo": "photo_02_photo_02_20261213-182411.jpg"
+    },
+    {
+      "id": "scene_04",
+      "name": "大浴池区",
+      "lock": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "ref_photo": "photo_02_photo_02_20261213-182411.jpg"
+    },
+    {
+      "id": "scene_05",
+      "name": "大浴池区",
+      "lock": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "ref_photo": "photo_02_photo_02_20261213-182411.jpg"
+    },
+    {
+      "id": "scene_06",
+      "name": "大浴池区",
+      "lock": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "ref_photo": "photo_02_photo_02_20261213-182411.jpg"
+    },
+    {
+      "id": "scene_07",
+      "name": "大浴池区",
+      "lock": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "ref_photo": "photo_02_photo_02_20261213-182411.jpg"
+    },
+    {
+      "id": "scene_08",
+      "name": "大浴池区",
+      "lock": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "ref_photo": "photo_02_photo_02_20261213-182411.jpg"
+    },
+    {
+      "id": "scene_09",
+      "name": "大浴池区",
+      "lock": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "ref_photo": "photo_02_photo_02_20261213-182411.jpg"
+    },
+    {
+      "id": "scene_10",
+      "name": "大浴池区",
+      "lock": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "ref_photo": "photo_02_photo_02_20261213-182411.jpg"
+    },
+    {
+      "id": "scene_11",
+      "name": "大浴池区",
+      "lock": "Real indoor bathhouse. Preserve the blue mosaic pool, wet grey granite rim, glass partitions and warm reflected ceiling light. Low wisps of steam above the water.",
+      "ref_photo": "photo_02_photo_02_20261213-182411.jpg"
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "b1",
+      "story_kind": "fantasy",
+      "change": "大角追着一截尾尖穿过史前蕨林，一心抢先。",
+      "review_subject": "大角（人形恐龙） Dino Guest: a tall upright humanoid Tyrannosaurus about two meters tall with realistic olive-green and warm brown scales, a broad heavy Tyrannosaurus-like skull with a wide blunt snout and powerful jaws, large expressive amber eyes, small rounded horn ridges above the brow, a thick muscular neck, a row of soft rounded dorsal ridges running from the neck down the back and along one long thick dinosaur tail, strong arms and legs with three rounded fingers, no wings, no feathers, no extra heads, no extra tails, no extra limbs, no sharp spikes other than the soft dorsal ridges, no beak, no dome-shaped skull, no elongated narrow skull, no armor, no lettering on clothing; keep identical broad skull shape, scale colors, eye color and long thick tail in every shot; wardrobe follows the scene.  plain light grey cotton bathrobe, same as the regular guest 大角把泡澡当比赛，双脚急，尾巴慢悠悠。入店后停稳，动作转成小心的试探。发现真相只动腰验证一次，最后让出第一。两米高、橄榄褐色宽吻、琥珀眼、三指、单尾，浅灰系带浴袍。",
+      "visual_check": "蕨叶被脚步震动，前景露出一截橄榄绿尾尖，大角正向它追来，只有一只恐龙。",
+      "cell": 1,
+      "shot": "shot_01",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_t2i",
+      "ref_image": "",
+      "denoise": 1.0,
+      "scene": "scene_01",
+      "characters": [
+        "dino_guest"
+      ],
+      "cast_positions": {
+        "dino_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes"
+      },
+      "shot_type": "low tracking shot",
+      "composition": "Dino Guest runs left along a fern trail, one long flexible tail curling ahead of his feet. A bright blue portal glows far ahead.",
+      "action": "Dino Guest runs left along a fern trail, one long flexible tail curling ahead of his feet. A bright blue portal glows far ahead.",
+      "dialogue": "",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. Dino Guest: in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes."
+    },
+    {
+      "beat_id": "b2",
+      "story_kind": "fantasy",
+      "change": "大角喊着要排队，冲进蓝光。水声从光圈另一头传来。",
+      "review_subject": "大角（人形恐龙） Dino Guest: a tall upright humanoid Tyrannosaurus about two meters tall with realistic olive-green and warm brown scales, a broad heavy Tyrannosaurus-like skull with a wide blunt snout and powerful jaws, large expressive amber eyes, small rounded horn ridges above the brow, a thick muscular neck, a row of soft rounded dorsal ridges running from the neck down the back and along one long thick dinosaur tail, strong arms and legs with three rounded fingers, no wings, no feathers, no extra heads, no extra tails, no extra limbs, no sharp spikes other than the soft dorsal ridges, no beak, no dome-shaped skull, no elongated narrow skull, no armor, no lettering on clothing; keep identical broad skull shape, scale colors, eye color and long thick tail in every shot; wardrobe follows the scene.  plain light grey cotton bathrobe, same as the regular guest 大角把泡澡当比赛，双脚急，尾巴慢悠悠。入店后停稳，动作转成小心的试探。发现真相只动腰验证一次，最后让出第一。两米高、橄榄褐色宽吻、琥珀眼、三指、单尾，浅灰系带浴袍。",
+      "visual_check": "对着前方喊话，冲过光圈，蓝光扫过宽吻盖满画面，先听见一声水响。",
+      "cell": 2,
+      "shot": "shot_02",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_t2i",
+      "ref_image": "",
+      "denoise": 1.0,
+      "scene": "scene_02",
+      "characters": [
+        "dino_guest"
+      ],
+      "cast_positions": {
+        "dino_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes"
+      },
+      "shot_type": "medium tracking shot",
+      "composition": "Dino Guest is leaning into a glowing turquoise portal, pointing ahead, eyes fixed on the trail, grey robe tied tight.",
+      "action": "Dino Guest is leaning into a glowing turquoise portal, pointing ahead, eyes fixed on the trail, grey robe tied tight.",
+      "dialogue": "站住！泡澡也得排队！",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. Dino Guest: in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes."
+    },
+    {
+      "beat_id": "b3",
+      "story_kind": "store",
+      "change": "水面出现小波纹。大角已停在蓝池边，脚还没下水，尾尖却泡上了。",
+      "review_subject": "空镜，无角色",
+      "review_place": "泳池",
+      "visual_check": "只见蓝色马赛克池面、石边和一道扩散的波纹，暂时看不到是谁碰了水。",
+      "cell": 3,
+      "shot": "shot_03",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_02_photo_02_20261213-182411.jpg",
+      "denoise": 0.35,
+      "scene": "scene_03",
+      "characters": [],
+      "shot_type": "water level detail shot",
+      "composition": "A round turquoise reflection lies on the empty mosaic bath beside the grey stone rim.",
+      "action": "A round turquoise reflection lies on the empty mosaic bath beside the grey stone rim.",
+      "dialogue": ""
+    },
+    {
+      "beat_id": "b3",
+      "story_kind": "store",
+      "change": "水面出现小波纹。大角已停在蓝池边，脚还没下水，尾尖却泡上了。",
+      "review_subject": "大角（人形恐龙） Dino Guest: a tall upright humanoid Tyrannosaurus about two meters tall with realistic olive-green and warm brown scales, a broad heavy Tyrannosaurus-like skull with a wide blunt snout and powerful jaws, large expressive amber eyes, small rounded horn ridges above the brow, a thick muscular neck, a row of soft rounded dorsal ridges running from the neck down the back and along one long thick dinosaur tail, strong arms and legs with three rounded fingers, no wings, no feathers, no extra heads, no extra tails, no extra limbs, no sharp spikes other than the soft dorsal ridges, no beak, no dome-shaped skull, no elongated narrow skull, no armor, no lettering on clothing; keep identical broad skull shape, scale colors, eye color and long thick tail in every shot; wardrobe follows the scene.  plain light grey cotton bathrobe, same as the regular guest 大角把泡澡当比赛，双脚急，尾巴慢悠悠。入店后停稳，动作转成小心的试探。发现真相只动腰验证一次，最后让出第一。两米高、橄榄褐色宽吻、琥珀眼、三指、单尾，浅灰系带浴袍。",
+      "review_place": "泳池",
+      "visual_check": "切回真实蓝马赛克浴池，大角已坐稳，双脚离水，只有尾尖荡出波纹。",
+      "cell": 4,
+      "shot": "shot_04",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_02_photo_02_20261213-182411.jpg",
+      "denoise": 0.78,
+      "scene": "scene_04",
+      "characters": [
+        "dino_guest"
+      ],
+      "cast_positions": {
+        "dino_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes"
+      },
+      "shot_type": "wide shot",
+      "composition": "Dino Guest is seated firmly on a dry granite rim with his feet poised over a blue mosaic bath. His long tail curves around his hip to the water.",
+      "action": "Dino Guest is seated firmly on a dry granite rim with his feet poised over a blue mosaic bath. His long tail curves around his hip to the water.",
+      "dialogue": "",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. Dino Guest: in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes."
+    },
+    {
+      "beat_id": "b3",
+      "story_kind": "store",
+      "change": "水面出现小波纹。大角已停在蓝池边，脚还没下水，尾尖却泡上了。",
+      "review_subject": "大角（人形恐龙） Dino Guest: a tall upright humanoid Tyrannosaurus about two meters tall with realistic olive-green and warm brown scales, a broad heavy Tyrannosaurus-like skull with a wide blunt snout and powerful jaws, large expressive amber eyes, small rounded horn ridges above the brow, a thick muscular neck, a row of soft rounded dorsal ridges running from the neck down the back and along one long thick dinosaur tail, strong arms and legs with three rounded fingers, no wings, no feathers, no extra heads, no extra tails, no extra limbs, no sharp spikes other than the soft dorsal ridges, no beak, no dome-shaped skull, no elongated narrow skull, no armor, no lettering on clothing; keep identical broad skull shape, scale colors, eye color and long thick tail in every shot; wardrobe follows the scene.  plain light grey cotton bathrobe, same as the regular guest 大角把泡澡当比赛，双脚急，尾巴慢悠悠。入店后停稳，动作转成小心的试探。发现真相只动腰验证一次，最后让出第一。两米高、橄榄褐色宽吻、琥珀眼、三指、单尾，浅灰系带浴袍。",
+      "review_place": "泳池",
+      "visual_check": "大角盯着池中尾尖质问，手指向水里，脚还在水面以上。",
+      "cell": 5,
+      "shot": "shot_05",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_02_photo_02_20261213-182411.jpg",
+      "denoise": 0.78,
+      "scene": "scene_05",
+      "characters": [
+        "dino_guest"
+      ],
+      "cast_positions": {
+        "dino_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes"
+      },
+      "shot_type": "medium shot",
+      "composition": "Dino Guest sits on granite, amber eyes lowered toward his olive tail tip resting in the pool beside his feet.",
+      "action": "Dino Guest sits on granite, amber eyes lowered toward his olive tail tip resting in the pool beside his feet.",
+      "dialogue": "谁让你先下去的？",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. Dino Guest: in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes."
+    },
+    {
+      "beat_id": "b4",
+      "story_kind": "store",
+      "change": "大角沿着尾巴回头看，发现根部竟然就在自己身后。",
+      "review_subject": "大角（人形恐龙） Dino Guest: a tall upright humanoid Tyrannosaurus about two meters tall with realistic olive-green and warm brown scales, a broad heavy Tyrannosaurus-like skull with a wide blunt snout and powerful jaws, large expressive amber eyes, small rounded horn ridges above the brow, a thick muscular neck, a row of soft rounded dorsal ridges running from the neck down the back and along one long thick dinosaur tail, strong arms and legs with three rounded fingers, no wings, no feathers, no extra heads, no extra tails, no extra limbs, no sharp spikes other than the soft dorsal ridges, no beak, no dome-shaped skull, no elongated narrow skull, no armor, no lettering on clothing; keep identical broad skull shape, scale colors, eye color and long thick tail in every shot; wardrobe follows the scene.  plain light grey cotton bathrobe, same as the regular guest 大角把泡澡当比赛，双脚急，尾巴慢悠悠。入店后停稳，动作转成小心的试探。发现真相只动腰验证一次，最后让出第一。两米高、橄榄褐色宽吻、琥珀眼、三指、单尾，浅灰系带浴袍。",
+      "review_place": "泳池",
+      "visual_check": "沿着同一根尾巴由水面看到腰后，眼睛跟着转。尾巴中途不断开。",
+      "cell": 6,
+      "shot": "shot_06",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_02_photo_02_20261213-182411.jpg",
+      "denoise": 0.78,
+      "scene": "scene_06",
+      "characters": [
+        "dino_guest"
+      ],
+      "cast_positions": {
+        "dino_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes"
+      },
+      "shot_type": "high angle shot",
+      "composition": "Dino Guest sits at the pool edge. A single continuous tail curves from his lower back round the side into blue water.",
+      "action": "Dino Guest sits at the pool edge. A single continuous tail curves from his lower back round the side into blue water.",
+      "dialogue": "",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. Dino Guest: in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes."
+    },
+    {
+      "beat_id": "b4",
+      "story_kind": "store",
+      "change": "大角沿着尾巴回头看，发现根部竟然就在自己身后。",
+      "review_subject": "大角（人形恐龙） Dino Guest: a tall upright humanoid Tyrannosaurus about two meters tall with realistic olive-green and warm brown scales, a broad heavy Tyrannosaurus-like skull with a wide blunt snout and powerful jaws, large expressive amber eyes, small rounded horn ridges above the brow, a thick muscular neck, a row of soft rounded dorsal ridges running from the neck down the back and along one long thick dinosaur tail, strong arms and legs with three rounded fingers, no wings, no feathers, no extra heads, no extra tails, no extra limbs, no sharp spikes other than the soft dorsal ridges, no beak, no dome-shaped skull, no elongated narrow skull, no armor, no lettering on clothing; keep identical broad skull shape, scale colors, eye color and long thick tail in every shot; wardrobe follows the scene.  plain light grey cotton bathrobe, same as the regular guest 大角把泡澡当比赛，双脚急，尾巴慢悠悠。入店后停稳，动作转成小心的试探。发现真相只动腰验证一次，最后让出第一。两米高、橄榄褐色宽吻、琥珀眼、三指、单尾，浅灰系带浴袍。",
+      "review_place": "泳池",
+      "visual_check": "琥珀眼眨两下，头从后方慢慢转回来，语气从质问变成疑惑。",
+      "cell": 7,
+      "shot": "shot_07",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_02_photo_02_20261213-182411.jpg",
+      "denoise": 0.78,
+      "scene": "scene_07",
+      "characters": [
+        "dino_guest"
+      ],
+      "cast_positions": {
+        "dino_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes"
+      },
+      "shot_type": "close-up",
+      "composition": "Dino Guest looks back over one shoulder by the blue bath, an amber eye wide, one brow ridge raised.",
+      "action": "Dino Guest looks back over one shoulder by the blue bath, an amber eye wide, one brow ridge raised.",
+      "dialogue": "你怎么长我身上了？",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. Dino Guest: in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes."
+    },
+    {
+      "beat_id": "b5",
+      "story_kind": "store",
+      "change": "他扭动一下腰，尾巴跟着一扫，水花弹回鼻尖。",
+      "review_subject": "大角（人形恐龙） Dino Guest: a tall upright humanoid Tyrannosaurus about two meters tall with realistic olive-green and warm brown scales, a broad heavy Tyrannosaurus-like skull with a wide blunt snout and powerful jaws, large expressive amber eyes, small rounded horn ridges above the brow, a thick muscular neck, a row of soft rounded dorsal ridges running from the neck down the back and along one long thick dinosaur tail, strong arms and legs with three rounded fingers, no wings, no feathers, no extra heads, no extra tails, no extra limbs, no sharp spikes other than the soft dorsal ridges, no beak, no dome-shaped skull, no elongated narrow skull, no armor, no lettering on clothing; keep identical broad skull shape, scale colors, eye color and long thick tail in every shot; wardrobe follows the scene.  plain light grey cotton bathrobe, same as the regular guest 大角把泡澡当比赛，双脚急，尾巴慢悠悠。入店后停稳，动作转成小心的试探。发现真相只动腰验证一次，最后让出第一。两米高、橄榄褐色宽吻、琥珀眼、三指、单尾，浅灰系带浴袍。",
+      "review_place": "泳池",
+      "visual_check": "腰往左动一下，连着身体的尾巴同步扫向左侧，扇形水花往脸上飞。",
+      "cell": 8,
+      "shot": "shot_08",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_02_photo_02_20261213-182411.jpg",
+      "denoise": 0.78,
+      "scene": "scene_08",
+      "characters": [
+        "dino_guest"
+      ],
+      "cast_positions": {
+        "dino_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes"
+      },
+      "shot_type": "wide side shot",
+      "composition": "Dino Guest is seated at the rim. A single olive tail extends from his hip over the water, its tip partly immersed.",
+      "action": "Dino Guest is seated at the rim. A single olive tail extends from his hip over the water, its tip partly immersed.",
+      "dialogue": "",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. Dino Guest: in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes."
+    },
+    {
+      "beat_id": "b5",
+      "story_kind": "store",
+      "change": "他扭动一下腰，尾巴跟着一扫，水花弹回鼻尖。",
+      "review_subject": "大角（人形恐龙） Dino Guest: a tall upright humanoid Tyrannosaurus about two meters tall with realistic olive-green and warm brown scales, a broad heavy Tyrannosaurus-like skull with a wide blunt snout and powerful jaws, large expressive amber eyes, small rounded horn ridges above the brow, a thick muscular neck, a row of soft rounded dorsal ridges running from the neck down the back and along one long thick dinosaur tail, strong arms and legs with three rounded fingers, no wings, no feathers, no extra heads, no extra tails, no extra limbs, no sharp spikes other than the soft dorsal ridges, no beak, no dome-shaped skull, no elongated narrow skull, no armor, no lettering on clothing; keep identical broad skull shape, scale colors, eye color and long thick tail in every shot; wardrobe follows the scene.  plain light grey cotton bathrobe, same as the regular guest 大角把泡澡当比赛，双脚急，尾巴慢悠悠。入店后停稳，动作转成小心的试探。发现真相只动腰验证一次，最后让出第一。两米高、橄榄褐色宽吻、琥珀眼、三指、单尾，浅灰系带浴袍。",
+      "review_place": "泳池",
+      "visual_check": "小水珠落上鼻尖，大角闭眼甩掉水滴，动作与上一镜同向。",
+      "cell": 9,
+      "shot": "shot_09",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_02_photo_02_20261213-182411.jpg",
+      "denoise": 0.78,
+      "scene": "scene_09",
+      "characters": [
+        "dino_guest"
+      ],
+      "cast_positions": {
+        "dino_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes"
+      },
+      "shot_type": "tight close-up",
+      "composition": "Dino Guest looks down at the water with his wide snout in profile and a few drops hanging in the air near it.",
+      "action": "Dino Guest looks down at the water with his wide snout in profile and a few drops hanging in the air near it.",
+      "dialogue": "",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. Dino Guest: in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes."
+    },
+    {
+      "beat_id": "b6",
+      "story_kind": "store",
+      "change": "气势汹汹的追赶者和自己的尾巴一起泡进水里。",
+      "review_subject": "大角（人形恐龙） Dino Guest: a tall upright humanoid Tyrannosaurus about two meters tall with realistic olive-green and warm brown scales, a broad heavy Tyrannosaurus-like skull with a wide blunt snout and powerful jaws, large expressive amber eyes, small rounded horn ridges above the brow, a thick muscular neck, a row of soft rounded dorsal ridges running from the neck down the back and along one long thick dinosaur tail, strong arms and legs with three rounded fingers, no wings, no feathers, no extra heads, no extra tails, no extra limbs, no sharp spikes other than the soft dorsal ridges, no beak, no dome-shaped skull, no elongated narrow skull, no armor, no lettering on clothing; keep identical broad skull shape, scale colors, eye color and long thick tail in every shot; wardrobe follows the scene.  plain light grey cotton bathrobe, same as the regular guest 大角把泡澡当比赛，双脚急，尾巴慢悠悠。入店后停稳，动作转成小心的试探。发现真相只动腰验证一次，最后让出第一。两米高、橄榄褐色宽吻、琥珀眼、三指、单尾，浅灰系带浴袍。",
+      "review_place": "泳池",
+      "visual_check": "朝尾尖点头认输，肩膀放松，两脚终于慢慢浸进水里。",
+      "cell": 10,
+      "shot": "shot_10",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_02_photo_02_20261213-182411.jpg",
+      "denoise": 0.78,
+      "scene": "scene_10",
+      "characters": [
+        "dino_guest"
+      ],
+      "cast_positions": {
+        "dino_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes"
+      },
+      "shot_type": "medium shot",
+      "composition": "Dino Guest sits beside the bath, head bowed toward his tail resting in blue water.",
+      "action": "Dino Guest sits beside the bath, head bowed toward his tail resting in blue water.",
+      "dialogue": "行，你第一。咱俩并列，行吧？",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. Dino Guest: in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes."
+    },
+    {
+      "beat_id": "b6",
+      "story_kind": "store",
+      "change": "气势汹汹的追赶者和自己的尾巴一起泡进水里。",
+      "review_subject": "大角（人形恐龙） Dino Guest: a tall upright humanoid Tyrannosaurus about two meters tall with realistic olive-green and warm brown scales, a broad heavy Tyrannosaurus-like skull with a wide blunt snout and powerful jaws, large expressive amber eyes, small rounded horn ridges above the brow, a thick muscular neck, a row of soft rounded dorsal ridges running from the neck down the back and along one long thick dinosaur tail, strong arms and legs with three rounded fingers, no wings, no feathers, no extra heads, no extra tails, no extra limbs, no sharp spikes other than the soft dorsal ridges, no beak, no dome-shaped skull, no elongated narrow skull, no armor, no lettering on clothing; keep identical broad skull shape, scale colors, eye color and long thick tail in every shot; wardrobe follows the scene.  plain light grey cotton bathrobe, same as the regular guest 大角把泡澡当比赛，双脚急，尾巴慢悠悠。入店后停稳，动作转成小心的试探。发现真相只动腰验证一次，最后让出第一。两米高、橄榄褐色宽吻、琥珀眼、三指、单尾，浅灰系带浴袍。",
+      "review_place": "泳池",
+      "visual_check": "脚和唯一的尾尖并排泡着，波纹汇合，大角闭眼享受，池面仍看得清。",
+      "cell": 11,
+      "shot": "shot_11",
+      "is_first_frame": true,
+      "first_frame_mode": "comfy_i2i",
+      "ref_image": "photo_02_photo_02_20261213-182411.jpg",
+      "denoise": 0.78,
+      "scene": "scene_11",
+      "characters": [
+        "dino_guest"
+      ],
+      "cast_positions": {
+        "dino_guest": "in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes"
+      },
+      "shot_type": "wide shot",
+      "composition": "Dino Guest sits securely on the granite rim, feet and a single tail tip immersed side by side in the blue mosaic bath.",
+      "action": "Dino Guest sits securely on the granite rim, feet and a single tail tip immersed side by side in the blue mosaic bath.",
+      "dialogue": "",
+      "image_prompt_extra": "Keep each person's features and wardrobe on the same person throughout. Dino Guest: in the foreground, wearing a fully closed belted light grey cotton bathrobe, one continuous long olive tail, large amber eyes."
+    }
+  ],
+  "story": {
+    "roles": {
+      "dino_guest": "大角把泡澡当比赛，双脚急，尾巴慢悠悠。入店后停稳，动作转成小心的试探。发现真相只动腰验证一次，最后让出第一。两米高、橄榄褐色宽吻、琥珀眼、三指、单尾，浅灰系带浴袍。"
+    },
+    "beats": [
+      {
+        "id": "b1",
+        "title": "前方有个对手",
+        "change": "大角追着一截尾尖穿过史前蕨林，一心抢先。",
+        "kind": "fantasy",
+        "cast": [
+          "dino_guest"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "冲出史前",
+        "change": "大角喊着要排队，冲进蓝光。水声从光圈另一头传来。",
+        "kind": "fantasy",
+        "cast": [
+          "dino_guest"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "谁先泡上了",
+        "change": "水面出现小波纹。大角已停在蓝池边，脚还没下水，尾尖却泡上了。",
+        "kind": "store",
+        "cast": [
+          "dino_guest"
+        ],
+        "photo": "photo_02"
+      },
+      {
+        "id": "b4",
+        "title": "顺藤摸瓜",
+        "change": "大角沿着尾巴回头看，发现根部竟然就在自己身后。",
+        "kind": "store",
+        "cast": [
+          "dino_guest"
+        ],
+        "photo": "photo_02"
+      },
+      {
+        "id": "b5",
+        "title": "当场验证",
+        "change": "他扭动一下腰，尾巴跟着一扫，水花弹回鼻尖。",
+        "kind": "store",
+        "cast": [
+          "dino_guest"
+        ],
+        "photo": "photo_02"
+      },
+      {
+        "id": "b6",
+        "title": "承认并列第一",
+        "change": "气势汹汹的追赶者和自己的尾巴一起泡进水里。",
+        "kind": "store",
+        "cast": [
+          "dino_guest"
+        ],
+        "photo": "photo_02"
+      }
+    ]
+  },
+  "plot_summary": "史前蕨林里，大角追着一截绿尾巴冲向蓝色光圈。另一头传来一声水响。他赶到蓝色马赛克池边，脚还在半空，尾尖已经悠哉地划着水。大角顺着尾巴一路回头，竟然长在自己身上。他试着扭一下腰，尾尖同步晃动，水花正好弹回鼻尖。",
+  "ending": "大角认输，坐稳把脚泡进去。“行，你第一。咱俩并列，行吧？”",
+  "cast_review": [
+    {
+      "id": "dino_guest",
+      "name": "大角（人形恐龙）",
+      "name_en": "Dino Guest, the humanoid dinosaur",
+      "lock": "Dino Guest: a tall upright humanoid Tyrannosaurus about two meters tall with realistic olive-green and warm brown scales, a broad heavy Tyrannosaurus-like skull with a wide blunt snout and powerful jaws, large expressive amber eyes, small rounded horn ridges above the brow, a thick muscular neck, a row of soft rounded dorsal ridges running from the neck down the back and along one long thick dinosaur tail, strong arms and legs with three rounded fingers, no wings, no feathers, no extra heads, no extra tails, no extra limbs, no sharp spikes other than the soft dorsal ridges, no beak, no dome-shaped skull, no elongated narrow skull, no armor, no lettering on clothing; keep identical broad skull shape, scale colors, eye color and long thick tail in every shot; wardrobe follows the scene. ",
+      "wardrobe": "plain light grey cotton bathrobe, same as the regular guest",
+      "voice_en": "deep warm slightly raspy adult male Mandarin voice, playful and clear",
+      "references": {}
+    }
+  ],
+  "compiled_from": {
+    "episode_sha": "f907f2d074b18fd46b8f1f967ab836a019fda5aed11534ea2c622debbebc2389",
+    "cast_sha": "ca85c643d83af2323bf41a8540be2d8e7bdbbda7b89545145787aabd774b393a",
+    "store_sha": "2083094dff0e7dffd1e2d562c07c4b176aca958a180a32a39126afcbedaae25b",
+    "compiler": "campaign.py/v3-p0",
+    "rules": "2026-12-21",
+    "content_sha": "e9be4bd3999ba03f1423fdce20c5fd51078f71ccdb19aa8eb5e053fad5706c15"
+  }
+}

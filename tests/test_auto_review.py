@@ -151,6 +151,52 @@ class LocalReview(unittest.TestCase):
             self.assertEqual(verdict, "fail")
             self.assertTrue(info["issues"])
 
+    def test_fantasy_episode_mixes_reference_free_and_real_shots(self):
+        import aiv
+        import render_ffmpeg
+        from store_locator import write_project_file
+
+        ep = read(ROOT / "idea/顺风顺水_奇想季/ep_01/episode.json")
+        self.root.mkdir()
+        write_project_file(self.root, ROOT / "视频项目/顺风顺水休闲洗浴", ep["title"])
+        save(self.root / "episode.json", ep)
+        rows = ep["shots"]
+
+        def ask(prompt, images, schema):
+            if "choice" in schema["properties"]:
+                row = rows[self.selections]
+                self.selections += 1
+                self.assertEqual(len(images), 4 if row.get("photo") else 3)
+                self.assertNotIn("中年男子", prompt)
+                self.assertIn("阿星" if row["cast"] else "空镜", prompt)
+                return {"choice": 1, "reason": "场景和构图均符合要求"}
+            if "subtitle" in schema["properties"]:
+                row = rows[self.viewed]
+                return observed("泳池" if row.get("photo") else "其他", len(row["cast"]))
+            self.viewed += 1
+            return motion()
+
+        def render(root, reuse):
+            editing.sources(root)
+            return {"waiting": "review_delivery"}
+
+        args = aiv.parser().parse_args(["story", str(self.root), "--auto"])
+        with (patch.dict("os.environ", {"AIVIDEO_MEDIA": ""}),
+              patch.object(bridge, "check", return_value=0),
+              patch.object(bridge, "comfy_status", return_value={"ok": True}),
+              patch.object(bridge, "stage", return_value={"name": "frame.jpg"}),
+              patch.object(bridge, "run_workflow", side_effect=self.workflow),
+              patch.object(bridge, "speed_up", side_effect=lambda src, dst, *a, **kw: dst.write_bytes(src.read_bytes())),
+              patch.object(qa_shot, "run", side_effect=self.hear),
+              patch.object(ai, "samples", side_effect=sample_frames),
+              patch.object(review_model, "prepare", return_value=("test",)),
+              patch.object(review_model, "server", side_effect=lambda paths: nullcontext(ask)),
+              patch.object(render_ffmpeg, "produce", side_effect=render)):
+            self.assertEqual(aiv.dispatch(args)["stage"], 4)
+            self.assertEqual(aiv.dispatch(args)["waiting"], "review_delivery")
+        self.assertEqual((self.selections, self.viewed), (len(rows), len(rows)))
+        self.assertFalse((self.root / "07_交付/delivery.json").exists())
+
     def test_budget_holds_across_restarts(self):
         book = {"shots": {"shot_01": {"h3": {"generation_key": "k", "clip_sha": "abc",
                                               "attempts": [{"generation_key": "k"}] * 3}}}}

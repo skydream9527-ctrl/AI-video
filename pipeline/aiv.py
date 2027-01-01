@@ -34,11 +34,17 @@ def parser():
     p.add_argument("--reason", action="append", default=[])
     p.add_argument("--photos", nargs="+")
     add("review", "核对门店并生成分析和场景库")
+    p = add("story", "按文字情节、双卡、分镜与对白、成片推进单集")
+    p.add_argument("--from-story", help="从文字创意编号新建独立单集")
+    p.add_argument("--store", type=Path, help="新建时绑定的门店目录")
+    p.add_argument("--point", help="新建时绑定的已确认主卖点")
+    p.add_argument("--auto", action="store_true", help="编译通过后生成视频并渲染至待审片")
     p = add("create", "建立战役 brief 和候选池，root 为门店")
     p.add_argument("name")
     p.add_argument("--count", type=int, required=True)
     p.add_argument("--points", nargs="+", required=True)
     p.add_argument("--batch-size", type=int, default=4)
+    p.add_argument("--story-first", action="store_true", help="新企划使用 30–40 秒故事、双卡、分镜流程")
     p = add("plan", "校验与排序，默认按分数筛选，可指定正式创意")
     p.add_argument("--ideas", nargs="+")
     add("check-edit", "只读核对单集时间线、媒体和验收记录，无需共享盘")
@@ -146,7 +152,7 @@ def parser():
 def dispatch(a):
     from production_guard import episode
 
-    if a.cmd in ("render", "verify", "deliver", "draft", "preview", "package",
+    if a.cmd in ("story", "render", "verify", "deliver", "draft", "preview", "package",
                  "pick", "review-shot", "review-facts", "recheck", "claim", "release", "media") or (
         a.cmd == "jy" and a.action != "status"
     ):
@@ -203,8 +209,9 @@ def _dispatch(a):
         return ownership.claim(root)
     if a.cmd == "release":
         return ownership.release(root)
-    if a.cmd in ("render", "verify", "deliver", "draft", "preview", "package", "jy", "pick", "review-shot", "review-facts", "recheck"):
-        ownership.check(root, required=bool(ownership.mount()))
+    if a.cmd in ("story", "render", "verify", "deliver", "draft", "preview", "package", "jy", "pick", "review-shot", "review-facts", "recheck"):
+        creating_story = a.cmd == "story" and a.from_story and not (root / "episode.json").exists()
+        ownership.check(root, required=not creating_story and bool(ownership.mount()))
         campaign_dir = root.parent.parent
         if (campaign_dir / "brief.json").is_file():
             plan = orchestrator.read(campaign_dir / "campaign_plan.json")
@@ -218,9 +225,19 @@ def _dispatch(a):
             )
             if item is None:
                 raise ValueError("本集不在已选企划内")
+            if a.cmd == "story":
+                if a.from_story or a.auto:
+                    raise ValueError("企划内请用 batch 建集、run 生成视频")
+                ep = orchestrator.read(root / "episode.json")
+                orchestrator.check_story(item, ep)
+                if ep.get("episode_id") != item["id"] or ep.get("primary_selling_point") != item["primary_selling_point"]:
+                    raise ValueError("编号或主卖点偏离企划")
             waiting = gates.waiting(campaign_dir, "plan" if item.get("pilot") else "pilot")
             if waiting:
                 return {"exit_code": 6, "waiting": waiting}
+    if a.cmd == "story":
+        import story_flow
+        return story_flow.run(root, a)
     if a.cmd in ("review-board", "apply-reviews"):
         import review_board
 
@@ -290,7 +307,7 @@ def _dispatch(a):
         creative.brief(a.count, a.points, a.batch_size)
         creative.validate_points(root, a.points)
         campaign.init_campaign(root, a.name, a.count)
-        return creative.setup(folder, a.count, a.points, a.batch_size)
+        return creative.setup(folder, a.count, a.points, a.batch_size, story_first=a.story_first)
     if a.cmd == "plan":
         return creative.plan_campaign(root, a.ideas)
     if a.cmd in ("batch", "run", "resume"):

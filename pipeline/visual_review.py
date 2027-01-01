@@ -33,6 +33,7 @@ def _identity(book, shot):
         "clip_sha": h3["clip_sha"], "fast_sha": speed["dst_sha"],
         "factor": speed["factor"], "subtitle_mask": speed.get("subtitle_mask"),
         **({"visual_check": shot["visual_check"]} if shot.get("visual_check") else {}),
+        **({"review_subject": shot["review_subject"], "change": shot["change"]} if shot.get("story_kind") else {}),
     }
 
 

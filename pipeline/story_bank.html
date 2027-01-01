@@ -1,0 +1,36 @@
+<style>
+#stories {display:none; max-width:1180px; margin:auto; padding:32px 4vw 72px; color:#153b3a}
+#stories:target {display:block}
+#stories:target ~ .page {display:none}
+#stories nav {display:flex; justify-content:space-between; color:#276759; font-weight:650}
+#stories h1 {font-size:clamp(30px,4vw,54px); letter-spacing:-.03em; line-height:1.2; margin:32px 0 10px}
+#stories p {line-height:1.75; margin:9px 0; font-size:16px; color:#38504e}
+#stories input {width:100%; height:48px; padding:10px 16px; margin:14px 0 24px; font-size:16px}
+#stories .tales {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; align-items:start}
+#stories article {background:#fff; border:1px solid #d8e2de; border-radius:18px; overflow:hidden}
+#stories article > div {padding:22px 24px}
+#stories img {display:block; width:100%; aspect-ratio:2.1; object-fit:cover}
+#stories small {letter-spacing:.04em; font-weight:650; color:#986018}
+#stories h2 {font-size:24px; margin:8px 0}
+#stories summary, #stories a {cursor:pointer; font-weight:650; color:#146d5d}
+#stories details {border-top:1px solid #e4ece7; padding-top:14px; margin-top:15px}
+#stories details strong {line-height:1.7; color:#905a16}
+#stories article a {display:inline-block; margin-top:14px}
+@media(max-width:730px){#stories .tales {grid-template-columns:1fr}}
+</style>
+<section id="stories">
+  <nav><span>奇想季　/　@COUNT@ 个故事</span><a href="#">返回分镜灵感库</a></nav>
+  <h1>文字创意库</h1>
+  <p>先挑一个让人想看完的故事。选好后，按真实门店的卖点改写，再做剧情卡、角色卡和分镜。</p>
+  <input id="story-search" type="search" aria-label="搜索文字创意" placeholder="试试搜「恐龙」「外星」「汗蒸」或创意编号">
+  <div class="tales">@CARDS@</div>
+  <p id="story-empty" hidden>没有找到这个故事，换个关键词试试。</p>
+</section>
+<script>
+document.querySelector('#story-search').addEventListener('input', event => {
+  const needle = event.target.value.trim().toLowerCase()
+  const cards = document.querySelectorAll('#stories article')
+  for (const card of cards) card.hidden = !card.textContent.toLowerCase().includes(needle)
+  document.querySelector('#story-empty').hidden = !!document.querySelector('#stories article:not([hidden])')
+})
+</script>
