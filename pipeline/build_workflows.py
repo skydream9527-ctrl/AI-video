@@ -21,6 +21,16 @@ from check_shots import check, report
 from rules import total_prompt
 
 
+def apply_sol(wf: dict) -> None:
+    """Opt-in SOL for native H3. Keep the audio and conditioning rows dense."""
+    wf["18"] = {"class_type": "BlockSparseAttention", "inputs": {
+        "model": ["2", 0], "selection": "sol-attn", "selection.tau": 1.0,
+        "start_percent": 0.2, "end_percent": 0.9, "dense_blocks": "",
+        "min_tokens": 12288, "extra_tokens": 256,
+        "sink_conditioning": "exact_kv_and_rows", "verbose": True}}
+    wf["10"]["inputs"]["model"] = ["18", 0]
+
+
 def build(shot: dict, spec: dict, i2v: bool) -> dict:
     if shot.get("broll"):
         raise ValueError("实拍动效无需 H3 工作流")
@@ -68,6 +78,11 @@ def build(shot: dict, spec: dict, i2v: bool) -> dict:
             raise SystemExit(f"[build] {shot['id']} 缺少 first_frame 字段，无法生成 I2V 工作流")
         wf["16"] = {"class_type": "LoadImage", "inputs": {"image": shot["first_frame"]}}
         h3_inputs["first_frame"] = ["16", 0]
+    attention = spec.get("h3_attention", "default")
+    if attention == "sol":
+        apply_sol(wf)
+    elif attention != "default":
+        raise ValueError("spec.h3_attention 仅支持 default 或 sol")
     return wf
 
 

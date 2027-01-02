@@ -51,7 +51,7 @@ class FfmpegPathTest(unittest.TestCase):
         exe = self._touch("mine/bin/ffmpeg.exe")
         env = {"FFMPEG": "", "FFMPEG_DIRS": str(self.base / "mine"), "PATH": ""}
         with mock.patch.dict(os.environ, env, clear=False):
-            found = _candidates()
+            found = list(_candidates())
         # 前两位固定是 FFMPEG 环境变量与 PATH；FFMPEG_DIRS 的结果必须紧跟其后，先于所有内置目录
         self.assertEqual(found[2], str(exe))
 

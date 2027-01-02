@@ -2,6 +2,10 @@
 
 [文字创意库](library/index.html#stories) · [奇想季两条 34 秒样例](idea/顺风顺水_奇想季/README.md) · [故事创作流程](skills/ai-video-production/references/故事创作.md)
 
+自动成片默认输出 **1080×1920 / 24 fps**。剧情用 SeedVR2，门头与叠化区用 FFmpeg Lanczos，拼接后再加字幕和混音。首次使用请参阅[模型安装、缓存与续跑](skills/ai-video-production/references/08_剪映剪辑.md)。
+
+H3 保持原有生成设置。需要对照测试时，可在支持 BlockSparseAttention 的环境里用 `spec.h3_attention = "sol"` 启用 SOL。运行 `python pipeline/h3_compare.py API_JSON NEW_DIR` 可生成四组对照工作流。用 `python pipeline/preview_1080.py INPUT_720_MP4 NEW_DIR` 可单独制作 FFmpeg 放大预览。
+
 ComfyUI（MiniMax H3 音视频联合生成）出片段，本地 ffmpeg 按时间线渲染正式成片（叠化、字幕、配乐、尾卡、电平），
 剪映专业版用于可选的人工精修。每条视频一个目录。创意源写在 episode.json，运行账本写在 state.json。
 

@@ -84,7 +84,7 @@ def ensure(url, probe, timeout=180):
     host = "127.0.0.1" if endpoint.hostname == "localhost" else endpoint.hostname
     port = endpoint.port
     log = LOCALAPPDATA / "AIVideoTools/logs" / f"comfyui-{port}.log"
-    with production_guard.gpu():
+    with production_guard.gpu_stage():
         # Recheck after taking the lock. Never replace or stop an existing listener.
         status = probe()
         if status["ok"]:

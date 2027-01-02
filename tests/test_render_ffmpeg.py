@@ -372,8 +372,10 @@ class Produce(unittest.TestCase):
         expect = {"width": W, "height": H, "fps": 24, "duration": 2.0, "transitions": [1.0], "bgm": True}
         save(edit / "edit_plan.json", {"rounds": [{"id": "r04", "expect": expect}]})
         save(root / "episode.json", {"planned_duration": 2})
+        from hybrid_fixture import simulate_seedvr2
         self.edit = edit
         for target in (
+            patch("hybrid_1080.submit", side_effect=simulate_seedvr2),
             patch.object(editing, "prepare", return_value={"waiting": "edit_in_jianying"}),
             patch.object(editing, "current", return_value=self.data),
             patch.object(delivery, "current", return_value=self.data),
@@ -429,6 +431,10 @@ class Produce(unittest.TestCase):
 
     def test_verified_film_is_reused(self):
         rf.produce(self.root)
+        request = read(self.root / rf.RENDER / rf.REQUEST)["expect"]
+        self.assertEqual((request["width"], request["height"]), (1080, 1920))
+        receipt = read(self.root / rf.RENDER / rf.RECEIPT)
+        self.assertEqual(receipt["enhancement"]["ranges"][0]["method"], "seedvr2")
         with patch.object(rf, "render") as render:
             again = rf.produce(self.root, reuse=True)
             render.assert_not_called()
@@ -471,7 +477,7 @@ class Produce(unittest.TestCase):
     def export(self, film, **expect):
         """模拟剪映人工导出，返回导出文件。"""
         manual = self.root / "jianying.mp4"
-        ff("-i", film, "-c:v", "copy", "-af", "volume=-1dB", "-c:a", "aac", manual)
+        ff("-i", film, "-vf", "scale=720:1280", "-c:v", "libx264", "-af", "volume=-1dB", "-c:a", "aac", manual)
         want = {**read(self.edit / "edit_plan.json")["rounds"][0]["expect"], **expect}
         save(self.edit / "rounds/r04_request.json", {"round": "r04", "expect": want})
         return manual

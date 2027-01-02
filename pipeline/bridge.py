@@ -214,7 +214,9 @@ def run_workflow(workflow_path: str, out_dir: str, timeout: int, meta: dict | No
     outdir = Path(out_dir)
     outdir.mkdir(parents=True, exist_ok=True)
     saved = []
-    for node_out in (history.get("outputs") or {}).values():
+    for node_id, node_out in (history.get("outputs") or {}).items():
+        if (meta or {}).get("output_node") and str(node_id) != str(meta["output_node"]):
+            continue
         for key in ("images", "videos", "gifs", "audio"):
             for item in node_out.get(key, []) or []:
                 filename = item.get("filename")
@@ -399,10 +401,22 @@ def check(*, start_comfy=False) -> int:
     if missing:
         print(f"    缺少生产能力：{', '.join(missing)}。请设置 FFMPEG 指向完整版后复查")
 
+    seed_ready = False
+    if c["ok"] and bridge_node:
+        from hybrid_1080 import check_nodes
+        try:
+            check_nodes(http_get("/object_info", timeout=30))
+            seed_ready = True
+            print("    SeedVR2 1080P 节点和权重已就绪")
+        except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
+            print(f"    SeedVR2 超分不可用，请检查 ComfyUI 节点及权重。{exc}")
+
     ready = c["ok"] and bool(ff) and not missing and bool(font) and bridge_node is not False
     print("\n" + "=" * 62)
-    if ready:
-        print("结论：ComfyUI + ffmpeg + 字幕字体均就绪，可以出片并渲染成片")
+    if ready and seed_ready:
+        print("结论：ComfyUI、SeedVR2、ffmpeg 和字幕字体已就绪，可以渲染 1080P 成片")
+    elif ready:
+        print("结论：H3 基础环境就绪，首次渲染剧情仍需配置 SeedVR2")
     else:
         print("结论：通道尚未打通，按上面 → 提示逐项补齐后再跑 check")
     print("=" * 62)

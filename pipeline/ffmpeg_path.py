@@ -60,12 +60,12 @@ def _search(root: Path) -> list[str]:
     return []
 
 
-def _candidates() -> list[str]:
-    candidates = [os.environ.get("FFMPEG"), which("ffmpeg")]
+def _candidates():
+    yield os.environ.get("FFMPEG")
+    yield which("ffmpeg")
     for entry in _env_dirs() + list(DEFAULT_DIRS):
         for root in _expand(entry):
-            candidates += _search(root)
-    return candidates
+            yield from _search(root)
 
 
 @lru_cache(maxsize=16)

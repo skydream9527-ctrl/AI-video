@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 import duration
+import hybrid_1080
 import quality
 from ffmpeg_path import require_filters
 from edit_plan import LINE_LIMIT
@@ -261,7 +262,11 @@ def render(data: dict, out: Path) -> dict:
         work = Path(tmp).resolve()
         burn, family = _subtitle_filter(data, ffmpeg, work)
         profile = renderer_profile(bool(burn))
-        _run(ffmpeg, [*picture_args(data), *x264, "-preset", "veryfast", "-crf", "14", CLEAN], work)
+        hybrid = data.get("hybrid_1080")
+        source = "source720.mp4" if hybrid else CLEAN
+        _run(ffmpeg, [*picture_args(data), *x264, "-preset", "veryfast", "-crf", "14", source], work)
+        if hybrid:
+            enhancement = hybrid_1080.enhance(data, layout(data), ffmpeg, work, out, _run)
         picture = CLEAN
         if burn:
             picture = "burned.mp4"
@@ -270,6 +275,9 @@ def render(data: dict, out: Path) -> dict:
         receipt = {"renderer": "ffmpeg", "ffmpeg": ffmpeg, "font": family, "profile": profile,
                    "music": data["audio_tracks"][1].get("file"), "mix_gain_db": round(gain, 2),
                    "video_sha": file_sha256(work / FINAL), "clean_sha": file_sha256(work / CLEAN)}
+        if hybrid:
+            receipt["enhancement"] = enhancement
+            hybrid_1080.archive_legacy(out)
         try:
             for name in (FINAL, CLEAN):  # 成片可能正被播放，先换它，换不掉时旧成片和基线都不动
                 (work / name).replace(out / name)
@@ -337,7 +345,7 @@ def produce(root: Path, reuse: bool = False) -> dict:
         return {**prepared, "exit_code": 5}
     if prepared.get("ready"):
         return prepared
-    if reuse and delivery.verified(root):
+    if reuse and delivery.verified(root) and hybrid_1080.current(root / RENDER, read(root / delivery.EVIDENCE)):
         record = read(root / delivery.EVIDENCE)
         measured = duration.assess(root, delivery.report(root)["info"]["duration"], "导出")
         duration.enforce(measured)
@@ -352,8 +360,8 @@ def produce(root: Path, reuse: bool = False) -> dict:
     episode = root / "episode.json"
     options = read(episode) if episode.is_file() else {}
     data, mix = balance_music(data, expect.get("tail"), options.get("bgm_adjust_db"))
-    receipt = render(data, out)
-    expect = {**expect, "bgm": bool(receipt["music"]), "final": True}
+    receipt = render({**data, "hybrid_1080": True}, out)
+    expect = {**expect, **hybrid_1080.SIZE, "bgm": bool(receipt["music"]), "final": True}
     speech = data["style"].get("mix") == "speech"
     if speech:
         expect.pop("bgm_target_mean_db", None)

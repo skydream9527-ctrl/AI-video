@@ -3,6 +3,7 @@
 import hashlib
 import os
 import tempfile
+import threading
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -12,8 +13,27 @@ from state import load
 GPU_LOCK = Path(tempfile.gettempdir()) / "ai-video-comfy.lock"
 
 
+_owner = threading.local()
+
+
+@contextmanager
 def gpu():
-    return _exclusive(GPU_LOCK, "本机 GPU 已由另一批次占用")
+    with _exclusive(GPU_LOCK, "本机 GPU 已由另一批次占用"):
+        _owner.active = True
+        try:
+            yield
+        finally:
+            _owner.active = False
+
+
+@contextmanager
+def gpu_stage():
+    """Only a stage in the same thread may share the enclosing batch lock."""
+    if getattr(_owner, "active", False):
+        yield
+    else:
+        with gpu():
+            yield
 
 
 def episode(root):

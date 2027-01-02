@@ -214,6 +214,8 @@ class Campaign(unittest.TestCase):
             check=True,
         )
 
+        from hybrid_fixture import simulate_seedvr2
+
         def submit(wf, out, timeout, meta):
             meta["prompt_id"] = str(uuid.uuid4())
             dest = Path(out) / "render.mp4"
@@ -325,6 +327,7 @@ class Campaign(unittest.TestCase):
             patch("production_guard.GPU_LOCK", self.store / "test.lock"),
             patch.object(bridge, "comfy_status", return_value={"ok": True}),
             patch.object(bridge, "stage", return_value={"name": "sample.jpg"}),
+            patch("hybrid_1080.submit", side_effect=simulate_seedvr2),
             patch.object(bridge, "run_workflow", side_effect=submit),
             patch.object(bridge.qa_shot, "transcribe", return_value=[]),
         ):

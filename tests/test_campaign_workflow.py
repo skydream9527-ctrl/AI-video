@@ -88,8 +88,18 @@ class CampaignWorkflowTest(unittest.TestCase):
     def _setup_store(self, root: Path) -> Path:
         photo_dir = root / "src_photos"
         photo_dir.mkdir()
-        for name in ("door.jpg", "lobby.jpg", "spa.jpg", "lounge.jpg"):
-            (photo_dir / name).write_bytes(b"P6\n1 1\n255\n" + name[:3].encode())
+        import struct
+        import zlib
+
+        def chunk(tag, data):
+            return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data))
+
+        # Real, distinct RGB images so ffmpeg can decode the fixtures on Windows.
+        header = chunk(b"IHDR", struct.pack(">IIBBBBB", 64, 64, 8, 2, 0, 0, 0))
+        for name in ("door.png", "lobby.png", "spa.png", "lounge.png"):
+            rows = (b"\0" + name[:3].encode() * 64) * 64
+            (photo_dir / name).write_bytes(b"\x89PNG\r\n\x1a\n" + header +
+                                         chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b""))
 
         store_dir = root / "stores" / "demo_store"
         init_store(
